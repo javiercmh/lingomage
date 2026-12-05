@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
-import {validateProse,validateNotes} from '../js/generation/learning-validation.js';
+import {validateProse,validateNotes,numberedText} from '../js/generation/learning-validation.js';
 import {notesInstructions,NOTE_DENSITIES} from '../js/generation/prompts.js';
 const prose={title:'Am Bahnhof',story:'Mia kauft Brot. Mia geht zum Bahnhof.'};
 const glossary=[{word:'kaufen',meaning:'buy; kauft is singular present',forms:['kauft']},{word:'Brot',meaning:'bread',forms:['Brot']},{word:'Bahnhof',meaning:'railway station',forms:['Bahnhof']}];
@@ -11,14 +11,14 @@ assert.throws(()=>validateNotes({glossary:[{...glossary[0],forms:['kaufen']},{wo
 assert.throws(()=>validateNotes({glossary:[]},prose,'de'),/at least one/);
 assert.throws(()=>validateNotes({glossary:[{word:'дом',meaning:'home',forms:['Latin']}]},{title:'Дом',story:'Дом'},'ru'),/target script/);
 for(const term of ['likely to be difficult for a learner','may have just started the selected reading target','When in doubt whether a word is difficult, note it'])assert.ok(notesInstructions('fewer').includes(term),term);
-for(const density of NOTE_DENSITIES)for(const term of ['Never note a free combination of ordinary words','When such a verb is split in the sentence, note the attested verb form','Skip routine proper names','Group alternate forms','not a list of dictionary senses','not a claim that any word is known'])assert.ok(notesInstructions(density).includes(term),`${density}: ${term}`);
+for(const density of NOTE_DENSITIES)for(const term of ['Never note a free combination of ordinary words','When a separable or particle verb is split in the sentence','Skip routine proper names','Never list one occurrence in two notes','not a list of dictionary senses','not a claim that any word is known'])assert.ok(notesInstructions(density).includes(term),`${density}: ${term}`);
 function harness(fail='',config={model:'fixture'}) {
   const events=[];let notesPrompt='',durable=[],pipeline,currentKind,invalid=fail==='invalid',stop=fail==='cancel',ackFail=fail==='ack',saveFail=fail==='save';
   const io={records:[],persist(records){if(saveFail&&records[0]?.stage==='ready'){saveFail=false;throw Error('notes disk');}durable=structuredClone(records);},ai:{
-    async start(args){currentKind=JSON.parse(args.input).kind;events.push(currentKind);if(currentKind==='notes')notesPrompt=args.instructions;if(currentKind==='notes'){assert.deepEqual(JSON.parse(args.input).chapter,prose);if(stop)await pipeline.cancel();}return currentKind;},
+    async start(args){currentKind=JSON.parse(args.input).kind;events.push(currentKind);if(currentKind==='notes')notesPrompt=args.instructions;if(currentKind==='notes'){assert.deepEqual(JSON.parse(args.input).chapter,{title:prose.title,story:numberedText(prose.story,'de')});if(stop)await pipeline.cancel();}return currentKind;},
     async wait(id){if(id==='language-plan')return JSON.stringify({vocabulary:[],grammar:[],guidance:'Natural prose.'});if(id==='notes')return JSON.stringify({glossary:invalid?[{word:'Haus',meaning:'house',forms:['Haus']}]:glossary});return JSON.stringify(prose);},
     async acknowledge(id){const op=durable[0];assert.ok(op.request.completed);if(id==='create')assert.deepEqual(op.prose,prose);if(id==='notes'&&!op.request.invalid){assert.deepEqual(op.prose.story,prose.story);if(ackFail){ackFail=false;throw Error('notes release');}}},async cancel(id){events.push('cancel '+id);}
-  },apply(op){assert.equal(op.result.story,prose.story);assert.deepEqual(op.result.glossary,glossary);events.push('apply');}};
+  },apply(op){assert.equal(op.result.story,prose.story);assert.deepEqual(op.result.glossary.map(({at,...note})=>note),glossary);assert.ok(op.result.glossary.every(note=>note.at.every(range=>note.forms.includes(prose.story.slice(range.start,range.end)))),'a reply with forms instead of occurrences is anchored to their occurrences');events.push('apply');}};
   pipeline=createPipeline(io);const op=pipeline.create({planned:true,kind:'create',language:'de',input:{difficulty:'A1',practice:''},instructions:'prose only',config});
   return {pipeline,op,events,io,get notesPrompt(){return notesPrompt;},get durable(){return durable;},repair(){invalid=false;stop=false;}};
 }

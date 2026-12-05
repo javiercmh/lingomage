@@ -60,6 +60,24 @@ Advanced chapters (means over completed runs):
 
 Interpretation, with limits: one chapter per language and level, one uncalibrated judge reply per model and chapter from the same model family as one generator, and wall times that vary with provider load. Fewer left beginners without notes on many words the judge considered needed. Standard equalled More at beginner level by design and tapered at C1, where More added many redundant notes. Sol produced about twice as many notes as Luna under Fewer, completed every run and had no major errors under Standard or More, but took two to four times longer; three of Luna's twelve advanced dense-rule runs failed validation (one invalid JSON, two notes without an English explanation). Many "missing" items were free word combinations the prompt deliberately excludes; possessives (*deine Fahrkarte*, *su billete*, *свой билет*) and *У меня есть* were genuine gaps and were added to Standard and More afterwards (prompt `2026-11-26.4`, not re-tested). No learning effect, measured coverage or certified accuracy is claimed.
 
+## Note anchoring comparison (2026-12-05)
+
+Question: can notes name the occurrences they explain, so one word never shows two explanations of one meaning while homographs keep separate notes, and at what cost? `scripts/compare-note-anchors.mjs` ran the production notes prompt (`2026-12-05.2`, Standard) with GPT-6 Luna (low) on five frozen corpus chapters split as in production (`de-B1-0`, `de-C1-0`, `ru-C1-1`, `es-CL-B1-0`, `ja-N3-0`) and two hand-written homograph probes (`scripts/evaluation/anchor-probes.json`: German *Bank*, *Schloss*, *Leiter*; Russian *замок*, *лук*, *ключ*, *мир*). An anonymous GPT-6.2 Sol (medium) judge saw, for every note, up to three occurrences where the reader would attach it. Three runs, 220 requests.
+
+First run (seven chapters):
+
+| Variant | Occurrences anchored | Same-headword double explanations | Judge accuracy | Judge coverage | Major errors | Input / output vs forms |
+| --- | --- | --- | --- | --- | --- | --- |
+| Forms (production) | — | 16 | 2.4 | 3.7 | 19 | — |
+| Word numbers across the chapter | 100% (2% repaired) | 0 | 3.0 | 4.0 | 6 | +29% / +51% |
+| Word numbers per part | 99% | 0 | 3.3 | 3.9 | 7 | +28% / +37% |
+| Numbers only on repeated words | 57% | 0 | 3.4 | 2.4 | 3 | +24% / +24% |
+| Quoted context | 89% | 0 | 2.6 | 3.0 | 7 | +11% / +56% |
+
+Follow-ups: a compact occurrence array (`[5,"Bank"]`) cut output by 16% with the same anchoring (99%) and judged quality. One numbered copy of the whole chapter with a marker range lost 10% of occurrences, because parts noted words past their range. Sending only the numbered part, without the rest of the chapter, cut input by 25% (to the forms level) with no measurable change on the six chapters both variants completed (accuracy 2.67 vs 2.83, coverage 3.67 both, major errors 11 vs 12, 10% more expressions the judge called missing). Production uses chapter-wide numbers, the compact array, only the numbered part, and the nearest-occurrence repair.
+
+Interpretation, with limits: seven chapters with at most four parts, one uncalibrated judge reply per chapter, and a judge that sees where notes attach, so it penalizes the spelling-based conflation the change removes. Anchoring rates and double-explanation counts are exact; judge scores are a direction. The probes mostly measured missing notes: the model rarely noted basic homographs such as *Bank* at B1. Repairs were mostly split verbs listed with the words between their parts and Japanese word splits that differ from the model's. A part far into a long chapter may lack context the earlier parts introduced; revisit with longer chapters.
+
 ## Evaluation interpretation
 
 The corrected model comparison contains 24 matched prose/notes samples: German, Russian, Japanese and Chilean Spanish, three requested levels per language, GPT-6.1 Sol low versus GPT-6 Luna high. The earlier GPT-6 Sol comparison is archived separately and excluded. Original prompt/validator provenance and failed requests are retained.

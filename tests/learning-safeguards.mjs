@@ -92,14 +92,14 @@ for (const language of ['German','Japanese','Russian','Spanish']) {
   ]);
   assert.deepEqual(validateStory(JSON.parse(JSON.stringify(result)), 'ru'), result);
   assert.ok(NOTES_INSTRUCTIONS.includes('For Russian only, put a combining acute'));
-  assert.ok(NOTES_INSTRUCTIONS.includes('in the dictionary headword and in each listed form'));
+  assert.ok(NOTES_INSTRUCTIONS.includes('in the dictionary headword and in each form'));
 }
 // Settings → Vocabulary notes (PED-002): three selection rules over one shared notes contract; standard is the default.
 assert.deepEqual(prompts.NOTE_DENSITIES, ['fewer','standard','more']);
 assert.equal(prompts.DEFAULT_NOTE_DENSITY, 'standard');
 assert.equal(NOTES_INSTRUCTIONS, prompts.notesInstructions('standard'));
 assert.equal(prompts.notesInstructions('unknown'), prompts.notesInstructions('standard'));
-for (const density of prompts.NOTE_DENSITIES) for (const text of ['single word or a fixed multi-word expression','fixed canonical chapter','Every form must be copied exactly','English explanations only','At least one useful note','do not pad a quota','For Russian only, put a combining acute','When focus is present']) assert.ok(prompts.notesInstructions(density).includes(text), `${density}: ${text}`);
+for (const density of prompts.NOTE_DENSITIES) for (const text of ['single word or a fixed multi-word expression','fixed canonical chapter','Copy every form exactly from chapter.story','English explanations only','At least one useful note','do not pad a quota','For Russian only, put a combining acute','When focus is present']) assert.ok(prompts.notesInstructions(density).includes(text), `${density}: ${text}`);
 assert.ok(prompts.notesInstructions('fewer').includes('Note only words and expressions likely to be difficult'));
 assert.ok(!prompts.notesInstructions('fewer').includes('closed-class items'));
 for (const text of ['about 49 of every 50 running words','At the lowest level of a scale (A1, N5), treat only the closed-class items below as known','At higher levels, also skip core vocabulary of lower levels']) assert.ok(prompts.notesInstructions('standard').includes(text), text);

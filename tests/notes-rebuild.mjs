@@ -11,13 +11,15 @@ import { validCheckpoints } from '../js/core/workspace-storage.js';
 import { operationLabel, recoverySummary } from '../js/generation/generation-errors.js';
 
 const prose = { title: 'Am Bahnhof', story: 'Mia kauft Brot. Mia geht zum Bahnhof.' };
-const glossary = [{ word: 'kaufen', meaning: 'buy', forms: ['kauft'] }, { word: 'Bahnhof', meaning: 'railway station', forms: ['Bahnhof'] }];
+// The request numbers every word; the reply names occurrences and is saved as chapter ranges (PED-002 anchors).
+const reply = [{ word: 'kaufen', meaning: 'buy', at: [[2, 'kauft']] }, { word: 'Bahnhof', meaning: 'railway station', at: [[7, 'Bahnhof']] }];
+const glossary = [{ word: 'kaufen', meaning: 'buy', forms: ['kauft'], at: [{ start: 4, end: 9 }] }, { word: 'Bahnhof', meaning: 'railway station', forms: ['Bahnhof'], at: [{ start: 29, end: 36 }] }];
 
 function harness({ language = 'de', story = prose, parallel = false, config = {} } = {}) {
   const started = [], records = [];
   const ai = {
     start: async args => { started.push(args); return `r${started.length}`; },
-    wait: async () => JSON.stringify({ glossary }),
+    wait: async () => JSON.stringify({ glossary: reply }),
     acknowledge: async () => {}, cancel: async () => {}
   };
   let applied = null;
@@ -32,7 +34,7 @@ function harness({ language = 'de', story = prose, parallel = false, config = {}
   await h.pipeline.run(h.op);
   assert.equal(h.started.length, 1);
   const input = JSON.parse(h.started[0].input);
-  assert.equal(input.kind, 'notes'); assert.deepEqual(input.chapter, prose); assert.deepEqual(input.languagePlan, { vocabulary: [], grammar: [], guidance: '' });
+  assert.equal(input.kind, 'notes'); assert.deepEqual(input.chapter, { title: prose.title, story: '[1]Mia [2]kauft [3]Brot. [4]Mia [5]geht [6]zum [7]Bahnhof.' }); assert.deepEqual(input.languagePlan, { vocabulary: [], grammar: [], guidance: '' });
   assert.equal(h.started[0].instructions, notesInstructions('more'));
   assert.equal(h.started[0].title, 'Writing vocabulary notes');
   assert.deepEqual(h.applied.result.glossary, glossary); assert.equal(h.applied.result.story, prose.story);

@@ -21,7 +21,7 @@ function harness({phase,language='ja',kind='create'}={}) {
       return input.kind;
     },
     async wait(id){events.push('wait '+id);return JSON.stringify(id==='language-plan'?plan:id===kind?prose:id==='notes'?{glossary:prose.glossary}:{readings:readingPlan(prose).spans.map(s=>({id:s.id,reading:'まち'}))});},
-    async acknowledge(id){events.push('ack '+id);if(durable[0]?.request?.invalid)return;if(id==='language-plan'){assert.deepEqual(durable[0].plan,plan);if(phase==='plan-ack')await click();if(phase==='plan-interrupt')throw Object.assign(Error('Session stopped'),{code:'session_idle'});}if(id===kind)assert.deepEqual(durable[0].prose,validateProse(prose,language));if(id==='notes')assert.deepEqual(durable[0].prose,prose);},
+    async acknowledge(id){events.push('ack '+id);if(durable[0]?.request?.invalid)return;if(id==='language-plan'){assert.deepEqual(durable[0].plan,plan);if(phase==='plan-ack')await click();if(phase==='plan-interrupt')throw Object.assign(Error('Session stopped'),{code:'session_idle'});}if(id===kind)assert.deepEqual(durable[0].prose,validateProse(prose,language));if(id==='notes')assert.deepEqual({...durable[0].prose,glossary:durable[0].prose.glossary.map(({at,...note})=>note)},prose);},
     async cancel(id){events.push('cancel '+id);}
   };
   const pipeline=createPipeline({records:[],persist(records){durable=structuredClone(records);},ai,apply(op){events.push('apply');assert.equal(op.result.story,prose.story);if(language==='ja')assert.equal(op.result.storySegments.map(p=>p.text).join(''),prose.story);}});
@@ -41,7 +41,7 @@ for(const kind of ['create','continue','rewrite']) for(const phase of ['plan-sta
   if(phase==='notes-start')assert.ok(!h.events.includes('wait notes'));
   if(phase==='readings-start')assert.ok(!h.events.includes('wait readings'));
   if(phase!=='plan-start')assert.deepEqual(h.op.plan,plan);
-  if(phase==='readings-start')assert.deepEqual(h.op.prose,prose);
+  if(phase==='readings-start')assert.deepEqual({...h.op.prose,glossary:h.op.prose.glossary.map(({at,...note})=>note)},prose);
 }
 // Reload after a persisted plan: frozen input is reused; planning is not repeated.
 const h=harness({phase:'plan-interrupt'});await assert.rejects(h.pipeline.run(h.op),/Session stopped/);

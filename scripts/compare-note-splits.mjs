@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { NOTES_INSTRUCTIONS } from '../js/generation/prompts.js';
-import { notesParts, noteMinUnits, mergeNoteParts, validateNotes, parseContent } from '../js/generation/learning-validation.js';
+import { notesParts, noteMinUnits, mergeNoteParts, validateNotes, parseContent, numberedText } from '../js/generation/learning-validation.js';
 
 const args = process.argv.slice(2), option = (key, fallback) => args.includes(key) ? args[args.indexOf(key) + 1] : fallback;
 const CORPUS = 'docs/evaluation/generation-tests/notes-prompt-experiment/corpus.json';
@@ -34,8 +34,10 @@ const write = (file, value) => { fs.mkdirSync(path.dirname(file), { recursive: t
 function partsFor(spec, variant) {
   const story = spec.input.chapter.story;
   const split = variant.parts > 1 ? notesParts(story, variant.parts, minUnits(spec.input.languageCode) * (variant.minScale || 1)) : [];
-  return split.length ? split.map((part, index) => ({ focus: { part: index + 1, of: split.length, text: part.text } })) : [{ focus: null }];
+  return split.length ? split.map((part, index) => ({ start: part.start, end: part.end, focus: { part: index + 1, of: split.length } })) : [{ start: 0, end: story.length, focus: null }];
 }
+// As production sends notes (PED-002 anchors): only the noted text, with every word numbered across the chapter.
+const notesInput = (spec, part) => ({ ...spec.input, kind: 'notes', chapter: { title: spec.input.chapter.title, story: numberedText(spec.input.chapter.story, spec.input.languageCode, part.start, part.end) }, ...(part.focus ? { focus: part.focus } : {}) });
 const plan = specs.map(spec => ({ id: spec.id, units: spec.input.chapter.story.length, variants: VARIANTS.map(variant => ({ id: variant.id, requests: partsFor(spec, variant).length })) }));
 const generation = plan.reduce((sum, item) => sum + item.variants.reduce((total, variant) => total + variant.requests, 0), 0);
 console.log(JSON.stringify({ model, judgeModel, judgeEffort, endpoints: endpoints.length, generationRequests: generation, judgeRequests: specs.length, maxRequests, plan }, null, 2));
@@ -89,7 +91,8 @@ function metrics(spec, variant, records) {
     if (record.error) return;
     try {
       const raw = parseContent(record.raw);
-      const delivered = validateNotes(raw, prose, language, { requireNotes: records.length === 1 });
+      const part = partsFor(spec, variant)[index];
+      const delivered = validateNotes(raw, prose, language, { requireNotes: records.length === 1, anchor: { start: part.start, end: part.end } });
       parts.push({ index, rawNotes: Array.isArray(raw.glossary) ? raw.glossary.length : 0, glossary: delivered.glossary });
     } catch (error) { result.errors.push(`part ${index + 1}: ${error.message}`); }
   });
@@ -117,7 +120,7 @@ for (const spec of specs) {
   for (const variant of VARIANTS) {
     const parts = partsFor(spec, variant);
     const records = await Promise.all(parts.map((part, index) => {
-      const input = { ...spec.input, kind: 'notes', ...(part.focus ? { focus: part.focus } : {}) };
+      const input = notesInput(spec, part);
       return request(endpoints[index % endpoints.length], path.join(output, spec.id, `${variant.id}-${index + 1}.json`), { model, reasoningEffort: variant.effort, instructions: NOTES_INSTRUCTIONS, input: JSON.stringify(input) });
     }));
     const { result, glossary } = metrics(spec, variant, records);

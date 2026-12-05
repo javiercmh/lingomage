@@ -58,7 +58,7 @@ const prose = { title: 'Tiere', story };
   assert.deepEqual(merged.map(note => [note.word, note.meaning, note.forms]), [['Hund', 'dog', ['Hund', 'Hunde']], ['sie', 'she', ['sie']], ['sie', 'they', ['sie']]]);
   assert.deepEqual(validateNotes({ glossary: [] }, prose, 'de', { requireNotes: false }).glossary, [], 'one part may have nothing to note');
   assert.throws(() => validateNotes({ glossary: [] }, prose, 'de'), /at least one useful learning note/, 'the whole chapter still needs a note');
-  assert.ok(NOTES_INSTRUCTIONS.includes('When focus is present') && NOTES_INSTRUCTIONS.includes('note only words and expressions that occur in focus.text'));
+  assert.ok(NOTES_INSTRUCTIONS.includes('When focus is present') && NOTES_INSTRUCTIONS.includes('chapter.story is only part focus.part of focus.of'));
 }
 
 // A fake host: each notes request answers with the animals named in its focus (or the whole chapter).
@@ -79,7 +79,7 @@ function harness({ notesParts: parts = 3, parallelLimit, startRefusals = {}, wai
       events.push(`done ${label}`);
       if (input.kind === 'language-plan') return JSON.stringify({ vocabulary: [], grammar: [], guidance: '' });
       if (input.kind === 'create') return JSON.stringify(prose);
-      const text = input.focus ? input.focus.text : input.chapter.story;
+      const text = input.chapter.story.replace(/\[\d+\]/g, "");
       return JSON.stringify({ glossary: WORDS.filter(word => text.includes(word)).map(word => ({ word, meaning: `the ${word}`, forms: [word] })).concat([{ word: 'Garten', meaning: 'garden', forms: ['Garten'] }]) });
     },
     acknowledge: async () => {}, cancel: async () => {}
@@ -90,12 +90,13 @@ function harness({ notesParts: parts = 3, parallelLimit, startRefusals = {}, wai
   return { pipeline, op, started, events, get peak() { return peak; }, get applied() { return applied; } };
 }
 
-{ // Three parts run together; each sees the whole chapter plus its focus; the result merges them in order.
+{ // Three parts run together; each sees only its own numbered part; the result merges them in order.
   const h = harness();
   await h.pipeline.run(h.op);
   const notes = h.started.filter(item => item.input.kind === 'notes');
   assert.equal(notes.length, 3); assert.equal(h.peak, 3);
-  assert.ok(notes.every(item => item.input.chapter.story === story && item.input.focus.of === 3));
+  assert.ok(notes.every(item => story.includes(item.input.chapter.story.replace(/\[\d+\]/g, '')) && item.input.focus.of === 3 && !('text' in item.input.focus)), 'each part sends only its own numbered text');
+  assert.ok(notes.find(item => item.input.focus.part === 1).input.chapter.story.startsWith('[1]'), 'markers count words across the chapter');
   assert.deepEqual(h.applied.glossary.map(note => note.word).filter(word => word !== 'Garten'), WORDS, 'notes follow chapter order');
   assert.equal(new Set(h.applied.glossary.map(note => note.word)).size, h.applied.glossary.length, 'identical notes from several parts are joined');
   assert.ok(WORDS.every(word => h.applied.glossary.some(note => note.word === word)));

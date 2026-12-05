@@ -28,7 +28,7 @@ function harness({ notesParts = 1, durations = {}, broken = {}, records = [] } =
       if (broken[label] > 0) { broken[label]--; return 'not json'; }
       if (input.kind === 'language-plan') return JSON.stringify({ vocabulary: [], grammar: [], guidance: '' });
       if (input.kind === 'create') return JSON.stringify({ title: 'Tiere', story });
-      const text = input.focus ? input.focus.text : input.chapter.story;
+      const text = input.chapter.story.replace(/\[\d+\]/g, "");
       return JSON.stringify({ glossary: WORDS.filter(word => text.includes(word)).map(word => ({ word, meaning: `the ${word}`, forms: [word] })) });
     },
     acknowledge: async () => {}, cancel: async () => {}

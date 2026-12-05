@@ -24,7 +24,7 @@ function harness({ progressive = true, language = 'de', text = prose, records = 
       if (input.kind === 'language-plan') return JSON.stringify({ vocabulary: [], grammar: [], guidance: '' });
       if (input.kind === 'create') return JSON.stringify(text);
       if (input.kind === 'readings') return JSON.stringify({ readings: input.spans.map(span => ({ id: span.id, reading: 'えき' })) });
-      const source = input.focus ? input.focus.text : input.chapter.story;
+      const source = input.chapter.story.replace(/\[\d+\]/g, "");
       const found = (language === 'ja' ? ['駅'] : WORDS).filter(word => source.includes(word));
       return JSON.stringify({ glossary: found.map(word => ({ word, meaning: `the ${word}`, forms: [word] })) });
     },
@@ -41,7 +41,7 @@ function harness({ progressive = true, language = 'de', text = prose, records = 
 { // German: the lead part is the first paragraph; the chapter opens with its notes, then the rest arrive, then the final apply.
   const h = harness();
   await h.pipeline.run(h.op);
-  const lead = [...h.inputs.values()].find(item => item.label === 'notes-1').input.focus.text;
+  const lead = [...h.inputs.values()].find(item => item.label === 'notes-1').input.chapter.story.replace(/\[\d+\]/g, '');
   assert.equal(lead, story.split('\n\n')[0], 'the lead part is the opening paragraph');
   const partials = h.calls.filter(call => call.type === 'partial');
   assert.equal(partials[0].first, true); assert.ok(partials[0].notes >= 1, 'the chapter opens with the first paragraph\'s notes');

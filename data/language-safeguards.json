@@ -1,5 +1,5 @@
 {
-  "version": "2026-10-14.1",
+  "version": "2026-12-05.1",
   "basis": "Current App\u00b2 requirements; legacy code contributes selected techniques only. Structural and prompt checks do not certify linguistic quality or learning effectiveness.",
   "requirements": [
     {
@@ -33,7 +33,7 @@
       "id": "LANG-004",
       "status": "active",
       "enforcement": "deterministic",
-      "requirement": "Technical field bounds, per-note form bounds and a 1000000 UTF-16-unit total response bound reject malformed or oversized outputs; there is no fixed note-count cap.",
+      "requirement": "Technical field bounds, per-note form and occurrence bounds and a 1000000 UTF-16-unit total response bound reject malformed or oversized outputs; there is no fixed note-count cap.",
       "implementation": "js/generation/learning-validation.js",
       "test": "tests/learning-safeguards.mjs",
       "limitation": "Behavioral tests establish the stated structural contract only."
@@ -82,6 +82,15 @@
       "implementation": "js/reader/reader-text.js",
       "test": "tests/learning-safeguards.mjs",
       "limitation": "Behavioral tests establish the stated structural contract only."
+    },
+    {
+      "id": "LANG-010",
+      "status": "active",
+      "enforcement": "deterministic",
+      "requirement": "Generated notes name numbered occurrences inside the requested chapter part; an occurrence whose numbers do not spell its form is repaired to the form's nearest occurrence in that part or dropped, and one chapter range carries at most one generated note.",
+      "implementation": "js/generation/learning-validation.js and js/reader/reader-text.js",
+      "test": "tests/note-anchors.mjs",
+      "limitation": "Whether a note explains the right sense at each occurrence requires content review; the validator checks only where it attaches."
     },
     {
       "id": "GEN-001",

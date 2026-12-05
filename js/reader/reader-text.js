@@ -108,31 +108,43 @@ export function resolveGlossaryForms(canonical, form) {
   const resolved = parts.map(part => hasGlossaryForm(canonical, part) ? part : (() => { const range = tolerantRange(canonical, part); return range ? canonical.slice(range.start, range.end) : null; })());
   return resolved.every(Boolean) ? [...new Set(resolved)] : [];
 }
-// A note written by Define for one occurrence carries `at` ({start, end}); it attaches only there, so another
-// occurrence of the same form, possibly with another meaning, never shows it.
-export function anchoredRange(canonical, note) {
+// An anchored note carries `at`: a Define note one range ({start, end}), a generated note a list of them. It
+// attaches only there, so another occurrence of the same form, possibly with another meaning, never shows it.
+// A range attaches only while the chapter text there is still one of the note's forms.
+export function anchoredRanges(canonical, note) {
   const at = note?.at;
-  if (!at || !Number.isInteger(at.start) || !Number.isInteger(at.end) || at.start < 0 || at.end <= at.start || at.end > canonical.length) return null;
-  const text = canonical.slice(at.start, at.end);
-  return Array.isArray(note.forms) && note.forms.includes(text) && note.meaning ? { start: at.start, end: at.end, form: text } : null;
+  if (!at || !note.meaning || !Array.isArray(note.forms)) return [];
+  return (Array.isArray(at) ? at : [at]).flatMap(range => {
+    if (!range || !Number.isInteger(range.start) || !Number.isInteger(range.end) || range.start < 0 || range.end <= range.start || range.end > canonical.length) return [];
+    const text = canonical.slice(range.start, range.end);
+    return note.forms.includes(text) ? [{ start: range.start, end: range.end, form: text }] : [];
+  });
+}
+export function anchoredRange(canonical, note) {
+  return note?.at && !Array.isArray(note.at) ? anchoredRanges(canonical, note)[0] || null : null;
 }
 
 export function findGlossaryMatches(canonical, glossary = [], { nested = false } = {}) {
-  const occupied=new Uint8Array(canonical.length),chosen=[],leftover=[];
-  for (const note of glossary) {
-    const range = anchoredRange(canonical, note);
-    if (!range || occupied.subarray(range.start, range.end).some(value => value)) continue;
-    chosen.push({ ...range, notes: [note], anchored: true }); occupied.fill(1, range.start, range.end);
+  const occupied=new Uint8Array(canonical.length),byLearner=new Uint8Array(canonical.length),chosen=[],leftover=[];
+  // The learner's Define notes first, then generated anchored notes, longest first so an expression keeps its
+  // place and a word inside it can still show as an inner match.
+  const anchored = glossary.flatMap((note, order) => anchoredRanges(canonical, note).map((range, index) => ({ ...range, notes: [note], anchored: true, learner: note.addedBy === 'learner', order, index })));
+  anchored.sort((a, b) => (b.learner - a.learner) || (a.learner ? a.order - b.order : (b.end - b.start) - (a.end - a.start) || a.start - b.start));
+  for (const { learner, order, index, ...candidate } of anchored) {
+    if (occupied.subarray(candidate.start, candidate.end).some(value => value)) { if (!learner) leftover.push(candidate); continue; }
+    chosen.push(candidate); occupied.fill(1, candidate.start, candidate.end);
+    if (learner) byLearner.fill(1, candidate.start, candidate.end);
   }
-  // The learner's note prevails: a generated note whose first occurrence is where the learner defined a word (for
-  // example notes that arrived after Define, or a rebuild) is not shown, rather than moving to a later occurrence
-  // it was not written for.
+  const learnerOccupied = byLearner.some(value => value);
+  // The learner's note prevails: a spelling-matched (older) note whose first occurrence is where the learner
+  // defined a word (for example notes that arrived after Define, or a rebuild) is not shown, rather than moving to
+  // a later occurrence it was not written for.
   const suppressed = new Set();
-  if (chosen.length) for (const note of glossary) {
+  if (learnerOccupied) for (const note of glossary) {
     if (note?.at || !Array.isArray(note?.forms)) continue;
     let first = null;
     for (const form of note.forms) { if (typeof form !== 'string' || !form.length) continue; const range = glossaryRanges(canonical, form, true)[0]; if (range && (!first || range.start < first.start)) first = range; }
-    if (first && occupied.subarray(first.start, first.end).some(value => value)) suppressed.add(note);
+    if (first && byLearner.subarray(first.start, first.end).some(value => value)) suppressed.add(note);
   }
   // Group repeated forms before scanning. Process one length at a time so a
   // larger glossary does not allocate every candidate across every length.
@@ -176,13 +188,14 @@ export function findGlossaryMatches(canonical, glossary = [], { nested = false }
 // PED-002: display each explanation once; validation still uses every occurrence.
 export function firstGlossaryMatches(canonical, glossary = [], options = {}) {
   const seen = new Set();
-  const seenGroups = new WeakSet();
+  const seenGroups = new WeakSet(), shownNotes = new WeakSet();
   const normalize = value => String(value || '').normalize('NFC').trim().replace(/\s+/gu, ' ');
   return findGlossaryMatches(canonical, glossary, options).flatMap(match => {
     if (seenGroups.has(match.notes)) return [];
     seenGroups.add(match.notes);
     const notes = match.notes.filter(note => {
-      if (match.anchored) return true;
+      // An anchored note shows at the first of its occurrences that is displayed; the rest stay selectable.
+      if (match.anchored) { if (shownNotes.has(note)) return false; shownNotes.add(note); return true; }
       const key = JSON.stringify([normalize(note.word || note.forms?.[0]), normalize(note.meaning)]);
       if (seen.has(key)) return false;
       seen.add(key); return true;

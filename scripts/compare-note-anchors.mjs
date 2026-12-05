@@ -10,6 +10,12 @@ import crypto from 'node:crypto';
 import { NOTES_INSTRUCTIONS } from '../js/generation/prompts.js';
 import { notesParts, noteMinUnits, noteTargetUnits, MAX_NOTE_PARTS, mergeNoteParts, validateNotes, parseContent } from '../js/generation/learning-validation.js';
 import { glossaryRanges, stripRussianStress } from '../js/reader/reader-text.js';
+import { PROMPT_VERSION } from '../js/generation/prompts.js';
+// Written for prompt 2026-12-05.2, whose notes named forms: the "forms" variant is that prompt and the other variants
+// replace its JSON shape. Since 2026-12-05.3 production already asks for numbered occurrences, so a live rerun needs
+// js/generation/prompts.js from the parent of the commit that introduced it (find it with
+// git log -S"2026-12-05.3" -- js/generation/prompts.js); offline plans and --from re-scoring of saved replies still work.
+const ANCHOR_BASE_PROMPT = '2026-12-05.2';
 
 const args = process.argv.slice(2), option = (key, fallback) => args.includes(key) ? args[args.indexOf(key) + 1] : fallback;
 const CORPUS = 'docs/evaluation/generation-tests/notes-prompt-experiment/corpus.json', PROBES = 'scripts/evaluation/anchor-probes.json';
@@ -87,6 +93,7 @@ if (args.includes('--print-input')) {
   console.log(variant.rule, '\n', numbered(spec.input.chapter.story, part, tokensOf(spec.input.chapter.story, spec.input.languageCode), variant.numbering || 'part').text);
 }
 if (!args.includes('--live')) process.exit(0);
+if (!from && PROMPT_VERSION !== ANCHOR_BASE_PROMPT) throw Error(`compare-note-anchors compares against prompt ${ANCHOR_BASE_PROMPT}; the current prompt is ${PROMPT_VERSION}. Restore that prompts.js to rerun live, or re-score saved replies with --from.`);
 
 if (!output.startsWith(RUNS + path.sep)) throw Error(`--output must be a new directory under ${RUNS}`);
 if (fs.existsSync(output) && fs.readdirSync(output).length) throw Error('Output directory is not empty; choose a new one.');

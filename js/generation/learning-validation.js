@@ -1,6 +1,6 @@
 import { glossaryRanges, resolveGlossaryForms, stripRussianStress, withRussianStress } from '../reader/reader-text.js';
 
-export const SAFEGUARD_VERSION = '2026-10-14.1';
+export const SAFEGUARD_VERSION = '2026-12-05.1';
 // A generous transport/storage bound, independent of note count and reading level.
 export const MAX_CONTENT_UNITS = 1000000;
 export function validateContentSize(value) {
@@ -38,8 +38,72 @@ function russianStressPositions(accented) {
   }
   return stress;
 }
+// Word anchors (PED-002): the app numbers every word of the chapter and the notes request carries those numbers,
+// so each note names the occurrences it explains instead of a spelling. Numbers count word-like segments of the
+// whole chapter from 1 (Intl.Segmenter, the same on request and validation; a mismatch is repaired from the form).
+const tokenCache = new Map();
+export function wordTokens(story, language) {
+  const key = `${language}\u0000${story}`;
+  if (tokenCache.has(key)) return tokenCache.get(key);
+  const segmenter = new Intl.Segmenter(String(language || '').split('-')[0] || undefined, { granularity: 'word' });
+  const tokens = [...segmenter.segment(story)].filter(item => item.isWordLike).map((item, index) => ({ id: index + 1, start: item.index, end: item.index + item.segment.length }));
+  if (tokenCache.size > 8) tokenCache.clear();
+  tokenCache.set(key, tokens);
+  return tokens;
+}
+// The chapter text in [start, end) with a marker [n] before every word: what a notes request sends as chapter.story.
+export function numberedText(story, language, start = 0, end = story.length) {
+  let text = '', cursor = start;
+  for (const token of wordTokens(story, language)) {
+    if (token.start < start || token.end > end) continue;
+    text += `${story.slice(cursor, token.start)}[${token.id}]`; cursor = token.start;
+  }
+  return text + story.slice(cursor, end);
+}
+// Most occurrences one generated note may list; a technical bound, not a pedagogical target.
+export const MAX_NOTE_OCCURRENCES = 200;
+const squash = text => stripRussianStress(String(text).normalize('NFC')).replace(/[\s.…]+/gu, '');
+const inRange = (range, area) => range.start >= area.start && range.end <= area.end;
+// A saved range still covers whole words, as glossaryRanges would match it (Japanese has no word boundaries).
+const wordCharacter = value => Boolean(value && /[\p{L}\p{N}\p{M}_]/u.test(value));
+function wholeWords(story, { start, end }) {
+  const text = story.slice(start, end);
+  if (!text.trim()) return false;
+  if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text)) return true;
+  return (!wordCharacter(text[0]) || !wordCharacter(story[start - 1])) && (!wordCharacter(text.at(-1)) || !wordCharacter(story[end]));
+}
+// One occurrence from a fresh reply, [id, ..., form], as exact chapter ranges inside `area` (the requested part), or
+// null. The ids must spell the form; otherwise the form's own occurrence nearest to the ids is used (a split verb
+// listed with the words between its parts, word splitting that differs from the model's, a slipped number), and
+// without usable ids only a form that occurs once in the part.
+function occurrenceRanges(item, canonical, language, area, resolve) {
+  if (!Array.isArray(item) || item.length < 2 || typeof item.at(-1) !== 'string') return null;
+  const form = item.at(-1), ids = item.slice(0, -1);
+  boundedText(form, 500, 'Note form'); validateScript(form, language);
+  const tokens = wordTokens(canonical.story, language);
+  const picked = ids.map(id => Number.isInteger(id) ? tokens[id - 1] : null).filter(token => token && inRange(token, area)).sort((a, b) => a.id - b.id);
+  if (picked.length === ids.length && picked.length) {
+    const runs = [];
+    for (const token of picked) { const last = runs.at(-1); if (last && token.id === last.at(-1).id + 1) last.push(token); else if (!last || token.id !== last.at(-1).id) runs.push([token]); }
+    const ranges = runs.map(run => ({ start: run[0].start, end: run.at(-1).end }));
+    if (squash(ranges.map(range => canonical.story.slice(range.start, range.end)).join('')) === squash(form)) return ranges;
+  }
+  const pieces = resolve(form).length ? resolve(form) : resolve(stripRussianStress(form));
+  if (!pieces.length) return null;
+  const centre = picked.length ? picked.reduce((sum, token) => sum + token.start, 0) / picked.length : null;
+  const ranges = [];
+  for (const piece of pieces) {
+    const found = glossaryRanges(canonical.story, piece).filter(range => inRange(range, area));
+    if (!found.length || (centre === null && found.length > 1)) return null;
+    ranges.push(centre === null ? found[0] : found.reduce((best, range) => Math.abs(range.start - centre) < Math.abs(best.start - centre) ? range : best));
+  }
+  return ranges;
+}
 // requireNotes: false for one part of a split notes request; the merged glossary still needs a note.
-export function validateNotes(value, prose, language, { requireNotes = true } = {}) {
+// anchor: {start, end} for a fresh reply to an anchored request (notes name occurrences in that part as
+// [id, ..., form]); without it the glossary is saved notes being revalidated: anchored ones carry `at`, a list of
+// chapter ranges, and older ones only `forms`, which the reader matches by spelling.
+export function validateNotes(value, prose, language, { requireNotes = true, anchor = null } = {}) {
   const canonical = validateProse(prose, language);
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => key !== 'glossary')) invalid('Vocabulary notes must contain only a glossary, without rewriting the chapter.');
   validateContentSize({...canonical,...value});
@@ -49,6 +113,10 @@ export function validateNotes(value, prose, language, { requireNotes = true } = 
   const glossary=[], resolved=new Map();
   const resolve=form=>{ if(!resolved.has(form)) resolved.set(form,resolveGlossaryForms(canonical.story,form)); return resolved.get(form); };
   const article=new Set(({de:'der die das den dem des ein eine einen einem einer eines',es:'el la los las un una unos unas'})[String(language).split('-')[0]]?.split(' ')||[]);
+  const area = anchor ? { start: Math.max(0, anchor.start | 0), end: Math.min(canonical.story.length, Number.isInteger(anchor.end) ? anchor.end : canonical.story.length) } : null;
+  // One occurrence, one note: a chapter range already explained by an earlier note (chapter order) is not given a
+  // second explanation. Different occurrences of one spelling can still carry different notes (homographs).
+  const claimed = new Set();
   for (const note of value.glossary) {
     if (!note || typeof note !== 'object') invalid('A learning note is malformed.');
     boundedText(note.word, 500, 'Note headword'); boundedText(note.meaning, 4000, 'English explanation');
@@ -57,18 +125,43 @@ export function validateNotes(value, prose, language, { requireNotes = true } = 
     const word = russian ? stripRussianStress(note.word) : note.word;
     if (russian && !word.trim()) continue;
     if (!/[A-Za-z]/.test(note.meaning)) invalid('A learning note needs an English explanation.');
-    if (!Array.isArray(note.forms) || !note.forms.length || note.forms.length > 20) invalid('Each learning note needs 1–20 exact chapter forms.');
-    for (const form of note.forms) { boundedText(form, 500, 'Note form'); validateScript(form, language); }
-    let forms=[...new Set(note.forms.flatMap(form => {
-      const exact = resolve(form);
-      return exact.length || !russian ? exact : resolve(stripRussianStress(form));
-    }))];
-    if (!forms.length) { // Common model slip: only an inflection absent from the chapter. Accept the headword if the chapter itself contains it.
-      const words=word.trim().split(/\s+/u), bare=words.length>1&&article.has(words[0].toLowerCase())?words.slice(1).join(' '):word;
-      forms=[...new Set([note.word,word,bare].flatMap(resolve))];
+    let forms, ranges = null, modelForms = Array.isArray(note.forms) ? note.forms : [];
+    if (area && Array.isArray(note.at)) {
+      if (!note.at.length || note.at.length > MAX_NOTE_OCCURRENCES) invalid(`Each learning note needs 1–${MAX_NOTE_OCCURRENCES} occurrences.`);
+      ranges = []; modelForms = [];
+      for (const item of note.at) {
+        const found = occurrenceRanges(item, canonical, language, area, resolve);
+        if (Array.isArray(item) && typeof item.at(-1) === 'string') modelForms.push(...item.at(-1).split(/\s*(?:\.{2,}|…)\s*/u).filter(Boolean));
+        if (found) ranges.push(...found);
+      }
+    } else if (!area && Array.isArray(note.at)) {
+      // Saved anchored note: keep the ranges that still lie on whole chapter words.
+      ranges = note.at.filter(range => range && Number.isInteger(range.start) && Number.isInteger(range.end) && range.start >= 0 && range.end > range.start && range.end <= canonical.story.length
+        && wholeWords(canonical.story, range));
+    } else {
+      if (!Array.isArray(note.forms) || !note.forms.length || note.forms.length > 20) invalid('Each learning note needs 1–20 exact chapter forms.');
+      for (const form of note.forms) { boundedText(form, 500, 'Note form'); validateScript(form, language); }
+      forms=[...new Set(note.forms.flatMap(form => {
+        const exact = resolve(form);
+        return exact.length || !russian ? exact : resolve(stripRussianStress(form));
+      }))];
+      if (!forms.length) { // Common model slip: only an inflection absent from the chapter. Accept the headword if the chapter itself contains it.
+        const words=word.trim().split(/\s+/u), bare=words.length>1&&article.has(words[0].toLowerCase())?words.slice(1).join(' '):word;
+        forms=[...new Set([note.word,word,bare].flatMap(resolve))];
+      }
+      // A fresh reply that listed forms instead of occurrences: every occurrence of them in the requested part.
+      if (area) ranges = forms.flatMap(form => glossaryRanges(canonical.story, form).filter(range => inRange(range, area)));
+    }
+    if (ranges) {
+      const unique = new Map(ranges.map(range => [`${range.start}:${range.end}`, { start: range.start, end: range.end }]));
+      ranges = [...unique.entries()].filter(([key]) => !claimed.has(key)).map(([, range]) => range).sort((a, b) => a.start - b.start);
+      forms = [...new Set(ranges.map(range => canonical.story.slice(range.start, range.end)))].slice(0, 20);
+      ranges = ranges.filter(range => forms.includes(canonical.story.slice(range.start, range.end)));
+      if (!ranges.length) continue;
+      for (const range of ranges) claimed.add(`${range.start}:${range.end}`);
     }
     if (!forms.length) continue;
-    const entry = {word, meaning:note.meaning, forms:forms.slice(0,20)};
+    const entry = {word, meaning:note.meaning, forms, ...(ranges ? {at:ranges} : {})};
     if (russian) {
       // Accept both fresh model headwords and saved notes being revalidated after a checkpoint.
       const stress = russianStressPositions(word === note.word ? withRussianStress(word, note.stress) : note.word);
@@ -77,7 +170,8 @@ export function validateNotes(value, prose, language, { requireNotes = true } = 
       // saved forms carry positions in formStress. The headword's stress covers a form identical to it.
       const marked = new Map(), saved = note.formStress && typeof note.formStress === 'object' && !Array.isArray(note.formStress) ? note.formStress : {};
       if (stress.length) marked.set(word.toLowerCase(), stress);
-      for (const form of note.forms) {
+      for (const form of modelForms) {
+        if (typeof form !== 'string') continue;
         const positions = russianStressPositions(form);
         if (positions.length) marked.set(stripRussianStress(form).toLowerCase(), positions);
       }
@@ -151,14 +245,16 @@ export function notesParts(story, maxParts = 1, minUnits = MIN_NOTE_PART_UNITS, 
   return parts.length > 1 ? parts.map(part => ({ ...part, text: text.slice(part.start, part.end) })) : [];
 }
 // Merges validated part glossaries in chapter order. Identical notes (same headword and explanation) from
-// two parts become one with both parts' forms; different explanations of one headword stay separate notes.
+// two parts become one with both parts' forms and occurrences; different explanations of one headword stay separate
+// notes, each on its own occurrences.
 export function mergeNoteParts(parts) {
   const merged = [], seen = new Map();
   for (const part of parts) for (const note of part.glossary || []) {
-    const key = `${note.word.trim().toLowerCase()}\u0000${note.meaning.trim().toLowerCase()}`;
+    const key = `${Array.isArray(note.at) ? 'at' : 'forms'}\u0000${note.word.trim().toLowerCase()}\u0000${note.meaning.trim().toLowerCase()}`;
     const existing = seen.get(key);
-    if (!existing) { const copy = { ...note, forms: [...note.forms] }; seen.set(key, copy); merged.push(copy); continue; }
+    if (!existing) { const copy = { ...note, forms: [...note.forms], ...(Array.isArray(note.at) ? { at: [...note.at] } : {}) }; seen.set(key, copy); merged.push(copy); continue; }
     for (const form of note.forms) if (!existing.forms.includes(form) && existing.forms.length < 20) existing.forms.push(form);
+    if (Array.isArray(note.at)) existing.at.push(...note.at);
     if (note.formStress) existing.formStress = { ...note.formStress, ...existing.formStress };
   }
   return merged;
