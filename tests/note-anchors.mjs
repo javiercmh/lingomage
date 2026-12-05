@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { wordTokens, numberedText, validateNotes, validateStory, mergeNoteParts, MAX_NOTE_OCCURRENCES } from '../js/generation/learning-validation.js';
 import { findGlossaryMatches, firstGlossaryMatches, anchoredRanges } from '../js/reader/reader-text.js';
 import { createPipeline } from '../js/generation/generation-pipeline.js';
-import { MAX_NOTE_PARTS } from '../js/generation/learning-validation.js';
+import { MAX_NOTE_PARTS, parseContent } from '../js/generation/learning-validation.js';
 
 const story = 'Jonas saß auf einer Bank. Mira arbeitete bei einer Bank. Sie drehte den Schlüssel um. Später drehte Mira den Schlüssel wieder um.';
 const prose = { title: 'Der Schlüssel', story };
@@ -149,5 +149,18 @@ const shownAt = (glossary, range, text = story) => findGlossaryMatches(text, glo
   for (const range of banks) assert.equal(shownAt(applied.glossary, range, text).length, 1);
 }
 
+{ // Bracket slips in notes replies (seen live, about 1 in 100 requests) are repaired; cut-off replies are not.
+  const missingCloser = '{"glossary":[{"word":"die Bank","meaning":"bench","at":[[5,"Bank"]}]}';
+  assert.deepEqual(parseContent(missingCloser, { repairBrackets: true }).glossary[0].at, [[5, 'Bank']]);
+  const strayCloser = '{"glossary":[{"word":"die Bank","meaning":"bench","context":"auf einer \\"Bank\\" }"}},{"word":"um","meaning":"around"}]}';
+  assert.deepEqual(parseContent(strayCloser, { repairBrackets: true }).glossary.map(note => note.word), ["die Bank", "um"]);
+  const valid = parseContent(missingCloser, { repairBrackets: true });
+  assert.equal(validateNotes(valid, prose, 'de', { anchor: whole }).glossary.length, 1, 'a repaired reply still goes through note validation');
+  for (const broken of ['{"glossary":[{"form":"Bank","meaning":"bench"', '{"glossary":[{"form":"Bank",]}', '{"glossary":[]]]]]}']) {
+    assert.throws(() => parseContent(broken, { repairBrackets: true }), { code: 'invalid_json' });
+  }
+  assert.throws(() => parseContent(missingCloser), { code: 'invalid_json' }, 'other stages keep the strict parser');
+}
+
 console.log('SAFEGUARD LANG-010');
-console.log('PASS note anchors: numbering, homographs, one note per occurrence, repairs, part bounds, Russian stress, saved revalidation and reader display');
+console.log('PASS note anchors: numbering, homographs, one note per occurrence, repairs, part bounds, Russian stress, saved revalidation, reader display and bracket repair');

@@ -201,7 +201,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
     await checkCancelled(op, part);
     let response;
     const stage = notes ? 'notes' : 'readings';
-    try { partPhase='wait'; const raw = await wait(part.request.id); part.request.completedAt = now(); await checkCancelled(op, part); response = parseContent(raw); }
+    try { partPhase='wait'; const raw = await wait(part.request.id); part.request.completedAt = now(); await checkCancelled(op, part); response = parseContent(raw, {repairBrackets:notes}); }
     catch (error) {
       if (op.discardRequested) throw error;
       if (error?.code !== 'generation_cancelled') track(op, part.request, stage, name, canResendBroken(op, name, error) ? 'resent' : 'failed');
@@ -305,7 +305,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           }
           await checkCancelled(op);
           let response;
-          try { mark('wait'); const raw = await wait(op.request.id); op.request.completedAt = now(); await checkCancelled(op); response = stage === 'plan' ? decodePlan(raw,op.language) : parseContent(raw); }
+          try { mark('wait'); const raw = await wait(op.request.id); op.request.completedAt = now(); await checkCancelled(op); response = stage === 'plan' ? decodePlan(raw,op.language) : parseContent(raw, {repairBrackets:stage === 'notes'}); }
           catch (error) {
             if (op.discardRequested) throw error;
             if (error?.code !== 'generation_cancelled') track(op, op.request, stage, stage, canResendBroken(op, stage, error) ? 'resent' : 'failed');

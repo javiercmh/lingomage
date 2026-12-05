@@ -6,10 +6,45 @@ export const MAX_CONTENT_UNITS = 1000000;
 export function validateContentSize(value) {
   if (JSON.stringify(value).length > MAX_CONTENT_UNITS) invalid('The response exceeds the technical size limit of 1000000 UTF-16 units.');
 }
-export function parseContent(raw) {
+// repairBrackets: notes replies only. Models occasionally close a nested array or object with the wrong bracket
+// (`[[393,"Anzeigetafel"]}` or `"…"}},{`) in an otherwise complete reply. Only after JSON.parse fails, the first
+// mismatched closer is fixed by inserting the expected closer or deleting the stray one (at most 3 fixes), and the
+// first text that parses is used. Unclosed brackets at the end (a cut-off reply) are never completed, and the result
+// still goes through the full note validation.
+export function parseContent(raw, { repairBrackets = false } = {}) {
   if (String(raw).length > MAX_CONTENT_UNITS) invalid('The response exceeds the technical size limit of 1000000 UTF-16 units.');
-  try { return JSON.parse(String(raw).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
-  catch { throw Object.assign(new Error('The response was not valid JSON. Explicitly retry or discard this request.'), { code: 'invalid_json' }); }
+  const text = String(raw).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  try { return JSON.parse(text); }
+  catch {
+    const repaired = repairBrackets ? repairedJson(text) : undefined;
+    if (repaired !== undefined) return repaired;
+    throw Object.assign(new Error('The response was not valid JSON. Explicitly retry or discard this request.'), { code: 'invalid_json' });
+  }
+}
+const CLOSERS = { '{': '}', '[': ']' };
+function firstMismatch(text) {
+  const stack = [];
+  for (let i = 0, quoted = false; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === '\\') i++; else if (c === '"') quoted = false; continue; }
+    if (c === '"') quoted = true;
+    else if (c === '{' || c === '[') stack.push(CLOSERS[c]);
+    else if (c === '}' || c === ']') { const expected = stack.pop(); if (c !== expected) return { at: i, expected }; }
+  }
+  return null;
+}
+function repairedJson(text, fixes = 3) {
+  const mismatch = fixes > 0 && firstMismatch(text);
+  if (!mismatch) return undefined;
+  const { at, expected } = mismatch;
+  const candidates = [text.slice(0, at) + text.slice(at + 1)];
+  if (expected) candidates.unshift(text.slice(0, at) + expected + text.slice(at));
+  for (const candidate of candidates) {
+    try { return JSON.parse(candidate); } catch { /* try a further fix */ }
+    const deeper = repairedJson(candidate, fixes - 1);
+    if (deeper !== undefined) return deeper;
+  }
+  return undefined;
 }
 function invalid(message) { throw new Error(`${message} Explicitly retry or discard this request.`); }
 export function boundedText(value, max, field) {
