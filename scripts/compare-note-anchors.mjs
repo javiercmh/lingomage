@@ -26,11 +26,21 @@ const from = option('--from', '') ? path.resolve(option('--from')) : null;
 
 const SHAPE = (at) => `Occurrence anchoring (this replaces the forms field and the JSON shape above): return only JSON {"glossary":[{"word":"canonical target-language headword","meaning":"concise contextual English explanation","at":[${at}]}]}. Each at item is one occurrence in focus.text that this note explains. Everything above about forms applies to the form of each at item; for a split separable or particle verb the form joins its parts with " ... " (German steht ... auf). List every occurrence in focus.text that has this note's contextual meaning, so a repeated word with one meaning needs one note, not one note per occurrence. When the same spelling has a different meaning at another occurrence (a homograph or another sense), write a separate note for that occurrence. Never list one occurrence in two notes. `;
 const IDS = 'focus.numbered is focus.text with a marker [n] before every word. ids are the markers of the words of this occurrence, read from focus.numbered and never counted: one id for a single word, every id of a fixed multi-word expression, and both the verb id and the particle id of a split verb.';
+const COMPACT = 'Each at item is an array: the ids of the occurrence followed by its form as the last element, for example [5,"Bank"] or [12,14,"steht ... auf"]. ';
+const ONECOPY = 'chapter.story has a marker [n] before every word, counting words across the whole chapter; copy forms from it without the markers. When focus is present it has no text: note only words whose markers lie from focus.firstId to focus.lastId (that is the part meant by focus.text above); the rest of chapter.story is context. ids are the markers of the words of this occurrence, read from chapter.story and never counted: one id for a single word, every id of a fixed multi-word expression, and both the verb id and the particle id of a split verb.';
+const SECTIONONLY = 'chapter.story holds only the part of the chapter to note (part focus.part of focus.of when focus is present; there focus.text means chapter.story); the rest of the chapter is not supplied. It has a marker [n] before every word, counting words across the whole chapter, so it may start at any number; copy forms from it without the markers. ids are the markers of the words of this occurrence, read from chapter.story and never counted: one id for a single word, every id of a fixed multi-word expression, and both the verb id and the particle id of a split verb.';
 const VARIANTS = {
   forms: { anchor: null },
   'ids-chapter': { anchor: 'ids', numbering: 'chapter', rule: SHAPE('{"ids":[n],"form":"exact written form"}') + IDS + ' Markers count words across the whole chapter, so a part may start at any number.' },
   'ids-part': { anchor: 'ids', numbering: 'part', rule: SHAPE('{"ids":[n],"form":"exact written form"}') + IDS },
   'ids-repeated': { anchor: 'repeated', numbering: 'repeated', rule: SHAPE('{"form":"exact written form","ids":[n]}') + 'focus.numbered is focus.text with a marker [n] before each word that occurs more than once in focus.text; a word that occurs once has no marker. Whenever the occurrence contains a marked word, give ids: the markers of its marked words, read from focus.numbered and never counted. Omit ids when no word of the occurrence is marked.' },
+  // Savings tested on 2026-12-05: a compact occurrence array, and one numbered copy of the chapter instead of the
+  // plain chapter plus a numbered copy of the part.
+  'ids-compact': { anchor: 'ids', numbering: 'chapter', compact: true, rule: SHAPE('[n,"exact written form"]') + COMPACT + IDS + ' Markers count words across the whole chapter, so a part may start at any number.' },
+  'ids-onecopy': { anchor: 'ids', numbering: 'chapter', onecopy: true, rule: SHAPE('{"ids":[n],"form":"exact written form"}') + ONECOPY },
+  'ids-both': { anchor: 'ids', numbering: 'chapter', compact: true, onecopy: true, rule: SHAPE('[n,"exact written form"]') + COMPACT + ONECOPY },
+  // Only the numbered part, without the rest of the chapter as context (2026-12-05 follow-up).
+  'ids-section': { anchor: 'ids', numbering: 'chapter', compact: true, sectiononly: true, rule: SHAPE('[n,"exact written form"]') + COMPACT + SECTIONONLY },
   quote: { anchor: 'quote', rule: SHAPE('{"form":"exact written form","context":"exact quote"}') + 'context is 3 to 8 consecutive words copied exactly from focus.text that contain this occurrence and occur only once in focus.text, so the app can tell which occurrence you mean. The form must lie inside the context.' }
 };
 
@@ -129,6 +139,7 @@ function formRanges(story, form, from, to) {
 // Turns one at item into chapter spans, or a failure reason.
 function resolveAt(item, ctx) {
   const { story, part, tokens, layout, anchor, numbering } = ctx;
+  if (Array.isArray(item)) item = { ids: item.slice(0, -1), form: item.at(-1) };
   if (!item || typeof item.form !== 'string' || !item.form.trim()) return { fail: 'noForm' };
   const tokenFor = id => { const token = numbering === 'chapter' ? tokens[id - 1] : tokens[layout.first - 1 + id - 1]; return token && token.start >= part.start && token.end <= part.end ? token : null; };
   const ids = Array.isArray(item.ids) ? item.ids.map(Number) : [];
@@ -254,8 +265,17 @@ for (const spec of specs) {
     const variant = VARIANTS[variantId];
     parts.forEach((part, index) => {
       let focus = part.single ? null : { part: index + 1, of: parts.length, text: part.text };
-      if (variant.anchor) focus = { part: index + 1, of: parts.length, text: part.text, numbered: variant.anchor === 'quote' ? undefined : numbered(spec.input.chapter.story, part, tokens, variant.numbering).text };
-      const input = { ...spec.input, kind: 'notes', ...(focus ? { focus } : {}) };
+      let chapter = spec.input.chapter;
+      if (variant.sectiononly) {
+        chapter = { title: chapter.title, story: numbered(spec.input.chapter.story, part, tokens, 'chapter').text };
+        focus = part.single ? null : { part: index + 1, of: parts.length };
+      } else if (variant.onecopy) {
+        const whole = numbered(spec.input.chapter.story, { start: 0, end: spec.input.chapter.story.length }, tokens, 'chapter');
+        const inside = tokens.filter(token => token.start >= part.start && token.end <= part.end);
+        chapter = { title: chapter.title, story: whole.text };
+        focus = part.single ? null : { part: index + 1, of: parts.length, firstId: inside[0].id, lastId: inside.at(-1).id };
+      } else if (variant.anchor) focus = { part: index + 1, of: parts.length, text: part.text, numbered: variant.anchor === 'quote' ? undefined : numbered(spec.input.chapter.story, part, tokens, variant.numbering).text };
+      const input = { ...spec.input, kind: 'notes', chapter, ...(focus ? { focus } : {}) };
       jobs.push({ spec, variantId, index, run: endpoint => from ? JSON.parse(fs.readFileSync(path.join(from, spec.id, `${variantId}-${index + 1}.json`), 'utf8')) : request(endpoint, path.join(output, spec.id, `${variantId}-${index + 1}.json`), { model, reasoningEffort: effort, instructions: variant.anchor ? `${NOTES_INSTRUCTIONS}\n\n${variant.rule}` : NOTES_INSTRUCTIONS, input: JSON.stringify(input) }) });
     });
   }
