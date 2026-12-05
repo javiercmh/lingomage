@@ -26,9 +26,9 @@ Product assumptions:
 ## Implementation
 
 - `js/generation/vocab-warmup.js` (cards, visibility, furigana segments, flip-card view); painted with the stage checklist by `js/generation/generation-status-ui.js`, so the Create card and the chapter status card share it. Rules in [`DESIGN.md`](../../DESIGN.md#generation-status-and-recovery).
-- The plan prompt (`PLAN_INSTRUCTIONS` in `js/generation/prompts.js`) says the learner sees the plan as a warm-up, asks for short glosses, and asks for a whole-headword hiragana `reading` for Japanese headwords with kanji (prompt 2026-12-05.1). `decodePlan` in `js/generation/story-generation.js` keeps a reading only for Japanese headwords containing kanji when it is kana-only; furigana placement reuses the reader's alignment (`japaneseSegments`), so okurigana stays unannotated.
+- The plan prompt (`PLAN_INSTRUCTIONS` in `js/generation/prompts.js`) asks for short glosses and one-sentence explanations (since prompt 2026-12-05.2 without telling the model about the warm-up: it needs the format, not the reason), and asks for a whole-headword hiragana `reading` for Japanese headwords with kanji (prompt 2026-12-05.1). `decodePlan` in `js/generation/story-generation.js` keeps a reading only for Japanese headwords containing kanji when it is kana-only; furigana placement reuses the reader's alignment (`japaneseSegments`), so okurigana stays unannotated.
 - No new request or stage; lookups go to `data/learning-signals.json` through the existing tracker (`signals.record`, kind `note`). Saved versions keep the plan as before, now possibly with readings.
-- The plan still asks for grammar focuses, which guide the writer; the plan prompt's warm-up sentence still mentions grammar and is left unchanged to avoid a prompt version change for wording alone.
+- The plan still asks for grammar focuses, which guide the writer.
 - Tests: `tests/vocab-warmup.mjs`.
 
 ## Alternatives and revisit conditions
@@ -44,3 +44,4 @@ Revisit if learners find the warm-up distracting or misleading (for example, pla
 - 2026-12-05: revealing is optional; swipe, arrow keys and chevron buttons move between cards, and the controls use the app's chevron and speaker icons, at the learner's request; behavior otherwise unchanged.
 - 2026-12-05: at the learner's request, a chapter that becomes readable after its warm-up was shown is offered with a lasting toast instead of opening on its own (new stories and continued chapters; Rewrite unchanged); the checklist collapses to an expandable line while the warm-up shows; the cards show a stack edge and dots without a visible count; the reveal prompt shows until the first reveal.
 - 2026-12-05: grammar focuses removed from the warm-up; reveals and listens now count in the lookup history (PED-005), once per card and run, a reveal weighted like a word note; at the learner's request.
+- 2026-12-05: the plan prompt no longer mentions the warm-up; it asks for the same short glosses and one-sentence explanations directly (prompt 2026-12-05.2), at the learner's request.

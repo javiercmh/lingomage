@@ -149,7 +149,8 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.deepEqual(decoded.vocabulary, [{ word: '友達', meaning: 'friend', reading: 'ともだち' }, { word: 'パン', meaning: 'bread' }, { word: '会う', meaning: 'to meet' }, { word: '朝', meaning: 'morning' }]);
   assert.deepEqual(decodePlan(JSON.stringify({ vocabulary: [{ word: 'Markt', meaning: 'market', reading: 'まると' }], grammar: [], guidance: '' }), 'de').vocabulary, [{ word: 'Markt', meaning: 'market' }]);
   // Prompt contract: the plan asks for whole-headword hiragana readings for Japanese only, and short glosses.
-  for (const phrase of ['For Japanese only, give every headword that contains kanji a reading field', 'hiragana reading of the whole headword', 'omit reading for kana-only headwords and for other languages', 'warm-up while the story is written']) assert.ok(PLAN_INSTRUCTIONS.includes(phrase), phrase);
+  for (const phrase of ['For Japanese only, give every headword that contains kanji a reading field', 'hiragana reading of the whole headword', 'omit reading for kana-only headwords and for other languages', 'short contextual English gloss']) assert.ok(PLAN_INSTRUCTIONS.includes(phrase), phrase);
+  assert.ok(!/warm-up/i.test(PLAN_INSTRUCTIONS), 'the model is asked for the format only; it is not told about the warm-up (prompt 2026-12-05.2)');
 }
 
 // 7. While the warm-up shows, the checklist collapses to one line that expands it; without a plan it stays full.

@@ -142,8 +142,13 @@ function resolveAt(item, ctx) {
       return squash(spans.map(span => story.slice(span.start, span.end)).join('')) === squash(item.form) ? spans : null;
     };
     const spans = check(0); if (spans) return { spans };
-    if (ids.some(id => !tokenFor(id))) return { fail: 'badId' };
-    return { fail: [-2, -1, 1, 2].some(shift => check(shift)) ? 'offByOne' : 'mismatch' };
+    const reason = ids.some(id => !tokenFor(id)) ? 'badId' : [-2, -1, 1, 2].some(shift => check(shift)) ? 'offByOne' : 'mismatch';
+    // Repair: the form's own occurrence nearest to the listed ids, inside this part (split verbs listed with the
+    // words between them, word-splitting differences in Japanese, a slipped id).
+    const near = ids.map(tokenFor).filter(Boolean), centre = near.length ? near.reduce((s, t) => s + t.start, 0) / near.length : null;
+    const ranges = formRanges(story, item.form, part.start, part.end);
+    if (centre === null || ranges.some(list => !list.length)) return { fail: reason };
+    return { spans: ranges.map(list => list.reduce((best, range) => Math.abs(range.start - centre) < Math.abs(best.start - centre) ? range : best)), repaired: reason };
   }
   if (anchor === 'repeated') {
     const ranges = formRanges(story, item.form, part.start, part.end);
@@ -192,7 +197,7 @@ function evaluate(spec, variantId, records, parts, tokens) {
     // The reader attaches a spelling-based note to every occurrence of each of its forms.
     assigned = glossary.map(note => ({ word: note.word, meaning: note.meaning, spans: note.forms.flatMap(form => glossaryRanges(story, form)) }));
   } else {
-    const failures = {}; let items = 0, anchored = 0, ambiguous = 0, dropped = 0;
+    const failures = {}, repaired = {}; let items = 0, anchored = 0, ambiguous = 0, dropped = 0;
     const claimed = [];
     records.forEach((record, index) => {
       if (record.error) return;
@@ -206,14 +211,14 @@ function evaluate(spec, variantId, records, parts, tokens) {
           items++;
           const outcome = resolveAt(item, { story, part, tokens, layout, anchor: variant.anchor, numbering: variant.numbering });
           if (outcome.fail) { failures[outcome.fail] = (failures[outcome.fail] || 0) + 1; continue; }
-          anchored++; if (outcome.ambiguous) ambiguous++;
+          anchored++; if (outcome.ambiguous) ambiguous++; if (outcome.repaired) repaired[outcome.repaired] = (repaired[outcome.repaired] || 0) + 1;
           // One occurrence, one note: the first note in chapter order keeps an occurrence.
           for (const span of outcome.spans) { if (claimed.some(other => overlaps(other, span))) { dropped++; continue; } claimed.push(span); spans.push(span); }
         }
         if (spans.length) assigned.push({ word: fold(note.word), meaning: note.meaning, spans });
       }
     });
-    Object.assign(result, { atItems: items, anchored, anchorRate: items ? +(anchored / items).toFixed(3) : 0, failures, ambiguousForms: ambiguous, claimsDropped: dropped });
+    Object.assign(result, { atItems: items, anchored, repaired, anchorRate: items ? +(anchored / items).toFixed(3) : 0, failures, ambiguousForms: ambiguous, claimsDropped: dropped });
   }
   result.complete = !result.errors.length;
   result.notes = assigned.length;
