@@ -13,7 +13,7 @@ Product assumptions:
 
 - Thinking about a few of the story's words before reading is a pleasant, low-pressure way to wait. It is offered, not required: the learner can ignore it, switch apps or keep reading.
 - Nothing is scored, recorded or saved. Revealing a meaning is not a test result, and the app never labels a word as known or unknown (`DESIGN.md` principle "Never label learning state"). The warm-up writes nothing to `data/learning-signals.json` or `data/usage.json`.
-- The plan's words are candidates the writer may omit ([PED-004](PED-004-level-guided-generation.md): coverage is not required), so the card says some may not appear. It never says the learner will learn them.
+- The plan's words are candidates the writer may omit ([PED-004](PED-004-level-guided-generation.md): coverage is not required). By the learner's choice the card carries no caveat line, so it must never imply the words will appear or that the learner will learn them; the heading only calls them this story's words.
 - Japanese plan headwords get a kana reading so that kanji are readable at every level, as in the reader. The reading is display support only: one that is missing or unusable is dropped and the headword is shown without furigana; it never fails the plan.
 
 ## Evidence and limits
@@ -38,3 +38,4 @@ Revisit if learners find the warm-up distracting or misleading (for example, pla
 ## Decision history
 
 - 2026-12-05: flip-card warm-up from the language plan, with Japanese plan readings (prompt 2026-12-05.1).
+- 2026-12-05: removed the helper line ("chosen for this story; some may not appear" and "nothing is scored or saved") at the learner's request; behavior unchanged.

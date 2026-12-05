@@ -42,8 +42,6 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     const title = document.createElement('h3'); title.textContent = 'Warm up with this story’s words';
     const count = document.createElement('span'); count.className = 'warmup-count';
     head.append(title, count);
-    const note = document.createElement('p'); note.className = 'helper warmup-note';
-    note.textContent = 'Chosen for this story; some may not appear.';
     const card = document.createElement('button'); card.type = 'button'; card.className = 'warmup-card';
     const kind = document.createElement('span'); kind.className = 'warmup-kind';
     const front = document.createElement('span'); front.className = 'warmup-front';
@@ -55,7 +53,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'small-btn warmup-listen'; listen.textContent = '🔊';
     const next = document.createElement('button'); next.type = 'button'; next.className = 'small-btn small-btn-strong warmup-next';
     nav.append(previous, dots, listen, next);
-    root.append(head, note, card, nav);
+    root.append(head, card, nav);
     Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '' }, parts: { count, card, kind, front, back, previous, dots, listen, next } });
     const advance = () => {
       const view = root.warmup;
