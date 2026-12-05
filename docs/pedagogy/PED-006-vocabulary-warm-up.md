@@ -38,4 +38,4 @@ Revisit if learners find the warm-up distracting or misleading (for example, pla
 ## Decision history
 
 - 2026-12-05: flip-card warm-up from the language plan, with Japanese plan readings (prompt 2026-12-05.1).
-- 2026-12-05: removed the helper line ("chosen for this story; some may not appear" and "nothing is scored or saved") at the learner's request; behavior unchanged.
+- 2026-12-05: removed the card's helper line (the caveat that words may not appear and that nothing is saved) and shortened the reveal prompt, at the learner's request; behavior unchanged.
