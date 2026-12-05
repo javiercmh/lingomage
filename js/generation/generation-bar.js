@@ -4,7 +4,7 @@
 // The code is the former app.js section, moved verbatim; app.js calls createGenerationBar where it used to be.
 
 export function createGenerationBar({
-  $, activeChapter, activeVersion, maybeStartBackgroundContext, notesProgressMessage, openReader,
+  $, activeChapter, activeVersion, clearReadyToast = () => {}, maybeStartBackgroundContext, notesProgressMessage, openReader,
   persistReaderPosition, persistReaderStory, readerPanel, readerStory, releaseInvalidReaderResponse,
   rememberReaderPosition, revealRecovery, runtime, savePendingReaderResult, selectedPath, setView, state, toast,
   updateReader
@@ -132,6 +132,7 @@ export function createGenerationBar({
     const bar = $('reader-generation-bar'), appBar = $('generation-status-bar');
     if (!bar || !appBar) return;
     if (runtime.readerGeneration?.phase === 'ready' && !runtime.readerGeneration.helpId && isViewingChapter(runtime.readerGeneration)) {
+      clearReadyToast(runtime.readerGeneration.storyId);
       runtime.readerGeneration = null;
     } else if (runtime.readerGeneration?.phase === 'working' && runtime.readerGeneration.readyTarget && isViewingChapter(runtime.readerGeneration.readyTarget)) {
       delete runtime.readerGeneration.readyTarget;
@@ -139,6 +140,7 @@ export function createGenerationBar({
       if (op?.earlyApplied) runtime.readerGeneration.message = typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : 'Adding notes…';
       if (state.activeChapterRequest?.storyId === state.readerId) state.activeChapterRequest.opened = true;
       $('reader-chapter-status').hidden = true;
+      clearReadyToast(runtime.readerGeneration.storyId);
     }
     const status = runtime.readerGeneration;
     const view = recoveryCardInView(status) || workingCardInView(status) ? null : generationView(status);
@@ -224,6 +226,7 @@ export function createGenerationBar({
         status.message = op?.earlyApplied && typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : 'Adding notes…';
         if (state.activeChapterRequest?.storyId === status.storyId) state.activeChapterRequest.opened = true;
         $('reader-chapter-status').hidden = true;
+        clearReadyToast(status.storyId);
         renderReaderGeneration();
       }
       focusTarget.scrollIntoView?.({ block: 'start', behavior: 'smooth' });

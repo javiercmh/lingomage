@@ -22,8 +22,9 @@ export function warmupCards(plan) {
 
 // Shown from the saved plan until the chapter can be read (an early-opened chapter or the final result), and
 // never for a run being cancelled. Examples and notes rebuilds have no plan.
-export function warmupVisible(op) {
-  return Boolean(op && KINDS.has(op.kind) && !op.earlyApplied && !op.discardRequested
+// A held run (its chapter became readable while the warm-up was on screen) keeps the warm-up until the learner opens it.
+export function warmupVisible(op, held = false) {
+  return Boolean(op && KINDS.has(op.kind) && (!op.earlyApplied || held) && !op.discardRequested
     && !['ready', 'applied'].includes(op.stage) && warmupCards(op.plan).length);
 }
 
@@ -35,12 +36,17 @@ export function headwordSegments(word, reading, language) {
 }
 
 export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
+  // The reveal hint is shown until the learner has revealed one card in this session (learner decision, 2026-12-05).
+  let revealedOnce = false;
+  // Runs whose warm-up was on screen, and runs held open after their chapter became readable (storyId by op id).
+  // In memory only: a reload shows the reader as before.
+  const shown = new Set(), held = new Map();
   function createView() {
     const root = document.createElement('section'); root.className = 'vocab-warmup'; root.hidden = true;
     root.setAttribute('aria-label', 'Vocabulary warm-up');
     const head = document.createElement('div'); head.className = 'warmup-head';
     const title = document.createElement('h3'); title.textContent = 'Warm up with this story’s words';
-    const count = document.createElement('span'); count.className = 'warmup-count';
+    const count = document.createElement('span'); count.className = 'warmup-count sr-only'; // the dots show position visually
     head.append(title, count);
     const card = document.createElement('button'); card.type = 'button'; card.className = 'warmup-card';
     const kind = document.createElement('span'); kind.className = 'warmup-kind';
@@ -66,7 +72,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
       view.index = index % view.cards.length; view.revealed = false; render(root);
       return true;
     };
-    const flip = () => { root.warmup.revealed = !root.warmup.revealed; render(root); };
+    const flip = () => { root.warmup.revealed = !root.warmup.revealed; if (root.warmup.revealed) revealedOnce = true; render(root); };
     let suppressClick = false;
     card.addEventListener('click', () => { if (suppressClick) { suppressClick = false; return; } flip(); });
     next.addEventListener('click', () => step(1));
@@ -118,9 +124,10 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
   // Called on every progress repaint; it rebuilds only when the run, the card, the reveal or furigana changes.
   function paint(root, op) {
     if (!root?.warmup) return;
-    const visible = warmupVisible(op);
+    const visible = warmupVisible(op, held.has(op?.id));
     root.hidden = !visible;
     if (!visible) return;
+    shown.add(op.id);
     const view = root.warmup;
     if (view.opId !== op.id) Object.assign(view, { opId: op.id, cards: warmupCards(op.plan), index: 0, revealed: false, language: op.language || '' });
     render(root);
@@ -130,7 +137,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     const view = root.warmup, { count, card, kind, front, back, previous, dots, listen, next } = root.parts;
     const item = view.cards[view.index];
     if (!item) return;
-    const signature = JSON.stringify([view.opId, view.index, view.revealed, state.furigana !== false, speech.available]);
+    const signature = JSON.stringify([view.opId, view.index, view.revealed, revealedOnce, state.furigana !== false, speech.available]);
     if (root.dataset.signature === signature) return;
     root.dataset.signature = signature;
     const label = item.kind === 'grammar' ? 'Grammar' : '';
@@ -145,7 +152,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     front.classList.toggle('hide-furigana', state.furigana === false);
     front.classList.toggle('warmup-front-grammar', item.kind === 'grammar');
     front.lang = item.kind === 'word' ? (SPEECH_LANGUAGES[view.language] || '') : '';
-    back.textContent = view.revealed ? item.back : (item.kind === 'grammar' ? 'Tap to reveal explanation' : 'Tap to reveal meaning');
+    back.textContent = view.revealed ? item.back : revealedOnce ? '' : (item.kind === 'grammar' ? 'Tap to reveal explanation' : 'Tap to reveal meaning');
     back.classList.toggle('warmup-hint', !view.revealed);
     card.dataset.revealed = String(view.revealed);
     card.setAttribute('aria-label', view.revealed ? `${item.front}: ${item.back}` : `${item.front}. Show the meaning`);
@@ -157,5 +164,10 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     listen.setAttribute('aria-label', `Listen to ${item.front}`); listen.title = 'Listen';
   }
 
-  return { createView, paint };
+  // The chapter became readable: while the learner was warming up, the app offers it instead of opening it (learner
+  // decision, 2026-12-05) and the warm-up stays until the learner opens the story.
+  const wasShown = opId => shown.has(opId);
+  const hold = (opId, storyId) => { held.set(opId, storyId); };
+  const release = storyId => { for (const [opId, id] of held) if (storyId === undefined || id === storyId) held.delete(opId); };
+  return { createView, paint, wasShown, hold, release };
 }

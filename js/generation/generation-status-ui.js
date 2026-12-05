@@ -20,12 +20,27 @@ export function createGenerationStatusUi({
     const root = document.createElement('div'); root.className = 'gen-progress'; root.hidden = true;
     const bar = document.createElement('div'); bar.className = 'gen-bar'; bar.setAttribute('aria-hidden', 'true');
     const list = document.createElement('ol'); list.className = 'gen-steps';
+    // While the warm-up shows, the checklist collapses to one line that expands it (learner decision, 2026-12-05),
+    // so the cards sit near the top of the waiting card on a phone.
+    const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'gen-steps-toggle'; toggle.hidden = true; toggle.setAttribute('aria-expanded', 'false');
+    const toggleText = document.createElement('span');
+    const chevron = document.createElement('span'); chevron.className = 'gen-steps-chevron'; chevron.setAttribute('aria-hidden', 'true');
+    chevron.innerHTML = '<svg class="reader-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>'; toggle.append(toggleText, chevron);
+    toggle.addEventListener('click', () => { root.stepsExpanded = !root.stepsExpanded; paintCompact(root); });
     const status = document.createElement('p'); status.className = 'sr-only'; status.setAttribute('role', 'status');
     // Time left and the waiting note are not live regions: they change too often to announce.
     const eta = document.createElement('p'); eta.className = 'gen-eta'; eta.hidden = true;
     // The vocabulary warm-up (js/generation/vocab-warmup.js) shows only for runs with a saved language plan.
     root.warmupView = vocabWarmup.createView();
-    root.append(bar, list, status, eta, createWaitNote(), root.warmupView); return root;
+    Object.assign(root, { stepsToggle: toggle, stepsToggleText: toggleText, stepsList: list, stepsExpanded: false });
+    root.append(bar, toggle, list, status, eta, root.warmupView, createWaitNote()); return root;
+  }
+  function paintCompact(root) {
+    const compact = !root.warmupView.hidden, { stepsToggle: toggle, stepsList: list } = root;
+    toggle.hidden = !compact;
+    list.hidden = compact && !root.stepsExpanded;
+    toggle.setAttribute('aria-expanded', String(!list.hidden));
+    toggle.classList.toggle('expanded', !list.hidden);
   }
   // A chapter card painted before its operation exists keeps the clock id it started with, so the story-context
   // step keeps its time once the real operation takes over.
@@ -56,8 +71,11 @@ export function createGenerationStatusUi({
         item.append(mark, label, hint, time); list.append(item);
       }
       root.querySelector('[role="status"]').textContent = summary.text;
+      root.stepsToggleText.textContent = summary.text;
     }
+    if (root.warmupFor !== op.id) { root.warmupFor = op.id; root.stepsExpanded = false; }
     vocabWarmup.paint(root.warmupView, generationLive() ? op : null);
+    paintCompact(root);
     tickProgress();
     if (!stepTimer) stepTimer = setInterval(tickProgress, 1000);
   }

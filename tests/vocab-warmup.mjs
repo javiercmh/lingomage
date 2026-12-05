@@ -63,12 +63,12 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.equal(back.textContent, 'to buy');
   await card.dispatch('click'); // tapping a revealed card hides it again and stays on the card
   assert.equal(count.textContent, '1 of 4');
-  assert.match(back.textContent, /^Tap to reveal meaning$/);
+  assert.equal(back.textContent, '', 'the reveal hint shows only until the first reveal');
   await next.dispatch('click'); // moving on does not require revealing
   assert.equal(count.textContent, '2 of 4');
   assert.equal(text(front), '友達(ともだち)');
   await card.dispatch('click'); await next.dispatch('click'); await previous.dispatch('click');
-  assert.match(back.textContent, /^Tap to reveal meaning$/, 'cards are hidden again when revisited');
+  assert.equal(back.textContent, '', 'cards are hidden again when revisited');
   await previous.dispatch('click');
   assert.equal(count.textContent, '1 of 4');
   // A repaint of the same run keeps the learner's place.
@@ -83,7 +83,7 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   await swipe(-80);
   assert.equal(count.textContent, '2 of 4');
   await card.dispatch('click'); // the click that follows a swipe is swallowed
-  assert.match(back.textContent, /^Tap to reveal meaning$/);
+  assert.equal(back.textContent, '');
   await swipe(90);
   assert.equal(count.textContent, '1 of 4');
   await swipe(90); // no card before the first
@@ -94,7 +94,7 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   // Arrow keys page through the cards.
   await root.dispatch('keydown', { key: 'ArrowRight' }); await root.dispatch('keydown', { key: 'ArrowRight' }); await root.dispatch('keydown', { key: 'ArrowRight' });
   assert.equal(count.textContent, '4 of 4');
-  assert.match(back.textContent, /^Tap to reveal explanation$/);
+  assert.equal(back.textContent, '');
   assert.equal(next.getAttribute('aria-label'), 'Back to the first card');
   await card.dispatch('click');
   assert.equal(back.textContent, 'You meet someone with に.');
@@ -112,6 +112,15 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   state.furigana = false;
   warmup.paint(root, op({ id: 'op-3' }));
   assert.equal(front.classList.contains('hide-furigana'), true);
+}
+
+// 4b. Before any reveal, grammar cards prompt for the explanation.
+{
+  const warmup = createVocabWarmup(deps({ SPEECH_LANGUAGES, state: { furigana: true } }));
+  const root = warmup.createView(), { back, next } = root.parts;
+  warmup.paint(root, op());
+  for (let i = 0; i < 3; i++) await next.dispatch('click');
+  assert.match(back.textContent, /^Tap to reveal explanation$/);
 }
 
 // 5. Listening speaks the headword in the story language; failures are reported, grammar cards cannot be spoken.
@@ -150,6 +159,29 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.deepEqual(decodePlan(JSON.stringify({ vocabulary: [{ word: 'Markt', meaning: 'market', reading: 'まると' }], grammar: [], guidance: '' }), 'de').vocabulary, [{ word: 'Markt', meaning: 'market' }]);
   // Prompt contract: the plan asks for whole-headword hiragana readings for Japanese only, and short glosses.
   for (const phrase of ['For Japanese only, give every headword that contains kanji a reading field', 'hiragana reading of the whole headword', 'omit reading for kana-only headwords and for other languages', 'warm-up while the story is written']) assert.ok(PLAN_INSTRUCTIONS.includes(phrase), phrase);
+}
+
+// 7. While the warm-up shows, the checklist collapses to one line that expands it; without a plan it stays full.
+{
+  const createGenerationStatusUi = await loadFactory('js/generation/generation-status-ui.js', 'createGenerationStatusUi');
+  const vocabWarmup = createVocabWarmup(deps({ SPEECH_LANGUAGES, state: { furigana: true } }));
+  const ui = createGenerationStatusUi(deps({ generationLive: () => true, state: { stories: [], notifyWhenReady: false }, vocabWarmup }));
+  const root = ui.createProgressView();
+  ui.paintProgress(root, op({ stage: 'plan', plan: undefined }));
+  assert.equal(root.stepsToggle.hidden, true);
+  assert.equal(root.stepsList.hidden, false);
+  ui.paintProgress(root, op());
+  assert.equal(root.stepsToggle.hidden, false);
+  assert.equal(root.stepsList.hidden, true);
+  assert.equal(root.stepsToggle.getAttribute('aria-expanded'), 'false');
+  assert.ok(root.stepsToggleText.textContent.length > 0, 'the line names the current step');
+  await root.stepsToggle.dispatch('click');
+  assert.equal(root.stepsList.hidden, false);
+  assert.equal(root.stepsToggle.getAttribute('aria-expanded'), 'true');
+  ui.paintProgress(root, op({ stage: 'enrich' }));
+  assert.equal(root.stepsList.hidden, false, 'an expanded checklist stays open for the run');
+  ui.paintProgress(root, op({ id: 'op-9' }));
+  assert.equal(root.stepsList.hidden, true, 'a new run starts collapsed');
 }
 
 console.log('vocab-warmup: ok');
