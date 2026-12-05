@@ -58,3 +58,4 @@ Level choices confuse learners, generated prose is consistently unsuitable for t
 - 2026-11-08: lookup signals confirmed not to affect the level.
 - 2026-11-17: added scene-specific vocabulary and accessible contextual clues to planning and writing (prompt 2026-11-17.1).
 - 2026-11-26: Scene and Chapter get structural definitions plus soft length ranges by level band (prompt 2026-11-26.5), after chapters came out only 1.1–1.7× a scene with the old one-sentence descriptions, ~1.6× with structure alone and ~2.7× with structure plus ranges ([results](../evaluation/generation-tests/results.md#scope-length-comparison-2026-11-26)). LANG-001 stays retired: nothing validates length.
+- 2026-12-05: the plan is also shown as a waiting warm-up ([PED-006](PED-006-vocabulary-warm-up.md)); plan glosses kept short and Japanese headwords with kanji get a hiragana reading (prompt 2026-12-05.1).

@@ -9,6 +9,7 @@ Read before changing levels, prompts, reading support or learner tracking. Decis
 | [PED-003](PED-003-story-memory-and-paths.md) | Bounded narrative memory and alternate story paths | Implemented; fidelity unvalidated | Product assumption |
 | [PED-004](PED-004-level-guided-generation.md) | Standardized reading targets, narrative scope, language planning | Implemented; level control unvalidated | [Level-guided generation](../research/level-guided-generation.md), [level descriptors](../research/level-descriptors.md) |
 | [PED-005](PED-005-consultation-signals.md) | Lookup history, probable-reading exposure, recency/repetition ranking; LLM analysis proposed | Level 1 implemented; ranking unvalidated | [Consultation signals](../research/consultation-signals.md) |
+| [PED-006](PED-006-vocabulary-warm-up.md) | Flip-card warm-up from the language plan while a chapter is written | Implemented; no learning benefit claimed | [Measuring learning](../research/measuring-learning.md) (pretesting); pre-reading evidence not reviewed |
 
 Not pedagogical decisions (no record needed): Library ordering and dates, and other navigation conventions in `DESIGN.md`.
 

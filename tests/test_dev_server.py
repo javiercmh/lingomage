@@ -206,6 +206,9 @@ class DevelopmentServerTests(unittest.TestCase):
             plan = json.loads(self.ai(self.mock_server, 'result', requestId=request_id)[1])
             self.assertLessEqual(len(plan['vocabulary']), 5)
             self.assertLessEqual(len(plan['grammar']), 2)
+            self.assertGreater(len(plan['vocabulary']), 1, 'the warm-up needs several cards')
+            readings = [item.get('reading') for item in plan['vocabulary']]
+            self.assertEqual(any(readings), language == 'ja')
             self.ai(self.mock_server, 'acknowledge', requestId=request_id)
             outputs = [json.loads(Handler.mock_story(json.dumps({'languageCode': language, 'scope': scope}))) for scope in ('scene', 'chapter')]
             self.assertLess(len(outputs[0]['story']), len(outputs[1]['story']))

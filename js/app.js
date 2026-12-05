@@ -13,6 +13,7 @@ import { createShareDialog } from './screens/share-dialog.js';
 import { createReaderPlayerUi } from './reader/reader-player-ui.js';
 import { createLibraryView } from './screens/library-view.js';
 import { createGenerationStatusUi } from './generation/generation-status-ui.js';
+import { createVocabWarmup } from './generation/vocab-warmup.js';
 import { createCreateFlow } from './screens/create-flow.js';
 import { createReaderView } from './reader/reader-view.js';
 import { createGenerationBar } from './generation/generation-bar.js';
@@ -252,11 +253,12 @@ const {
 } = createStatsView({
   $, LANGUAGES, SPEECH_LANGUAGES, signals, state, toast, usage
 });
+const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, state, toast });
 const {
   createProgressView, estimateFor, notifyResult, notifyStopped, operationPlan, paintNotificationControls,
   paintProgress, setReadyNotifications
 } = createGenerationStatusUi({
-  $, generationLive: (...args) => generationLive(...args), state, trySaveSettings
+  $, generationLive: (...args) => generationLive(...args), state, trySaveSettings, vocabWarmup
 });
 const {
   enabledLanguages, renderTargetLanguageSettings, syncLanguageSettings

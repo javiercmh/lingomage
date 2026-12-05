@@ -500,9 +500,16 @@ class Handler(SimpleHTTPRequestHandler):
                 response_text = json.dumps({'arcs': arcs})
             elif request_data.get('kind') == 'language-plan':
                 code = request_data.get('languageCode', 'de')
-                words = {'de': ('Markt', 'market'), 'ja': ('公園', 'park'), 'ru': ('рынок', 'market'), 'es-CL': ('feria', 'market')}
-                word, meaning = words.get(code, words['de'])
-                response_text = json.dumps({'vocabulary': [{'word': word, 'meaning': meaning}], 'grammar': [], 'guidance': 'Offline fixture: clear references and contextual support.'}, ensure_ascii=False)
+                # Three words and one grammar focus, so the waiting card's vocabulary warm-up has cards to show.
+                plans = {
+                    'de': ([('Markt', 'market'), ('kaufen', 'to buy'), ('frisch', 'fresh')], ('zum Markt', 'zu + dem: going to a place.')),
+                    'ja': ([('公園', 'park', 'こうえん'), ('買う', 'to buy', 'かう'), ('パン', 'bread')], ('〜に行く', 'に marks where someone goes.')),
+                    'ru': ([('рынок', 'market'), ('купить', 'to buy'), ('свежий', 'fresh')], ('на рынок', 'на + accusative: going to a place.')),
+                    'es-CL': ([('feria', 'market'), ('comprar', 'to buy'), ('fresco', 'fresh')], ('ir a la feria', 'ir a + place: going somewhere.')),
+                }
+                words, (focus, explanation) = plans.get(code, plans['de'])
+                vocabulary = [{'word': item[0], 'meaning': item[1], **({'reading': item[2]} if len(item) > 2 else {})} for item in words]
+                response_text = json.dumps({'vocabulary': vocabulary, 'grammar': [{'focus': focus, 'explanation': explanation}], 'guidance': 'Offline fixture: clear references and contextual support.'}, ensure_ascii=False)
             elif request_data.get('kind') == 'readings':
                 response_text = self.mock_readings(request_data)
             elif request_data.get('kind') == 'notes':

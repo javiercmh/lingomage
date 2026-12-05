@@ -8,7 +8,7 @@ import { hasNotificationPermission, requestNotificationPermission, notify } from
 import { continueChapterNumber } from '../core/story-model.js';
 
 export function createGenerationStatusUi({
-  $, generationLive, state, trySaveSettings
+  $, generationLive, state, trySaveSettings, vocabWarmup
 }) {
   // Field locks that follow generation state; also reapplied after controls that share them are rebuilt.
   // Stage checklist and segmented bar for the waiting screens. Timing is in memory only: it describes this
@@ -23,7 +23,9 @@ export function createGenerationStatusUi({
     const status = document.createElement('p'); status.className = 'sr-only'; status.setAttribute('role', 'status');
     // Time left and the waiting note are not live regions: they change too often to announce.
     const eta = document.createElement('p'); eta.className = 'gen-eta'; eta.hidden = true;
-    root.append(bar, list, status, eta, createWaitNote()); return root;
+    // The vocabulary warm-up (js/generation/vocab-warmup.js) shows only for runs with a saved language plan.
+    root.warmupView = vocabWarmup.createView();
+    root.append(bar, list, status, eta, createWaitNote(), root.warmupView); return root;
   }
   // A chapter card painted before its operation exists keeps the clock id it started with, so the story-context
   // step keeps its time once the real operation takes over.
@@ -55,6 +57,7 @@ export function createGenerationStatusUi({
       }
       root.querySelector('[role="status"]').textContent = summary.text;
     }
+    vocabWarmup.paint(root.warmupView, generationLive() ? op : null);
     tickProgress();
     if (!stepTimer) stepTimer = setInterval(tickProgress, 1000);
   }
