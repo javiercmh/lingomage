@@ -12,7 +12,7 @@ Learners need practice and level suggestions that reflect what *they* found hard
 The app now keeps a local **lookup history** and a **probable-reading record** for each language in `data/learning-signals.json`.
 
 **What is recorded:**
-- Each word note opened, Listen on a note, saved explanation, saved follow-up, generated example set, and opened device translation. Each word or passage is one item, keyed by its text (NFC, collapsed spaces, case-insensitive), with up to three recent context sentences. Glossary meanings are written per chapter, so they are not part of the identity; a selection of a noted word merges with the note.
+- Each word note opened, Listen on a note, revealed or listened-to vocabulary warm-up card ([PED-006](PED-006-vocabulary-warm-up.md); once per card and generation run, recorded as a note without a context sentence), saved explanation, saved follow-up, generated example set, and opened device translation. Each word or passage is one item, keyed by its text (NFC, collapsed spaces, case-insensitive), with up to three recent context sentences. Glossary meanings are written per chapter, so they are not part of the identity; a selection of a noted word merges with the note.
 - Every glossary meaning an item was looked up with, most recent first, each with its own lookup count, first and last date, and latest sentence. The profile shows only the latest. Keeping them all preserves the evidence needed to split homographs later (see Level 2).
 - Paragraphs that stayed on screen long enough to read. Each one adds to the day's words read and to the "seen" count of the items already in the history that it contains.
 
@@ -23,7 +23,7 @@ weighted lookups × recency × repetition × exposure damping
 ```
 
 The terms are:
-- **Weights:** follow-up 3, explain 2, examples 2, translate 1.5, note 1, listen 0.5.
+- **Weights:** follow-up 3, explain 2, examples 2, translate 1.5, note 1, warm-up reveal 1 (learner decision, 2026-12-05), listen 0.5.
 - **Recency:** the score halves every 14 days since the last lookup.
 - **Repetition:** `1 + log2(distinct days looked up)`.
 - **Exposure damping:** `1 / (1 + encounters since the last lookup / 4)`.
@@ -130,3 +130,4 @@ Evaluation is pending.
 
 - 2026-11-08: Level 1 lookup ranking and probable-reading exposure implemented (app 1.3.0); Level 2 proposed.
 - 2026-11-08: items keyed by text alone (meanings are written per chapter); every meaning kept per item to allow later homograph splitting; read-only detail sheet in Profile.
+- 2026-12-05: vocabulary warm-up reveals (`warmup`, weight 1) and listens count as lookups ([PED-006](PED-006-vocabulary-warm-up.md)), at the learner's request.

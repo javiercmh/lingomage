@@ -1,4 +1,4 @@
-// Vocabulary warm-up (PED-006): plan cards, visibility, flip-card navigation, furigana and listening.
+// Vocabulary warm-up (PED-006): plan word cards, visibility, flip-card navigation, furigana, listening and lookups.
 import assert from 'node:assert/strict';
 import { loadFactory, deps, bridge } from './support/factory-harness.mjs';
 
@@ -16,10 +16,11 @@ const op = (extra = {}) => ({ id: 'op-1', kind: 'create', language: 'ja', stage:
 const SPEECH_LANGUAGES = { ja: 'ja-JP', de: 'de-DE' };
 const text = node => (node.children || []).map(child => child.nodeType === 3 ? child.nodeValue : child.tagName === 'RT' ? `(${child.textContent})` : text(child)).join('');
 
-// 1. Cards: words then grammar, malformed entries skipped.
+// 1. Cards: the plan's words in order, malformed entries skipped; grammar focuses are never cards.
 {
   const cards = warmupCards({ vocabulary: [...plan.vocabulary, { word: ' ', meaning: 'x' }], grammar: [...plan.grammar, { focus: 'x' }] });
-  assert.deepEqual(cards.map(card => [card.kind, card.front]), [['word', '買う'], ['word', '友達'], ['word', 'パン'], ['grammar', '〜に会う']]);
+  assert.deepEqual(cards.map(card => card.front), ['買う', '友達', 'パン']);
+  assert.deepEqual(warmupCards({ vocabulary: [], grammar: plan.grammar }), []);
   assert.deepEqual(warmupCards(undefined), []);
 }
 
@@ -29,6 +30,7 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   for (const kind of ['continue', 'rewrite']) assert.equal(warmupVisible(op({ kind })), true, kind);
   assert.equal(warmupVisible(op({ stage: 'plan', plan: undefined })), false);
   assert.equal(warmupVisible(op({ plan: { vocabulary: [], grammar: [], guidance: '' } })), false);
+  assert.equal(warmupVisible(op({ plan: { vocabulary: [], grammar: plan.grammar, guidance: '' } })), false, 'grammar alone shows no warm-up');
   assert.equal(warmupVisible(op({ kind: 'examples' })), false);
   assert.equal(warmupVisible(op({ earlyApplied: true })), false);
   assert.equal(warmupVisible(op({ discardRequested: true })), false);
@@ -53,7 +55,7 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.equal(root.hidden, true);
   warmup.paint(root, op());
   assert.equal(root.hidden, false);
-  assert.equal(count.textContent, '1 of 4');
+  assert.equal(count.textContent, '1 of 3');
   assert.equal(text(front), '買(か)う');
   assert.match(back.textContent, /^Tap to reveal meaning$/);
   assert.equal(previous.disabled, true);
@@ -62,18 +64,18 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   await card.dispatch('click');
   assert.equal(back.textContent, 'to buy');
   await card.dispatch('click'); // tapping a revealed card hides it again and stays on the card
-  assert.equal(count.textContent, '1 of 4');
+  assert.equal(count.textContent, '1 of 3');
   assert.equal(back.textContent, '', 'the reveal hint shows only until the first reveal');
   await next.dispatch('click'); // moving on does not require revealing
-  assert.equal(count.textContent, '2 of 4');
+  assert.equal(count.textContent, '2 of 3');
   assert.equal(text(front), '友達(ともだち)');
   await card.dispatch('click'); await next.dispatch('click'); await previous.dispatch('click');
   assert.equal(back.textContent, '', 'cards are hidden again when revisited');
   await previous.dispatch('click');
-  assert.equal(count.textContent, '1 of 4');
+  assert.equal(count.textContent, '1 of 3');
   // A repaint of the same run keeps the learner's place.
   warmup.paint(root, op({ stage: 'enrich' }));
-  assert.equal(count.textContent, '1 of 4');
+  assert.equal(count.textContent, '1 of 3');
   // Swipes: left goes forward, right goes back, a short drag or a vertical drag does nothing, and no click flips.
   const swipe = async (dx, dy = 0) => {
     await card.dispatch('pointerdown', { pointerId: 1, pointerType: 'touch', clientX: 200, clientY: 100 });
@@ -81,29 +83,29 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
     await card.dispatch('pointerup', { pointerId: 1, clientX: 200 + dx, clientY: 100 + dy });
   };
   await swipe(-80);
-  assert.equal(count.textContent, '2 of 4');
+  assert.equal(count.textContent, '2 of 3');
   await card.dispatch('click'); // the click that follows a swipe is swallowed
   assert.equal(back.textContent, '');
   await swipe(90);
-  assert.equal(count.textContent, '1 of 4');
+  assert.equal(count.textContent, '1 of 3');
   await swipe(90); // no card before the first
-  assert.equal(count.textContent, '1 of 4');
+  assert.equal(count.textContent, '1 of 3');
   await swipe(-15); await swipe(-20, 80);
-  assert.equal(count.textContent, '1 of 4');
+  assert.equal(count.textContent, '1 of 3');
   await new Promise(resolve => setTimeout(resolve, 150)); // later taps flip again
   // Arrow keys page through the cards.
-  await root.dispatch('keydown', { key: 'ArrowRight' }); await root.dispatch('keydown', { key: 'ArrowRight' }); await root.dispatch('keydown', { key: 'ArrowRight' });
-  assert.equal(count.textContent, '4 of 4');
+  await root.dispatch('keydown', { key: 'ArrowRight' }); await root.dispatch('keydown', { key: 'ArrowRight' });
+  assert.equal(count.textContent, '3 of 3');
   assert.equal(back.textContent, '');
   assert.equal(next.getAttribute('aria-label'), 'Back to the first card');
   await card.dispatch('click');
-  assert.equal(back.textContent, 'You meet someone with に.');
+  assert.equal(back.textContent, 'bread');
   await next.dispatch('click');
-  assert.equal(count.textContent, '1 of 4');
+  assert.equal(count.textContent, '1 of 3');
   // A new run starts from its first card; the early-opened chapter hides the warm-up.
   await next.dispatch('click');
   warmup.paint(root, op({ id: 'op-2' }));
-  assert.equal(count.textContent, '1 of 4');
+  assert.equal(count.textContent, '1 of 3');
   warmup.paint(root, op({ id: 'op-2', earlyApplied: true }));
   assert.equal(root.hidden, true);
   warmup.paint(root, null);
@@ -114,16 +116,7 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.equal(front.classList.contains('hide-furigana'), true);
 }
 
-// 4b. Before any reveal, grammar cards prompt for the explanation.
-{
-  const warmup = createVocabWarmup(deps({ SPEECH_LANGUAGES, state: { furigana: true } }));
-  const root = warmup.createView(), { back, next } = root.parts;
-  warmup.paint(root, op());
-  for (let i = 0; i < 3; i++) await next.dispatch('click');
-  assert.match(back.textContent, /^Tap to reveal explanation$/);
-}
-
-// 5. Listening speaks the headword in the story language; failures are reported, grammar cards cannot be spoken.
+// 5. Listening speaks the headword in the story language; failures are reported.
 {
   const spoken = [], toasts = [];
   bridge.speech.available = true;
@@ -139,8 +132,6 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
     bridge.speech.speak = async () => { throw new Error('No voice'); };
     await listen.dispatch('click');
     assert.deepEqual(toasts, ['Could not play audio: No voice']);
-    for (let i = 0; i < 3; i++) await next.dispatch('click');
-    assert.equal(listen.hidden, true, 'grammar card');
   } finally {
     bridge.speech.available = false;
     bridge.speech.speak = async () => ({ status: 'completed' });
@@ -182,6 +173,32 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.equal(root.stepsList.hidden, false, 'an expanded checklist stays open for the run');
   ui.paintProgress(root, op({ id: 'op-9' }));
   assert.equal(root.stepsList.hidden, true, 'a new run starts collapsed');
+}
+
+// 8. Lookup history (PED-005): a reveal counts as a 'warmup' lookup and a listen as 'listen', each once per card
+// and run; skipping a card or hiding it again records nothing.
+{
+  const recorded = [];
+  bridge.speech.available = true;
+  try {
+    const warmup = createVocabWarmup(deps({ SPEECH_LANGUAGES, signals: { record: entry => recorded.push(entry) }, state: { furigana: true } }));
+    const root = warmup.createView(), { card, next, previous, listen } = root.parts;
+    warmup.paint(root, op());
+    await next.dispatch('click'); await previous.dispatch('click');
+    assert.deepEqual(recorded, [], 'skipping records nothing');
+    await card.dispatch('click');
+    assert.deepEqual(recorded, [{ language: 'ja', kind: 'note', word: '買う', meaning: 'to buy', action: 'warmup' }]);
+    await card.dispatch('click'); await card.dispatch('click'); // hide and reveal again
+    await next.dispatch('click'); await previous.dispatch('click'); await card.dispatch('click');
+    assert.equal(recorded.length, 1, 'once per card and run');
+    await listen.dispatch('click'); await listen.dispatch('click');
+    assert.deepEqual(recorded.slice(1).map(entry => [entry.word, entry.action]), [['買う', 'listen']]);
+    warmup.paint(root, op({ id: 'op-2' }));
+    await root.parts.card.dispatch('click');
+    assert.equal(recorded.length, 3, 'a new run counts again');
+  } finally { bridge.speech.available = false; }
+  const { ACTION_WEIGHTS } = await import('../js/tracking/consultation-signals.js');
+  assert.equal(ACTION_WEIGHTS.warmup, ACTION_WEIGHTS.note, 'a warm-up reveal weighs like a note (learner decision)');
 }
 
 console.log('vocab-warmup: ok');

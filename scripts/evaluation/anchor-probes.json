@@ -1,0 +1,165 @@
+{
+  "note": "Hand-written homograph probes for compare-note-anchors.mjs. Each label names the nth exact occurrence (1-based, whole-word) of a form in the story and the sense it has there. A sense matches the first keyword pattern found in a note's English meaning.",
+  "senses": {
+    "bench": "bench|seat",
+    "moneybank": "\\bbank|financial|money",
+    "lock": "lock",
+    "castle": "castle|palace|chateau|château",
+    "ladder": "ladder",
+    "leader": "head|leader|manager|boss|foreman|supervisor|chief|director|in charge",
+    "fortress": "castle|fortress|palace",
+    "onion": "onion|scallion|chive|leek",
+    "bow": "\\bbow\\b|archery",
+    "key": "\\bkey",
+    "spring": "spring|source",
+    "world": "world",
+    "peace": "peace"
+  },
+  "cases": [
+    {
+      "id": "probe-de",
+      "base": "de-B1-0",
+      "title": "Der alte Schlüssel",
+      "topic": "Two siblings find an old key and look for the lock it fits.",
+      "story": "Am Samstagmorgen saß Jonas auf einer Bank im Stadtpark und wartete auf seine Schwester Mira. Sie arbeitete seit einem Jahr bei einer kleinen Bank in der Altstadt und hatte heute nur bis Mittag Dienst. Neben ihm lag ein alter Schlüssel, den er am Morgen im Briefkasten gefunden hatte.\n\nAls Mira endlich kam, drehte sie den Schlüssel in der Hand um und lachte. „Der passt zu keinem Schloss in unserer Wohnung“, sagte sie. „Aber vielleicht zum Schloss oben auf dem Hügel? Dort gibt es doch dieses alte Tor.“ Jonas war nicht überzeugt, aber er stand auf und folgte ihr.\n\nDer Weg zum Hügel führte an einer Baustelle vorbei. Ein Arbeiter stand auf einer hohen Leiter und strich die Fassade. Der Leiter der Baustelle, ein Mann mit grauem Helm, rief ihm etwas zu. Mira drehte sich um und winkte den beiden.\n\nOben angekommen, fanden sie am Tor tatsächlich ein rostiges Schloss. Jonas steckte den Schlüssel hinein, aber er drehte sich nicht. „Schade“, sagte Mira. „Dann bringen wir ihn morgen zur Bank. Dort kennt sicher jemand den alten Besitzer.“ Sie setzten sich auf eine Bank vor dem Tor und schauten über die Stadt.\n\nPlötzlich hörten sie hinter dem Tor Schritte. Eine ältere Frau öffnete von innen und sah den Schlüssel in Jonas’ Hand. „Den suche ich seit Wochen“, sagte sie und drehte ihn zweimal um. Das Schloss sprang auf, und zum ersten Mal sahen die Geschwister den Garten hinter der Mauer.",
+      "labels": [
+        {
+          "form": "Bank",
+          "n": 1,
+          "sense": "bench",
+          "other": "moneybank"
+        },
+        {
+          "form": "Bank",
+          "n": 2,
+          "sense": "moneybank",
+          "other": "bench"
+        },
+        {
+          "form": "Bank",
+          "n": 3,
+          "sense": "moneybank",
+          "other": "bench"
+        },
+        {
+          "form": "Bank",
+          "n": 4,
+          "sense": "bench",
+          "other": "moneybank"
+        },
+        {
+          "form": "Schloss",
+          "n": 1,
+          "sense": "lock",
+          "other": "castle"
+        },
+        {
+          "form": "Schloss",
+          "n": 3,
+          "sense": "lock",
+          "other": "castle"
+        },
+        {
+          "form": "Schloss",
+          "n": 4,
+          "sense": "lock",
+          "other": "castle"
+        },
+        {
+          "form": "Leiter",
+          "n": 1,
+          "sense": "ladder",
+          "other": "leader"
+        },
+        {
+          "form": "Leiter",
+          "n": 2,
+          "sense": "leader",
+          "other": "ladder"
+        }
+      ],
+      "excluded": [
+        {
+          "form": "Schloss",
+          "n": 2,
+          "reason": "'passt ... zum Schloss oben auf dem Hügel' reads as either the castle or a lock on the hill; the smoke run read it as lock in every variant."
+        }
+      ]
+    },
+    {
+      "id": "probe-ru",
+      "base": "ru-B1-1",
+      "title": "Лето у бабушки",
+      "topic": "A girl spends the summer with her grandmother in a small town with an old castle.",
+      "story": "Летом Анна поехала к бабушке в маленький город на реке. Над городом стоял старый замок, и с его стены был виден весь лес. У бабушки в саду рос зелёный лук, и Анна каждое утро резала его для салата.\n\nОднажды вечером бабушка дала ей тяжёлый ключ. — Это ключ от сарая, — сказала она. — Но замок там давно сломан, будь осторожна. В сарае Анна нашла старый деревянный лук и несколько стрел. Наверное, с ним играл ещё её дедушка.\n\nУтром они пошли к роднику за водой. Холодный ключ бил прямо из-под камня, и вода была очень вкусной. — Здесь весь мир кажется тихим, — сказала Анна. Бабушка улыбнулась: — После войны мы очень ценили мир и тишину.\n\nВечером Анна снова поднялась к замку. Ворота были закрыты на тяжёлый замок, но сторож узнал её и открыл. Со стены она смотрела на огни города и думала, что этот маленький мир она никогда не забудет.",
+      "labels": [
+        {
+          "form": "замок",
+          "n": 1,
+          "sense": "fortress",
+          "other": "lock"
+        },
+        {
+          "form": "замок",
+          "n": 2,
+          "sense": "lock",
+          "other": "fortress"
+        },
+        {
+          "form": "замок",
+          "n": 3,
+          "sense": "lock",
+          "other": "fortress"
+        },
+        {
+          "form": "лук",
+          "n": 1,
+          "sense": "onion",
+          "other": "bow"
+        },
+        {
+          "form": "лук",
+          "n": 2,
+          "sense": "bow",
+          "other": "onion"
+        },
+        {
+          "form": "ключ",
+          "n": 1,
+          "sense": "key",
+          "other": "spring"
+        },
+        {
+          "form": "ключ",
+          "n": 2,
+          "sense": "key",
+          "other": "spring"
+        },
+        {
+          "form": "ключ",
+          "n": 3,
+          "sense": "spring",
+          "other": "key"
+        },
+        {
+          "form": "мир",
+          "n": 1,
+          "sense": "world",
+          "other": "peace"
+        },
+        {
+          "form": "мир",
+          "n": 2,
+          "sense": "peace",
+          "other": "world"
+        },
+        {
+          "form": "мир",
+          "n": 3,
+          "sense": "world",
+          "other": "peace"
+        }
+      ]
+    }
+  ]
+}

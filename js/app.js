@@ -275,7 +275,7 @@ const {
 } = createStatsView({
   $, LANGUAGES, SPEECH_LANGUAGES, signals, state, toast, usage
 });
-const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, state, toast });
+const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast });
 const {
   createProgressView, estimateFor, notifyResult, notifyStopped, operationPlan, paintNotificationControls,
   paintProgress, setReadyNotifications

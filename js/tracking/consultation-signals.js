@@ -7,7 +7,7 @@ import { emptySignals } from '../core/workspace-storage.js';
 // change; like usage history it is optional, and an unreadable file is never overwritten.
 //
 // Weights, half-life, damping and the dedupe window are product assumptions documented in PED-005.
-export const ACTION_WEIGHTS = {detail:3, explain:2, examples:2, translate:1.5, note:1, listen:0.5};
+export const ACTION_WEIGHTS = {detail:3, explain:2, examples:2, translate:1.5, note:1, warmup:1, listen:0.5}; // warmup: a revealed warm-up card (PED-006)
 export const ACTIONS = Object.keys(ACTION_WEIGHTS);
 export const HALF_LIFE_DAYS = 14;
 export const DAMPING_ENCOUNTERS = 4;

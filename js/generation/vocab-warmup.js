@@ -1,23 +1,20 @@
 // Vocabulary warm-up (PED-006): while a chapter is written, the waiting card shows the saved language plan's words
-// and grammar focuses as flip cards, one at a time with the meaning hidden until the learner taps. It reads the
-// checkpoint and never changes it; nothing is scored, recorded or saved, and no request is made.
+// as flip cards, one at a time with the meaning hidden until the learner taps (grammar focuses are not shown, learner
+// decision 2026-12-05). It reads the checkpoint and never changes it and makes no request. Nothing is scored; a
+// revealed or listened-to word counts as a lookup in the lookup history (PED-005), once per card and run.
 import { japaneseSegments } from '../reader/reader-text.js';
 import { speakSelection } from '../reader/reader-speech.js';
 import { speech } from '../bridge.js';
 
 const KINDS = new Set(['create', 'continue', 'rewrite']);
 
-// Words first, then grammar focuses, in plan order. Malformed entries are skipped (the plan validator already
-// rejects them; older checkpoints are read defensively).
+// The plan's words in plan order; grammar focuses are left out. Malformed entries are skipped (the plan validator
+// already rejects them; older checkpoints are read defensively).
 export function warmupCards(plan) {
   const text = value => typeof value === 'string' ? value.trim() : '';
-  const words = (Array.isArray(plan?.vocabulary) ? plan.vocabulary : [])
+  return (Array.isArray(plan?.vocabulary) ? plan.vocabulary : [])
     .filter(item => text(item?.word) && text(item?.meaning))
-    .map(item => ({ kind: 'word', front: text(item.word), back: text(item.meaning), reading: text(item.reading) }));
-  const grammar = (Array.isArray(plan?.grammar) ? plan.grammar : [])
-    .filter(item => text(item?.focus) && text(item?.explanation))
-    .map(item => ({ kind: 'grammar', front: text(item.focus), back: text(item.explanation), reading: '' }));
-  return [...words, ...grammar];
+    .map(item => ({ front: text(item.word), back: text(item.meaning), reading: text(item.reading) }));
 }
 
 // Shown from the saved plan until the chapter can be read (an early-opened chapter or the final result), and
@@ -35,12 +32,21 @@ export function headwordSegments(word, reading, language) {
   return japaneseSegments(word, [{ text: word, reading }]);
 }
 
-export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
+export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
   // The reveal hint is shown until the learner has revealed one card in this session (learner decision, 2026-12-05).
   let revealedOnce = false;
   // Runs whose warm-up was on screen, and runs held open after their chapter became readable (storyId by op id).
   // In memory only: a reload shows the reader as before.
   const shown = new Set(), held = new Map();
+  // Lookup history (PED-005): a reveal ('warmup', weighted like a note) and a listen each count once per card and run.
+  const counted = new Set();
+  function recordLookup(view, item, action) {
+    const key = `${view.opId}\u0000${view.index}\u0000${action}`;
+    if (counted.has(key) || !signals?.record) return;
+    counted.add(key);
+    try { signals.record({ language: view.language, kind: 'note', word: item.front, meaning: item.back, action }); }
+    catch (error) { console.error('Could not record lookup', error); }
+  }
   function createView() {
     const root = document.createElement('section'); root.className = 'vocab-warmup'; root.hidden = true;
     root.setAttribute('aria-label', 'Vocabulary warm-up');
@@ -49,10 +55,9 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     const count = document.createElement('span'); count.className = 'warmup-count sr-only'; // the dots show position visually
     head.append(title, count);
     const card = document.createElement('button'); card.type = 'button'; card.className = 'warmup-card';
-    const kind = document.createElement('span'); kind.className = 'warmup-kind';
     const front = document.createElement('span'); front.className = 'warmup-front';
     const back = document.createElement('span'); back.className = 'warmup-back'; back.setAttribute('aria-live', 'polite');
-    card.append(kind, front, back);
+    card.append(front, back);
     const nav = document.createElement('div'); nav.className = 'warmup-nav';
     // Icons match the reader: chapter chevrons for paging, the shared speaker for listening.
     const previous = document.createElement('button'); previous.type = 'button'; previous.className = 'small-btn warmup-step'; previous.setAttribute('aria-label', 'Previous card');
@@ -64,7 +69,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     next.innerHTML = '<svg class="reader-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
     nav.append(previous, dots, listen, next);
     root.append(head, card, nav);
-    Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '' }, parts: { count, card, kind, front, back, previous, dots, listen, next } });
+    Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '' }, parts: { count, card, front, back, previous, dots, listen, next } });
     // The learner moves on whether or not they revealed the card; the last card wraps to the first.
     const step = delta => {
       const view = root.warmup, index = view.index + delta;
@@ -72,7 +77,11 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
       view.index = index % view.cards.length; view.revealed = false; render(root);
       return true;
     };
-    const flip = () => { root.warmup.revealed = !root.warmup.revealed; if (root.warmup.revealed) revealedOnce = true; render(root); };
+    const flip = () => {
+      const view = root.warmup; view.revealed = !view.revealed;
+      if (view.revealed) { revealedOnce = true; if (view.cards[view.index]) recordLookup(view, view.cards[view.index], 'warmup'); }
+      render(root);
+    };
     let suppressClick = false;
     card.addEventListener('click', () => { if (suppressClick) { suppressClick = false; return; } flip(); });
     next.addEventListener('click', () => step(1));
@@ -84,7 +93,8 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     attachSwipe(card, delta => { suppressClick = true; setTimeout(() => { suppressClick = false; }, 120); return step(delta); });
     listen.addEventListener('click', async () => {
       const view = root.warmup, item = view.cards[view.index];
-      if (!item || item.kind !== 'word' || !speech.available) return;
+      if (!item || !speech.available) return;
+      recordLookup(view, item, 'listen');
       try { await speakSelection(speech, item.front, SPEECH_LANGUAGES[view.language] || 'en'); }
       catch (error) { toast(`Could not play audio: ${error.message}`); }
     });
@@ -134,15 +144,13 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
   }
 
   function render(root) {
-    const view = root.warmup, { count, card, kind, front, back, previous, dots, listen, next } = root.parts;
+    const view = root.warmup, { count, card, front, back, previous, dots, listen, next } = root.parts;
     const item = view.cards[view.index];
     if (!item) return;
     const signature = JSON.stringify([view.opId, view.index, view.revealed, revealedOnce, state.furigana !== false, speech.available]);
     if (root.dataset.signature === signature) return;
     root.dataset.signature = signature;
-    const label = item.kind === 'grammar' ? 'Grammar' : '';
     count.textContent = `${view.index + 1} of ${view.cards.length}`;
-    kind.textContent = label; kind.hidden = !label;
     front.replaceChildren();
     for (const segment of headwordSegments(item.front, item.reading, view.language)) {
       if (!segment.reading) { front.append(document.createTextNode(segment.text)); continue; }
@@ -150,9 +158,8 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
       ruby.append(document.createTextNode(segment.text)); rt.textContent = segment.reading; ruby.append(rt); front.append(ruby);
     }
     front.classList.toggle('hide-furigana', state.furigana === false);
-    front.classList.toggle('warmup-front-grammar', item.kind === 'grammar');
-    front.lang = item.kind === 'word' ? (SPEECH_LANGUAGES[view.language] || '') : '';
-    back.textContent = view.revealed ? item.back : revealedOnce ? '' : (item.kind === 'grammar' ? 'Tap to reveal explanation' : 'Tap to reveal meaning');
+    front.lang = SPEECH_LANGUAGES[view.language] || '';
+    back.textContent = view.revealed ? item.back : revealedOnce ? '' : 'Tap to reveal meaning';
     back.classList.toggle('warmup-hint', !view.revealed);
     card.dataset.revealed = String(view.revealed);
     card.setAttribute('aria-label', view.revealed ? `${item.front}: ${item.back}` : `${item.front}. Show the meaning`);
@@ -160,7 +167,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     next.setAttribute('aria-label', view.index === view.cards.length - 1 ? 'Back to the first card' : 'Next card');
     dots.replaceChildren();
     view.cards.forEach((_, index) => { const dot = document.createElement('i'); if (index <= view.index) dot.className = 'on'; dots.append(dot); });
-    listen.hidden = item.kind !== 'word' || !speech.available;
+    listen.hidden = !speech.available;
     listen.setAttribute('aria-label', `Listen to ${item.front}`); listen.title = 'Listen';
   }
 
