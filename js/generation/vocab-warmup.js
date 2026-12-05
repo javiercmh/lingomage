@@ -103,7 +103,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     front.classList.toggle('hide-furigana', state.furigana === false);
     front.classList.toggle('warmup-front-grammar', item.kind === 'grammar');
     front.lang = item.kind === 'word' ? (SPEECH_LANGUAGES[view.language] || '') : '';
-    back.textContent = view.revealed ? item.back : (item.kind === 'grammar' ? 'What does it do? Tap to see.' : 'What could it mean? Tap to see.');
+    back.textContent = view.revealed ? item.back : (item.kind === 'grammar' ? 'Tap to reveal explanation' : 'Tap to reveal meaning');
     back.classList.toggle('warmup-hint', !view.revealed);
     card.dataset.revealed = String(view.revealed);
     card.setAttribute('aria-label', view.revealed ? `${item.front}: ${item.back}` : `${item.front}. Show the meaning`);

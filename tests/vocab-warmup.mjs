@@ -54,7 +54,7 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.equal(root.hidden, false);
   assert.equal(count.textContent, '1 of 4');
   assert.equal(text(front), '買(か)う');
-  assert.match(back.textContent, /Tap to see/);
+  assert.match(back.textContent, /^Tap to reveal meaning$/);
   assert.equal(next.textContent, 'Show');
   assert.equal(previous.disabled, true);
   assert.equal(listen.hidden, true, 'no speech host');
@@ -66,7 +66,7 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   await next.dispatch('click');
   assert.equal(count.textContent, '2 of 4');
   assert.equal(text(front), '友達(ともだち)');
-  assert.match(back.textContent, /Tap to see/);
+  assert.match(back.textContent, /^Tap to reveal meaning$/);
   await previous.dispatch('click');
   assert.equal(count.textContent, '1 of 4');
   // A repaint of the same run keeps the learner's place.
@@ -74,7 +74,7 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.equal(count.textContent, '1 of 4');
   for (let i = 0; i < 3; i++) { await next.dispatch('click'); await next.dispatch('click'); }
   assert.equal(count.textContent, '4 of 4');
-  assert.match(back.textContent, /What does it do/);
+  assert.match(back.textContent, /^Tap to reveal explanation$/);
   await next.dispatch('click');
   assert.equal(back.textContent, 'You meet someone with に.');
   assert.equal(next.textContent, 'Start over');
