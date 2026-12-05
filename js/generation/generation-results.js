@@ -69,14 +69,16 @@ export function createGenerationResults({
     return targetPath;
   }
   const warmupShown = opId => vocabWarmup?.wasShown?.(opId) === true;
-  // Ready toasts that stay until tapped (PED-006): Read opens the story, or the chapter the status bar offers.
-  function offerStory(story, message) {
-    toast(message, { key: story.id, action: { label: 'Read', run: () => ensureReaderOpen(story).catch(error => toast(error.message)) } });
+  // PED-006: when the learner was shown the warm-up, the chapter is offered on the warm-up card itself (ready
+  // message with Read beside it) instead of opening; when the run ends the card moves to a host that stays.
+  function offerStory(op, story) {
+    vocabWarmup?.offer?.(op.id, story.id, { message: 'Your story is ready', onRead: () => ensureReaderOpen(story).catch(error => toast(error.message)) });
   }
-  function offerChapter(story, message) {
+  function offerChapter(op, story, message) {
     // Read follows the status bar's chapter offer; once that chapter has been opened there is nothing left to do.
-    toast(message, { key: story.id, action: { label: 'Read', run: () => { const status = runtime.readerGeneration; if (status?.storyId === story.id && (status.readyTarget || status.phase === 'ready')) generationAction(); } } });
+    vocabWarmup?.offer?.(op.id, story.id, { message, onRead: () => { const status = runtime.readerGeneration; if (status?.storyId === story.id && (status.readyTarget || status.phase === 'ready')) generationAction(); } });
   }
+  const keepWarmup = (op, hostId) => vocabWarmup?.keep?.(op.id, $(hostId)) === true;
   function showEarlyResult(op, first) {
     const story = state.stories.find(s => op.kind === 'create' ? s.operationId === op.id : s.id === op.target.storyId);
     if (!story) return;
@@ -100,7 +102,7 @@ export function createGenerationResults({
     const offer = warmupShown(op.id);
     if (op.kind === 'create') {
       setReaderGeneration({ storyId: story.id, phase: 'working', message: notesProgressMessage(op) });
-      if (offer) { vocabWarmup?.hold?.(op.id, story.id); offerStory(story, 'Your story is ready. Vocabulary notes are on their way.'); return; }
+      if (offer) { offerStory(op, story); return; }
       ensureReaderOpen(story).catch(error => toast(error.message)); toast('Your story is ready. Vocabulary notes are on their way.'); return;
     }
     if (isContinue) {
@@ -122,13 +124,13 @@ export function createGenerationResults({
         readerPanel().scrollTop = scrollTop; if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
       }
       const loading = state.activeChapterRequest?.storyId === story.id ? state.activeChapterRequest.loading : null;
-      if (loading?.openReadyButton) {
+      if (loading?.openReadyButton && !offer) { // with the warm-up, Read sits next to its ready message instead
         loading.openReadyButton.hidden = false;
         loading.openReadyButton.textContent = `Read Chapter ${num}`;
         loading.onOpenReady = () => generationAction();
       }
       setReaderGeneration({ storyId: story.id, phase: 'working', message: `${isBranch ? 'Parallel ' : ''}Chapter ${num} ready · ${notesProgressMessage(op)}`, readyTarget: targetRef });
-      if (offer) { vocabWarmup?.hold?.(op.id, story.id); offerChapter(story, `${isBranch ? 'Parallel ' : ''}Chapter ${num} is ready. Vocabulary notes are on their way.`); }
+      if (offer) offerChapter(op, story, `${isBranch ? 'Parallel ' : ''}Chapter ${num} is ready`);
       return;
     }
     setReaderGeneration({ storyId: story.id, phase: 'working', message: notesProgressMessage(op) });
@@ -158,11 +160,11 @@ export function createGenerationResults({
         };
         if (runtime.readerGeneration && runtime.readerGeneration.storyId === story.id) { Object.assign(runtime.readerGeneration, ready); renderReaderGeneration(); }
         else setReaderGeneration(ready);
-        if (warmupShown(op.id)) offerChapter(story, `${ready.message}.`); // the offer no longer says notes are on their way
+        if (warmupShown(op.id)) { offerChapter(op, story, ready.message); keepWarmup(op, 'warmup-ready-reader'); }
         return;
       }
       if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(null);
-      if (op.kind === 'create' && warmupShown(op.id) && !($('reader-dialog').open && state.readerId === story.id)) { offerStory(story, 'Your story is ready.'); return; }
+      if (op.kind === 'create' && warmupShown(op.id) && !($('reader-dialog').open && state.readerId === story.id)) { offerStory(op, story); keepWarmup(op, 'warmup-ready-create'); return; }
       toast('Vocabulary notes ready'); return;
     }
     if (op.kind === 'notes') {
@@ -173,7 +175,7 @@ export function createGenerationResults({
     }
     if (op.kind !== 'examples') queueBackgroundContext(story.id, isContinue ? resultPathId : op.kind === 'rewrite' ? `path-${op.id}` : null);
     const offer = warmupShown(op.id);
-    if (op.kind === 'create') { setReaderGeneration(null); if (offer) { offerStory(story, 'Your story is ready.'); return; } ensureReaderOpen(story).catch(error => toast(error.message)); return; }
+    if (op.kind === 'create') { setReaderGeneration(null); if (offer) { offerStory(op, story); keepWarmup(op, 'warmup-ready-create'); return; } ensureReaderOpen(story).catch(error => toast(error.message)); return; }
     if (isContinue) {
       const viewingReplaced = isReplace && $('reader-dialog').open && state.readerId === story.id && selectedPath(story)?.id === op.target.pathId && state.readerChapter >= continuePrefixEntries(op.target).length;
       if (viewingReplaced || (!offer && watchingChapterLoading(story, op))) {
@@ -191,7 +193,7 @@ export function createGenerationResults({
       };
       if (runtime.readerGeneration && runtime.readerGeneration.storyId === story.id) { Object.assign(runtime.readerGeneration, ready); renderReaderGeneration(); }
       else setReaderGeneration(ready);
-      if (offer) offerChapter(story, `${ready.message}.`);
+      if (offer) { offerChapter(op, story, ready.message); keepWarmup(op, 'warmup-ready-reader'); }
       if (state.readerId === story.id && $('reader-dialog').open && selectedPath(story).id === op.target.pathId) {
         const scrollTop = readerPanel().scrollTop, focused = document.activeElement;
         $('reader-edit-panel').hidden = true; state.readerEditDraft = null;

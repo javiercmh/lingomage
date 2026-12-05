@@ -224,7 +224,9 @@ export function createReaderView({
     const request = state.activeChapterRequest;
     const host = $('reader-chapter-status');
     host.hidden = !request || request.storyId !== state.readerId || Boolean(request.opened);
-    if (!host.hidden) host.append(request.loading);
+    // Re-inserting the card on every repaint would cancel a swipe on its warm-up mid-drag.
+    if (!host.hidden && request.loading.parentNode !== host) host.append(request.loading);
+    const kept = $('warmup-ready-reader'); if (kept?.dataset?.storyId) kept.hidden = kept.dataset.storyId !== String(state.readerId);
     if (typeof renderReaderGeneration === 'function') renderReaderGeneration();
   }
   function openReader(story) {

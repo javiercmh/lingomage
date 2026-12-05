@@ -153,33 +153,11 @@ $('storage-retry').addEventListener('click', () => {
   $('storage-retry-note').textContent=reason;
   if (!reason) window.location.reload();
 });
-function toast(message, { action, key = '' } = {}) {
-  clearTimeout(state.toastTimer);
-  if (action) { readyToast = { message, action, key }; paintToast(message, action); return; }
-  paintToast(message);
-  state.toastTimer = setTimeout(() => { if (readyToast) paintToast(readyToast.message, readyToast.action); else $('toast').hidden = true; }, 2600);
-}
-// A toast with an action (a chapter that became ready during the warm-up, PED-006) stays until the learner taps it
-// or dismisses it; a plain toast shown meanwhile takes its place briefly and then gives it back.
-let readyToast = null;
-function paintToast(message, action) {
+function toast(message) {
   const el = $('toast');
   ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append(el);
-  el.classList?.toggle('toast-action', Boolean(action));
-  if (!action) { el.textContent = message; el.hidden = false; return; }
-  const text = document.createElement('span'); text.className = 'toast-text'; text.textContent = message;
-  const run = document.createElement('button'); run.type = 'button'; run.className = 'small-btn small-btn-strong'; run.textContent = action.label;
-  run.addEventListener('click', () => { clearReadyToast(); action.run(); });
-  const close = document.createElement('button'); close.type = 'button'; close.className = 'icon-btn toast-close'; close.setAttribute('aria-label', 'Dismiss'); close.title = 'Dismiss';
-  close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-  close.addEventListener('click', () => clearReadyToast());
-  el.replaceChildren(text, run, close); el.hidden = false;
-}
-// Clears the ready toast (all of them, or only the one for this story) once the learner has opened what it offered.
-function clearReadyToast(key) {
-  if (!readyToast || (key && readyToast.key !== key)) return;
-  readyToast = null; vocabWarmup.release(key || undefined);
-  const el = $('toast'); if (el.classList?.contains('toast-action')) { el.hidden = true; el.classList.remove('toast-action'); }
+  el.textContent = message; el.hidden = false;
+  clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
 }
 function setView(name) {
   if (name !== 'library' && state.storySelectionMode) leaveStorySelection();
@@ -340,14 +318,14 @@ const {
   showExplanationForHelp: (...args) => showExplanationForHelp(...args), startExposure, state, stopExposure,
   stopSpeech: (...args) => stopSpeech(...args), toast, trySaveSettings, usage
 });
-// Opening a story answers any ready toast for it and ends a held warm-up (PED-006).
-function openReader(story) { clearReadyToast(story.id); vocabWarmup.release(story.id); return openReaderView(story); }
+// Opening a story ends its warm-up offer (PED-006).
+function openReader(story) { vocabWarmup.release(story.id); return openReaderView(story); }
 const {
   cancelGeneration, closeReader, elementInView, ensureReaderOpen, generationAction, generationLive,
   isViewingChapter, renderReaderGeneration, restartReadyCountdown, revealCard, scheduleRecoveryVisibility,
   setReaderGeneration
 } = createGenerationBar({
-  $, activeChapter, activeVersion, clearReadyToast,
+  $, activeChapter, activeVersion, releaseWarmup: storyId => vocabWarmup.release(storyId),
   maybeStartBackgroundContext: (...args) => maybeStartBackgroundContext(...args),
   notesProgressMessage: (...args) => notesProgressMessage(...args),
   openReader, persistReaderPosition, persistReaderStory, readerPanel, readerStory,

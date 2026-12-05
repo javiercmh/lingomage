@@ -1,5 +1,6 @@
-// PED-006: a chapter that becomes readable while the learner was shown the warm-up is offered with a toast that
-// stays until tapped, instead of opening on its own; without the warm-up the app opens it as before.
+// PED-006: a chapter that becomes readable while the learner was shown the warm-up is offered on the warm-up card
+// (ready message with Read beside it) instead of opening on its own; when the run ends the card moves to a host
+// that stays until Read or Close. Without the warm-up the app opens the chapter as before.
 import assert from 'node:assert/strict';
 import { loadFactory, deps } from './support/factory-harness.mjs';
 
@@ -10,58 +11,61 @@ const harnessDocument = globalThis.document;
 const story = () => ({ id: 'story', operationId: 'op1', activePathId: 'original', paths: [{ id: 'original', name: 'Original', entries: [{ chapterId: 'c1', versionId: 'v1' }, { chapterId: 'chapter-op1', versionId: 'version-op1' }] }] });
 
 function build({ shown, readerOpen = true }) {
-  const calls = [], toasts = [], current = story(), runtime = { pipeline: null, readerGeneration: null };
+  const calls = [], toasts = [], offers = [], current = story(), runtime = { pipeline: null, readerGeneration: null };
   const elements = new Map(), $ = id => { if (!elements.has(id)) elements.set(id, { id, hidden: ['word-note-popover', 'selection-toolbar'].includes(id), open: id === 'reader-dialog' && readerOpen, scrollIntoView() {} }); return elements.get(id); };
+  const loading = { openReadyButton: { hidden: true, textContent: '' } };
   globalThis.document = { activeElement: null, visibilityState: 'visible' };
   const results = createGenerationResults(deps({
-    $, runtime, state: { stories: [current], readerId: 'story', readerChapter: 0, readerPositions: {}, activeChapterRequest: { storyId: 'story', loading: {}, opened: false } },
+    $, runtime, state: { stories: [current], readerId: 'story', readerChapter: 0, readerPositions: {}, activeChapterRequest: { storyId: 'story', loading, opened: false } },
     selectedPath: s => s.paths[0], readerPanel: () => ({ scrollTop: 0 }), elementInView: () => true, isViewingChapter: () => false,
     ensureReaderOpen: async s => { calls.push(`open:${s.id}`); }, generationAction: () => calls.push('genAction'),
     setReaderGeneration: value => { runtime.readerGeneration = value; }, renderReaderGeneration() {}, updateReader: () => calls.push('updateReader'),
     renderChapterNavigation() {}, renderReaderActions() {}, updateReaderNavigation() {}, queueBackgroundContext() {}, notifyResult() {},
-    toast: (message, options) => toasts.push({ message, options }),
-    vocabWarmup: { wasShown: id => shown && id === 'op1', hold: (...args) => calls.push(`hold:${args.join(':')}`) }
+    toast: message => toasts.push(message),
+    vocabWarmup: { wasShown: id => shown && id === 'op1', offer: (opId, storyId, offer) => offers.push({ opId, storyId, ...offer }), keep: (opId, host) => { calls.push(`keep:${host.id}`); return true; } }
   }));
-  return { results, calls, toasts, runtime };
+  return { results, calls, toasts, offers, runtime, loading };
 }
 const continueOp = { id: 'op1', kind: 'continue', target: { storyId: 'story', pathId: 'original', entries: [{ chapterId: 'c1', versionId: 'v1' }] } };
 
-// 1. Create: offered, not opened; Read opens the story.
+// 1. Create: offered on the card and kept on the Create page, not opened, no toast; Read opens the story.
 {
   const t = build({ shown: true });
   t.results.showOperationResult({ id: 'op1', kind: 'create' });
   assert.ok(!t.calls.includes('open:story'), 'the story does not open on its own');
-  const offer = t.toasts.at(-1);
-  assert.equal(offer.options?.key, 'story');
-  assert.equal(offer.options.action.label, 'Read');
-  await offer.options.action.run();
+  assert.deepEqual(t.toasts, []);
+  assert.ok(t.calls.includes('keep:warmup-ready-create'));
+  const offer = t.offers.at(-1);
+  assert.equal(offer.storyId, 'story');
+  await offer.onRead();
   assert.ok(t.calls.includes('open:story'));
 }
-// 1b. Notes finishing after an offered story: the offer is renewed without saying notes are on their way.
+// 1b. Notes finishing after the story became readable: the offer is kept on the Create page.
 {
   const t = build({ shown: true, readerOpen: false });
   t.results.showOperationResult({ id: 'op1', kind: 'create', earlyApplied: true });
-  assert.equal(t.toasts.at(-1).message, 'Your story is ready.');
-  assert.equal(t.toasts.at(-1).options.action.label, 'Read');
+  assert.ok(t.calls.includes('keep:warmup-ready-create'));
+  assert.deepEqual(t.toasts, []);
 }
 // 2. Create without the warm-up opens as before.
 {
   const t = build({ shown: false });
   t.results.showOperationResult({ id: 'op1', kind: 'create' });
   assert.ok(t.calls.includes('open:story'));
+  assert.deepEqual(t.offers, []);
 }
-// 3. Continue while watching the chapter card: offered (ready bar plus toast) instead of switching chapters.
+// 3. Continue while watching the chapter card: offered on the card (and kept) instead of switching chapters.
 {
   const t = build({ shown: true });
   t.results.showOperationResult(continueOp);
   assert.equal(t.runtime.readerGeneration.phase, 'ready');
   assert.ok(!t.calls.includes('updateReader'), 'the reader stays on its chapter');
-  const offer = t.toasts.at(-1);
-  assert.equal(offer.options.action.label, 'Read');
-  offer.options.action.run();
+  assert.ok(t.calls.includes('keep:warmup-ready-reader'));
+  const offer = t.offers.at(-1);
+  offer.onRead();
   assert.ok(t.calls.includes('genAction'), 'Read follows the status bar offer');
   t.runtime.readerGeneration = null; t.calls.length = 0;
-  offer.options.action.run();
+  offer.onRead();
   assert.deepEqual(t.calls, [], 'Read does nothing once the offer has been taken (never cancels a run)');
 }
 // 4. Continue while watching, without the warm-up: opens as before.
@@ -71,24 +75,42 @@ const continueOp = { id: 'op1', kind: 'continue', target: { storyId: 'story', pa
   assert.ok(t.calls.includes('updateReader'));
 }
 globalThis.document = harnessDocument;
-// 5. Held runs keep the warm-up after the chapter became readable, until released.
+// 5. The card: an offer shows the ready message with Read beside it and keeps the warm-up after the chapter became
+// readable; keep moves it into a host; Read or Close releases it.
 {
   const warmup = createVocabWarmup(deps({ SPEECH_LANGUAGES: { ja: 'ja-JP' }, state: { furigana: true } }));
   const plan = { vocabulary: [{ word: '朝', meaning: 'morning' }], grammar: [], guidance: '' };
   const op = { id: 'op1', kind: 'create', language: 'ja', stage: 'notes', plan };
-  const root = warmup.createView();
+  const root = warmup.createView(), { ready, readyText, read, close } = root.parts;
   assert.equal(warmup.wasShown('op1'), false);
   warmup.paint(root, op);
   assert.equal(warmup.wasShown('op1'), true);
+  assert.equal(ready.hidden, true);
   assert.equal(warmupVisible({ ...op, earlyApplied: true }), false);
-  warmup.hold('op1', 'story');
+  let opened = 0;
+  warmup.offer('op1', 'story', { message: 'Your story is ready', onRead: () => opened++ });
+  assert.equal(ready.hidden, false);
+  assert.match(readyText.textContent, /Your story is ready/);
   warmup.paint(root, { ...op, earlyApplied: true });
-  assert.equal(root.hidden, false, 'held: the warm-up stays');
+  assert.equal(root.hidden, false, 'offered: the warm-up stays');
+  const host = document.createElement('div'); host.hidden = true;
+  assert.equal(warmup.keep('op1', host), true);
+  assert.equal(host.hidden, false);
+  assert.equal(host.dataset.storyId, 'story');
+  warmup.paint(root, null);
+  assert.equal(root.hidden, false, 'a kept card is no longer painted by the progress card');
   warmup.release('other');
-  warmup.paint(root, { ...op, earlyApplied: true });
-  assert.equal(root.hidden, false);
-  warmup.release('story');
-  warmup.paint(root, { ...op, earlyApplied: true });
-  assert.equal(root.hidden, true, 'released once the story opens');
+  assert.equal(host.hidden, false);
+  await read.dispatch('click');
+  assert.equal(opened, 1);
+  assert.equal(host.hidden, true, 'Read releases the card');
+  // Close releases without opening.
+  const root2 = warmup.createView();
+  warmup.paint(root2, { ...op, id: 'op2' });
+  warmup.offer('op2', 'story', { message: 'Chapter 2 is ready', onRead: () => opened++ });
+  await root2.parts.close.dispatch('click');
+  assert.equal(opened, 1);
+  warmup.paint(root2, { ...op, id: 'op2', earlyApplied: true });
+  assert.equal(root2.hidden, true, 'closed: the warm-up ends');
 }
-console.log('PASS warm-up ready offer: no automatic opening after the warm-up, sticky Read toast, held warm-up');
+console.log('PASS warm-up ready offer: offered on the card, kept after the run, no automatic opening, Read and Close');

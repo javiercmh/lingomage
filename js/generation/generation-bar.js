@@ -4,7 +4,7 @@
 // The code is the former app.js section, moved verbatim; app.js calls createGenerationBar where it used to be.
 
 export function createGenerationBar({
-  $, activeChapter, activeVersion, clearReadyToast = () => {}, maybeStartBackgroundContext, notesProgressMessage, openReader,
+  $, activeChapter, activeVersion, releaseWarmup = () => {}, maybeStartBackgroundContext, notesProgressMessage, openReader,
   persistReaderPosition, persistReaderStory, readerPanel, readerStory, releaseInvalidReaderResponse,
   rememberReaderPosition, revealRecovery, runtime, savePendingReaderResult, selectedPath, setView, state, toast,
   updateReader
@@ -105,6 +105,11 @@ export function createGenerationBar({
       : inReader ? [...(document.querySelectorAll?.('.help-request-recovery') || []), $('reader-memory-recovery')] : [];
     return cards.some(card => elementInView(card, inReader));
   }
+  // A ready warm-up card (PED-006) carries its own Read button, so the bar stays away while that card is on screen.
+  function warmupOfferInView(status) {
+    if (status?.storyId == null || typeof document === 'undefined' || !document.querySelectorAll) return false;
+    return [...document.querySelectorAll('.vocab-warmup.is-ready')].some(card => !card.hidden && card.dataset.storyId === String(status.storyId) && elementInView(card, $('reader-dialog').open));
+  }
   function workingCardInView(status) {
     if (status?.phase !== 'working' || state.pendingReaderResult) return false;
     if (status.storyId == null) {
@@ -132,7 +137,7 @@ export function createGenerationBar({
     const bar = $('reader-generation-bar'), appBar = $('generation-status-bar');
     if (!bar || !appBar) return;
     if (runtime.readerGeneration?.phase === 'ready' && !runtime.readerGeneration.helpId && isViewingChapter(runtime.readerGeneration)) {
-      clearReadyToast(runtime.readerGeneration.storyId);
+      releaseWarmup(runtime.readerGeneration.storyId);
       runtime.readerGeneration = null;
     } else if (runtime.readerGeneration?.phase === 'working' && runtime.readerGeneration.readyTarget && isViewingChapter(runtime.readerGeneration.readyTarget)) {
       delete runtime.readerGeneration.readyTarget;
@@ -140,10 +145,10 @@ export function createGenerationBar({
       if (op?.earlyApplied) runtime.readerGeneration.message = typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : 'Adding notes…';
       if (state.activeChapterRequest?.storyId === state.readerId) state.activeChapterRequest.opened = true;
       $('reader-chapter-status').hidden = true;
-      clearReadyToast(runtime.readerGeneration.storyId);
+      releaseWarmup(runtime.readerGeneration.storyId);
     }
     const status = runtime.readerGeneration;
-    const view = recoveryCardInView(status) || workingCardInView(status) ? null : generationView(status);
+    const view = recoveryCardInView(status) || workingCardInView(status) || warmupOfferInView(status) ? null : generationView(status);
     if (view) view.canJump = canJumpToWorkingCard(status, view);
     scheduleReadyDismiss(status, view);
     const inReader = Boolean(view) && status.storyId != null && status.storyId === state.readerId && $('reader-dialog').open;
@@ -164,7 +169,7 @@ export function createGenerationBar({
   for (const id of ['reader-generation-dismiss', 'generation-status-dismiss']) $(id).addEventListener('click', () => setReaderGeneration(null));
   let recoveryVisibilityFrame=0;
   function scheduleRecoveryVisibility() {
-    if (!['error', 'working'].includes(runtime.readerGeneration?.phase) || recoveryVisibilityFrame) return;
+    if (!['error', 'working', 'ready'].includes(runtime.readerGeneration?.phase) || recoveryVisibilityFrame) return;
     recoveryVisibilityFrame=requestAnimationFrame(()=>{ recoveryVisibilityFrame=0; renderReaderGeneration(); });
   }
   // Resolves after the reader's own close handler has run (the close event is dispatched asynchronously).
@@ -226,7 +231,7 @@ export function createGenerationBar({
         status.message = op?.earlyApplied && typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : 'Adding notes…';
         if (state.activeChapterRequest?.storyId === status.storyId) state.activeChapterRequest.opened = true;
         $('reader-chapter-status').hidden = true;
-        clearReadyToast(status.storyId);
+        releaseWarmup(status.storyId);
         renderReaderGeneration();
       }
       focusTarget.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
