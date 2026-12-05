@@ -48,22 +48,34 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     const back = document.createElement('span'); back.className = 'warmup-back'; back.setAttribute('aria-live', 'polite');
     card.append(kind, front, back);
     const nav = document.createElement('div'); nav.className = 'warmup-nav';
-    const previous = document.createElement('button'); previous.type = 'button'; previous.className = 'small-btn small-btn-quiet warmup-back-btn'; previous.textContent = '‹ Back';
+    // Icons match the reader: chapter chevrons for paging, the shared speaker for listening.
+    const previous = document.createElement('button'); previous.type = 'button'; previous.className = 'small-btn warmup-step'; previous.setAttribute('aria-label', 'Previous card');
+    previous.innerHTML = '<svg class="reader-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
     const dots = document.createElement('span'); dots.className = 'warmup-dots'; dots.setAttribute('aria-hidden', 'true');
-    const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'small-btn warmup-listen'; listen.textContent = '🔊';
-    const next = document.createElement('button'); next.type = 'button'; next.className = 'small-btn small-btn-strong warmup-next';
+    const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'icon-btn inline-listen warmup-listen';
+    listen.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>';
+    const next = document.createElement('button'); next.type = 'button'; next.className = 'small-btn warmup-step';
+    next.innerHTML = '<svg class="reader-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
     nav.append(previous, dots, listen, next);
     root.append(head, card, nav);
     Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '' }, parts: { count, card, kind, front, back, previous, dots, listen, next } });
-    const advance = () => {
-      const view = root.warmup;
-      if (!view.revealed) view.revealed = true;
-      else { view.index = (view.index + 1) % view.cards.length; view.revealed = false; }
-      render(root);
+    // The learner moves on whether or not they revealed the card; the last card wraps to the first.
+    const step = delta => {
+      const view = root.warmup, index = view.index + delta;
+      if (!view.cards.length || index < 0) return false;
+      view.index = index % view.cards.length; view.revealed = false; render(root);
+      return true;
     };
-    card.addEventListener('click', () => { if (!root.warmup.revealed) advance(); });
-    next.addEventListener('click', advance);
-    previous.addEventListener('click', () => { const view = root.warmup; if (view.index > 0) { view.index--; view.revealed = false; render(root); } });
+    const flip = () => { root.warmup.revealed = !root.warmup.revealed; render(root); };
+    let suppressClick = false;
+    card.addEventListener('click', () => { if (suppressClick) { suppressClick = false; return; } flip(); });
+    next.addEventListener('click', () => step(1));
+    previous.addEventListener('click', () => step(-1));
+    root.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      if (step(event.key === 'ArrowRight' ? 1 : -1)) event.preventDefault();
+    });
+    attachSwipe(card, delta => { suppressClick = true; setTimeout(() => { suppressClick = false; }, 120); return step(delta); });
     listen.addEventListener('click', async () => {
       const view = root.warmup, item = view.cards[view.index];
       if (!item || item.kind !== 'word' || !speech.available) return;
@@ -71,6 +83,36 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
       catch (error) { toast(`Could not play audio: ${error.message}`); }
     });
     return root;
+  }
+
+  // Horizontal swipes on the card page through it (left: next, right: previous); vertical drags still scroll.
+  // The card follows the finger and springs back when the swipe is too short or there is no previous card.
+  function attachSwipe(card, onSwipe) {
+    let pointerId = null, startX = 0, startY = 0, startTime = 0, locked = false, dx = 0;
+    const reset = () => { pointerId = null; locked = false; dx = 0; card.classList.remove('swiping'); card.style.removeProperty('--warmup-swipe-x'); };
+    card.addEventListener('pointerdown', event => {
+      if (pointerId !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      pointerId = event.pointerId; startX = event.clientX; startY = event.clientY; startTime = Date.now(); locked = false; dx = 0;
+    });
+    card.addEventListener('pointermove', event => {
+      if (event.pointerId !== pointerId) return;
+      const moveX = event.clientX - startX, moveY = event.clientY - startY;
+      if (!locked) {
+        if (Math.hypot(moveX, moveY) < 10) return;
+        if (Math.abs(moveX) <= Math.abs(moveY) * 1.4) { pointerId = null; return; }
+        locked = true; card.classList.add('swiping'); card.setPointerCapture?.(pointerId);
+      }
+      dx = moveX; card.style.setProperty('--warmup-swipe-x', `${dx}px`);
+    });
+    const finish = (event, completed) => {
+      if (event.pointerId !== pointerId) return;
+      const wasLocked = locked, offset = dx, velocity = Math.abs(offset) / Math.max(1, Date.now() - startTime);
+      try { if (wasLocked && card.hasPointerCapture?.(pointerId)) card.releasePointerCapture(pointerId); } catch {}
+      reset();
+      if (wasLocked && completed && (Math.abs(offset) >= 48 || (Math.abs(offset) >= 24 && velocity >= 0.4))) onSwipe(offset < 0 ? 1 : -1);
+    };
+    card.addEventListener('pointerup', event => finish(event, true));
+    card.addEventListener('pointercancel', event => finish(event, false));
   }
 
   // Called on every progress repaint; it rebuilds only when the run, the card, the reveal or furigana changes.
@@ -108,12 +150,11 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, state, toast }) {
     card.dataset.revealed = String(view.revealed);
     card.setAttribute('aria-label', view.revealed ? `${item.front}: ${item.back}` : `${item.front}. Show the meaning`);
     previous.disabled = view.index === 0;
+    next.setAttribute('aria-label', view.index === view.cards.length - 1 ? 'Back to the first card' : 'Next card');
     dots.replaceChildren();
     view.cards.forEach((_, index) => { const dot = document.createElement('i'); if (index <= view.index) dot.className = 'on'; dots.append(dot); });
     listen.hidden = item.kind !== 'word' || !speech.available;
-    listen.setAttribute('aria-label', `Listen to ${item.front}`);
-    const last = view.index === view.cards.length - 1;
-    next.textContent = !view.revealed ? 'Show' : last ? 'Start over' : 'Next ›';
+    listen.setAttribute('aria-label', `Listen to ${item.front}`); listen.title = 'Listen';
   }
 
   return { createView, paint };

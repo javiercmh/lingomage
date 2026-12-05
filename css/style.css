@@ -163,8 +163,10 @@ select.field { padding-right: 48px; appearance: none; -webkit-appearance: none; 
 .warmup-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .warmup-head h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; }
 .warmup-count { flex: none; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.warmup-card { display: flex; width: 100%; min-height: 132px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 14px; border: 1px solid rgba(122,167,255,.25); border-radius: 16px; background: rgba(79,131,241,.12); color: var(--ink); text-align: center; }
-.warmup-card[data-revealed="false"]:hover { background: rgba(79,131,241,.18); }
+.warmup-card { display: flex; width: 100%; min-height: 132px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 14px; border: 1px solid rgba(122,167,255,.25); border-radius: 16px; background: rgba(79,131,241,.12); color: var(--ink); text-align: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; transform: translateX(var(--warmup-swipe-x, 0px)); transition: transform .16s ease-out; }
+.warmup-card.swiping { transition: none; }
+@media (prefers-reduced-motion: reduce) { .warmup-card { transition: none; } }
+.warmup-card:hover { background: rgba(79,131,241,.18); }
 .warmup-card:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 .warmup-kind { color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
 .warmup-front { font-size: 28px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
@@ -175,6 +177,9 @@ select.field { padding-right: 48px; appearance: none; -webkit-appearance: none; 
 .warmup-back.warmup-hint { color: var(--muted); font-size: 12px; }
 .warmup-nav { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .warmup-nav .small-btn:disabled { opacity: .4; cursor: default; }
+.warmup-step { display: inline-flex; width: 44px; padding: 0; align-items: center; justify-content: center; }
+.warmup-nav .warmup-listen { flex: 0 0 44px; width: 44px; height: 44px; border: 0; background: transparent; }
+.warmup-nav .warmup-listen[hidden] { display: none; }
 .warmup-dots { display: flex; flex: 1; justify-content: center; gap: 5px; }
 .warmup-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.15); }
 .warmup-dots i.on { background: var(--accent); }

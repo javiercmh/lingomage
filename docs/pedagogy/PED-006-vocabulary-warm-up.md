@@ -7,7 +7,7 @@
 
 ## Decision and learner need
 
-Generating a chapter takes from tens of seconds to minutes. The learner asked for an active way to spend that wait. Once the language plan ([PED-004](PED-004-level-guided-generation.md)) is saved, the waiting card shows its vocabulary and grammar focuses as flip cards, one at a time: the headword (with furigana for Japanese) and a prompt to think of the meaning, which a tap reveals. Words come first, then grammar focuses; a card can be listened to with device speech. The warm-up ends when the chapter can be read.
+Generating a chapter takes from tens of seconds to minutes. The learner asked for an active way to spend that wait. Once the language plan ([PED-004](PED-004-level-guided-generation.md)) is saved, the waiting card shows its vocabulary and grammar focuses as flip cards, one at a time: the headword (with furigana for Japanese) and a prompt to think of the meaning, which a tap reveals; the learner can swipe on without revealing a word they already know. Words come first, then grammar focuses; a card can be listened to with device speech. The warm-up ends when the chapter can be read.
 
 Product assumptions:
 
@@ -39,3 +39,4 @@ Revisit if learners find the warm-up distracting or misleading (for example, pla
 
 - 2026-12-05: flip-card warm-up from the language plan, with Japanese plan readings (prompt 2026-12-05.1).
 - 2026-12-05: removed the card's helper line (the caveat that words may not appear and that nothing is saved) and shortened the reveal prompt, at the learner's request; behavior unchanged.
+- 2026-12-05: revealing is optional; swipe, arrow keys and chevron buttons move between cards, and the controls use the app's chevron and speaker icons, at the learner's request; behavior otherwise unchanged.

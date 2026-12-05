@@ -44,7 +44,8 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.deepEqual(headwordSegments('Markt', 'x', 'de'), [{ text: 'Markt' }]);
 }
 
-// 4. Flip cards: hidden meaning, Show reveals, Next moves on, Back returns, the last card starts over.
+// 4. Flip cards: the meaning is hidden until the card is tapped (tapping again hides it); the learner can move on
+// without revealing, by button, swipe or arrow key; the last card wraps to the first.
 {
   const state = { furigana: true };
   const warmup = createVocabWarmup(deps({ SPEECH_LANGUAGES, state }));
@@ -55,33 +56,52 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.equal(count.textContent, '1 of 4');
   assert.equal(text(front), '買(か)う');
   assert.match(back.textContent, /^Tap to reveal meaning$/);
-  assert.equal(next.textContent, 'Show');
   assert.equal(previous.disabled, true);
+  assert.equal(next.getAttribute('aria-label'), 'Next card');
   assert.equal(listen.hidden, true, 'no speech host');
   await card.dispatch('click');
   assert.equal(back.textContent, 'to buy');
-  assert.equal(next.textContent, 'Next ›');
-  await card.dispatch('click'); // tapping a revealed card does not skip ahead
+  await card.dispatch('click'); // tapping a revealed card hides it again and stays on the card
   assert.equal(count.textContent, '1 of 4');
-  await next.dispatch('click');
+  assert.match(back.textContent, /^Tap to reveal meaning$/);
+  await next.dispatch('click'); // moving on does not require revealing
   assert.equal(count.textContent, '2 of 4');
   assert.equal(text(front), '友達(ともだち)');
-  assert.match(back.textContent, /^Tap to reveal meaning$/);
+  await card.dispatch('click'); await next.dispatch('click'); await previous.dispatch('click');
+  assert.match(back.textContent, /^Tap to reveal meaning$/, 'cards are hidden again when revisited');
   await previous.dispatch('click');
   assert.equal(count.textContent, '1 of 4');
   // A repaint of the same run keeps the learner's place.
   warmup.paint(root, op({ stage: 'enrich' }));
   assert.equal(count.textContent, '1 of 4');
-  for (let i = 0; i < 3; i++) { await next.dispatch('click'); await next.dispatch('click'); }
+  // Swipes: left goes forward, right goes back, a short drag or a vertical drag does nothing, and no click flips.
+  const swipe = async (dx, dy = 0) => {
+    await card.dispatch('pointerdown', { pointerId: 1, pointerType: 'touch', clientX: 200, clientY: 100 });
+    await card.dispatch('pointermove', { pointerId: 1, clientX: 200 + dx, clientY: 100 + dy });
+    await card.dispatch('pointerup', { pointerId: 1, clientX: 200 + dx, clientY: 100 + dy });
+  };
+  await swipe(-80);
+  assert.equal(count.textContent, '2 of 4');
+  await card.dispatch('click'); // the click that follows a swipe is swallowed
+  assert.match(back.textContent, /^Tap to reveal meaning$/);
+  await swipe(90);
+  assert.equal(count.textContent, '1 of 4');
+  await swipe(90); // no card before the first
+  assert.equal(count.textContent, '1 of 4');
+  await swipe(-15); await swipe(-20, 80);
+  assert.equal(count.textContent, '1 of 4');
+  await new Promise(resolve => setTimeout(resolve, 150)); // later taps flip again
+  // Arrow keys page through the cards.
+  await root.dispatch('keydown', { key: 'ArrowRight' }); await root.dispatch('keydown', { key: 'ArrowRight' }); await root.dispatch('keydown', { key: 'ArrowRight' });
   assert.equal(count.textContent, '4 of 4');
   assert.match(back.textContent, /^Tap to reveal explanation$/);
-  await next.dispatch('click');
+  assert.equal(next.getAttribute('aria-label'), 'Back to the first card');
+  await card.dispatch('click');
   assert.equal(back.textContent, 'You meet someone with に.');
-  assert.equal(next.textContent, 'Start over');
   await next.dispatch('click');
   assert.equal(count.textContent, '1 of 4');
   // A new run starts from its first card; the early-opened chapter hides the warm-up.
-  await next.dispatch('click'); await next.dispatch('click');
+  await next.dispatch('click');
   warmup.paint(root, op({ id: 'op-2' }));
   assert.equal(count.textContent, '1 of 4');
   warmup.paint(root, op({ id: 'op-2', earlyApplied: true }));
@@ -110,7 +130,7 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
     bridge.speech.speak = async () => { throw new Error('No voice'); };
     await listen.dispatch('click');
     assert.deepEqual(toasts, ['Could not play audio: No voice']);
-    for (let i = 0; i < 3; i++) { await next.dispatch('click'); await next.dispatch('click'); }
+    for (let i = 0; i < 3; i++) await next.dispatch('click');
     assert.equal(listen.hidden, true, 'grammar card');
   } finally {
     bridge.speech.available = false;
