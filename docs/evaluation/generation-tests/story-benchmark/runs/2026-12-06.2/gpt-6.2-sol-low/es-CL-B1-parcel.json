@@ -1,0 +1,44 @@
+{
+  "id": "es-CL-B1-parcel",
+  "language": "es-CL",
+  "level": "B1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:52:28.188Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "paquete",
+        "meaning": "parcel"
+      },
+      {
+        "word": "etiqueta",
+        "meaning": "label on the parcel"
+      },
+      {
+        "word": "a nombre de",
+        "meaning": "under someone's name"
+      },
+      {
+        "word": "confundir",
+        "meaning": "to mix up"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfecto y pretérito: pensaba que… hasta que vio…",
+        "explanation": "Use the imperfect for what the customer thought and the preterite for the moment they noticed the mistake."
+      },
+      {
+        "focus": "Posesivos: el mío, el suyo",
+        "explanation": "Use possessive pronouns to avoid repeating paquete, but name the owner if el suyo could refer to either person."
+      }
+    ],
+    "guidance": "Keep the exchange at the counter. Show the shopkeeper pointing to a name printed on the label to make etiqueta and a nombre de clear and reveal whose parcel it is."
+  },
+  "title": "Dos paquetes para Elena",
+  "story": "Cuando Elena Rojas llegó al almacén, había dos paquetes sobre el mesón. Los dos eran del mismo tamaño y estaban envueltos en papel café. Uno tenía una esquina un poco aplastada.\n\n—Vengo a buscar un paquete. Soy Elena —dijo.\n\n—Ah, sí. Es este —respondió la dueña del almacén, y le acercó el de la esquina aplastada.\n\nElena pensaba que era el suyo hasta que vio una estrella azul dibujada en el papel. Su hermana, que le mandaba un libro, no solía dibujar nada en los paquetes. Además, la caja pesaba mucho más de lo que esperaba.\n\n—¿Está segura de que este es el mío?\n\n—Mire, está a nombre de Elena —dijo la dueña. Con el dedo, le señaló el nombre impreso en la etiqueta blanca de la caja.\n\n—Sí, pero ahí dice Elena Soto. Yo soy Elena Rojas.\n\nLa dueña se puso los lentes y leyó el nombre completo. Luego se rio.\n\n—¡Pero si Elena Soto soy yo! Dejé mi paquete al lado del suyo y, cuando usted dijo «Elena», ni siquiera miré el apellido.\n\nGiró la otra caja. La etiqueta estaba en el lado que daba a la pared. Esta vez, las dos leyeron juntas: «Elena Rojas».\n\n—Ahora sí —dijo Elena. Levantó su caja con una mano—. Este pesa como un libro.\n\nLa dueña tomó su propio paquete con las dos manos. Al moverlo, algo sonó dentro.\n\n—Qué raro —dijo—. Mi hijo me avisó que me mandaba una bufanda.\n\nElena ya tenía la mano en el bolso para guardarse el libro, pero dejó la caja sobre el mesón. La dueña volvió a mover la suya y las dos oyeron el mismo ruido, como si rodara una bolita.\n\n—Bueno —dijo la dueña, mientras buscaba las tijeras debajo del mesón—. Por lo menos ahora sé que me toca abrirlo a mí."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ru-A2",
+  "language": "ru",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:51:42.951Z",
+  "seconds": 16,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "вокзал",
+        "meaning": "railway station"
+      },
+      {
+        "word": "билет",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "сверить",
+        "meaning": "to check against each other"
+      },
+      {
+        "word": "перепутать",
+        "meaning": "to mix up"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Куда? — в + accusative",
+        "explanation": "Use «в» with the accusative to name the city a train is going to, as in «поезд в Москву»."
+      },
+      {
+        "focus": "У меня …, а у тебя …",
+        "explanation": "Use «а» to contrast what is written on the two friends’ tickets."
+      }
+    ],
+    "guidance": "Keep the scene at the station and let the friends discover the mismatch by reading the city names aloud. If you use «сверить», show them putting their tickets side by side and pointing to the city names. Omit «перепутать» if the cause of the mismatch is unclear."
+  },
+  "title": "Два билета",
+  "story": "На вокзале Лена и Саша стояли перед большим экраном. На экране были города и время отправления поездов.\n\n— Наш поезд в Тулу через двадцать минут, — сказала Лена. — Давай посмотрим, откуда он уходит.\n\nСаша достал билет из кармана и нахмурился.\n\n— В Тулу? У меня тут написано «Калуга».\n\n— А у меня — «Тула». Давай сверим билеты.\n\nОни положили билеты рядом на скамейку. Лена показала пальцем на слово «Тула», а Саша — на слово «Калуга». Потом они посмотрели на время. Оба поезда уходили в одну и ту же минуту.\n\n— Вот почему я ничего не заметил, — сказал Саша. — Я посмотрел только на время.\n\n— Мама ждёт нас в Туле к обеду, — сказала Лена. — Пойдём к кассе. Может, ещё есть место в моём поезде.\n\nУ кассы стояли три человека. Саша встал за ними и снова посмотрел на свой билет.\n\n— К окну или у двери? — спросила Лена.\n\n— Если есть место рядом с тобой, мне всё равно."
+}

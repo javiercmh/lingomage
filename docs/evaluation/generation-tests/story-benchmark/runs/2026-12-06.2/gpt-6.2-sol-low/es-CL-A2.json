@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-A2",
+  "language": "es-CL",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:52:18.141Z",
+  "seconds": 16,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "estación",
+        "meaning": "train station"
+      },
+      {
+        "word": "pasaje",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "destino",
+        "meaning": "place the train goes to"
+      },
+      {
+        "word": "andén",
+        "meaning": "platform where passengers wait"
+      },
+      {
+        "word": "comparar",
+        "meaning": "look at both tickets to see how they differ"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "ir a + place",
+        "explanation": "Use ir a with a city name to say where each train goes."
+      },
+      {
+        "focus": "pero",
+        "explanation": "Use pero to contrast what the two friends read on their tickets."
+      }
+    ],
+    "guidance": "Show each friend pointing to a different city name on their pasaje so the meaning of destino is clear. If andén fits naturally, show people waiting there beside the train. Keep the scene at the station and end when the friends decide what to do next."
+  },
+  "title": "Dos pasajes, dos destinos",
+  "story": "Clara y Diego llegaron a la estación con tiempo. Iban a pasar el fin de semana en Linares, en casa de la abuela de Clara. En el andén, varias personas esperaban al lado del tren.\n\n—Es este —dijo Clara—. Mira, sale a las diez.\n\nDiego sacó su pasaje del bolsillo.\n\n—El mío también dice las diez, pero ¿por qué dice Chillán?\n\nClara puso su pasaje junto al de Diego para compararlos. Los dos tenían la misma fecha y la misma hora. Clara señaló el nombre de Linares en su pasaje.\n\n—Mi destino es Linares. ¿Ves? Está aquí, debajo de la hora.\n\n—Y el mío es Chillán —dijo Diego, con el dedo sobre el nombre de la otra ciudad—. Anoche compré el pasaje muy rápido.\n\n—A lo mejor es el mismo tren —dijo Clara—. ¿Parará en las dos ciudades?\n\nDiego miró el reloj de la estación. Faltaban diez minutos.\n\n—Vamos a la ventanilla. Si el tren para en Linares, pregunto si puedo bajarme allí con este pasaje.\n\nClara guardó su pasaje y los dos dejaron la fila."
+}

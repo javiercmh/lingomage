@@ -1,0 +1,44 @@
+{
+  "id": "de-A2",
+  "language": "de",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:50:34.581Z",
+  "seconds": 16,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "die Fahrkarte",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "das Reiseziel",
+        "meaning": "destination"
+      },
+      {
+        "word": "vergleichen",
+        "meaning": "to compare"
+      },
+      {
+        "word": "das Gleis",
+        "meaning": "track"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "nach + city name",
+        "explanation": "Use nach before a city name to say where a train or traveler is going."
+      },
+      {
+        "focus": "Contrasting clauses with aber",
+        "explanation": "Use aber to highlight the difference between the two tickets without changing the usual word order in either clause."
+      }
+    ],
+    "guidance": "Make the mismatch visible: the friends put their tickets side by side and each reads out the city on their own ticket. Let the two city names clarify Reiseziel; if Gleis matters, show a friend pointing to the track number on the station display."
+  },
+  "title": "Zwei Fahrkarten, zwei Städte",
+  "story": "Mila und Ben stehen in der Bahnhofshalle. Sie wollen zusammen nach Bonn fahren. Ben hat Kuchen im Rucksack. Milas Schwester wartet in Bonn auf die beiden.\n\nMila zeigt auf die große Tafel. „Da, der Zug nach Bonn fährt in zehn Minuten von Gleis vier. Wo ist deine Fahrkarte?“\n\nBen holt sie aus seiner Jacke. „Auf meiner steht Gleis sechs.“\n\n„Warte, wir vergleichen die Fahrkarten.“ Mila legt ihre Karte auf den Koffer. Ben legt seine direkt daneben.\n\nMila liest vor: „Reiseziel: Bonn.“\n\n„Reiseziel: Berlin“, liest Ben. Dann schaut er noch einmal hin. „Berlin? Aber ich will doch mit dir nach Bonn!“\n\n„Hast du vielleicht die falsche Karte ausgedruckt?“, fragt Mila.\n\nBen schüttelt den Kopf. „Nein, ich habe gestern nur eine gekauft.“\n\nNeben der großen Tafel ist der Schalter. Dort kann man Fahrkarten kaufen. Zum Glück wartet gerade niemand. Mila nimmt beide Karten vom Koffer. „Komm, wir fragen, ob du die Karte noch ändern kannst.“\n\nAm Schalter sieht eine Frau auf die Uhr. Ben legt seine Fahrkarte vor sie. „Schaffen wir den Zug nach Bonn noch?“"
+}

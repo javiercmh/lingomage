@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
-import {benchmarkCases, currentPrompts, loadRuns, orderedPairs, scoreStories, rankOf} from '../scripts/evaluation/story-benchmark.mjs';
+import {benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf} from '../scripts/evaluation/story-benchmark.mjs';
 
 const cases = benchmarkCases();
-assert.equal(cases.length, 12, 'four languages at three levels');
-assert.ok(cases.every(item => rankOf(item.level) !== undefined && item.input.levelDescription && item.instructions.includes(item.level)));
-assert.equal(currentPrompts().storyPromptHash, currentPrompts().storyPromptHash);
+assert.equal(cases.length, 40, 'four languages, five levels, two topics');
+assert.ok(cases.every(item => rankOf(item.level) >= 0 && item.input.levelDescription && item.instructions.includes(item.level)));
+const current = currentPrompts();
+assert.ok(matchesCurrent({...current, cases: cases.slice(0, 12)}, current), 'added cases leave a run current');
+assert.ok(!matchesCurrent({...current, plan: 'other'}, current) && !matchesCurrent({...current, cases: [{...cases[0], instructions: 'other'}]}, current), 'a changed prompt does not match');
 
 const story = (language, level, windowZipf) => ({language, level, features: {windowZipf}});
 assert.deepEqual(orderedPairs([story('de', 'A1', 5.7), story('de', 'B1', 5.5), story('de', 'C1', 5.6), story('ja', 'N1', 5), story('ru', 'A1', null), story('ru', 'C1', 5)], 'windowZipf'), {correct: 2, total: 3}, 'same language only; missing values left out; lower Zipf is harder');

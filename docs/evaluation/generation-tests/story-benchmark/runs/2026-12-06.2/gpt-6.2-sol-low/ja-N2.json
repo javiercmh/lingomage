@@ -1,0 +1,53 @@
+{
+  "id": "ja-N2",
+  "language": "ja",
+  "level": "N2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:51:26.866Z",
+  "seconds": 23,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "改札口",
+        "meaning": "ticket gate",
+        "reading": "かいさつぐち"
+      },
+      {
+        "word": "見比べる",
+        "meaning": "compare side by side",
+        "reading": "みくらべる"
+      },
+      {
+        "word": "食い違う",
+        "meaning": "not match",
+        "reading": "くいちがう"
+      },
+      {
+        "word": "思い込む",
+        "meaning": "be convinced without checking",
+        "reading": "おもいこむ"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜はずなのに",
+        "explanation": "Use this to contrast what a character expects with what the tickets actually show."
+      },
+      {
+        "focus": "〜わけではない",
+        "explanation": "Use this to rule out an initial explanation without dismissing the problem itself."
+      }
+    ],
+    "guidance": "Keep the friends at the ticket gate and let the mismatch emerge as they hold their tickets side by side. If using 券面 (printed face of a ticket), have one friend point to the station name printed on the ticket as a nearby clue."
+  },
+  "title": "並べた切符",
+  "story": "改札口の手前で、奈緒は紙袋を持ち直した。中には、春香が好きな栗まんじゅうが二つ入っている。電車に乗ったら一緒に食べるつもりだった。\n\n「ねえ、私たち、同じ駅まで行くんだよね？」\n\n先に切符を出した春香が、改札に入る直前で足を止めた。奈緒も上着のポケットから切符を取り出した。二人は通行の邪魔にならないよう柱のそばに寄り、切符を並べて見比べた。\n\n「私のは川原。奈緒のは……川原温泉だ」\n\n春香の指が、奈緒の切符の駅名をなぞった。同じ行き先のはずなのに、奈緒の切符にだけ「温泉」の二文字がついている。\n\n「駅の名前が変わったわけじゃないよね？」\n「うん。ほら、どっちも載ってる」\n\n春香が改札脇の路線図を指した。川原と川原温泉の間には、駅が三つもあった。\n\n「昨日、『川原で降りよう』って送ったよね」\n「そうだけど、温泉の話をしてたから、川原温泉のことだと思い込んでた」\n\n奈緒がそう言うと、春香はスマートフォンで昨夜のやり取りを開いた。温泉の写真のすぐ下に、春香の「じゃあ、川原で降りよう」があった。\n\n「ああ、この順番で読んだら、そう思うかも。私、川原で降りて、川沿いを歩いて温泉まで行くつもりだったの」\n\n春香が窓の外に目をやった。駅前のタクシーの屋根に、雨粒がぽつぽつと落ち始めていた。\n\n「歩く話は、まだ聞いてない」\n「それも送ったつもりだった」\n\n春香は画面を上へ戻しかけて、苦笑いした。奈緒もつられて笑い、紙袋の口を開いた。\n\n「とりあえず、一個食べる？　雨の中を歩くかどうかは、それから決めよう」\n\n春香が紙袋に手を伸ばす間、二枚の切符はまだ奈緒の手のひらに並んでいた。"
+}

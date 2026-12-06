@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-B2-parcel",
+  "language": "es-CL",
+  "level": "B2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:52:38.237Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "paquete",
+        "meaning": "parcel"
+      },
+      {
+        "word": "etiqueta",
+        "meaning": "label on the parcel"
+      },
+      {
+        "word": "retirar",
+        "meaning": "to pick up a parcel"
+      },
+      {
+        "word": "confundir",
+        "meaning": "to mistake one parcel for another"
+      },
+      {
+        "word": "darse cuenta",
+        "meaning": "to realize what happened"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Creía que… / Resultó que…",
+        "explanation": "Use the imperfect for what a character believed and the preterite to introduce what turned out to be true."
+      },
+      {
+        "focus": "El mío / el suyo",
+        "explanation": "Use possessive pronouns to avoid repeating paquete, but make clear whose parcel el suyo refers to."
+      }
+    ],
+    "guidance": "Keep the mix-up at the counter and distinguish the parcels with a visible detail. If you use comprobante de retiro, show the shopkeeper comparing the name on the slip with the name on the parcel."
+  },
+  "title": "El paquete de la cinta azul",
+  "story": "Cuando Elisa llegó al almacén a retirar su paquete, don Raúl tenía dos cajas del mismo tamaño sobre el mesón. Una llevaba una cinta azul; la otra tenía una esquina hundida.\n\n—Qué bueno que vino —dijo él, acercándole la de la cinta azul—. Llevaba toda la mañana esperando que alguien se llevara esa caja.\n\nElisa ya iba a guardarla en la bolsa cuando vio una palabra escrita a mano en la tapa: «Frágil».\n\n—Qué raro. Yo pedí unas cortinas.\n\n—A lo mejor le mandaron también las barras —dijo don Raúl.\n\n—O a lo mejor este no es el mío.\n\nElisa le pasó el comprobante de retiro. Don Raúl leyó «Elisa Rojas» y se inclinó para mirar la etiqueta de la caja azul. La cinta tapaba el nombre, así que levantó una punta con la uña. Debajo decía «Raúl Rojas».\n\n—Ah, entonces es el suyo —dijo Elisa.\n\nDon Raúl miró la caja como si acabara de aparecer en el mesón.\n\n—Creía que el mío era el de la esquina hundida. Lo dejé ahí para abrirlo después del almuerzo.\n\nLe dio la vuelta a la otra caja. Resultó que la etiqueta de Elisa estaba en la cara que él había apoyado contra la pared. Solo entonces se dio cuenta de que había confundido los paquetes al recibirlos: el repartidor le había dicho «Los dos son para Rojas», y él había apartado para sí el que se veía más maltratado.\n\n—Es que lo mío sí es frágil —explicó, tocando la cinta azul—. Llevo semanas esperando un plato igual a uno que rompí en casa de mi hermana.\n\nElisa recogió su caja y apretó con el pulgar la esquina hundida. El cartón cedió un poco; debajo se notaba la tela.\n\n—Las cortinas sobrevivieron —dijo—. ¿Y su hermana sabe lo del plato?\n\nDon Raúl buscó las tijeras debajo del mesón.\n\n—Sabe que falta uno. Todavía cree que me lo traje para servir torta."
+}

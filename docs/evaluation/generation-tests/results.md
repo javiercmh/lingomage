@@ -120,6 +120,20 @@ First run of the [story benchmark](story-benchmark/README.md), prompt `2026-12-0
 
 Both models follow the level in vocabulary. Sentence length separates B1 from C1 poorly, and in Japanese both write longer sentences at N3 than at N1. Luna's three Japanese stories and its Russian B1 fall short of the length range; Sol's one miss is Japanese N1, by two characters. Limits: one story per cell, one topic, different effort settings; no quality or learning judgement.
 
+### All levels and Japanese readings, GPT-6.2 Sol (2026-12-06)
+
+The run was extended to 40 Sol stories: five levels and two topics. Counts compare stories on the same topic.
+
+| Measure | Neighbouring levels | Two or more levels apart |
+| --- | --- | --- |
+| Words per sentence | 27 of 32 | 45 of 48 |
+| `windowZipf` | 22 of 32 | 47 of 48 |
+| Syllables per word (not Japanese) | 14 of 24 | 32 of 36 |
+
+Mean `windowZipf` is 5.60, 5.49, 5.44, 5.35 and 5.34 from A1/N5 to C1/N1. Levels two apart differ reliably; B2/N2 and C1/N1 do not differ in vocabulary (3 of 8 pairs), only in length and slightly in sentence length. A1 and A2, and B1 and B2, share one length range. 39 of 40 stories are inside their range and no reply was unusable. Of five levels with two stories each per language, single reversals mean little.
+
+Readings were compared word by word with MeCab/IPADIC, and every difference was then judged by an AI without a qualified reviewer: GPT-6.2 Sol differed on 82 of 1,158 words, GPT-6.1 Sol (archived runs) on 155 of 2,198 and GPT-6 Luna (high; archived runs) on 42 of 495. Nearly all differences are MeCab errors or acceptable variants. Luna made four clear errors, all at the okurigana boundary (*見上げた* read み, *取り出した* read で, *話した* read はなし, *分かれる* read わか); none was found for Sol. Different texts and prompt versions, so this is a direction only.
+
 ## Evaluation interpretation
 
 The corrected model comparison contains 24 matched prose/notes samples: German, Russian, Japanese and Chilean Spanish, three requested levels per language, GPT-6.1 Sol low versus GPT-6 Luna high. The earlier GPT-6 Sol comparison is archived separately and excluded. Original prompt/validator provenance and failed requests are retained.

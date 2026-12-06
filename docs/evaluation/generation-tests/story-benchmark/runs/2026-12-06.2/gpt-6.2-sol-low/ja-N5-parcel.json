@@ -1,0 +1,48 @@
+{
+  "id": "ja-N5-parcel",
+  "language": "ja",
+  "level": "N5",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:50:52.679Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "箱",
+        "meaning": "box",
+        "reading": "はこ"
+      },
+      {
+        "word": "店の人",
+        "meaning": "shopkeeper",
+        "reading": "みせのひと"
+      },
+      {
+        "word": "名前",
+        "meaning": "name",
+        "reading": "なまえ"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "だれの／〜のです",
+        "explanation": "Use だれの to ask whose parcel it is and a name followed by のです to answer without repeating the noun."
+      },
+      {
+        "focus": "この箱／その箱",
+        "explanation": "Use この箱 for the box near the speaker and その箱 for the box near the listener."
+      }
+    ],
+    "guidance": "Make 荷物 clear by showing two boxes on the counter. Give the boxes different colors so readers can follow which one each person means, then have the shopkeeper read the names on the boxes to clear up the mix-up."
+  },
+  "title": "赤い箱と青い箱",
+  "story": "「すみません。荷物を取りに来ました。山田です」\n\n店の台の上に、赤い箱と青い箱がありました。赤い箱は山田さんの前にありました。青い箱は店の人の前にありました。\n\n「その箱は山田さんのです」と店の人は言いました。\n「この赤い箱ですか」\n「あ、いいえ。青い箱です」\n\n店の人は青い箱を山田さんの前に置きました。でも、山田さんは箱の上の名前を見て、首をかしげました。\n「ここに『田中』と書いてあります。この箱はだれのですか」\n\n店の人は二つの箱の名前を読みました。\n「あ、本当だ。青い箱は田中さんのです。赤い箱は山田さんのです。すみません」\n\n山田さんは赤い箱を手に取りました。箱は小さいのに、とても重かったです。\n「おばあちゃん、何を入れたのかな」"
+}

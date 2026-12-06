@@ -1,0 +1,44 @@
+{
+  "id": "de-A2-parcel",
+  "language": "de",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:50:33.578Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Paket",
+        "meaning": "parcel"
+      },
+      {
+        "word": "abholen",
+        "meaning": "pick up"
+      },
+      {
+        "word": "gehören",
+        "meaning": "belong to"
+      },
+      {
+        "word": "der Absender",
+        "meaning": "sender"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "gehören + dative",
+        "explanation": "Use the dative for the owner, as in „Das Paket gehört mir.“"
+      },
+      {
+        "focus": "Separable verb abholen",
+        "explanation": "In a simple main clause, ab goes at the end: „Ich hole mein Paket ab.“"
+      }
+    ],
+    "guidance": "Keep the mix-up at the shop counter. If Absender matters, have the shopkeeper point to the name and say „Diese Person hat das Paket geschickt.“ Then show both characters checking the other name before the customer takes the right parcel."
+  },
+  "title": "Zwei Namen auf dem Paket",
+  "story": "Mila legt ihr Handy auf den Ladentisch. „Guten Tag, ich hole mein Paket ab. Hier ist die Nachricht.“\n\nHerr Klein liest die Nachricht und stellt einen großen Karton vor Mila. „Das hier gehört Ihnen. Da steht Mila Weber.“\n\nMila liest ihren Namen auf dem Karton. „Moment, das ist das Paket für meinen Bruder! Das habe ich gestern hier abgegeben.“\n\n„Für Ihren Bruder? Aber hier steht doch Ihr Name.“\n\nMila zeigt auf das kleine Wort über ihrem Namen. „Da steht Absender.“\n\n„Ach, richtig!“ Herr Klein tippt auf das Wort. „Der Absender ist die Person, die das Paket geschickt hat. Das sind hier Sie.“\n\nSie lesen beide den Namen in der Mitte: Jonas Weber. Herr Klein stellt den großen Karton zurück und holt ein kleines Paket aus dem Regal. Diesmal steht Milas Name in der Mitte. Mila und Herr Klein vergleichen auch die Nummer auf dem Paket mit der Nummer in der Nachricht. Sie ist gleich.\n\n„Das gehört mir“, sagt Mila und nimmt das kleine Paket. Dann schaut sie noch einmal zum großen Karton. „Wann fährt das Paket für Jonas denn los?“ Herr Klein schaut auf die Uhr. „Der Fahrer müsste gleich kommen.“"
+}

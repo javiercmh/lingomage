@@ -1,0 +1,53 @@
+{
+  "id": "ja-N2-parcel",
+  "language": "ja",
+  "level": "N2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:51:33.902Z",
+  "seconds": 23,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "宛名",
+        "meaning": "recipient’s name on the label",
+        "reading": "あてな"
+      },
+      {
+        "word": "引き取る",
+        "meaning": "pick up a parcel",
+        "reading": "ひきとる"
+      },
+      {
+        "word": "取り違える",
+        "meaning": "mix up two parcels",
+        "reading": "とりちがえる"
+      },
+      {
+        "word": "心当たり",
+        "meaning": "an idea of whose parcel it might be",
+        "reading": "こころあたり"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜ものだと思い込む",
+        "explanation": "Use this to show that a character was convinced a parcel belonged to someone without checking."
+      },
+      {
+        "focus": "〜わけではない",
+        "explanation": "Use this to correct an inference, such as assuming that the person who dropped off a parcel is also its owner."
+      }
+    ],
+    "guidance": "Keep the mix-up at the counter and distinguish the parcels with a visible detail, such as tape color. Make 宛名 clear by having the shopkeeper point to the name on the label and read it aloud; use polite dialogue and plain narration."
+  },
+  "title": "青いテープの荷物",
+  "story": "商店街の文房具屋で、佐伯はカウンターに預かり票を置いた。\n「妹が預けた荷物を引き取りに来ました。青いテープが貼ってあるそうです」\n\n店主は足元の棚から箱を二つ出した。一つには青いテープ、もう一つには白いテープが貼ってある。佐伯が青いほうに手を伸ばすと、店主は白いほうを押し出した。\n「佐伯様でしたら、こちらです」\n\n店主は白い箱の伝票を指さし、宛名を読み上げた。\n「佐伯真理様。お客様のお名前ではありませんか」\n「はい。でも、妹が預けたからといって、私宛ての荷物だというわけではないんです。頼まれて取りに来ただけで」\n\n店主は「あっ」と声を上げ、青い箱を半回転させた。壁に向いていた側に、佐伯の預かり票と同じ番号が書いてある。\n「失礼しました。お名前を見て、白いほうを取りにいらしたものだと思い込んでいました」\n「私も、青なら間違いないと思って、番号も見ずに手を出してしまって。取り違えるところでしたね」\n\n店主は青い箱を渡したが、白い箱は棚に戻さなかった。\n「では、こちらはお心当たりがありませんか。今朝、開店前に店の前に置いてあったんです」\n\n佐伯は改めて白い箱をのぞき込んだ。宛名の「理」の最後の一画が、右上に長く伸びている。子どもの頃、自分の持ち物に何度も名前を書いてくれた父の字に似ていた。\n「すみません。差出人の欄も見せていただけますか」\n\n店主が箱を手前に傾ける間、佐伯は受け取ったばかりの青い箱を、そっとカウンターに置き直した。"
+}

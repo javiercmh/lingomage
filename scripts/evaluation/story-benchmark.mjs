@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {PROMPT_VERSION, PLAN_INSTRUCTIONS, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
+import {PROMPT_VERSION, PLAN_INSTRUCTIONS, READING_INSTRUCTIONS, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
 import {textFeatures} from '../../js/analysis/text-features.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
 
@@ -14,29 +14,45 @@ const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 // Fixed: changing a case makes scores incomparable with earlier runs. Add cases instead.
 const LANGUAGES = {de: 'German', ja: 'Japanese', ru: 'Russian', 'es-CL': 'Spanish'};
-const BRIEF = 'Two friends at a railway station discover their tickets are for different destinations.';
-const LEVELS = language => language === 'ja' ? ['N5', 'N3', 'N1'] : ['A1', 'B1', 'C1'];
-export const rankOf = level => ({N5: 0, A1: 0, N3: 1, B1: 1, N1: 2, C1: 2})[level];
+const TOPICS = {
+  '': 'Two friends at a railway station discover their tickets are for different destinations.',
+  '-parcel': 'A customer and a shopkeeper misunderstand which parcel belongs to whom.'
+};
+const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1'], JLPT = ['N5', 'N4', 'N3', 'N2', 'N1'];
+export const rankOf = level => Math.max(CEFR.indexOf(level), JLPT.indexOf(level));
 
-// The requests the app sends for a new Scene with that topic and no other preferences (storyInput in js/app.js).
+// The requests the app sends for a new Scene with each topic and no other preferences (storyInput in js/app.js).
 export function benchmarkCases() {
   const profiles = read(path.join(ROOT, 'data/learning-profiles.json'));
-  return Object.keys(LANGUAGES).flatMap(language => LEVELS(language).map(level => {
+  return Object.keys(LANGUAGES).flatMap(language => (language === 'ja' ? JLPT : CEFR).flatMap(level => {
     const {framework, levels} = profiles.standardizedLevels[language], guide = levels.find(item => item.id === level);
-    return {
-      id: `${language}-${level}`, language, level,
+    return Object.entries(TOPICS).map(([suffix, topic]) => ({
+      id: `${language}-${level}${suffix}`, language, level,
       instructions: storyInstructions(LANGUAGES[language], level, guide.guide),
-      input: {language: LANGUAGES[language], languageCode: language, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope: 'scene', scopeDescription: scopeGuide('scene', language, level), profileVersion: profiles.version, topic: BRIEF, practice: ''}
-    };
+      input: {language: LANGUAGES[language], languageCode: language, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope: 'scene', scopeDescription: scopeGuide('scene', language, level), profileVersion: profiles.version, topic, practice: ''}
+    }));
   }));
 }
 
-// Everything that shapes a benchmark story. PROMPT_VERSION also changes for notes or help prompts, so this
-// hash, not the version, tells whether saved stories still match the current story prompts.
+// Everything that shapes a benchmark story. The hash names a run; matchesCurrent tells whether it is current.
 export function currentPrompts() {
   const prompts = {plan: PLAN_INSTRUCTIONS, cases: benchmarkCases()};
   return {promptVersion: PROMPT_VERSION, storyPromptHash: crypto.createHash('sha256').update(JSON.stringify(prompts)).digest('hex').slice(0, 16), ...prompts};
 }
+
+// A run is current while the plan prompt and every saved case's prompt and input are unchanged. PROMPT_VERSION
+// also changes for notes or help prompts, and added cases must not make earlier stories look outdated.
+export function matchesCurrent(prompts, current = currentPrompts()) {
+  const cases = new Map(current.cases.map(item => [item.id, JSON.stringify(item)]));
+  return prompts.plan === current.plan && prompts.cases.every(item => cases.get(item.id) === JSON.stringify(item));
+}
+
+// Japanese readings (furigana) are saved apart from the story, as <model>-<effort>/readings/<case>.json.
+export const readingPrompt = READING_INSTRUCTIONS;
+const withReadings = (folder, file, story) => {
+  const readings = path.join(folder, 'readings', file);
+  return fs.existsSync(readings) ? {...story, storySegments: read(readings).storySegments} : story;
+};
 
 // Saved runs, oldest first: [{dir, prompts, stories}].
 export function loadRuns(dir = RUNS) {
@@ -44,19 +60,19 @@ export function loadRuns(dir = RUNS) {
   return fs.readdirSync(dir).filter(name => fs.existsSync(path.join(dir, name, 'prompts.json'))).map(name => {
     const base = path.join(dir, name);
     const stories = fs.readdirSync(base, {withFileTypes: true}).filter(entry => entry.isDirectory())
-      .flatMap(entry => fs.readdirSync(path.join(base, entry.name)).filter(file => file.endsWith('.json')).map(file => read(path.join(base, entry.name, file))));
+      .flatMap(entry => fs.readdirSync(path.join(base, entry.name)).filter(file => file.endsWith('.json')).map(file => withReadings(path.join(base, entry.name), file, read(path.join(base, entry.name, file)))));
     return {dir: base, prompts: read(path.join(base, 'prompts.json')), stories};
   }).sort((a, b) => a.prompts.createdAt.localeCompare(b.prompts.createdAt));
 }
 export const latestRun = (dir = RUNS) => loadRuns(dir).at(-1) || null;
 
-export const MEASURES = {wordsPerSentence: 1, syllablesPerWord: 1, windowZipf: -1, words: 1};
+export const MEASURES = {wordsPerSentence: 1, syllablesPerWord: 1, windowZipf: -1, words: 1, moraePerWord: 1};
 export function scoreStories(stories) {
   const lists = {};
   return stories.map(story => {
     const base = story.language.slice(0, 2);
     lists[base] ??= parseFrequencyList(fs.readFileSync(path.join(ROOT, `data/word-frequency/${base}.txt`), 'utf8'), base);
-    return {...story, features: textFeatures(story.story, story.language, {frequency: lists[base]})};
+    return {...story, features: textFeatures(story.story, story.language, {segments: story.storySegments || null, frequency: lists[base]})};
   });
 }
 // Pairs at different levels, within one language and one group, where the higher level measures as harder.

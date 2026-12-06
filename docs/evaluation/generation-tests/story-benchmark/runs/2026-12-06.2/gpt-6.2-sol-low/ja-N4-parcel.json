@@ -1,0 +1,48 @@
+{
+  "id": "ja-N4-parcel",
+  "language": "ja",
+  "level": "N4",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:51:10.778Z",
+  "seconds": 16,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "店の人",
+        "meaning": "shopkeeper",
+        "reading": "みせのひと"
+      },
+      {
+        "word": "宛名",
+        "meaning": "recipient’s name",
+        "reading": "あてな"
+      },
+      {
+        "word": "渡す",
+        "meaning": "hand over",
+        "reading": "わたす"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～の (possession)",
+        "explanation": "Use 私の or お客さんの to say whose parcel it is without repeating 荷物."
+      },
+      {
+        "focus": "～と思っていました",
+        "explanation": "Use this pattern to explain what someone thought before the mix-up was cleared up."
+      }
+    ],
+    "guidance": "Keep both parcels in view and distinguish them by size or color. If you use 宛名, show the shopkeeper pointing to a name on the box so the reader can see how the mix-up is resolved."
+  },
+  "title": "赤い箱と青い箱",
+  "story": "仕事の帰りに、ミカは店に荷物を取りに来た。カウンターには、大きな赤い箱と小さな青い箱があった。店の人は赤い箱をミカに渡そうとした。\n「それは私のじゃないと思います。青いほうをお願いします」\n「青いほうは、あとで来るお客さんのだと思っていました」\n店の人は赤い箱の上にある紙を指さした。\n「ここに宛名が書いてありますね。……あ、これは田中さんの名前です」\n青い箱の紙を見ると、ミカの名前があった。店の人は「すみません」と言って、青い箱を渡した。\n「よかった。母の誕生日のプレゼントなんです」\nミカが箱を持ち上げると、中でコロコロと音がした。母が欲しがっていたのは本だった。ミカは箱をカウンターに戻した。\n「あの、ここで開けてもいいですか？」"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ja-N3-parcel",
+  "language": "ja",
+  "level": "N3",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:51:14.798Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "宛名",
+        "meaning": "recipient’s name on the label",
+        "reading": "あてな"
+      },
+      {
+        "word": "受け取る",
+        "meaning": "collect a parcel",
+        "reading": "うけとる"
+      },
+      {
+        "word": "取り違える",
+        "meaning": "mix up two parcels",
+        "reading": "とりちがえる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜と思っていた",
+        "explanation": "Use this to show what someone believed before realizing their mistake."
+      },
+      {
+        "focus": "〜てみると",
+        "explanation": "Use this to introduce what someone discovers when they check something."
+      }
+    ],
+    "guidance": "Keep both parcels on the counter and distinguish them by a visible detail, such as a blue sticker. If you use 宛名, show the shopkeeper pointing to the name on the box and reading it aloud so the reader can see why the parcel belongs to someone else."
+  },
+  "title": "青いシールの箱",
+  "story": "商店街の文房具屋に入ると、カウンターに同じ大きさの箱が二つ並んでいた。左の箱には青い丸いシールが貼ってあった。\n\n「佐藤です。荷物を受け取りに来ました」\n\n店主は右の箱を手前に引いたが、佐藤は左の箱に手を伸ばした。\n\n「あ、こちらじゃないんですか。姉から、青いシールが目印だって聞いたんです」\n\n「青いほうは、うちの店の荷物だと思っていたんですが……」\n\n店主は二つの箱をカウンターに置いたまま、青いシールの箱をくるっと回した。横のラベルを見てみると、店の住所の下に、小さな字で名前が書いてあった。\n\n「宛名はここですね。『佐藤美咲様』。あれ、佐藤さんだ」\n\n店主が指でその名前を示すと、佐藤は首を振った。\n\n「美咲は姉です。私は真由です。でも、姉に頼まれて来たので、この箱で合っています」\n\n店主は右の箱も回して、ラベルを確かめた。そこには文房具屋の名前が書いてあった。\n\n「二つとも店の住所だったから、取り違えたんですね。すみません、こちらが私の荷物でした」\n\n佐藤は受け取りの紙に名前を書いた。店主がその紙を引き寄せると、青いシールの端が少し浮いているのが見えた。その下に、手書きの文字がのぞいていた。\n\n「真由へ……」\n\n佐藤は箱に手を置いたまま、笑った。\n\n「姉には、中身を聞いても教えてもらえなかったんです。目印だって言ってたけど、ここにも何か書いてあるみたいですね」"
+}

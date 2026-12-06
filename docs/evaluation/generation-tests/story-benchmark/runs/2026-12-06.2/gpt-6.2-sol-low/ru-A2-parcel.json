@@ -1,0 +1,44 @@
+{
+  "id": "ru-A2-parcel",
+  "language": "ru",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T19:51:46.972Z",
+  "seconds": 16,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "посылка",
+        "meaning": "parcel"
+      },
+      {
+        "word": "забирать",
+        "meaning": "to pick up a parcel"
+      },
+      {
+        "word": "фамилия",
+        "meaning": "last name"
+      },
+      {
+        "word": "перепутать",
+        "meaning": "to mix up"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Чья посылка? Моя посылка.",
+        "explanation": "Use the feminine forms чья and моя because посылка is feminine."
+      },
+      {
+        "focus": "На посылке написано…",
+        "explanation": "Use на with the prepositional case to say what is written on the parcel."
+      }
+    ],
+    "guidance": "Keep the exchange at the shop counter. Make посылка clear by showing the shopkeeper set a box on the counter; then have the customer read the last name on it aloud so the mix-up is easy to follow."
+  },
+  "title": "Чья посылка?",
+  "story": "В небольшом магазине Лена подошла к прилавку.\n\n— Здравствуйте! Я пришла забрать посылку. Моя фамилия Орлова.\n\nПродавец достал из-под прилавка большую коробку и поставил её перед Леной.\n\n— Вот ваша посылка. Хорошо, что вы пришли. Она тут уже три дня стоит.\n\nЛена прочитала вслух:\n\n— На посылке написано «Анна Орлова». Но я Елена. Чья же это посылка?\n\n— Моя, — сказала продавец и засмеялась. — Я Анна Орлова. Я увидела вашу фамилию и сразу взяла не ту коробку.\n\nРядом с кассой стояла маленькая коробка. Продавец повернула её к Лене. На ней было написано «Елена Орлова».\n\n— А вот и моя посылка! — сказала Лена. — Я думала, она будет больше. Там подарок для папы.\n\n— А в моей подарок для мамы, — сказала Анна. — Хотите открыть коробки здесь? У меня есть ножницы.\n\nЛена посмотрела на маленькую коробку. На боку она заметила ещё одну надпись: «Открыть вместе».\n\n— Давайте я сначала позвоню папе, — сказала она и достала телефон."
+}
