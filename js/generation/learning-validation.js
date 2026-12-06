@@ -152,7 +152,7 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
   // One occurrence, one note: a chapter range already explained by an earlier note (chapter order) is not given a
   // second explanation. Different occurrences of one spelling can still carry different notes (homographs).
   const claimed = new Set();
-  for (const note of value.glossary) {
+  for (let note of value.glossary) {
     if (!note || typeof note !== 'object') invalid('A learning note is malformed.');
     boundedText(note.word, 500, 'Note headword'); boundedText(note.meaning, 4000, 'English explanation');
     validateScript(note.word, language);
@@ -161,6 +161,9 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
     if (russian && !word.trim()) continue;
     if (!/[A-Za-z]/.test(note.meaning)) invalid('A learning note needs an English explanation.');
     let forms, ranges = null, modelForms = Array.isArray(note.forms) ? note.forms : [];
+    // Since prompt 2026-12-06.2 a fresh note gives its one occurrence directly (at: [id, ..., form]); a list of
+    // occurrences (at: [[id, ..., form], ...]) from an earlier prompt is still read.
+    if (area && Array.isArray(note.at) && note.at.length && !Array.isArray(note.at[0])) note = { ...note, at: [note.at] };
     if (area && Array.isArray(note.at)) {
       if (!note.at.length || note.at.length > MAX_NOTE_OCCURRENCES) invalid(`Each learning note needs 1–${MAX_NOTE_OCCURRENCES} occurrences.`);
       // One place per note: a fresh note keeps the first listed occurrence that resolves and that no earlier note

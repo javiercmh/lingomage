@@ -25,6 +25,11 @@ const shownAt = (glossary, range, text = story) => findGlossaryMatches(text, glo
   assert.equal(numberedText('Hola, Chile.', 'es-CL'), '[1]Hola, [2]Chile.', 'regional language codes use the base language');
 }
 
+{ // Since prompt 2026-12-06.2 a note gives its one occurrence directly; a list from an earlier prompt is still read.
+  const flat = validateNotes({ glossary: [{ word: 'die Bank', meaning: 'bench', at: [5, 'Bank'] }, { word: 'umdrehen', meaning: 'to turn over', at: [12, 15, 'drehte ... um'] }] }, prose, 'de', { anchor: whole }).glossary;
+  assert.deepEqual(flat.map(note => note.at), [[at('Bank', 1)], [at('drehte', 1), { start: story.indexOf('um.'), end: story.indexOf('um.') + 2 }]]);
+}
+
 { // Homographs: two notes for the same spelling stay on their own occurrences, in validation and in the reader.
   const reply = { glossary: [{ word: 'die Bank', meaning: 'bench', at: [[5, 'Bank']] }, { word: 'die Bank', meaning: 'bank (for money)', at: [[10, 'Bank']] }] };
   const { glossary } = validateNotes(reply, prose, 'de', { anchor: whole });
@@ -142,7 +147,7 @@ const shownAt = (glossary, range, text = story) => findGlossaryMatches(text, glo
       if (input.kind !== 'notes') return '{}';
       // One note per "Bank" this part was given, by its chapter number; the part number picks a paraphrase.
       const ids = [...input.chapter.story.matchAll(/\[(\d+)\]Bank/g)].map(match => [Number(match[1]), 'Bank']);
-      return JSON.stringify({ glossary: ids.map(item => ({ word: 'die Bank', meaning: `bench (part ${input.focus.part})`, at: [item] })) });
+      return JSON.stringify({ glossary: ids.map(item => ({ word: 'die Bank', meaning: `bench (part ${input.focus.part})`, at: item })) });
     },
     acknowledge: async () => {}, cancel: async () => {}
   };

@@ -12,7 +12,7 @@ import { operationLabel, recoverySummary } from '../js/generation/generation-err
 
 const prose = { title: 'Am Bahnhof', story: 'Mia kauft Brot. Mia geht zum Bahnhof.' };
 // The request numbers every word; the reply names occurrences and is saved as chapter ranges (PED-002 anchors).
-const reply = [{ word: 'kaufen', meaning: 'buy', at: [[2, 'kauft']] }, { word: 'Bahnhof', meaning: 'railway station', at: [[7, 'Bahnhof']] }];
+const reply = [{ word: 'kaufen', meaning: 'buy', at: [2, 'kauft'] }, { word: 'Bahnhof', meaning: 'railway station', at: [7, 'Bahnhof'] }];
 const glossary = [{ word: 'kaufen', meaning: 'buy', forms: ['kauft'], at: [{ start: 4, end: 9 }] }, { word: 'Bahnhof', meaning: 'railway station', forms: ['Bahnhof'], at: [{ start: 29, end: 36 }] }];
 
 function harness({ language = 'de', story = prose, parallel = false, config = {} } = {}) {
