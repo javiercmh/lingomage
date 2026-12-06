@@ -188,14 +188,18 @@ export function findGlossaryMatches(canonical, glossary = [], { nested = false }
 // PED-002: display each explanation once; validation still uses every occurrence.
 export function firstGlossaryMatches(canonical, glossary = [], options = {}) {
   const seen = new Set();
-  const seenGroups = new WeakSet(), shownNotes = new WeakSet();
+  const seenGroups = new WeakSet(), shownAt = new WeakMap();
   const normalize = value => String(value || '').normalize('NFC').trim().replace(/\s+/gu, ' ');
+  // Pieces of one occurrence (a split verb: füge … hinzu) lie in one sentence; another occurrence of the same note
+  // in a later sentence is not shown.
+  const sameSentence = (a, b) => !/[.!?。！？]|\n/u.test(canonical.slice(Math.min(a.end, b.end), Math.max(a.start, b.start)));
   return findGlossaryMatches(canonical, glossary, options).flatMap(match => {
     if (seenGroups.has(match.notes)) return [];
     seenGroups.add(match.notes);
     const notes = match.notes.filter(note => {
-      // An anchored note shows at the first of its occurrences that is displayed; the rest stay selectable.
-      if (match.anchored) { if (shownNotes.has(note)) return false; shownNotes.add(note); return true; }
+      // An anchored note shows at the first of its occurrences that is displayed, on every piece of that
+      // occurrence; its other occurrences stay selectable.
+      if (match.anchored) { const first = shownAt.get(note); if (first) return sameSentence(first, match); shownAt.set(note, match); return true; }
       const key = JSON.stringify([normalize(note.word || note.forms?.[0]), normalize(note.meaning)]);
       if (seen.has(key)) return false;
       seen.add(key); return true;

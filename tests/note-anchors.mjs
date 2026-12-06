@@ -30,6 +30,15 @@ const shownAt = (glossary, range, text = story) => findGlossaryMatches(text, glo
   assert.deepEqual(flat.map(note => note.at), [[at('Bank', 1)], [at('drehte', 1), { start: story.indexOf('um.'), end: story.indexOf('um.') + 2 }]]);
 }
 
+{ // A separated verb is one occurrence: both of its parts are underlined and open the same note.
+  const text = 'Ich füge Salz hinzu. Später füge ich Pfeffer hinzu.';
+  const glossary = validateNotes({ glossary: [{ word: 'hinzufügen', meaning: 'to add', at: [2, 4, 'füge ... hinzu'] }] }, { title: 'T', story: text }, 'de', { anchor: { start: 0, end: text.length } }).glossary;
+  assert.deepEqual(firstGlossaryMatches(text, glossary, { nested: true }).map(match => text.slice(match.start, match.end)), ['füge', 'hinzu']);
+  // A saved note with two occurrences still shows only its first one, on both parts.
+  const two = [{ ...glossary[0], at: [...glossary[0].at, { start: text.lastIndexOf('füge'), end: text.lastIndexOf('füge') + 4 }, { start: text.lastIndexOf('hinzu'), end: text.lastIndexOf('hinzu') + 5 }] }];
+  assert.deepEqual(firstGlossaryMatches(text, two, { nested: true }).map(match => match.start), [text.indexOf('füge'), text.indexOf('hinzu')]);
+}
+
 { // Homographs: two notes for the same spelling stay on their own occurrences, in validation and in the reader.
   const reply = { glossary: [{ word: 'die Bank', meaning: 'bench', at: [[5, 'Bank']] }, { word: 'die Bank', meaning: 'bank (for money)', at: [[10, 'Bank']] }] };
   const { glossary } = validateNotes(reply, prose, 'de', { anchor: whole });
@@ -177,4 +186,4 @@ const shownAt = (glossary, range, text = story) => findGlossaryMatches(text, glo
 }
 
 console.log('SAFEGUARD LANG-010');
-console.log('PASS note anchors: numbering, homographs, one note per occurrence, one place per note, repairs, part bounds, Russian stress, saved revalidation, reader display and bracket repair');
+console.log('PASS note anchors: numbering, homographs, one note per occurrence, one place per note, repairs, part bounds, Russian stress, saved revalidation, reader display, separated verbs and bracket repair');
