@@ -1,0 +1,44 @@
+{
+  "id": "es-CL-A1",
+  "language": "es-CL",
+  "level": "A1",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T18:30:34.070Z",
+  "seconds": 12,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "estación",
+        "meaning": "the place where the friends wait for a train"
+      },
+      {
+        "word": "boleto",
+        "meaning": "a ticket for a trip"
+      },
+      {
+        "word": "destino",
+        "meaning": "the place someone is traveling to"
+      },
+      {
+        "word": "andén",
+        "meaning": "the platform where people get on the train"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "tener",
+        "explanation": "Use tener + noun to say what each friend has, such as a ticket."
+      },
+      {
+        "focus": "ser + para",
+        "explanation": "Use ser + para to show who or what a ticket is for."
+      }
+    ],
+    "guidance": "“Andén” may be unfamiliar; show the friends looking for the numbered place where the train stops. Keep the two destinations clear by repeating each place name."
+  },
+  "title": "Dos boletos, dos destinos",
+  "story": "Lucía y Tomás están en la estación. Tienen dos boletos en la mano. Hoy viajan en tren. Lucía mira su boleto. Su destino es Valparaíso. Tomás mira el suyo. Su destino es Rancagua.\n\n—Mi boleto es para Valparaíso —dice Lucía.\n—Y mi boleto es para Rancagua —dice Tomás.\n\nLos dos amigos miran la pantalla. El tren a Valparaíso sale del andén 2. El tren a Rancagua sale del andén 4. El andén es el lugar donde el tren para y donde las personas suben.\n\n—¿Vamos al mismo andén? —pregunta Tomás.\n—No. Tú vas al andén 4 y yo voy al andén 2 —dice Lucía.\n\nTomás mira los dos boletos otra vez. Después, mira la pantalla. Allí ve un tren a Valparaíso, pero no ve un tren a Rancagua. Una mujer anuncia algo por un altavoz. Tomás no escucha bien. Lucía se acerca a la pantalla y señala una línea nueva."
+}

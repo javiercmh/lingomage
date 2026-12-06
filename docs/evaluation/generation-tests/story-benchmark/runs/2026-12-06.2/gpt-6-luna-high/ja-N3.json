@@ -1,0 +1,53 @@
+{
+  "id": "ja-N3",
+  "language": "ja",
+  "level": "N3",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T18:30:16.981Z",
+  "seconds": 14,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "切符",
+        "meaning": "ticket",
+        "reading": "きっぷ"
+      },
+      {
+        "word": "改札口",
+        "meaning": "ticket gate",
+        "reading": "かいさつぐち"
+      },
+      {
+        "word": "確かめる",
+        "meaning": "to check",
+        "reading": "たしかめる"
+      },
+      {
+        "word": "乗り換える",
+        "meaning": "to change trains",
+        "reading": "のりかえる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜のに",
+        "explanation": "Use this to show a contrast between what someone expected and what they discover."
+      },
+      {
+        "focus": "〜ことに気づく",
+        "explanation": "Use this to describe realizing or noticing something."
+      }
+    ],
+    "guidance": "Keep the station scene easy to follow through the friends’ actions and reactions. If 改札口 or 乗り換え is unfamiliar, show a nearby clue, such as where they pass through or which train they need next."
+  },
+  "title": "行き先の違う切符",
+  "story": "駅の改札口の前で、健太と美咲は電車の時間を確かめていた。二人は同じ町へ行くつもりだったので、健太は「切符は二枚買ったよ」と言って、自分の分と美咲の分を見せた。ところが、美咲が切符の行き先を見て、急に顔を上げた。「健太、私の切符は青葉駅になっているよ。あなたのは？」健太も自分の切符を確かめた。そこには「緑川駅」と書いてある。二人は同じ駅に着くと思っていたのに、切符の行き先が違うことに気づいた。「買うとき、駅の名前を聞き間違えたのかな」と健太は困った顔をした。電車が出るまで、あと五分しかない。美咲は駅の案内板を指さした。「青葉駅へ行くなら、次の駅で乗り換えるみたい。まず改札口を通って、ホームで駅員さんに聞こう」二人は切符を手に持ち、改札口へ進んだ。通りかかった駅員に声をかけようとしたとき、健太の切符の下に小さな文字が見えた。"
+}

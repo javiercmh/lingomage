@@ -33,7 +33,7 @@ Every doc, what it contains, and when to read or update it. Update the matching 
 | [`docs/product/features.md`](docs/product/features.md) | What the app does now, confirmed requirements, defaults, what is out of scope | Adding or removing a feature |
 | [`docs/product/future-directions.md`](docs/product/future-directions.md) | Research-linked ideas not yet built (reading, retrieval, listening, writing, feedback) | Proposing a new learning feature |
 | [`docs/evaluation/learning-evaluation-plan.md`](docs/evaluation/learning-evaluation-plan.md) | How learning would be measured: outcomes, evaluation gates, in-app check design, protocol (nothing implemented) | Making or testing any learning claim |
-| [`docs/evaluation/generation-tests/`](docs/evaluation/generation-tests/method.md) | Live model and prompt comparisons: `method.md`, `results.md`, `ai-evals.md` (opt-in learning-quality evals), `notes-prompt-experiment/` (pending) | Running or interpreting model, prompt or AI-eval tests |
+| [`docs/evaluation/generation-tests/`](docs/evaluation/generation-tests/method.md) | Live model and prompt comparisons: `method.md`, `results.md`, `ai-evals.md` (opt-in learning-quality evals), `notes-prompt-experiment/` (pending), [`story-benchmark/`](docs/evaluation/generation-tests/story-benchmark/README.md) (saved stories per prompt version) | Running or interpreting model, prompt or AI-eval tests |
 | [`docs/README.md`](docs/README.md) | Documentation policy | Writing or reorganizing docs |
 
 ## Product and content
@@ -41,7 +41,7 @@ Every doc, what it contains, and when to read or update it. Update the matching 
 - Interface and glossary text are English. Targets: German, Japanese, Russian, Spanish; learners request regional varieties in language preferences.
 - Docs describe interface text; they never paste it. Wording (labels, helpers, prompts, toasts, errors) lives only in the code, with tests pinning it where it matters; `DESIGN.md` says what a message must convey and how long it may be (its "Write guidelines, not copy" rule). Control and section names may be named. `tests/docs-copy.mjs` fails when a sentence-like interface string appears verbatim in the docs.
 - Label product assumptions and evidence limits. Never claim certified CEFR alignment or proven learning effectiveness.
-- When prompts or learning behavior change: update the PED and language docs, increment `PROMPT_VERSION` in `js/generation/prompts.js` (where all prompts except story memory live), and preserve saved-story provenance.
+- When prompts or learning behavior change: update the PED and language docs, increment `PROMPT_VERSION` in `js/generation/prompts.js` (where all prompts except story memory live), and preserve saved-story provenance. After a story or plan prompt change, offer to generate a new [story benchmark](docs/evaluation/generation-tests/story-benchmark/README.md) run; tests that need generated stories use the newest run.
 - Japanese canonical text stays separate from furigana; copy and speech omit readings. Russian uses Cyrillic without transliteration.
 
 ## Code rules

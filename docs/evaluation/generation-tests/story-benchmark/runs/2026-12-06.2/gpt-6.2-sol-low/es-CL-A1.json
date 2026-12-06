@@ -1,0 +1,44 @@
+{
+  "id": "es-CL-A1",
+  "language": "es-CL",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T18:29:27.586Z",
+  "seconds": 14,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "estación",
+        "meaning": "train station"
+      },
+      {
+        "word": "pasaje",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "destino",
+        "meaning": "place the train goes to"
+      },
+      {
+        "word": "distinto",
+        "meaning": "different"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "tener + noun",
+        "explanation": "Use tener with an explicit subject to show who has each ticket."
+      },
+      {
+        "focus": "ser para + place",
+        "explanation": "Use es para followed by a city name to say where a ticket is for."
+      }
+    ],
+    "guidance": "Keep both friends at the station and repeat their names as they compare tickets. Show each friend holding a ticket to clarify pasaje, then have them read the two city names aloud so destino and the mix-up are clear."
+  },
+  "title": "Dos pasajes, dos destinos",
+  "story": "Ana y Leo están en la estación. Los dos quieren ir a Linares. Ana tiene un pasaje en la mano. Leo también tiene un pasaje en la mano.\n\n—¿A qué hora sale el tren? —pregunta Leo.\n\nAna mira su pasaje.\n\n—A las diez. Mira, aquí dice «Linares». Mi pasaje es para Linares.\n\nLeo mira su pasaje.\n\n—El mío también es para las diez, pero aquí dice «Chillán».\n\nAna pone su pasaje al lado del pasaje de Leo. En los dos papeles está la palabra «Destino». En el papel de Ana dice «Linares». En el papel de Leo dice «Chillán».\n\n—¡Tenemos pasajes para ciudades distintas! —dice Ana.\n\n—Pero yo quiero ir contigo a Linares —dice Leo.\n\nAna mira el reloj de la estación. Son las nueve y cuarenta. Al lado del reloj hay una ventanilla. Allí venden pasajes. No hay nadie en la fila.\n\n—Vamos a preguntar si puedes cambiar tu pasaje —dice Ana.\n\nLeo toma su pasaje y los dos van a la ventanilla."
+}

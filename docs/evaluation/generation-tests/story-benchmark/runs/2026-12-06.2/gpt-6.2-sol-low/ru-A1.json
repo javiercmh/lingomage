@@ -1,0 +1,48 @@
+{
+  "id": "ru-A1",
+  "language": "ru",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T18:29:14.510Z",
+  "seconds": 24,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "вокзал",
+        "meaning": "train station"
+      },
+      {
+        "word": "билет",
+        "meaning": "ticket"
+      },
+      {
+        "word": "город",
+        "meaning": "city"
+      },
+      {
+        "word": "разный",
+        "meaning": "different"
+      },
+      {
+        "word": "ехать",
+        "meaning": "to travel by train"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "у меня / у тебя + есть",
+        "explanation": "Use this pattern to say who has each ticket."
+      },
+      {
+        "focus": "в + accusative for destinations",
+        "explanation": "Use this pattern to name where each friend is going, as in «в Москву»."
+      }
+    ],
+    "guidance": "Make «вокзал» clear by showing a train nearby. Have each friend point to the city name on their own ticket and read it aloud, so the two names make «разные города» clear."
+  },
+  "title": "Два билета",
+  "story": "Аня и Миша стоят на вокзале. Рядом с ними стоит поезд. Друзья хотят вместе поехать в Москву.\n\n— У тебя есть билет? — спрашивает Аня.\n— Да, у меня есть билет. А у тебя?\n— У меня тоже есть.\n\nАня достаёт билет из сумки. Она показывает пальцем на название города на билете и читает:\n\n— Москва. Я еду в Москву.\n\nМиша достаёт свой билет из кармана. Он тоже показывает пальцем на название города и читает:\n\n— Тверь. Я еду в Тверь? Аня, посмотри!\n\nАня берёт билет Миши. Она кладёт оба билета рядом.\n\n— Да, у нас билеты в разные города. У меня билет в Москву, а у тебя — в Тверь.\n— Но я хочу ехать с тобой, — говорит Миша.\n\nАня смотрит на часы.\n\n— До поезда ещё десять минут. Смотри, вот касса. Там продают билеты.\n— Как ты думаешь, там ещё есть билет в Москву?\n— Давай спросим, — говорит Аня.\n\nПеред кассой стоит один человек. Миша встаёт за ним. Аня ждёт рядом и держит оба билета."
+}

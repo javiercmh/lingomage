@@ -103,6 +103,23 @@ Follow-up (same day, same script and scoring):
 
 With one place per note the model noted each word once, almost never repeating a word, so the underlined places match production (the reader underlines a note only at its first place). It drops the later places production lists, which today serve only reading-history encounters. Naming the headword per place did not help: the model mostly copied the note's headword, and replies grew and slowed. Adopted: one place per note, as prompt `2026-12-06.1`, with the validator keeping only a note's first resolvable place (PED-002).
 
+## Story benchmark (2026-12-06)
+
+First run of the [story benchmark](story-benchmark/README.md), prompt `2026-12-06.2`: GPT-6.2 Sol (low) and GPT-6 Luna (high), 12 stories each. Means over the four languages, at A1/N5 → B1/N3 → C1/N1:
+
+| | GPT-6.2 Sol, low | GPT-6 Luna, high |
+| --- | --- | --- |
+| Words | 170 → 297 → 490 | 145 → 275 → 439 |
+| Words per sentence | 6.6 → 10.1 → 10.6 | 7.1 → 11.2 → 10.9 |
+| `windowZipf` (lower is harder) | 5.64 → 5.46 → 5.37 | 5.64 → 5.41 → 5.32 |
+| Level pairs ordered by `windowZipf` | 12 of 12 | 11 of 12 |
+| Level pairs ordered by words per sentence | 10 of 12 | 11 of 12 |
+| Level pairs ordered by syllables per word (not Japanese) | 8 of 9 | 8 of 9 |
+| Stories inside the soft length range | 11 of 12 | 8 of 12 |
+| Unusable replies | 0 | 1 (invalid JSON, retried) |
+
+Both models follow the level in vocabulary. Sentence length separates B1 from C1 poorly, and in Japanese both write longer sentences at N3 than at N1. Luna's three Japanese stories and its Russian B1 fall short of the length range; Sol's one miss is Japanese N1, by two characters. Limits: one story per cell, one topic, different effort settings; no quality or learning judgement.
+
 ## Evaluation interpretation
 
 The corrected model comparison contains 24 matched prose/notes samples: German, Russian, Japanese and Chilean Spanish, three requested levels per language, GPT-6.1 Sol low versus GPT-6 Luna high. The earlier GPT-6 Sol comparison is archived separately and excluded. Original prompt/validator provenance and failed requests are retained.

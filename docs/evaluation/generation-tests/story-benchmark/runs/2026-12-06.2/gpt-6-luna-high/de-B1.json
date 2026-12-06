@@ -1,0 +1,44 @@
+{
+  "id": "de-B1",
+  "language": "de",
+  "level": "B1",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T18:30:09.943Z",
+  "seconds": 18,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Bahnsteig",
+        "meaning": "the platform where the friends wait for a train"
+      },
+      {
+        "word": "das Reiseziel",
+        "meaning": "the place someone is traveling to"
+      },
+      {
+        "word": "der Fahrplan",
+        "meaning": "the list showing when trains leave and arrive"
+      },
+      {
+        "word": "verwechseln",
+        "meaning": "to mix up two things by mistake"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "weil-clauses",
+        "explanation": "Use weil to explain a reason, placing the conjugated verb at the end of the clause."
+      },
+      {
+        "focus": "simple past and perfect",
+        "explanation": "Use common past forms to describe what the friends noticed and how they reacted."
+      }
+    ],
+    "guidance": "Keep the scene at the station and follow the friends’ discovery in real time. If Reiseziel or Bahnsteig may be unfamiliar, show their meaning through a destination printed on a ticket or a sign where passengers wait."
+  },
+  "title": "Zwei verschiedene Ziele",
+  "story": "Mara und Jonas standen auf dem Bahnsteig und warteten auf den Zug nach Leipzig. Um sie herum liefen Reisende mit Koffern vorbei. Über ihnen hing ein großer Fahrplan, auf dem die Abfahrtszeiten und Ziele der Züge standen.\n\n„Zeig noch einmal deine Tickets“, sagte Mara. „Ich möchte wissen, ob wir im richtigen Zug sitzen.“\n\nJonas zog sein Handy aus der Tasche und öffnete die Tickets. Auf seinem Bildschirm stand: Berlin nach Leipzig. Mara sah auf ihr eigenes Ticket. Dort stand: Berlin nach Dresden.\n\n„Dresden?“, fragte Jonas. „Ich dachte, wir fahren zusammen nach Leipzig.“\n\nMara las die Zeile noch einmal. „Ich habe wohl das falsche Ziel ausgewählt. Vielleicht habe ich Leipzig und Dresden verwechselt, als ich die Tickets gekauft habe.“ Sie sah zum Fahrplan. Der Zug nach Leipzig fuhr in wenigen Minuten ab. Der Zug nach Dresden sollte erst später kommen.\n\n„Was machen wir jetzt?“, fragte Jonas. „Wir könnten beide nach Leipzig fahren, aber du hast ein Ticket nach Dresden.“\n\nMara öffnete die App der Bahn. Sie suchte nach einer Möglichkeit, das Ticket zu ändern. Währenddessen wurde es auf dem Bahnsteig lauter: Der Zug nach Leipzig fuhr ein.\n\n„Ich kann mein Ticket nicht mehr kostenlos ändern“, sagte sie. „Aber ich will dich nicht allein fahren lassen.“\n\nJonas überlegte kurz. „Du könntest ein neues Ticket kaufen, aber das ist teuer. Oder ich fahre mit dir nach Dresden, und wir planen Leipzig später.“\n\n„Du wolltest doch deine Schwester in Leipzig besuchen“, sagte Mara.\n\n„Ja, aber sie kommt am Wochenende auch nach Dresden. Ich rufe sie an und frage, ob wir uns dort treffen können.“ Er nahm sein Handy und ging ein paar Schritte zur Seite.\n\nMara blickte auf die offenen Türen des Zuges. Sie wollte einsteigen, wusste aber nicht, ob Jonas schon eine Antwort bekommen hatte. Da hörte sie ihren Namen. Jonas kam zurück und hielt sein Handy hoch. „Meine Schwester hat eine Idee“, sagte er. „Aber zuerst müssen wir herausfinden, ob sie noch einen Platz für uns hat.“"
+}

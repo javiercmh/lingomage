@@ -1,0 +1,48 @@
+{
+  "id": "de-C1",
+  "language": "de",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T18:29:03.451Z",
+  "seconds": 33,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Zielbahnhof",
+        "meaning": "destination station"
+      },
+      {
+        "word": "die Anzeigetafel",
+        "meaning": "departure board"
+      },
+      {
+        "word": "der Buchungsfehler",
+        "meaning": "booking mistake"
+      },
+      {
+        "word": "zerknirscht",
+        "meaning": "sheepish about the mistake"
+      },
+      {
+        "word": "sich etwas verkneifen",
+        "meaning": "hold back a remark"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modalpartikel „doch“ im Dialog",
+        "explanation": "Use „doch“ to show that a friend took the destination for granted without directly accusing the other."
+      },
+      {
+        "focus": "Irreale Vergangenheit mit Konjunktiv II",
+        "explanation": "Use „hätte“ with a past participle to express regret about a check neither friend made."
+      }
+    ],
+    "guidance": "Make the mix-up visible by having one friend point to the city printed on each ticket, which also clarifies Zielbahnhof. Keep track of whose ticket is whose, and let a pause or an unfinished joke hint at embarrassment. End at the station once the friends decide what to do next."
+  },
+  "title": "Zwei Fahrkarten",
+  "story": "Auf der Anzeigetafel sprang die Abfahrt nach Bamberg von Gleis sechs auf Gleis drei. Nora zog schon den Griff ihres Koffers aus, als Paul neben ihr sagte: „Komisch. Bei mir steht Gleis acht.“\n\n„Lass mal sehen.“\n\nEr hielt ihr das Handy hin. Nora vergrößerte die Fahrkarte mit zwei Fingern und tippte auf die Zeile unter der Abfahrtszeit. „Da. Zielbahnhof: Bayreuth.“ Dann zog sie ihre eigene Fahrkarte aus der Manteltasche, strich sie am Koffergriff glatt und zeigte auf dieselbe Stelle. „Und hier steht Bamberg.“\n\nPaul sah erst auf das Papier, dann wieder auf sein Handy, als könnte sich eines von beiden noch korrigieren. Über ihnen begann eine Durchsage. Nora wartete, bis sie vorbei war.\n\n„Wir wollten doch nach Bamberg“, sagte sie.\n\n„Du hast mir gestern die Adresse in Bayreuth geschickt.“\n\nNora öffnete ihren Chat. Die Adresse stand tatsächlich da, gleich unter einem Foto von zwei Kaffeetassen. Sie hatte Paul das Café zeigen wollen, von dem ihre Schwester immer schwärmte. Dass die Schwester inzwischen in Bamberg wohnte und dass sie dort mit ihr zum Essen verabredet waren, hatte Nora weiter oben erwähnt. Vier Tage weiter oben, wie sie jetzt sah. Dazwischen lagen ein Dutzend Nachrichten über die Frage, wer eigentlich noch die blaue Thermoskanne hatte.\n\n„Ich hätte dazuschreiben sollen, dass das nur ein Tipp fürs nächste Mal war.“\n\n„Und ich hätte dir meine Verbindung schicken können“, sagte Paul. „Statt nur: Hab gebucht.“\n\nEr klang so zerknirscht, dass Nora sich den Witz verkniff, der ihr seit dem ersten Blick auf seine Fahrkarte auf der Zunge lag. Ausgerechnet Paul hatte vor ihrer letzten Reise darauf bestanden, dass sie einander die Sitzplatznummern schickten, damit sie am Ende nicht in verschiedenen Wagen landeten.\n\n„Vielleicht lässt sich der Buchungsfehler noch beheben“, sagte sie.\n\nPaul wischte über sein Display. Ein Mann mit einem Pappbecher blieb so dicht neben ihnen stehen, dass Nora ihren Koffer zwischen die Füße zog. Auf der Anzeigetafel rückte Bamberg eine Zeile höher.\n\n„Stornieren geht nicht mehr“, sagte Paul. „Aber für deinen Zug kann ich noch eine Fahrkarte kaufen.“ Er zeigte ihr den Preis und zog leise die Luft ein.\n\nNora war schon im Begriff zu sagen, sie würden sich die Kosten teilen. Dann fiel ihr auf, dass Paul noch immer die Verbindung nach Bayreuth geöffnet hatte.\n\n„Hattest du dich auf das Café gefreut?“\n\n„Ein bisschen.“ Er steckte das Handy nicht gleich weg. „Du hast geschrieben, da könne man am Fenster sitzen, ohne dass nach zwanzig Minuten jemand fragt, ob man noch was bestellt.“\n\nNora erinnerte sich an den Satz, aber nicht daran, dass er ihr beim Schreiben besonders wichtig gewesen wäre. Paul hatte in den letzten Wochen selbst beim Abendessen auf die Uhr geschaut.\n\n„Wie wär’s damit: Du buchst Bamberg, wir teilen uns die neue Fahrkarte, und beim nächsten Mal fahren wir wirklich in dieses Café.“\n\n„Abgemacht. Aber diesmal schickst du mir nicht die Adresse, sondern den Zug.“\n\n„Beides“, sagte Nora.\n\nWährend Paul buchte, schrieb sie ihrer Schwester, dass sie beide kämen. Danach öffnete sie noch einmal den Chat mit Paul und suchte das Foto mit den zwei Tassen. Bevor sie das Handy wegsteckte, markierte sie die Nachricht mit einem Stern."
+}

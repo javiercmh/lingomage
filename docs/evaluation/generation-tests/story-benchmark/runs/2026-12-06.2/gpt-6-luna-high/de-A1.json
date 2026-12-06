@@ -1,0 +1,48 @@
+{
+  "id": "de-A1",
+  "language": "de",
+  "level": "A1",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T18:30:04.914Z",
+  "seconds": 13,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Bahnhof",
+        "meaning": "the railway station"
+      },
+      {
+        "word": "das Ticket",
+        "meaning": "the ticket"
+      },
+      {
+        "word": "das Ziel",
+        "meaning": "the destination"
+      },
+      {
+        "word": "der Zug",
+        "meaning": "the train"
+      },
+      {
+        "word": "warten",
+        "meaning": "to wait"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Simple present-tense sentences",
+        "explanation": "Use a clear subject before the verb, as in „Wir warten hier.“"
+      },
+      {
+        "focus": "Possessive words mein and dein",
+        "explanation": "Use mein or dein to show whose ticket it is."
+      }
+    ],
+    "guidance": "Keep the friends together at the station and make the different destinations clear through their tickets and what they say. If “Ziel” is unfamiliar, show it as the place name printed on a ticket."
+  },
+  "title": "Zwei Tickets",
+  "story": "Mia und Ben stehen zusammen am Bahnhof. Sie warten auf den Zug. Mia hält ihr Ticket in der Hand.\n\n„Mein Zug kommt um zehn Uhr“, sagt Mia. „Mein Ziel ist Berlin.“ Sie zeigt Ben den Namen auf dem Ticket. Berlin steht dort in großen Buchstaben.\n\nBen sieht auf sein Ticket. „Mein Ziel ist Hamburg“, sagt er. „Der Zug kommt auch um zehn Uhr.“\n\nMia schaut auf das Ticket von Ben. „Aber mein Ziel ist Berlin. Dein Ziel ist Hamburg. Wir haben verschiedene Tickets.“\n\n„Ja“, sagt Ben. „Dein Zug fährt nach Berlin. Mein Zug fährt nach Hamburg.“\n\nSie sehen auf die Tafel am Bahnhof. Dort stehen viele Ziele und viele Züge. Mia findet Berlin. Ben findet Hamburg. Die Züge fahren von einem anderen Gleis.\n\n„Kommst du mit mir nach Berlin?“, fragt Mia.\n\nBen lächelt. „Heute fahre ich nach Hamburg. Aber wir können morgen zusammen nach Berlin fahren.“\n\nMia nickt. Der Zug nach Hamburg fährt ein. Ben nimmt sein Ticket und geht zum Gleis. Mia wartet noch auf ihren Zug."
+}

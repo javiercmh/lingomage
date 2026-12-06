@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-B1",
+  "language": "es-CL",
+  "level": "B1",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T18:30:43.121Z",
+  "seconds": 17,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "andén",
+        "meaning": "the platform where passengers wait for a train"
+      },
+      {
+        "word": "boleto",
+        "meaning": "a ticket for a trip"
+      },
+      {
+        "word": "destino",
+        "meaning": "the place someone is traveling to"
+      },
+      {
+        "word": "confundirse",
+        "meaning": "to mistake one thing or person for another"
+      },
+      {
+        "word": "revisar",
+        "meaning": "to check something carefully"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfect and preterite in a past scene",
+        "explanation": "Use the imperfect for the station setting and ongoing feelings, and the preterite for the moment the friends discovered the different destinations."
+      },
+      {
+        "focus": "Cause and consequence with subordinate clauses",
+        "explanation": "Use clauses with “porque” and “cuando” to connect the ticket mix-up to the friends’ next decision."
+      }
+    ],
+    "guidance": "Keep the station scene continuous and grounded in familiar details. If “andén” or “destino” is unfamiliar, make its meaning clear through what the friends see on the signs and where they wait."
+  },
+  "title": "Dos boletos, dos destinos",
+  "story": "La estación estaba llena de gente y el tren llegaba en diez minutos. Camila y Diego esperaban en el andén, el lugar junto a las vías donde los pasajeros subían al tren. Mientras miraban el tablero de horarios, Camila buscó los boletos en su bolso.\n\n—Aquí están —dijo, y le pasó uno a Diego.\n\nÉl revisó el papel y frunció el ceño.\n\n—Camila, este boleto dice Valparaíso. Pero yo voy a La Serena.\n\nElla sacó su propio boleto y lo miró con cuidado. Decía La Serena.\n\n—Entonces, ¿cómo pasó esto? —preguntó.\n\nLos dos habían comprado los boletos por internet la noche anterior. Camila recordaba que Diego le había enviado un mensaje con los datos del viaje, pero no estaba segura de haber abierto el archivo correcto. Revisaron sus celulares y encontraron dos confirmaciones distintas. Cada uno tenía un boleto para un destino diferente.\n\n—Quizás confundimos los horarios cuando compramos —dijo Diego—. ¿A qué hora sale tu tren?\n\nCamila miró el tablero. Su tren a La Serena salía en veinte minutos, pero el de Diego a Valparaíso salía en diez. Como la estación estaba ruidosa, se acercaron a una ventanilla para preguntar si podían cambiar los boletos.\n\nLa mujer que atendía revisó los números en la pantalla.\n\n—El tren a Valparaíso sale pronto. Puedo cambiar uno de los boletos, pero el próximo tren a La Serena sale mañana —explicó.\n\nCamila miró a Diego. Él había viajado durante horas para visitarla, y los dos querían llegar a la misma ciudad. Sin embargo, cambiar su boleto significaba pasar la noche en la estación o buscar un lugar donde dormir.\n\n—Podemos tomar el tren a Valparaíso juntos y ver qué hacemos después —propuso Diego—. No es el plan, pero al menos no viajamos separados.\n\nCamila sonrió, aunque todavía estaba preocupada por dónde pasarían la noche. Cuando el anuncio indicó que el tren a Valparaíso estaba listo para abordar, guardaron los boletos y caminaron hacia el andén."
+}

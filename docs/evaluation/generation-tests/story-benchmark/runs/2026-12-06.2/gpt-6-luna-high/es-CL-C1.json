@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-C1",
+  "language": "es-CL",
+  "level": "C1",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T18:30:53.168Z",
+  "seconds": 24,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "andén",
+        "meaning": "the platform where passengers board a train"
+      },
+      {
+        "word": "transbordo",
+        "meaning": "a change from one train or route to another"
+      },
+      {
+        "word": "desfase",
+        "meaning": "a mismatch or lack of alignment between two things"
+      },
+      {
+        "word": "enmendar",
+        "meaning": "to correct or make up for a mistake"
+      },
+      {
+        "word": "resignación",
+        "meaning": "acceptance of an outcome one cannot readily change"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Subjunctive in nuanced reactions",
+        "explanation": "Use the subjunctive after expressions of doubt, emotion, or evaluation to convey uncertainty or attitude."
+      },
+      {
+        "focus": "Contrastive connectors",
+        "explanation": "Use connectors such as aunque, mientras que, and en cambio to sharpen differences between the friends’ plans and reactions."
+      }
+    ],
+    "guidance": "Keep the station scene continuous and let the ticket mismatch surface through concrete details such as the printed destination or platform announcement; if using terms like transbordo, make their significance clear from what the friends say or do."
+  },
+  "title": "El destino impreso",
+  "story": "A las seis y veinte, cuando el tren a Valparaíso todavía no aparecía en las pantallas, Martina apoyó los dos pasajes sobre el borde de una banca del andén. Habían llegado con tiempo de sobra; al menos eso había dicho Tomás, que ahora revisaba el celular como si la hora pudiera cambiar por insistencia.\n\n—Mira —dijo ella—. El mío dice Valparaíso, dieciocho treinta. El tuyo, Rancagua, dieciocho veinticinco.\n\nTomás inclinó la cabeza. Leyó ambos boletos una vez, luego otra, deteniéndose en los códigos pequeños de la esquina.\n\n—Debe ser un desfase del sistema. Compré los dos juntos.\n\n—Aunque los hayas comprado juntos, no significa que sean para el mismo tren.\n\nLa pantalla anunció la llegada de un servicio con destino a Rancagua. Tomás guardó el celular y se acercó al letrero luminoso, como si allí fuera a encontrar una versión más favorable de lo ocurrido.\n\n—¿Y si nos subimos a este y hacemos transbordo en Santiago? —preguntó—. Desde allá podríamos seguir juntos.\n\nMartina miró la hora de su pasaje y después la pantalla. La propuesta no era absurda, pero el siguiente tren a Valparaíso salía bastante más tarde. Además, ella tenía que estar al otro día en una reunión que no convenía que se atrasara.\n\n—Podrías hacerlo tú —dijo—. Yo no sé si alcanzo a llegar a tiempo.\n\n—No quiero que cambies todos tus planes por un error mío.\n\nLo dijo sin dramatismo; esa falta de defensa la desarmó más que una excusa. Tomás había sido quien insistiera en comprar los pasajes por internet, confiado en que el sitio guardaría los datos del viaje anterior. Martina, en cambio, había revisado el suyo apenas lo recibió, pero no se le había ocurrido mirar el de él.\n\n—No sabemos todavía si fue un error tuyo —dijo—. Puede que yo te haya mandado el horario equivocado.\n\n—No lo mandaste. Me dijiste que salía después de las seis.\n\n—Y así fue. Solo que no pregunté desde qué estación ni a qué destino.\n\nSe quedaron un momento en silencio. Por los parlantes, una voz anunció que el tren a Rancagua se encontraba listo para abordar. Algunos pasajeros se levantaron; una mujer cerró una mochila con dificultad y un niño empezó a impacientarse junto a la línea amarilla.\n\nMartina sostuvo los boletos para que no se los llevara la corriente de aire que entraba por las puertas. Sintió una punzada de resignación, pero no quiso convertirla en reproche. A veces bastaba con admitir que algo ya no podía enmendarse del todo.\n\n—Anda —dijo, tendiéndole su pasaje—. Pregunta si te pueden cambiar el destino o si existe ese transbordo que propones.\n\nTomás no tomó el boleto.\n\n—¿Y si no se puede?\n\n—Entonces nos despedimos aquí. No es lo que habíamos planeado, aunque tampoco sería el fin del mundo.\n\nÉl miró hacia la boletería. El tren seguía detenido, con las puertas abiertas y el silbido breve de una alarma. Tomás respiró hondo y, por primera vez desde que habían llegado, guardó el celular en el bolsillo.\n\n—Voy a preguntar. Pero quédate acá, por si anuncian el tuyo.\n\nMartina asintió. Mientras él se alejaba entre los pasajeros, la pantalla cambió: el tren a Valparaíso figuraba ahora con una demora de doce minutos."
+}

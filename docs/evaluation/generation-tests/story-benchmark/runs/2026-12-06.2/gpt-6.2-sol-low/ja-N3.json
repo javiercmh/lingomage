@@ -1,0 +1,48 @@
+{
+  "id": "ja-N3",
+  "language": "ja",
+  "level": "N3",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T18:29:06.467Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "切符",
+        "meaning": "train ticket",
+        "reading": "きっぷ"
+      },
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "見比べる",
+        "meaning": "compare side by side",
+        "reading": "みくらべる"
+      },
+      {
+        "word": "見間違える",
+        "meaning": "misread",
+        "reading": "みまちがえる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～はず",
+        "explanation": "Use ～はず to show that the friends expect both tickets to list the same station."
+      },
+      {
+        "focus": "～たら",
+        "explanation": "Use ～たら to link checking the tickets to the unexpected discovery."
+      }
+    ],
+    "guidance": "Make 行き先 clear by having one friend point to the station name printed on each ticket and read both names aloud; end with the friends deciding what to do next, without leaving the station."
+  },
+  "title": "二枚の切符",
+  "story": "改札の前で、真由は時計を見上げた。電車が出るまで、あと十二分。隣にいた亮は、海で食べようと言って買ったおにぎりを、リュックにしまっていた。\n\n「切符、出しておこうか」\n\n二人はそれぞれのポケットから切符を出した。同じ駅まで行くのだから、同じ切符のはずだった。ところが、真由が二枚を並べて見比べたら、駅の名前が違っていた。\n\n「亮、ちょっと待って。私の切符の行き先は『浜川』。亮のは……『浜田』だよ」\n\n真由は、切符に印刷された駅の名前を一つずつ指でさした。亮は自分の切符を受け取ると、顔の近くまで持ち上げた。\n\n「本当だ。切符を買うとき、画面で『川』と『田』を見間違えたみたいだ」\n「浜田って、どの辺にあるんだろう」\n\n二人は改札の横にある地図を見た。真由が海の近くに浜川を見つけると、亮は地図の反対側を指さした。浜田は山のほうにあった。\n\n「こっちに乗ってたら、海じゃなくて山でおにぎりを食べるところだったね」\n\n亮はそう言って笑ったが、すぐに時計を見た。もう九分しかない。窓口には三人並んでいて、先頭の人は駅員に何かを聞いている。\n\n「急いで新しい切符を買う？」と亮が聞いた。\n「その前に、この切符を浜川までの切符に替えられるか、聞いてみようよ。間に合わなかったら、次の電車に乗ればいいし」\n\n亮はうなずいて、二人で窓口の列の最後に並んだ。前の人が一歩進むと、亮は今度こそ間違えないように、真由の切符を見ながら小さな声で「浜川、浜川」と繰り返した。"
+}

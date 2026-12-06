@@ -1,0 +1,44 @@
+{
+  "id": "de-A1",
+  "language": "de",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T18:28:45.347Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Bahnhof",
+        "meaning": "train station"
+      },
+      {
+        "word": "die Fahrkarte",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "das Ziel",
+        "meaning": "destination"
+      },
+      {
+        "word": "nach",
+        "meaning": "to (before a city name)"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "nach + city name",
+        "explanation": "Use nach before a city name to say where a train is going."
+      },
+      {
+        "focus": "mein / dein + noun",
+        "explanation": "Contrast meine Fahrkarte and deine Fahrkarte to show whose ticket each friend is reading."
+      }
+    ],
+    "guidance": "Show each friend pointing to the city name on their ticket, then name both cities explicitly. If you use Ziel, put it next to a simple line like 'Mein Zug fährt nach Bonn.'"
+  },
+  "title": "Zwei Fahrkarten",
+  "story": "Mia und Ben stehen im Bahnhof vor der großen Uhr. Sie wollen zusammen nach Bonn fahren. Dort wartet ihre Freundin Lea auf sie.\n\n„Hast du deine Fahrkarte?“, fragt Mia.\n\n„Ja, hier.“ Ben holt die Fahrkarte aus seiner Jacke. Mia hat ihre Fahrkarte schon in der Hand.\n\n„Hier steht Bonn“, sagt Mia. Sie zeigt mit dem Finger auf den Namen. „Mein Zug fährt nach Bonn.“\n\nBen schaut auf seine Fahrkarte. Dann zeigt er mit dem Finger auf einen anderen Namen. „Hier steht Köln. Mein Zug fährt nach Köln!“\n\nMia hält ihre Fahrkarte neben seine. „Meine Fahrkarte ist für Bonn. Deine Fahrkarte ist für Köln.“\n\n„Oh nein“, sagt Ben. „Ich will doch mit dir fahren!“\n\nMia schaut auf die Uhr. „Wir haben noch zehn Minuten.“\n\nNeben der großen Uhr ist ein Schalter. Dort kann man Fahrkarten kaufen. Eine Frau sitzt hinter dem Fenster. Ben geht mit Mia zu ihr und zeigt ihr seine Fahrkarte.\n\n„Guten Tag“, sagt er. „Kann ich mit dieser Fahrkarte auch nach Bonn fahren?“"
+}
