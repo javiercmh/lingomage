@@ -156,14 +156,27 @@ select.field { padding-right: 48px; appearance: none; -webkit-appearance: none; 
 .gen-progress .gen-eta { margin: 10px 0 0 30px; color: var(--muted); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; } /* aligned with the step labels; .gen-progress outranks .loading p */
 .gen-wait { margin-top: 8px; }
 .gen-wait .helper { margin: 0; }
-.gen-wait .gen-notify { margin-top: 8px; color: var(--accent); }
-.gen-wait .gen-notify-status { margin-top: 6px; }
+.gen-wait[hidden] { display: none; }
+/* The shared switch row, quieter here so it never draws the eye from the warm-up cards. */
+.gen-notify-row { color: var(--muted); text-align: left; }
+.gen-notify-bell { display: inline-flex; flex: none; }
+.gen-notify-bell svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gen-notify-label { flex: 1; min-width: 0; }
+.gen-notify-row:has(.switch:checked) { color: #c7d7f5; }
+.gen-notify-row .switch { width: 36px; height: 22px; border-radius: 11px; background: rgba(255,255,255,.12); }
+.gen-notify-row .switch::before { width: 16px; height: 16px; top: 3px; left: 3px; background: #cbd5e1; }
+.gen-notify-row .switch:checked { background: rgba(122,167,255,.35); }
+.gen-notify-row .switch:checked::before { transform: translateX(14px); background: #dbe7ff; }
+.gen-wait .gen-notify-status[hidden] { display: none; }
+.gen-notify-allow { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gen-wait .gen-notify-status { margin-top: 0; }
 .help-loading .gen-progress { max-width: none; margin: 12px 0 0; }
 /* Vocabulary warm-up (PED-006): one flip card at a time from the saved language plan while the chapter is written. */
-.vocab-warmup { margin: 8px -4px 0; padding: 4px; overflow: hidden; text-align: left; } /* clips cards sliding in and out */
+.vocab-warmup { margin: 12px 0 0; min-width: 0; text-align: left; }
 .warmup-ready { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .warmup-ready[hidden] { display: none; }
-.warmup-ready-text { flex: 1; min-width: 0; margin: 0; color: #86efac; font-size: 14px; font-weight: 700; }
+/* Two classes so it wins over the chapter card's paragraph style (.help-loading-copy p), which made it grey there. */
+.vocab-warmup .warmup-ready-text { flex: 1; min-width: 0; margin: 0; color: #86efac; font-size: 14px; font-weight: 700; line-height: 1.4; }
 .warmup-ready .warmup-close { flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); }
 .warmup-ready-host { padding: 14px 16px; border: 1px solid rgba(122,167,255,.22); border-radius: 16px; background: linear-gradient(125deg, rgba(79,131,241,.13), var(--card) 60%); }
 .warmup-ready-host .vocab-warmup { margin: 0; }
@@ -175,13 +188,17 @@ select.field { padding-right: 48px; appearance: none; -webkit-appearance: none; 
 .warmup-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .warmup-head h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; }
 .warmup-count { flex: none; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.warmup-card { display: flex; width: 100%; min-height: 132px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 14px; border: 1px solid rgba(122,167,255,.25); border-radius: 16px; background: rgba(79,131,241,.12); color: var(--ink); text-align: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; transform: translateX(var(--warmup-swipe-x, 0px)); transition: transform .16s ease-out; }
-.vocab-warmup .warmup-card { width: calc(100% - 14px); box-shadow: 7px 0 0 -3px rgba(79,131,241,.22), 14px 0 0 -6px rgba(79,131,241,.12); }
-.warmup-card.sliding { transition: transform .14s ease-in, opacity .14s; }
-.warmup-card.swiping { transition: none; }
-@media (prefers-reduced-motion: reduce) { .warmup-card { transition: none; } }
+.warmup-track { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.warmup-track::-webkit-scrollbar { display: none; }
+/* The next card peeks in by about 20px (learner decision, 2026-12-05: only a little). */
+/* Each slide holds the card and its speaker beside it (a button cannot hold another button). */
+.warmup-slide { position: relative; display: flex; flex: 0 0 calc(100% - 28px); scroll-snap-align: start; scroll-snap-stop: always; }
+.warmup-slide:last-child { scroll-snap-align: end; }
+.warmup-slide .warmup-listen { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: transparent; }
+.warmup-slide .warmup-listen[hidden] { display: none; }
+.warmup-card { display: flex; flex: 1 1 auto; min-width: 0; min-height: 132px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 48px; border: 1px solid rgba(122,167,255,.25); border-radius: 16px; background: rgba(79,131,241,.12); color: var(--ink); text-align: center; user-select: none; -webkit-user-select: none; }
 .warmup-card:hover { background: rgba(79,131,241,.18); }
-.warmup-card:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.warmup-card:focus-visible { outline: 2px solid #93c5fd; outline-offset: -3px; } /* inside the track, which clips outside outlines */
 .warmup-front { font-size: 28px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
 .warmup-front ruby rt { color: #a9c5ff; font: 500 11px sans-serif; }
 .warmup-front.hide-furigana rt { display: none; }
@@ -190,8 +207,6 @@ select.field { padding-right: 48px; appearance: none; -webkit-appearance: none; 
 .warmup-nav { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .warmup-nav .small-btn:disabled { opacity: .4; cursor: default; }
 .warmup-step { display: inline-flex; width: 44px; padding: 0; align-items: center; justify-content: center; }
-.warmup-nav .warmup-listen { flex: 0 0 44px; width: 44px; height: 44px; border: 0; background: transparent; }
-.warmup-nav .warmup-listen[hidden] { display: none; }
 .warmup-dots { display: flex; flex: 1; justify-content: center; gap: 5px; }
 .warmup-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.15); }
 .warmup-dots i.on { background: var(--accent); }

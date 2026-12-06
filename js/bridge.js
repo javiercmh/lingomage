@@ -315,6 +315,12 @@ export function requestNotificationPermission() {
   return false;
 }
 
+// Opens LingoMage's Android notification settings: the way back once Android stops showing its prompt.
+export function openNotificationSettings() {
+  if (N && typeof N.openNotificationSettings === 'function') return N.openNotificationSettings() === true;
+  return false;
+}
+
 export const canScheduleWhileClosed = !!(N && typeof N.scheduleNotification === 'function');
 
 export function canScheduleExactly() {

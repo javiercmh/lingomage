@@ -4,7 +4,7 @@
 import { progressSummary } from './generation-progress.js';
 import { remainingText, remainingTime, estimateGeneration, timingSamples } from './generation-timing.js';
 import { lightTaskConfig } from '../core/light-model.js';
-import { hasNotificationPermission, requestNotificationPermission, notify } from '../bridge.js';
+import { hasNotificationPermission, requestNotificationPermission, openNotificationSettings, notify } from '../bridge.js';
 import { continueChapterNumber } from '../core/story-model.js';
 
 export function createGenerationStatusUi({
@@ -111,39 +111,70 @@ export function createGenerationStatusUi({
   }
   // Ready notifications are opt-in: the waiting card offers them, Settings can turn them off. They are sent
   // only while LingoMage is in the background and Android allows notifications.
+  // A quiet row (learner decision, 2026-12-06): muted bell, label and a small switch, so it never competes with the
+  // warm-up cards; the switch can be turned off again from the card. A line appears below only when notifications are
+  // not allowed, with a button that asks again.
   function createWaitNote() {
     const note = document.createElement('div'); note.className = 'gen-wait'; note.hidden = true;
-    const copy = document.createElement('p'); copy.className = 'helper'; copy.textContent = 'You can keep reading or switch apps while you wait.';
-    const offer = document.createElement('button'); offer.type = 'button'; offer.className = 'small-btn gen-notify'; offer.textContent = 'Notify me when it’s ready';
+    const row = document.createElement('label'); row.className = 'switch-row gen-notify-row';
+    const bell = document.createElement('span'); bell.className = 'gen-notify-bell'; bell.setAttribute('aria-hidden', 'true');
+    bell.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>';
+    const label = document.createElement('span'); label.className = 'gen-notify-label'; label.textContent = 'Notify me when it’s ready';
+    const toggle = document.createElement('input'); toggle.type = 'checkbox'; toggle.className = 'switch gen-notify-switch'; toggle.setAttribute('role', 'switch');
+    row.append(bell, label, toggle);
     const status = document.createElement('p'); status.className = 'helper gen-notify-status';
-    offer.addEventListener('click', () => { setReadyNotifications(true); });
-    note.append(copy, offer, status); paintWaitNote(note); return note;
+    const statusText = document.createElement('span');
+    const allow = document.createElement('button'); allow.type = 'button'; allow.className = 'gen-notify-allow';
+    status.append(statusText, allow);
+    toggle.addEventListener('change', () => { setReadyNotifications(toggle.checked); });
+    allow.addEventListener('click', allowNotifications);
+    note.append(row, status); paintWaitNote(note); return note;
   }
-  function notificationStatusText() {
-    if (!state.notifyWhenReady) return '';
-    if (hasNotificationPermission()) return 'You’ll get a notification when it’s ready.';
-    return notificationAsked ? 'Notifications are off for LingoMage, so you won’t be told. Allow them in App²: LingoMage menu → Permissions.' : 'Allow notifications to be told when it’s ready.';
+  // App² does not report the answer to its prompts, so the card re-checks after asking and whenever the learner comes
+  // back. A first Allow asks again; if that changes nothing (Android shows its prompt only so often), the next one opens
+  // LingoMage's Android notification settings.
+  let allowAsked = false, permissionTimer = 0;
+  function watchPermission() {
+    clearInterval(permissionTimer);
+    let checks = 0;
+    permissionTimer = setInterval(() => {
+      if (hasNotificationPermission() || ++checks >= 30) clearInterval(permissionTimer);
+      paintNotificationControls();
+    }, 1000);
+    permissionTimer.unref?.(); // Node tests: never keep the process alive
   }
+  function allowNotifications() {
+    if (allowAsked && openNotificationSettings()) return;
+    allowAsked = true;
+    requestNotificationPermission();
+    watchPermission();
+    paintNotificationControls();
+  }
+  document.addEventListener?.('visibilitychange', () => { if (document.visibilityState === 'visible' && state.notifyWhenReady) paintNotificationControls(); });
+  function permissionMissing() { return state.notifyWhenReady && !hasNotificationPermission(); }
   function paintWaitNote(note) {
-    note.querySelector('.gen-notify').hidden = state.notifyWhenReady;
-    const status = note.querySelector('.gen-notify-status'), text = notificationStatusText();
-    status.textContent = text; status.hidden = !text;
+    const toggle = note.querySelector('.gen-notify-switch'); if (toggle) toggle.checked = state.notifyWhenReady;
+    // The switch already shows that it is on; the line below only explains a missing permission.
+    const status = note.querySelector('.gen-notify-status'), missing = permissionMissing();
+    status.hidden = !missing;
+    if (!missing) return;
+    status.children[0].textContent = 'Notifications are off for LingoMage. ';
+    status.children[1].textContent = allowAsked ? 'Open settings' : 'Allow';
   }
   function paintNotificationControls() {
     document.querySelectorAll('.gen-wait').forEach(paintWaitNote);
     $('notify-ready').checked = state.notifyWhenReady;
-    const hint = $('notify-ready-status'), text = state.notifyWhenReady && !hasNotificationPermission() ? notificationStatusText() : '';
+    const hint = $('notify-ready-status'), text = permissionMissing() ? 'Notifications are off for LingoMage. Allow them in App²: LingoMage menu → Permissions.' : '';
     hint.textContent = text; hint.hidden = !text;
   }
-  let notificationAsked = false;
   function setReadyNotifications(on) {
     state.notifyWhenReady = on;
     if (!trySaveSettings()) { state.notifyWhenReady = !on; paintNotificationControls(); return; }
-    if (on && !hasNotificationPermission()) requestNotificationPermission();
+    if (on && !hasNotificationPermission()) { requestNotificationPermission(); watchPermission(); }
     paintNotificationControls();
   }
-  // The host reports the real outcome of its permission dialogs here.
-  window.addEventListener('app2:notifperm', () => { notificationAsked = true; paintNotificationControls(); });
+  // Browsers (and hosts that send it) report the outcome of the permission prompt here.
+  window.addEventListener('app2:notifperm', () => paintNotificationControls());
   function notifyWhileAway(title, message) {
     if (!state.notifyWhenReady || document.visibilityState !== 'hidden' || !hasNotificationPermission()) return;
     try { notify(title, message); } catch { /* A notification is a convenience; the result is saved either way. */ }

@@ -104,7 +104,9 @@ export function createCheckpointRecovery({
         paintChapterProgress(state.activeChapterRequest, op);
         const openBtn = state.activeChapterRequest.loading.openReadyButton;
         if (openBtn) {
-          const showOpen = Boolean(op.earlyApplied && op.kind === 'continue' && runtime.readerGeneration?.readyTarget);
+          // With an offered warm-up (PED-006) Read sits next to its ready line instead, so the card shows no second one.
+          const warmupOffer = state.activeChapterRequest.loading.querySelector?.('.vocab-warmup.is-ready:not([hidden])');
+          const showOpen = Boolean(op.earlyApplied && op.kind === 'continue' && runtime.readerGeneration?.readyTarget && !warmupOffer);
           openBtn.hidden = !showOpen;
           if (showOpen) {
             const base = Array.isArray(op.target?.baseEntries) ? op.target.baseEntries : (op.target?.entries || []);

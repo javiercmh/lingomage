@@ -14,6 +14,7 @@ export const bridge = {
   notify: () => false,
   hasNotificationPermission: () => false,
   requestNotificationPermission: async () => false,
+  openNotificationSettings: () => false,
   files
 };
 export const isNative = false;
@@ -25,3 +26,4 @@ export function listFiles() { return [...files.keys()].map(name => ({ name, size
 export function notify(...args) { return bridge.notify(...args); }
 export function hasNotificationPermission(...args) { return bridge.hasNotificationPermission(...args); }
 export async function requestNotificationPermission(...args) { return bridge.requestNotificationPermission(...args); }
+export function openNotificationSettings(...args) { return bridge.openNotificationSettings(...args); }
