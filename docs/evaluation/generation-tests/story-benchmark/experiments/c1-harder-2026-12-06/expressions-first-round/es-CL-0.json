@@ -1,0 +1,162 @@
+[
+  {
+    "id": "B2:es-CL-parcel",
+    "g": "B2",
+    "l": "es-CL",
+    "n": 6,
+    "ok": [
+      {
+        "quote": "Menos mal que viniste",
+        "meaning": "Good thing you came"
+      },
+      {
+        "quote": "No que yo sepa",
+        "meaning": "Not that I know of"
+      },
+      {
+        "quote": "dado por hecho",
+        "meaning": "taken for granted"
+      },
+      {
+        "quote": "por lo visto",
+        "meaning": "apparently"
+      },
+      {
+        "quote": "se quedó con la caja",
+        "meaning": "kept the box"
+      },
+      {
+        "quote": "tal vez",
+        "meaning": "maybe"
+      }
+    ]
+  },
+  {
+    "id": "F:es-CL-parcel",
+    "g": "F",
+    "l": "es-CL",
+    "n": 20,
+    "ok": [
+      {
+        "quote": "Un cordel rojo mordía las esquinas de la caja más grande",
+        "meaning": "A red cord dug into the corners of the larger box"
+      },
+      {
+        "quote": "Por poco no llegas",
+        "meaning": "You almost didn't make it"
+      },
+      {
+        "quote": "sin despegar los ojos del recibo",
+        "meaning": "without taking his eyes off the receipt"
+      },
+      {
+        "quote": "golpe seco",
+        "meaning": "a sharp thud"
+      },
+      {
+        "quote": "al unísono",
+        "meaning": "in unison"
+      },
+      {
+        "quote": "de su puño y letra",
+        "meaning": "in his own handwriting"
+      },
+      {
+        "quote": "conocía de sobra",
+        "meaning": "knew all too well"
+      },
+      {
+        "quote": "sacar de su error a un cliente",
+        "meaning": "make a customer realize they were mistaken"
+      },
+      {
+        "quote": "ponerlo en evidencia",
+        "meaning": "embarrass him by exposing his mistake"
+      },
+      {
+        "quote": "al fin",
+        "meaning": "finally"
+      },
+      {
+        "quote": "dar por hecho",
+        "meaning": "take for granted"
+      },
+      {
+        "quote": "reparó en",
+        "meaning": "noticed"
+      },
+      {
+        "quote": "al sesgo",
+        "meaning": "at an angle"
+      },
+      {
+        "quote": "dado con las tijeras",
+        "meaning": "found the scissors"
+      },
+      {
+        "quote": "¿qué pinta mi recibo al lado del paquete rojo?",
+        "meaning": "What's my receipt doing next to the red package?"
+      },
+      {
+        "quote": "Ya me gustaría saberlo",
+        "meaning": "I'd like to know that myself"
+      },
+      {
+        "quote": "una bolsa de papel por cuya boca asomaban dos cabos azules",
+        "meaning": "a paper bag with two blue ends sticking out of its opening"
+      },
+      {
+        "quote": "venías de su parte",
+        "meaning": "you were coming on his behalf"
+      },
+      {
+        "quote": "Le había llevado toda la mañana decidirse a volver",
+        "meaning": "It had taken her all morning to decide to come back"
+      },
+      {
+        "quote": "no hacía ademán de abrirla",
+        "meaning": "made no move to open it"
+      }
+    ]
+  },
+  {
+    "id": "C1:es-CL-parcel",
+    "g": "C1",
+    "l": "es-CL",
+    "n": 8,
+    "ok": [
+      {
+        "quote": "Menos mal",
+        "meaning": "What a relief"
+      },
+      {
+        "quote": "Estuve a punto de mandarlo",
+        "meaning": "I nearly sent it"
+      },
+      {
+        "quote": "dar la razón a uno de los dos",
+        "meaning": "confirm that one of them was right"
+      },
+      {
+        "quote": "por fin",
+        "meaning": "at last"
+      },
+      {
+        "quote": "dado por sentado",
+        "meaning": "taken for granted"
+      },
+      {
+        "quote": "se fijó en",
+        "meaning": "noticed"
+      },
+      {
+        "quote": "le dio la vuelta al recibo",
+        "meaning": "turned the receipt over"
+      },
+      {
+        "quote": "Le había costado toda la mañana decidirse a regresar",
+        "meaning": "It had taken her all morning to decide to come back"
+      }
+    ]
+  }
+]

@@ -155,6 +155,32 @@ No prompt met the target and none was adopted. The two runs of the current promp
 
 A fifth prompt, D, asked for varied sentences with subordinate clauses, more narration and less dialogue (less common words in Spanish only). Against the current prompt's stories, dialogue fell (German 37 to 27% of the text, Spanish 26 to 12%, Russian 45 to 20%, Japanese 28 to 13%), but words per sentence rose clearly only in Japanese (12.6 to 15.8) and Spanish (11.1 to 12.8), not in German (9.4), and vocabulary did not change. Not adopted. D's Spanish stories used the neutral guides and the code `es-419`.
 
+## C1 rewrite pass (2026-12-06)
+
+Question: what else makes C1/N1 harder, and can expressions measure it? GPT-6.2 Sol low; everything is in `story-benchmark/experiments/c1-harder-2026-12-06/`. E drops the language-learner framing and asks for native fiction. F rewrites a finished C1/N1 story in richer language. `fresh` and `fresh-rewritten` repeat F on eight new stories, with the neutral Spanish rule added to the rewrite prompt.
+
+Measure: expressions per 100 words (idioms, set phrases, figurative uses), listed by the same model without labels; only exact quotes count.
+
+| | German | Spanish | Russian | Japanese |
+| --- | --- | --- | --- | --- |
+| B2/N2 | 0.5 | 2.0 | 1.2 | 1.0 |
+| C1/N1 | 1.3 | 1.3 | 1.6 | 1.0 |
+| E | 1.1 | 1.1 | 1.4 | 0.8 |
+| F | 1.9 | 3.6 | 2.8 | 2.0 |
+| Published fiction excerpts | 2.3 | 2.6 | 4.5 | 2.3 |
+| Fresh C1/N1 | 1.2 | 1.6 | 1.6 | 0.8 |
+| Fresh, rewritten | 1.9 | 2.3 | 2.2 | 1.5 |
+
+The rewrite was adopted as the polish pass ([PED-004](../../pedagogy/PED-004-level-guided-generation.md)): 7 of 8 and then 8 of 8 stories gained expressions, with about 20 seconds more per story; frequency and sentence length barely changed. Without the Spanish rule one rewrite drifted to Peninsular usage; with it none was seen. The adopted prompt also passes the learner's brief, preferences and plan, which the tests did not.
+
+Sol at medium effort without the rewrite (`fresh-medium`) did not help. Counted again beside the low-effort and rewritten stories (`expressions-medium/`): low 1.4, medium 1.2, low plus rewrite 2.0 expressions per 100 words. Words per sentence, frequency and time (28 and 29 seconds) were about equal for low and medium. In this count only 5 of 8 rewritten stories beat their draft (one equal, two with one fewer), so single-story counts are noisy.
+
+Sol high (`fresh-high`) and GPT-6.2 Astra low (`fresh-astra`), also without the rewrite, did not help enough either (third count, `expressions-models/`): Sol low 1.3, Sol high 1.2, Astra low 1.6, Sol low plus rewrite 2.1 expressions per 100 words. Astra's gain is mostly German; its sentences are shorter and its words more common. Sol high has slightly longer sentences (11.3 words, against 10.4). Time per story: 28, 39, 48 and 49 seconds.
+
+GPT-6.2 Sol low stays the choice. The final prompt wrote the eight C1/N1 cases of benchmark run 2026-12-06.4 without failures (43 to 49 seconds each, lengths within 5% of the draft); read once, they kept a neutral Spanish.
+
+Limits: the counting model is also the writer, its count is loose (it includes everyday phrases, and Spanish B2 scores above C1), there are two stories per cell, the fiction is public-domain and older, and naturalness was only read informally. The count compares prompts; it is not a difficulty score.
+
 ## Neutral Spanish (2026-12-06)
 
 The Spanish guides now ask for neutral Latin American Spanish (prompt 2026-12-06.3). The ten Spanish benchmark cases, GPT-6.2 Sol low, were written with the language code `es-CL` (kept; the saved run) and `es-419` (`story-benchmark/experiments/spanish-code-2026-12-06/es-419/`). Chilean towns appear in all five ticket stories of the earlier run, one with the new guides and `es-CL`, and none with `es-419`; no local slang was found in any of the ten-story sets. One reader's check, not a qualified language review.

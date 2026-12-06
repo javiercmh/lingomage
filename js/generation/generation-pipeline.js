@@ -2,8 +2,8 @@ import { failureInfo } from './generation-errors.js';
 import { timingEntry } from './generation-timing.js';
 import { aiNotification } from '../core/ai-notification.js';
 import { decodePlan } from './story-generation.js';
-import { PLAN_INSTRUCTIONS, notesInstructions, READING_INSTRUCTIONS } from './prompts.js';
-import { parseContent, validateContentSize, validateProse, validateNotes, validateStory, validateExamples, readingPlan, attachReadings, attachReadingMap, validateReadings, readingSpansFor, notesParts, noteMinUnits, noteTargetUnits, mergeNoteParts, numberedText, SAFEGUARD_VERSION } from './learning-validation.js';
+import { PLAN_INSTRUCTIONS, POLISH_LEVELS, notesInstructions, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
+import { parseContent, validateContentSize, validatePolish, validateProse, validateNotes, validateStory, validateExamples, readingPlan, attachReadings, attachReadingMap, validateReadings, readingSpansFor, notesParts, noteMinUnits, noteTargetUnits, mergeNoteParts, numberedText, SAFEGUARD_VERSION } from './learning-validation.js';
 
 // A saved operation can hold several requests: the main one and, for Japanese notes plus readings,
 // one per parallel part. Every cancel, release and recovery path walks all of them.
@@ -56,6 +56,8 @@ function notesInput(op, canonical, part = null, focus = null) {
 }
 const PROGRESSIVE_KINDS = new Set(['create','continue','rewrite']);
 const wantsProgressive = op => op.config.progressive === true && PROGRESSIVE_KINDS.has(op.kind);
+// Advanced stories get one more request after prose that makes their language richer (PED-004).
+const wantsPolish = op => PROGRESSIVE_KINDS.has(op.kind) && POLISH_LEVELS.has(op.input?.difficulty);
 export function enrichmentParts(op) {
   const parts = {}, split = notesParts(op.prose.story, Number(op.config.notesParts) || 1, noteMinUnits(op.language), noteTargetUnits(op.language), {lead:wantsProgressive(op)});
   const readings = op.language === 'ja' && op.kind !== 'notes';
@@ -281,7 +283,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
         save();
         if (op.discardRequested) throw cancelled();
         for (const holder of requestHolders(op)) if (holder.request?.completed) await release(op, holder);
-        while (['plan','prose','notes','readings','enrich'].includes(op.stage)) {
+        while (['plan','prose','polish','notes','readings','enrich'].includes(op.stage)) {
           // Resumed with the lead part done: show the chapter again before waiting for the remaining notes.
           if ((op.stage === 'notes' || op.stage === 'enrich') && progressive(op) && !op.earlyApplied) await applyEarly(op);
           if (op.stage === 'enrich') { await runParallel(op); continue; } // each part checks for cancellation itself
@@ -290,8 +292,8 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           if (stage === 'readings' && !readingPlan(op.prose,op.kind).spans.length) {
             op.result=attachReadings(validate(op),readingPlan(op.prose,op.kind),{readings:[]},op.kind); op.stage='ready'; save(); break;
           }
-          const input = stage === 'plan' ? {...op.input,kind:'language-plan'} : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'notes' ? notesInput(op, validateProse(op.prose,op.language)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
-          const instructions = stage === 'plan' ? PLAN_INSTRUCTIONS : stage === 'prose' ? op.instructions : stage === 'notes' ? notesInstructions(op.config.noteDensity) : READING_INSTRUCTIONS;
+          const input = stage === 'plan' ? {...op.input,kind:'language-plan'} : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, op.plan, op.prose) : stage === 'notes' ? notesInput(op, validateProse(op.prose,op.language)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
+          const instructions = stage === 'plan' ? PLAN_INSTRUCTIONS : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language) : stage === 'notes' ? notesInstructions(op.config.noteDensity) : READING_INSTRUCTIONS;
           if (!op.request) {
             mark('start');
             const startedAt = now();
@@ -317,7 +319,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           let content;
           mark('validation');
           try {
-            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language) : validateProse(response,op.language)) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
+            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language) : validateProse(response,op.language)) : stage === 'polish' ? validatePolish(response,op.prose,op.language) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
             validateContentSize(content);
           } catch (error) {
             if (op.discardRequested) throw error;
@@ -330,9 +332,10 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           }
           track(op, op.request, stage, stage, 'ok');
           if (stage === 'plan') { op.plan=content; op.stage='prose'; }
-          else if (stage === 'prose') {
+          else if (stage === 'prose' || stage === 'polish') {
             op.prose=content;
-            if (op.kind !== 'examples') {
+            if (stage === 'prose' && wantsPolish(op)) op.stage='polish';
+            else if (op.kind !== 'examples') {
               const parts = parallel ? enrichmentParts(op) : null;
               if (parts && Object.keys(parts).length > 1) { op.stage='enrich'; op.parallel=parts; }
               else op.stage='notes';

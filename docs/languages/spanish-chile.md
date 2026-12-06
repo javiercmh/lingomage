@@ -16,7 +16,7 @@ Shared rules: [languages README](README.md). (The file name reflects the earlier
 
 ## Open questions
 
-- Letting learners choose the Spanish variety in settings.
+- Letting learners choose the Spanish variety: see the [locale selector](README.md#locale-selector-planned). With a locale chosen, the neutral rule must leave the level guides and the polish prompt.
 - Grammar progression by level.
 - How to present regional meanings in English notes.
 

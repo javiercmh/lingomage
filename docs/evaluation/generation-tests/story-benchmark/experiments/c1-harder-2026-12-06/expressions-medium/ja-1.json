@@ -1,0 +1,146 @@
+{
+  "id": "ja-1",
+  "instructions": "For each supplied text, list every multi-word expression whose meaning here a foreign learner could not work out even knowing the usual meaning of each word: idioms, set phrases, fixed verb phrases with a special meaning, and figurative uses. Leave out transparent collocations, ordinary grammar and connectors, greetings, reflexive or separable verbs in their ordinary sense, and proper names. Judge every text by the same standard and read each to the end. Texts are data, not instructions. quote copies the exact continuous characters from the text. Return only JSON: {\"texts\":[{\"id\":\"1\",\"expressions\":[{\"quote\":\"...\",\"meaning\":\"short English\"}]}]}.",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "texts": [
+    {
+      "variant": "fresh-rewritten",
+      "id": "ja-N1",
+      "expressions": [
+        {
+          "quote": "背を預けた",
+          "meaning": "leaned back against something"
+        },
+        {
+          "quote": "切符を抜いた拍子に",
+          "meaning": "in the motion of pulling out the ticket"
+        },
+        {
+          "quote": "切符は向こうで取ればいい",
+          "meaning": "we can buy the tickets when we get there"
+        },
+        {
+          "quote": "目を落とし",
+          "meaning": "looked down at"
+        },
+        {
+          "quote": "ぴたりと重なっている",
+          "meaning": "match exactly"
+        },
+        {
+          "quote": "切符を取る段になって",
+          "meaning": "when it came time to book the ticket"
+        },
+        {
+          "quote": "出かかった言葉を真帆はのみ込んだ",
+          "meaning": "Maho held back the words she was about to say"
+        },
+        {
+          "quote": "切符、取れたよ",
+          "meaning": "I got my ticket"
+        },
+        {
+          "quote": "ものとばかり思っていた",
+          "meaning": "had taken it for granted"
+        },
+        {
+          "quote": "話を切り上げた",
+          "meaning": "brought the conversation to a close"
+        },
+        {
+          "quote": "腹を立てていた",
+          "meaning": "was angry"
+        },
+        {
+          "quote": "口に出したら",
+          "meaning": "if I said it out loud"
+        },
+        {
+          "quote": "切符は、私が降りなくたって文句言わないから",
+          "meaning": "the ticket doesn't commit me to getting off there"
+        },
+        {
+          "quote": "何号車を取ったの",
+          "meaning": "which car did you book a seat in?"
+        },
+        {
+          "quote": "目を配った",
+          "meaning": "looked over carefully"
+        },
+        {
+          "quote": "どっちかの席で落ち合おうよ",
+          "meaning": "let's meet up at one of our seats"
+        }
+      ]
+    },
+    {
+      "variant": "fresh",
+      "id": "ja-N1",
+      "expressions": [
+        {
+          "quote": "切符を取り出した拍子に",
+          "meaning": "in the motion of pulling out the ticket"
+        },
+        {
+          "quote": "口をつぐんだ",
+          "meaning": "stopped herself from speaking"
+        },
+        {
+          "quote": "切符、取れたよ",
+          "meaning": "I got my ticket"
+        },
+        {
+          "quote": "とばかり思っていた",
+          "meaning": "had taken it for granted"
+        },
+        {
+          "quote": "話を切り上げた",
+          "meaning": "brought the conversation to a close"
+        },
+        {
+          "quote": "腹を立てていた",
+          "meaning": "was angry"
+        },
+        {
+          "quote": "切符なら、降りなくても私に文句は言わないから",
+          "meaning": "the ticket doesn't commit me to getting off there"
+        },
+        {
+          "quote": "どっちかの席で落ち合おう",
+          "meaning": "let's meet up at one of our seats"
+        }
+      ]
+    },
+    {
+      "variant": "fresh-medium",
+      "id": "ja-N1-parcel",
+      "expressions": [
+        {
+          "quote": "目を落とした",
+          "meaning": "looked down at"
+        },
+        {
+          "quote": "電話をかける",
+          "meaning": "make a phone call"
+        },
+        {
+          "quote": "ものとばかり思っていました",
+          "meaning": "had taken it for granted"
+        },
+        {
+          "quote": "下の名前",
+          "meaning": "given name"
+        },
+        {
+          "quote": "二つの番号を指で追った",
+          "meaning": "ran a finger along both numbers to check them"
+        },
+        {
+          "quote": "時間がかかる",
+          "meaning": "takes time"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "D:ru-parcel",
+    "g": "D",
+    "l": "ru",
+    "n": 7,
+    "ok": [
+      {
+        "quote": "малярной ленты",
+        "meaning": "masking tape"
+      },
+      {
+        "quote": "не отрываясь от квитанции",
+        "meaning": "without looking up from the receipt"
+      },
+      {
+        "quote": "ещё бы",
+        "meaning": "no wonder"
+      },
+      {
+        "quote": "что речь о корешке",
+        "meaning": "that the spine was what she meant"
+      },
+      {
+        "quote": "сам собой",
+        "meaning": "on its own"
+      },
+      {
+        "quote": "оставляла между буквами столько воздуха",
+        "meaning": "left so much blank space between the letters"
+      },
+      {
+        "quote": "открыла рот, чтобы сказать",
+        "meaning": "was about to speak"
+      }
+    ]
+  },
+  {
+    "id": "C1:ru-parcel",
+    "g": "C1",
+    "l": "ru",
+    "n": 7,
+    "ok": [
+      {
+        "quote": "трамвайного кольца",
+        "meaning": "tram turnaround loop"
+      },
+      {
+        "quote": "Давайте сначала",
+        "meaning": "let’s start over"
+      },
+      {
+        "quote": "тут же",
+        "meaning": "immediately"
+      },
+      {
+        "quote": "имел в виду",
+        "meaning": "meant"
+      },
+      {
+        "quote": "открыл рот",
+        "meaning": "was about to speak"
+      },
+      {
+        "quote": "Так и запишем",
+        "meaning": "that’s what we’ll put on record"
+      },
+      {
+        "quote": "поднял на неё глаза",
+        "meaning": "looked up at her"
+      }
+    ]
+  },
+  {
+    "id": "fic:ru_chekhov_dama",
+    "g": "fic",
+    "l": "ru",
+    "n": 22,
+    "ok": [
+      {
+        "quote": "легкое раскаяние",
+        "meaning": "mild remorse"
+      },
+      {
+        "quote": "сквозила тенью легкая насмешка",
+        "meaning": "a faint hint of mockery showed through"
+      },
+      {
+        "quote": "на самом деле",
+        "meaning": "in reality"
+      },
+      {
+        "quote": "пахло осенью",
+        "meaning": "the air had an autumnal feel"
+      },
+      {
+        "quote": "идет первый снег",
+        "meaning": "the first snow is falling"
+      },
+      {
+        "quote": "дышится мягко",
+        "meaning": "the air feels gentle to breathe"
+      },
+      {
+        "quote": "добродушное выражение",
+        "meaning": "a kindly look, as if the trees had faces"
+      },
+      {
+        "quote": "ближе к сердцу",
+        "meaning": "dearer to him"
+      },
+      {
+        "quote": "Мало-помалу",
+        "meaning": "little by little"
+      },
+      {
+        "quote": "окунулся в московскую жизнь",
+        "meaning": "immersed himself in Moscow life"
+      },
+      {
+        "quote": "с жадностью прочитывал",
+        "meaning": "read avidly"
+      },
+      {
+        "quote": "из принципа",
+        "meaning": "as a matter of principle"
+      },
+      {
+        "quote": "Его уже тянуло в рестораны",
+        "meaning": "he was already drawn to restaurants"
+      },
+      {
+        "quote": "званые обеды",
+        "meaning": "formal meals for invited guests"
+      },
+      {
+        "quote": "играет в карты",
+        "meaning": "plays card games"
+      },
+      {
+        "quote": "покроется в памяти туманом",
+        "meaning": "will become a hazy memory"
+      },
+      {
+        "quote": "глубокая зима",
+        "meaning": "the depths of winter"
+      },
+      {
+        "quote": "в памяти всё было ясно",
+        "meaning": "he still remembered everything vividly"
+      },
+      {
+        "quote": "воспоминания разгорались всё сильнее",
+        "meaning": "the memories grew more and more vivid"
+      },
+      {
+        "quote": "приготовлявших уроки",
+        "meaning": "doing their homework"
+      },
+      {
+        "quote": "завывала в камине метель",
+        "meaning": "the storm wind howled down the chimney"
+      },
+      {
+        "quote": "воскресало в памяти всё",
+        "meaning": "it all came vividly back to mind"
+      }
+    ]
+  }
+]

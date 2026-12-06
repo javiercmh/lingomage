@@ -1,0 +1,82 @@
+[
+  {
+    "id": "B2:ja",
+    "g": "B2",
+    "l": "ja",
+    "n": 4,
+    "ok": [
+      {
+        "quote": "足を止めた",
+        "meaning": "stopped walking"
+      },
+      {
+        "quote": "目をやった",
+        "meaning": "looked over"
+      },
+      {
+        "quote": "つられて笑い",
+        "meaning": "laughed in response to someone else's laughter"
+      },
+      {
+        "quote": "紙袋の口",
+        "meaning": "the opening of the paper bag"
+      }
+    ]
+  },
+  {
+    "id": "E:ja-parcel",
+    "g": "E",
+    "l": "ja",
+    "n": 7,
+    "ok": [
+      {
+        "quote": "名が入った",
+        "meaning": "bearing the name"
+      },
+      {
+        "quote": "奥さんのお預かり",
+        "meaning": "the item the shop is holding for you"
+      },
+      {
+        "quote": "気がした",
+        "meaning": "felt that"
+      },
+      {
+        "quote": "ものとばかり思っていた",
+        "meaning": "had simply assumed that"
+      },
+      {
+        "quote": "お見えになって",
+        "meaning": "came by (respectful)"
+      },
+      {
+        "quote": "念を押していかれた",
+        "meaning": "made a point of confirming it before leaving"
+      },
+      {
+        "quote": "思いのほか",
+        "meaning": "more than expected"
+      }
+    ]
+  },
+  {
+    "id": "D:ja",
+    "g": "D",
+    "l": "ja",
+    "n": 3,
+    "ok": [
+      {
+        "quote": "相槌を打った",
+        "meaning": "chimed in to show she was listening"
+      },
+      {
+        "quote": "かと思いきや",
+        "meaning": "one might think so, but it turned out otherwise"
+      },
+      {
+        "quote": "とばかり思ってた",
+        "meaning": "had simply assumed that"
+      }
+    ]
+  }
+]

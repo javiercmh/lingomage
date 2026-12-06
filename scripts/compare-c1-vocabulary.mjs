@@ -38,7 +38,7 @@ async function generate() {
   const {model, effort, ask} = await connect({model: option('--model'), effort: option('--effort'), endpoint: option('--endpoint', 'http://localhost:8889')});
   const file = item => path.join(OUT, item.variant, `${item.case}.json`);
   await runAll(items.filter(item => !fs.existsSync(file(item))), OUT, async (item, trace) => {
-    const result = await writeStory(ask, item.plan, item, trace);
+    const result = await writeStory(ask, item.plan, {...item, polish: null}, trace);
     write(file(item), {id: item.case, variant: item.variant, language: item.language, level: item.level, model, effort, promptVersion: current.promptVersion, createdAt: new Date().toISOString(), prompts: {plan: item.plan, instructions: item.instructions, input: item.input}, ...result});
     return `saved (${result.story.length} characters)`;
   });

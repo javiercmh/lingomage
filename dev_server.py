@@ -510,6 +510,8 @@ class Handler(SimpleHTTPRequestHandler):
                 words, (focus, explanation) = plans.get(code, plans['de'])
                 vocabulary = [{'word': item[0], 'meaning': item[1], **({'reading': item[2]} if len(item) > 2 else {})} for item in words]
                 response_text = json.dumps({'vocabulary': vocabulary, 'grammar': [{'focus': focus, 'explanation': explanation}], 'guidance': 'Offline fixture: clear references and contextual support.'}, ensure_ascii=False)
+            elif request_data.get('kind') == 'polish':
+                response_text = json.dumps({'title': request_data.get('title', ''), 'story': request_data.get('story', '')}, ensure_ascii=False)
             elif request_data.get('kind') == 'readings':
                 response_text = self.mock_readings(request_data)
             elif request_data.get('kind') == 'notes':

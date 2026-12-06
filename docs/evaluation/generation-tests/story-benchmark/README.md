@@ -4,7 +4,7 @@ Generated stories kept with the exact prompts that produced them, so any test of
 
 ## Cases
 
-Forty fixed cases: German, Russian and Spanish at A1 to C1, and Japanese at N5 to N1, each on two topics (railway tickets; `-parcel`: a mixed-up parcel). Each is a new Scene with no learner preferences, sent as the app sends it (language plan, then prose). Japanese readings are a separate step; notes are not generated. Cases stay fixed so that scores remain comparable; add cases rather than change them.
+Forty fixed cases: German, Russian and Spanish at A1 to C1, and Japanese at N5 to N1, each on two topics (railway tickets; `-parcel`: a mixed-up parcel). Each is a new Scene with no learner preferences, sent as the app sends it (language plan, then prose; at C1/N1 also the polish pass, with the draft saved as `draft`). Japanese readings are a separate step; notes are not generated. Cases stay fixed so that scores remain comparable; add cases rather than change them.
 
 ## Saved runs
 
@@ -23,7 +23,7 @@ Keep every run; never edit or regenerate a saved story. `PROMPT_VERSION` also ch
 node scripts/story-benchmark.mjs status   # which runs match the current story prompts
 node scripts/story-benchmark.mjs score    # text measures for the newest run (--run <folder> for another)
 
-# Live, using ChatGPT plan allowance: two requests per missing story, one per Japanese story for readings
+# Live, using ChatGPT plan allowance: two requests per missing story (three at C1/N1), one per Japanese story for readings
 python3 dev_server.py 8889 --chatgpt
 node scripts/story-benchmark.mjs generate --model gpt-6.2-sol --effort low
 node scripts/story-benchmark.mjs readings --model gpt-6.2-sol --effort low

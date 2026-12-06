@@ -39,6 +39,7 @@ export function chapterLoadingCopy(kind, target) {
 // first because they usually finish first, so the unfinished step stays at the bottom of the list.
 // A provisional record with stage "context" describes the story-memory step before the operation is created.
 export function progressSteps(op) {
+  if (op.stage === 'polish') op = { ...op, stage: 'prose' }; // the second writing pass is part of the writing step
   const steps = [];
   if (hasStoryContext(op)) steps.push({ key: 'context', label: 'Story context' });
   // A notes rebuild (kind "notes") runs only the vocabulary notes step.
@@ -66,7 +67,7 @@ export function progressSteps(op) {
   // sequential checkpoints run notes before readings, against display order), else the first unfinished step.
   let activeAssigned = op.stage !== 'enrich' && steps.some(step => step.key === op.stage && !done.has(step.key));
   // A broken reply resent automatically shows on its unfinished step until that step finishes.
-  const resends = key => Math.max(0, ...Object.entries(op.retried || {}).filter(([name]) => name === key || name.startsWith(`${key}-`)).map(([, count]) => Number(count) || 0));
+  const resends = key => Math.max(0, ...Object.entries(op.retried || {}).filter(([name]) => name === key || name.startsWith(`${key}-`) || (key === 'prose' && name === 'polish')).map(([, count]) => Number(count) || 0));
   return steps.map(step => {
     if (done.has(step.key)) return { ...step, state: 'done' };
     if (resends(step.key)) step = { ...step, label: `${step.label} · retry ${resends(step.key)} of ${MAX_RESENDS}` };

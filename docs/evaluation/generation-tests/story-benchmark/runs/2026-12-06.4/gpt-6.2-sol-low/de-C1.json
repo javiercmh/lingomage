@@ -1,0 +1,52 @@
+{
+  "id": "de-C1",
+  "language": "de",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.4",
+  "storyPromptHash": "c4a846428790e064",
+  "createdAt": "2026-12-06T22:07:39.248Z",
+  "seconds": 46,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Zielbahnhof",
+        "meaning": "destination station"
+      },
+      {
+        "word": "die Zugbindung",
+        "meaning": "restriction to the booked train"
+      },
+      {
+        "word": "umbuchen",
+        "meaning": "change a booking"
+      },
+      {
+        "word": "etwas übersehen",
+        "meaning": "fail to notice something"
+      },
+      {
+        "word": "aneinander vorbeireden",
+        "meaning": "talk past each other"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Konjunktiv II der Vergangenheit (hätten … sollen)",
+        "explanation": "Use this form to express hindsight or regret about a check the friends skipped."
+      },
+      {
+        "focus": "Kontrast mit während",
+        "explanation": "Use während to contrast what each friend thought they had agreed on."
+      }
+    ],
+    "guidance": "Let the friends discover the mismatch by reading the two destination names aloud. If Zugbindung matters to their decision, have one friend point to the train number on the ticket and say it is only valid on that train."
+  },
+  "draft": {
+    "title": "Zwei Fahrkarten",
+    "story": "Auf der Anzeigetafel in der Bahnhofshalle stand plötzlich »Bitte nicht einsteigen«. Klara blieb so unvermittelt stehen, dass Jonas mit seiner Kaffeetasse gegen ihren Rucksack stieß.\n\n»Das ist die Zeile darüber«, sagte er. »Unserer fährt von Gleis sieben.«\n\n»Seit wann fährt der von sieben? Bei mir steht zwölf.«\n\nSie traten aus dem Strom der Reisenden und stellten sich an einen Pfeiler. Jonas hielt ihr sein Handy hin. Er hatte das Ticket so weit vergrößert, dass nur noch die Abfahrtszeit und die Zugnummer zu sehen waren. Klara schob das Bild mit dem Finger nach oben, bis der Zielbahnhof erschien.\n\n»Weimar«, las sie vor.\n\nJonas nickte.\n\nKlara zog den gefalteten Ausdruck aus der Manteltasche. »Leipzig«, sagte sie und strich das Papier am Pfeiler glatt, als könnte in der Falte noch etwas stehen, das den Unterschied erklärte.\n\nÜber ihnen begann eine Durchsage. Beide warteten, bis sie vorbei war.\n\n»Du hast geschrieben: ›Dann nehmen wir das mit dem Garten.‹«\n\n»Ja«, sagte Jonas. »Das Zimmer in Weimar.«\n\n»Ich habe dir am selben Abend ein Foto von Ruths Garten geschickt.«\n\n»Das mit dem umgekippten Apfelbaum?«\n\n»Das mit dem gedeckten Tisch.«\n\nJonas nahm einen Schluck Kaffee. Klara sah ihm an, dass er sich an das Bild erinnerte, und zwar genau genug, um lieber noch einen Schluck zu nehmen. Sie hatte geglaubt, mit dem Garten sei Ruths Einladung nach Leipzig gemeint, während Jonas offenbar davon ausgegangen war, sie hätten sich für das Zimmer entschieden, das er ihr schon vor Wochen gezeigt hatte. Dass sie aneinander vorbeigeredet hatten, war das eine. Das andere war, wie bereitwillig sie beide das knappe »Gut, dann Samstag« als Zustimmung gelesen hatten.\n\n»Wir hätten die Tickets vergleichen sollen«, sagte Klara.\n\n»Ich hätte auch einfach fragen können, ob du überhaupt nach Weimar willst.«\n\nDarauf fiel ihr nicht gleich eine Antwort ein. Sie wollte nach Weimar. Sie wollte nur nicht schon wieder diejenige sein, die Ruth am Morgen des Besuchs absagte.\n\nJonas tippte auf die Zugnummer. »Zugbindung. Meine Fahrkarte gilt nur in diesem Zug. Ich kann mal schauen, ob sich da noch was umbuchen lässt.«\n\nEr sagte es in dem Ton, in dem er sonst fragte, ob er ihr den Koffer abnehmen solle. Klara kannte den Ton; meistens war sie dankbar dafür. Diesmal legte sie zwei Finger auf den Rand seines Handys, bevor er die App öffnen konnte.\n\n»Was ist denn in Weimar?«\n\n»Das Zimmer, hab ich doch gesagt.«\n\nSie ließ die Hand sinken. Auf der Tafel sprang die Abfahrtszeit ihres Zuges um fünf Minuten weiter. Jonas sah kurz hin und stellte den Kaffee auf den schmalen Sims am Pfeiler.\n\n»Das Zimmer ist ziemlich klein«, sagte er. »Auf den Fotos sieht es größer aus. Aber ich hab extra gefragt, ob der Tisch am Fenster stehen bleiben kann.«\n\n»Wofür brauchst du einen Tisch?«\n\n»Ich nicht. Du hast doch neulich gesagt, dass du seit Monaten nichts mehr geschrieben hast, weil bei dir ständig jemand klingelt.«\n\nKlara faltete ihr Ticket wieder zusammen, diesmal entlang der alten Kante. Sie war sich nicht sicher, ob sie ihm je erzählt hatte, woran sie schrieb. Dass er sich ausgerechnet an das Klingeln erinnerte, machte es ihr leichter, danach zu fragen.\n\n»Und was hattest du für dich vor?«, sagte sie."
+  },
+  "title": "Zwei Fahrkarten",
+  "story": "Auf der Anzeigetafel in der Bahnhofshalle sprang eine Zeile um: »Bitte nicht einsteigen«. Klara blieb so abrupt stehen, dass Jonas mit dem Kaffeebecher gegen ihren Rucksack stieß.\n\n»Das steht eins drüber«, sagte er. »Unserer geht von Gleis sieben.«\n\n»Seit wann denn von sieben? Bei mir steht zwölf.«\n\nSie scherten aus dem Strom der Reisenden aus und wichen an einen Pfeiler. Jonas hielt ihr sein Handy hin. Er hatte das Ticket so weit aufgezogen, dass nur noch die Abfahrtszeit und die Zugnummer ins Display passten. Klara schob es mit dem Finger hoch, bis der Zielbahnhof ins Bild rückte.\n\n»Weimar«, las sie vor.\n\nJonas nickte.\n\nKlara zog den gefalteten Ausdruck aus der Manteltasche. »Leipzig«, las sie und strich das Papier am Pfeiler glatt, als hätte sie im Knick etwas übersehen, das den Unterschied erklären würde.\n\nÜber ihnen knackte der Lautsprecher. Sie ließen die Durchsage vorübergehen.\n\n»Du hast doch geschrieben: ›Dann nehmen wir das mit dem Garten.‹«\n\n»Ja«, sagte Jonas. »Das Zimmer in Weimar.«\n\n»Ich hab dir am selben Abend noch ein Foto von Ruths Garten geschickt.«\n\n»Das mit dem umgekippten Apfelbaum?«\n\n»Das mit dem gedeckten Tisch.«\n\nJonas trank einen Schluck Kaffee. Klara sah ihm an, dass er das Bild vor sich hatte, und zwar deutlich genug, um gleich noch einen Schluck zu nehmen. Sie hatte den Garten auf Ruths Einladung nach Leipzig bezogen, während für Jonas offenbar feststand, dass sie das Zimmer nehmen würden, das er ihr schon vor Wochen gezeigt hatte. Dass sie aneinander vorbeigeredet hatten, war das eine. Das andere war, wie gelegen ihnen beiden das knappe »Gut, dann Samstag« als Bestätigung gekommen war.\n\n»Wir hätten die Tickets vergleichen sollen«, sagte Klara.\n\n»Ich hätte dich auch einfach fragen können, ob du überhaupt nach Weimar willst.«\n\nSie zögerte. Nach Weimar wollte sie schon. Sie wollte bloß nicht wieder diejenige sein, die Ruth erst am Morgen des Besuchs absagte.\n\nJonas tippte auf die Zugnummer. »Zugbindung. Meine Fahrkarte gilt nur für diesen Zug. Ich schau mal, ob ich noch umbuchen kann.«\n\nEr sagte es in demselben Ton, in dem er ihr sonst anbot, den Koffer zu tragen. Sie kannte den Ton und war meistens froh darum. Diesmal legte sie zwei Finger auf den Rand seines Handys, ehe er die App öffnen konnte.\n\n»Was ist denn in Weimar?«\n\n»Das Zimmer. Hab ich doch gesagt.«\n\nSie zog die Hand zurück. Auf der Tafel rückte die Abfahrtszeit ihres Zuges um fünf Minuten nach hinten. Jonas warf einen Blick hinauf und stellte den Becher auf den schmalen Sims am Pfeiler.\n\n»Das Zimmer ist eher klein«, sagte er. »Auf den Fotos wirkt’s größer. Aber ich hab extra gefragt, ob der Tisch am Fenster stehen bleiben kann.«\n\n»Was willst du denn mit einem Tisch?«\n\n»Ich gar nichts. Du hast doch neulich erzählt, dass du seit Monaten nichts mehr geschrieben hast, weil bei dir dauernd jemand klingelt.«\n\nKlara faltete ihr Ticket wieder zusammen, diesmal im alten Knick. Sie wusste nicht mehr, ob sie ihm je erzählt hatte, woran sie schrieb. Dass ihm ausgerechnet das Klingeln im Gedächtnis geblieben war, machte es ihr leichter, nachzufragen.\n\n»Und was hattest du für dich vor?«, fragte sie."
+}

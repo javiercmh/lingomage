@@ -62,6 +62,12 @@ export function validateProse(value, language) {
   validateScript(value.title, language); validateScript(value.story, language);
   return {title:value.title, story:value.story};
 }
+// The polish pass (PED-004) rewords finished prose; a reply far from its length lost or added story.
+export function validatePolish(value, prose, language) {
+  const polished = validateProse(value, language), ratio = polished.story.length / prose.story.length;
+  if (ratio < 0.7 || ratio > 1.5) invalid('The revised chapter must keep about the same length.');
+  return polished;
+}
 // Zero-based positions, in the unmarked text, of vowels followed by a combining acute.
 function russianStressPositions(accented) {
   const letters = Array.from(stripRussianStress(accented)), stress = [];

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "fic:ja_dazai_ningen",
+    "g": "fic",
+    "l": "ja",
+    "n": 12,
+    "ok": [
+      {
+        "quote": "浴びるほど飲んで",
+        "meaning": "drink enormous amounts"
+      },
+      {
+        "quote": "俗物の眼から見ると",
+        "meaning": "from a snob’s point of view"
+      },
+      {
+        "quote": "霹靂に撃ちくだかれた思いでした",
+        "meaning": "I felt shattered, as if struck by lightning"
+      },
+      {
+        "quote": "胸に込み上げて来て",
+        "meaning": "welled up inside me"
+      },
+      {
+        "quote": "恋の心の動く",
+        "meaning": "romantic feelings beginning to stir"
+      },
+      {
+        "quote": "前後不覚になりました",
+        "meaning": "I became so drunk I lost awareness of my surroundings"
+      },
+      {
+        "quote": "我を失う",
+        "meaning": "lose all self-control"
+      },
+      {
+        "quote": "眼が覚めたら",
+        "meaning": "when I woke up"
+      },
+      {
+        "quote": "金の切れめが縁の切れめ",
+        "meaning": "when the money runs out, the relationship ends"
+      },
+      {
+        "quote": "どこかに「遊び」がひそんでいました",
+        "meaning": "part of us still wasn’t taking it seriously"
+      },
+      {
+        "quote": "凄惨の思いに襲われ",
+        "meaning": "was suddenly overcome by horror"
+      },
+      {
+        "quote": "脳裡に浮ぶ",
+        "meaning": "come to mind"
+      }
+    ]
+  },
+  {
+    "id": "E:ja",
+    "g": "E",
+    "l": "ja",
+    "n": 3,
+    "ok": [
+      {
+        "quote": "気に障って",
+        "meaning": "got on her nerves"
+      },
+      {
+        "quote": "惜しげもなく",
+        "meaning": "without a hint of reluctance"
+      },
+      {
+        "quote": "口をつぐんだ",
+        "meaning": "fell silent mid-sentence"
+      }
+    ]
+  },
+  {
+    "id": "fic:ja_dazai_villon",
+    "g": "fic",
+    "l": "ja",
+    "n": 15,
+    "ok": [
+      {
+        "quote": "闇でもうけている",
+        "meaning": "making money on the black market"
+      },
+      {
+        "quote": "人並の口をきくな",
+        "meaning": "don’t talk as if you were a respectable person"
+      },
+      {
+        "quote": "平気な顔して",
+        "meaning": "as if nothing had happened"
+      },
+      {
+        "quote": "闇の商売",
+        "meaning": "black-market trading"
+      },
+      {
+        "quote": "罰が当って",
+        "meaning": "getting what we deserved for our wrongdoing"
+      },
+      {
+        "quote": "詩人も先生もへったくれもない",
+        "meaning": "poet or respected figure, to hell with those titles"
+      },
+      {
+        "quote": "右から左へ",
+        "meaning": "straight out again as soon as it comes in"
+      },
+      {
+        "quote": "仕入れに注ぎ込んで",
+        "meaning": "put the money straight back into buying stock"
+      },
+      {
+        "quote": "お勘定をもらって歩いて",
+        "meaning": "went around collecting what customers owed"
+      },
+      {
+        "quote": "あっけにとられている",
+        "meaning": "being too stunned to react"
+      },
+      {
+        "quote": "後をつけて行き",
+        "meaning": "tailed him"
+      },
+      {
+        "quote": "落ちつく先",
+        "meaning": "the place where he would finally stop"
+      },
+      {
+        "quote": "弱い商売",
+        "meaning": "a business with little leverage"
+      },
+      {
+        "quote": "わけのわからぬ",
+        "meaning": "inexplicable"
+      },
+      {
+        "quote": "可笑しさがこみ上げて来まして",
+        "meaning": "an urge to laugh welled up"
+      }
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "id": "es-CL-C1-parcel",
+  "language": "es-CL",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.4",
+  "storyPromptHash": "c4a846428790e064",
+  "createdAt": "2026-12-06T22:08:28.531Z",
+  "seconds": 46,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "mostrador",
+        "meaning": "shop counter"
+      },
+      {
+        "word": "etiqueta",
+        "meaning": "label on the parcel"
+      },
+      {
+        "word": "a nombre de",
+        "meaning": "under someone's name"
+      },
+      {
+        "word": "dar por sentado",
+        "meaning": "assume without checking"
+      },
+      {
+        "word": "el suyo",
+        "meaning": "the one that belongs to you or to someone else"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Possessive pronouns: el mío, el tuyo, el suyo",
+        "explanation": "El suyo can refer to the listener’s parcel or to someone else’s, letting each speaker interpret it differently."
+      },
+      {
+        "focus": "Imperfect indicative and subjunctive after creer",
+        "explanation": "Contrast «creía que era mío» with «no creía que fuera mío» to distinguish an assumption from a doubt."
+      }
+    ],
+    "guidance": "Let the speakers’ assumptions create the ambiguity, but keep the two parcels easy to tell apart. If «a nombre de» matters to the reveal, show the shopkeeper pointing to the name printed on the label."
+  },
+  "draft": {
+    "title": "A nombre de quién",
+    "story": "La campanilla de la tienda sonó justo cuando el hombre del delantal sacaba dos paquetes de debajo del mostrador. Uno era plano y estaba envuelto en papel azul; el otro, una caja de cartón con un cordel tan tenso que ya había empezado a hundirse en las esquinas.\n\n—Vengo de parte de Clara Rivas —dijo Inés, sin quitarse los guantes—. Me dijo que pasara a buscar el suyo antes de las seis.\n\nEl hombre empujó hacia ella el paquete azul.\n\n—Ya me parecía que no iba a venir en persona.\n\nA Inés le llamó la atención el tono, más resignado que molesto. Su hermana tenía la costumbre de anunciar una visita como si con eso ya la hubiera hecho. Aun así, el paquete le pareció demasiado delgado.\n\n—¿No era una caja?\n\n—La caja es mía —dijo él, y la apartó unos centímetros.\n\nInés estuvo a punto de aceptar el paquete azul. Clara le había hablado de un juego de tazas, pero también le había dicho que no preguntara demasiado. No habría sido la primera vez que le encargaba un favor dándole una explicación a medias. Se quitó un guante y dio vuelta al paquete. En la etiqueta, escrita con la letra inclinada de su hermana, se leía: «Para Julián».\n\n—Entonces este es el tuyo.\n\nEl hombre bajó la vista hacia el nombre.\n\n—Sí, soy Julián. Pero Clara me pidió que te lo diera si venías.\n\n—¿Y por qué me iba a llevar yo un paquete para ti?\n\nJulián abrió la boca y volvió a cerrarla. Después se agachó, sacó de un cajón un papel doblado y lo alisó con la palma. Inés reconoció la misma letra antes de que él leyera en voz alta:\n\n—«Si pasa Inés, dale el tuyo. El mío lo recojo yo».\n\n—¿Y diste por sentado que «el tuyo» era el azul?\n\n—Está a mi nombre.\n\n—En el azul dice «para Julián». No es lo mismo.\n\nInés señaló la caja de cartón. Del cordel colgaba una etiqueta de la tienda, vuelta hacia abajo. Julián la giró con un dedo. Allí, en letras impresas, decía: «Pedido a nombre de Julián Vega».\n\n—Ah —dijo él—. Este sí lo pagué yo.\n\nPor primera vez desde que había entrado, Inés se rio. Julián no. Seguía mirando los dos paquetes, ahora con las manos apoyadas en el borde del mostrador, como si no quisiera tocar ninguno hasta entender qué acababa de pasar.\n\n—Las tazas son para Clara —dijo por fin—. Se rompieron dos cuando me mudé. Le dije que se las iba a reponer, pero creía que tendría que llevárselas yo.\n\nInés se puso el guante y levantó la caja por debajo, sin fiarse del cordel. El cartón era más pesado de lo que esperaba. Julián acercó el paquete azul hacia su lado del mostrador, pero solo un poco.\n\n—¿Te dijo algo más?\n\nInés iba a contestar que no. Entonces recordó que Clara, al despedirse, había añadido: «Si te pregunta si puede abrirlo, dile que sí». En ese momento le había parecido una de esas instrucciones que su hermana daba por si acaso.\n\n—Dice que puedes abrirlo.\n\nJulián metió un dedo bajo el doblez del papel. Inés acomodó la caja contra su pecho. Tenía la puerta a dos pasos, pero no se movió."
+  },
+  "title": "A nombre de quién",
+  "story": "La campanilla de la tienda repicó justo cuando el hombre del delantal sacaba dos paquetes de debajo del mostrador. Uno era plano y venía envuelto en papel azul; el otro era una caja de cartón ceñida por un cordel que ya le mordía las esquinas.\n\n—Vengo de parte de Clara Rivas —dijo Inés, sin quitarse los guantes—. Me dijo que pasara a buscar el suyo antes de las seis.\n\nEl hombre deslizó el paquete azul por el mostrador hasta dejárselo delante.\n\n—Ya me extrañaba a mí que fuera a venir en persona.\n\nA Inés le sorprendió que sonara más resignado que molesto. Su hermana solía anunciar sus visitas como si bastara con anunciarlas para quedar bien. Eso sí, el paquete le pareció demasiado delgado.\n\n—¿No se suponía que era una caja?\n\n—La caja es mía —dijo él, y la corrió unos centímetros hacia sí.\n\nInés estuvo a punto de llevárselo sin más. Clara le había hablado de un juego de tazas, pero también le había pedido que no hiciera demasiadas preguntas, y no era la primera vez que le encargaba un favor sin contarle la mitad de la historia. Se quitó un guante y dio vuelta al paquete. En la etiqueta, con la letra inclinada de su hermana, se leía: «Para Julián».\n\n—Entonces este es el tuyo.\n\nEl hombre bajó los ojos a la etiqueta.\n\n—Julián soy yo. Pero Clara me pidió que te lo diera si venías.\n\n—¿Y para qué voy a llevarme algo que es para ti?\n\nJulián abrió la boca, pero no le salió nada. Se agachó, rescató de un cajón un papel doblado y lo alisó con la palma. Inés reconoció la letra de su hermana antes de que él leyera en voz alta:\n\n—«Si pasa Inés, dale el tuyo. El mío lo recojo yo».\n\n—¿Y diste por sentado que con «el tuyo» se refería al azul?\n\n—Está a mi nombre.\n\n—En el azul dice «para Julián». No es lo mismo.\n\nInés señaló la caja de cartón. Del cordel pendía una etiqueta de la tienda, boca abajo. Julián le dio vuelta con un dedo y señaló el nombre impreso: «Pedido a nombre de Julián Vega».\n\n—Ah —dijo él—. Este sí lo pagué yo.\n\nPor primera vez desde que había entrado, a Inés se le escapó la risa. Julián ni sonrió. Se quedó mirando los dos paquetes, con las manos plantadas en el borde del mostrador, como si no se atreviera a tocar ninguno hasta aclararse.\n\n—Las tazas son para Clara —dijo al fin—. Se rompieron dos en la mudanza. Le dije que se las iba a reponer, pero creía que iba a tener que llevárselas yo.\n\nInés volvió a ponerse el guante y alzó la caja con las manos por debajo, sin fiarse del cordel. Pesaba más de lo que aparentaba. Julián arrimó el paquete azul a su lado del mostrador, apenas unos centímetros.\n\n—¿Te dijo algo más?\n\nInés iba a decir que no cuando se acordó de lo último que Clara le había dicho al despedirse: «Si te pregunta si puede abrirlo, dile que sí». En ese momento lo había tomado por una de esas instrucciones que su hermana daba por si acaso.\n\n—Dice que puedes abrirlo.\n\nJulián deslizó un dedo bajo el doblez del papel. Inés se acomodó la caja contra el pecho. La puerta le quedaba a dos pasos, pero no se movió."
+}

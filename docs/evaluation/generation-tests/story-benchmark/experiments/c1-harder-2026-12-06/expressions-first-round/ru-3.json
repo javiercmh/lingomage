@@ -1,0 +1,70 @@
+[
+  {
+    "id": "E:ru",
+    "g": "E",
+    "l": "ru",
+    "n": 7,
+    "ok": [
+      {
+        "quote": "всё равно подул",
+        "meaning": "blew on it anyway"
+      },
+      {
+        "quote": "не у людей",
+        "meaning": "not as guests in someone else’s home"
+      },
+      {
+        "quote": "тут же",
+        "meaning": "right away"
+      },
+      {
+        "quote": "Не то чтобы ты был обязан ехать со мной",
+        "meaning": "It’s not that you had to go with me"
+      },
+      {
+        "quote": "подняла на него глаза",
+        "meaning": "looked up at him"
+      },
+      {
+        "quote": "взять свои слова обратно",
+        "meaning": "take back what she had said"
+      },
+      {
+        "quote": "Мимо них к выходу потянулись люди",
+        "meaning": "People began filing past them toward the exit"
+      }
+    ]
+  },
+  {
+    "id": "B2:ru-parcel",
+    "g": "B2",
+    "l": "ru",
+    "n": 3,
+    "ok": [
+      {
+        "quote": "На фамилию Соколова",
+        "meaning": "Under the surname Sokolova"
+      },
+      {
+        "quote": "стояло имя Елены Соколовой",
+        "meaning": "Elena Sokolova’s name was listed"
+      },
+      {
+        "quote": "Вот ведь",
+        "meaning": "Well, would you look at that"
+      }
+    ]
+  },
+  {
+    "id": "B1:ru-parcel",
+    "g": "B1",
+    "l": "ru",
+    "n": 1,
+    "ok": [
+      {
+        "quote": "Смотря какая книга",
+        "meaning": "Depends on the book"
+      }
+    ]
+  }
+]

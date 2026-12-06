@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {decodePlan} from '../../js/generation/story-generation.js';
-import {parseContent, validateProse} from '../../js/generation/learning-validation.js';
+import {polishInput} from '../../js/generation/prompts.js';
+import {parseContent, validatePolish, validateProse} from '../../js/generation/learning-validation.js';
 
 export const write = (file, value) => { fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file + '.tmp', JSON.stringify(value, null, 2) + '\n'); fs.renameSync(file + '.tmp', file); };
 
@@ -51,9 +52,11 @@ export async function runAll(items, folder, work) {
   if (failed) { console.log(`${failed} failed; run again to retry them.`); process.exitCode = 1; }
 }
 
-// The app's two story requests: language plan, then prose. `trace.raw` keeps the last reply for failure logs.
-export async function writeStory(ask, planInstructions, {language, instructions, input}, trace) {
+// The app's story requests: language plan, prose and, with `polish` instructions (advanced levels), the polish pass. `trace.raw` keeps the last reply for failure logs.
+export async function writeStory(ask, planInstructions, {language, instructions, polish, input}, trace) {
   const languagePlan = decodePlan(trace.raw = await ask(planInstructions, {...input, kind: 'language-plan'}), language);
   const {title, story} = validateProse(parseContent(trace.raw = await ask(instructions, {...input, kind: 'create', languagePlan})), language);
-  return {languagePlan, title, story};
+  if (!polish) return {languagePlan, title, story};
+  const draft = {title, story};
+  return {languagePlan, draft, ...validatePolish(parseContent(trace.raw = await ask(polish, polishInput(input, languagePlan, draft))), draft, language)};
 }

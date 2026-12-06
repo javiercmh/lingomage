@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {PROMPT_VERSION, PLAN_INSTRUCTIONS, READING_INSTRUCTIONS, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
+import {PROMPT_VERSION, PLAN_INSTRUCTIONS, READING_INSTRUCTIONS, POLISH_LEVELS, polishInstructions, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
 import {textFeatures} from '../../js/analysis/text-features.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
 
@@ -29,6 +29,7 @@ export function benchmarkCases() {
     return Object.entries(TOPICS).map(([suffix, topic]) => ({
       id: `${language}-${level}${suffix}`, language, level,
       instructions: storyInstructions(LANGUAGES[language], level, guide.guide),
+      ...(POLISH_LEVELS.has(level) ? {polish: polishInstructions(LANGUAGES[language])} : {}),
       input: {language: LANGUAGES[language], languageCode: language, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope: 'scene', scopeDescription: scopeGuide('scene', language, level), profileVersion: profiles.version, topic, practice: ''}
     }));
   }));

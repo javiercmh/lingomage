@@ -23,3 +23,7 @@
 - For each rule, state whether it is a confirmed requirement, product assumption, research-supported finding or open question, with evidence or an explicit "product assumption".
 - When a rule changes, replace it and add one line under "Earlier designs" saying what changed and why. Source records follow the [research policy](../research/README.md).
 - Legacy Android prompt sources are pinned at commit `f8fef12` (`android/app/src/main/assets/prompts/`).
+
+## Locale selector (planned)
+
+Not built. `localeGuide(locale)` in `js/generation/prompts.js` is the prompt, for any language: use the words, spelling and forms usual in that locale, not overly informal unless the learner asks for it, and without setting the story there. Not tested with a model. Still needed: the setting, saving the locale with each story, and adding the guide to every prompt that writes the target language. Free-text preferences keep priority.

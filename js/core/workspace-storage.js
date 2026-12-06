@@ -76,7 +76,7 @@ export function validSettings(value) {
 export function validCheckpoints(value) {
   return Array.isArray(value) && value.length <= 1 && value.every(op => object(op) && id(op.id)
     && ['create','continue','rewrite','examples','notes'].includes(op.kind)
-    && ['plan','prose','notes','readings','enrich','ready','applied'].includes(op.stage)
+    && ['plan','prose','polish','notes','readings','enrich','ready','applied'].includes(op.stage)
     && object(op.config) && object(op.input) && id(op.language)
     && (op.discardRequested === undefined || typeof op.discardRequested === 'boolean')
     && (op.kind === 'create' || object(op.target))

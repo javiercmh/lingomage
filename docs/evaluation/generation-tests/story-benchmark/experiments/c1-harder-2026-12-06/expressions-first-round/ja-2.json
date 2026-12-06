@@ -1,0 +1,130 @@
+[
+  {
+    "id": "F:ja-parcel",
+    "g": "F",
+    "l": "ja",
+    "n": 11,
+    "ok": [
+      {
+        "quote": "主人の目は札より先に紐の結び目に吸い寄せられた",
+        "meaning": "the knot caught the shopkeeper’s eye before the label did"
+      },
+      {
+        "quote": "もう用は済んだとばかりに",
+        "meaning": "as if there were nothing more to do"
+      },
+      {
+        "quote": "念を押され",
+        "meaning": "was asked to make sure"
+      },
+      {
+        "quote": "舌の根も乾かぬうちに",
+        "meaning": "almost before the words were out of his mouth"
+      },
+      {
+        "quote": "相手の名前を箱に当てはめる",
+        "meaning": "assume the box belongs to the person in front of him"
+      },
+      {
+        "quote": "七の頭",
+        "meaning": "the top of the handwritten numeral seven"
+      },
+      {
+        "quote": "横棒の端がそっくり同じ具合に跳ねていた",
+        "meaning": "the ends of the horizontal strokes flicked up in exactly the same way"
+      },
+      {
+        "quote": "口にしてから",
+        "meaning": "after saying it aloud"
+      },
+      {
+        "quote": "何かお心当たりでも？",
+        "meaning": "Do you have any idea what it might be?"
+      },
+      {
+        "quote": "見分けもつかない",
+        "meaning": "cannot tell them apart"
+      },
+      {
+        "quote": "差し支えなければ",
+        "meaning": "if you don’t mind"
+      }
+    ]
+  },
+  {
+    "id": "D:ja-parcel",
+    "g": "D",
+    "l": "ja",
+    "n": 8,
+    "ok": [
+      {
+        "quote": "修理に出した",
+        "meaning": "took it in to be repaired"
+      },
+      {
+        "quote": "何かお心当たりが？",
+        "meaning": "Do you know anything that might explain this?"
+      },
+      {
+        "quote": "引換券と控えの番号を突き合わせて",
+        "meaning": "checked the numbers on the claim ticket and the shop’s copy against each other"
+      },
+      {
+        "quote": "首を振った",
+        "meaning": "shook her head to decline"
+      },
+      {
+        "quote": "引き出しの中身には手をつけずにいた",
+        "meaning": "left the contents of the drawer untouched"
+      },
+      {
+        "quote": "直しに出した",
+        "meaning": "took it in to be fixed"
+      },
+      {
+        "quote": "手前の包みにもう一度目をやった",
+        "meaning": "looked again at the nearer package"
+      },
+      {
+        "quote": "形を取り戻していく",
+        "meaning": "gradually took on its original shape again"
+      }
+    ]
+  },
+  {
+    "id": "C1:ja-parcel",
+    "g": "C1",
+    "l": "ja",
+    "n": 7,
+    "ok": [
+      {
+        "quote": "紐の結び目に目を留めた",
+        "meaning": "the knot caught his attention"
+      },
+      {
+        "quote": "これで話は済んだとばかりに",
+        "meaning": "as if the matter were settled"
+      },
+      {
+        "quote": "相手の名前を箱に当てはめる",
+        "meaning": "assume the box belongs to the person in front of him"
+      },
+      {
+        "quote": "側面の札にある番号と照らし合わせた",
+        "meaning": "checked it against the number on the side label"
+      },
+      {
+        "quote": "七の頭",
+        "meaning": "the top of the handwritten numeral seven"
+      },
+      {
+        "quote": "横棒の端が同じように跳ね上がっていた",
+        "meaning": "the ends of the horizontal strokes flicked up in the same way"
+      },
+      {
+        "quote": "何か心当たりが？",
+        "meaning": "Do you have any idea what it might be?"
+      }
+    ]
+  }
+]

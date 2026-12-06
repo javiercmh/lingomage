@@ -1,0 +1,22 @@
+[
+  {
+    "id": "B2:ja-parcel",
+    "g": "B2",
+    "l": "ja",
+    "n": 3,
+    "ok": [
+      {
+        "quote": "声を上げ",
+        "meaning": "exclaimed"
+      },
+      {
+        "quote": "間違いない",
+        "meaning": "it must be the right one"
+      },
+      {
+        "quote": "お心当たりがありませんか",
+        "meaning": "do you have any idea what this might be?"
+      }
+    ]
+  }
+]
