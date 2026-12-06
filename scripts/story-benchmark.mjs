@@ -9,12 +9,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {RUNS, MEASURES, currentPrompts, matchesCurrent, readingPrompt, loadRuns, latestRun, scoreStories, orderedPairs} from './evaluation/story-benchmark.mjs';
-import {decodePlan} from '../js/generation/story-generation.js';
-import {parseContent, validateProse, readingPlan, attachReadings} from '../js/generation/learning-validation.js';
+import {connect as connectTo, runAll, write, writeStory} from './evaluation/live-stories.mjs';
+import {parseContent, readingPlan, attachReadings} from '../js/generation/learning-validation.js';
 
 const [command, ...args] = process.argv.slice(2);
 const option = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args[i + 1]; };
-const write = (file, value) => { fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file + '.tmp', JSON.stringify(value, null, 2) + '\n'); fs.renameSync(file + '.tmp', file); };
+const connect = () => connectTo({model: option('--model'), effort: option('--effort'), endpoint: option('--endpoint', 'http://localhost:8889')});
 const groups = stories => Map.groupBy(stories, story => `${story.model} ${story.effort}`);
 
 function status() {
@@ -38,52 +38,6 @@ function score() {
   }
 }
 
-async function connect() {
-  const model = option('--model'), effort = option('--effort'), endpoint = option('--endpoint', 'http://localhost:8889');
-  if (!model || !effort) throw Error('generate needs --model and --effort.');
-  if (!/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(endpoint)) throw Error('Use the local development bridge only.');
-  const bridge = async body => {
-    const value = await (await fetch(endpoint + '/__bridge/ai', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})).json();
-    if (value?.error) throw Object.assign(Error(value.error.message), {code: value.error.code});
-    return value;
-  };
-  if (!(await (await fetch(endpoint + '/__bridge/info')).json()).liveAi) throw Error('Start the server with --chatgpt.');
-  const found = (await bridge({action: 'models', providerId: 'chatgpt'})).models.find(item => item.id === model);
-  if (!found?.reasoningLevels.includes(effort)) throw Error(`Unavailable: ${model} ${effort}`);
-  const ask = async (instructions, input) => {
-    const requestId = await bridge({action: 'start', data: {providerId: 'chatgpt', model, reasoningEffort: effort, instructions, input: JSON.stringify(input)}});
-    const deadline = Date.now() + 600000;
-    while (Date.now() < deadline) {
-      const raw = await bridge({action: 'result', requestId});
-      if (raw !== null) { await bridge({action: 'acknowledge', requestId}); return raw; }
-      await new Promise(resolve => setTimeout(resolve, 1000));
-    }
-    await bridge({action: 'cancel', requestId});
-    throw Error('Timed out.');
-  };
-  return {model, effort, ask};
-}
-
-// Runs `work` for every item, four at a time. A failed one is logged and the rest continue.
-async function runAll(items, folder, work) {
-  const queue = [...items];
-  let failed = 0;
-  const worker = async () => {
-    for (let item; (item = queue.shift());) {
-      const trace = {raw: null};
-      try { console.log(`${item.id}: ${await work(item, trace)}`); }
-      catch (error) {
-        failed++;
-        console.log(`${item.id}: failed: ${error.message}`);
-        fs.mkdirSync(folder, {recursive: true});
-        fs.appendFileSync(path.join(folder, 'failures.jsonl'), JSON.stringify({command, id: item.id, at: new Date().toISOString(), error: error.message, raw: trace.raw}) + '\n');
-      }
-    }
-  };
-  await Promise.all(Array.from({length: 4}, worker));
-  if (failed) { console.log(`${failed} failed; run again to retry them.`); process.exitCode = 1; }
-}
-
 async function generate() {
   const {model, effort, ask} = await connect(), current = currentPrompts();
   const saved = loadRuns().findLast(run => matchesCurrent(run.prompts, current));
@@ -95,8 +49,7 @@ async function generate() {
   const folder = path.join(dir, `${model}-${effort}`), file = item => path.join(folder, `${item.id}.json`);
   await runAll(current.cases.filter(item => !fs.existsSync(file(item))), folder, async (item, trace) => {
     const started = Date.now();
-    const languagePlan = decodePlan(trace.raw = await ask(current.plan, {...item.input, kind: 'language-plan'}), item.language);
-    const {title, story} = validateProse(parseContent(trace.raw = await ask(item.instructions, {...item.input, kind: 'create', languagePlan})), item.language);
+    const {languagePlan, title, story} = await writeStory(ask, current.plan, item, trace);
     write(file(item), {id: item.id, language: item.language, level: item.level, model, effort, promptVersion: current.promptVersion, storyPromptHash: prompts.storyPromptHash, createdAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), languagePlan, title, story});
     return `saved (${story.length} characters)`;
   });

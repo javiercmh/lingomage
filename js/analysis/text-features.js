@@ -3,9 +3,10 @@
 // saved chapter text at analysis time and never stored, so a feature can change and be recomputed.
 // Evidence and limits: docs/research/reading-time-difficulty.md.
 //
-// No composite readability score (Flesch and its adaptations): those fix weights for words per sentence
-// and syllables per word that were fitted on other readers. An analysis fits its own weights on the parts.
+// No Flesch score: its adaptations fix weights fitted on other readers. `overallDifficulty` (difficulty.js) is a
+// simple equal-weight summary; a study of real readers should fit its own weights on the parts.
 import {frequencyTokens, frequencyMeasures} from './word-frequency.js';
+import {overallDifficulty} from './difficulty.js';
 
 const segmenter = (language, granularity) => new Intl.Segmenter(language, {granularity});
 export function words(text, language) {
@@ -101,6 +102,7 @@ export function textFeatures(text, language, {segments = null, frequency = null}
     wordsPerSentence: round(list.length / sentences), charactersPerWord: round(characters / list.length),
     ...(tokens ? frequencyMeasures(tokens) : {})
   };
+  if (tokens) features.overallDifficulty = overallDifficulty(features, lang);
   if (lang === 'ja') {
     const glyphs = [...String(text || '')].filter(c => scriptOf(c)).length;
     const kanji = [...String(text || '')].filter(c => scriptOf(c) === 'kanji').length;

@@ -85,6 +85,7 @@
     "js/screens/story-share.js",
     "js/core/light-model.js",
     "LICENSE",
+    "js/analysis/difficulty.js",
     "js/analysis/text-features.js",
     "js/analysis/word-frequency.js"
   ],
@@ -168,6 +169,7 @@
       "js/screens/story-share.js",
       "js/core/light-model.js",
       "LICENSE",
+      "js/analysis/difficulty.js",
       "js/analysis/text-features.js",
       "js/analysis/word-frequency.js"
     ],

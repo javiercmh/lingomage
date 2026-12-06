@@ -21,7 +21,7 @@ const flatFeatures = features => ({
   words: features.words, characters: features.characters, sentences: features.sentences,
   wordsPerSentence: features.wordsPerSentence, charactersPerWord: features.charactersPerWord,
   syllablesPerWord: features.syllablesPerWord ?? '',
-  frequencyTokens: features.frequencyTokens ?? '', meanZipf: features.meanZipf ?? '', windowZipf: features.windowZipf ?? '', rareShare: features.rareShare ?? '', unlistedShare: features.unlistedShare ?? '',
+  frequencyTokens: features.frequencyTokens ?? '', meanZipf: features.meanZipf ?? '', windowZipf: features.windowZipf ?? '', windowContentZipf: features.windowContentZipf ?? '', overallDifficulty: features.overallDifficulty ?? '', rareShare: features.rareShare ?? '', unlistedShare: features.unlistedShare ?? '',
   morae: features.morae ?? '', moraePerWord: features.moraePerWord ?? '', kanjiShare: features.kanjiShare ?? '',
   charactersPerSentence: features.charactersPerSentence ?? '', commaPeriodRatio: features.commaPeriodRatio ?? '',
   kanjiRunMean: features.scripts?.kanji.meanLength ?? '', hiraganaRunMean: features.scripts?.hiragana.meanLength ?? '', katakanaRunMean: features.scripts?.katakana.meanLength ?? ''

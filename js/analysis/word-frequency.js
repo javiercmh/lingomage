@@ -13,6 +13,7 @@
 export const ZIPF_FLOOR = 3;
 export const RARE_ZIPF = 4;
 export const WINDOW_TOKENS = 80;
+export const COMMON_ZIPF = 6;
 
 const LETTER = /[\p{L}\p{N}]/u;
 export function normalizeWord(word, language) {
@@ -84,17 +85,21 @@ export function frequencyTokens(text, language, list) {
 const round = (value, places = 3) => Number.isFinite(value) ? Math.round(value * 10 ** places) / 10 ** places : null;
 // Mean Zipf of the different words in each stretch of WINDOW_TOKENS tokens, averaged over every stretch.
 // Counting a word once per stretch stops a repeated topic word from making an easy text look rare, and the
-// fixed stretch makes texts of different lengths comparable. null when the text is shorter than one stretch.
-export function windowZipf(tokens) {
+// fixed stretch makes texts of different lengths comparable. null when the text is shorter than one stretch. `below` leaves out words at or above that Zipf: very common words fill much of any
+// text and hide differences between higher levels.
+export function windowZipf(tokens, below = Infinity) {
   const stretches = tokens.length - WINDOW_TOKENS + 1;
   if (stretches < 1) return null;
   const words = tokens.map(token => token.text.toLowerCase()), values = tokens.map(token => token.zipf ?? ZIPF_FLOOR);
   let total = 0;
   for (let start = 0; start < stretches; start++) {
     const seen = new Set();
-    let sum = 0;
-    for (let i = start; i < start + WINDOW_TOKENS; i++) if (!seen.has(words[i])) { seen.add(words[i]); sum += values[i]; }
-    total += sum / seen.size;
+    let sum = 0, count = 0;
+    for (let i = start; i < start + WINDOW_TOKENS; i++) if (!seen.has(words[i])) {
+      seen.add(words[i]);
+      if (values[i] < below) { sum += values[i]; count++; }
+    }
+    total += count ? sum / count : below;
   }
   return round(total / stretches);
 }
@@ -103,12 +108,13 @@ export function windowZipf(tokens) {
 // list cannot say how rare they are) and are also reported on their own.
 export function frequencyMeasures(tokens) {
   const count = tokens.length;
-  if (!count) return {frequencyTokens: 0, meanZipf: null, windowZipf: null, rareShare: null, unlistedShare: null};
+  if (!count) return {frequencyTokens: 0, meanZipf: null, windowZipf: null, windowContentZipf: null, rareShare: null, unlistedShare: null};
   const values = tokens.map(token => token.zipf ?? ZIPF_FLOOR);
   return {
     frequencyTokens: count,
     meanZipf: round(values.reduce((sum, value) => sum + value, 0) / count),
     windowZipf: windowZipf(tokens),
+    windowContentZipf: windowZipf(tokens, COMMON_ZIPF),
     rareShare: round(values.filter(value => value < RARE_ZIPF).length / count),
     unlistedShare: round(tokens.filter(token => token.zipf === null).length / count)
   };

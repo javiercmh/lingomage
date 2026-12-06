@@ -62,7 +62,7 @@ Text length in words and characters, the chapter's level and its generation sett
 
 `scripts/reading-analysis/analyze.mjs` (development only, not packaged) joins `stories.json` with `learning-signals.json` and writes CSV, one row per paragraph, chapter version or language (`--unit`). Text features are computed from the saved text at that moment by the app's own modules, `js/analysis/text-features.js` and `js/analysis/word-frequency.js`, so the app could compute the same measures on the device. They are never stored, so a feature can change and be recomputed:
 
-- all languages: words, letters, sentences (`Intl.Segmenter`), words per sentence, letters per word, and word frequency: tokens scored, mean Zipf, `windowZipf` (see [Which measures follow the level](#which-measures-follow-the-level)), share of tokens below Zipf 4 and share not in the list (see [Word frequency lists](#word-frequency-lists));
+- all languages: words, letters, sentences (`Intl.Segmenter`), words per sentence, letters per word, and word frequency: tokens scored, mean Zipf, `windowZipf`, `windowContentZipf` and `overallDifficulty` (see [Which measures follow the level](#which-measures-follow-the-level)), share of tokens below Zipf 4 and share not in the list (see [Word frequency lists](#word-frequency-lists));
 - German, Spanish, Russian: syllables per word (Russian exact; Spanish and German rule-based). No adapted Flesch score is computed (see [Adapted Flesch formulas](#adapted-flesch-formulas));
 - Japanese: words in the frequency list's own units (see [Japanese words](#japanese-words)), morae from the stored kana readings, morae per word, kanji share, characters per sentence, comma-to-period ratio and run lengths per script (after Tateisi et al. 1988).
 
@@ -132,7 +132,27 @@ Checked on 2026-12-06 with 93 generated stories (German, Spanish, Russian A1/B1/
 
 `windowZipf` is the mean Zipf of the different words in each 80-word stretch, averaged over all stretches; lower is harder. `meanZipf` and `rareShare` count every repetition, so an easy story that repeats a few topic words or names looks rare. (One story of 77 words was scored as a single stretch here; the code leaves it empty.)
 
-Limits: levels are what the model was asked for, not confirmed by readers; only two topics; pairs share stories, so the counts are not independent; forms are ranked separately, so inflected forms of easy words look rare, most of all in Russian. None of this shows how hard a text feels to a reader.
+### The two scores
+
+Decision of 2026-12-06: use `windowContentZipf` for vocabulary and `overallDifficulty` for a summary. About 40 measures were compared on the 93 older stories and 80 [benchmark](../evaluation/generation-tests/story-benchmark/README.md) stories (40 each from GPT-6.2 Sol and GPT-6 Luna; same topic only). Pairs where the higher level measures as harder:
+
+| Measure | 93 older | 80 benchmark | B2/N2 to C1/N1 only |
+|---|---|---|---|
+| `windowZipf` | 134 of 139 | 136 of 160 | 9 of 16 |
+| `windowContentZipf`: without words at Zipf 6 or above | 132 of 139 | 145 of 160 | 12 of 16 |
+| Rarest half of each stretch | 134 of 139 | 143 of 160 | 12 of 16 |
+| Words per sentence | 128 of 139 | 138 of 160 | 8 of 16 |
+| `windowContentZipf` and words per sentence, standardized per language | 137 of 139 | 150 of 160 | 12 of 16 |
+
+Very common words fill much of any text and hide differences. `overallDifficulty` is the mean of the two standardized parts, with frozen norms from the benchmark stories: 0 is an average benchmark story of that language. Its weights are equal by assumption, and it is comparable within a language only.
+
+Eighty words is a compromise: shorter stretches are noisier (20 words: 127 of 160), longer ones slightly better (150 words: 144) but beginner stories become too short. The whole text does best (157) only because longer texts contain more different words: random words drawn from all the German stories score 5.34 at 160 words and 5.13 at 500, against 5.39 and 5.44 with 80-word stretches.
+
+One story is a noisy sample: the same prompt gave C1/N1 stories whose `windowContentZipf` varied with a standard deviation of about 0.11, more than the usual step between levels (about 0.09). Idioms made of common words count as easy, because words are scored one at a time.
+
+### Limits
+
+Levels are what the model was asked for, not confirmed by readers; only two topics; pairs share stories, so the counts are not independent; forms are ranked separately, so inflected forms of easy words look rare, most of all in Russian. None of this shows how hard a text feels to a reader.
 
 ## Open questions for analysis
 

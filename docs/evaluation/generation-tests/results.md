@@ -139,6 +139,20 @@ Neither model follows the level clearly better: Luna's vocabulary and word lengt
 
 Readings were compared word by word with MeCab/IPADIC, and every difference was then judged by an AI without a qualified reviewer; a mistake MeCab shares would be missed. Nearly all differences are MeCab errors or acceptable variants. In this run Luna made nine clear errors in 836 words (for example *見て* read き, *来た* read く, *持ち上げ* read うえ, *松本行き* read ゆきき) and Sol none found in 1,158. Archived October runs agree: Luna four in 495, GPT-6.1 Sol none found in 2,198.
 
+## C1 vocabulary prompts (2026-12-06)
+
+Question: can C1/N1 prompt changes make the vocabulary clearly harder than B2/N2? `scripts/compare-c1-vocabulary.mjs` wrote the eight C1/N1 benchmark cases with each of four prompts, GPT-6.2 Sol low: 32 stories, kept with their prompts in `story-benchmark/experiments/c1-vocabulary-2026-12-06/`. A removes the familiar-narration rule; B also asks for less common verbs, idioms and set phrases where natural; C also makes the language plan choose such expressions without simple clues. Target, set beforehand: `windowContentZipf` at least 0.10 below the benchmark's B2/N2 stories in every language.
+
+| Prompt | Mean step below B2/N2 | German | Spanish | Russian | Japanese |
+| --- | --- | --- | --- | --- | --- |
+| Current, benchmark run | 0.04 | 0.01 | 0.12 | 0.02 | 0.00 |
+| Current, new run | 0.04 | 0.18 | −0.03 | −0.07 | 0.08 |
+| A | 0.05 | 0.14 | 0.06 | 0.02 | −0.01 |
+| B | 0.08 | 0.14 | 0.08 | 0.07 | 0.01 |
+| C | 0.01 | 0.05 | 0.00 | 0.05 | −0.07 |
+
+No prompt met the target and none was adopted. The two runs of the current prompt differ by up to 0.17 in one language, as much as any prompt change; B is 0.04 ± 0.02 (standard error) below the current prompt's two runs. C did change the plans from topic nouns to idioms, which the measure cannot see. Naturalness was not reviewed.
+
 ## Evaluation interpretation
 
 The corrected model comparison contains 24 matched prose/notes samples: German, Russian, Japanese and Chilean Spanish, three requested levels per language, GPT-6.1 Sol low versus GPT-6 Luna high. The earlier GPT-6 Sol comparison is archived separately and excluded. Original prompt/validator provenance and failed requests are retained.

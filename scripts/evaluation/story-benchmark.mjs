@@ -66,7 +66,7 @@ export function loadRuns(dir = RUNS) {
 }
 export const latestRun = (dir = RUNS) => loadRuns(dir).at(-1) || null;
 
-export const MEASURES = {wordsPerSentence: 1, syllablesPerWord: 1, windowZipf: -1, words: 1, moraePerWord: 1};
+export const MEASURES = {overallDifficulty: 1, wordsPerSentence: 1, syllablesPerWord: 1, windowZipf: -1, windowContentZipf: -1, words: 1, moraePerWord: 1};
 export function scoreStories(stories) {
   const lists = {};
   return stories.map(story => {

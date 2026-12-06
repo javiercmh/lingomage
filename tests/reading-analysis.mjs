@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {textFeatures, syllables, morae, spokenText, scriptRuns, segmentsIn} from '../js/analysis/text-features.js';
 import {parseFrequencyList, normalizeWord, segmentJapanese, frequencyTokens, frequencyMeasures, windowZipf, WINDOW_TOKENS, ZIPF_FLOOR} from '../js/analysis/word-frequency.js';
+import {overallDifficulty, DIFFICULTY_NORMS} from '../js/analysis/difficulty.js';
 import {paragraphRows, chapterRows, languageRows, toCsv, loadFrequency} from '../scripts/reading-analysis/analyze.mjs';
 
 // --- Syllables -------------------------------------------------------------------------------------------
@@ -63,16 +64,25 @@ import {paragraphRows, chapterRows, languageRows, toCsv, loadFrequency} from '..
   assert.equal(de.lookup('Zwieback'), null);
   const tokens = frequencyTokens('Die Straße, 2026: sehr Brot! Zwieback.', 'de', de);
   assert.deepEqual(tokens.map(token => token.text), ['Die', 'Straße', 'sehr', 'Brot', 'Zwieback'], 'digit-only tokens are left out');
-  assert.deepEqual(frequencyMeasures(tokens), {frequencyTokens: 5, meanZipf: round((8 + 7 + 7 + 4.5 + ZIPF_FLOOR) / 5), windowZipf: null, rareShare: 0.2, unlistedShare: 0.2});
-  assert.deepEqual(frequencyMeasures([]), {frequencyTokens: 0, meanZipf: null, windowZipf: null, rareShare: null, unlistedShare: null});
+  assert.deepEqual(frequencyMeasures(tokens), {frequencyTokens: 5, meanZipf: round((8 + 7 + 7 + 4.5 + ZIPF_FLOOR) / 5), windowZipf: null, windowContentZipf: null, rareShare: 0.2, unlistedShare: 0.2});
+  assert.deepEqual(frequencyMeasures([]), {frequencyTokens: 0, meanZipf: null, windowZipf: null, windowContentZipf: null, rareShare: null, unlistedShare: null});
   const stretch = Array.from({length: WINDOW_TOKENS}, (_, i) => i % 2 ? {text: 'Fahrkarte', zipf: 3.5} : {text: 'die', zipf: 7.5});
   assert.equal(windowZipf(stretch.slice(1)), null, 'shorter than one stretch');
   assert.equal(windowZipf([...stretch.slice(2), {text: 'Die', zipf: 7.5}, {text: 'x', zipf: null}]), round((7.5 + 3.5 + ZIPF_FLOOR) / 3), 'each word once, case ignored, unlisted at the floor');
+  assert.equal(windowZipf(stretch, 6), 3.5, 'very common words left out');
   assert.equal(windowZipf([...stretch, ...stretch]), windowZipf(stretch), 'length alone does not change it');
   const features = textFeatures('Die Straße ist sehr ruhig.', 'de', {frequency: de});
   assert.equal(features.frequencyTokens, 5); assert.equal(features.unlistedShare, 0.4);
 }
 function round(value) { return Math.round(value * 1000) / 1000; }
+
+// --- Overall difficulty -------------------------------------------------------------------------------------
+{
+  const {windowContentZipf: zipf, wordsPerSentence: length} = DIFFICULTY_NORMS.es, at = (z, w) => ({windowContentZipf: zipf[0] + z * zipf[1], wordsPerSentence: length[0] + w * length[1]});
+  assert.equal(overallDifficulty(at(0, 0), 'es-CL'), 0, 'an average benchmark story scores 0');
+  assert.equal(overallDifficulty(at(-1, 1), 'es'), 1, 'rarer words and longer sentences are harder');
+  assert.equal(overallDifficulty({wordsPerSentence: 9, windowContentZipf: null}, 'es'), null, 'no score without both parts');
+}
 
 // --- Japanese words from the frequency list (committed wordfreq data) -----------------------------------
 {
