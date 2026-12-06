@@ -44,6 +44,14 @@ Then open [localhost:8888](http://localhost:8888). Your test stories and setting
 python3 scripts/check.py
 ```
 
+To turn saved stories and reading data into CSV for analysis (development only; reads a folder with `stories.json` and `learning-signals.json`, such as `.dev-data/data`):
+
+```sh
+node scripts/reading-analysis/analyze.mjs --data .dev-data/data --unit chapter --out chapters.csv
+```
+
+`--unit` is `paragraph`, `chapter` or `language`; see [reading time and difficulty](docs/research/reading-time-difficulty.md#analysis-script).
+
 Code lives in `js/`: `app.js` starts and wires the app, `bridge.js` talks to App², and the modules are grouped in `core/`, `generation/`, `reader/`, `screens/` and `tracking/` ([architecture overview](docs/architecture/overview.md#modules)).
 
 Contributors and coding agents start with [AGENTS.md](AGENTS.md). See also the [pedagogical decisions](docs/pedagogy/README.md).

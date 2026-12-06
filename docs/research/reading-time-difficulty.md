@@ -58,6 +58,16 @@ From 2026-12-06 (development builds), per language in `data/learning-signals.jso
 
 Text length in words and characters, the chapter's level and its generation settings are already in the saved story. Collection changes nothing the learner sees.
 
+## Analysis script
+
+`scripts/reading-analysis/analyze.mjs` (development only, not packaged) joins `stories.json` with `learning-signals.json` and writes CSV, one row per paragraph, chapter version or language (`--unit`). Text features are computed from the saved text at that moment by `scripts/reading-analysis/text-features.mjs`, never stored, so a feature can change and be recomputed:
+
+- all languages: words, letters, sentences (`Intl.Segmenter`), words per sentence, letters per word;
+- German, Spanish, Russian: syllables per word (Russian exact; Spanish and German rule-based) and the language's adapted Flesch score (Amstad, Fernández-Huerta, Oborneva). Their constants are marked unverified until checked against the original publications; analyses should use words per sentence and syllables per word, which the formulas only combine linearly;
+- Japanese: morae from the stored kana readings, morae per word, kanji share, characters per sentence, comma-to-period ratio and run lengths per script (after Tateisi et al. 1988).
+
+Rows also carry the level and framework, the first reading day, each time field, first-read words and characters per minute and lookups per action. Chapter and language rows pool first-read pace as a ratio of sums over paragraphs marked probably read. Word frequency is not computed yet: it needs a per-language frequency list whose licence allows the use.
+
 ## Open questions for analysis
 
 - Does first-read words per minute, pooled over a learner's paragraphs in one language (a ratio of sums, which steadies as data accumulates), fall when lookups per 100 words rise?
