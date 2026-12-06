@@ -1,0 +1,40 @@
+{
+  "id": "de-A1-parcel",
+  "language": "de",
+  "level": "A1",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T20:13:38.409Z",
+  "seconds": 12,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Paket",
+        "meaning": "the parcel"
+      },
+      {
+        "word": "gehören",
+        "meaning": "to belong to someone"
+      },
+      {
+        "word": "verwechseln",
+        "meaning": "to mix up"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Possessives: mein, dein",
+        "explanation": "Use mein or dein to show who owns something."
+      },
+      {
+        "focus": "Questions with wem",
+        "explanation": "Use Wem gehört das? to ask who owns something."
+      }
+    ],
+    "guidance": "Keep the shop scene concrete and clear. If Paket or gehören is unfamiliar, show the parcel changing hands and use a simple clue such as „Das ist meins“."
+  },
+  "title": "Das falsche Paket",
+  "story": "Frau Klein steht in einem kleinen Laden. Sie hält ein Paket in der Hand. Der Verkäufer fragt: „Guten Tag. Gehört das Paket Ihnen?“\n\n„Ja, das ist mein Paket“, sagt Frau Klein. „Ich hole es ab.“\n\nEin Mann kommt in den Laden. Er sieht das Paket. „Das ist mein Paket!“, sagt er.\n\nFrau Klein schaut auf den Namen. „Hier steht Klein. Das bin ich.“\n\nDer Mann zeigt auf das Paket. „Hier steht auch Klein. Aber ich heiße Klein mit Vornamen. Mein Nachname ist Fischer.“\n\nDer Verkäufer nimmt das Paket. Er liest das kleine Schild. „Oh, wir haben die Pakete verwechselt. Dieses Paket gehört Herrn Fischer.“\n\n„Und wo ist mein Paket?“, fragt Frau Klein.\n\nDer Verkäufer schaut hinter die Kasse. Dort steht noch ein Paket. Er liest das Schild. „Das gehört Frau Klein.“\n\nFrau Klein gibt dem Mann sein Paket. Der Mann gibt ihr das andere Paket. „Danke“, sagt er. „Jetzt haben wir unsere Pakete.“"
+}

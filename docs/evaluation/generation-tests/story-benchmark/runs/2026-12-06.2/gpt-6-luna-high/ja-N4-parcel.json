@@ -1,0 +1,53 @@
+{
+  "id": "ja-N4-parcel",
+  "language": "ja",
+  "level": "N4",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T20:14:06.564Z",
+  "seconds": 11,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "店員",
+        "meaning": "shopkeeper",
+        "reading": "てんいん"
+      },
+      {
+        "word": "間違える",
+        "meaning": "to mistake one thing for another",
+        "reading": "まちがえる"
+      },
+      {
+        "word": "確認する",
+        "meaning": "to check",
+        "reading": "かくにんする"
+      },
+      {
+        "word": "渡す",
+        "meaning": "to hand over",
+        "reading": "わたす"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜と思う",
+        "explanation": "Use this to say what someone thinks or assumes about the parcel."
+      },
+      {
+        "focus": "〜てから",
+        "explanation": "Use this to show that one action happens after another, such as checking before handing something over."
+      }
+    ],
+    "guidance": "荷物 and 店員 matter to the scene; make their roles clear with a concrete clue, such as someone holding a parcel at the shop counter."
+  },
+  "title": "荷物の取り違え",
+  "story": "店のカウンターに、同じ大きさの荷物が二つ置いてありました。客の佐藤さんは、青い箱を指して、「これは私の荷物だと思います」と言いました。店員はうなずいて、箱を渡そうとしました。でも、佐藤さんは箱の名前を見て、手を止めました。「あれ、私の名前ではありません」。店員も箱を確認してから、もう一つの荷物を見ました。そちらには佐藤さんの名前がありました。「すみません、間違えるところでした」と店員は言いました。佐藤さんは安心して、自分の荷物を受け取りました。その時、店のドアが開き、別の客が入ってきました。"
+}

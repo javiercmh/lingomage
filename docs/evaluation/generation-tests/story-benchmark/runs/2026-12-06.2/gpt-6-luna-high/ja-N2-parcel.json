@@ -1,0 +1,48 @@
+{
+  "id": "ja-N2-parcel",
+  "language": "ja",
+  "level": "N2",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T20:14:21.652Z",
+  "seconds": 17,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel or luggage",
+        "reading": "にもつ"
+      },
+      {
+        "word": "取り違える",
+        "meaning": "to mistake one thing for another",
+        "reading": "とりちがえる"
+      },
+      {
+        "word": "伝票",
+        "meaning": "a slip or label with delivery details",
+        "reading": "でんぴょう"
+      },
+      {
+        "word": "宛名",
+        "meaning": "the name of the intended recipient",
+        "reading": "あてな"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜はずだ",
+        "explanation": "Use this to express what someone expects or believes should be the case."
+      },
+      {
+        "focus": "〜のではないか",
+        "explanation": "Use this to voice a tentative suspicion or interpretation."
+      }
+    ],
+    "guidance": "Make the parcel mix-up clear through a concrete clue, such as comparing the names on the labels; if 伝票 or 宛名 is unfamiliar, show the shopkeeper pointing to the name written on the parcel."
+  },
+  "title": "取り違えた荷物",
+  "story": "「すみません、この荷物、うちに届くはずなんですが」\n雨宿りを兼ねて小さな雑貨店に入った佐藤は、カウンターの脇に置かれた段ボールを指した。店主は伝票を確かめてから、少し困った顔をした。\n「確かに、こちらに届いた荷物です。ただ、宛名は佐藤さんではなく、斎藤さんになっていますね」\n「えっ、斎藤さん？　でも、注文した品はこの大きさのはずです」\n佐藤がスマートフォンの画面を見せると、店主は伝票と画面を交互に見比べた。住所は同じ町内だが、番地が一つ違う。佐藤の家は二丁目、伝票には三丁目とある。\n「配達の方が、うちの店を受け取り場所と間違えたのではないかと思ったんですが……」店主がそう言うと、佐藤は首をかしげた。\n「それなら、私の荷物はどこにあるんでしょう」\nそのとき、店のドアが開き、傘をたたみながら年配の男性が入ってきた。段ボールを見るなり、彼は「ああ、これです」と声を上げた。伝票の宛名は斎藤。男性は三丁目に住んでいるという。\n店主はほっとして荷物を渡したが、佐藤のスマートフォンには、配達完了の通知が残ったままだった。三人は画面と伝票を並べ、今度は佐藤の荷物がどこで取り違えられたのかを確かめ始めた。"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-A1-parcel",
+  "language": "es-CL",
+  "level": "A1",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T20:14:54.842Z",
+  "seconds": 13,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "paquete",
+        "meaning": "parcel"
+      },
+      {
+        "word": "dueño",
+        "meaning": "owner"
+      },
+      {
+        "word": "equivocado",
+        "meaning": "the wrong one"
+      },
+      {
+        "word": "mostrar",
+        "meaning": "to show"
+      },
+      {
+        "word": "etiqueta",
+        "meaning": "label"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "ser for identity and ownership",
+        "explanation": "Use forms of ser to say who someone is or who owns something."
+      },
+      {
+        "focus": "simple present questions",
+        "explanation": "Use short questions to check which parcel belongs to whom."
+      }
+    ],
+    "guidance": "“Etiqueta” may be unfamiliar; show that it has a name written on it, and let the customer and shopkeeper compare the names to clear up the mix-up."
+  },
+  "title": "El paquete equivocado",
+  "story": "En una tienda, la señora Rosa mira dos paquetes sobre el mostrador. Tomás, el vendedor, tiene una etiqueta en la mano.\n\n—Hola. ¿Este paquete es mío? —pregunta Rosa.\n—¿Usted es la señora López? —pregunta Tomás.\n—Sí, soy Rosa López. ¿Y este paquete es mío?\nTomás mira la etiqueta.\n—No. Aquí dice «Pablo Díaz».\n—Ah. Entonces, ¿cuál es mi paquete?\n\nTomás muestra el otro paquete. En la etiqueta hay un nombre escrito: «Rosa López».\n\n—Este paquete es suyo —dice él.\n—Pero yo creo que este es el paquete de Pablo —dice Rosa. Señala el primer paquete.\n—¿Por qué?\n—Porque mi paquete es pequeño. Este es grande.\n\nTomás mira los dos paquetes otra vez.\n—Tiene razón. El paquete grande es de Pablo, y el pequeño es suyo.\n—¿Dónde está el paquete de Pablo? —pregunta Rosa.\n\nTomás mira detrás del mostrador. Hay una caja grande en el suelo. En esa caja hay otra etiqueta. Tomás la toma y lee el nombre en voz alta:\n\n—Pablo Díaz.\n\nRosa mira la caja y luego mira a Tomás."
+}

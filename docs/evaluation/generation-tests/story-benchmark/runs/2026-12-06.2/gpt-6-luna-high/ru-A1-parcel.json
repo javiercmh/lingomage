@@ -1,0 +1,48 @@
+{
+  "id": "ru-A1-parcel",
+  "language": "ru",
+  "level": "A1",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T20:14:25.675Z",
+  "seconds": 13,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "посылка",
+        "meaning": "parcel"
+      },
+      {
+        "word": "магазин",
+        "meaning": "shop"
+      },
+      {
+        "word": "покупатель",
+        "meaning": "customer"
+      },
+      {
+        "word": "продавец",
+        "meaning": "shopkeeper"
+      },
+      {
+        "word": "чужой",
+        "meaning": "belonging to someone else"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Это моя / ваша посылка?",
+        "explanation": "Use possessive words like моя and ваша to say who something belongs to."
+      },
+      {
+        "focus": "где? + prepositional case",
+        "explanation": "Use the prepositional case after где to say where something is, as in в магазине."
+      }
+    ],
+    "guidance": "Keep the exchange in one shop and make the mix-up clear through simple questions, names, and pointing. If посылка is unfamiliar, show the shopkeeper lifting or pointing to the box."
+  },
+  "title": "Чья посылка?",
+  "story": "В маленьком магазине стоит большая коробка. На коробке написано имя: Анна. Продавец ставит коробку на стол. В магазин входит покупатель. Его зовут Иван.\n\n— Здравствуйте. Где моя посылка? — спрашивает Иван.\n\nПродавец показывает на коробку.\n\n— Это ваша посылка?\n\n— Да, — говорит Иван. Он берёт коробку и смотрит на имя. — Но здесь имя Анна. Это не моя посылка. Она чужая.\n\nПродавец смотрит на коробку.\n\n— Простите. Это посылка Анны. А где ваша посылка?\n\nИван показывает на другую коробку под столом.\n\n— Может быть, это моя? На ней нет имени.\n\nПродавец берёт коробку и ставит её на стол. Иван читает маленькую бумагу на боку коробки.\n\n— Здесь имя Ирина, — говорит он. — Это тоже не моя посылка.\n\nПродавец думает и смотрит в сторону двери.\n\n— Может быть, ваша посылка ещё не в магазине. Подождите, пожалуйста. Я проверю.\n\nОн идёт к двери, но в этот момент дверь открывается, и входит женщина с бумажкой в руке."
+}

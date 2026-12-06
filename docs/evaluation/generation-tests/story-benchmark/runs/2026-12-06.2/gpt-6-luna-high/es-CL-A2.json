@@ -1,0 +1,44 @@
+{
+  "id": "es-CL-A2",
+  "language": "es-CL",
+  "level": "A2",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T20:14:58.865Z",
+  "seconds": 13,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "estación",
+        "meaning": "the place where the friends wait for a train"
+      },
+      {
+        "word": "boleto",
+        "meaning": "a ticket for traveling by train"
+      },
+      {
+        "word": "destino",
+        "meaning": "the place someone is traveling to"
+      },
+      {
+        "word": "andén",
+        "meaning": "the platform where passengers get on the train"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "ser for identifying details",
+        "explanation": "Use ser to say where each ticket is going: “El destino es…”."
+      },
+      {
+        "focus": "simple past for the discovery",
+        "explanation": "Use the simple past to describe what the friends noticed when they checked their tickets."
+      }
+    ],
+    "guidance": "“Andén” may be unfamiliar; show the friends looking for the train platform or reading its number on a sign."
+  },
+  "title": "Dos boletos distintos",
+  "story": "Clara y Mateo esperan en la estación con sus mochilas. Quieren viajar juntos para visitar a una amiga. Antes de buscar el andén, el lugar donde suben los pasajeros al tren, Clara mira los boletos.\n\n—El destino de mi boleto es Valparaíso —dice ella.\n\nMateo revisa el suyo y frunce el ceño.\n\n—El mío es para Rancagua. ¿Cómo pasó esto?\n\nClara mira la hora y luego observa el letrero sobre ellos. El tren a Valparaíso sale del andén tres. El tren a Rancagua sale del andén cinco.\n\n—Compramos los boletos en la misma máquina —dice Mateo—. Tal vez elegí otra ciudad sin darme cuenta.\n\nSe acercan a una trabajadora de la estación. Ella escucha y revisa los boletos.\n\n—Puedo ayudarles, pero primero necesito ver si quedan asientos en el mismo tren —explica.\n\nMateo guarda su mochila junto a una banca y espera. Clara mira el tablero de salidas. La trabajadora vuelve con una respuesta, pero justo entonces se escucha un anuncio por los altavoces."
+}

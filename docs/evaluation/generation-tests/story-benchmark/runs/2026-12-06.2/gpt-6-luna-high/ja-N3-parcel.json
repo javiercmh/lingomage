@@ -1,0 +1,53 @@
+{
+  "id": "ja-N3-parcel",
+  "language": "ja",
+  "level": "N3",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T20:14:12.600Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "伝票",
+        "meaning": "shipping label",
+        "reading": "でんぴょう"
+      },
+      {
+        "word": "宛名",
+        "meaning": "addressee’s name",
+        "reading": "あてな"
+      },
+      {
+        "word": "取り違える",
+        "meaning": "to mistake one thing for another",
+        "reading": "とりちがえる"
+      },
+      {
+        "word": "確かめる",
+        "meaning": "to check",
+        "reading": "たしかめる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜と思っていた",
+        "explanation": "Use this to show what someone believed before discovering a misunderstanding."
+      },
+      {
+        "focus": "〜のではなく",
+        "explanation": "Use this to correct an assumption by saying what something is not, then what it is."
+      }
+    ],
+    "guidance": "「伝票」や「宛名」が大事な手がかりになるので、店主が荷物の紙を見て名前を読み上げるなど、行動で意味を伝えてください。"
+  },
+  "title": "荷物の取り違え",
+  "story": "午後、商店街の小さな雑貨店に、佐藤さんが荷物を受け取りに来た。店主はカウンターの下から箱を二つ出し、「こちらですね」と大きいほうを渡した。佐藤さんは伝票を見ないまま、頼んだコーヒーメーカーだと思っていたので、「ありがとうございます」と言って箱を持ち上げた。けれど、思ったより軽い。店主もそれに気づき、佐藤さんの手元をのぞいた。\n「すみません、荷物はどなた宛てですか」\n佐藤さんが伝票を裏返すと、そこには「鈴木様」と書いてあった。店主はもう一つの箱を見て、伝票の宛名を確かめた。こちらには「佐藤様」とある。\n「私が取り違えていました。大きい箱は鈴木さんのものですね」\n「いえ、私も自分の荷物だと思っていました。これはコーヒーメーカーではなく、何でしょう」\n店主は伝票の品名を読んだ。「マグカップ、二個」と書かれている。二人は顔を見合わせて笑った。店主が佐藤さんの箱をカウンターに置くと、外で自転車のベルが鳴った。鈴木さんが来たのかもしれない。店主は入口を見ながら、もう一度伝票を確かめた。"
+}

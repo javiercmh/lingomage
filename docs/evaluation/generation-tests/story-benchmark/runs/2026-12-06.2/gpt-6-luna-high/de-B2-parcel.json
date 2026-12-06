@@ -1,0 +1,48 @@
+{
+  "id": "de-B2-parcel",
+  "language": "de",
+  "level": "B2",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T20:13:57.521Z",
+  "seconds": 19,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Paket",
+        "meaning": "the parcel at the center of the misunderstanding"
+      },
+      {
+        "word": "die Quittung",
+        "meaning": "a receipt used to check who paid for the parcel"
+      },
+      {
+        "word": "verwechseln",
+        "meaning": "to mistake one thing or person for another"
+      },
+      {
+        "word": "gehören",
+        "meaning": "to belong to someone"
+      },
+      {
+        "word": "der Abholschein",
+        "meaning": "a slip showing that a parcel is ready to collect"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Indirect questions",
+        "explanation": "Use a subordinate clause with the verb at the end when one character asks which parcel belongs to whom."
+      },
+      {
+        "focus": "Konjunktiv II for polite clarification",
+        "explanation": "Use forms such as „könnten Sie“ to let the customer and shopkeeper ask for clarification politely."
+      }
+    ],
+    "guidance": "The shop setting and concrete checks like labels or a receipt can make the parcel mix-up clear; if „Abholschein“ is unfamiliar, show the character holding a slip that identifies a parcel."
+  },
+  "title": "Das falsche Paket",
+  "story": "Als Nora den kleinen Laden betrat, stand der Ladenbesitzer Herr Yilmaz hinter dem Tresen und sortierte mehrere Pakete. Auf dem Boden wartete bereits ein älterer Mann mit einem Abholschein in der Hand.\n\n„Guten Tag“, sagte Nora. „Ich möchte mein Paket abholen. Hier ist der Schein.“\n\nHerr Yilmaz nahm das Papier entgegen und las den Namen. „Nora Weber, richtig? Dann müsste es dieses Paket sein.“ Er zeigte auf einen großen Karton neben dem Tresen.\n\nNora sah auf das Etikett. „Entschuldigung, könnten Sie bitte noch einmal nachsehen, ob der Name wirklich stimmt? Auf dem Karton steht Herr Becker.“\n\nDer ältere Mann trat näher. „Becker bin ich. Aber ich dachte, mein Paket wäre das kleine dort.“ Er deutete auf einen schmalen Karton, der neben der Tür stand.\n\nHerr Yilmaz runzelte die Stirn. „Dann habe ich die beiden wohl verwechselt. Welches Paket zu wem gehört, ist gerade nicht ganz klar.“ Er nahm Noras Abholschein wieder zur Hand und drehte ihn um. Auf der Rückseite stand eine Nummer.\n\n„Könnten Sie mir sagen, welche Nummer auf Ihrem Karton steht?“, fragte Nora.\n\nHerr Yilmaz hob den großen Karton ein wenig an, damit er das Etikett lesen konnte. „Vierundachtzig.“\n\n„Auf meinem Schein steht achtundvierzig“, sagte Nora. Sie zog außerdem eine Quittung aus ihrer Tasche. „Ich habe das Paket gestern bezahlt. Vielleicht hilft das weiter.“\n\nWährend Herr Yilmaz die Quittung prüfte, las Herr Becker die Nummer auf dem kleinen Karton vor: vierundachtzig. Tatsächlich war das Paket für ihn. Das große gehörte Nora, obwohl das falsche Etikett daraufklebt hatte. Herr Yilmaz entschuldigte sich und erklärte, dass er beim Einräumen die Aufkleber vertauscht haben musste.\n\nNora nahm den großen Karton entgegen. Doch als Herr Becker seinen Abholschein einsteckte, fiel ein zweiter, kleiner Zettel zu Boden. Darauf stand eine weitere Nummer. Herr Yilmaz bückte sich danach und hielt inne. „Moment“, sagte er. „Dann gibt es noch ein Paket, das wir überprüfen müssen.“"
+}

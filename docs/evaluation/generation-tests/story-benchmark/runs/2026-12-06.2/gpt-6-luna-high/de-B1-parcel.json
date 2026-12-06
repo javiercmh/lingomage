@@ -1,0 +1,48 @@
+{
+  "id": "de-B1-parcel",
+  "language": "de",
+  "level": "B1",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T20:13:44.446Z",
+  "seconds": 18,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Paket",
+        "meaning": "the parcel at the center of the mix-up"
+      },
+      {
+        "word": "verwechseln",
+        "meaning": "to mistake one thing or person for another"
+      },
+      {
+        "word": "der Name",
+        "meaning": "the name written on a parcel"
+      },
+      {
+        "word": "gehören",
+        "meaning": "to be someone’s property"
+      },
+      {
+        "word": "nachsehen",
+        "meaning": "to check or look carefully"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past-tense narration",
+        "explanation": "Use common past forms to describe what the customer and shopkeeper did and said."
+      },
+      {
+        "focus": "Subordinate clauses with weil",
+        "explanation": "Use weil to explain why each person thinks a parcel belongs to them."
+      }
+    ],
+    "guidance": "Keep the scene in the shop and let the misunderstanding unfold through the labels, the characters’ actions, and a simple check that reveals whose parcel is whose."
+  },
+  "title": "Das falsche Paket",
+  "story": "Als Frau Keller den kleinen Laden betrat, stand Herr Braun hinter dem Tresen und sortierte Pakete. Draußen regnete es, und Frau Keller war froh, dass sie endlich angekommen war.\n\n„Guten Tag“, sagte sie. „Ich möchte mein Paket abholen. Es müsste heute gekommen sein.“\n\nHerr Braun sah auf den Stapel neben sich. „Natürlich. Hier ist ein Paket für Frau Keller.“ Er reichte ihr einen großen, braunen Karton.\n\nFrau Keller betrachtete das Etikett. „Das ist aber nicht mein Paket. Mein Name ist Keller, aber ich habe nichts aus Berlin bestellt.“\n\nHerr Braun runzelte die Stirn. „Seltsam. Ich dachte, es gehört Ihnen, weil Ihr Name daraufsteht.“\n\n„Vielleicht gibt es noch eine andere Frau Keller“, sagte sie. „Können wir nachsehen?“\n\nIn diesem Moment kam ein Mann in den Laden. Er schüttelte den Regen von seiner Jacke und sah sofort den Karton in Frau Kellers Händen.\n\n„Da ist ja mein Paket!“, rief er. „Ich heiße Klaus Keller. Es gehört mir, weil ich eine neue Lampe bestellt habe.“\n\nHerr Braun sah wieder auf das Etikett. „Aber hier steht nur Keller. Ich habe angenommen, dass es für die Kundin hier ist.“\n\n„Und ich dachte, es wäre für mich, weil mein Name auch Keller ist“, sagte Frau Keller. „Zum Glück haben wir nachgesehen.“\n\nDer Mann zeigte auf den Karton. „Darf ich ihn kurz öffnen? Vielleicht ist die Lampe drin.“\n\nHerr Braun nickte. Klaus Keller schnitt vorsichtig das Klebeband auf. Im Karton lag eine Lampe, genau wie er sie bestellt hatte. Er lächelte erleichtert.\n\n„Dann ist das geklärt“, sagte Frau Keller. „Aber mein Paket ist wohl noch unterwegs.“\n\nHerr Braun blätterte in seinem Heft. „Hier steht noch ein Paket für Sie. Es ist kleiner und sollte ebenfalls heute kommen.“ Er sah sich im Laden um, doch auf dem Tresen lag kein weiterer Karton. „Vielleicht hat der Fahrer es noch im Wagen.“\n\nFrau Keller sah zur Tür, als draußen ein Motor zu hören war."
+}

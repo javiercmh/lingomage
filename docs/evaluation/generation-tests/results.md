@@ -120,19 +120,24 @@ First run of the [story benchmark](story-benchmark/README.md), prompt `2026-12-0
 
 Both models follow the level in vocabulary. Sentence length separates B1 from C1 poorly, and in Japanese both write longer sentences at N3 than at N1. Luna's three Japanese stories and its Russian B1 fall short of the length range; Sol's one miss is Japanese N1, by two characters. Limits: one story per cell, one topic, different effort settings; no quality or learning judgement.
 
-### All levels and Japanese readings, GPT-6.2 Sol (2026-12-06)
+### All levels and Japanese readings (2026-12-06)
 
-The run was extended to 40 Sol stories: five levels and two topics. Counts compare stories on the same topic.
+The run was extended to 40 stories per model: five levels and two topics. Counts compare stories on the same topic and give the pairs where the higher level measures as harder.
 
-| Measure | Neighbouring levels | Two or more levels apart |
+| | GPT-6.2 Sol, low | GPT-6 Luna, high |
 | --- | --- | --- |
-| Words per sentence | 27 of 32 | 45 of 48 |
-| `windowZipf` | 22 of 32 | 47 of 48 |
-| Syllables per word (not Japanese) | 14 of 24 | 32 of 36 |
+| `windowZipf`, neighbouring levels | 22 of 32 | 24 of 32 |
+| `windowZipf`, two or more levels apart | 47 of 48 | 43 of 48 |
+| Words per sentence, neighbouring levels | 27 of 32 | 22 of 32 |
+| Words per sentence, two or more levels apart | 45 of 48 | 44 of 48 |
+| Syllables per word (not Japanese), all pairs | 46 of 60 | 54 of 60 |
+| Mean `windowZipf`, A1/N5 to C1/N1 | 5.60, 5.49, 5.44, 5.35, 5.34 | 5.65, 5.50, 5.46, 5.35, 5.27 |
+| Stories inside the soft length range | 39 of 40 | 28 of 40 |
+| Unusable replies | 0 | 1 |
 
-Mean `windowZipf` is 5.60, 5.49, 5.44, 5.35 and 5.34 from A1/N5 to C1/N1. Levels two apart differ reliably; B2/N2 and C1/N1 do not differ in vocabulary (3 of 8 pairs), only in length and slightly in sentence length. A1 and A2, and B1 and B2, share one length range. 39 of 40 stories are inside their range and no reply was unusable. Of five levels with two stories each per language, single reversals mean little.
+Neither model follows the level clearly better: Luna's vocabulary and word length grow more towards C1, Sol's sentences grow more steadily. At the same case, Luna's vocabulary is rarer in 19 of 40 and its sentences longer in 21 of 40. Sol's vocabulary does not get rarer from B2/N2 to C1/N1 (3 of 8 pairs; Luna 6 of 8). Luna's Japanese is short (8 of 10 stories under the range) and five of those stories have one or two paragraphs. Few stories per cell, two topics and different effort settings, so small differences mean little.
 
-Readings were compared word by word with MeCab/IPADIC, and every difference was then judged by an AI without a qualified reviewer: GPT-6.2 Sol differed on 82 of 1,158 words, GPT-6.1 Sol (archived runs) on 155 of 2,198 and GPT-6 Luna (high; archived runs) on 42 of 495. Nearly all differences are MeCab errors or acceptable variants. Luna made four clear errors, all at the okurigana boundary (*見上げた* read み, *取り出した* read で, *話した* read はなし, *分かれる* read わか); none was found for Sol. Different texts and prompt versions, so this is a direction only.
+Readings were compared word by word with MeCab/IPADIC, and every difference was then judged by an AI without a qualified reviewer; a mistake MeCab shares would be missed. Nearly all differences are MeCab errors or acceptable variants. In this run Luna made nine clear errors in 836 words (for example *見て* read き, *来た* read く, *持ち上げ* read うえ, *松本行き* read ゆきき) and Sol none found in 1,158. Archived October runs agree: Luna four in 495, GPT-6.1 Sol none found in 2,198.
 
 ## Evaluation interpretation
 

@@ -1,0 +1,53 @@
+{
+  "id": "ja-N4",
+  "language": "ja",
+  "level": "N4",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "promptVersion": "2026-12-06.2",
+  "storyPromptHash": "f6e31fea3c38fd4f",
+  "createdAt": "2026-12-06T20:14:04.558Z",
+  "seconds": 10,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "駅",
+        "meaning": "railway station",
+        "reading": "えき"
+      },
+      {
+        "word": "切符",
+        "meaning": "ticket",
+        "reading": "きっぷ"
+      },
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "確かめる",
+        "meaning": "to check or confirm",
+        "reading": "たしかめる"
+      },
+      {
+        "word": "別々",
+        "meaning": "separately; different",
+        "reading": "べつべつ"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜と書いてある",
+        "explanation": "Use this to say what is written on a ticket or sign."
+      },
+      {
+        "focus": "〜ので",
+        "explanation": "Use this to connect a reason with what happens next."
+      }
+    ],
+    "guidance": "Make the destination difference clear from the ticket details and the friends’ reactions; if 行き先 is unfamiliar, show one friend pointing to the place name printed on a ticket."
+  },
+  "title": "切符の行き先",
+  "story": "駅のホームで、ゆきと健太は電車を待っていた。ゆきが切符を見て、「私の切符には、京都行きと書いてあるよ」と言った。健太も自分の切符を確かめた。「あれ、僕のは大阪行きだ。行き先が別々だね」と言って、切符の京都と大阪を指さした。二人は同じ電車に乗るつもりだったので、少し困った顔をした。ゆきは駅の案内板を見た。「この電車は大阪まで行くみたい。京都へ行くには、どうしたらいいかな」そのとき、ホームに電車が入ってきた。"
+}
