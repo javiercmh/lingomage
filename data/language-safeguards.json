@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-05.1",
+  "version": "2026-12-06.1",
   "basis": "Current App\u00b2 requirements; legacy code contributes selected techniques only. Structural and prompt checks do not certify linguistic quality or learning effectiveness.",
   "requirements": [
     {
@@ -87,10 +87,10 @@
       "id": "LANG-010",
       "status": "active",
       "enforcement": "deterministic",
-      "requirement": "Generated notes name numbered occurrences inside the requested chapter part; an occurrence whose numbers do not spell its form is repaired to the form's nearest occurrence in that part or dropped, and one chapter range carries at most one generated note.",
+      "requirement": "Generated notes name numbered occurrences inside the requested chapter part; an occurrence whose numbers do not spell its form is repaired to the form's nearest occurrence in that part or dropped, and one chapter range carries at most one generated note. Each generated note keeps one occurrence: the first listed one that resolves and no earlier note claimed.",
       "implementation": "js/generation/learning-validation.js and js/reader/reader-text.js",
       "test": "tests/note-anchors.mjs",
-      "limitation": "Whether a note explains the right sense at each occurrence requires content review; the validator checks only where it attaches."
+      "limitation": "Whether a note explains the right sense at its occurrence requires content review; the validator checks only where it attaches."
     },
     {
       "id": "GEN-001",

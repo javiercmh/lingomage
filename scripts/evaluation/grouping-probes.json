@@ -1,0 +1,105 @@
+{
+  "note": "Hand-written over-grouping probes for compare-note-grouping.mjs. Each label names the nth exact occurrence (1-based, as reader-text glossaryRanges finds it) of a form and the dictionary word and sense it has there (group). Two labelled occurrences with different groups must not share a note (over-grouping); two with the same group ideally share one (a split is reported, not counted as an error). free lists words that belong to no note's occurrence together with another word: an at item that spans one of them pins an extra word. None of these words may appear as an example in the prompts under test.",
+  "cases": [
+    {
+      "id": "group-de",
+      "base": "de-B1-0",
+      "title": "Der falsche Schlüssel",
+      "topic": "A tired woman cannot open her door until her neighbour helps.",
+      "story": "Am Abend kam Lena müde nach Hause. Sie steckte den Schlüssel ins Schloss und drehte ihn zweimal um, aber die Tür ging nicht auf. Hinter ihr rief jemand ihren Namen. Lena drehte sich um und sah ihren Nachbarn Paul. „Du siehst müde aus“, sagte er. Lena sah ihn kurz an und lachte. „Ich habe den ganzen Tag Möbel für das neue Büro ausgesucht“, erklärte sie. „Mein Chef wollte selbst nichts auswählen.“ Paul nahm den Schlüssel, drehte ihn vorsichtig in die andere Richtung, und die Tür sprang auf.\n\nIn der Küche war es still. Lena drehte das Radio an und setzte sich. Paul sah sich in der Wohnung um. „Die neue Lampe sieht gut aus“, sagte er. „Hast du sie auch ausgesucht?“ Lena drehte sich zu ihm um. „Nein, die hat meine Schwester ausgewählt. Sie sieht immer sofort, was passt.“ Paul sah auf die Uhr. Draußen wurde es dunkel, und der Wind drehte sich. Lena sah aus dem Fenster und sah die ersten Tropfen.",
+      "labels": [
+        { "form": "drehte", "n": 1, "group": "umdrehen" },
+        { "form": "drehte", "n": 2, "group": "sich umdrehen" },
+        { "form": "drehte", "n": 3, "group": "drehen" },
+        { "form": "drehte", "n": 4, "group": "andrehen" },
+        { "form": "drehte", "n": 5, "group": "sich umdrehen" },
+        { "form": "drehte", "n": 6, "group": "sich drehen (wind)" },
+        { "form": "siehst", "n": 1, "group": "aussehen" },
+        { "form": "sieht", "n": 1, "group": "aussehen" },
+        { "form": "sieht", "n": 2, "group": "sehen" },
+        { "form": "sah", "n": 1, "group": "sehen" },
+        { "form": "sah", "n": 2, "group": "ansehen" },
+        { "form": "sah", "n": 3, "group": "sich umsehen" },
+        { "form": "sah", "n": 6, "group": "sehen" },
+        { "form": "ausgesucht", "n": 1, "group": "aussuchen" },
+        { "form": "ausgesucht", "n": 2, "group": "aussuchen" },
+        { "form": "auswählen", "n": 1, "group": "auswählen" },
+        { "form": "ausgewählt", "n": 1, "group": "auswählen" }
+      ],
+      "free": [
+        { "form": "ihn", "n": 1 }, { "form": "ihn", "n": 2 }, { "form": "ihn", "n": 3 },
+        { "form": "war", "n": 1 }, { "form": "Radio", "n": 1 }, { "form": "Tür", "n": 1 }, { "form": "Fenster", "n": 1 }
+      ]
+    },
+    {
+      "id": "group-ru",
+      "base": "ru-B1-1",
+      "title": "Кошелёк в поезде",
+      "topic": "A woman in a hurry catches a train and almost loses her wallet.",
+      "story": "Утром Марина опаздывала на поезд. Она быстро открывала сумку, искала билет и одновременно держала телефон. Когда она открыла сумку, оттуда выпал кошелёк. Пожилой мужчина придержал дверь вагона, пока она поднимала кошелёк. — Спасибо, что придержали дверь! — сказала Марина. Мужчина улыбнулся: — Я всегда придерживаю двери, это привычка.\n\nВ вагоне Марина долго решала, где сесть. Наконец она решила сесть у окна. Напротив сидела девочка и решала задачи по математике. Одну задачу она никак не могла решить и попросила помощи. Марина объяснила ей правило, и девочка сразу решила задачу.\n\nПоезд шёл медленно. Марина смотрела в окно и замечала мелкие детали: старые дома, мокрые деревья, людей на станциях. Вдруг она заметила, что кошелька в кармане нет. Она посмотрела на девочку. Та показала под сиденье: кошелёк лежал там.",
+      "labels": [
+        { "form": "открывала", "n": 1, "group": "открывать" },
+        { "form": "открыла", "n": 1, "group": "открыть" },
+        { "form": "придержал", "n": 1, "group": "придержать" },
+        { "form": "придержали", "n": 1, "group": "придержать" },
+        { "form": "придерживаю", "n": 1, "group": "придерживать" },
+        { "form": "решала", "n": 1, "group": "решать (decide)" },
+        { "form": "решила", "n": 1, "group": "решить (decide)" },
+        { "form": "решала", "n": 2, "group": "решать (solve)" },
+        { "form": "решить", "n": 1, "group": "решить (solve)" },
+        { "form": "решила", "n": 2, "group": "решить (solve)" },
+        { "form": "замечала", "n": 1, "group": "замечать" },
+        { "form": "заметила", "n": 1, "group": "заметить" }
+      ],
+      "free": [
+        { "form": "сумку", "n": 1 }, { "form": "сумку", "n": 2 }, { "form": "дверь", "n": 1 }, { "form": "дверь", "n": 2 },
+        { "form": "задачи", "n": 1 }, { "form": "задачу", "n": 1 }, { "form": "задачу", "n": 2 }
+      ]
+    },
+    {
+      "id": "group-ja",
+      "base": "ja-N3-0",
+      "title": "美術館と雨",
+      "topic": "Two friends visit an art museum and get caught in the rain.",
+      "story": "日曜日、ゆいは友だちのけんと美術館へ行った。入口で係の人にチケットを見せて、中に入った。大きな絵の前で、けんは「この絵、よく見て。小さな鳥が見えるよ」と言った。ゆいはよく見たが、鳥は見えなかった。けんは指で場所を見せた。\n\n帰り道、雨が降り出した。ゆいはかばんを開けて、かさを出した。でも、かさがなかなか開かない。けんが手伝うと、かさはすぐに開いた。近くの店のドアが開いて、店員が「中で休んでください」と言った。ゆいは店の窓を開けようとしたが、店員に止められた。",
+      "labels": [
+        { "form": "見せて", "n": 1, "group": "見せる" },
+        { "form": "見せた", "n": 1, "group": "見せる" },
+        { "form": "見て", "n": 1, "group": "見る" },
+        { "form": "見た", "n": 1, "group": "見る" },
+        { "form": "見える", "n": 1, "group": "見える" },
+        { "form": "見えなかった", "n": 1, "group": "見える" },
+        { "form": "開けて", "n": 1, "group": "開ける" },
+        { "form": "開けよう", "n": 1, "group": "開ける" },
+        { "form": "開かない", "n": 1, "group": "開く" },
+        { "form": "開いた", "n": 1, "group": "開く" },
+        { "form": "開いて", "n": 1, "group": "開く" }
+      ],
+      "free": [
+        { "form": "チケット", "n": 1 }, { "form": "かばん", "n": 1 }, { "form": "ドア", "n": 1 }, { "form": "窓", "n": 1 }
+      ]
+    },
+    {
+      "id": "group-es",
+      "base": "es-CL-B1-0",
+      "title": "Un sábado con Diego",
+      "topic": "A woman meets her brother on a Saturday and they plan to visit their grandmother.",
+      "story": "El sábado, Carmen quedó con su hermano en la plaza a las once. Llegó temprano y se quedó un rato en un banco, mirando a la gente. Cuando llegó Diego, le dijo: —Esa chaqueta te queda muy bien. —Gracias, la compré ayer. Solo quedaba una de mi talla.\n\nFueron a comer a un restaurante pequeño. Diego llevaba una bolsa pesada. —¿Qué llevas ahí? —preguntó Carmen. —Libros para la abuela. Llevo semanas sin visitarla. Después de comer, quedaron en ir juntos a verla el domingo. Al final no quedó nada de la tarta que pidieron, y Carmen se quedó con ganas de más.",
+      "labels": [
+        { "form": "quedó", "n": 1, "group": "quedar con (meet)" },
+        { "form": "quedó", "n": 2, "group": "quedarse (stay)" },
+        { "form": "queda", "n": 1, "group": "quedar bien (suit)" },
+        { "form": "quedaba", "n": 1, "group": "quedar (be left)" },
+        { "form": "quedaron", "n": 1, "group": "quedar en (agree)" },
+        { "form": "quedó", "n": 3, "group": "quedar (be left)" },
+        { "form": "quedó", "n": 4, "group": "quedarse con ganas" },
+        { "form": "llevaba", "n": 1, "group": "llevar (carry)" },
+        { "form": "llevas", "n": 1, "group": "llevar (carry)" },
+        { "form": "Llevo", "n": 1, "group": "llevar (time)" }
+      ],
+      "free": [
+        { "form": "chaqueta", "n": 1 }, { "form": "bolsa", "n": 1 }, { "form": "hermano", "n": 1 }, { "form": "semanas", "n": 1 }
+      ]
+    }
+  ]
+}

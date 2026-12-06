@@ -78,6 +78,31 @@ Follow-ups: a compact occurrence array (`[5,"Bank"]`) cut output by 16% with the
 
 Interpretation, with limits: seven chapters with at most four parts, one uncalibrated judge reply per chapter, and a judge that sees where notes attach, so it penalizes the spelling-based conflation the change removes. Anchoring rates and double-explanation counts are exact; judge scores are a direction. The probes mostly measured missing notes: the model rarely noted basic homographs such as *Bank* at B1. Repairs were mostly split verbs listed with the words between their parts and Japanese word splits that differ from the model's. A part far into a long chapter may lack context the earlier parts introduced; revisit with longer chapters.
 
+## Note over-grouping comparison (2026-12-06)
+
+Question: can the notes prompt stop listing occurrences of a different dictionary word or sense under one note (*ausgesucht* under *auswählen*, *drehte sich um* under the key's *umdrehen*), and stop pinning neighbouring words (subject, object, auxiliary) to a note's occurrence? `scripts/compare-note-grouping.mjs` compared the production prompt (`2026-12-05.3`, Standard) with a rewritten grouping rule (read each occurrence's sentence before listing it; another dictionary word, aspect, reflexive or particle verb, or sense gets its own note; meanings must fit every listed occurrence; when unsure, split) plus a restated "markers are only the words of the form" rule. The rewrite came in two forms: examples for all four languages in every request, or only the requested language's example. GPT-6 Luna (low) noted four hand-labelled grouping probes (`scripts/evaluation/grouping-probes.json`: German *drehen/umdrehen/sich umdrehen/andrehen*, *sehen/ansehen/aussehen/sich umsehen*, *aussuchen/auswählen*; Russian aspect pairs *открывать/открыть*, *придерживать/придержать*, *решать/решить* in two senses, *замечать/заметить*; Japanese *見る/見せる/見える*, *開ける/開く*; Spanish *quedar* in five senses, *llevar* carry/time) and five frozen corpus chapters split as in production. An anonymous GPT-6.2 Sol (medium) judge classified every error. One run per variant, 63 requests.
+
+| Variant | Notes | Output | Probe pairs over-grouped | Probe labels covered | Judge grouping errors | Judge extra-word errors | Judge accuracy (corpus) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Production | 509 | — | 4 of 93 | 28 of 50 | 12 | 36 | 2.2 |
+| Rewrite, all-language examples | 554 | +8% | 5 of 147 | 36 of 50 | 15 | 40 | 2.0 |
+| Rewrite, own-language example | 556 | +6% | 6 of 122 | 33 of 50 | 13 | 33 | 2.4 |
+
+Result: no improvement, so the production prompt stays. The rewrite added about 9% more notes, which covered more labelled occurrences, but over-grouping stayed the same and kept the same patterns (*aussuchen*/*auswählen*, plain *sehen* under *aussehen*, *llevar* time under carry, a Russian perfective under its imperfective). On the corpus chapters, grouping errors stayed about 2% of notes in every variant. Extra-word pins are the larger category (about 7% of notes, all rated minor): adjectives inside a noted noun (*großen Bahnhofshalle*), subjects and auxiliaries with a verb (*wir … ankommen*, *hatte … herausgeragt*), and the noun slot of a pattern (*鎌倉にする*). Restating the rule did not reduce them. Whether the prompt includes every language's example or only the requested one made no measurable difference. The probes are deliberately dense with traps; a single run cannot separate differences of a few pairs.
+
+Follow-up (same day, same script and scoring):
+
+- **Medium reasoning effort** (production prompt, four probes, two runs each, 16 requests): over-grouped probe pairs 14 of 211 against 11 of 241 at low effort; judge grouping errors 10 against 9; no faster. More reasoning does not fix it; the same pairs fail every time (*sieht* "sees" under *aussehen*, *llevar* carry/time, *aussuchen*/*auswählen*, *umdrehen*/*sich umdrehen*).
+- **Structure** (four probes × two runs plus `de-B1-0` and `ja-N3-0`, 32 requests, reusing saved production replies):
+
+| Variant | Over-grouped probe pairs | Judge grouping errors | Places with a note | Output | Slowest part | Judge accuracy probes / corpus |
+| --- | --- | --- | --- | --- | --- | --- |
+| Production (notes list every place with their meaning) | 11 of 241 | 9 | 444 | — | — | 3.4 / 2.0 |
+| One place per note (`per-occurrence`) | 0 of 133 | 1 | 329 (−26%) | −22% | −22% | 3.8 / 2.5 |
+| Headword per place, mismatches removed (`occurrence-headword`) | 15 of 225 | 11 | 421 | +34% | +30% | — / 3.5 (two probe runs incomplete) |
+
+With one place per note the model noted each word once, almost never repeating a word, so the underlined places match production (the reader underlines a note only at its first place). It drops the later places production lists, which today serve only reading-history encounters. Naming the headword per place did not help: the model mostly copied the note's headword, and replies grew and slowed. Adopted: one place per note, as prompt `2026-12-06.1`, with the validator keeping only a note's first resolvable place (PED-002).
+
 ## Evaluation interpretation
 
 The corrected model comparison contains 24 matched prose/notes samples: German, Russian, Japanese and Chilean Spanish, three requested levels per language, GPT-6.1 Sol low versus GPT-6 Luna high. The earlier GPT-6 Sol comparison is archived separately and excluded. Original prompt/validator provenance and failed requests are retained.

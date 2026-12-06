@@ -1,6 +1,6 @@
 import { glossaryRanges, resolveGlossaryForms, stripRussianStress, withRussianStress } from '../reader/reader-text.js';
 
-export const SAFEGUARD_VERSION = '2026-12-05.1';
+export const SAFEGUARD_VERSION = '2026-12-06.1';
 // A generous transport/storage bound, independent of note count and reading level.
 export const MAX_CONTENT_UNITS = 1000000;
 export function validateContentSize(value) {
@@ -163,11 +163,14 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
     let forms, ranges = null, modelForms = Array.isArray(note.forms) ? note.forms : [];
     if (area && Array.isArray(note.at)) {
       if (!note.at.length || note.at.length > MAX_NOTE_OCCURRENCES) invalid(`Each learning note needs 1–${MAX_NOTE_OCCURRENCES} occurrences.`);
+      // One place per note: a fresh note keeps the first listed occurrence that resolves and that no earlier note
+      // claimed; further places are ignored, so a note can never spread to a different word or sense.
       ranges = []; modelForms = [];
       for (const item of note.at) {
         const found = occurrenceRanges(item, canonical, language, area, resolve);
-        if (Array.isArray(item) && typeof item.at(-1) === 'string') modelForms.push(...item.at(-1).split(/\s*(?:\.{2,}|…)\s*/u).filter(Boolean));
-        if (found) ranges.push(...found);
+        if (!found || found.some(range => claimed.has(`${range.start}:${range.end}`))) continue;
+        if (typeof item.at(-1) === 'string') modelForms.push(...item.at(-1).split(/\s*(?:\.{2,}|…)\s*/u).filter(Boolean));
+        ranges = found; break;
       }
     } else if (!area && Array.isArray(note.at)) {
       // Saved anchored note: keep the ranges that still lie on whole chapter words.
@@ -184,8 +187,8 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
         const words=word.trim().split(/\s+/u), bare=words.length>1&&article.has(words[0].toLowerCase())?words.slice(1).join(' '):word;
         forms=[...new Set([note.word,word,bare].flatMap(resolve))];
       }
-      // A fresh reply that listed forms instead of occurrences: every occurrence of them in the requested part.
-      if (area) ranges = forms.flatMap(form => glossaryRanges(canonical.story, form).filter(range => inRange(range, area)));
+      // A fresh reply that listed forms instead of occurrences: the first unclaimed occurrence in the requested part.
+      if (area) ranges = forms.flatMap(form => glossaryRanges(canonical.story, form).filter(range => inRange(range, area) && !claimed.has(`${range.start}:${range.end}`))).sort((a, b) => a.start - b.start).slice(0, 1);
     }
     if (ranges) {
       const unique = new Map(ranges.map(range => [`${range.start}:${range.end}`, { start: range.start, end: range.end }]));

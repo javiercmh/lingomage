@@ -34,20 +34,26 @@ const shownAt = (glossary, range, text = story) => findGlossaryMatches(text, glo
   assert.equal(firstGlossaryMatches(story, glossary).length, 2, 'both senses are underlined');
 }
 
-{ // The drehte bug: two explanations of one occurrence keep only the first; a repeated word with one meaning is one note.
+{ // The drehte bug: two explanations of one occurrence keep only the first. One place per note: a note that lists
+  // several places keeps the first, so it cannot spread to another word or sense; the later place stays free.
   const reply = { glossary: [
     { word: 'umdrehen', meaning: 'to turn something over', at: [[12, 15, 'drehte ... um'], [17, 22, 'drehte ... um']] },
     { word: 'umdrehen', meaning: 'to flip something over', at: [[12, 'drehte']] },
-    { word: 'der Schlüssel', meaning: 'key', at: [[14, 'Schlüssel'], [20, 'Schlüssel']] }
+    { word: 'der Schlüssel', meaning: 'key', at: [[14, 'Schlüssel'], [20, 'Schlüssel']] },
+    { word: 'wieder umdrehen', meaning: 'to turn something back again', at: [[17, 22, 'drehte ... um']] }
   ] };
   const { glossary } = validateNotes(reply, prose, 'de', { anchor: whole });
-  assert.deepEqual(glossary.map(note => note.meaning), ['to turn something over', 'key']);
+  assert.deepEqual(glossary.map(note => note.meaning), ['to turn something over', 'key', 'to turn something back again']);
   assert.deepEqual(glossary[0].forms, ['drehte', 'um'], 'a split verb is saved as its attested parts');
   const um = n => { const index = n === 1 ? story.indexOf('um.') : story.lastIndexOf('um.'); return { start: index, end: index + 2 }; };
-  assert.deepEqual(glossary[0].at, [at('drehte', 1), um(1), at('drehte', 2), um(2)]);
+  assert.deepEqual(glossary[0].at, [at('drehte', 1), um(1)], 'only the first listed place is kept');
+  assert.deepEqual(glossary[1].at, [at('Schlüssel', 1)]);
+  assert.deepEqual(glossary[2].at, [at('drehte', 2), um(2)], 'the later place gets its own note');
   assert.deepEqual(shownAt(glossary, at('drehte', 1)), ['to turn something over'], 'one tap, one explanation');
-  assert.deepEqual(firstGlossaryMatches(story, glossary).map(match => match.notes[0].meaning), ['to turn something over', 'key'], 'each note is underlined once, at its first occurrence');
-  assert.equal(findGlossaryMatches(story, glossary).filter(match => match.notes[0].meaning === 'key').length, 2, 'every occurrence still counts for reading history');
+  assert.deepEqual(shownAt(glossary, at('drehte', 2)), ['to turn something back again']);
+  // A listed place already claimed by an earlier note is skipped in favour of the note's next place.
+  const next = validateNotes({ glossary: [{ word: 'die Bank', meaning: 'bench', at: [[5, 'Bank']] }, { word: 'die Bank', meaning: 'bank (for money)', at: [[5, 'Bank'], [10, 'Bank']] }] }, prose, 'de', { anchor: whole });
+  assert.deepEqual(next.glossary.map(note => note.at), [[at('Bank', 1)], [at('Bank', 2)]]);
 }
 
 { // Repairs: numbers that do not spell the form fall back to the form's nearest occurrence in the requested part.
@@ -70,7 +76,7 @@ const shownAt = (glossary, range, text = story) => findGlossaryMatches(text, glo
   const reply = { glossary: [{ word: 'die Bank', meaning: 'bank (for money)', at: [[10, 'Bank']] }, { word: 'arbeiten', meaning: 'to work', at: [[7, 'arbeitete']] }] };
   const { glossary } = validateNotes(reply, prose, 'de', { anchor: firstSentence, requireNotes: false });
   assert.deepEqual(glossary.map(note => [note.meaning, note.at]), [['bank (for money)', [at('Bank', 1)]]], 'repaired to the occurrence inside the part');
-  // A reply that lists forms instead of occurrences is anchored to every occurrence in its part.
+  // A reply that lists forms instead of occurrences is anchored to the first unclaimed occurrence in its part.
   const legacy = validateNotes({ glossary: [{ word: 'die Bank', meaning: 'bench', forms: ['Bank'] }] }, prose, 'de', { anchor: firstSentence });
   assert.deepEqual(legacy.glossary[0].at, [at('Bank', 1)]);
 }
@@ -103,10 +109,13 @@ const shownAt = (glossary, range, text = story) => findGlossaryMatches(text, glo
 }
 
 { // Reader: the learner's Define note wins its occurrence; the generated note then shows at its next one.
-  const generated = validateNotes({ glossary: [{ word: 'der Schlüssel', meaning: 'key', at: [[14, 'Schlüssel'], [20, 'Schlüssel']] }] }, prose, 'de', { anchor: whole }).glossary[0];
+  // A saved note with two places (notes before one place per note, or two parts merged).
+  const generated = { word: 'der Schlüssel', meaning: 'key', forms: ['Schlüssel'], at: [at('Schlüssel', 1), at('Schlüssel', 2)] };
   const learner = { word: 'der Schlüssel', meaning: 'key (my note)', forms: ['Schlüssel'], addedBy: 'learner', at: at('Schlüssel', 1) };
   assert.deepEqual(shownAt([generated, learner], at('Schlüssel', 1)), ['key (my note)']);
   assert.deepEqual(firstGlossaryMatches(story, [generated, learner]).map(match => [match.start, match.notes[0].meaning]), [[at('Schlüssel', 1).start, 'key (my note)'], [at('Schlüssel', 2).start, 'key']]);
+  const single = { ...generated, at: [at('Schlüssel', 1)] };
+  assert.deepEqual(firstGlossaryMatches(story, [single, learner]).map(match => match.notes[0].meaning), ['key (my note)'], 'a one-place note is not shown elsewhere');
 }
 
 { // Reader: an expression and a word inside it each keep their own note (nested display).
@@ -131,9 +140,9 @@ const shownAt = (glossary, range, text = story) => findGlossaryMatches(text, glo
     wait: async id => {
       const input = started[Number(id.slice(1)) - 1];
       if (input.kind !== 'notes') return '{}';
-      // Every "Bank" this part was given, by its chapter number; the part number picks a paraphrase.
+      // One note per "Bank" this part was given, by its chapter number; the part number picks a paraphrase.
       const ids = [...input.chapter.story.matchAll(/\[(\d+)\]Bank/g)].map(match => [Number(match[1]), 'Bank']);
-      return JSON.stringify({ glossary: [{ word: 'die Bank', meaning: `bench (part ${input.focus.part})`, at: ids }] });
+      return JSON.stringify({ glossary: ids.map(item => ({ word: 'die Bank', meaning: `bench (part ${input.focus.part})`, at: [item] })) });
     },
     acknowledge: async () => {}, cancel: async () => {}
   };
@@ -163,4 +172,4 @@ const shownAt = (glossary, range, text = story) => findGlossaryMatches(text, glo
 }
 
 console.log('SAFEGUARD LANG-010');
-console.log('PASS note anchors: numbering, homographs, one note per occurrence, repairs, part bounds, Russian stress, saved revalidation, reader display and bracket repair');
+console.log('PASS note anchors: numbering, homographs, one note per occurrence, one place per note, repairs, part bounds, Russian stress, saved revalidation, reader display and bracket repair');
