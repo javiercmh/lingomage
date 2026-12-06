@@ -1,0 +1,43 @@
+{
+  "id": "es-CL-A2-parcel",
+  "language": "es-CL",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.3",
+  "storyPromptHash": "02fe350a3f3d83ee",
+  "createdAt": "2026-12-06T21:12:38.979Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "paquete",
+        "meaning": "parcel"
+      },
+      {
+        "word": "etiqueta",
+        "meaning": "label on the parcel"
+      },
+      {
+        "word": "recoger",
+        "meaning": "to pick up a parcel"
+      },
+      {
+        "word": "confundir",
+        "meaning": "to mix up two parcels"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "¿De quién es…? / Es de…",
+        "explanation": "Use these patterns to ask and say who a parcel belongs to."
+      },
+      {
+        "focus": "Este paquete / ese paquete",
+        "explanation": "Use este for the parcel near the speaker and ese for the one farther away."
+      }
+    ],
+    "guidance": "Make etiqueta clear by having the shopkeeper point to the name written on the parcel. Give the two parcels a visible difference so readers can follow the mix-up."
+  },
+  "title": "Los dos paquetes de Ana",
+  "story": "Ana entró en la tienda para recoger un paquete. Sobre el mostrador había dos cajas: una pequeña con cinta roja y otra grande con cinta azul.\n\n—Vengo por el paquete de Ana —dijo.\n\nLuis, el dueño de la tienda, le acercó la caja pequeña.\n\n—Aquí está. Es de Ana.\n\nAna levantó la caja con una mano. Pesaba muy poco.\n\n—Qué raro. Estoy esperando tres libros. ¿De quién es ese paquete, el de la cinta azul?\n\n—También es de Ana —dijo Luis. Señaló la etiqueta de la caja grande, donde estaba escrito el nombre—. Mira: Ana Rojas.\n\n—¡Esa soy yo! ¿Y qué dice en este paquete?\n\nLuis giró la caja pequeña para leer la etiqueta.\n\n—Ana Ruiz. Perdón, confundí los nombres.\n\nAna dejó la caja pequeña en el mostrador y tomó la grande con las dos manos. Esta sí pesaba. Entonces sonó la campanita de la puerta. Una mujer entró y miró la caja que Ana tenía en las manos.\n\n—Hola, vengo a recoger un paquete. Está a nombre de Ana.\n\nEsta vez, Luis sonrió y preguntó:\n\n—¿Y tu apellido?"
+}

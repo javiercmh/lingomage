@@ -1,0 +1,43 @@
+{
+  "id": "es-CL-A1",
+  "language": "es-CL",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.3",
+  "storyPromptHash": "02fe350a3f3d83ee",
+  "createdAt": "2026-12-06T21:12:37.980Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "estación de tren",
+        "meaning": "train station"
+      },
+      {
+        "word": "boleto",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "destino",
+        "meaning": "place the train goes to"
+      },
+      {
+        "word": "mirar",
+        "meaning": "to look at"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Present tense of tener",
+        "explanation": "Use forms like «Yo tengo» and «Tú tienes» to say who has each ticket."
+      },
+      {
+        "focus": "para + place",
+        "explanation": "Use «para» with a city name to show where a ticket is for."
+      }
+    ],
+    "guidance": "Have each friend point to and read the city name on their ticket, using the same short sentence pattern with a different city each time. If you use «destino», put it next to a city name on the ticket so the meaning is clear."
+  },
+  "title": "Dos boletos, dos ciudades",
+  "story": "Ana y Luis están en la estación de tren. Los dos quieren ir a Santa Rosa. La hermana de Ana vive allí y los espera para comer.\n\n—¿Tienes tu boleto? —pregunta Ana.\n\n—Sí, aquí está —dice Luis.\n\nAna mira su boleto. Pone el dedo sobre el nombre de la ciudad y lee:\n\n—Santa Rosa. Yo tengo un boleto para Santa Rosa.\n\nLuis pone el dedo sobre el nombre en su boleto y lee:\n\n—Santa Rita. Yo tengo un boleto para Santa Rita.\n\nLuis mira a Ana.\n\n—¿Santa Rita?\n\nAna pone los dos boletos uno al lado del otro. En un boleto dice «Destino: Santa Rosa». En el otro dice «Destino: Santa Rita».\n\n—Tú tienes un boleto para otra ciudad —dice Ana.\n\nLuis mira el reloj de la estación.\n\n—El tren para Santa Rosa sale en diez minutos. ¿Puedo cambiar mi boleto?\n\nAna señala una ventana con un cartel que dice «Boletos».\n\n—Vamos a preguntar.\n\nHay una persona delante de ellos. Luis espera con el boleto en la mano."
+}

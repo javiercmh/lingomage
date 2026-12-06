@@ -1,0 +1,47 @@
+{
+  "id": "es-CL-A1-parcel",
+  "language": "es-CL",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.3",
+  "storyPromptHash": "02fe350a3f3d83ee",
+  "createdAt": "2026-12-06T21:12:37.979Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "paquete",
+        "meaning": "parcel"
+      },
+      {
+        "word": "cliente",
+        "meaning": "customer"
+      },
+      {
+        "word": "etiqueta",
+        "meaning": "label with a name"
+      },
+      {
+        "word": "mío",
+        "meaning": "mine"
+      },
+      {
+        "word": "tuyo",
+        "meaning": "yours"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "El paquete es de + nombre",
+        "explanation": "Use de before a person's name to show who the parcel belongs to."
+      },
+      {
+        "focus": "Este paquete / ese paquete",
+        "explanation": "Use este for the parcel near the speaker and ese for the one farther away."
+      }
+    ],
+    "guidance": "Keep both parcels in view and give each a clear detail, such as a color or size. Show that a paquete is a box someone picks up, and make etiqueta clear by having the shopkeeper point to the name on the box. Repeat the names when the mix-up is resolved."
+  },
+  "title": "Dos paquetes para Ana",
+  "story": "Ana entra en una tienda pequeña. Es una cliente de Luis. Sobre la mesa hay dos paquetes: una caja azul grande y una caja blanca pequeña.\n\n—Hola, Luis. Vengo por mi paquete —dice Ana.\n\nLuis le da la caja azul.\n\n—Este paquete es tuyo. Ese paquete, el blanco, es mío.\n\nAna toma la caja azul. En un lado hay un papel con un nombre. Luis señala el papel.\n\n—Mira la etiqueta. Aquí dice «Ana».\n\n—Sí, pero yo soy Ana Torres —dice ella—. Aquí dice «Ana Ruiz».\n\nAna deja la caja azul en la mesa, al lado de la caja blanca. Luis mira la etiqueta de la caja blanca.\n\n—Aquí dice «Ana Torres». ¡El paquete blanco es tuyo! Y el paquete azul es de Ana Ruiz.\n\n—Entonces, ¿dónde está tu paquete? —pregunta Ana.\n\nLuis mira la mesa vacía detrás de él. Luego mira la caja blanca otra vez.\n\n—Un momento. Hay otro nombre en tu etiqueta. Aquí abajo dice «Luis».\n\nAna acerca la caja para leer los dos nombres."
+}

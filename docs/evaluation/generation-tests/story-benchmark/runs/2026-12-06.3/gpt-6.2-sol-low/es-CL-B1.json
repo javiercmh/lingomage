@@ -1,0 +1,43 @@
+{
+  "id": "es-CL-B1",
+  "language": "es-CL",
+  "level": "B1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.3",
+  "storyPromptHash": "02fe350a3f3d83ee",
+  "createdAt": "2026-12-06T21:12:57.092Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "boleto",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "destino",
+        "meaning": "place the train is headed to"
+      },
+      {
+        "word": "andén",
+        "meaning": "platform where passengers board"
+      },
+      {
+        "word": "darse cuenta de",
+        "meaning": "to realize"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfect and preterite",
+        "explanation": "Use the imperfect for what the friends were doing and the preterite for the moment they noticed the mismatch."
+      },
+      {
+        "focus": "Porque for giving a reason",
+        "explanation": "Use porque to explain why the friends stop or change their plan."
+      }
+    ],
+    "guidance": "Let the friends read the two city names aloud so the ticket mismatch is clear. If andén matters, show people waiting there to board."
+  },
+  "title": "Dos boletos, dos destinos",
+  "story": "Clara y Mateo esperaban en el andén con las mochilas a sus pies. A su lado, varios pasajeros ya se habían levantado del banco para subir al tren en cuanto llegara. Clara sacó los boletos del bolsillo de su chaqueta y le pasó uno a Mateo.\n\n—Toma. Tu asiento está junto a la ventana.\n\nMateo miró el número del asiento y luego leyó el nombre de la ciudad.\n\n—¿San Rafael? —dijo.\n\n—Santa Rosa —leyó Clara en voz alta, mirando su propio boleto.\n\nAcercaron los dos boletos. Tenían la misma hora de salida, las ocho y veinte, pero los destinos eran distintos. Entonces Clara se dio cuenta de que tampoco salían del mismo andén. En el boleto de Mateo aparecía un dos. Ellos estaban en el cuatro.\n\n—Por eso no encontré tu asiento cuando compré el mío —dijo Clara—. Estaba mirando otro tren.\n\nMateo abrió la boca para responder, pero en ese momento anunciaron la llegada del tren a Santa Rosa. La gente se acercó al borde del andén. Clara levantó su mochila por costumbre, aunque no se movió del banco.\n\n—No voy a subir sola —dijo—. Tu hermana nos espera a los dos.\n\nMateo volvió a mirar su boleto. Él lo había comprado primero, siguiendo un mensaje de su hermana.\n\n—Espera. ¿Ella te dijo que fuéramos a Santa Rosa?\n\n—Me dijo que nos esperaba en la estación. Yo pensé que hablaba de Santa Rosa porque todavía vive allí, ¿no?\n\n—Sí, pero trabaja en San Rafael.\n\nEl tren se detuvo frente a ellos y se abrieron las puertas. Mateo llamó a su hermana. Mientras sonaba el teléfono, Clara se sentó otra vez y puso su mochila sobre las rodillas. De pronto, ya no estaba segura de cuál de los dos boletos tenían que cambiar."
+}

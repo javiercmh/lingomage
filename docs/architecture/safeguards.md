@@ -19,7 +19,7 @@ The LANG-008 prompt-contract test checks scene vocabulary guidance in planning a
 | Vocabulary suggestion confirmation and 5–10 distinct words | Rejected | That workflow is absent from the current app. |
 | Old beginner tense, clause, register and address restrictions | Rejected | Current standardized reading target and preferences guide language complexity and register. |
 | German orthography, Spanish accents/punctuation, natural grammar | Adapted | Correctness guidance applies at every level without reintroducing curriculum sequencing. Semantic correctness needs language review. |
-| Chilean Spanish vocabulary and tú/ustedes as universal defaults | Rejected | Current Spanish has no fixed regional variety; learner preferences guide usage. |
+| Chilean Spanish vocabulary and tú/ustedes as universal defaults | Rejected | Current Spanish defaults to neutral Latin American usage ([Spanish](../languages/spanish-chile.md)); learner preferences can choose another variety. |
 | Old field limits (120-character titles, 600-character meanings, 20-character compounds) | Rejected | Current generous technical bounds support longer chapters and explanations; see the validator for exact maxima. |
 | Native canonical fallback synthesized from segment text | Rejected for new output | New generation requires explicit canonical strings. Existing saved App² records remain readable. |
 | Failure preserves input; save retry without inference retry | Adopted | Durable stage checkpoints, explicit Resume/Discard and idempotent final application. |

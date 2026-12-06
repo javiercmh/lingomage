@@ -1,0 +1,43 @@
+{
+  "id": "es-CL-C1",
+  "language": "es-CL",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.3",
+  "storyPromptHash": "02fe350a3f3d83ee",
+  "createdAt": "2026-12-06T21:13:23.240Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "andén",
+        "meaning": "train platform"
+      },
+      {
+        "word": "trayecto",
+        "meaning": "route covered by the ticket"
+      },
+      {
+        "word": "figur ar",
+        "meaning": "to be listed on the ticket"
+      },
+      {
+        "word": "dar por sentado",
+        "meaning": "to take for granted"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfecto y pluscuamperfecto al revelar una suposición",
+        "explanation": "Use the imperfect for what a friend believed and the pluperfect for what the other had already booked."
+      },
+      {
+        "focus": "Como si + imperfecto de subjuntivo",
+        "explanation": "Use this pattern to hint that a friend is acting as though the mix-up does not matter."
+      }
+    ],
+    "guidance": "Let the friends read the two city names aloud so the mismatch is unmistakable while their reactions stay understated. If andén matters, show passengers waiting there beside the tracks."
+  },
+  "title": "Lo que figuraba en el boleto",
+  "story": "En el andén, los pasajeros esperaban junto a las vías, con las maletas apartadas de la línea amarilla. Clara había comprado dos cafés y le tendió a Julián el que no llevaba azúcar. Él sostuvo el vaso entre las manos sin probarlo.\n\n—¿Me muestras tu boleto? En el mío no figura el número de vagón.\n\nClara abrió el archivo en el teléfono y amplió la letra.\n\n—Destino: San Gabriel —leyó, antes de deslizar el dedo hacia abajo.\n\nJulián bajó la vista a su boleto de papel.\n\n—Destino: Santa Elena.\n\nVolvieron a leerlos en silencio. Lo único que coincidía, aparte de la fecha, era la hora de salida. En el tablero, las dos ciudades aparecían una debajo de la otra: los trenes de las nueve y veinte salían de lados opuestos del mismo andén.\n\n—Yo creía que íbamos a pasar el fin de semana en casa de tu hermana —dijo Clara.\n\n—Y yo había reservado una mesa en Santa Elena para el sábado.\n\nJulián dio un sorbo al café, como si acabara de mencionar un detalle sin importancia.\n\n—¿Para los dos?\n\n—Para los dos.\n\nClara estuvo a punto de decirle que lo de su hermana llevaba semanas hablado. Se acordó entonces de la conversación: ella había dicho «Podríamos ir a San Gabriel» mientras él lavaba los platos. Julián le había preguntado si quedaba jabón debajo del fregadero. No era exactamente un sí, aunque hasta ese momento ella lo había recordado como tal.\n\n—¿Y por qué Santa Elena?\n\n—Quería ver el mar.\n\n—En San Gabriel también hay mar.\n\n—Sí, pero en San Gabriel tu hermana siempre tiene algún plan para nosotros.\n\nLo dijo mirando las vías. Clara habría querido defender a su hermana, pero se acordó del último domingo, cuando habían almorzado a las cuatro porque nadie se había atrevido a decir que no a una segunda visita guiada.\n\n—Podrías habérmelo dicho.\n\n—Pensé que te lo había dicho. Te mandé la foto del restaurante.\n\nClara recordaba la foto: una mesa junto a una ventana, un mantel torcido, el agua al fondo. Le había contestado con un corazón. Ninguno de los dos había escrito el nombre de la ciudad.\n\nPor los altavoces anunciaron que ya se podía abordar el tren a San Gabriel. Clara miró su boleto. Había elegido un asiento junto a la ventana para Julián y el contiguo para ella. Ahora le pareció curioso haber comprobado incluso en qué sentido viajarían, sin preguntarle si quería hacer ese trayecto.\n\n—Mi hermana nos espera para almorzar —dijo.\n\nJulián asintió y se agachó para levantar su maleta. Clara creyó que iba a despedirse, pero él solo la retiró del paso de una mujer con un cochecito. Cuando la mujer pasó, volvió a dejarla entre los dos.\n\n—Eso es lo que espera tu hermana —dijo él—. ¿Tú qué quieres hacer?\n\nClara cerró el boleto. Tenía abierto, debajo, el último mensaje de su hermana: «Avísame cuando salgan». Empezó a escribir «Nosotros», se quedó mirando la palabra y, por primera vez en toda la mañana, no dio por sentado lo que venía después."
+}

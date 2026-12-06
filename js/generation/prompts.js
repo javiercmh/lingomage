@@ -1,7 +1,7 @@
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-06.2';
+export const PROMPT_VERSION = '2026-12-06.3';
 
 // Story and chapter prose (PED-004).
 export function storyInstructions(language, difficulty, description) {

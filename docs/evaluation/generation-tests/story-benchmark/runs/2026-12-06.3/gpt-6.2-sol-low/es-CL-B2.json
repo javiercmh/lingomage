@@ -1,0 +1,47 @@
+{
+  "id": "es-CL-B2",
+  "language": "es-CL",
+  "level": "B2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.3",
+  "storyPromptHash": "02fe350a3f3d83ee",
+  "createdAt": "2026-12-06T21:12:58.092Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "andén",
+        "meaning": "train platform"
+      },
+      {
+        "word": "destino",
+        "meaning": "where the train is headed"
+      },
+      {
+        "word": "darse cuenta de",
+        "meaning": "to realize"
+      },
+      {
+        "word": "confundir",
+        "meaning": "to mix up"
+      },
+      {
+        "word": "cambiar el boleto",
+        "meaning": "to exchange the ticket"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Pretérito pluscuamperfecto",
+        "explanation": "Use «había comprado» to place the ticket purchase before the moment the friends notice the mismatch."
+      },
+      {
+        "focus": "Estilo indirecto con «creía que»",
+        "explanation": "Use «creía que íbamos al mismo lugar» to show what one friend had assumed."
+      }
+    ],
+    "guidance": "Make the mismatch visible by having each friend read the city printed on their own ticket. If «andén» appears, give it a nearby clue by showing passengers waiting beside the tracks."
+  },
+  "title": "Dos destinos",
+  "story": "En el andén, los pasajeros esperaban junto a las vías, con las maletas entre los pies. Cada vez que sonaba el altavoz, Julia dejaba de hablar para escuchar. Le preocupaba que cambiaran la hora de salida, porque su hermana iba a recogerlos en la estación.\n\n—¿Le dijiste a Clara que llegábamos a las seis? —preguntó Mateo.\n\n—A las seis y cuarto. Mira, aquí dice: destino, Santa Elena.\n\nMateo sacó su boleto del bolsillo. Lo había comprado la noche anterior, mientras Julia le mandaba fotos de los dos lugares que habían considerado para el fin de semana.\n\n—El mío dice Puerto Claro.\n\nJulia le tendió la mano. Puso los dos boletos uno al lado del otro y se dio cuenta de que marcaban la misma hora de salida. Lo único que coincidía, aparte de la fecha, eran esos cuatro números.\n\n—Creía que íbamos al mismo lugar —dijo Mateo.\n\n—Yo también. Pensé que habíamos quedado en visitar a Clara.\n\n—Pero cuando me escribiste «el de las seis y cuarto», acababas de mandarme una foto del puerto.\n\nJulia abrió la conversación. La foto seguía ahí, justo encima del mensaje. Había querido enseñarle el lugar al que podrían ir otro fin de semana, pero esa parte solo la había pensado.\n\n—Con razón me preguntaste si llevaba traje de baño —dijo.\n\n—Y tú dijiste que sí.\n\n—Porque Clara tiene piscina.\n\nMateo soltó una risa breve. Al otro lado de las vías, un tren empezó a moverse y los dos levantaron la vista, aunque sabían que todavía faltaban quince minutos.\n\n—Puedo intentar cambiar el boleto —dijo él—. Si quedan asientos.\n\nJulia iba a señalarle la ventanilla al fondo del andén, pero se detuvo. Mateo había ampliado la foto del puerto en su teléfono. Le estaba mostrando una terraza diminuta sobre el agua, con dos mesas al sol.\n\n—¿Tú querías ir allá? —le preguntó.\n\nMateo bajó el teléfono.\n\n—Sí. Pero creía que tú también.\n\nDesde donde estaban podían ver la fila de la ventanilla. Julia recogió su maleta, sin devolverle todavía el boleto."
+}

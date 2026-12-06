@@ -153,6 +153,12 @@ Question: can C1/N1 prompt changes make the vocabulary clearly harder than B2/N2
 
 No prompt met the target and none was adopted. The two runs of the current prompt differ by up to 0.17 in one language, as much as any prompt change; B is 0.04 ± 0.02 (standard error) below the current prompt's two runs. C did change the plans from topic nouns to idioms, which the measure cannot see. Naturalness was not reviewed.
 
+A fifth prompt, D, asked for varied sentences with subordinate clauses, more narration and less dialogue (less common words in Spanish only). Against the current prompt's stories, dialogue fell (German 37 to 27% of the text, Spanish 26 to 12%, Russian 45 to 20%, Japanese 28 to 13%), but words per sentence rose clearly only in Japanese (12.6 to 15.8) and Spanish (11.1 to 12.8), not in German (9.4), and vocabulary did not change. Not adopted. D's Spanish stories used the neutral guides and the code `es-419`.
+
+## Neutral Spanish (2026-12-06)
+
+The Spanish guides now ask for neutral Latin American Spanish (prompt 2026-12-06.3). The ten Spanish benchmark cases, GPT-6.2 Sol low, were written with the language code `es-CL` (kept; the saved run) and `es-419` (`story-benchmark/experiments/spanish-code-2026-12-06/es-419/`). Chilean towns appear in all five ticket stories of the earlier run, one with the new guides and `es-CL`, and none with `es-419`; no local slang was found in any of the ten-story sets. One reader's check, not a qualified language review.
+
 ## Evaluation interpretation
 
 The corrected model comparison contains 24 matched prose/notes samples: German, Russian, Japanese and Chilean Spanish, three requested levels per language, GPT-6.1 Sol low versus GPT-6 Luna high. The earlier GPT-6 Sol comparison is archived separately and excluded. Original prompt/validator provenance and failed requests are retained.

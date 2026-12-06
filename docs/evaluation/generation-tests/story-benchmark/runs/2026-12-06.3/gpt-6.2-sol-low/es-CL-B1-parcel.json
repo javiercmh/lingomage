@@ -1,0 +1,43 @@
+{
+  "id": "es-CL-B1-parcel",
+  "language": "es-CL",
+  "level": "B1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-06.3",
+  "storyPromptHash": "02fe350a3f3d83ee",
+  "createdAt": "2026-12-06T21:12:57.090Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "paquete",
+        "meaning": "parcel"
+      },
+      {
+        "word": "etiqueta",
+        "meaning": "label on the parcel"
+      },
+      {
+        "word": "recoger",
+        "meaning": "to pick up a parcel"
+      },
+      {
+        "word": "confundir",
+        "meaning": "to mix up one parcel with another"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfect vs. preterite",
+        "explanation": "Use the imperfect to describe what was on each label and the preterite for the moment someone noticed the mix-up."
+      },
+      {
+        "focus": "Creer que + imperfect",
+        "explanation": "Use «creía que era suyo» to express what someone believed about the parcel before checking."
+      }
+    ],
+    "guidance": "Keep the exchange at the shop counter and distinguish the parcels by the names on their labels. Make «etiqueta» clear by having the shopkeeper point to the name printed on it, and name the owner when resolving the mix-up so «suyo» is unambiguous."
+  },
+  "title": "Los dos paquetes de Clara",
+  "story": "Clara entró en la tienda de la esquina y se acercó al mostrador. Tomás, el dueño, tenía delante dos paquetes del mismo tamaño.\n\n—Vengo a recoger el paquete que dejó mi hermano —dijo Clara.\n\n—Aquí está —respondió Tomás, y le pasó el de la izquierda.\n\nClara lo levantó con una mano. Pesaba mucho menos de lo que esperaba.\n\n—Qué raro. Mi hermano dijo que me mandaba unos libros.\n\n—A lo mejor solo mandó uno.\n\nClara ya iba a guardar el paquete en su bolsa cuando notó que en una esquina había un dibujo de una taza. Volvió a dejarlo sobre el mostrador.\n\n—¿Y si este no es el mío?\n\nTomás señaló el nombre impreso en la etiqueta, el papel pegado en la parte de arriba.\n\n—Mira, aquí dice «Clara».\n\n—Sí, pero debajo dice «Vega». Yo soy Clara Ríos.\n\nTomás giró el otro paquete. Tenía una etiqueta del mismo color, pero el nombre completo era «Clara Ríos».\n\n—Ahora entiendo —dijo él—. Cuando llegaste, creía que el primero era tuyo porque solo había leído el nombre. Este es tu paquete, Clara Ríos. El de la taza es de Clara Vega.\n\nClara levantó el segundo paquete con las dos manos.\n\n—Este sí pesa como una caja de libros.\n\nMientras Tomás apartaba el paquete de Clara Vega para no volver a confundirlos, Clara vio que debajo de su nombre había una nota escrita a mano. Reconoció la letra de su hermano: «Antes de leer el primer libro, mira lo que dejé en la última página».\n\n—¿Quieres que te preste unas tijeras? —preguntó Tomás.\n\nClara miró la nota una vez más y apoyó la caja en el mostrador.\n\n—Sí, por favor. Mi hermano sabe que no puedo esperar hasta llegar a casa."
+}
