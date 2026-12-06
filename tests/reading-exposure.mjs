@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createExposureTracker, paragraphRanges, wordCount, requiredDwellMs, visibleFraction, trackSpeechActivity, IDLE_MS, MIN_DWELL_MS, SAMPLE_MS, MAX_SAMPLE_GAP_MS} from '../js/tracking/reading-exposure.js';
+import {createExposureTracker, paragraphRanges, wordCount, requiredDwellMs, visibleFraction, trackSpeechActivity, paragraphIndexAt, IDLE_MS, MIN_DWELL_MS, SAMPLE_MS, MAX_SAMPLE_GAP_MS} from '../js/tracking/reading-exposure.js';
 import {bridge, loadFactory, deps, stubDom} from './support/factory-harness.mjs';
 
 // --- Paragraphs and word counts -------------------------------------------------------------------------
@@ -10,6 +10,11 @@ import {bridge, loadFactory, deps, stubDom} from './support/factory-harness.mjs'
   assert.equal(wordCount('Sie kauft heute Brot.', 'de-DE'), 4);
   assert.ok(wordCount('猫が魚を食べている。', 'ja-JP') >= 4, 'Japanese is segmented without spaces');
   assert.equal(wordCount('', 'de-DE'), 0);
+  assert.equal(paragraphIndexAt(text, 0), 0);
+  assert.equal(paragraphIndexAt(text, text.indexOf('Zweite') + 3), 1);
+  assert.equal(paragraphIndexAt(text, text.indexOf('Dritte')), 2, 'blank lines are not paragraphs, so indices match paragraphRanges');
+  assert.equal(paragraphIndexAt(text, text.indexOf('\n')), undefined, 'a line break belongs to no paragraph');
+  assert.equal(paragraphIndexAt(text, undefined), undefined);
   assert.equal(requiredDwellMs(1), MIN_DWELL_MS);
   assert.equal(requiredDwellMs(400), 60000, '400 words need a minute at the speed ceiling');
 }
@@ -79,7 +84,7 @@ function harness(paragraphs, visible = () => 1) {
   const tracker = createExposureTracker({clock, onTime: (times, context) => flushed.push([times, context.versionId])});
   tracker.start({paragraphs: [{index: 0, words: 30}, {index: 1, words: 10}, {index: 2, words: 10}], measure: p => shown.includes(p.index) ? 1 : 0, context: {storyId: 's1', versionId: 'v1'}});
   for (let i = 0; i < 4; i++) { clock.mono += SAMPLE_MS; tracker.sample(); }
-  assert.deepEqual(tracker.flush(), {0: 3000, 1: 1000}, 'each second is shared by visible words, so times add up to time on screen');
+  assert.deepEqual(tracker.flush(), {silent: {0: 3000, 1: 1000}, first: {0: 3000, 1: 500}}, 'each second is shared by visible words, so times add up to time on screen; the 10-word paragraph is read after 2 s, so only those count as first read');
   assert.equal(tracker.flush(), null, 'nothing new, nothing flushed');
   // A read paragraph still collects time; hidden pages, an open vocabulary note, idle time and long gaps add none.
   clock.mono += 10 * SAMPLE_MS; tracker.sample();
@@ -91,10 +96,10 @@ function harness(paragraphs, visible = () => 1) {
   // Partially visible paragraphs weigh by their visible share.
   shown = [0, 1];
   tracker.start({paragraphs: [{index: 0, words: 10}, {index: 1, words: 10}], measure: p => p.index === 0 ? 1 : 0.5, context: {storyId: 's1', versionId: 'v2'}});
-  assert.deepEqual(flushed.at(-1), [{2: 1000}, 'v1'], 'starting another chapter flushes the previous one');
+  assert.deepEqual(flushed.at(-1), [{silent: {2: 1000}, first: {2: 1000}}, 'v1'], 'starting another chapter flushes the previous one');
   for (let i = 0; i < 3; i++) { clock.mono += SAMPLE_MS; tracker.sample(); }
   tracker.stop();
-  assert.deepEqual(flushed.at(-1), [{0: 2000, 1: 1000}, 'v2'], 'stop flushes');
+  assert.deepEqual(flushed.at(-1), [{silent: {0: 2000, 1: 1000}, first: {0: 1333, 1: 666}}, 'v2'], 'stop flushes; both 10-word paragraphs are read after 2 of 3 s');
 }
 {
   // An open note pauses reading time but not probable reading.
@@ -104,9 +109,16 @@ function harness(paragraphs, visible = () => 1) {
   tracker.start({paragraphs: [{index: 0, words: 20}], measure: () => 1, context: {}});
   for (let i = 0; i < 3; i++) { clock.mono += SAMPLE_MS; tracker.sample(true, true); }
   assert.deepEqual(reads, [0], 'dwell still counts while a note is open');
+  // From here the paragraph has been read once, so its time is rereading: silent, not first-read.
   assert.equal(tracker.flush(), null, 'no reading time while a note is open');
   clock.mono += SAMPLE_MS; tracker.sample(true, false);
-  assert.deepEqual(tracker.flush(), {0: 1000}, 'reading time resumes when the note closes');
+  assert.deepEqual(tracker.flush(), {silent: {0: 1000}}, 'reading time resumes when the note closes');
+  // Time while chapter audio plays is audio time, kept apart from silent reading.
+  for (let i = 0; i < 2; i++) { clock.mono += SAMPLE_MS; tracker.sample(true, false, true); }
+  clock.mono += SAMPLE_MS; tracker.sample();
+  assert.deepEqual(tracker.flush(), {silent: {0: 1000}, audio: {0: 2000}}, 'audio time is separate');
+  for (let i = 0; i < 2; i++) { clock.mono += SAMPLE_MS; tracker.sample(true, true, true); }
+  assert.equal(tracker.flush(), null, 'a covered story pauses audio time too');
 }
 {
   // Re-rendering the same version keeps progress and the idle clock; another version starts afresh.
@@ -121,10 +133,28 @@ function harness(paragraphs, visible = () => 1) {
   clock.mono += SAMPLE_MS; tracker.sample();
   assert.deepEqual(reads, [0], 'dwell survives a re-render of the same version');
   clock.mono += IDLE_MS; tracker.sample(); begin('v1'); clock.mono += SAMPLE_MS; tracker.sample();
-  assert.equal(tracker.flush()[0], 3000, 'a re-render is not an interaction');
+  assert.deepEqual(tracker.flush(), {silent: {0: 3000}, first: {0: 3000}}, 'a re-render is not an interaction; the second that completes the read still counts as first read');
   clock.mono += SAMPLE_MS; begin('v2'); tracker.interacted();
   clock.mono += SAMPLE_MS; tracker.sample(); clock.mono += SAMPLE_MS; tracker.sample();
   assert.deepEqual(reads, [0], 'another version starts its own dwell');
+}
+{
+  // A paragraph read on an earlier day collects silent time but no first-read time.
+  const clock = {mono: 1000, monotonic() { return this.mono; }};
+  const tracker = createExposureTracker({clock});
+  tracker.start({paragraphs: [{index: 0, words: 10, previouslyRead: true}, {index: 1, words: 10}], measure: () => 1, context: {storyId: 's1', versionId: 'v1'}});
+  for (let i = 0; i < 2; i++) { clock.mono += SAMPLE_MS; tracker.sample(); }
+  assert.deepEqual(tracker.flush(), {silent: {0: 1000, 1: 1000}, first: {1: 1000}});
+}
+{
+  // With furigana shown, silent and first-read time also count as shown; audio time does not.
+  const clock = {mono: 1000, monotonic() { return this.mono; }};
+  const tracker = createExposureTracker({clock});
+  tracker.start({paragraphs: [{index: 0, words: 40, previouslyRead: true}, {index: 1, words: 40}], measure: () => 1, context: {storyId: 's1', versionId: 'v1'}});
+  clock.mono += SAMPLE_MS; tracker.sample(true, false, false, true);
+  clock.mono += SAMPLE_MS; tracker.sample(true, false, true, true);
+  clock.mono += SAMPLE_MS; tracker.sample(true, false, false, false);
+  assert.deepEqual(tracker.flush(), {silent: {0: 1000, 1: 1000}, audio: {0: 500, 1: 500}, first: {1: 1000}, shown: {0: 500, 1: 500}, firstShown: {1: 500}});
 }
 
 // --- Chapter audio activity and covered reader -----------------------------------------------------------

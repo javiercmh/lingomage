@@ -173,14 +173,41 @@ const note = (extra = {}) => ({language: 'de', kind: 'note', word: 'kaufen', mea
 // --- Reading time: added per paragraph and version; story time is their sum ------------------------------
 {
   const h = harness();
-  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v1', times: {0: 3000, 1: 1000}}), true);
-  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v1', times: {0: 500}}), true);
-  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v2', times: {0: 2000}}), true);
-  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's2', versionId: 'v9', times: {0: 7000}}), true);
-  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v1', times: {0: 0, x: 5, 1: 1.5}}), false, 'only whole positive ms per paragraph index');
+  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v1', silent: {0: 3000, 1: 1000}}), true);
+  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v1', silent: {0: 500}, audio: {1: 4000}, first: {0: 400}, shown: {0: 300}, firstShown: {0: 200}}), true);
+  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v2', silent: {0: 2000}}), true);
+  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's2', versionId: 'v9', silent: {0: 7000}}), true);
+  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v1', silent: {0: 0, x: 5, 1: 1.5}}), false, 'only whole positive ms per paragraph index');
   assert.deepEqual(h.stored().languages.de.paragraphTime, {'s1/v1': {0: 3500, 1: 1000}, 's1/v2': {0: 2000}, 's2/v9': {0: 7000}});
-  assert.deepEqual(h.tracker.storyReadingTime('de', 's1'), {total: 6500, versions: {v1: {total: 4500, paragraphs: {0: 3500, 1: 1000}}, v2: {total: 2000, paragraphs: {0: 2000}}}});
-  assert.deepEqual(storyReadingTime(emptySignals(), 'de', 's1'), {total: 0, versions: {}});
+  assert.deepEqual(h.stored().languages.de.paragraphAudioTime, {'s1/v1': {1: 4000}}, 'audio time is stored apart');
+  assert.deepEqual(h.stored().languages.de.paragraphFirstTime, {'s1/v1': {0: 400}});
+  assert.deepEqual(h.stored().languages.de.paragraphFuriganaTime, {'s1/v1': {0: 300}});
+  assert.deepEqual(h.stored().languages.de.paragraphFirstFuriganaTime, {'s1/v1': {0: 200}});
+  const z = {silent: 0, audio: 0, first: 0, shown: 0, firstShown: 0};
+  assert.deepEqual(h.tracker.storyReadingTime('de', 's1'), {...z, silent: 6500, audio: 4000, first: 400, shown: 300, firstShown: 200, versions: {
+    v1: {...z, silent: 4500, audio: 4000, first: 400, shown: 300, firstShown: 200, paragraphs: {0: {...z, silent: 3500, first: 400, shown: 300, firstShown: 200}, 1: {...z, silent: 1000, audio: 4000}}},
+    v2: {...z, silent: 2000, paragraphs: {0: {...z, silent: 2000}}}}});
+  assert.deepEqual(storyReadingTime(emptySignals(), 'de', 's1'), {...z, versions: {}});
+  h.tracker.recordExposure({language: 'de', storyId: 's1', versionId: 'v1', paragraphIndex: 2, text: 'Hallo.', words: 1});
+  assert.deepEqual([...h.tracker.readParagraphs('de', 's1', 'v1')], [2], 'read marks tell which paragraphs were already read');
+  assert.equal(h.tracker.readParagraphs('de', 's1', 'v9').size, 0);
+  assert.deepEqual(h.stored().languages.de.readStarted, {'s1/v1': '2026-11-08', 's1/v2': '2026-11-08', 's2/v9': '2026-11-08'}, 'the first day with reading time is kept');
+  h.clock.wall += DAY;
+  h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v1', silent: {0: 100}});
+  assert.equal(h.stored().languages.de.readStarted['s1/v1'], '2026-11-08', 'later days do not move it');
+}
+
+// --- Lookups per paragraph: counted per action where the lookup came from ------------------------------
+{
+  const h = harness();
+  h.tracker.record(note({where: 's1/v1', paragraphIndex: 2}));
+  h.tracker.record(note({where: 's1/v1', paragraphIndex: 2}));
+  h.tracker.record(note({where: 's1/v1', paragraphIndex: 2, action: 'explain'}));
+  h.tracker.record(note({word: 'Brot', where: 's1/v1', paragraphIndex: 0}));
+  h.tracker.record(note({word: 'Milch', where: 's1/v1'}));
+  h.tracker.record(note({word: 'Käse', paragraphIndex: 1}));
+  assert.deepEqual(h.stored().languages.de.paragraphLookups, {'s1/v1': {2: {note: 1, explain: 1}, 0: {note: 1}}},
+    'deduplicated lookups are not counted again; lookups without a place or paragraph are not counted here');
 }
 
 // --- Optional store: unreadable file blocks saving, is never overwritten, retry merges -------------------
@@ -232,6 +259,20 @@ const note = (extra = {}) => ({language: 'de', kind: 'note', word: 'kaufen', mea
   const timed = {version: 1, languages: {de: {paragraphTime: {'s1/v1': {0: 1000}}}}};
   mergeSignals(timed, {version: 1, languages: {de: {paragraphTime: {'s1/v1': {0: 500, 1: 200}}}}});
   assert.deepEqual(timed.languages.de.paragraphTime['s1/v1'], {0: 1500, 1: 200});
+  assert.ok(validSignals({version: 1, languages: {de: {paragraphAudioTime: {'s1/v1': {0: 900}}, paragraphFirstTime: {'s1/v1': {0: 800}}}}}));
+  assert.equal(validSignals({version: 1, languages: {de: {paragraphFirstTime: {'s1/v1': {0: 'x'}}}}}), false);
+  assert.ok(validSignals({version: 1, languages: {ja: {paragraphFuriganaTime: {'s1/v1': {0: 5}}, paragraphFirstFuriganaTime: {'s1/v1': {0: 5}}}}}));
+  assert.equal(validSignals({version: 1, languages: {ja: {paragraphFuriganaTime: {'s1/v1': {0: -5}}}}}), false);
+  assert.ok(validSignals({version: 1, languages: {de: {paragraphLookups: {'s1/v1': {0: {note: 2}}}, readStarted: {'s1/v1': '2026-11-08'}}}}));
+  assert.equal(validSignals({version: 1, languages: {de: {paragraphLookups: {'s1/v1': {0: {Note: 2}}}}}}), false);
+  assert.equal(validSignals({version: 1, languages: {de: {readStarted: {'s1/v1': 'yesterday'}}}}), false);
+  const looked = {version: 1, languages: {de: {paragraphLookups: {'s1/v1': {0: {note: 1}}}, readStarted: {'s1/v1': '2026-11-09'}}}};
+  mergeSignals(looked, {version: 1, languages: {de: {paragraphLookups: {'s1/v1': {0: {note: 2, listen: 1}}}, readStarted: {'s1/v1': '2026-11-08'}}}});
+  assert.deepEqual(looked.languages.de.paragraphLookups['s1/v1'][0], {note: 3, listen: 1});
+  assert.equal(looked.languages.de.readStarted['s1/v1'], '2026-11-08', 'merge keeps the earlier start');
+  assert.equal(validSignals({version: 1, languages: {de: {paragraphAudioTime: {'s1/v1': {0: -1}}}}}), false);
+  mergeSignals(timed, {version: 1, languages: {de: {paragraphAudioTime: {'s1/v1': {0: 300}}}}});
+  assert.deepEqual(timed.languages.de.paragraphAudioTime['s1/v1'], {0: 300});
   // The shipped seed is empty: learner history is never committed or packaged.
   assert.deepEqual(JSON.parse(fs.readFileSync(new URL('../data/learning-signals.json', import.meta.url), 'utf8')), emptySignals());
 }

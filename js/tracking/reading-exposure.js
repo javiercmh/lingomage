@@ -12,6 +12,11 @@
 // `timePaused` is passed to sample() (a note, dialog, menu or the Continue form is open), which leaves
 // probable reading alone. Whole milliseconds
 // are handed to `onTime` on flush(), start() and stop(); the fractional rest waits for the next flush.
+// Time while chapter audio plays (`listening`) is kept apart as audio time: the voice sets the pace, so it
+// says nothing about silent reading speed. First-read time is the part of silent time a paragraph got before
+// it was first marked probably read (now, or on an earlier day: `previouslyRead`), so rereading never slows
+// the first read. With `furigana` passed to sample() (Japanese readings shown), silent and first-read time
+// also go to `shown` and `firstShown`, so time with and without readings can be told apart.
 export const READ_WPM = 400;
 export const MIN_DWELL_MS = 1500;
 export const IDLE_MS = 60000;
@@ -29,6 +34,12 @@ export function paragraphRanges(text) {
     ranges.push({index:ranges.length, start:match.index, end:match.index + match[0].length, text:match[0]});
   }
   return ranges;
+}
+
+// Index of the paragraph containing canonical offset `start`, or undefined (title, line breaks, no offset).
+export function paragraphIndexAt(text, start) {
+  if (!Number.isInteger(start)) return undefined;
+  return paragraphRanges(text).find(range => start >= range.start && start < range.end)?.index;
 }
 
 // Word count with Intl.Segmenter where available (handles Japanese without spaces); otherwise whitespace
@@ -64,13 +75,16 @@ export function trackSpeechActivity(speech) {
 
 export function createExposureTracker({clock = {monotonic: () => performance.now()}, onRead = () => {}, onTime = () => {}}) {
   let session = null, lastSample = 0, lastInteraction = -Infinity;
-  // Hands whole milliseconds of reading time per paragraph to onTime and keeps the fractional rest.
+  // Hands whole milliseconds per paragraph to onTime as {silent, audio, first, shown, firstShown} (each {index: ms}, omitted when
+  // empty) and keeps the fractional rest.
   function flush() {
     if (!session) return null;
     const times = {};
-    for (const paragraph of session.paragraphs) {
-      const whole = Math.floor(paragraph.time);
-      if (whole > 0) { times[paragraph.index] = whole; paragraph.time -= whole; }
+    for (const kind of ['silent', 'audio', 'first', 'shown', 'firstShown']) {
+      for (const paragraph of session.paragraphs) {
+        const whole = Math.floor(paragraph[kind]);
+        if (whole > 0) { (times[kind] ||= {})[paragraph.index] = whole; paragraph[kind] -= whole; }
+      }
     }
     if (!Object.keys(times).length) return null;
     onTime(times, session.context);
@@ -84,13 +98,13 @@ export function createExposureTracker({clock = {monotonic: () => performance.now
         && session.paragraphs.length === paragraphs.length;
       if (same) { session = {...session, context, measure, paragraphs:paragraphs.map((item, i) => ({...session.paragraphs[i], ...item}))}; return; }
       flush();
-      session = {context, measure, paragraphs:paragraphs.map(item => ({...item, dwell:0, time:0, done:false}))};
+      session = {context, measure, paragraphs:paragraphs.map(item => ({...item, dwell:0, silent:0, audio:0, first:0, shown:0, firstShown:0, firstOpen:!item.previouslyRead, done:false}))};
       lastSample = clock.monotonic(); lastInteraction = lastSample;
     },
     stop() { flush(); session = null; },
     flush,
     interacted() { lastInteraction = clock.monotonic(); },
-    sample(pageVisible = true, timePaused = false) {
+    sample(pageVisible = true, timePaused = false, listening = false, furigana = false) {
       const now = clock.monotonic(), delta = now - lastSample;
       lastSample = now;
       if (!session || !pageVisible || delta <= 0 || delta > MAX_SAMPLE_GAP_MS || now - lastInteraction > IDLE_MS) return [];
@@ -98,14 +112,21 @@ export function createExposureTracker({clock = {monotonic: () => performance.now
       for (const paragraph of session.paragraphs) {
         const fraction = session.measure(paragraph);
         if (fraction < VISIBLE_FRACTION) continue;
-        shown.push({paragraph, weight:Math.max(1, paragraph.words || 0) * Math.min(1, fraction)});
+        shown.push({paragraph, weight:Math.max(1, paragraph.words || 0) * Math.min(1, fraction), first:paragraph.firstOpen});
         if (paragraph.done) continue;
         paragraph.dwell += delta;
-        if (paragraph.dwell >= requiredDwellMs(paragraph.words)) { paragraph.done = true; read.push(paragraph); onRead(paragraph, session.context); }
+        if (paragraph.dwell >= requiredDwellMs(paragraph.words)) { paragraph.done = true; paragraph.firstOpen = false; read.push(paragraph); onRead(paragraph, session.context); }
       }
       if (timePaused) return read;
       const total = shown.reduce((sum, item) => sum + item.weight, 0);
-      for (const {paragraph, weight} of shown) paragraph.time += delta * weight / total;
+      const kind = listening ? 'audio' : 'silent';
+      for (const {paragraph, weight, first} of shown) {
+        const share = delta * weight / total;
+        paragraph[kind] += share;
+        if (listening) continue;
+        if (first) paragraph.first += share;
+        if (furigana) { paragraph.shown += share; if (first) paragraph.firstShown += share; }
+      }
       return read;
     },
     get active() { return Boolean(session); }

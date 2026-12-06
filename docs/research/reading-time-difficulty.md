@@ -1,0 +1,69 @@
+# Reading time and text difficulty
+
+Question: can a learner's own reading time per chapter, set against text length and lookups, indicate how difficult a text was for that learner? Supports data collection under [PED-005](../pedagogy/PED-005-consultation-signals.md); no learning behavior uses it yet.
+
+Sources were found through the Consensus paper search on 2026-12-06. All DOIs and their titles were checked against doi.org metadata on that date. Only abstracts and excerpts seen in Consensus records were reviewed (secondary summary under the [evidence policy](README.md#evidence-record)), except `meloFernandezIshimaru2025MultimodalDifficulty`, which was read in full from the publisher PDF. Every finding below is provisional and none is adopted evidence for a learning rule.
+
+## Reading time tracks difficulty for L2 readers
+
+| Key | Design | Finding relevant to LingoMage | Limit |
+| --- | --- | --- | --- |
+| `crossleyYangMcNamara2014Simplified` | Self-paced reading, 48 L2 learners, authentic vs simplified texts | Beginner-level simplified texts were read faster (per length) and understood better than intermediate and authentic versions | The reading-time effect was not significant once proficiency, reading skill and background knowledge were controlled |
+| `nahatameKimuraOgiso2026SubjectiveDifficulty` | Eye tracking, L2 English | Subjective difficulty and an LLM difficulty estimate were associated with total reading time; the clearest extra information came from each reader's deviation from the text average | 2026, not yet cited; English only |
+| `zhangLu2024ComparativeJudgment` | 90 advanced Chinese learners of English, 180 texts, paired judgments | Linguistic features explained 54.6% of variance in which text learners judged they read faster | A judgment of speed, not measured time |
+| `zhangGong2023ProcessingEffort` | Eye-tracking corpora (GECO, MECO), Dutch learners of English | Text features explained 11–37% of variance in processing effort, including reading rate | Corpus texts, advanced readers |
+| `nahatame2023ProcessingEffort` | Eye-tracking corpus, L1 and L2 English | Lexical features dominated prediction of processing effort | English only |
+| `grutekeKleinEtAl2026ReadabilityEyeTracking` | Eye-tracking benchmark, L1 and L2 adults | Readability formulas, NLP methods and LLMs predicted real-time reading ease worse than word properties used in psycholinguistics | English only |
+
+## Detecting a reader's subjective difficulty
+
+| Key | Design | Finding relevant to LingoMage | Limit |
+| --- | --- | --- | --- |
+| `meloFernandezIshimaru2025MultimodalDifficulty` | Full text. 30 L2 English readers (B1 to C2 by LexTALE), 30 Provo-corpus paragraphs of similar length and sentence length; objective difficulty = mean of z-scored word predictability and SUBTLEX/`wordfreq` Zipf frequency; 1–5 difficulty rating after each paragraph, grouped low/medium/high; eye tracker and wristband (EDA, temperature, heart); 53 features over 10 s sliding windows plus LexTALE and objective difficulty; SVM and random forest, leave-one-participant-out (LoPo) and leave-one-document-out (LoDo) | Best weighted F1 0.434 (LoPo) and 0.521 (LoDo), with all modalities; gaze-only 0.417 and 0.478; delay shifting did not help. Objective difficulty correlated positively with subjective difficulty for almost every participant and mattered most for unseen readers; proficiency mattered most for unseen texts; pupil size varied by reader; word skipping (omission rate) fell consistently as rated difficulty rose. Authors recommend calibrating each new user with a few rated texts | Ratings were 46.9% medium, 29.1% low, 24.0% high: always answering "medium" would score about 0.47 accuracy (weighted F1 about 0.30), so results beat that baseline on F1 but LoPo accuracy does not; physiology without proficiency and text difficulty was not tested; total reading time was not a separate feature (forward and backward reading durations per window come closest); lab sensors, short English paragraphs |
+
+**Implications:**
+- Subjective difficulty is detectable but only modestly. Generalising to a new reader is the hard part, and the authors' remedy, a few ratings per new user, is a per-learner calibration. Both favour per-learner baselines over shared thresholds.
+- Text-level difficulty (frequency and predictability) carried across readers, and proficiency carried across texts. Here those roles fall to text features (frequency first) and the self-selected level.
+- Rereading and skipping were informative eye measures. LingoMage's first-read versus reread split is a coarse, paragraph-level cousin of forward versus backward reading; skipping has no equivalent without gaze.
+- LingoMage has none of the sensors, so accuracy from on-screen time and lookups should be expected to be lower, not similar. Any classifier should be compared against an always-majority baseline and reported with F1, as here.
+
+**Implication:** reading time is a plausible sign of processing effort, and word-level difficulty is its main driver, which is also what lookups record.
+
+## Why speed alone is not difficulty
+
+| Key | Design | Finding | Limit |
+| --- | --- | --- | --- |
+| `kupermanEtAl2022MECO` | 543 L2 English readers, 12 first languages | L2 reading fluency and comprehension depend on different skills | Advanced readers |
+| `kuperman2025LanguageDistance` | MECO, 18 first languages | Distance between first and second language affects fluency and eye movements but not comprehension | Advanced readers of English |
+| `taguchiEtAl2024SilentRate` | Reanalysis of classroom data | Silent reading rate varies within a reading and with the reader's purpose; it is a process, not a stable result | Small, reanalysed data |
+| `kramerMcLean2019CharacterRate` | 187 Japanese EFL students | Texts with more characters took longer at equal word counts | English graded texts |
+| `arai2022PerceivedDifficulty` | 162 Japanese EFL students, 15 graded-reader texts | Perceived difficulty did not reproduce publishers' graded levels | Graded readers, not generated text |
+| `elgortBeyersmann2024ReadingTimes` | Eye tracking with novel words | Longer reading times on unfamiliar words reflect different processes, not one kind of difficulty | Word level, lab |
+
+**Implications:** compare a learner only with their own pace in the same language, never across languages or learners; count characters as well as words; treat a slow chapter as "more effort", not "not understood"; do not use the generated level as ground truth for difficulty.
+
+## Toward generation
+
+`sauberliEtAl2026GazeGuided` steered language-model output with a gaze-prediction model and made texts measurably easier or harder (reading times and perceived difficulty), with native and non-native readers. This is the far end of the idea: a learner's own reading signal informing generation. It is an extrapolation and needs its own review before any design.
+
+## What LingoMage collects
+
+From 2026-12-06 (development builds), per language in `data/learning-signals.json` ([format](../architecture/learner-tracking.md#lookup-history-and-probable-reading)):
+
+- silent reading time per paragraph and chapter version, with its first-read part (before the paragraph is first marked probably read) kept apart from rereading;
+- time while chapter audio plays, kept apart because the voice sets the pace;
+- for Japanese, the parts of silent and first-read time read with furigana shown;
+- lookups per paragraph and action;
+- the first day each chapter version was read.
+
+Text length in words and characters, the chapter's level and its generation settings are already in the saved story. Collection changes nothing the learner sees.
+
+## Open questions for analysis
+
+- Does first-read words per minute, pooled over a learner's paragraphs in one language (a ratio of sums, which steadies as data accumulates), fall when lookups per 100 words rise?
+- Does it change with the chapter's level, given that levels may not match perceived difficulty (`arai2022PerceivedDifficulty`)?
+- Do characters per minute behave better than words per minute, especially for German and Japanese (`kramerMcLean2019CharacterRate`)?
+- Does a learner's pace drift over weeks (`readStarted`), and does that track anything else we can see?
+- Would an occasional one-tap difficulty rating after a chapter be a better reference than the level (`nahatameKimuraOgiso2026SubjectiveDifficulty`), as self-reported difficulty was the label in `meloFernandezIshimaru2025MultimodalDifficulty`? That is an interface change and needs its own decision.
+
+All of the evidence above is English as a second language, mostly lab eye tracking with university students. LingoMage measures coarse on-screen time on phones in German, Japanese, Russian and Spanish. Any use beyond collection needs a PED, a full-text check of the sources it relies on, and the [evaluation plan](../evaluation/learning-evaluation-plan.md)'s rule that such signals are orientation, not measurement.

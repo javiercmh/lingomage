@@ -76,6 +76,7 @@ not systematic, unless a review says otherwise.
 | Reading support, glossing, extensive reading and repeated encounters | [Reading and glossing](reading-and-glossing.md), [lexical-unit terminology](lexical-units.md) | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Story memory: rolling summaries, compaction, event importance and graph structure | [Story memory](story-memory.md) | [PED-003](../pedagogy/PED-003-story-memory-and-paths.md) |
 | Lookups, probable-reading exposure and learner modelling | [Consultation signals](consultation-signals.md) | [PED-005](../pedagogy/PED-005-consultation-signals.md) |
+| Reading time as a sign of text difficulty | [Reading time and difficulty](reading-time-difficulty.md) | [PED-005](../pedagogy/PED-005-consultation-signals.md) (data collection only) |
 | Spaced retrieval and review (not implemented) | [Spaced review](spaced-review.md) | [Future directions](../product/future-directions.md) |
 | Explicit instruction, corrective feedback, listening and production (not implemented) | [Instruction, feedback, listening and production](instruction-feedback-listening-production.md) | [Future directions](../product/future-directions.md) |
 | Retention, transfer, spontaneous production and measurement (not implemented) | [Measuring learning](measuring-learning.md) | [Learning evaluation plan](../evaluation/learning-evaluation-plan.md) |

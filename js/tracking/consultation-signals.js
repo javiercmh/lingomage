@@ -118,23 +118,46 @@ export function mergeSignals(target, source) {
       old.words += day.words; old.paragraphs += day.paragraphs;
     }
     for (const [key, marks] of Object.entries(from.readMarks || {})) Object.assign((into.readMarks ||= {})[key] ||= {}, marks);
-    for (const [key, times] of Object.entries(from.paragraphTime || {})) {
-      const paragraphs = (into.paragraphTime ||= {})[key] ||= {};
+    for (const [key, paragraphs] of Object.entries(from.paragraphLookups || {})) {
+      const version = (into.paragraphLookups ||= {})[key] ||= {};
+      for (const [index, actions] of Object.entries(paragraphs)) {
+        const counts = version[index] ||= {};
+        for (const [action, n] of Object.entries(actions)) counts[action] = (counts[action] || 0) + n;
+      }
+    }
+    for (const [key, date] of Object.entries(from.readStarted || {})) {
+      const started = into.readStarted ||= {};
+      if (!started[key] || date < started[key]) started[key] = date;
+    }
+    for (const field of TIME_FIELDS) for (const [key, times] of Object.entries(from[field] || {})) {
+      const paragraphs = (into[field] ||= {})[key] ||= {};
       for (const [index, ms] of Object.entries(times)) paragraphs[index] = (paragraphs[index] || 0) + ms;
     }
   }
   return target;
 }
 
+// Silent reading time and time with chapter audio, per paragraph and chapter version.
+// First-read time is the part of silent time before the paragraph was first marked probably read.
+// Furigana fields are the parts of silent and first-read time with Japanese readings shown.
+export const TIME_FIELDS = ['paragraphTime', 'paragraphAudioTime', 'paragraphFirstTime', 'paragraphFuriganaTime', 'paragraphFirstFuriganaTime'];
+const TIME_KINDS = {paragraphTime:'silent', paragraphAudioTime:'audio', paragraphFirstTime:'first', paragraphFuriganaTime:'shown', paragraphFirstFuriganaTime:'firstShown'};
+const zeroTimes = () => ({silent:0, audio:0, first:0, shown:0, firstShown:0});
+
 // Reading time for one story, derived from paragraph times across all its chapter versions:
-// {total, versions:{versionId:{total, paragraphs:{index:ms}}}}.
+// {silent, audio, first, shown, firstShown, versions:{versionId:{...same totals, paragraphs:{index:{...same}}}}}.
 export function storyReadingTime(signals, language, storyId) {
-  const result = {total:0, versions:{}}, prefix = `${storyId}/`;
-  for (const [mark, times] of Object.entries(signals.languages[language]?.paragraphTime || {})) {
-    if (!mark.startsWith(prefix)) continue;
-    const versionId = mark.slice(prefix.length), version = result.versions[versionId] = {total:0, paragraphs:{...times}};
-    for (const ms of Object.values(times)) version.total += ms;
-    result.total += version.total;
+  const result = {...zeroTimes(), versions:{}}, prefix = `${storyId}/`, lang = signals.languages[language] || {};
+  for (const field of TIME_FIELDS) {
+    const kind = TIME_KINDS[field];
+    for (const [mark, times] of Object.entries(lang[field] || {})) {
+      if (!mark.startsWith(prefix)) continue;
+      const version = result.versions[mark.slice(prefix.length)] ||= {...zeroTimes(), paragraphs:{}};
+      for (const [index, ms] of Object.entries(times)) {
+        (version.paragraphs[index] ||= zeroTimes())[kind] += ms;
+        version[kind] += ms; result[kind] += ms;
+      }
+    }
   }
   return result;
 }
@@ -163,7 +186,9 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
   return {
     // Records one consultation after the learner's action. `kind` is 'note' (glossary headword and its
     // meaning) or 'selection' (canonical selected text, without readings); both are keyed by text.
-    record({language, kind, word, meaning = '', action, sentence = '', where = ''}) {
+    // `where` is "storyId/versionId" and `paragraphIndex` the paragraph the lookup came from, when known; the
+    // pair is counted per action in paragraphLookups so lookups can be set against reading time.
+    record({language, kind, word, meaning = '', action, sentence = '', where = '', paragraphIndex}) {
       if (!LANGUAGE_ID.test(language || '') || !['note', 'selection'].includes(kind) || !/^[a-z][a-z0-9-]{0,31}$/.test(action || '')) return false;
       const text = lexicalText(kind === 'note' ? nfc(word).trim() : selectionText(word), language);
       if (!text) return false;
@@ -189,6 +214,10 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       if (!item.days.includes(date)) item.days.push(date);
       item.last = date; item.seenSinceLookup = 0;
       lookedUpIn.set(`${language}\u0000${key}`, {where, date});
+      if (where && Number.isInteger(paragraphIndex) && paragraphIndex >= 0) {
+        const counts = ((languageData(language).paragraphLookups ||= {})[where] ||= {})[paragraphIndex] ||= {};
+        counts[action] = (counts[action] || 0) + 1;
+      }
       if (context && item.contexts?.[0]?.sentence !== context) item.contexts = [{sentence:context, date}, ...(item.contexts || []).filter(old => old.sentence !== context)].slice(0, CONTEXTS_KEPT);
       dirty = true; save();
       return true;
@@ -218,15 +247,28 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       dirty = true; save();
       return true;
     },
-    // Adds reading time per paragraph ({paragraphIndex: wholeMs}) for one chapter version.
-    recordReadingTime({language, storyId, versionId, times}) {
-      if (!LANGUAGE_ID.test(language || '') || !storyId || !versionId || !times || typeof times !== 'object') return false;
-      const entries = Object.entries(times).filter(([index, ms]) => /^\d+$/.test(index) && Number.isSafeInteger(ms) && ms > 0);
-      if (!entries.length) return false;
-      const stored = (languageData(language).paragraphTime ||= {})[`${storyId}/${versionId}`] ||= {};
-      for (const [index, ms] of entries) stored[index] = (stored[index] || 0) + ms;
+    // Adds reading time per paragraph for one chapter version: `silent`, `audio`, `first` (the first-read part
+    // of silent), `shown` and `firstShown` (their parts with furigana shown) are {paragraphIndex: wholeMs}.
+    recordReadingTime({language, storyId, versionId, silent = {}, audio = {}, first = {}, shown = {}, firstShown = {}}) {
+      if (!LANGUAGE_ID.test(language || '') || !storyId || !versionId) return false;
+      let changed = false;
+      for (const [field, times] of [['paragraphTime', silent], ['paragraphAudioTime', audio], ['paragraphFirstTime', first], ['paragraphFuriganaTime', shown], ['paragraphFirstFuriganaTime', firstShown]]) {
+        if (!times || typeof times !== 'object') continue;
+        const entries = Object.entries(times).filter(([index, ms]) => /^\d+$/.test(index) && Number.isSafeInteger(ms) && ms > 0);
+        if (!entries.length) continue;
+        const stored = (languageData(language)[field] ||= {})[`${storyId}/${versionId}`] ||= {};
+        for (const [index, ms] of entries) stored[index] = (stored[index] || 0) + ms;
+        changed = true;
+      }
+      if (!changed) return false;
+      const started = languageData(language).readStarted ||= {}, mark = `${storyId}/${versionId}`;
+      started[mark] ||= today();
       dirty = true; save();
       return true;
+    },
+    // Paragraph indices of a chapter version already marked probably read on any day.
+    readParagraphs(language, storyId, versionId) {
+      return new Set(Object.keys(data.languages[language]?.readMarks?.[`${storyId}/${versionId}`] || {}).map(Number));
     },
     storyReadingTime(language, storyId) { return storyReadingTime(data, language, storyId); },
     ranked(language, limit) { return rankItems(data, language, today(), limit); },
