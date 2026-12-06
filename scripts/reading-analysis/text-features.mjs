@@ -2,13 +2,23 @@
 // text at analysis time, never stored, so a formula can change and be recomputed. Evidence and limits:
 // docs/research/reading-time-difficulty.md. No dependencies: words and sentences come from Intl.Segmenter.
 //
-// Adapted Flesch constants are recorded from secondary sources and are NOT verified against the original
-// publications (status 'unverified'); analyses should rely on wordsPerSentence and syllablesPerWord, which
-// the formulas only combine linearly.
+// Adapted Flesch formulas, checked on 2026-12-06 (docs/research/reading-time-difficulty.md#adapted-flesch-formulas).
+// None of the original publications was accessible, so every constant rests on secondary sources:
+//   'secondary': independent secondary sources agree on the constants.
+//   'disputed':  the widely used form departs from the original definition (Spanish, see below).
+// asl = words per sentence, asw = syllables per word. Analyses should rely on wordsPerSentence and
+// syllablesPerWord, which every formula only combines linearly.
 export const FLESCH = {
-  de: {name: 'Flesch-Amstad', status: 'unverified', score: (asl, asw) => 180 - asl - 58.5 * asw},
-  es: {name: 'Fernández-Huerta', status: 'unverified', score: (asl, asw) => 206.84 - 60 * asw - 1.02 * asl},
-  ru: {name: 'Oborneva', status: 'unverified', score: (asl, asw) => 206.835 - 1.3 * asl - 60.1 * asw}
+  // Amstad (1978, Zurich dissertation), via Sprachspiegel (2015) and German readability guides.
+  de: {name: 'Flesch-Amstad', status: 'secondary', score: (asl, asw) => 180 - asl - 58.5 * asw},
+  // Fernández Huerta (1959) defined L = 206.84 - 0.60 P - 1.02 F with P syllables and F *sentences* per 100
+  // words (Ríos Hernández 2009; Law 2011). The common per-word form used here reads F as words per sentence,
+  // which keeps longer sentences harder but is not the original; the original per word is
+  // 206.84 - 60 asw - 102 / asl, where longer sentences raise the score.
+  es: {name: 'Fernández-Huerta (common form)', status: 'disputed', score: (asl, asw) => 206.84 - 60 * asw - 1.02 * asl},
+  // Oborneva (2006), via Kupriyanov, Solnyshkina & Lekhnitskaya (2023), who note it was built on fiction
+  // and overrates the readability of other text types.
+  ru: {name: 'Oborneva', status: 'secondary', score: (asl, asw) => 206.835 - 1.3 * asl - 60.1 * asw}
 };
 
 const segmenter = (language, granularity) => new Intl.Segmenter(language, {granularity});

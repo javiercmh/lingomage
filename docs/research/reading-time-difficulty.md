@@ -63,10 +63,54 @@ Text length in words and characters, the chapter's level and its generation sett
 `scripts/reading-analysis/analyze.mjs` (development only, not packaged) joins `stories.json` with `learning-signals.json` and writes CSV, one row per paragraph, chapter version or language (`--unit`). Text features are computed from the saved text at that moment by `scripts/reading-analysis/text-features.mjs`, never stored, so a feature can change and be recomputed:
 
 - all languages: words, letters, sentences (`Intl.Segmenter`), words per sentence, letters per word;
-- German, Spanish, Russian: syllables per word (Russian exact; Spanish and German rule-based) and the language's adapted Flesch score (Amstad, Fernández-Huerta, Oborneva). Their constants are marked unverified until checked against the original publications; analyses should use words per sentence and syllables per word, which the formulas only combine linearly;
+- German, Spanish, Russian: syllables per word (Russian exact; Spanish and German rule-based) and the language's adapted Flesch score (see [Adapted Flesch formulas](#adapted-flesch-formulas)); analyses should use words per sentence and syllables per word, which the formulas only combine linearly;
 - Japanese: morae from the stored kana readings, morae per word, kanji share, characters per sentence, comma-to-period ratio and run lengths per script (after Tateisi et al. 1988).
 
-Rows also carry the level and framework, the first reading day, each time field, first-read words and characters per minute and lookups per action. Chapter and language rows pool first-read pace as a ratio of sums over paragraphs marked probably read. Word frequency is not computed yet: it needs a per-language frequency list whose licence allows the use.
+Rows also carry the level and framework, the first reading day, each time field, first-read words and characters per minute and lookups per action. Chapter and language rows pool first-read pace as a ratio of sums over paragraphs marked probably read. Word frequency is not computed yet; see [Word frequency lists](#word-frequency-lists).
+
+## Adapted Flesch formulas
+
+Checked on 2026-12-06. None of the three original publications was accessible (two are dissertations, one a 1959 journal issue), so each constant rests on secondary sources. The script records this as `status` on each formula.
+
+| Language | Formula used (ASL words per sentence, ASW syllables per word) | Sources seen | Status |
+|---|---|---|---|
+| German | Amstad (1978): 180 − ASL − 58.5 × ASW | Sprachspiegel (2015), citing Amstad's Zurich dissertation, with ASL and ASW defined as above; German readability guides agree | Secondary, consistent |
+| Spanish | Fernández Huerta, common form: 206.84 − 60 × ASW − 1.02 × ASL | `riosHernandez2009FernandezHuerta` and `law2011FernandezHuerta` both give the original as 206.84 − 0.60 P − 1.02 F, with P syllables and F **sentences** per 100 words | Disputed |
+| Russian | Oborneva (2006): 206.835 − 1.3 × ASL − 60.1 × ASW | `kupriyanovEtAl2023ParametricTaxonomy`, citing Oborneva's autoreferat; one popular review gives 206.836 as the constant | Secondary, consistent |
+
+The Spanish case matters. Taken as defined, the original per word is 206.84 − 60 × ASW − 102 / ASL, so longer sentences *raise* the score; Law argues the sentence term is inverted. The common form instead reads F as words per sentence. It equals the original only at 10 words per sentence and keeps longer sentences harder, but it is not what Fernández Huerta published. The script uses the common form and labels it as such. Szigriszt-Pazos (1993) and the INFLESZ scale (Barrio-Cantalejo et al. 2008) are the usual modern alternatives for Spanish and were not checked.
+
+The Russian formula was calibrated on fiction, and Kupriyanov et al. note that it overrates the readability of other text types. One 2024 source attributes a different formula for academic texts to Oborneva (206.836 − 1.52 × ASL − 65.14 × ASW). That was not confirmed and is not used.
+
+None of the three formulas was validated on graded learner texts or on L2 readers. In `meloFernandezIshimaru2025MultimodalDifficulty`, length and sentence length were held roughly constant on purpose, and word frequency plus predictability carried the objective difficulty. That paper is therefore evidence for frequency features, not for Flesch scores.
+
+## Word frequency lists
+
+Checked on 2026-12-06 for German, Spanish, Russian and Japanese, from each project's own licence text where it could be reached:
+
+| List | Licence | Fit |
+|---|---|---|
+| `wordfreq` 3.1.1 (Speer), data files | CC BY-SA 4.0 for the data, Apache 2.0 for the code. It includes SUBTLEX-DE by Brysbaert's permission, on condition that the SUBTLEX authors are credited | All four languages. Usable, including commercially, with attribution; a redistributed derived list stays CC BY-SA. Frozen since 2024, with data from before 2022 |
+| OpenSubtitles lists (Hermit Dave) | CC BY-SA 4.0 for the content | Subtitles only; usable on the same terms |
+| DeReWo (IDS Mannheim) | CC BY-NC per secondary sources; the IDS forbids commercial use and passing it on without its documentation | German only; allowed for non-commercial use, but not needed while `wordfreq` covers German |
+| SUBTLEX-DE, -UK, -US, direct | CC BY-NC-ND 3.0 | No derivatives, so no reduced lists; SUBTLEX-DE already reaches us through `wordfreq` |
+| Leipzig Corpora Collection | Word lists are described as CC BY, but the site terms say CC BY-NC for its data | Allowed either way for non-commercial use; a fallback if `wordfreq` falls short |
+| BCCWJ frequency list (NINJAL) | Terms not found | Not checked further |
+
+LingoMage is non-commercial (decision of 2026-12-06), so non-commercial licences are acceptable. `wordfreq` is the choice while it is good enough, because one source covers all four languages.
+
+`wordfreq`'s small lists hold every word above Zipf 3 (once per million words). The data is in buckets of 0.01 Zipf, so the Zipf value is 9 − (bucket index + 1) / 100.
+
+| Language | Words | gzip | JSON |
+|---|---|---|---|
+| German | 39,277 | 186 KB | 489 KB |
+| Spanish | 34,925 | 154 KB | 412 KB |
+| Russian | 61,193 | 349 KB | 1.2 MB |
+| Japanese | 30,215 | 141 KB | 352 KB |
+
+The large lists are 1.2 to 4.5 MB gzip each.
+
+A spot check with `Intl.Segmenter` matched every word in short German, Spanish and Russian sentences. Japanese is the catch: `wordfreq` split its Japanese text with MeCab and IPADIC, while `Intl.Segmenter` cuts verb forms into pieces (食べました → 食, べ, ま, した). Those pieces then match unrelated high-frequency entries. Japanese frequency would need lemma-level units or a kanji- and katakana-only measure, and that is a design question of its own.
 
 ## Open questions for analysis
 

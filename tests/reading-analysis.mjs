@@ -17,7 +17,9 @@ import {paragraphRows, chapterRows, languageRows, toCsv} from '../scripts/readin
   assert.equal(syllables('Haus', 'de'), 1, 'German diphthong counts once');
   assert.equal(syllables('Brötchen', 'de'), 2);
   assert.equal(syllables('Liebe', 'de'), 2);
-  for (const lang of ['de', 'es', 'ru']) assert.equal(FLESCH[lang].status, 'unverified', 'adapted Flesch constants stay marked until checked against originals');
+  assert.deepEqual(['de', 'es', 'ru'].map(lang => FLESCH[lang].status), ['secondary', 'disputed', 'secondary'], 'no original publication seen; Spanish common form departs from the original');
+  assert.equal(FLESCH.de.score(10, 1.5), 82.25, 'Amstad: 180 - ASL - 58.5 ASW');
+  assert.equal(Math.round(FLESCH.ru.score(10, 2) * 1000) / 1000, 73.635, 'Oborneva: 206.835 - 1.3 ASL - 60.1 ASW');
 }
 
 // --- Japanese: morae from readings, script runs --------------------------------------------------------
