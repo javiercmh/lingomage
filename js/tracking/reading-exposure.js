@@ -8,7 +8,9 @@
 //
 // Reading time per paragraph uses the same accrual conditions, but each sample's time is shared among the
 // visible paragraphs (read or not) in proportion to their visible words, so paragraph times add up to the
-// time spent on the chapter rather than counting several on-screen paragraphs at once. Whole milliseconds
+// time spent on the chapter rather than counting several on-screen paragraphs at once. It pauses while
+// `timePaused` is passed to sample() (a note, dialog, menu or the Continue form is open), which leaves
+// probable reading alone. Whole milliseconds
 // are handed to `onTime` on flush(), start() and stop(); the fractional rest waits for the next flush.
 export const READ_WPM = 400;
 export const MIN_DWELL_MS = 1500;
@@ -54,6 +56,12 @@ export function visibleFraction(box, viewport) {
   return shown <= 0 ? 0 : shown / Math.min(height, room);
 }
 
+// Wraps a speech object to report whether any utterance is in flight.
+export function trackSpeechActivity(speech) {
+  let count = 0;
+  return {speech:{...speech, speak: async options => { count++; try { return await speech.speak(options); } finally { count--; } }}, inFlight: () => count > 0};
+}
+
 export function createExposureTracker({clock = {monotonic: () => performance.now()}, onRead = () => {}, onTime = () => {}}) {
   let session = null, lastSample = 0, lastInteraction = -Infinity;
   // Hands whole milliseconds of reading time per paragraph to onTime and keeps the fractional rest.
@@ -70,7 +78,11 @@ export function createExposureTracker({clock = {monotonic: () => performance.now
   }
   return {
     // `paragraphs` come from paragraphRanges plus `words`; `measure(paragraph)` returns its visible fraction.
+    // Re-rendering the same chapter version (notes arriving, settings) keeps dwell, unsaved time and the idle clock.
     start({paragraphs, measure, context}) {
+      const same = session && session.context?.storyId === context?.storyId && session.context?.versionId === context?.versionId
+        && session.paragraphs.length === paragraphs.length;
+      if (same) { session = {...session, context, measure, paragraphs:paragraphs.map((item, i) => ({...session.paragraphs[i], ...item}))}; return; }
       flush();
       session = {context, measure, paragraphs:paragraphs.map(item => ({...item, dwell:0, time:0, done:false}))};
       lastSample = clock.monotonic(); lastInteraction = lastSample;
@@ -78,7 +90,7 @@ export function createExposureTracker({clock = {monotonic: () => performance.now
     stop() { flush(); session = null; },
     flush,
     interacted() { lastInteraction = clock.monotonic(); },
-    sample(pageVisible = true) {
+    sample(pageVisible = true, timePaused = false) {
       const now = clock.monotonic(), delta = now - lastSample;
       lastSample = now;
       if (!session || !pageVisible || delta <= 0 || delta > MAX_SAMPLE_GAP_MS || now - lastInteraction > IDLE_MS) return [];
@@ -91,6 +103,7 @@ export function createExposureTracker({clock = {monotonic: () => performance.now
         paragraph.dwell += delta;
         if (paragraph.dwell >= requiredDwellMs(paragraph.words)) { paragraph.done = true; read.push(paragraph); onRead(paragraph, session.context); }
       }
+      if (timePaused) return read;
       const total = shown.reduce((sum, item) => sum + item.weight, 0);
       for (const {paragraph, weight} of shown) paragraph.time += delta * weight / total;
       return read;

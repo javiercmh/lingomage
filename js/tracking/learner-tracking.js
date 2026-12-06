@@ -1,13 +1,20 @@
 // Learner tracking wiring: time tracking (usage, tracked speech), lookup history and reading exposure (PED-005).
 // All of it is optional data and never blocks reading. See docs/architecture/learner-tracking.md.
 // The code is the former app.js section, moved verbatim; app.js calls createLearnerTracking where it used to be.
-import { SAMPLE_MS, TIME_FLUSH_MS, createExposureTracker, paragraphRanges, visibleFraction, wordCount } from './reading-exposure.js';
+import { SAMPLE_MS, TIME_FLUSH_MS, createExposureTracker, trackSpeechActivity, paragraphRanges, visibleFraction, wordCount } from './reading-exposure.js';
 import { SIGNALS_PATH, USAGE_PATH } from '../core/workspace-storage.js';
 import { canonicalRange } from '../reader/reader-player.js';
 import { createSignalsTracker } from './consultation-signals.js';
 import { createUsageTracker } from './usage-tracker.js';
 import { findGlossaryMatches } from '../reader/reader-text.js';
 import { speech } from '../bridge.js';
+
+// Reading time pauses while something covers or replaces the story: a vocabulary note (or Define) popover,
+// another dialog over the reader, the story actions menu, the chapter or text-size panel, or the Continue form.
+export const COVERING_ELEMENTS = ['word-note-popover', 'reader-actions-menu', 'reader-navigation-panel', 'reader-preferences-panel', 'reader-edit-panel'];
+export function readerCovered($, document) {
+  return COVERING_ELEMENTS.some(id => !$(id).hidden) || Boolean(document.querySelector?.('dialog[open]:not(#reader-dialog)'));
+}
 
 export function createLearnerTracking({
   $, activeChapter, activeVersion, readerPanel, readerStory, renderLookupStatus, renderUsageStatus, runtime,
@@ -16,7 +23,8 @@ export function createLearnerTracking({
   // Time tracking is optional data: an unreadable usage file never blocks stories, settings or generation.
   const usage = createUsageTracker({persistence:{load:() => workspaceStorage.load(USAGE_PATH), save:value => workspaceStorage.save(USAGE_PATH, value)}, onStatus:status => renderUsageStatus(status)});
   // Chapter audio keeps the story it started with (runtime.playbackContext), even if the reader changes while Stop is pending.
-  const trackedSpeech = usage.trackSpeech(speech, () => runtime.playbackContext);
+  // Chapter audio in flight counts as activity for reading exposure (following along is not idle).
+  const {speech:trackedSpeech, inFlight:chapterAudioPlaying} = trackSpeechActivity(usage.trackSpeech(speech, () => runtime.playbackContext));
   // Lookup history and reading exposure (PED-005) are optional data like usage: recording never blocks reading.
   const signals = createSignalsTracker({persistence:{load:() => workspaceStorage.load(SIGNALS_PATH), save:value => workspaceStorage.save(SIGNALS_PATH, value)}, onStatus:status => renderLookupStatus(status)});
   function recordLookup(entry) { try { signals.record(entry); } catch (error) { console.error('Could not record lookup', error); } }
@@ -56,7 +64,7 @@ export function createLearnerTracking({
     }});
     if (!exposureTimer) {
       exposureTimer = setInterval(() => {
-        try { if ($('reader-dialog').open) exposure.sample(document.visibilityState === 'visible'); } catch (error) { console.error('Could not measure reading', error); }
+        try { if ($('reader-dialog').open) { if (chapterAudioPlaying()) exposure.interacted(); exposure.sample(document.visibilityState === 'visible', readerCovered($, document)); } } catch (error) { console.error('Could not measure reading', error); }
         if (++exposureTicks % (TIME_FLUSH_MS / SAMPLE_MS) === 0) flushReadingTime();
       }, SAMPLE_MS);
       if (typeof exposureTimer === 'object') exposureTimer?.unref?.();

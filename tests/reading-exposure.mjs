@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createExposureTracker, paragraphRanges, wordCount, requiredDwellMs, visibleFraction, IDLE_MS, MIN_DWELL_MS, SAMPLE_MS, MAX_SAMPLE_GAP_MS} from '../js/tracking/reading-exposure.js';
+import {createExposureTracker, paragraphRanges, wordCount, requiredDwellMs, visibleFraction, trackSpeechActivity, IDLE_MS, MIN_DWELL_MS, SAMPLE_MS, MAX_SAMPLE_GAP_MS} from '../js/tracking/reading-exposure.js';
 import {bridge, loadFactory, deps, stubDom} from './support/factory-harness.mjs';
 
 // --- Paragraphs and word counts -------------------------------------------------------------------------
@@ -81,11 +81,12 @@ function harness(paragraphs, visible = () => 1) {
   for (let i = 0; i < 4; i++) { clock.mono += SAMPLE_MS; tracker.sample(); }
   assert.deepEqual(tracker.flush(), {0: 3000, 1: 1000}, 'each second is shared by visible words, so times add up to time on screen');
   assert.equal(tracker.flush(), null, 'nothing new, nothing flushed');
-  // A read paragraph still collects time; hidden pages, idle time and long gaps add none.
+  // A read paragraph still collects time; hidden pages, an open vocabulary note, idle time and long gaps add none.
   clock.mono += 10 * SAMPLE_MS; tracker.sample();
   shown = [2];
   clock.mono += SAMPLE_MS; tracker.sample();
   clock.mono += SAMPLE_MS; tracker.sample(false);
+  clock.mono += SAMPLE_MS; tracker.sample(true, true);
   clock.mono += MAX_SAMPLE_GAP_MS + 1; tracker.sample();
   // Partially visible paragraphs weigh by their visible share.
   shown = [0, 1];
@@ -94,6 +95,64 @@ function harness(paragraphs, visible = () => 1) {
   for (let i = 0; i < 3; i++) { clock.mono += SAMPLE_MS; tracker.sample(); }
   tracker.stop();
   assert.deepEqual(flushed.at(-1), [{0: 2000, 1: 1000}, 'v2'], 'stop flushes');
+}
+{
+  // An open note pauses reading time but not probable reading.
+  const clock = {mono: 1000, monotonic() { return this.mono; }};
+  const reads = [], flushed = [];
+  const tracker = createExposureTracker({clock, onRead: p => reads.push(p.index), onTime: times => flushed.push(times)});
+  tracker.start({paragraphs: [{index: 0, words: 20}], measure: () => 1, context: {}});
+  for (let i = 0; i < 3; i++) { clock.mono += SAMPLE_MS; tracker.sample(true, true); }
+  assert.deepEqual(reads, [0], 'dwell still counts while a note is open');
+  assert.equal(tracker.flush(), null, 'no reading time while a note is open');
+  clock.mono += SAMPLE_MS; tracker.sample(true, false);
+  assert.deepEqual(tracker.flush(), {0: 1000}, 'reading time resumes when the note closes');
+}
+{
+  // Re-rendering the same version keeps progress and the idle clock; another version starts afresh.
+  const clock = {mono: 1000, monotonic() { return this.mono; }};
+  const reads = [], flushed = [];
+  const tracker = createExposureTracker({clock, onRead: p => reads.push(p.index), onTime: times => flushed.push(times)});
+  const begin = versionId => tracker.start({paragraphs: [{index: 0, words: 20}], measure: () => 1, context: {storyId: 's1', versionId}});
+  begin('v1');
+  clock.mono += SAMPLE_MS; tracker.sample(); clock.mono += SAMPLE_MS; tracker.sample();
+  begin('v1');
+  assert.deepEqual(flushed, [], 'a re-render does not flush');
+  clock.mono += SAMPLE_MS; tracker.sample();
+  assert.deepEqual(reads, [0], 'dwell survives a re-render of the same version');
+  clock.mono += IDLE_MS; tracker.sample(); begin('v1'); clock.mono += SAMPLE_MS; tracker.sample();
+  assert.equal(tracker.flush()[0], 3000, 'a re-render is not an interaction');
+  clock.mono += SAMPLE_MS; begin('v2'); tracker.interacted();
+  clock.mono += SAMPLE_MS; tracker.sample(); clock.mono += SAMPLE_MS; tracker.sample();
+  assert.deepEqual(reads, [0], 'another version starts its own dwell');
+}
+
+// --- Chapter audio activity and covered reader -----------------------------------------------------------
+{
+  let finish;
+  const tracked = trackSpeechActivity({stop() {}, speak: () => new Promise(resolve => { finish = resolve; })});
+  assert.equal(tracked.inFlight(), false);
+  const spoken = tracked.speech.speak({text: 'Hallo'});
+  assert.equal(tracked.inFlight(), true, 'an utterance in flight is activity');
+  finish({status: 'completed'}); await spoken;
+  assert.equal(tracked.inFlight(), false);
+  const failing = trackSpeechActivity({speak: async () => { throw new Error('no voice'); }});
+  await assert.rejects(failing.speech.speak({}));
+  assert.equal(failing.inFlight(), false, 'a failed utterance ends activity');
+
+  const {readerCovered, COVERING_ELEMENTS} = await import('../js/tracking/learner-tracking.js');
+  const dom = stubDom();
+  for (const id of COVERING_ELEMENTS) dom.$(id).hidden = true;
+  let modal = null;
+  const doc = {querySelector: selector => selector === 'dialog[open]:not(#reader-dialog)' ? modal : null};
+  assert.equal(readerCovered(dom.$, doc), false, 'nothing over the story');
+  for (const id of COVERING_ELEMENTS) {
+    dom.$(id).hidden = false;
+    assert.equal(readerCovered(dom.$, doc), true, `${id} pauses reading time`);
+    dom.$(id).hidden = true;
+  }
+  modal = {};
+  assert.equal(readerCovered(dom.$, doc), true, 'a dialog over the reader pauses reading time');
 }
 
 // --- App wiring: lookups recorded after user actions; exposure follows the rendered chapter -----------------
