@@ -1,25 +1,11 @@
-// Text features for reading-time analysis (development only; not packaged). Computed from saved chapter
-// text at analysis time, never stored, so a formula can change and be recomputed. Evidence and limits:
-// docs/research/reading-time-difficulty.md. No dependencies: words and sentences come from Intl.Segmenter.
+// Text features for reading-time analysis. Pure and dependency-free, so the app can compute them on the
+// device and scripts/reading-analysis can compute them on a computer from the same code. Computed from
+// saved chapter text at analysis time and never stored, so a feature can change and be recomputed.
+// Evidence and limits: docs/research/reading-time-difficulty.md.
 //
-// Adapted Flesch formulas, checked on 2026-12-06 (docs/research/reading-time-difficulty.md#adapted-flesch-formulas).
-// None of the original publications was accessible, so every constant rests on secondary sources:
-//   'secondary': independent secondary sources agree on the constants.
-//   'disputed':  the widely used form departs from the original definition (Spanish, see below).
-// asl = words per sentence, asw = syllables per word. Analyses should rely on wordsPerSentence and
-// syllablesPerWord, which every formula only combines linearly.
-export const FLESCH = {
-  // Amstad (1978, Zurich dissertation), via Sprachspiegel (2015) and German readability guides.
-  de: {name: 'Flesch-Amstad', status: 'secondary', score: (asl, asw) => 180 - asl - 58.5 * asw},
-  // Fernández Huerta (1959) defined L = 206.84 - 0.60 P - 1.02 F with P syllables and F *sentences* per 100
-  // words (Ríos Hernández 2009; Law 2011). The common per-word form used here reads F as words per sentence,
-  // which keeps longer sentences harder but is not the original; the original per word is
-  // 206.84 - 60 asw - 102 / asl, where longer sentences raise the score.
-  es: {name: 'Fernández-Huerta (common form)', status: 'disputed', score: (asl, asw) => 206.84 - 60 * asw - 1.02 * asl},
-  // Oborneva (2006), via Kupriyanov, Solnyshkina & Lekhnitskaya (2023), who note it was built on fiction
-  // and overrates the readability of other text types.
-  ru: {name: 'Oborneva', status: 'secondary', score: (asl, asw) => 206.835 - 1.3 * asl - 60.1 * asw}
-};
+// No composite readability score (Flesch and its adaptations): those fix weights for words per sentence
+// and syllables per word that were fitted on other readers. An analysis fits its own weights on the parts.
+import {frequencyTokens, frequencyMeasures} from './word-frequency.js';
 
 const segmenter = (language, granularity) => new Intl.Segmenter(language, {granularity});
 export function words(text, language) {
@@ -34,6 +20,7 @@ const letters = word => (word.match(/[\p{L}\p{N}]/gu) || []).length;
 // unaccented i/u next to another vowel joins it; two strong vowels split), silent u in que/qui/gue/gui, and
 // final y after a vowel. German: runs of vowel letters (diphthongs and long vowels count once; hiatus such
 // as "Theater" is undercounted).
+const SYLLABLES = new Set(['de', 'es', 'ru']);
 const RU_VOWELS = /[аеёиоуыэюя]/giu;
 const ES_STRONG = new Set([...'aeoáéóíú']), ES_VOWEL = new Set([...'aeiouáéíóúü']);
 export function syllables(word, language) {
@@ -101,13 +88,18 @@ export function segmentsIn(segments, start, end) {
 
 const round = (value, places = 3) => Number.isFinite(value) ? Math.round(value * 10 ** places) / 10 ** places : null;
 
-// Features of one text span. `segments` (Japanese only) are its {text, reading} annotations.
-export function textFeatures(text, language, {segments = null} = {}) {
-  const lang = String(language || '').slice(0, 2), list = words(text, language), sentences = sentenceCount(text, language);
+// Features of one text span. `segments` (Japanese only) are its {text, reading} annotations; `frequency`
+// is the language's parsed list (word-frequency.js). With a list, Japanese words are the list's own units
+// (segmentJapanese), so words, words per sentence and morae per word use the same units as frequency.
+export function textFeatures(text, language, {segments = null, frequency = null} = {}) {
+  const lang = String(language || '').slice(0, 2), sentences = sentenceCount(text, language);
+  const tokens = frequency ? frequencyTokens(text, lang, frequency) : null;
+  const list = lang === 'ja' && tokens ? tokens.map(token => token.text) : words(text, language);
   const characters = list.reduce((sum, word) => sum + letters(word), 0);
   const features = {
     words: list.length, characters, sentences,
-    wordsPerSentence: round(list.length / sentences), charactersPerWord: round(characters / list.length)
+    wordsPerSentence: round(list.length / sentences), charactersPerWord: round(characters / list.length),
+    ...(tokens ? frequencyMeasures(tokens) : {})
   };
   if (lang === 'ja') {
     const glyphs = [...String(text || '')].filter(c => scriptOf(c)).length;
@@ -123,13 +115,9 @@ export function textFeatures(text, language, {segments = null} = {}) {
     });
     return features;
   }
-  if (FLESCH[lang]) {
+  if (SYLLABLES.has(lang)) {
     const total = list.reduce((sum, word) => sum + syllables(word, lang), 0);
-    const asl = list.length / sentences, asw = total / list.length;
-    Object.assign(features, {
-      syllables: total, syllablesPerWord: round(asw),
-      flesch: {name: FLESCH[lang].name, status: FLESCH[lang].status, score: round(FLESCH[lang].score(asl, asw), 1)}
-    });
+    Object.assign(features, {syllables: total, syllablesPerWord: round(total / list.length)});
   }
   return features;
 }

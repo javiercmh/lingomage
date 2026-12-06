@@ -84,7 +84,9 @@
     "data/learning-signals.json",
     "js/screens/story-share.js",
     "js/core/light-model.js",
-    "LICENSE"
+    "LICENSE",
+    "js/analysis/text-features.js",
+    "js/analysis/word-frequency.js"
   ],
   "app2Update": {
     "appId": "com.wynh.lingomage",
@@ -165,7 +167,9 @@
       "js/tracking/reading-exposure.js",
       "js/screens/story-share.js",
       "js/core/light-model.js",
-      "LICENSE"
+      "LICENSE",
+      "js/analysis/text-features.js",
+      "js/analysis/word-frequency.js"
     ],
     "seedFiles": [
       "data/stories.json",

@@ -13,6 +13,7 @@ Every JSON file the app reads or writes, what it holds, and how unreadable or fa
 | `data/learning-signals.json` | user, optional | Lookup history, probable reading, reading time and lookups per paragraph, seed `{"version":1,"languages":{}}` |
 | `data/learning-profiles.json` | managed | Level definitions, generation guides, scopes |
 | `data/language-safeguards.json` | managed | Safeguard register |
+| `data/word-frequency/<language>.txt` | repository only, not packaged | `wordfreq` small lists (CC BY-SA 4.0), one 0.01-Zipf bucket per line; read by `js/analysis/word-frequency.js` for reading analysis |
 
 User files are seeded only when absent, preserved by updates and never packaged with local content. Saved records stay readable across versions; no general migration exists (one temporary glossary-alias migration, `term`/`text` → `word`, lives in `js/core/workspace-storage.js` until the next major release).
 

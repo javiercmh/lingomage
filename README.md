@@ -50,8 +50,8 @@ To turn saved stories and reading data into CSV for analysis (development only; 
 node scripts/reading-analysis/analyze.mjs --data .dev-data/data --unit chapter --out chapters.csv
 ```
 
-`--unit` is `paragraph`, `chapter` or `language`; see [reading time and difficulty](docs/research/reading-time-difficulty.md#analysis-script).
+`--unit` is `paragraph`, `chapter` or `language`. Word frequency comes from `data/word-frequency/` (`wordfreq` data, CC BY-SA 4.0; regenerate with `scripts/word-frequency/build.py`). See [reading time and difficulty](docs/research/reading-time-difficulty.md#analysis-script).
 
-Code lives in `js/`: `app.js` starts and wires the app, `bridge.js` talks to App², and the modules are grouped in `core/`, `generation/`, `reader/`, `screens/` and `tracking/` ([architecture overview](docs/architecture/overview.md#modules)).
+Code lives in `js/`: `app.js` starts and wires the app, `bridge.js` talks to App², and the modules are grouped in `analysis/`, `core/`, `generation/`, `reader/`, `screens/` and `tracking/` ([architecture overview](docs/architecture/overview.md#modules)).
 
 Contributors and coding agents start with [AGENTS.md](AGENTS.md). See also the [pedagogical decisions](docs/pedagogy/README.md).

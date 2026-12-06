@@ -1,14 +1,18 @@
 // Joins saved stories with learning signals into CSV rows for reading-time analysis (development only).
 //   node scripts/reading-analysis/analyze.mjs --data <dir with stories.json and learning-signals.json>
-//        [--unit paragraph|chapter|language] [--all] [--out file.csv]
+//        [--unit paragraph|chapter|language] [--all] [--out file.csv] [--frequency <dir>]
 // Rows cover chapter versions with any reading time or lookups (--all: every version). Learner data stays
 // local: the script only reads the given directory and writes CSV to stdout or --out. Text features are
-// computed here from the saved text (text-features.mjs), never stored. See docs/research/reading-time-difficulty.md.
+// computed here from the saved text with the app's own js/analysis modules, never stored. Word frequency uses
+// data/word-frequency/<language>.txt (or --frequency <dir>) when present. See docs/research/reading-time-difficulty.md.
 import fs from 'node:fs';
 import path from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {paragraphRanges} from '../../js/tracking/reading-exposure.js';
-import {textFeatures, segmentsIn} from './text-features.mjs';
+import {textFeatures, segmentsIn} from '../../js/analysis/text-features.js';
+import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
+
+const DEFAULT_FREQUENCY = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../data/word-frequency');
 
 const TIME = {silentMs: 'paragraphTime', audioMs: 'paragraphAudioTime', firstMs: 'paragraphFirstTime', furiganaMs: 'paragraphFuriganaTime', firstFuriganaMs: 'paragraphFirstFuriganaTime'};
 const ACTIONS = ['note', 'listen', 'explain', 'detail', 'examples', 'translate'];
@@ -16,7 +20,8 @@ const ACTIONS = ['note', 'listen', 'explain', 'detail', 'examples', 'translate']
 const flatFeatures = features => ({
   words: features.words, characters: features.characters, sentences: features.sentences,
   wordsPerSentence: features.wordsPerSentence, charactersPerWord: features.charactersPerWord,
-  syllablesPerWord: features.syllablesPerWord ?? '', fleschName: features.flesch?.name ?? '', fleschScore: features.flesch?.score ?? '',
+  syllablesPerWord: features.syllablesPerWord ?? '',
+  frequencyTokens: features.frequencyTokens ?? '', meanZipf: features.meanZipf ?? '', windowZipf: features.windowZipf ?? '', rareShare: features.rareShare ?? '', unlistedShare: features.unlistedShare ?? '',
   morae: features.morae ?? '', moraePerWord: features.moraePerWord ?? '', kanjiShare: features.kanjiShare ?? '',
   charactersPerSentence: features.charactersPerSentence ?? '', commaPeriodRatio: features.commaPeriodRatio ?? '',
   kanjiRunMean: features.scripts?.kanji.meanLength ?? '', hiraganaRunMean: features.scripts?.hiragana.meanLength ?? '', katakanaRunMean: features.scripts?.katakana.meanLength ?? ''
@@ -24,7 +29,8 @@ const flatFeatures = features => ({
 const perMinute = (amount, ms) => ms > 0 ? Math.round(amount / (ms / 60000) * 10) / 10 : '';
 
 // One row per paragraph of each chapter version that has reading data.
-export function paragraphRows(stories, signals, {all = false} = {}) {
+// `frequency` maps a language code to its parsed list; languages without one get empty frequency columns.
+export function paragraphRows(stories, signals, {all = false, frequency = {}} = {}) {
   const rows = [];
   for (const story of stories) {
     const lang = signals.languages?.[story.language] || {};
@@ -35,7 +41,7 @@ export function paragraphRows(stories, signals, {all = false} = {}) {
         if (!has && !all) continue;
         for (const range of paragraphRanges(version.story || '')) {
           const segments = version.storySegments ? segmentsIn(version.storySegments, range.start, range.end) : null;
-          const features = textFeatures(range.text, story.language, {segments});
+          const features = textFeatures(range.text, story.language, {segments, frequency: frequency[story.language] || null});
           const times = Object.fromEntries(Object.entries(TIME).map(([column, field]) => [column, lang[field]?.[mark]?.[range.index] || 0]));
           const lookups = lang.paragraphLookups?.[mark]?.[range.index] || {};
           const lookupTotal = Object.values(lookups).reduce((sum, n) => sum + n, 0);
@@ -58,7 +64,7 @@ export function paragraphRows(stories, signals, {all = false} = {}) {
 
 const sum = (rows, key) => rows.reduce((total, row) => total + (Number(row[key]) || 0), 0);
 // Chapter-version rows: text features recomputed on the whole chapter, times and lookups summed.
-export function chapterRows(stories, signals, options) {
+export function chapterRows(stories, signals, options = {}) {
   const byVersion = new Map();
   for (const row of paragraphRows(stories, signals, options)) {
     const key = `${row.storyId}/${row.versionId}`;
@@ -70,7 +76,7 @@ export function chapterRows(stories, signals, options) {
     const first = paragraphs[0];
     const story = stories.find(item => item.id === first.storyId);
     const version = story.chapters[first.chapterIndex].versions.find(item => item.id === first.versionId);
-    const features = textFeatures(version.story, story.language, {segments: version.storySegments || null});
+    const features = textFeatures(version.story, story.language, {segments: version.storySegments || null, frequency: options.frequency?.[story.language] || null});
     const times = Object.fromEntries(Object.keys(TIME).map(column => [column, sum(paragraphs, column)]));
     const read = paragraphs.filter(row => row.probablyRead);
     const lookups = sum(paragraphs, 'lookups');
@@ -114,12 +120,24 @@ export function toCsv(rows) {
   return [columns.join(','), ...rows.map(row => columns.map(column => cell(row[column])).join(','))].join('\n') + '\n';
 }
 
+// Keyed by the story's language code; a regional code (es-CL) uses its base language's list (es).
+export function loadFrequency(dir, languages) {
+  const lists = {};
+  for (const language of languages) {
+    const file = path.join(dir, `${language.slice(0, 2)}.txt`);
+    if (fs.existsSync(file)) lists[language] = parseFrequencyList(fs.readFileSync(file, 'utf8'), language.slice(0, 2));
+  }
+  return lists;
+}
+
 function main(argv) {
   const option = name => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
-  const dir = option('--data'), unit = option('--unit') || 'paragraph', out = option('--out');
-  if (!dir || !['paragraph', 'chapter', 'language'].includes(unit)) throw new Error('Usage: --data <dir> [--unit paragraph|chapter|language] [--all] [--out file.csv]');
+  const dir = option('--data'), unit = option('--unit') || 'paragraph', out = option('--out'), frequencyDir = option('--frequency') || DEFAULT_FREQUENCY;
+  if (!dir || !['paragraph', 'chapter', 'language'].includes(unit)) throw new Error('Usage: --data <dir> [--unit paragraph|chapter|language] [--all] [--out file.csv] [--frequency <dir>]');
   const read = name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
-  const stories = read('stories.json'), signals = read('learning-signals.json'), options = {all: argv.includes('--all')};
+  const stories = read('stories.json'), signals = read('learning-signals.json');
+  const frequency = loadFrequency(frequencyDir, new Set(stories.map(story => story.language)));
+  const options = {all: argv.includes('--all'), frequency};
   const rows = {paragraph: paragraphRows, chapter: chapterRows, language: languageRows}[unit](stories, signals, options);
   const csv = toCsv(rows);
   if (out) fs.writeFileSync(out, csv); else process.stdout.write(csv);

@@ -60,17 +60,17 @@ Text length in words and characters, the chapter's level and its generation sett
 
 ## Analysis script
 
-`scripts/reading-analysis/analyze.mjs` (development only, not packaged) joins `stories.json` with `learning-signals.json` and writes CSV, one row per paragraph, chapter version or language (`--unit`). Text features are computed from the saved text at that moment by `scripts/reading-analysis/text-features.mjs`, never stored, so a feature can change and be recomputed:
+`scripts/reading-analysis/analyze.mjs` (development only, not packaged) joins `stories.json` with `learning-signals.json` and writes CSV, one row per paragraph, chapter version or language (`--unit`). Text features are computed from the saved text at that moment by the app's own modules, `js/analysis/text-features.js` and `js/analysis/word-frequency.js`, so the app could compute the same measures on the device. They are never stored, so a feature can change and be recomputed:
 
-- all languages: words, letters, sentences (`Intl.Segmenter`), words per sentence, letters per word;
-- German, Spanish, Russian: syllables per word (Russian exact; Spanish and German rule-based) and the language's adapted Flesch score (see [Adapted Flesch formulas](#adapted-flesch-formulas)); analyses should use words per sentence and syllables per word, which the formulas only combine linearly;
-- Japanese: morae from the stored kana readings, morae per word, kanji share, characters per sentence, comma-to-period ratio and run lengths per script (after Tateisi et al. 1988).
+- all languages: words, letters, sentences (`Intl.Segmenter`), words per sentence, letters per word, and word frequency: tokens scored, mean Zipf, `windowZipf` (see [Which measures follow the level](#which-measures-follow-the-level)), share of tokens below Zipf 4 and share not in the list (see [Word frequency lists](#word-frequency-lists));
+- German, Spanish, Russian: syllables per word (Russian exact; Spanish and German rule-based). No adapted Flesch score is computed (see [Adapted Flesch formulas](#adapted-flesch-formulas));
+- Japanese: words in the frequency list's own units (see [Japanese words](#japanese-words)), morae from the stored kana readings, morae per word, kanji share, characters per sentence, comma-to-period ratio and run lengths per script (after Tateisi et al. 1988).
 
-Rows also carry the level and framework, the first reading day, each time field, first-read words and characters per minute and lookups per action. Chapter and language rows pool first-read pace as a ratio of sums over paragraphs marked probably read. Word frequency is not computed yet; see [Word frequency lists](#word-frequency-lists).
+Rows also carry the level and framework, the first reading day, each time field, first-read words and characters per minute and lookups per action. Chapter and language rows pool first-read pace as a ratio of sums over paragraphs marked probably read. Word frequency uses `data/word-frequency/<language>.txt`, or `--frequency <dir>`; a regional code such as `es-CL` uses its base language's list, and a language without a list gets empty frequency columns. `windowZipf` is empty for texts under 80 words, so use it on chapters rather than paragraphs.
 
 ## Adapted Flesch formulas
 
-Checked on 2026-12-06. None of the three original publications was accessible (two are dissertations, one a 1959 journal issue), so each constant rests on secondary sources. The script records this as `status` on each formula.
+Checked on 2026-12-06, then dropped from the analysis the same day. Each score only weights words per sentence and syllables per word with constants fitted on other readers, so an analysis fits its own weights on those two parts, next to word frequency. The check is kept for reference. None of the three original publications was accessible (two are dissertations, one a 1959 journal issue), so each constant rests on secondary sources.
 
 | Language | Formula used (ASL words per sentence, ASW syllables per word) | Sources seen | Status |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Checked on 2026-12-06. None of the three original publications was accessible (t
 | Spanish | Fernández Huerta, common form: 206.84 − 60 × ASW − 1.02 × ASL | `riosHernandez2009FernandezHuerta` and `law2011FernandezHuerta` both give the original as 206.84 − 0.60 P − 1.02 F, with P syllables and F **sentences** per 100 words | Disputed |
 | Russian | Oborneva (2006): 206.835 − 1.3 × ASL − 60.1 × ASW | `kupriyanovEtAl2023ParametricTaxonomy`, citing Oborneva's autoreferat; one popular review gives 206.836 as the constant | Secondary, consistent |
 
-The Spanish case matters. Taken as defined, the original per word is 206.84 − 60 × ASW − 102 / ASL, so longer sentences *raise* the score; Law argues the sentence term is inverted. The common form instead reads F as words per sentence. It equals the original only at 10 words per sentence and keeps longer sentences harder, but it is not what Fernández Huerta published. The script uses the common form and labels it as such. Szigriszt-Pazos (1993) and the INFLESZ scale (Barrio-Cantalejo et al. 2008) are the usual modern alternatives for Spanish and were not checked.
+The Spanish case matters. Taken as defined, the original per word is 206.84 − 60 × ASW − 102 / ASL, so longer sentences *raise* the score; Law argues the sentence term is inverted. The common form instead reads F as words per sentence. It equals the original only at 10 words per sentence and keeps longer sentences harder, but it is not what Fernández Huerta published. Szigriszt-Pazos (1993) and the INFLESZ scale (Barrio-Cantalejo et al. 2008) are the usual modern alternatives for Spanish and were not checked.
 
 The Russian formula was calibrated on fiction, and Kupriyanov et al. note that it overrates the readability of other text types. One 2024 source attributes a different formula for academic texts to Oborneva (206.836 − 1.52 × ASL − 65.14 × ASW). That was not confirmed and is not used.
 
@@ -99,7 +99,7 @@ Checked on 2026-12-06 for German, Spanish, Russian and Japanese, from each proje
 
 LingoMage is non-commercial (decision of 2026-12-06), so non-commercial licences are acceptable. `wordfreq` is the choice while it is good enough, because one source covers all four languages.
 
-`wordfreq`'s small lists hold every word above Zipf 3 (once per million words). The data is in buckets of 0.01 Zipf, so the Zipf value is 9 − (bucket index + 1) / 100.
+`wordfreq`'s small lists hold every word above Zipf 3 (once per million words). The data is in buckets of 0.01 Zipf; bucket i (counted from 0) is −i centibels, so the Zipf value is 9 − i / 100 (`wordfreq`'s `cB_to_zipf`). `scripts/word-frequency/build.py` writes each list to `data/word-frequency/<language>.txt`, one bucket per line. These files are committed but not packaged: they ship only once an in-app feature uses them.
 
 | Language | Words | gzip | JSON |
 |---|---|---|---|
@@ -110,7 +110,29 @@ LingoMage is non-commercial (decision of 2026-12-06), so non-commercial licences
 
 The large lists are 1.2 to 4.5 MB gzip each.
 
-A spot check with `Intl.Segmenter` matched every word in short German, Spanish and Russian sentences. Japanese is the catch: `wordfreq` split its Japanese text with MeCab and IPADIC, while `Intl.Segmenter` cuts verb forms into pieces (食べました → 食, べ, ま, した). Those pieces then match unrelated high-frequency entries. Japanese frequency would need lemma-level units or a kanji- and katakana-only measure, and that is a design question of its own.
+A spot check with `Intl.Segmenter` matched every word in short German, Spanish and Russian sentences. Japanese is the catch: `wordfreq` split its Japanese text with MeCab and IPADIC, while `Intl.Segmenter` cuts verb forms into pieces (食べました → 食, べ, ま, した). Those pieces then match unrelated high-frequency entries.
+
+## Japanese words
+
+Words are taken from the frequency list itself (`speer2022Wordfreq`): `segmentJapanese` picks the most probable split, where each listed word costs its −log frequency (9 − Zipf). That yields the list's own MeCab/IPADIC-style units with no dictionary or library: 食べました → 食べ まし た, 勉強していた → 勉強 し て い た. Text the list does not cover becomes one token per run of kana, katakana or Latin letters (so an unlisted name such as ハナコ stays one word), or one token per kanji, and counts as unlisted. When a list is available, Japanese `words`, words per sentence and morae per word use these units, so they are comparable with the frequency measures. They are still not comparable with German, Spanish or Russian word counts: short units make Japanese "words" short. Compare Japanese with itself, or across languages in characters and morae.
+
+Limits: the split is a unigram model, so it ignores context; on the six Japanese stories of the frozen corpus it finds 99% of MeCab/IPADIC's word boundaries and 98% of its own boundaries match, but the hiragana cost was set on those stories; single kanji fall back to listed entries, so `unlistedShare` is close to 0 in Japanese and says little; and the small list stops at Zipf 3, so rarer words are unlisted rather than ranked.
+
+## Which measures follow the level
+
+Checked on 2026-12-06 with 93 generated stories (German, Spanish, Russian A1/B1/C1; Japanese N5/N3/N1; two topics) from the [generation tests](../evaluation/generation-tests/method.md#evidence-and-archived-raw-runs), whose raw runs are in Git history. For every pair of stories from the same run and language at different levels: did the measure rate the higher level as harder? Chance is half. The new measure was chosen on 24 of the stories, so the other 69 are the fairer test.
+
+| Measure | All 93 | Other 69 |
+|---|---|---|
+| `windowZipf` | 134 of 139 | 87 of 91 |
+| Syllables per word (not Japanese) | 97 of 103 | 61 of 67 |
+| Words per sentence | 128 of 139 | 81 of 91 |
+| `rareShare` | 102 of 139 | 66 of 91 |
+| `meanZipf` | 97 of 139 | 64 of 91 |
+
+`windowZipf` is the mean Zipf of the different words in each 80-word stretch, averaged over all stretches; lower is harder. `meanZipf` and `rareShare` count every repetition, so an easy story that repeats a few topic words or names looks rare. (One story of 77 words was scored as a single stretch here; the code leaves it empty.)
+
+Limits: levels are what the model was asked for, not confirmed by readers; only two topics; pairs share stories, so the counts are not independent; forms are ranked separately, so inflected forms of easy words look rare, most of all in Russian. None of this shows how hard a text feels to a reader.
 
 ## Open questions for analysis
 

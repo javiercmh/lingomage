@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
-import {textFeatures, syllables, morae, spokenText, scriptRuns, segmentsIn, FLESCH} from '../scripts/reading-analysis/text-features.mjs';
-import {paragraphRows, chapterRows, languageRows, toCsv} from '../scripts/reading-analysis/analyze.mjs';
+import fs from 'node:fs';
+import {textFeatures, syllables, morae, spokenText, scriptRuns, segmentsIn} from '../js/analysis/text-features.js';
+import {parseFrequencyList, normalizeWord, segmentJapanese, frequencyTokens, frequencyMeasures, windowZipf, WINDOW_TOKENS, ZIPF_FLOOR} from '../js/analysis/word-frequency.js';
+import {paragraphRows, chapterRows, languageRows, toCsv, loadFrequency} from '../scripts/reading-analysis/analyze.mjs';
 
 // --- Syllables -------------------------------------------------------------------------------------------
 {
@@ -17,9 +19,6 @@ import {paragraphRows, chapterRows, languageRows, toCsv} from '../scripts/readin
   assert.equal(syllables('Haus', 'de'), 1, 'German diphthong counts once');
   assert.equal(syllables('Brötchen', 'de'), 2);
   assert.equal(syllables('Liebe', 'de'), 2);
-  assert.deepEqual(['de', 'es', 'ru'].map(lang => FLESCH[lang].status), ['secondary', 'disputed', 'secondary'], 'no original publication seen; Spanish common form departs from the original');
-  assert.equal(FLESCH.de.score(10, 1.5), 82.25, 'Amstad: 180 - ASL - 58.5 ASW');
-  assert.equal(Math.round(FLESCH.ru.score(10, 2) * 1000) / 1000, 73.635, 'Oborneva: 206.835 - 1.3 ASL - 60.1 ASW');
 }
 
 // --- Japanese: morae from readings, script runs --------------------------------------------------------
@@ -45,10 +44,48 @@ import {paragraphRows, chapterRows, languageRows, toCsv} from '../scripts/readin
 {
   const de = textFeatures('Sie kauft heute Brot. Das Brot ist frisch.', 'de');
   assert.equal(de.words, 8); assert.equal(de.sentences, 2); assert.equal(de.wordsPerSentence, 4);
-  assert.equal(de.flesch.name, 'Flesch-Amstad');
-  assert.ok(Number.isFinite(de.flesch.score));
+  assert.equal(de.flesch, undefined, 'no composite readability score; analyses weight the parts');
+  assert.equal(de.syllablesPerWord, 1.125, 'Sie kauft heu-te Brot, Das Brot ist frisch: 9 of 8');
   const ru = textFeatures('Она пьёт молоко.', 'ru');
   assert.equal(ru.syllables, 2 + 1 + 3, 'о-на, пьёт, мо-ло-ко');
+}
+
+// --- Word frequency ------------------------------------------------------------------------------------
+{
+  // Line i = words at Zipf 9 - i/100.
+  const lines = Array(600).fill('');
+  lines[100] = 'die der'; lines[200] = 'sehr strasse'; lines[450] = 'brot'; lines[550] = 'bäcker'; lines[50] = '0000';
+  const de = parseFrequencyList(lines.join('\n'), 'de');
+  assert.equal(de.lookup('Die'), 8, 'case-folded');
+  assert.equal(de.lookup('Straße'), 7, 'ß folds to ss as in wordfreq');
+  assert.equal(normalizeWord('2026', 'de'), '0000', 'digits share one shape');
+  assert.equal(de.lookup('Brot'), 4.5);
+  assert.equal(de.lookup('Zwieback'), null);
+  const tokens = frequencyTokens('Die Straße, 2026: sehr Brot! Zwieback.', 'de', de);
+  assert.deepEqual(tokens.map(token => token.text), ['Die', 'Straße', 'sehr', 'Brot', 'Zwieback'], 'digit-only tokens are left out');
+  assert.deepEqual(frequencyMeasures(tokens), {frequencyTokens: 5, meanZipf: round((8 + 7 + 7 + 4.5 + ZIPF_FLOOR) / 5), windowZipf: null, rareShare: 0.2, unlistedShare: 0.2});
+  assert.deepEqual(frequencyMeasures([]), {frequencyTokens: 0, meanZipf: null, windowZipf: null, rareShare: null, unlistedShare: null});
+  const stretch = Array.from({length: WINDOW_TOKENS}, (_, i) => i % 2 ? {text: 'Fahrkarte', zipf: 3.5} : {text: 'die', zipf: 7.5});
+  assert.equal(windowZipf(stretch.slice(1)), null, 'shorter than one stretch');
+  assert.equal(windowZipf([...stretch.slice(2), {text: 'Die', zipf: 7.5}, {text: 'x', zipf: null}]), round((7.5 + 3.5 + ZIPF_FLOOR) / 3), 'each word once, case ignored, unlisted at the floor');
+  assert.equal(windowZipf([...stretch, ...stretch]), windowZipf(stretch), 'length alone does not change it');
+  const features = textFeatures('Die Straße ist sehr ruhig.', 'de', {frequency: de});
+  assert.equal(features.frequencyTokens, 5); assert.equal(features.unlistedShare, 0.4);
+}
+function round(value) { return Math.round(value * 1000) / 1000; }
+
+// --- Japanese words from the frequency list (committed wordfreq data) -----------------------------------
+{
+  const ja = parseFrequencyList(fs.readFileSync(new URL('../data/word-frequency/ja.txt', import.meta.url), 'utf8'), 'ja');
+  const split = text => segmentJapanese(text, ja).map(token => token.text).join(' ');
+  assert.equal(split('おいしいラーメンを食べました。'), 'おいしい ラーメン を 食べ まし た', 'list units, not Intl.Segmenter pieces (食 べ ま した)');
+  assert.equal(split('図書館で勉強していた。'), '図書館 で 勉強 し て い た');
+  assert.equal(split('田中さんではありませんか。'), '田中 さん で は あり ませ ん か', 'a long hiragana run splits into its listed words');
+  assert.ok(segmentJapanese('ハナコは来た。', ja)[0].text === 'ハナコ' && segmentJapanese('ハナコは来た。', ja)[0].zipf === null, 'an unlisted katakana run stays one token');
+  const features = textFeatures('学校に行きます。', 'ja', {frequency: ja, segments: [{text: '学校', reading: 'がっこう'}, {text: 'に'}, {text: '行', reading: 'い'}, {text: 'きます。'}]});
+  assert.equal(features.words, features.frequencyTokens, 'Japanese words use the frequency units');
+  assert.ok(features.meanZipf > 5 && features.unlistedShare === 0);
+  assert.equal(features.moraePerWord, round(9 / features.words));
 }
 
 // --- Joining stories and signals ----------------------------------------------------------------------
@@ -73,8 +110,13 @@ import {paragraphRows, chapterRows, languageRows, toCsv} from '../scripts/readin
   assert.equal(chapter.firstReadWpm, 120, 'ratio of sums: 10 words in 5 s');
   const [language] = languageRows(stories, signals);
   assert.deepEqual([language.language, language.paragraphsReadTimed, language.wordsRead, language.pooledFirstReadWpm], ['de', 2, 10, 120]);
+  const lists = loadFrequency(new URL('../data/word-frequency', import.meta.url).pathname, new Set(['de', 'es-CL', 'xx']));
+  assert.deepEqual(Object.keys(lists), ['de', 'es-CL'], 'regional codes use the base list; languages without a list file are skipped');
+  const [withFrequency] = paragraphRows(stories, signals, {frequency: lists});
+  assert.ok(withFrequency.meanZipf > 4 && withFrequency.frequencyTokens === 3);
+  assert.equal(rows[0].meanZipf, '', 'no list, empty frequency columns');
   const csv = toCsv([{a: 'x,y', b: 'say "hi"', c: 1}]);
   assert.equal(csv, 'a,b,c\n"x,y","say ""hi""",1\n');
 }
 
-console.log('PASS reading analysis: syllables, morae, script runs, text features, story/signal joins and CSV');
+console.log('PASS reading analysis: syllables, morae, script runs, word frequency and Japanese units, text features, story/signal joins and CSV');
