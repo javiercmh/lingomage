@@ -34,8 +34,9 @@ The profile shows the top 10 items per language with their lookup count. A row o
 - A paragraph counts once its on-screen time reaches its word count at 400 words per minute, and never less than 1.5 s.
 - Time accrues only while the page is visible, at least half the paragraph (or half the viewport) is shown, and the learner interacted within the last 60 s.
 - Each paragraph counts at most once per chapter version and local day.
+- Reading time per paragraph is recorded under the same conditions, with each second shared among the visible paragraphs by visible words; story reading time is the sum. It is a record only and changes no ranking, level or generation.
 
-**Product assumptions:** the weights, the 14-day half-life, the damping constant, the 400 wpm ceiling, the idle limit and the visibility rule are all unvalidated product choices.
+**Product assumptions:** the weights, the 14-day half-life, the damping constant, the 400 wpm ceiling, the idle limit, the visibility rule and the word-weighted time split are all unvalidated product choices.
 
 The record means **"looked up" and "probably read"**. It never means *unknown*, *known* or *understood*. It does not change the self-selected level, generation, prompts or `PROMPT_VERSION`.
 
@@ -131,3 +132,4 @@ Evaluation is pending.
 - 2026-11-08: Level 1 lookup ranking and probable-reading exposure implemented (app 1.3.0); Level 2 proposed.
 - 2026-11-08: items keyed by text alone (meanings are written per chapter); every meaning kept per item to allow later homograph splitting; read-only detail sheet in Profile.
 - 2026-12-05: vocabulary warm-up reveals (`warmup`, weight 1) and listens count as lookups ([PED-006](PED-006-vocabulary-warm-up.md)), at the learner's request.
+- 2026-12-06: reading time per paragraph recorded, story reading time derived from it, at the learner's request.

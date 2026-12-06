@@ -118,8 +118,25 @@ export function mergeSignals(target, source) {
       old.words += day.words; old.paragraphs += day.paragraphs;
     }
     for (const [key, marks] of Object.entries(from.readMarks || {})) Object.assign((into.readMarks ||= {})[key] ||= {}, marks);
+    for (const [key, times] of Object.entries(from.paragraphTime || {})) {
+      const paragraphs = (into.paragraphTime ||= {})[key] ||= {};
+      for (const [index, ms] of Object.entries(times)) paragraphs[index] = (paragraphs[index] || 0) + ms;
+    }
   }
   return target;
+}
+
+// Reading time for one story, derived from paragraph times across all its chapter versions:
+// {total, versions:{versionId:{total, paragraphs:{index:ms}}}}.
+export function storyReadingTime(signals, language, storyId) {
+  const result = {total:0, versions:{}}, prefix = `${storyId}/`;
+  for (const [mark, times] of Object.entries(signals.languages[language]?.paragraphTime || {})) {
+    if (!mark.startsWith(prefix)) continue;
+    const versionId = mark.slice(prefix.length), version = result.versions[versionId] = {total:0, paragraphs:{...times}};
+    for (const ms of Object.values(times)) version.total += ms;
+    result.total += version.total;
+  }
+  return result;
 }
 
 export function createSignalsTracker({clock = {now: () => Date.now()}, calendar = localCalendar, persistence, onStatus = () => {}}) {
@@ -201,6 +218,17 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       dirty = true; save();
       return true;
     },
+    // Adds reading time per paragraph ({paragraphIndex: wholeMs}) for one chapter version.
+    recordReadingTime({language, storyId, versionId, times}) {
+      if (!LANGUAGE_ID.test(language || '') || !storyId || !versionId || !times || typeof times !== 'object') return false;
+      const entries = Object.entries(times).filter(([index, ms]) => /^\d+$/.test(index) && Number.isSafeInteger(ms) && ms > 0);
+      if (!entries.length) return false;
+      const stored = (languageData(language).paragraphTime ||= {})[`${storyId}/${versionId}`] ||= {};
+      for (const [index, ms] of entries) stored[index] = (stored[index] || 0) + ms;
+      dirty = true; save();
+      return true;
+    },
+    storyReadingTime(language, storyId) { return storyReadingTime(data, language, storyId); },
     ranked(language, limit) { return rankItems(data, language, today(), limit); },
     readingTotals(language) { return data.languages[language]?.reading || {}; },
     clearLanguage(language) {

@@ -1,7 +1,7 @@
 // Learner tracking wiring: time tracking (usage, tracked speech), lookup history and reading exposure (PED-005).
 // All of it is optional data and never blocks reading. See docs/architecture/learner-tracking.md.
 // The code is the former app.js section, moved verbatim; app.js calls createLearnerTracking where it used to be.
-import { SAMPLE_MS, createExposureTracker, paragraphRanges, visibleFraction, wordCount } from './reading-exposure.js';
+import { SAMPLE_MS, TIME_FLUSH_MS, createExposureTracker, paragraphRanges, visibleFraction, wordCount } from './reading-exposure.js';
 import { SIGNALS_PATH, USAGE_PATH } from '../core/workspace-storage.js';
 import { canonicalRange } from '../reader/reader-player.js';
 import { createSignalsTracker } from './consultation-signals.js';
@@ -29,11 +29,18 @@ export function createLearnerTracking({
   const exposure = createExposureTracker({onRead:(paragraph, context) => {
     try { signals.recordExposure({...context, paragraphIndex:paragraph.index, text:paragraph.text, words:paragraph.words, notes:paragraph.notes}); }
     catch (error) { console.error('Could not record reading', error); }
+  }, onTime:(times, context) => {
+    try { signals.recordReadingTime({...context, times}); }
+    catch (error) { console.error('Could not record reading time', error); }
   }});
-  let exposureTimer = null, exposureListening = false;
+  let exposureTimer = null, exposureListening = false, exposureTicks = 0;
+  const flushReadingTime = () => { try { exposure.flush(); } catch (error) { console.error('Could not save reading time', error); } };
   function listenForReading() {
     if (exposureListening) return; exposureListening = true;
     const interacted = () => exposure.interacted();
+    // Paragraph reading time is written every TIME_FLUSH_MS and whenever the page may go away.
+    document.addEventListener?.('visibilitychange', () => { if (document.visibilityState !== 'visible') flushReadingTime(); });
+    window.addEventListener?.('pagehide', flushReadingTime);
     for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) $('reader-dialog').addEventListener(type, interacted, { passive: true });
     const panel = readerPanel(); panel.addEventListener('scroll', interacted, { passive: true });
   }
@@ -48,7 +55,10 @@ export function createLearnerTracking({
       return visibleFraction(box, {top:Math.max(0, panel.top), bottom:Math.min(window.innerHeight, panel.bottom)});
     }});
     if (!exposureTimer) {
-      exposureTimer = setInterval(() => { try { if ($('reader-dialog').open) exposure.sample(document.visibilityState === 'visible'); } catch (error) { console.error('Could not measure reading', error); } }, SAMPLE_MS);
+      exposureTimer = setInterval(() => {
+        try { if ($('reader-dialog').open) exposure.sample(document.visibilityState === 'visible'); } catch (error) { console.error('Could not measure reading', error); }
+        if (++exposureTicks % (TIME_FLUSH_MS / SAMPLE_MS) === 0) flushReadingTime();
+      }, SAMPLE_MS);
       if (typeof exposureTimer === 'object') exposureTimer?.unref?.();
     }
   }

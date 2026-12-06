@@ -135,7 +135,9 @@ export function validSignals(value) {
   return Object.entries(value.languages).every(([code, language]) => /^[A-Za-z][A-Za-z0-9-]{0,15}$/.test(code) && object(language)
     && (absent(language.items) || object(language.items) && Object.values(language.items).every(validSignalItem))
     && (absent(language.reading) || object(language.reading) && Object.entries(language.reading).every(([key, day]) => dateKey(key) && object(day) && count(day.words) && count(day.paragraphs)))
-    && (absent(language.readMarks) || object(language.readMarks) && Object.values(language.readMarks).every(marks => object(marks) && Object.values(marks).every(day => typeof day === 'string' && dateKey(day)))));
+    && (absent(language.readMarks) || object(language.readMarks) && Object.values(language.readMarks).every(marks => object(marks) && Object.values(marks).every(day => typeof day === 'string' && dateKey(day))))
+    && (absent(language.paragraphTime) || object(language.paragraphTime) && Object.values(language.paragraphTime).every(times => object(times)
+      && Object.entries(times).every(([index, ms]) => /^\d+$/.test(index) && count(ms)))));
 }
 // Optional stores never block generation, settings or stories when unreadable.
 export const optionalStore = path => path === USAGE_PATH || path === SIGNALS_PATH;

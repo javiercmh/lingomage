@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createWorkspaceStorage, emptySignals, validSignals, optionalStore, SIGNALS_PATH} from '../js/core/workspace-storage.js';
-import {createSignalsTracker, rankItems, itemScore, itemKey, mergeSignals, DEDUPE_MS, HALF_LIFE_DAYS} from '../js/tracking/consultation-signals.js';
+import {createSignalsTracker, storyReadingTime, rankItems, itemScore, itemKey, mergeSignals, DEDUPE_MS, HALF_LIFE_DAYS} from '../js/tracking/consultation-signals.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 const calendar = {dateKey: ms => new Date(ms).toISOString().slice(0, 10)};
@@ -170,6 +170,19 @@ const note = (extra = {}) => ({language: 'de', kind: 'note', word: 'kaufen', mea
   assert.equal(item.seenSinceLookup, 1, 'another chapter the same day is a later encounter');
 }
 
+// --- Reading time: added per paragraph and version; story time is their sum ------------------------------
+{
+  const h = harness();
+  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v1', times: {0: 3000, 1: 1000}}), true);
+  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v1', times: {0: 500}}), true);
+  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v2', times: {0: 2000}}), true);
+  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's2', versionId: 'v9', times: {0: 7000}}), true);
+  assert.equal(h.tracker.recordReadingTime({language: 'de', storyId: 's1', versionId: 'v1', times: {0: 0, x: 5, 1: 1.5}}), false, 'only whole positive ms per paragraph index');
+  assert.deepEqual(h.stored().languages.de.paragraphTime, {'s1/v1': {0: 3500, 1: 1000}, 's1/v2': {0: 2000}, 's2/v9': {0: 7000}});
+  assert.deepEqual(h.tracker.storyReadingTime('de', 's1'), {total: 6500, versions: {v1: {total: 4500, paragraphs: {0: 3500, 1: 1000}}, v2: {total: 2000, paragraphs: {0: 2000}}}});
+  assert.deepEqual(storyReadingTime(emptySignals(), 'de', 's1'), {total: 0, versions: {}});
+}
+
 // --- Optional store: unreadable file blocks saving, is never overwritten, retry merges -------------------
 {
   const original = '{"version":1,"languages":{"de":{"items":{"broken":true}}}}';
@@ -213,6 +226,12 @@ const note = (extra = {}) => ({language: 'de', kind: 'note', word: 'kaufen', mea
   const target = {version: 1, languages: {de: {reading: {'2026-11-08': {words: 5, paragraphs: 1}}}}};
   mergeSignals(target, {version: 1, languages: {de: {reading: {'2026-11-08': {words: 3, paragraphs: 1}}}}});
   assert.deepEqual(target.languages.de.reading['2026-11-08'], {words: 8, paragraphs: 2});
+  assert.ok(validSignals({version: 1, languages: {de: {paragraphTime: {'s1/v1': {0: 1200}}}}}));
+  assert.equal(validSignals({version: 1, languages: {de: {paragraphTime: {'s1/v1': {0: 1.5}}}}}), false);
+  assert.equal(validSignals({version: 1, languages: {de: {paragraphTime: {'s1/v1': {first: 10}}}}}), false);
+  const timed = {version: 1, languages: {de: {paragraphTime: {'s1/v1': {0: 1000}}}}};
+  mergeSignals(timed, {version: 1, languages: {de: {paragraphTime: {'s1/v1': {0: 500, 1: 200}}}}});
+  assert.deepEqual(timed.languages.de.paragraphTime['s1/v1'], {0: 1500, 1: 200});
   // The shipped seed is empty: learner history is never committed or packaged.
   assert.deepEqual(JSON.parse(fs.readFileSync(new URL('../data/learning-signals.json', import.meta.url), 'utf8')), emptySignals());
 }

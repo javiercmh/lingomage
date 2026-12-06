@@ -71,6 +71,31 @@ function harness(paragraphs, visible = () => 1) {
   assert.deepEqual(h.tracker.sample(), []);
 }
 
+// --- Reading time per paragraph: shared by visible words, flushed as whole ms -----------------------------
+{
+  const clock = {mono: 1000, monotonic() { return this.mono; }};
+  const flushed = [];
+  let shown = [0, 1];
+  const tracker = createExposureTracker({clock, onTime: (times, context) => flushed.push([times, context.versionId])});
+  tracker.start({paragraphs: [{index: 0, words: 30}, {index: 1, words: 10}, {index: 2, words: 10}], measure: p => shown.includes(p.index) ? 1 : 0, context: {storyId: 's1', versionId: 'v1'}});
+  for (let i = 0; i < 4; i++) { clock.mono += SAMPLE_MS; tracker.sample(); }
+  assert.deepEqual(tracker.flush(), {0: 3000, 1: 1000}, 'each second is shared by visible words, so times add up to time on screen');
+  assert.equal(tracker.flush(), null, 'nothing new, nothing flushed');
+  // A read paragraph still collects time; hidden pages, idle time and long gaps add none.
+  clock.mono += 10 * SAMPLE_MS; tracker.sample();
+  shown = [2];
+  clock.mono += SAMPLE_MS; tracker.sample();
+  clock.mono += SAMPLE_MS; tracker.sample(false);
+  clock.mono += MAX_SAMPLE_GAP_MS + 1; tracker.sample();
+  // Partially visible paragraphs weigh by their visible share.
+  shown = [0, 1];
+  tracker.start({paragraphs: [{index: 0, words: 10}, {index: 1, words: 10}], measure: p => p.index === 0 ? 1 : 0.5, context: {storyId: 's1', versionId: 'v2'}});
+  assert.deepEqual(flushed.at(-1), [{2: 1000}, 'v1'], 'starting another chapter flushes the previous one');
+  for (let i = 0; i < 3; i++) { clock.mono += SAMPLE_MS; tracker.sample(); }
+  tracker.stop();
+  assert.deepEqual(flushed.at(-1), [{0: 2000, 1: 1000}, 'v2'], 'stop flushes');
+}
+
 // --- App wiring: lookups recorded after user actions; exposure follows the rendered chapter -----------------
 {
   const createReaderView = await loadFactory('js/reader/reader-view.js', 'createReaderView');
