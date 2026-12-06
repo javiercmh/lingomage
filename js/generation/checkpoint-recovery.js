@@ -7,6 +7,7 @@ import { appendFailureDetails, discardFailureMessage, failureInfo, operationLabe
 import { chapterLoadingCopy, progressSummary } from './generation-progress.js';
 import { continueChapterNumber, continueResultPathId } from '../core/story-model.js';
 import { pendingRequests } from './generation-pipeline.js';
+import { languageKey, languageName } from '../core/locales.js';
 
 export function createCheckpointRecovery({
   $, aiSession, closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
@@ -41,7 +42,7 @@ export function createCheckpointRecovery({
     if (!runtime.pipeline) return;
     const op = runtime.pipeline.records[0];
     applyGenerationLocks();
-    const taskLabel=operationLabel(op, state.stories, LANGUAGES[op?.language]);
+    const taskLabel=operationLabel(op, state.stories, LANGUAGES[languageKey(op?.language)] || languageName(op?.language));
     let notice=$('reader-pending-progress');
     if (!notice) {
       notice=document.createElement('section'); notice.id='reader-pending-progress'; notice.className='pending-progress';

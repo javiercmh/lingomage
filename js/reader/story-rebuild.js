@@ -5,6 +5,7 @@ import { appendFailureDetails, discardFailureMessage, failureInfo } from '../gen
 import { beginMemoryRebuild, finishMemoryRebuild } from '../generation/story-memory.js';
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
+import { languageKey, languageName, resolveLocale } from '../core/locales.js';
 
 export function createStoryRebuild({
   $, activeVersion, aiSession, closeReaderActions, createHelpLoading, guideFor, LANGUAGES, LEVELS,
@@ -77,8 +78,8 @@ export function createStoryRebuild({
     if (ai.available === false) { fail('Open App² → Settings → AI and connect a provider, then return here.'); return; }
     if (!String(state.model || '').trim()) { fail('No AI model is selected. Open Settings and choose an AI model first.'); return; }
     if (Array.isArray(state.models) && !state.models.some(item => item.id === state.model)) { fail('The selected AI model is not available now. Open Settings and choose an available model.'); return; }
-    const difficulty = version.difficulty || story.difficulty;
-    const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[story.language], languageCode: story.language, difficulty, framework: LEVELS[story.language].framework, levelDescription: guideFor(story.language, difficulty), readingSelfReport: readingDescription(story.language, difficulty), languageExpectations: state.languageExpectations[story.language] || '', learnerProfile: version.learnerContext || { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(story.language, difficulty) } };
+    const difficulty = version.difficulty || story.difficulty, key = languageKey(story.language), locale = resolveLocale(story.language);
+    const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', learnerProfile: version.learnerContext || { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) } };
     const config = { providerId: state.providerId, model: state.model, reasoning: state.reasoning, light: lightModelChoice(state), notesParts: noteParts(), parallelLimit: parallelLimitFor(state.concurrentRequests), noteDensity: state.noteDensity, retryBroken: state.retryBrokenReplies !== false };
     $('notes-rebuild-dialog').close();
     state.readerEditBusy = true; renderReaderActions();

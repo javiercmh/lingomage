@@ -2,6 +2,8 @@
 // `lastActivityAt` is an optional story-level ISO string stamped when new content is saved, with an optional
 // `lastActivityKind` ('created' for the initial save, otherwise 'updated'); legacy stories fall back to the content
 // timestamps they already carry (approximate: version and example times are operation start times).
+import { languageKey } from '../core/locales.js';
+
 const DAY = 86400000, FUTURE_TOLERANCE = DAY;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const LONG_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -61,7 +63,7 @@ export const SORTS = { recent: 'Recent activity', newest: 'Newest created' };
 // ordered by `sort`. Stored order is never changed. With no valid activity time anywhere, the first story is a plain hero.
 export function planLibrary(stories, { language = 'all', sort = 'recent', now = Date.now() } = {}) {
   const entries = stories.map((story, index) => ({ story, index, ...storyActivity(story, now) }))
-    .filter(entry => language === 'all' || entry.story.language === language);
+    .filter(entry => language === 'all' || languageKey(entry.story.language) === languageKey(language));
   const pick = (candidates, compare) => candidates.slice().sort(compare)[0] || null;
   const heroed = pick(entries.filter(entry => Number.isFinite(entry.activityAt)), byRecent);
   const hero = heroed || entries[0] || null;

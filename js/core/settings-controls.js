@@ -5,6 +5,7 @@ import { MAX_NOTE_PARTS } from '../generation/learning-validation.js';
 import { createSettingsFeedback } from './settings-feedback.js';
 import { createSettingsPersistence } from './workspace-storage.js';
 import { lightModelChoice, lightTasks } from './light-model.js';
+import { LANGUAGE_LOCALES, validLocaleFor } from './locales.js';
 
 export function createSettingsControls({
   $, enabledLanguages, LANGUAGES, levelDefinition, LEVELS, paintNotificationControls, renderPlayerFollow,
@@ -16,6 +17,7 @@ export function createSettingsControls({
     standardizedLevels: (code, level) => Object.hasOwn(LEVELS, code) && Boolean(levelDefinition(code, level)),
     learnerProfiles: (code, value) => Object.hasOwn(STORY_GUIDES, code) && typeof value === 'string',
     languageExpectations: (code, value) => Object.hasOwn(STORY_GUIDES, code) && typeof value === 'string',
+    languageLocales: (code, locale) => Object.hasOwn(LANGUAGE_LOCALES, code) && validLocaleFor(code, locale),
     languageOrder: code => Object.hasOwn(LANGUAGES, code)
   };
   const settingsPersistence=createSettingsPersistence({storage:workspaceStorage,state,admit:SETTINGS_ADMIT,

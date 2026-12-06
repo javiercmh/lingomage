@@ -1,22 +1,25 @@
 
+import { baseLanguage } from '../core/locales.js';
+
 function canonicalScript(text, language) {
-  const allowed = language === 'ru' ? /\p{Script=Cyrillic}/u : /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々〆]/u;
+  const allowed = baseLanguage(language) === 'ru' ? /\p{Script=Cyrillic}/u : /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々〆]/u;
   return Array.from(text).every(char => !/\p{L}/u.test(char) || allowed.test(char));
 }
 
 export function decodePlan(text, language) {
+  const base = baseLanguage(language);
   let plan;
   try { plan = JSON.parse(String(text).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
   catch { throw Object.assign(new Error('The language plan was not valid JSON. Discard this attempt to plan again.'), { code: 'invalid_json' }); }
   const fields = (items, maximum, keys) => Array.isArray(items) && items.length <= maximum && items.every(item => item && keys.every(key => typeof item[key] === 'string' && item[key].trim() && item[key].length <= 600));
   if (!plan || !fields(plan.vocabulary, 5, ['word', 'meaning']) || !fields(plan.grammar, 2, ['focus', 'explanation']) || typeof plan.guidance !== 'string' || plan.guidance.length > 3000) throw new Error('The language plan was incomplete or invalid. Discard this attempt to plan again.');
-  if (['ja', 'ru'].includes(language) && plan.vocabulary.some(item => !canonicalScript(item.word, language))) throw new Error('Planned headwords must use canonical target-language script. Discard this attempt to plan again.');
+  if (['ja', 'ru'].includes(base) && plan.vocabulary.some(item => !canonicalScript(item.word, base))) throw new Error('Planned headwords must use canonical target-language script. Discard this attempt to plan again.');
   // PED-006: a Japanese headword may carry a kana reading for the warm-up's furigana. It is display support only, so an
   // unusable reading is dropped instead of failing the plan; the warm-up then shows the headword without furigana.
   const vocabulary = plan.vocabulary.map(item => {
     const entry = { word: item.word, meaning: item.meaning };
     const reading = typeof item.reading === 'string' ? item.reading.trim() : '';
-    if (language === 'ja' && reading && reading.length <= 600 && /\p{Script=Han}/u.test(item.word) && /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(reading)) entry.reading = reading;
+    if (base === 'ja' && reading && reading.length <= 600 && /\p{Script=Han}/u.test(item.word) && /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(reading)) entry.reading = reading;
     return entry;
   });
   return { vocabulary, grammar: plan.grammar.map(item => ({ focus: item.focus, explanation: item.explanation })), guidance: plan.guidance };

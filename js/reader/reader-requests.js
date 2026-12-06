@@ -10,6 +10,7 @@ import { markStoryActivity } from '../screens/library-activity.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { timingEntry } from '../generation/generation-timing.js';
 import { helpContext, overlappingHelp, resolvedHelpContext, savedFollowUps, validTextRange } from './help-context.js';
+import { languageKey, languageName, resolveLocale } from '../core/locales.js';
 
 export function createReaderRequests({
   $, activeChapter, activeVersion, aiSession, confirmReplaceHelp, createHelpLoading, finishGeneratedRequest,
@@ -196,12 +197,13 @@ export function createReaderRequests({
         const retainedHistory = followUpEdit ? savedHistory.slice(0, followUpEdit.index) : savedHistory;
         const promptHistory = followUpEdit ? retainedHistory.filter(entry => entry.action !== 'examples') : retainedHistory;
         const previousExplanation = existingHelp ? JSON.stringify({ explanation: existingHelp.text, followUps: promptHistory.map(entry => ({ action: entry.action || 'detail', question: entry.followUp || '', text: entry.text || '', examples: entry.examples })) }) : '';
-        const helpInput={ action, language:LANGUAGES[story.language], languageCode:story.language, difficulty:story.difficulty, sourceText:version.story, start:passage.start, end:passage.end, passage:passage.text, ...context, profile:passage.profile, followUp, previousExplanation };
+        const key = languageKey(story.language), locale = resolveLocale(story.language);
+        const helpInput={ action, language:LANGUAGES[key] || languageName(story.language), languageCode:locale, difficulty:story.difficulty, sourceText:version.story, start:passage.start, end:passage.end, passage:passage.text, ...context, profile:passage.profile, followUp, previousExplanation };
         if (action === 'examples') {
-          const op=await runContentOperation({kind:'examples',language:story.language,input:helpInput,instructions:helpInstructions(action),config:{providerId,model,reasoning,light:lightModelChoice(state),retryBroken:state.retryBrokenReplies !== false},target:{storyId:story.id,chapterId:chapter.id,versionId:version.id,helpId:existingHelp.id,start:passage.start,end:passage.end,passage:passage.text}});
+          const op=await runContentOperation({kind:'examples',language:locale,input:helpInput,instructions:helpInstructions(action, locale),config:{providerId,model,reasoning,light:lightModelChoice(state),retryBroken:state.retryBrokenReplies !== false},target:{storyId:story.id,chapterId:chapter.id,versionId:version.id,helpId:existingHelp.id,start:passage.start,end:passage.end,passage:passage.text}});
           clearLoading(); recordSelectionLookup(passage, 'examples'); showOperationResult(op); return;
         }
-        const result = decodeHelp(await readerAi(kind, helpInput, helpInstructions(action), helpRequest.loading, {
+        const result = decodeHelp(await readerAi(kind, helpInput, helpInstructions(action, locale), helpRequest.loading, {
           ...explainConfig, onTaskStarted
         }), action);
         clearLoading();

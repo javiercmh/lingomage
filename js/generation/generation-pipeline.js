@@ -2,7 +2,8 @@ import { failureInfo } from './generation-errors.js';
 import { timingEntry } from './generation-timing.js';
 import { aiNotification } from '../core/ai-notification.js';
 import { decodePlan } from './story-generation.js';
-import { PLAN_INSTRUCTIONS, POLISH_LEVELS, notesInstructions, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
+import { baseLanguage, resolveLocale } from '../core/locales.js';
+import { planInstructions, POLISH_LEVELS, notesInstructions, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
 import { parseContent, validateContentSize, validatePolish, validateProse, validateNotes, validateStory, validateExamples, readingPlan, attachReadings, attachReadingMap, validateReadings, readingSpansFor, notesParts, noteMinUnits, noteTargetUnits, mergeNoteParts, numberedText, SAFEGUARD_VERSION } from './learning-validation.js';
 
 // A saved operation can hold several requests: the main one and, for Japanese notes plus readings,
@@ -60,7 +61,7 @@ const wantsProgressive = op => op.config.progressive === true && PROGRESSIVE_KIN
 const wantsPolish = op => PROGRESSIVE_KINDS.has(op.kind) && POLISH_LEVELS.has(op.input?.difficulty);
 export function enrichmentParts(op) {
   const parts = {}, split = notesParts(op.prose.story, Number(op.config.notesParts) || 1, noteMinUnits(op.language), noteTargetUnits(op.language), {lead:wantsProgressive(op)});
-  const readings = op.language === 'ja' && op.kind !== 'notes';
+  const readings = baseLanguage(op.language) === 'ja' && op.kind !== 'notes';
   const readingSplit = readings && split.length && wantsProgressive(op) ? split : []; // the same blocks as the notes
   const addReadings = () => { if (readingSplit.length) readingSplit.forEach((part, index) => { parts[`readings-${index + 1}`] = {request:null, done:false, start:part.start, end:part.end}; }); else parts.readings = {request:null, done:false}; };
   if (split.length) split.forEach((part, index) => { parts[`notes-${index + 1}`] = {request:null, done:false, start:part.start, end:part.end}; if (index === 0 && readings) addReadings(); });
@@ -163,7 +164,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
   async function applyEarly(op) {
     const parts = op.parallel || {}, lead = parts['notes-1'] || parts.notes, readingLead = parts['readings-1'] || parts.readings;
     if (!lead?.done) return; // the opening paragraph has its notes before the chapter opens
-    if (op.language === 'ja' && !readingLead?.done) return; // Japanese opens with the opening paragraph's readings
+    if (baseLanguage(op.language) === 'ja' && !readingLead?.done) return; // Japanese opens with the opening paragraph's readings
     const segments = readingsSoFar(op);
     const content = {...validateProse(op.prose, op.language), glossary:notesSoFar(op), ...(segments ? {titleSegments:segments.titleSegments, storySegments:segments.storySegments} : {})};
     const first = !op.earlyApplied;
@@ -192,7 +193,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
       const input = notes ? notesInput(op, canonical, focus ? part : null, focus) : {kind:'readings',languageCode:'ja',spans};
       partPhase='start';
       let id; const startedAt = now();
-      try { id = await ai.start({...stageModel(op,notes ? 'notes' : 'readings'),instructions:notes ? notesInstructions(op.config.noteDensity) : READING_INSTRUCTIONS,input:JSON.stringify(input),...aiNotification(op.kind,notes ? 'notes' : 'readings')}); }
+      try { id = await ai.start({...stageModel(op,notes ? 'notes' : 'readings'),instructions:notes ? notesInstructions(op.config.noteDensity, resolveLocale(op.input?.languageCode || op.language)) : READING_INSTRUCTIONS,input:JSON.stringify(input),...aiNotification(op.kind,notes ? 'notes' : 'readings')}); }
       catch (error) {
         if (START_REFUSALS.has(error?.code)) error.startRefused = true;
         else if (!op.discardRequested && canResendBroken(op, name, error)) { const count = markResent(op, name); save(); onResend(op, name, count, error); changed(); return runPart(op, name); }
@@ -292,8 +293,9 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           if (stage === 'readings' && !readingPlan(op.prose,op.kind).spans.length) {
             op.result=attachReadings(validate(op),readingPlan(op.prose,op.kind),{readings:[]},op.kind); op.stage='ready'; save(); break;
           }
+          const locale = resolveLocale(op.input?.languageCode || op.language);
           const input = stage === 'plan' ? {...op.input,kind:'language-plan'} : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, op.plan, op.prose) : stage === 'notes' ? notesInput(op, validateProse(op.prose,op.language)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
-          const instructions = stage === 'plan' ? PLAN_INSTRUCTIONS : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language) : stage === 'notes' ? notesInstructions(op.config.noteDensity) : READING_INSTRUCTIONS;
+          const instructions = stage === 'plan' ? planInstructions(locale) : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language, locale) : stage === 'notes' ? notesInstructions(op.config.noteDensity, locale) : READING_INSTRUCTIONS;
           if (!op.request) {
             mark('start');
             const startedAt = now();
@@ -339,11 +341,11 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
               const parts = parallel ? enrichmentParts(op) : null;
               if (parts && Object.keys(parts).length > 1) { op.stage='enrich'; op.parallel=parts; }
               else op.stage='notes';
-            } else if (op.language === 'ja') op.stage='readings';
+            } else if (baseLanguage(op.language) === 'ja') op.stage='readings';
             else { op.result=content; op.stage='ready'; }
           } else if (stage === 'notes') {
             op.prose=content;
-            if (op.language === 'ja' && op.kind !== 'notes') op.stage='readings';
+            if (baseLanguage(op.language) === 'ja' && op.kind !== 'notes') op.stage='readings';
             else { op.result=content; op.stage='ready'; }
           } else { op.result=content; op.stage='ready'; }
           op.request.completed=true;

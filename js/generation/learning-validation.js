@@ -1,4 +1,5 @@
 import { glossaryRanges, resolveGlossaryForms, stripRussianStress, withRussianStress } from '../reader/reader-text.js';
+const baseLanguage = code => String(code || '').trim().split('-')[0].toLowerCase();
 
 export const SAFEGUARD_VERSION = '2026-12-06.1';
 // A generous transport/storage bound, independent of note count and reading level.
@@ -51,8 +52,9 @@ export function boundedText(value, max, field) {
   if (typeof value !== 'string' || !value.trim() || value.length > max) invalid(`${field} must be nonblank text of at most ${max} characters.`);
 }
 export function validateScript(text, language) {
-  const allowed = language === 'ja' ? /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/u : /\p{Script=Cyrillic}/u;
-  if (['ja', 'ru'].includes(language) && [...text].some(c => /\p{L}/u.test(c) && !allowed.test(c))) invalid(`${language === 'ja' ? 'Japanese' : 'Russian'} text must use its target script without Latin transliteration.`);
+  const base = baseLanguage(language);
+  const allowed = base === 'ja' ? /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/u : /\p{Script=Cyrillic}/u;
+  if (['ja', 'ru'].includes(base) && [...text].some(c => /\p{L}/u.test(c) && !allowed.test(c))) invalid(`${base === 'ja' ? 'Japanese' : 'Russian'} text must use its target script without Latin transliteration.`);
 }
 export function wordCount(text) { return (text.match(/[\p{L}\p{M}]+(?:['’–-][\p{L}\p{M}]+)*/gu) || []).length; }
 export function sentenceCount(text) { return (text.match(/[。！？!?]+/gu) || []).length; }
@@ -162,7 +164,7 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
     if (!note || typeof note !== 'object') invalid('A learning note is malformed.');
     boundedText(note.word, 500, 'Note headword'); boundedText(note.meaning, 4000, 'English explanation');
     validateScript(note.word, language);
-    const russian = language === 'ru';
+    const russian = baseLanguage(language) === 'ru';
     const word = russian ? stripRussianStress(note.word) : note.word;
     if (russian && !word.trim()) continue;
     if (!/[A-Za-z]/.test(note.meaning)) invalid('A learning note needs an English explanation.');
@@ -263,8 +265,8 @@ export const NOTE_PART_TARGET_UNITS_JA = 400;
 export const MAX_NOTE_PARTS = 8;
 // Japanese packs far more text per UTF-16 unit; at 600 most Japanese chapters never split (2026-11-25 comparison).
 export const MIN_NOTE_PART_UNITS_JA = 250;
-export const noteMinUnits = language => language === 'ja' ? MIN_NOTE_PART_UNITS_JA : MIN_NOTE_PART_UNITS;
-export const noteTargetUnits = language => language === 'ja' ? NOTE_PART_TARGET_UNITS_JA : NOTE_PART_TARGET_UNITS;
+export const noteMinUnits = language => baseLanguage(language) === 'ja' ? MIN_NOTE_PART_UNITS_JA : MIN_NOTE_PART_UNITS;
+export const noteTargetUnits = language => baseLanguage(language) === 'ja' ? NOTE_PART_TARGET_UNITS_JA : NOTE_PART_TARGET_UNITS;
 // lead: the first part is only the opening paragraph (joined with the next ones while under half of minUnits), so
 // the reader can open the chapter once that short part has its notes; the rest is split as usual.
 export function notesParts(story, maxParts = 1, minUnits = MIN_NOTE_PART_UNITS, targetUnits = 0, { lead = false } = {}) {

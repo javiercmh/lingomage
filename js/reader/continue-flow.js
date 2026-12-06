@@ -7,6 +7,7 @@ import { discardFailureMessage, failureInfo } from '../generation/generation-err
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
 import { pathLabel } from '../core/story-model.js';
+import { languageKey, languageName, resolveLocale } from '../core/locales.js';
 
 export function createContinueFlow({
   $, activeVersion, aiSession, closeReaderActions, createChapterLoading, elementInView, estimateFor,
@@ -26,9 +27,9 @@ export function createContinueFlow({
   }
   function showEditPanel(mode, continueMode = 'append') {
     if (state.readerEditBusy) return;
-    const story = readerStory(), chapters = pathChapters(story), version = activeVersion();
-    fillLevelOptions($('reader-level'), story.language, version.difficulty || story.difficulty);
-    $('reader-level-description').textContent = readingDescription(story.language, $('reader-level').value) || 'Choose a reading level for the new version.';
+    const story = readerStory(), chapters = pathChapters(story), version = activeVersion(), key = languageKey(story.language);
+    fillLevelOptions($('reader-level'), key, version.difficulty || story.difficulty);
+    $('reader-level-description').textContent = readingDescription(key, $('reader-level').value) || 'Choose a reading level for the new version.';
     fillScopeOptions($('reader-scope'), version.scope || story.scope, $('reader-scope-description'));
     $('reader-edit-panel').hidden = false; $('reader-prompt').value = ''; $('reader-edit-error').textContent = '';
     $('reader-edit-panel').dataset.mode = mode;
@@ -109,12 +110,13 @@ export function createContinueFlow({
     const sourceVersion = mode === 'continue' ? (continueMode === 'append' ? activeVersion(chapters[chapters.length - 1]) : version) : version;
     const providerId = state.providerId, model = state.model, config = { providerId, model, reasoning: state.reasoning, light: lightModelChoice(state), notesParts: noteParts(), parallelLimit: parallelLimitFor(state.concurrentRequests), noteDensity: state.noteDensity, progressive: true, retryBroken: state.retryBrokenReplies !== false }, memoryConfig = lightTaskConfig(state);
     const difficulty = $('reader-level').value, scope = $('reader-scope').value;
-    if (!levelDefinition(story.language,difficulty)) { $('reader-edit-error').textContent='Choose a reading level for this generation.'; return; }
+    const key = languageKey(story.language), locale = resolveLocale(story.language);
+    if (!levelDefinition(key,difficulty)) { $('reader-edit-error').textContent='Choose a reading level for this generation.'; return; }
     if (ai.available === false || (Array.isArray(state.models) && !state.models.length && $('ai-setup')?.hidden === false)) { $('reader-edit-error').textContent='Open App² → Settings → AI and connect a provider, then return here.'; return; }
     if (!String(model || '').trim()) { $('reader-edit-error').textContent='No AI model is selected. Open Settings and choose an AI model before generating.'; return; }
     if (Array.isArray(state.models) && !state.models.some(item => item.id === model)) { $('reader-edit-error').textContent='The selected AI model is not available now. Open Settings and choose an available model.'; return; }
-    const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[story.language], languageCode: story.language, difficulty, framework: LEVELS[story.language].framework, levelDescription: guideFor(story.language, difficulty), readingSelfReport: readingDescription(story.language, difficulty), languageExpectations: state.languageExpectations[story.language] || '', scope, scopeDescription: scopeGuide(scope, story.language, difficulty), learnerProfile: { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(story.language, difficulty) }, prompt };
-    const instructions = chapterInstructions(LANGUAGES[story.language], difficulty, guideFor(story.language, difficulty), mode);
+    const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', scope, scopeDescription: scopeGuide(scope, locale, difficulty), learnerProfile: { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) }, prompt };
+    const instructions = chapterInstructions(LANGUAGES[key] || languageName(story.language), difficulty, guideFor(key, difficulty), mode, locale);
     const memoryEntries = mode === 'continue' ? (continueMode === 'append' ? entries : entries.slice(0, rewriteIndex + 1)) : entries.slice(0, rewriteIndex);
     const target = {
       storyId: story.id, pathId: path.id, entries, chapterId: chapter.id, sourceVersionId: sourceVersion.id, index: rewriteIndex,
@@ -160,7 +162,7 @@ export function createContinueFlow({
         const proseStageMessage = mode === 'continue' ? 'Writing the next chapter…' : 'Rewriting this chapter…';
         if (runtime.readerGeneration) { runtime.readerGeneration.message = proseStageMessage; renderReaderGeneration(); }
         loading.querySelector('strong').textContent = proseStageMessage;
-        return runContentOperation({kind:mode,language:story.language,input,instructions,config,timings:request.timings,target});
+        return runContentOperation({kind:mode,language:locale,input,instructions,config,timings:request.timings,target});
       });
       showOperationResult(op);
     } catch (error) {

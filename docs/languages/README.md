@@ -24,6 +24,6 @@
 - When a rule changes, replace it and add one line under "Earlier designs" saying what changed and why. Source records follow the [research policy](../research/README.md).
 - Legacy Android prompt sources are pinned at commit `f8fef12` (`android/app/src/main/assets/prompts/`).
 
-## Locale selector (planned)
+## Locale selector
 
-Not built. `localeGuide(locale)` in `js/generation/prompts.js` is the prompt, for any language: use the words, spelling and forms usual in that locale, not overly informal unless the learner asks for it, and without setting the story there. Not tested with a model. Still needed: the setting, saving the locale with each story, and adding the guide to every prompt that writes the target language. Free-text preferences keep priority.
+Shared across every language via `js/core/locales.js` (adding a regional variety is one entry in `LANGUAGE_LOCALES`; single-locale languages hide the picker). Defaults: `de-DE` (Germany), `es-CL` (Chile), `ja-JP` (Japan), `ru-RU` (Russia). `localeGuide(locale)` in `js/generation/prompts.js` is sent on every request that writes the target language (plan, prose, polish and examples), and notes/Define/Explain/detail interpret words according to that locale. New stories store the chosen locale in `story.language` so Continue, Rewrite, help and TTS keep the same variety even if Profile changes later; bare legacy codes resolve to their defaults. Free-text preferences and story briefs keep priority.

@@ -3,6 +3,7 @@
 // Playback itself is js/reader/reader-player.js.
 import { speechUnits, createReaderPlayer, canonicalRange } from './reader-player.js';
 import { speech } from '../bridge.js';
+import { resolveLocale } from '../core/locales.js';
 
 export function createReaderPlayerUi({
   $, SPEECH_LANGUAGES, clearExplanationSelection, closeWordNote, readerPanel, state, stopSpeech, toast,
@@ -12,7 +13,7 @@ export function createReaderPlayerUi({
   let playerCollapseTimer = 0, playerScrubbing = false;
   const PLAYER_ICON_LABELS = { paused: ['Resume', 'Resume listening'], playing: ['Pause', 'Pause listening'] };
   async function runReaderPlayer(story, version, isCurrent) {
-    const language = SPEECH_LANGUAGES[story.language];
+    const language = resolveLocale(story.language) || SPEECH_LANGUAGES[story.language];
     const units = speechUnits(version.title || story.title, version.story, language);
     const player = createReaderPlayer({ speech: trackedSpeech, units, language, rate: state.speechRate, onChange: renderPlayer,
       onError: error => { if (isCurrent()) toast(`Could not play audio: ${error.message}`); } });

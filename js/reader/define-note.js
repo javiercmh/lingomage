@@ -1,6 +1,7 @@
 // Reader → Define (PED-002): an on-demand vocabulary note for the selection, its popover and pending underline.
 // The code is the former js/reader-help.js section, moved verbatim; app.js calls createDefineNote where it used to be.
-import { DEFINE_INSTRUCTIONS, PROMPT_VERSION } from '../generation/prompts.js';
+import { DEFINE_INSTRUCTIONS, PROMPT_VERSION, defineInstructions } from '../generation/prompts.js';
+import { languageKey, languageName, resolveLocale } from '../core/locales.js';
 import { canonicalRange } from './reader-player.js';
 import { failureInfo, recoverySummary } from '../generation/generation-errors.js';
 import { glossaryForTrigger } from './reader-activation.js';
@@ -112,8 +113,9 @@ export function createDefineNote({
       setStatus({ storyId: story.id, pathId: story.activePathId, chapterId: chapter.id, versionId: version.id, kind: 'define', phase: 'working', message: 'Writing a vocabulary note…' });
       const sameView = () => state.readerId === story.id && activeChapter().id === chapter.id && activeVersion().id === version.id;
       try {
-        const input = { language: LANGUAGES[story.language], languageCode: story.language, difficulty: story.difficulty, chapter: { title: version.title || story.title, story: version.story }, start: passage.start, end: passage.end, passage: passage.text, sentence: passage.sentence || '', profile: passage.profile };
-        const raw = await readerAi('define', input, DEFINE_INSTRUCTIONS, defineRequestHost, config);
+        const locale = resolveLocale(story.language);
+        const input = { language: LANGUAGES[languageKey(story.language)] || languageName(story.language), languageCode: locale, difficulty: story.difficulty, chapter: { title: version.title || story.title, story: version.story }, start: passage.start, end: passage.end, passage: passage.text, sentence: passage.sentence || '', profile: passage.profile };
+        const raw = await readerAi('define', input, defineInstructions(locale), defineRequestHost, config);
         let value;
         try { value = JSON.parse(String(raw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
         catch { throw new Error('The AI response was not valid JSON.'); }

@@ -17,7 +17,7 @@ export const COMMON_ZIPF = 6;
 
 const LETTER = /[\p{L}\p{N}]/u;
 export function normalizeWord(word, language) {
-  const form = language === 'ja' ? 'NFKC' : 'NFC';
+  const form = String(language || '').split('-')[0].toLowerCase() === 'ja' ? 'NFKC' : 'NFC';
   return String(word || '').normalize(form).toLocaleLowerCase(language).replace(/ß/g, 'ss').replace(/\p{Nd}/gu, '0');
 }
 
@@ -76,7 +76,7 @@ export function segmentJapanese(text, list) {
 // Word tokens of a span with their Zipf values (null: not in the list, so below ZIPF_FLOOR).
 // Tokens made only of digits are left out: their frequency says nothing about vocabulary.
 export function frequencyTokens(text, language, list) {
-  const tokens = language === 'ja' ? segmentJapanese(text, list)
+  const tokens = String(language || '').split('-')[0].toLowerCase() === 'ja' ? segmentJapanese(text, list)
     : [...new Intl.Segmenter(language, {granularity: 'word'}).segment(String(text || ''))].filter(part => part.isWordLike)
       .map(part => ({text: part.segment, zipf: list.lookup(part.segment)}));
   return tokens.filter(token => /\p{L}/u.test(token.text));

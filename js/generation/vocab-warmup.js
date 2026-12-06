@@ -5,6 +5,7 @@
 import { japaneseSegments } from '../reader/reader-text.js';
 import { speakSelection } from '../reader/reader-speech.js';
 import { speech } from '../bridge.js';
+import { baseLanguage, languageKey, resolveLocale } from '../core/locales.js';
 
 const KINDS = new Set(['create', 'continue', 'rewrite']);
 
@@ -28,7 +29,7 @@ export function warmupVisible(op, held = false) {
 // Japanese headwords with a usable reading get ruby over their kanji only (okurigana stays plain); a reading that
 // cannot be split this way stays over the whole headword, as the reader does for unaligned readings.
 export function headwordSegments(word, reading, language) {
-  if (language !== 'ja' || !reading) return [{ text: word }];
+  if (baseLanguage(language) !== 'ja' || !reading) return [{ text: word }];
   return japaneseSegments(word, [{ text: word, reading }]);
 }
 
@@ -45,7 +46,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     if (!item) return;
     if (counted.has(key) || !signals?.record) return;
     counted.add(key);
-    try { signals.record({ language: view.language, kind: 'note', word: item.front, meaning: item.back, action }); }
+    try { signals.record({ language: languageKey(view.language), kind: 'note', word: item.front, meaning: item.back, action }); }
     catch (error) { console.error('Could not record lookup', error); }
   }
   function createView() {
@@ -148,7 +149,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     const view = root.warmup, item = view.cards[index];
     if (!item || !speech.available) return;
     recordLookup(view, index, 'listen');
-    try { await speakSelection(speech, item.front, SPEECH_LANGUAGES[view.language] || 'en'); }
+    try { await speakSelection(speech, item.front, resolveLocale(view.language) || SPEECH_LANGUAGES[view.language] || 'en'); }
     catch (error) { toast(`Could not play audio: ${error.message}`); }
   }
 
@@ -168,7 +169,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
         ruby.append(document.createTextNode(segment.text)); rt.textContent = segment.reading; ruby.append(rt); front.append(ruby);
       }
       front.classList.toggle('hide-furigana', state.furigana === false);
-      front.lang = SPEECH_LANGUAGES[view.language] || '';
+      front.lang = resolveLocale(view.language) || SPEECH_LANGUAGES[view.language] || '';
       const back = document.createElement('span'); back.className = 'warmup-back';
       card.append(front, back);
       card.addEventListener('click', () => flip(root, index));

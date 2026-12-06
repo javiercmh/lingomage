@@ -3,6 +3,7 @@
 // Composes reader-panels, word-note, reader-position, story-model, and story-memory.
 import { createReaderPanels } from './reader-panels.js';
 import { createWordNote } from './word-note.js';
+import { baseLanguage, languageKey, languageName, resolveLocale } from '../core/locales.js';
 import { createReaderPosition } from './reader-position.js';
 import { pathLabel, createStoryModel } from '../core/story-model.js';
 import { createStoryMemory } from '../generation/story-memory.js';
@@ -135,15 +136,16 @@ export function createReaderView({
   }
   function profileSnapshot(story) {
     const version = state.readerId === story.id ? activeVersion(activeChapter(), story) : null;
-    const level = version?.difficulty || state.standardizedLevels[story.language] || story.readingStartingPoint || story.difficulty || 'beginner';
-    return { language: story.language, readingStartingPoint: level, readingSelfReport: readingDescription(story.language, level), languageExpectations: state.languageExpectations[story.language] || '', profileVersion: PROFILE_DEFINITIONS.version };
+    const key = languageKey(story.language), locale = resolveLocale(story.language);
+    const level = version?.difficulty || state.standardizedLevels[key] || story.readingStartingPoint || story.difficulty || 'beginner';
+    return { language: locale, readingStartingPoint: level, readingSelfReport: readingDescription(key, level), languageExpectations: state.languageExpectations[key] || '', profileVersion: PROFILE_DEFINITIONS.version };
   }
   // Title meta, chapter and path selectors and Previous/Next state for the displayed chapter; shared with in-place refreshes.
   function renderChapterNavigation(story) {
     const chapters = pathChapters(story);
     const meta = $('reader-title-meta'); meta.textContent = '';
     const summary = document.createElement('span'); summary.className = 'reader-meta-summary';
-    summary.textContent = `${LANGUAGES[story.language] || story.language} · Chapter ${state.readerChapter + 1} of ${chapters.length}`; meta.append(summary);
+    summary.textContent = `${LANGUAGES[languageKey(story.language)] || languageName(story.language) || story.language} · Chapter ${state.readerChapter + 1} of ${chapters.length}`; meta.append(summary);
     if (story.paths.length > 1) {
       const name = document.createElement('span'); name.className = 'reader-meta-path';
       name.textContent = `· ${pathLabel(story, selectedPath(story))}`; name.title = pathLabel(story, selectedPath(story)); meta.append(name);
@@ -196,22 +198,22 @@ export function createReaderView({
     if (state.speechVersionKey && state.speechVersionKey !== speechVersionKey) stopSpeech();
     state.speechVersionKey = speechVersionKey;
     renderReaderListen();
-    const title = version.title || story.title;
-    annotatedText($('reader-title'), title, version.title ? version.titleSegments : story.titleSegments, { language: SPEECH_LANGUAGES[story.language] || 'en' });
-    $('reader-title').classList.toggle('hide-furigana', story.language === 'ja' && !state.furigana);
+    const title = version.title || story.title, locale = resolveLocale(story.language) || SPEECH_LANGUAGES[story.language] || 'en', isJa = baseLanguage(story.language) === 'ja';
+    annotatedText($('reader-title'), title, version.title ? version.titleSegments : story.titleSegments, { language: locale });
+    $('reader-title').classList.toggle('hide-furigana', isJa && !state.furigana);
     requestAnimationFrame(fitReaderTitle);
     renderChapterNavigation(story);
     closeWordNote();
     annotatedText($('reader-story'), version.story, version.storySegments, {
-      language: SPEECH_LANGUAGES[story.language] || 'en',
+      language: locale,
       glossary: version.glossary || [],
       onNote: event => activateStoryText(event)
     });
     markParagraphGaps($('reader-story'));
     indexGlossaryTriggers($('reader-story'), version.story, version.glossary || []);
     setReaderTextSize(state.readerFontSize);
-    $('reader-story').classList.toggle('hide-furigana', story.language === 'ja' && !state.furigana);
-    $('furigana-control').hidden = story.language !== 'ja'; $('furigana-toggle').checked = state.furigana;
+    $('reader-story').classList.toggle('hide-furigana', isJa && !state.furigana);
+    $('furigana-control').hidden = !isJa; $('furigana-toggle').checked = state.furigana;
     renderSavedHelp(chapter, version);
     startExposure(story, version);
     $('selection-toolbar').hidden = true; state.readerSelection = null;
@@ -244,7 +246,7 @@ export function createReaderView({
     const entry = { ...(history.state && typeof history.state === 'object' ? history.state : {}), lingomageReader: story.id };
     if (state.readerHistoryEntry) history.replaceState(entry, ''); else history.pushState(entry, '');
     state.readerHistoryEntry = true;
-    selectionMenuRouter.reset(); $('reader-dialog').showModal(); usage.setReader({ storyId: story.id, language: story.language }); setReaderViewport({ width: window.innerWidth, height: window.innerHeight }); restoreReaderPosition(position); rememberReaderPosition(); rememberReaderLocation(); updateReaderNavigation(); renderGenerationRecovery(); if (typeof renderReaderGeneration === 'function') { renderReaderGeneration(); if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => renderReaderGeneration()); } settingsFeedback.sync();
+    selectionMenuRouter.reset(); $('reader-dialog').showModal(); usage.setReader({ storyId: story.id, language: languageKey(story.language) }); setReaderViewport({ width: window.innerWidth, height: window.innerHeight }); restoreReaderPosition(position); rememberReaderPosition(); rememberReaderLocation(); updateReaderNavigation(); renderGenerationRecovery(); if (typeof renderReaderGeneration === 'function') { renderReaderGeneration(); if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => renderReaderGeneration()); } settingsFeedback.sync();
   }
   $('reader-dialog').addEventListener('close', () => {
     usage.setReader(null); stopExposure();

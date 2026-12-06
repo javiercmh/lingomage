@@ -1,3 +1,5 @@
+import { baseLanguage, defaultLocaleFor, resolveLocale } from '../core/locales.js';
+
 const LATIN_AMERICAN_SPANISH = new Set(['AR','BO','CL','CO','CR','CU','DO','EC','GT','HN','MX','NI','PA','PE','PR','PY','SV','UY','VE','419']);
 
 function localeParts(value) {
@@ -11,25 +13,36 @@ function localeParts(value) {
   }
 }
 
-export function chooseSpanishVoice(voices = []) {
-  const spanish = voices.filter(voice => localeParts(voice.language).language === 'es');
+export function chooseVoice(voices = [], locale = '') {
+  const target = localeParts(resolveLocale(locale));
+  if (!target.language) return null;
+  const matching = voices.filter(voice => localeParts(voice.language).language === target.language);
+  const latam = target.language === 'es' && LATIN_AMERICAN_SPANISH.has(target.region);
+  const defaultRegion = localeParts(defaultLocaleFor(target.language)).region;
   const tier = voice => {
     const { region } = localeParts(voice.language);
-    if (region === 'CL') return 0;
-    if (LATIN_AMERICAN_SPANISH.has(region)) return 1;
+    if (target.region && region === target.region) return 0;
+    if (latam && LATIN_AMERICAN_SPANISH.has(region)) return 1;
+    if (defaultRegion && region === defaultRegion) return 1;
     return 2;
   };
-  return spanish.sort((a, b) => tier(a) - tier(b) || Number(Boolean(a.requiresNetwork)) - Number(Boolean(b.requiresNetwork)) || String(a.id).localeCompare(String(b.id)))[0] || null;
+  return matching.sort((a, b) => tier(a) - tier(b) || Number(Boolean(a.requiresNetwork)) - Number(Boolean(b.requiresNetwork)) || String(a.id).localeCompare(String(b.id)))[0] || null;
+}
+
+export function chooseSpanishVoice(voices = [], locale = 'es-CL') {
+  return chooseVoice(voices, locale);
 }
 
 export async function prepareSpeechOptions(speech, text, language) {
-  let options = { text, language };
+  const targetLocale = resolveLocale(language) || language;
+  let options = { text, language: targetLocale };
   let voice = null;
-  if (language === 'es-CL') {
-    const { voices } = await speech.voices();
-    voice = chooseSpanishVoice(voices);
-    if (!voice) throw new Error('No Spanish voice is available. Install Spanish voice data in Android text-to-speech settings.');
-    options = { ...options, voiceId: voice.id };
+  const isSpanish = baseLanguage(targetLocale) === 'es';
+  if (typeof speech?.voices === 'function') {
+    const result = await speech.voices();
+    voice = chooseVoice(result?.voices || [], targetLocale);
+    if (voice) options = { ...options, voiceId: voice.id };
+    else if (isSpanish) throw new Error('No Spanish voice is available. Install Spanish voice data in Android text-to-speech settings.');
   }
   return { options, voice };
 }

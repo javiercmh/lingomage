@@ -1,5 +1,7 @@
 // Profile → Learning languages: the reorderable language rows with level, regional variety and preferences.
 // The code is the former app.js section, moved verbatim; app.js calls createLanguageSettings where it used to be.
+import { baseLanguage, defaultLocaleFor, hasMultipleLocales, localeLabel, localesFor, selectedLocale } from '../core/locales.js';
+
 export function createLanguageSettings({
   $, LANGUAGES, applyStorageBlock, fillLevelOptions, levelDefinition, populateDifficulty, populateTargetPicker,
   readingDescription, state, trySaveSettings
@@ -14,7 +16,12 @@ export function createLanguageSettings({
   const GRIP_SHAPES = [[6, 4], [12, 4], [6, 9], [12, 9], [6, 14], [12, 14]].map(([cx, cy]) => ['circle', { cx, cy, r: 1.6 }]);
   function enabledLanguages() { return state.languageOrder.filter(code => state.targetLanguages[code]); }
   function setLanguageOrder(enabledOrder) { state.languageOrder = [...enabledOrder, ...state.languageOrder.filter(code => !enabledOrder.includes(code))]; }
-  function levelSummary(code) { return levelDefinition(code, state.standardizedLevels[code])?.label || 'Choose a reading level'; }
+  function levelSummary(code) {
+    const level = levelDefinition(code, state.standardizedLevels[code])?.label || 'Choose a reading level';
+    if (!hasMultipleLocales(code)) return level;
+    const region = localeLabel(selectedLocale(code, state.languageLocales));
+    return region ? `${level} · ${region}` : level;
+  }
   function openLanguagePanels() { return new Set([...document.querySelectorAll('.target-language-settings')].filter(panel => !panel.hidden).map(panel => panel.id.slice('language-settings-'.length))); }
   const savePreferences = trySaveSettings;
   function languageFocusKey() {
@@ -23,7 +30,7 @@ export function createLanguageSettings({
     const add = active.closest('#target-language-add .language-add');
     if (add) return `add:${add.dataset.code}`;
     const row = active.closest('#target-language-options .target-language-row');
-    const part = ['language-grip', 'language-toggle', 'target-level', 'knowledge-field', 'language-remove'].find(name => active.classList.contains(name));
+    const part = ['language-grip', 'language-toggle', 'target-locale', 'target-level', 'knowledge-field', 'language-remove'].find(name => active.classList.contains(name));
     return row && part ? `${part}:${row.dataset.code}` : '';
   }
   function restoreLanguageFocus(key) {
@@ -137,19 +144,39 @@ export function createLanguageSettings({
         updateDescription(); summary.textContent = levelSummary(code); updateToggle();
         if ($('language').value === code) populateDifficulty(level.value);
       });
+      const multiLocale = hasMultipleLocales(code);
+      const localeNodes = [];
+      if (multiLocale) {
+        const localeLabelEl = document.createElement('label'); localeLabelEl.className = 'field-label locale-label'; localeLabelEl.htmlFor = `locale-${code}`; localeLabelEl.textContent = 'Region';
+        const localeSelect = document.createElement('select'); localeSelect.id = `locale-${code}`; localeSelect.className = 'field target-level target-locale'; localeSelect.setAttribute('aria-label', `${LANGUAGES[code]} region`);
+        const localeHint = document.createElement('p'); localeHint.className = 'helper'; localeHint.id = `locale-hint-${code}`; localeHint.textContent = 'Regional words, spelling, forms of address and voice.';
+        localeSelect.setAttribute('aria-describedby', localeHint.id);
+        localesFor(code).forEach(item => { const option = document.createElement('option'); option.value = item.code; option.textContent = item.label; localeSelect.append(option); });
+        localeSelect.value = selectedLocale(code, state.languageLocales);
+        localeSelect.addEventListener('change', () => {
+          const base = baseLanguage(code);
+          state.languageLocales = state.languageLocales || {};
+          if (localeSelect.value === defaultLocaleFor(base)) delete state.languageLocales[base];
+          else state.languageLocales[base] = localeSelect.value;
+          if (!savePreferences()) return;
+          summary.textContent = levelSummary(code); updateToggle();
+          populateTargetPicker();
+        });
+        localeNodes.push(localeLabelEl, localeSelect, localeHint);
+      }
       const expectationsLabel = document.createElement('label'); expectationsLabel.className = 'field-label knowledge-label'; expectationsLabel.htmlFor = `expectations-${code}`; expectationsLabel.textContent = 'Language preferences (optional)';
       const expectations = document.createElement('textarea'); expectations.id = `expectations-${code}`; expectations.className = 'field knowledge-field'; expectations.maxLength = 600; expectations.value = state.languageExpectations[code] || '';
-      expectations.placeholder = code === 'es-CL' ? 'E.g. Mexican Spanish, informal tone.' : 'E.g. Regional variety, tone, or spelling.';
+      expectations.placeholder = multiLocale ? 'E.g. Casual tone, dialogue-heavy.' : 'E.g. Regional variety, tone, or spelling.';
       expectations.addEventListener('input', () => { state.languageExpectations[code] = expectations.value.trim(); });
       expectations.addEventListener('change', savePreferences);
-      const expectationsHint = document.createElement('p'); expectationsHint.className = 'helper'; expectationsHint.textContent = 'Regional variety, tone, or spelling.';
+      const expectationsHint = document.createElement('p'); expectationsHint.className = 'helper'; expectationsHint.textContent = multiLocale ? 'Tone, style, or extra preferences. Takes priority over region.' : 'Regional variety, tone, or spelling.';
       const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'language-remove'; remove.textContent = 'Stop learning'; remove.setAttribute('aria-label', `Stop learning ${LANGUAGES[code]}`);
       remove.addEventListener('click', () => {
         delete state.targetLanguages[code]; setLanguageOrder(enabledLanguages());
         if (!savePreferences()) return;
         renderTargetLanguageSettings(openLanguagePanels(), `add-${code}`); populateTargetPicker();
       });
-      settings.append(levelLabel, level, description, expectationsLabel, expectations, expectationsHint, remove);
+      settings.append(levelLabel, level, description, ...localeNodes, expectationsLabel, expectations, expectationsHint, remove);
       row.append(header, settings); container.append(row);
     });
     available.forEach(code => {

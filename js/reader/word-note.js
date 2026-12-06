@@ -3,6 +3,7 @@ import { stripRussianStress, withRussianStress } from './reader-text.js';
 import { glossaryForTrigger } from './reader-activation.js';
 import { speech } from '../bridge.js';
 import { prepareSpeechOptions } from './reader-speech.js';
+import { baseLanguage, resolveLocale } from '../core/locales.js';
 
 export function createWordNote({
   $, SPEECH_LANGUAGES, readerStory, recordNoteLookup, renderReaderGeneration, showExplanationForHelp, state, toast
@@ -73,7 +74,7 @@ export function createWordNote({
       inlineSpeechButton = listen;
       renderInlineSpeech(listen, true);
       try {
-        const { options } = await prepareSpeechOptions(speech, text, SPEECH_LANGUAGES[language]);
+        const { options } = await prepareSpeechOptions(speech, text, resolveLocale(language) || SPEECH_LANGUAGES[language]);
         if (run !== inlineSpeechRun) return;
         await speech.speak(options);
       } catch (error) { if (run === inlineSpeechRun) toast(`Could not play audio: ${error.message}`); }
@@ -93,7 +94,7 @@ export function createWordNote({
       const item = document.createElement('p'); item.className = 'word-note-entry';
       // Lead with the wording as it appears in the text, so Listen plays the real text; the dictionary form follows.
       const shown = surface.trim() || note.word || '';
-      const russian = readerStory().language === 'ru';
+      const russian = baseLanguage(readerStory().language) === 'ru';
       const canonical = russian ? stripRussianStress(note.word || '') : note.word || '';
       const bare = russian ? stripRussianStress(shown) : shown;
       const sameForm = bare.toLowerCase() === canonical.trim().toLowerCase();

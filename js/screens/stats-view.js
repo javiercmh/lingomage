@@ -3,6 +3,7 @@
 import { summarize, hasUsage, ACTIVITY_LABELS, formatDuration, RANGES } from '../tracking/usage-stats.js';
 import { speech } from '../bridge.js';
 import { prepareSpeechOptions } from '../reader/reader-speech.js';
+import { selectedLocale } from '../core/locales.js';
 
 export function createStatsView({
   $, LANGUAGES, SPEECH_LANGUAGES, signals, state, toast, usage
@@ -141,7 +142,7 @@ export function createStatsView({
         const row = document.createElement('li'); row.className = 'lookup-item';
         const open = document.createElement('button'); open.type = 'button'; open.className = 'lookup-row'; open.dataset.lookup = entry.key;
         const words = document.createElement('span'); words.className = 'lookup-text';
-        const word = text('span', 'lookup-word', entry.word); word.lang = SPEECH_LANGUAGES[code] || code;
+        const word = text('span', 'lookup-word', entry.word); word.lang = selectedLocale(code, state.languageLocales) || SPEECH_LANGUAGES[code] || code;
         words.append(word);
         if (entry.meaning) words.append(text('span', 'lookup-meaning', entry.meaning));
         const times = text('span', 'lookup-count', `${entry.lookups}×`);
@@ -182,7 +183,7 @@ export function createStatsView({
   function openLookupDetail(code, key, opener) {
     const entry = signals.ranked(code).find(item => item.key === key);
     if (!entry) return;
-    const lang = SPEECH_LANGUAGES[code] || code, body = $('lookup-detail-body');
+    const lang = selectedLocale(code, state.languageLocales) || SPEECH_LANGUAGES[code] || code, body = $('lookup-detail-body');
     const text = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value });
     lookupDetail = {code, word:entry.word, opener};
     $('lookup-detail-word').textContent = entry.word; $('lookup-detail-word').lang = lang;
@@ -220,7 +221,7 @@ export function createStatsView({
     if (!lookupDetail) return;
     const {code, word} = lookupDetail;
     const detail = lookupDetail; detail.speaking = true;
-    try { const { options } = await prepareSpeechOptions(speech, word, SPEECH_LANGUAGES[code]); if (lookupDetail === detail) await speech.speak(options); }
+    try { const { options } = await prepareSpeechOptions(speech, word, selectedLocale(code, state.languageLocales) || SPEECH_LANGUAGES[code]); if (lookupDetail === detail) await speech.speak(options); }
     catch (error) { if (lookupDetail === detail) toast(`Could not play audio: ${error.message}`); }
     finally { detail.speaking = false; }
   });

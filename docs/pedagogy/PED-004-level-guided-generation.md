@@ -63,3 +63,4 @@ Level choices confuse learners, generated prose is consistently unsuitable for t
 - 2026-12-05: the plan prompt no longer mentions the warm-up and asks for short glosses and one-sentence explanations directly (prompt 2026-12-05.2).
 - 2026-12-06: Spanish guides ask for neutral Latin American Spanish by default, at the learner’s request (prompt 2026-12-06.3; [Spanish](../languages/spanish-chile.md)).
 - 2026-12-06: added the polish pass at C1, C2 and N1 at the learner’s request (prompt 2026-12-06.4).
+- 2026-12-06: added the shared per-language locale selector (`js/core/locales.js`) with `localeGuide(locale)` across target-language prompts and `es-CL` as default Spanish locale, replacing the hardcoded neutral-Spanish rule in guides and polish (prompt 2026-12-06.5).

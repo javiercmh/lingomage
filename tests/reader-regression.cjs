@@ -177,7 +177,10 @@ const assert = require('node:assert/strict');
   assert.equal(speechOptions.voiceId, 'es-cl-offline');
   const german = await prepareSpeechOptions(speechStub, 'Guten Tag', 'de-DE');
   assert.equal(german.options.language, 'de-DE');
-  assert.equal(german.options.voiceId, undefined);
+  assert.equal(german.options.voiceId, 'de-offline');
+  const japanese = await prepareSpeechOptions(speechStub, 'こんにちは', 'ja-JP');
+  assert.equal(japanese.options.language, 'ja-JP');
+  assert.equal(japanese.options.voiceId, undefined);
   console.log('PASS speech uses explicit source locale and prefers Chilean, then Latin American, then available Spanish voices');
 
   // 6. Save before acknowledge lifecycle.

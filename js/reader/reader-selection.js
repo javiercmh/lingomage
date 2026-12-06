@@ -4,6 +4,7 @@
 // that module) moved up beside the toolbar; app.js calls createReaderSelection where the section used to be.
 import { getCanonicalSelection } from './reader-text.js';
 import { speakSelection } from './reader-speech.js';
+import { resolveLocale } from '../core/locales.js';
 import { speech, translation } from '../bridge.js';
 
 export function createReaderSelection({
@@ -13,14 +14,14 @@ export function createReaderSelection({
   function selectedTitle() {
     const value = getCanonicalSelection($('reader-title')); if (!value || !value.text.trim()) return null;
     const story = readerStory(), chapter = activeChapter(story), version = activeVersion(chapter);
-    return { ...value, kind: 'title', storyId: story.id, chapterId: chapter.id, versionId: version.id, language: story.language, languageTag: SPEECH_LANGUAGES[story.language] || 'en', rect: window.getSelection().getRangeAt(0).getBoundingClientRect() };
+    return { ...value, kind: 'title', storyId: story.id, chapterId: chapter.id, versionId: version.id, language: story.language, languageTag: resolveLocale(story.language) || SPEECH_LANGUAGES[story.language] || 'en', rect: window.getSelection().getRangeAt(0).getBoundingClientRect() };
   }
   function selectedPassage() { return selectedBodyPassage() || selectedTitle(); }
   function selectedBodyPassage() {
     const value = getCanonicalSelection($('reader-story')); if (!value || !value.text.trim()) return null;
     const story = readerStory(), chapter = activeChapter(story), version = activeVersion(chapter);
     const selection = window.getSelection(), range = selection.getRangeAt(0);
-    return { ...value, sentence: sentenceContext(version.story, value.start, value.end), storyId: story.id, chapterId: chapter.id, versionId: version.id, language: story.language, languageTag: SPEECH_LANGUAGES[story.language] || 'en', profile: profileSnapshot(story), rect: range.getBoundingClientRect() };
+    return { ...value, sentence: sentenceContext(version.story, value.start, value.end), storyId: story.id, chapterId: chapter.id, versionId: version.id, language: story.language, languageTag: resolveLocale(story.language) || SPEECH_LANGUAGES[story.language] || 'en', profile: profileSnapshot(story), rect: range.getBoundingClientRect() };
   }
   function positionSelectionToolbar(rect = state.readerSelection?.rect) {
     const toolbar = $('selection-toolbar'); if (!rect || toolbar.hidden) return;

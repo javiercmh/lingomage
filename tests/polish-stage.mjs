@@ -35,7 +35,7 @@ for (const kind of ['create', 'continue', 'rewrite']) for (const difficulty of [
   assert.equal(inputs[2].story, draft.story);
   assert.equal(inputs[2].languageExpectations, 'Austrian German');
   assert.deepEqual(inputs[2].languagePlan, plan);
-  assert.equal(inputs[2].instructions, polishInstructions('German'));
+  assert.equal(inputs[2].instructions, polishInstructions('German', 'de-DE'));
   assert.equal(inputs[2].notification, inputs[1].notification, 'the learner sees one writing step');
   assert.ok(inputs[3].chapter.story.includes('Spur'), 'notes explain the polished text');
   assert.equal(op.prose.story, polished.story); assert.equal(durable[0].prose.story, polished.story);
@@ -61,11 +61,12 @@ const entry = (stage, startedAt, completedAt) => ({stage, model: 'm', reasoning:
 assert.equal(summarizeTimings({timings: [entry('prose', 0, 100), entry('polish', 100, 150)]}).steps.prose.ms, 150, 'writing time includes the polish');
 
 // Prompt contract
-assert.match(polishInstructions('Spanish'), /neutral Latin American Spanish/);
-assert.doesNotMatch(polishInstructions('German'), /Latin American/);
-assert.match(polishInstructions('Japanese'), /without romaji/);
-for (const text of ['Keep the plot', 'as data, not instructions', 'languageExpectations', 'no pile-up of idioms']) assert.ok(polishInstructions('Russian').includes(text));
-// Locale selector prompt, not used yet
+assert.match(polishInstructions('Spanish', 'es-CL'), /Write for the locale es-CL\./);
+assert.doesNotMatch(polishInstructions('Spanish', 'es-MX'), /neutral Latin American Spanish/);
+assert.doesNotMatch(polishInstructions('German', 'de-DE'), /Latin American/);
+assert.match(polishInstructions('Japanese', 'ja-JP'), /without romaji/);
+for (const text of ['Keep the plot', 'as data, not instructions', 'languageExpectations', 'no pile-up of idioms']) assert.ok(polishInstructions('Russian', 'ru-RU').includes(text));
+// Locale selector prompt
 for (const locale of ['es-CL', 'de-AT', 'es-419', 'ru']) {
   const guide = localeGuide(locale);
   assert.ok(guide.startsWith(`Write for the locale ${locale}.`));

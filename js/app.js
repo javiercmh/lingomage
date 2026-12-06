@@ -1,4 +1,5 @@
 import { lightTasks } from './core/light-model.js';
+import { hasMultipleLocales, languageKey, localeLabel, selectedLocale } from './core/locales.js';
 import { ai, readFile, writeFile, listFiles, selectionMenu } from './bridge.js';
 import { createSelectionMenuRouter } from './core/selection-menu.js';
 import { SPEECH_RATES } from './reader/reader-player.js';
@@ -43,14 +44,15 @@ const STORY_GUIDES = PROFILE_DEFINITIONS.generationGuides;
 const JOURNEY_DESCRIPTIONS = PROFILE_DEFINITIONS.languages;
 const LEVELS = PROFILE_DEFINITIONS.standardizedLevels;
 const SCOPES = PROFILE_DEFINITIONS.scopes;
-function levelDefinition(language, id) { return LEVELS[language]?.levels.find(level => level.id === id); }
-function guideFor(language, id) { return levelDefinition(language, id)?.guide || STORY_GUIDES[language]?.[id] || ''; }
-function readingDescription(language, id) { return levelDefinition(language, id)?.description || JOURNEY_DESCRIPTIONS[language]?.[id] || ''; }
+function levelDefinition(language, id) { return LEVELS[languageKey(language)]?.levels.find(level => level.id === id); }
+function guideFor(language, id) { const key = languageKey(language); return levelDefinition(key, id)?.guide || STORY_GUIDES[key]?.[id] || ''; }
+function readingDescription(language, id) { const key = languageKey(language); return levelDefinition(key, id)?.description || JOURNEY_DESCRIPTIONS[key]?.[id] || ''; }
 function fillLevelOptions(select, language, selected) {
+  const key = languageKey(language);
   select.textContent = '';
   const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = 'Choose a reading level'; select.append(placeholder);
-  LEVELS[language].levels.forEach(level => { const option = document.createElement('option'); option.value = level.id; option.textContent = level.label; select.append(option); });
-  select.value = levelDefinition(language, selected) ? selected : '';
+  LEVELS[key].levels.forEach(level => { const option = document.createElement('option'); option.value = level.id; option.textContent = level.label; select.append(option); });
+  select.value = levelDefinition(key, selected) ? selected : '';
 }
 const LEGACY_SCOPES = { longer: 'chapter' };
 function normalizeScope(value) { return SCOPES[value] ? value : SCOPES[LEGACY_SCOPES[value]] ? LEGACY_SCOPES[value] : 'scene'; }
@@ -88,7 +90,7 @@ const state = {
   stories: [], current: null, readerPositions: {}, checkpointBlocked: false, storageBlocked: false,
   // Settings (saved in data/settings.json; SETTINGS_ADMIT in js/core/settings-controls.js limits what loads)
   languageOrder: Object.keys(LANGUAGES), standardizedLevels: {}, targetLanguages: {}, learnerProfiles: {},
-  languageExpectations: {}, languageSetupDismissed: false, providerId: '', model: '', reasoning: '', lightModel: '',
+  languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', reasoning: '', lightModel: '',
   lightReasoning: '', lightTasks: null, splitNotes: true, concurrentRequests: true,
   noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true,
   shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1, followAlong: true,
@@ -177,16 +179,26 @@ function setView(name) {
 }
 function storyInput() {
   workspaceStorage.assertWritable();
-  const language = $('language').value, difficulty = $('difficulty').value;
+  const language = $('language').value, locale = selectedLocale(language, state.languageLocales), difficulty = $('difficulty').value;
   const level = levelDefinition(language, difficulty);
   if (!level) throw new Error('Choose a reading level before generating.');
   const scope = $('reading-scope').value;
-  return JSON.stringify({ language: LANGUAGES[language], languageCode: language, difficulty, framework: LEVELS[language].framework, levelDescription: level.guide, readingStartingPoint: state.standardizedLevels[language] || difficulty, readingSelfReport: level.description, languageExpectations: state.languageExpectations[language] || '', scope, scopeDescription: scopeGuide(scope, language, difficulty), profileVersion: PROFILE_DEFINITIONS.version, topic: $('topic').value.trim(), practice: '' });
+  return JSON.stringify({ language: LANGUAGES[language], languageCode: locale, difficulty, framework: LEVELS[language].framework, levelDescription: level.guide, readingStartingPoint: state.standardizedLevels[language] || difficulty, readingSelfReport: level.description, languageExpectations: state.languageExpectations[language] || '', scope, scopeDescription: scopeGuide(scope, locale, difficulty), profileVersion: PROFILE_DEFINITIONS.version, topic: $('topic').value.trim(), practice: '' });
+}
+function updateCreateRegionNote() {
+  const note = $('language-region-note');
+  if (!note) return;
+  const language = $('language').value;
+  if (!hasMultipleLocales(language)) { note.hidden = true; note.textContent = ''; return; }
+  const region = localeLabel(selectedLocale(language, state.languageLocales));
+  note.hidden = !region;
+  note.textContent = region ? `Region: ${region} (change in Profile).` : '';
 }
 function populateDifficulty(selected = '') {
   const language = $('language').value, select = $('difficulty');
   fillLevelOptions(select, language, selected || state.standardizedLevels[language]);
   $('difficulty-description').textContent = readingDescription(language, select.value) || 'Select the description closest to what you can comfortably read.';
+  updateCreateRegionNote();
 }
 function populateTargetPicker(preferred = '') {
   const select = $('language'), previous = preferred || select.value;
@@ -481,6 +493,7 @@ state.standardizedLevels = Object.fromEntries(admitted('standardizedLevels', set
 fillScopeOptions($('reading-scope'), 'scene', $('scope-description'));
 state.learnerProfiles = Object.fromEntries(admitted('learnerProfiles', settings.learnerProfiles).map(([code,value]) => [code,value.slice(0,600)]));
 state.languageExpectations = Object.fromEntries(admitted('languageExpectations', settings.languageExpectations).map(([code,value]) => [code,value.slice(0,600)]));
+state.languageLocales = Object.fromEntries(admitted('languageLocales', settings.languageLocales));
 settingsPersistence.remember();
 renderTargetLanguageSettings(); populateTargetPicker();
 // Positions update in memory while scrolling; write them when the reader closes or the page is hidden.

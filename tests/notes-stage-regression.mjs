@@ -34,6 +34,6 @@ console.log('PASS fixed prose, broad-note prompt, exact forms, note-only reload/
 
 // Settings → Vocabulary notes: the density saved in the operation picks the notes prompt; absent means standard.
 for(const [config,density] of [[{model:'fixture'},'standard'],[{model:'fixture',noteDensity:'more'},'more'],[{model:'fixture',noteDensity:'fewer'},'fewer']]){
-  const run=harness('',config);await run.pipeline.run(run.op);assert.equal(run.notesPrompt,notesInstructions(density),density);
+  const run=harness('',config);await run.pipeline.run(run.op);assert.equal(run.notesPrompt,notesInstructions(density,'de-DE'),density);
 }
 console.log('PASS notes density: saved operation setting selects the notes prompt, standard by default');

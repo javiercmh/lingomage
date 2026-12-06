@@ -2,6 +2,7 @@
 // The code is the former app.js section, moved verbatim; app.js calls createLibraryView where it used to be.
 // Ordering and date labels are js/screens/library-activity.js.
 import { dateSegments, describeDates, planLibrary } from './library-activity.js';
+import { languageKey, languageName } from '../core/locales.js';
 
 export function createLibraryView({
   $, LANGUAGES, beginStorySelection, finishDeletedStoryReader, leaveStorySelection, openReader, openShareDialog,
@@ -98,7 +99,7 @@ export function createLibraryView({
     return line;
   }
   function storyCard(entry, variant, rowStyle) {
-    const story = entry.story, language = LANGUAGES[story.language] || story.language;
+    const story = entry.story, language = LANGUAGES[languageKey(story.language)] || languageName(story.language) || story.language;
     const card = document.createElement('article'); card.className = `story-card story-${variant}${state.storySelectionMode ? ' selecting' : ''}`; card.dataset.storyId = story.id;
     if (state.storySelectionMode) {
       card.classList.toggle('selected-card', state.selectedStoryIds.has(story.id));
@@ -134,7 +135,7 @@ export function createLibraryView({
   function renderLibrary() {
     state.libraryStale = false; closeStoryMenu();
     const list = $('library-list'), toolbar = $('story-selection-toolbar'); list.replaceChildren(toolbar); toolbar.hidden = !state.storySelectionMode;
-    const codes = [...new Set(state.stories.map(story => story.language))].sort((a, b) => (Object.keys(LANGUAGES).indexOf(a) + 1 || 99) - (Object.keys(LANGUAGES).indexOf(b) + 1 || 99));
+    const codes = [...new Set(state.stories.map(story => languageKey(story.language)))].sort((a, b) => (Object.keys(LANGUAGES).indexOf(a) + 1 || 99) - (Object.keys(LANGUAGES).indexOf(b) + 1 || 99));
     // A language filter that no longer matches any story (for example after deleting the last one) returns to All.
     if (codes.length < 2 || !codes.includes(state.libraryLanguage)) state.libraryLanguage = 'all';
     const plan = planLibrary(state.stories, { language: state.libraryLanguage, sort: state.librarySort });

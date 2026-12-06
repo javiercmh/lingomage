@@ -35,7 +35,7 @@ function harness({ language = 'de', story = prose, parallel = false, config = {}
   assert.equal(h.started.length, 1);
   const input = JSON.parse(h.started[0].input);
   assert.equal(input.kind, 'notes'); assert.deepEqual(input.chapter, { title: prose.title, story: '[1]Mia [2]kauft [3]Brot. [4]Mia [5]geht [6]zum [7]Bahnhof.' }); assert.deepEqual(input.languagePlan, { vocabulary: [], grammar: [], guidance: '' });
-  assert.equal(h.started[0].instructions, notesInstructions('more'));
+  assert.equal(h.started[0].instructions, notesInstructions('more', 'de-DE'));
   assert.equal(h.started[0].title, 'Writing vocabulary notes');
   assert.deepEqual(h.applied.result.glossary, glossary); assert.equal(h.applied.result.story, prose.story);
   assert.equal(h.records.length, 0, 'the checkpoint is cleared after applying');

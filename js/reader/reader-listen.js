@@ -1,6 +1,7 @@
 // Reader: fitting the chapter title beside Listen, and whole-chapter listening (start, stop, ownership).
 // The code is the former js/reader-help.js section, moved verbatim; app.js calls createReaderListen where it used to be.
 import { chapterSpeechText, speakChapter } from './reader-speech.js';
+import { languageKey, resolveLocale } from '../core/locales.js';
 import { speech } from '../bridge.js';
 
 export function createReaderListen({
@@ -61,14 +62,14 @@ export function createReaderListen({
     if (readerSpeechKey && readerSpeechKey === state.speechVersionKey) { await stopSpeech(true); return; }
     const version = activeVersion(activeChapter(story));
     const key = state.speechVersionKey, run = ++readerSpeechRun;
-    runtime.playbackContext = { storyId: story.id, language: story.language };
+    runtime.playbackContext = { storyId: story.id, language: languageKey(story.language) };
     readerSpeechOwner = run; readerSpeechKey = key;
     renderReaderListen();
     const isCurrent = () => run === readerSpeechRun && key === state.speechVersionKey && $('reader-dialog').open;
     const text = chapterSpeechText(version, story.title);
     try {
       if (state.playerEnabled) await runReaderPlayer(story, version, isCurrent);
-      else await speakChapter(trackedSpeech, text, SPEECH_LANGUAGES[story.language], isCurrent);
+      else await speakChapter(trackedSpeech, text, resolveLocale(story.language) || SPEECH_LANGUAGES[story.language], isCurrent);
     }
     catch (error) { if (isCurrent()) toast(`Could not play audio: ${error.message}`); }
     finally {

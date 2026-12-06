@@ -1,6 +1,7 @@
 // Reader: story-text activation (vocabulary notes, explained passages), saved help cards with follow-ups and examples,
 // explanation selection mode, help locating in the text, and the loading and chapter status cards. PED-002.
 import { applyExplainedMarks } from './reader-text.js';
+import { resolveLocale } from '../core/locales.js';
 import { createReaderActivation, glossaryForTrigger, normalizeReaderControls } from './reader-activation.js';
 import {
   helpContext, overlappingHelp, renderDetailText, renderHighlightedText, resolvedHelpContext, savedFollowUps,
@@ -48,7 +49,7 @@ export function createHelpCards({
     const list = document.createElement('ol');
     for (const example of examples) {
       const row = document.createElement('li');
-      const sentence = document.createElement('p'); sentence.className = 'help-example-sentence story-text help-text-selectable'; sentence.lang = SPEECH_LANGUAGES[language] || 'en';
+      const sentence = document.createElement('p'); sentence.className = 'help-example-sentence story-text help-text-selectable'; sentence.lang = resolveLocale(language) || SPEECH_LANGUAGES[language] || 'en';
       renderHighlightedText(sentence, example.sentence, example.segments, example.highlightStart, example.highlightEnd, 0, example.sentence.length, { hideFurigana: !state.furigana });
       const translation = document.createElement('p'); translation.className = 'help-context-translation help-text-selectable'; translation.textContent = example.translation;
       const line = document.createElement('div'); line.className = 'help-example-line';
@@ -259,7 +260,7 @@ export function createHelpCards({
         select.addEventListener('click', event => { event.stopPropagation(); beginExplanationSelection(item.id); }); card.append(select);
       }
       const title = item.kind === 'translate' ? document.createElement('strong') : null; if (title) { title.className = 'help-text-selectable'; title.textContent = 'Translation'; }
-      const quote = document.createElement('p'); quote.className = 'help-quote story-text help-text-selectable'; quote.lang = SPEECH_LANGUAGES[readerStory().language] || 'en';
+      const quote = document.createElement('p'); quote.className = 'help-quote story-text help-text-selectable'; quote.lang = resolveLocale(readerStory().language) || SPEECH_LANGUAGES[readerStory().language] || 'en';
       const hasContext = validTextRange(version.story || '', item.contextStart, item.contextEnd) && item.contextStart <= item.start && item.contextEnd >= item.end;
       if (hasContext) renderHighlightedText(quote, version.story, version.storySegments, item.start, item.end, item.contextStart, item.contextEnd, { hideFurigana: !state.furigana });
       else quote.textContent = item.passage;

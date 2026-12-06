@@ -20,7 +20,7 @@ const nfc = value => String(value ?? '').normalize('NFC');
 const selectionText = value => nfc(value).trim().replace(/\s+/g, ' ');
 // One item per word or passage text. Glossary meanings are written per chapter, so they are not part of the
 // identity: a note and a selection of the same text, or the same headword in two chapters, are one item.
-const lexicalText = (text, language) => language === 'ru' ? stripRussianStress(text) : text;
+const lexicalText = (text, language) => String(language || '').split('-')[0].toLowerCase() === 'ru' ? stripRussianStress(text) : text;
 export const itemKey = (word, language) => lexicalText(selectionText(word), language).toLocaleLowerCase();
 const dayNumber = key => { const [y, m, d] = key.split('-').map(Number); return Date.UTC(y, m - 1, d) / 86400000; };
 export const daysBetween = (from, to) => Math.max(0, dayNumber(to) - dayNumber(from));

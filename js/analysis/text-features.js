@@ -26,7 +26,7 @@ const RU_VOWELS = /[аеёиоуыэюя]/giu;
 const ES_STRONG = new Set([...'aeoáéóíú']), ES_VOWEL = new Set([...'aeiouáéíóúü']);
 export function syllables(word, language) {
   const w = word.toLocaleLowerCase(language);
-  if (language === 'ru') return (w.match(RU_VOWELS) || []).length;
+  if (String(language || '').split('-')[0].toLowerCase() === 'ru') return (w.match(RU_VOWELS) || []).length;
   if (language === 'es') {
     let count = 0, previous = '';
     for (let i = 0; i < w.length; i++) {

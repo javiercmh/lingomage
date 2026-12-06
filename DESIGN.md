@@ -104,7 +104,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 
 ### Create
 
-- **Order:** one optional multiline story-idea field, then Reading scope, then Language and Reading level, then Generate. The learning-preferences setup notice sits beside the language fields and links to My languages.
+- **Order:** one optional multiline story-idea field, then Reading scope, then Language (with a quiet helper noting the active region from Profile when that language offers multiple regions) and Reading level, then Generate. The learning-preferences setup notice sits beside the language fields and links to My languages.
 - **Story idea:** one short note between label and textarea, referenced by the field, says ideas may be written in English, the learning language or a mix. Say it once; never imply writing correction.
 - **Reading scope:** a segmented radiogroup, Scene (default) and Chapter, 44px tall, with a one-line helper that follows the selection and describes the shape of each (one focused event with a natural stop; several linked scenes, about three times as long). Independent of reading level; no word counts.
 - **Reading level:** the same per-language options as My languages (PED-004).
@@ -219,7 +219,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 - **My practice:** a period radiogroup (today, 7 days, all time) above one card with total time, rows by language and by activity, each a [disclosure](#disclosure). Durations in hours and minutes; no charts, goals or reset. An empty state says time appears after use. An unreadable file shows an amber notice with Retry, never blocking other screens.
 - **Most looked up** (PED-005): one [disclosure](#disclosure) per language (a single language starts open) with the top 10 rows: the word, its latest meaning on one line and a count. A row opens a detail sheet with Listen, the lookup summary and every meaning with its last sentence; opening it records nothing.
   - Clear (per language) swaps in an inline confirmation. A footer explains the ordering; the empty state says looked-up words appear here.
-- **My languages** (PED-004): enabled languages as [disclosure](#disclosure) rows with a level summary, holding Reading level, language preferences and a red stop-learning action that keeps settings. Remaining languages are dashed add rows.
+- **My languages** (PED-004): enabled languages as [disclosure](#disclosure) rows with a level summary (plus the active region when that language has several), holding Reading level, Region (plain-language names sorted alphabetically; omitted for single-locale languages), language preferences and a red stop-learning action that keeps settings. Remaining languages are dashed add rows.
   - With several languages each row has a 44px drag grip (also Arrow Up/Down, announcing the position); the order applies in Create. No position numbers.
 
 ### Settings

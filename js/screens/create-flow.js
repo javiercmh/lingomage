@@ -9,6 +9,7 @@ import { lightModelChoice } from '../core/light-model.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
 import { recoverySummary, failureInfo, appendFailureDetails, discardFailureMessage } from '../generation/generation-errors.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
+import { selectedLocale } from '../core/locales.js';
 
 export function createCreateFlow({
   $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, guideFor, noteParts, notifyStopped, openReader, persistReaderStory,
@@ -39,13 +40,13 @@ export function createCreateFlow({
       if (!model) throw new Error(String(state.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model before generating.');
       state.model = model.id;
       const chosenEffort = model.reasoningLevels?.includes(state.reasoning) ? state.reasoning : undefined;
-      const languageCode = $('language').value, difficulty = $('difficulty').value;
+      const languageCode = $('language').value, locale = selectedLocale(languageCode, state.languageLocales), difficulty = $('difficulty').value;
       const requestInput = storyInput();
       const requestProfile = JSON.parse(requestInput);
       $('story-form').hidden = true; $('loading-card').hidden = false; { const root = createProgressRoot(); root.hidden = true; delete root.dataset.signature; }
       runtime.creatingStory = true; setReaderGeneration({storyId:null,phase:'working',message:'Writing your story…'});
       $('generation-status').textContent = ai.developmentMock ? 'Using the offline development response.' : 'Weaving your ideas into a story.';
-      const op = await runContentOperation({kind:'create', language:languageCode, input:requestProfile, profileVersion:PROFILE_DEFINITIONS.version, instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty)), config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false}});
+      const op = await runContentOperation({kind:'create', language:locale, input:requestProfile, profileVersion:PROFILE_DEFINITIONS.version, instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale), config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false}});
       showOperationResult(op);
     } catch (error) {
       if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast('Generation cancelled'); return; }

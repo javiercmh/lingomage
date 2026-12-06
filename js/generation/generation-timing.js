@@ -121,7 +121,7 @@ export function plannedSteps(plan) {
   if (plan.kind !== 'notes') steps.push({key: 'prose', ...common, ...(plan.kind === 'examples' ? modelFor('examples') : main)});
   const parts = Math.max(1, Number(plan.notesParts) || 1), opens = plan.progressive === true && parts > 1 && ['create', 'continue', 'rewrite'].includes(plan.kind);
   if (plan.kind !== 'examples') steps.push({key: 'notes', ...common, ...light, parts, ...(opens ? {opens: true} : {})});
-  if (plan.language === 'ja' && plan.kind !== 'notes') steps.push({key: 'readings', ...common, ...modelFor('readings')});
+  if (String(plan.language || '').split('-')[0].toLowerCase() === 'ja' && plan.kind !== 'notes') steps.push({key: 'readings', ...common, ...modelFor('readings')});
   return steps;
 }
 
