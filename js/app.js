@@ -311,7 +311,7 @@ const {
 const {
   activeChapter, activeVersion, closeReaderActions, closeReaderPanels, closeWordNote, confirmReaderRemoval,
   createInlineListenButton, ensureStoryPaths, finishDeletedStoryReader, keepReaderLocation, loadReaderPositions,
-  normalizeChapters, openReader: openReaderView, pathChapters, pendingSummaryCount, persistReaderPosition, positionReaderPanel,
+  normalizeChapters, openReader: openReaderView, openReaderDelete, pathChapters, pendingSummaryCount, persistReaderPosition, positionReaderPanel,
   prepareStoryMemory, profileSnapshot, readerPanel, readerPanels, readerStory, rebuildPathLabel, recentProse,
   rememberReaderPosition, removeReaderContent, renderChapterNavigation, renderChapterRequest,
   renderReaderActions, restoreReaderPosition, selectedPath, sentenceContext, setReaderTextSize,
@@ -452,7 +452,7 @@ const {
 });
 createReaderControls({
   $, clearExplanationSelection, closeReaderActions, closeReaderPanels, closeWordNote, confirmReaderRemoval,
-  fitReaderTitle, keepReaderLocation, pathChapters, persistReaderStory, positionReaderPanel, readerPanels,
+  fitReaderTitle, keepReaderLocation, openReaderDelete, pathChapters, persistReaderStory, positionReaderPanel, readerPanels,
   readerStory, rememberReaderPosition, removeReaderContent, renderReaderGeneration, restoreReaderPosition,
   selectedPath, setReaderViewport, setRestoringPathPosition, state, toast, toggleReaderActions, trySaveSettings,
   updateReader, updateReaderNavigation

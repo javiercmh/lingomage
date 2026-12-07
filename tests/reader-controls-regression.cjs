@@ -75,6 +75,7 @@ const assert = require('node:assert/strict');
     closeReaderPanels: view.closeReaderPanels,
     closeWordNote: view.closeWordNote,
     confirmReaderRemoval: view.confirmReaderRemoval,
+    openReaderDelete: view.openReaderDelete,
     fitReaderTitle: () => {},
     keepReaderLocation: view.keepReaderLocation,
     pathChapters: view.pathChapters,

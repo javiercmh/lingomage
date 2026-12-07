@@ -89,7 +89,7 @@ const assert = require('node:assert/strict');
     const { c, dom, story, $, saves } = harness();
     const shared = JSON.stringify(story.chapters[0].help[0]);
     c.confirmReaderRemoval('chapters');
-    assert.match($('reader-removal-message').textContent, /Chapters 2–3/);
+    assert.match($('reader-removal-message').textContent, /Chapters 2–3 .* Main story\. Other storylines/);
     assert.equal(dom.document.activeElement, $('reader-removal-cancel'));
     assert.equal(saves(), 0);
     assert.equal(c.removeReaderContent(), true);
@@ -166,7 +166,7 @@ const assert = require('node:assert/strict');
       const before = JSON.stringify(story);
       assert.equal(c.removeReaderContent(target(story, 'original', 'path')), false);
       c.renderReaderActions();
-      assert.equal($('reader-delete-path').disabled, true);
+      assert.equal($('reader-delete').disabled, true);
       assert.equal(JSON.stringify(story), before);
       c.state[key] = null;
     }
@@ -178,12 +178,7 @@ const assert = require('node:assert/strict');
   {
     const h = harness(), { c, story } = h;
     c.state.readerChapter = 0;
-    c.confirmReaderRemoval('chapters');
-    assert.equal(c.state.readerRemoval.kind, 'path');
-    story.paths = [story.paths[0]];
-    c.confirmReaderRemoval('chapters');
-    assert.equal(h.deleted().has('S'), true);
-    c.confirmReaderRemoval('path');
+    c.confirmReaderRemoval('story');
     assert.equal(h.deleted().has('S'), true);
     c.state.current = story;
     c.finishDeletedStoryReader(new Set(['S']));
@@ -193,11 +188,6 @@ const assert = require('node:assert/strict');
   }
   {
     const { c, dom, $ } = harness();
-    c.renderReaderActions();
-    assert.equal($('reader-remove-chapters').textContent, 'Remove Chapter 2 onward…');
-    c.state.readerChapter = 2;
-    c.renderReaderActions();
-    assert.equal($('reader-remove-chapters').textContent, 'Remove Chapter 3…');
     c.toggleReaderActions();
     assert.equal($('reader-actions-menu').hidden, false);
     c.closeReaderActions(true);
@@ -207,6 +197,65 @@ const assert = require('node:assert/strict');
     c.ensureStoryPaths(legacy);
     assert.equal(legacy.paths.length, 1);
     assert.equal(legacy.nextAlternateNumber, 1);
+  }
+  // Delete sheet: only the choices that apply, each naming its storyline when there are several.
+  {
+    const h = harness(), { c, story, $ } = h;
+    const offered = () => ['chapter', 'chapters', 'path', 'story'].filter(kind => !$(`reader-delete-${kind}`).hidden);
+    c.openReaderDelete();
+    assert.deepEqual(offered(), ['chapter', 'chapters', 'path', 'story']);
+    assert.equal($('reader-delete-chapter-sub').textContent, 'Chapter 2, only in Main story');
+    assert.equal($('reader-delete-chapters-sub').textContent, 'Chapters 2–3, only in Main story');
+    assert.equal($('reader-delete-story-sub').textContent, 'All 3 storylines');
+    c.confirmReaderRemoval('chapter');
+    assert.equal($('reader-removal-title').textContent, 'Delete Chapter 2?');
+    assert.match($('reader-removal-message').textContent, /Original middle.*Main story\. Other storylines/);
+    for (const index of [0, 2]) { c.state.readerChapter = index; c.openReaderDelete(); assert.deepEqual(offered(), ['chapter', 'path', 'story']); }
+    story.paths = [story.paths[0]]; c.state.readerChapter = 1; c.openReaderDelete();
+    assert.deepEqual(offered(), ['chapter', 'chapters', 'story']);
+    assert.equal($('reader-delete-chapter-sub').textContent, 'Chapter 2');
+    c.confirmReaderRemoval('chapter');
+    assert.doesNotMatch($('reader-removal-message').textContent, /storyline|Main story/);
+    story.paths[0].entries.length = 1; c.state.readerChapter = 0; c.openReaderDelete();
+    assert.equal(h.deleted().has('S'), true, 'a one-chapter story goes straight to deleting the story');
+  }
+  // One chapter from the middle: later chapters stay, only this path and its later memory change.
+  {
+    const { c, story } = harness(), others = JSON.stringify(story.paths.slice(1));
+    assert.equal(c.removeReaderContent(target(story, 'original', 'chapter', 1)), true);
+    assert.deepEqual(story.paths[0].entries.map(entry => entry.versionId), ['a', 'c']);
+    assert.equal(JSON.stringify(story.paths.slice(1)), others);
+    assert.equal(story.chapters.some(chapter => chapter.versions.some(version => version.id === 'b')), false);
+    assert.deepEqual(story.memories.map(record => record.lineage.join()), ['a', 'a,bx', 'ax']);
+    assert.equal(c.state.readerChapter, 1, 'shows the chapter that took its place');
+    assert.equal(c.state.readerPositions['S:original'].chapterId, 'C');
+  }
+  // First chapter shared with another path: it stays there; the last chapter falls back to the one before.
+  {
+    const { c, story } = harness();
+    assert.equal(c.removeReaderContent(target(story, 'original', 'chapter', 0)), true);
+    assert.deepEqual(story.paths[0].entries.map(entry => entry.versionId), ['b', 'c']);
+    assert(story.chapters.some(chapter => chapter.versions.some(version => version.id === 'a')));
+    assert.equal(story.story, 'Original middle');
+    assert.equal(c.removeReaderContent(target(story, 'original', 'chapter', 1)), true);
+    assert.equal(c.state.readerChapter, 0);
+    assert.equal(c.removeReaderContent(target(story, 'original', 'chapter', 0)), false, 'a path keeps its only chapter');
+  }
+  // The branch label follows the path's own numbering.
+  {
+    const { c, story } = harness();
+    assert.equal(c.removeReaderContent(target(story, 'alt1', 'chapter', 0)), true);
+    assert.equal(story.paths[1].forkChapter, 1);
+    const again = harness();
+    assert.equal(again.c.removeReaderContent(target(again.story, 'alt1', 'chapter', 1)), true);
+    assert.equal(again.story.paths[1].forkChapter, undefined, 'the branching chapter was the last one');
+  }
+  // An imported story keeps its own title.
+  {
+    const { c, story } = harness();
+    Object.assign(story, { source: 'text', title: 'The Book' });
+    assert.equal(c.removeReaderContent(target(story, 'original', 'chapter', 0)), true);
+    assert.equal(story.title, 'The Book');
   }
   {
     const { c, story } = harness();

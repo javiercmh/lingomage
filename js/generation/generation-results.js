@@ -43,7 +43,7 @@ export function createGenerationResults({
     if (selectedPath(story)?.id !== op.target?.pathId) return false;
     if ($('word-note-popover')?.hidden === false || $('selection-toolbar')?.hidden === false) return false;
     if (state.player || state.explanationSelectionMode) return false;
-    if (['continue-choice-dialog', 'share-dialog', 'reader-removal-dialog', 'notes-rebuild-dialog', 'memory-rebuild-dialog'].some(id => $(id)?.open)) return false;
+    if (['continue-choice-dialog', 'share-dialog', 'reader-delete-dialog', 'reader-removal-dialog', 'notes-rebuild-dialog', 'memory-rebuild-dialog'].some(id => $(id)?.open)) return false;
     return elementInView($('reader-chapter-status'), true);
   }
   function openContinueResult(story, op) {

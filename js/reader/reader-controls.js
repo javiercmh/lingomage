@@ -4,14 +4,17 @@ import { t } from '../core/i18n.js';
 
 export function createReaderControls({
   $, clearExplanationSelection, closeReaderActions, closeReaderPanels, closeWordNote, confirmReaderRemoval,
-  fitReaderTitle, keepReaderLocation, pathChapters, persistReaderStory, positionReaderPanel, readerPanels,
+  fitReaderTitle, keepReaderLocation, openReaderDelete, pathChapters, persistReaderStory, positionReaderPanel, readerPanels,
   readerStory, rememberReaderPosition, removeReaderContent, renderReaderGeneration, restoreReaderPosition,
   selectedPath, setReaderViewport, setRestoringPathPosition, state, toast, toggleReaderActions, trySaveSettings,
   updateReader, updateReaderNavigation
 }) {
   $('reader-actions-toggle').addEventListener('click', toggleReaderActions);
-  $('reader-remove-chapters').addEventListener('click', () => confirmReaderRemoval('chapters'));
-  $('reader-delete-path').addEventListener('click', () => confirmReaderRemoval('path'));
+  $('reader-delete').addEventListener('click', openReaderDelete);
+  for (const kind of ['chapter', 'chapters', 'path', 'story']) $(`reader-delete-${kind}`).addEventListener('click', () => confirmReaderRemoval(kind));
+  $('reader-delete-cancel').addEventListener('click', () => $('reader-delete-dialog').close());
+  $('reader-delete-dialog').addEventListener('close', () => $('reader-actions-toggle').focus({ preventScroll: true }));
+  $('reader-delete-dialog').addEventListener('click', event => { if (event.target === $('reader-delete-dialog')) $('reader-delete-dialog').close(); });
   $('reader-removal-confirm').addEventListener('click', () => removeReaderContent());
   $('reader-removal-cancel').addEventListener('click', () => $('reader-removal-dialog').close());
   $('reader-removal-dialog').addEventListener('close', () => { state.readerRemoval = null; $('reader-actions-toggle').focus(); });
