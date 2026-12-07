@@ -1,11 +1,12 @@
-// Settings → Language: App language (interface) and Explanations in (AI-written notes, explanations, translations).
-import { DISPLAY_LANGUAGES, isDisplayLanguage, localize, t } from './i18n.js';
+// Settings → Language (interface) and the Explanation language default of Profile → My languages (AI-written notes,
+// explanations, translations). Each language's own choice is in js/screens/language-settings.js.
+import { DISPLAY_LANGUAGES, defaultExplanationLanguage, isDisplayLanguage, localize, t } from './i18n.js';
 
-export function createDisplayLanguage({ $, state, trySaveSettings, blockedReason, reload }) {
+export function createDisplayLanguage({ $, state, syncLanguageSettings, trySaveSettings, blockedReason, reload }) {
   const app = $('app-language'), explanations = $('explanation-language'), note = $('app-language-note');
   const option = (value, label) => Object.assign(document.createElement('option'), { value, textContent: label });
   app.append(option('auto', t('Phone language')));
-  explanations.append(option('app', t('Same as app language')));
+  explanations.append(option('app', t('Same as app ({language})', { language: DISPLAY_LANGUAGES[defaultExplanationLanguage({})] })));
   for (const [code, name] of Object.entries(DISPLAY_LANGUAGES)) for (const select of [app, explanations]) {
     const item = option(code, name); item.lang = code; select.append(item);
   }
@@ -21,6 +22,6 @@ export function createDisplayLanguage({ $, state, trySaveSettings, blockedReason
     state.appLanguage = app.value;
     if (trySaveSettings()) reload();
   });
-  explanations.addEventListener('change', () => { state.explanationLanguage = explanations.value; trySaveSettings(); });
+  explanations.addEventListener('change', () => { state.explanationLanguage = explanations.value; if (trySaveSettings()) syncLanguageSettings(); });
   return { syncDisplayLanguage };
 }

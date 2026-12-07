@@ -1,11 +1,12 @@
 # Display languages
 
-The interface is available in English, German, Spanish, Japanese and Russian (`DISPLAY_LANGUAGES` in `js/core/i18n.js`). Settings → Language has two independent preferences:
+The interface is available in English, German, Spanish, Japanese and Russian (`DISPLAY_LANGUAGES` in `js/core/i18n.js`). The preferences are App language (Settings → Language) and Explanation language (Profile → My languages), a default plus an optional choice in each language:
 
 | Preference | Field in `data/settings.json` | Covers | Absent means |
 | --- | --- | --- | --- |
 | App language | `appLanguage`: a language code, or `auto` for the phone's language | Everything the app itself says | English (installs from before the preference). New installs are seeded with `auto` |
-| Explanations in | `explanationLanguage`: a language code, or `app` | AI-written notes, explanations, plan meanings and translations, from the next request on | Same as App language |
+| Explanation language (default) | `explanationLanguage`: a language code, or `app` | AI-written notes, explanations, plan meanings and translations, from the next request on | Same as App language |
+| Explanation language (one language) | `explanationLanguages`: a map from the base code of the language being learned (`es` for every region) to a language code | The same, for that language; kept after Stop learning | The default |
 
 App² screens, the device translator and story text are not affected.
 
@@ -21,6 +22,7 @@ App² screens, the device translator and story text are not affected.
 
 ## Explanation language
 
+- `explanationLanguage(state, learning)` in `js/core/i18n.js` resolves it: the language's own choice, then the default, then the App language. Every request passes the language being learned (the story's, or the one picked in Create).
 - `inLanguage()` in `js/generation/prompts.js` adapts the prompts. English requests keep their exact wording when learning another language. When the explanation language is the one being learned (including English for English stories), the prompt asks for a simpler, monolingual-dictionary style.
 - An operation saves the choice with its configuration, so Resume keeps it. Saved content records it (`explanationLanguage` on versions, help and notes rebuilds; `lang` on notes and lookup meanings); absent means English. Existing content is never rewritten; Rebuild vocabulary notes uses the current choice.
 - Validation: English, German and Spanish meanings need a Latin letter. Japanese and Russian replies are refused when no note uses that script. The three Latin-script languages cannot be told apart this way.

@@ -95,7 +95,7 @@ const state = {
   stories: [], current: null, readerPositions: {}, checkpointBlocked: false, storageBlocked: false,
   // Settings (saved in data/settings.json; SETTINGS_ADMIT in js/core/settings-controls.js limits what loads)
   languageOrder: Object.keys(LANGUAGES), standardizedLevels: {}, targetLanguages: {}, learnerProfiles: {},
-  appLanguage: 'en', explanationLanguage: 'app',
+  appLanguage: 'en', explanationLanguage: 'app', explanationLanguages: {},
   languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', reasoning: '', lightModel: '',
   lightReasoning: '', lightTasks: null, splitNotes: true, concurrentRequests: true,
   noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true,
@@ -476,7 +476,7 @@ const {
   trySaveSettings
 });
 const displayLanguage = createDisplayLanguage({
-  $, state, trySaveSettings, reload: () => window.location.reload(),
+  $, state, syncLanguageSettings, trySaveSettings, reload: () => window.location.reload(),
   blockedReason: () => unsavedWorkReason({state, pipeline: runtime.pipeline, persistence: settingsPersistence})
 });
 $('reader-level').addEventListener('change', () => { $('reader-level-description').textContent = t(readingDescription(readerStory().language, $('reader-level').value)); });
@@ -511,6 +511,7 @@ fillScopeOptions($('reading-scope'), 'scene', $('scope-description'));
 state.learnerProfiles = Object.fromEntries(admitted('learnerProfiles', settings.learnerProfiles).map(([code,value]) => [code,value.slice(0,600)]));
 state.languageExpectations = Object.fromEntries(admitted('languageExpectations', settings.languageExpectations).map(([code,value]) => [code,value.slice(0,600)]));
 state.languageLocales = Object.fromEntries(admitted('languageLocales', settings.languageLocales));
+state.explanationLanguages = Object.fromEntries(admitted('explanationLanguages', settings.explanationLanguages));
 displayLanguage.syncDisplayLanguage();
 settingsPersistence.remember();
 renderTargetLanguageSettings(); populateTargetPicker();

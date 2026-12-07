@@ -81,7 +81,13 @@ export function translatePage(root) {
   for (const name of ATTRIBUTES) for (const node of root.querySelectorAll(`[${name}]`)) { const text = translated(node.getAttribute(name)); if (text !== null) node.setAttribute(name, text); }
 }
 
-// Language of notes, explanations and translations: the learner's choice, else the App language.
-export const explanationLanguage = state => isDisplayLanguage(state?.explanationLanguage) ? state.explanationLanguage : current;
+// Language of notes, explanations and translations: the choice for the language being learned, else the default for
+// all languages, else the App language. `learning` is required, so a caller cannot silently skip the first.
+export function explanationLanguage(state, learning) {
+  if (!learning) throw new Error('explanationLanguage needs the language being learned.');
+  const own = state?.explanationLanguages?.[String(learning).split('-')[0].toLowerCase()];
+  return isDisplayLanguage(own) ? own : defaultExplanationLanguage(state);
+}
+export const defaultExplanationLanguage = state => isDisplayLanguage(state?.explanationLanguage) ? state.explanationLanguage : current;
 // Saved with operations and content. English is the absent value, as in everything saved before this preference.
-export const explanationField = state => { const code = explanationLanguage(state); return code === 'en' ? {} : { explanationLanguage: code }; };
+export const explanationField = (state, learning) => { const code = explanationLanguage(state, learning); return code === 'en' ? {} : { explanationLanguage: code }; };

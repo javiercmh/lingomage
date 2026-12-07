@@ -198,7 +198,7 @@ export function createReaderRequests({
         const retainedHistory = followUpEdit ? savedHistory.slice(0, followUpEdit.index) : savedHistory;
         const promptHistory = followUpEdit ? retainedHistory.filter(entry => entry.action !== 'examples') : retainedHistory;
         const previousExplanation = existingHelp ? JSON.stringify({ explanation: existingHelp.text, followUps: promptHistory.map(entry => ({ action: entry.action || 'detail', question: entry.followUp || '', text: entry.text || '', examples: entry.examples })) }) : '';
-        const key = languageKey(story.language), locale = resolveLocale(story.language), explaining = explanationLanguage(state), explainingField = explanationField(state);
+        const key = languageKey(story.language), locale = resolveLocale(story.language), explaining = explanationLanguage(state, locale), explainingField = explanationField(state, locale);
         const helpInput={ action, language:LANGUAGES[key] || languageName(story.language), languageCode:locale, difficulty:story.difficulty, sourceText:version.story, start:passage.start, end:passage.end, passage:passage.text, ...context, profile:passage.profile, followUp, previousExplanation };
         if (action === 'examples') {
           const op=await runContentOperation({kind:'examples',language:locale,input:helpInput,instructions:helpInstructions(action, locale, explaining),config:{providerId,model,reasoning,light:lightModelChoice(state),retryBroken:state.retryBrokenReplies !== false,...explainingField},target:{storyId:story.id,chapterId:chapter.id,versionId:version.id,helpId:existingHelp.id,start:passage.start,end:passage.end,passage:passage.text}});

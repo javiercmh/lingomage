@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { DISPLAY_LANGUAGES, configureLanguage, explanationField, explanationLanguage, localize, resolveAppLanguage, t, tn } from '../js/core/i18n.js';
 import { defineInstructions, helpInstructions, notesInstructions, planInstructions } from '../js/generation/prompts.js';
 import { validateDefinedNote, validateNotes } from '../js/generation/learning-validation.js';
+import { mergeSettings, settingsChanges, settingsSnapshot, validSettings } from '../js/core/workspace-storage.js';
 import { recoverySummary } from '../js/generation/generation-errors.js';
 
 const root = new URL('../', import.meta.url).pathname;
@@ -75,10 +76,28 @@ for (const code of codes) {
 
 // Explanations follow their own preference, else the App language; English is saved as the absent value.
 configureLanguage('es', catalogs.es);
-assert.equal(explanationLanguage({ explanationLanguage: 'ja' }), 'ja');
-assert.equal(explanationLanguage({ explanationLanguage: 'app' }), 'es');
-assert.deepEqual(explanationField({ explanationLanguage: 'app' }), { explanationLanguage: 'es' });
-assert.deepEqual(explanationField({ explanationLanguage: 'en' }), {});
+assert.equal(explanationLanguage({ explanationLanguage: 'ja' }, 'de'), 'ja');
+assert.equal(explanationLanguage({ explanationLanguage: 'app' }, 'de'), 'es');
+assert.deepEqual(explanationField({ explanationLanguage: 'app' }, 'de'), { explanationLanguage: 'es' });
+assert.deepEqual(explanationField({ explanationLanguage: 'en' }, 'de'), {});
+// A language's own choice comes first, for every region of it; an unknown one falls back.
+const own = { explanationLanguage: 'ja', explanationLanguages: { es: 'ru', de: 'en', ru: 'xx' } };
+assert.deepEqual(['es', 'es-MX', 'de-AT', 'ru', 'ja-JP'].map(code => explanationLanguage(own, code)), ['ru', 'ru', 'en', 'ja', 'ja']);
+assert.deepEqual(explanationField(own, 'de-AT'), {});
+assert.deepEqual(explanationField(own, 'es-MX'), { explanationLanguage: 'ru' });
+assert.throws(() => explanationLanguage(own), /being learned/);
+assert.throws(() => explanationField(own), /being learned/);
+// Every request passes the language being learned, and the default lives beside the languages, not in Settings.
+for (const file of walk(join(root, 'js')).filter(file => !file.endsWith('core/i18n.js')))
+  assert.doesNotMatch(readFileSync(file, 'utf8'), /explanation(Language|Field)\(state\)/, file);
+const page = readFileSync(join(root, 'index.html'), 'utf8');
+assert(page.indexOf('id="explanation-language"') > page.indexOf('id="my-languages"') && page.indexOf('id="explanation-language"') < page.indexOf('id="view-settings"'));
+// The choices persist; entries this version does not know survive a save, and a removed one goes.
+assert.equal(validSettings({ explanationLanguages: { de: 'en' } }), true);
+assert.equal(validSettings({ explanationLanguages: 'en' }), false);
+const before = settingsSnapshot({ explanationLanguages: { de: 'en', ja: 'ru' } }), after = settingsSnapshot({ explanationLanguages: { de: 'es' } });
+assert.deepEqual(mergeSettings({ explanationLanguages: { fr: 'en', de: 'en', ja: 'ru' } }, after, before, { explanationLanguages: code => code !== 'fr' }).explanationLanguages, { fr: 'en', de: 'es' });
+assert.deepEqual(settingsChanges(before, after).map(change => change.path.join('.')), ['explanationLanguages.de', 'explanationLanguages.ja']);
 configureLanguage('en');
 
 // English requests keep their wording; other languages never ask for English, except the writer's own plan guidance.

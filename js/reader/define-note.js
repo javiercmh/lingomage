@@ -114,7 +114,7 @@ export function createDefineNote({
       setStatus({ storyId: story.id, pathId: story.activePathId, chapterId: chapter.id, versionId: version.id, kind: 'define', phase: 'working', message: t('Writing a vocabulary note…') });
       const sameView = () => state.readerId === story.id && activeChapter().id === chapter.id && activeVersion().id === version.id;
       try {
-        const locale = resolveLocale(story.language), explaining = explanationLanguage(state);
+        const locale = resolveLocale(story.language), explaining = explanationLanguage(state, locale);
         const input = { language: LANGUAGES[languageKey(story.language)] || languageName(story.language), languageCode: locale, difficulty: story.difficulty, chapter: { title: version.title || story.title, story: version.story }, start: passage.start, end: passage.end, passage: passage.text, sentence: passage.sentence || '', profile: passage.profile };
         const raw = await readerAi('define', input, defineInstructions(locale, explaining), defineRequestHost, config);
         let value;

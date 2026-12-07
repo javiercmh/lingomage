@@ -488,7 +488,7 @@ button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px
 
 .target-language-settings > .target-level { margin-bottom: 0; }
 .target-language-settings > .helper { margin-top: 6px; }
-.target-language-settings > .locale-label, .target-language-settings > .knowledge-label { margin-top: 22px; }
+.target-language-settings > .locale-label, .target-language-settings > .explanation-label, .target-language-settings > .knowledge-label { margin-top: 22px; }
 
 #story-form .input-language-note { margin: 6px 0 8px; }
 
@@ -678,7 +678,7 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 
 /* Languages: a wide row toggle, optional grip handles and an Add list. */
 .target-language-header { display: flex; align-items: center; }
-.language-toggle { display: flex; flex: 1; min-width: 0; min-height: 60px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 8px 0 10px; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.language-toggle { display: flex; flex: 1; min-width: 0; min-height: 60px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 10px; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .language-toggle-text { display: grid; min-width: 0; gap: 2px; }
 .language-toggle-text strong { font-size: 15px; font-weight: 680; }
 .language-toggle-text small { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
@@ -763,6 +763,9 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 #view-profile > .settings-footer { margin: 8px 2px 14px; text-align: left; }
 #my-languages .panel { margin: 0; padding: 14px 16px 16px; }
 #my-languages .language-group-label { margin: 16px 2px 8px; }
+/* Room for the bracketed language name at 320px. */
+select.field.target-explanation { padding-right: 40px; }
+.language-order-hint { margin: -4px 2px 10px; }
 .back-btn { display: inline-flex; width: auto; min-height: 44px; align-items: center; margin: 0 0 14px -2px; padding: 0 14px; }
 .stats-list li.stats-language { display: block; padding: 0; }
 .stats-language-toggle { display: flex; width: calc(100% + 12px); min-height: 44px; align-items: center; gap: 12px; margin: 0 -6px; padding: 8px 6px; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }

@@ -9,7 +9,7 @@ Interaction details are in [`DESIGN.md`](../../DESIGN.md); pipeline and storage 
 
 ## Decisions
 
-**Language:** notes, explanations and translations are written in the learner's chosen [explanation language](../architecture/display-languages.md#explanation-language): English, German, Spanish, Japanese or Russian. Choosing the language being learned gives simpler, monolingual explanations.
+**Language:** notes, explanations and translations are written in the learner's chosen [explanation language](../architecture/display-languages.md#explanation-language): English, German, Spanish, Japanese or Russian, optionally a different one for each language being learned. Choosing the language being learned gives simpler, monolingual explanations.
 
 ### Explain selected text
 

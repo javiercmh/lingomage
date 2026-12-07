@@ -1,6 +1,6 @@
 // Profile → Learning languages: the reorderable language rows with level, regional variety and preferences.
 // The code is the former app.js section, moved verbatim; app.js calls createLanguageSettings where it used to be.
-import { localize, t } from '../core/i18n.js';
+import { DISPLAY_LANGUAGES, defaultExplanationLanguage, explanationLanguage, isDisplayLanguage, localize, t } from '../core/i18n.js';
 import { baseLanguage, defaultLocaleFor, hasMultipleLocales, localeLabel, localesFor, selectedLocale } from '../core/locales.js';
 
 export function createLanguageSettings({
@@ -19,9 +19,9 @@ export function createLanguageSettings({
   function setLanguageOrder(enabledOrder) { state.languageOrder = [...enabledOrder, ...state.languageOrder.filter(code => !enabledOrder.includes(code))]; }
   function levelSummary(code) {
     const level = t(levelDefinition(code, state.standardizedLevels[code])?.label || 'Choose a reading level');
-    if (!hasMultipleLocales(code)) return level;
-    const region = localeLabel(selectedLocale(code, state.languageLocales));
-    return region ? `${level} · ${region}` : level;
+    const region = hasMultipleLocales(code) ? localeLabel(selectedLocale(code, state.languageLocales)) : '';
+    const explained = t('Explained in {language}', { language: DISPLAY_LANGUAGES[explanationLanguage(state, code)] });
+    return [level, region, explained].filter(Boolean).join(' · ');
   }
   function openLanguagePanels() { return new Set([...document.querySelectorAll('.target-language-settings')].filter(panel => !panel.hidden).map(panel => panel.id.slice('language-settings-'.length))); }
   const savePreferences = trySaveSettings;
@@ -31,7 +31,7 @@ export function createLanguageSettings({
     const add = active.closest('#target-language-add .language-add');
     if (add) return `add:${add.dataset.code}`;
     const row = active.closest('#target-language-options .target-language-row');
-    const part = ['language-grip', 'language-toggle', 'target-locale', 'target-level', 'knowledge-field', 'language-remove'].find(name => active.classList.contains(name));
+    const part = ['language-grip', 'language-toggle', 'target-locale', 'target-explanation', 'target-level', 'knowledge-field', 'language-remove'].find(name => active.classList.contains(name));
     return row && part ? `${part}:${row.dataset.code}` : '';
   }
   function restoreLanguageFocus(key) {
@@ -105,6 +105,7 @@ export function createLanguageSettings({
     const enabled = enabledLanguages(), available = state.languageOrder.filter(code => !state.targetLanguages[code]);
     container.hidden = !enabled.length; $('language-add-heading').hidden = addList.hidden = !available.length;
     $('language-learning-heading').hidden = !enabled.length;
+    $('language-order-hint').hidden = enabled.length < 2;
     $('language-empty').hidden = Boolean(enabled.length);
     enabled.forEach(code => {
       const row = document.createElement('div'); row.className = 'target-language-row'; row.dataset.code = code;
@@ -165,6 +166,19 @@ export function createLanguageSettings({
         });
         localeNodes.push(localeLabelEl, localeSelect, localeHint);
       }
+      const explanationLabel = document.createElement('label'); explanationLabel.className = 'field-label explanation-label'; explanationLabel.htmlFor = `explanation-${code}`; explanationLabel.textContent = t('Explanation language');
+      const explanation = document.createElement('select'); explanation.id = `explanation-${code}`; explanation.className = 'field target-level target-explanation'; explanation.setAttribute('aria-label', t('{language} explanation language', { language: LANGUAGES[code] }));
+      const explanationHint = document.createElement('p'); explanationHint.className = 'helper'; explanationHint.id = `explanation-hint-${code}`; explanationHint.textContent = t('Notes, explanations and translations. Applies to new ones.');
+      explanation.setAttribute('aria-describedby', explanationHint.id);
+      // Absent: the default above, named after the App language only while that default follows it.
+      const inherit = document.createElement('option'); inherit.value = ''; inherit.textContent = t(isDisplayLanguage(state.explanationLanguage) ? 'Default ({language})' : 'Same as app ({language})', { language: DISPLAY_LANGUAGES[defaultExplanationLanguage(state)] }); explanation.append(inherit);
+      Object.entries(DISPLAY_LANGUAGES).forEach(([value, label]) => { const option = document.createElement('option'); option.value = value; option.lang = value; option.textContent = label; explanation.append(option); });
+      explanation.value = state.explanationLanguages[baseLanguage(code)] || '';
+      explanation.addEventListener('change', () => {
+        if (explanation.value) state.explanationLanguages[baseLanguage(code)] = explanation.value; else delete state.explanationLanguages[baseLanguage(code)];
+        if (!savePreferences()) return;
+        summary.textContent = levelSummary(code); updateToggle();
+      });
       const expectationsLabel = document.createElement('label'); expectationsLabel.className = 'field-label knowledge-label'; expectationsLabel.htmlFor = `expectations-${code}`; expectationsLabel.textContent = t('Language preferences (optional)');
       const expectations = document.createElement('textarea'); expectations.id = `expectations-${code}`; expectations.className = 'field knowledge-field'; expectations.maxLength = 600; expectations.value = state.languageExpectations[code] || '';
       expectations.placeholder = multiLocale ? t('E.g. Casual tone, dialogue-heavy.') : t('E.g. Regional variety, tone, or spelling.');
@@ -177,7 +191,7 @@ export function createLanguageSettings({
         if (!savePreferences()) return;
         renderTargetLanguageSettings(openLanguagePanels(), `add-${code}`); populateTargetPicker();
       });
-      settings.append(levelLabel, level, description, ...localeNodes, expectationsLabel, expectations, expectationsHint, remove);
+      settings.append(levelLabel, level, description, ...localeNodes, explanationLabel, explanation, explanationHint, expectationsLabel, expectations, expectationsHint, remove);
       row.append(header, settings); container.append(row);
     });
     available.forEach(code => {

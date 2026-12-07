@@ -1,7 +1,7 @@
 // Settings persistence and controls: what settings.json loads into state, the save transaction and its notice, and
 // keeping Settings controls (including the AI model and light-model options) in line with state.
 // The code is the former app.js section, moved verbatim; app.js calls createSettingsControls where it used to be.
-import { t } from './i18n.js';
+import { isDisplayLanguage, t } from './i18n.js';
 import { MAX_NOTE_PARTS } from '../generation/learning-validation.js';
 import { createSettingsFeedback } from './settings-feedback.js';
 import { createSettingsPersistence } from './workspace-storage.js';
@@ -19,6 +19,7 @@ export function createSettingsControls({
     learnerProfiles: (code, value) => Object.hasOwn(STORY_GUIDES, code) && typeof value === 'string',
     languageExpectations: (code, value) => Object.hasOwn(STORY_GUIDES, code) && typeof value === 'string',
     languageLocales: (code, locale) => Object.hasOwn(LANGUAGE_LOCALES, code) && validLocaleFor(code, locale),
+    explanationLanguages: (code, value) => Object.hasOwn(LANGUAGE_LOCALES, code) && isDisplayLanguage(value),
     languageOrder: code => Object.hasOwn(LANGUAGES, code)
   };
   const settingsPersistence=createSettingsPersistence({storage:workspaceStorage,state,admit:SETTINGS_ADMIT,
