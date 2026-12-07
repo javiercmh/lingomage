@@ -109,8 +109,7 @@ const makeStory = (extra = {}) => { let n = 0; return importedStory({ title: 'Me
     start: async args => { const id = `r${++n}`; kinds.set(id, JSON.parse(args.input)); return id; }, acknowledge: async () => {}, cancel: async () => {},
     wait: async id => { const input = kinds.get(id); return JSON.stringify(input.kind === 'readings' ? { readings: input.spans.map(span => ({ id: span.id, reading: 'まち' })) } : { glossary: [{ word: '町', meaning: 'town', forms: ['町'] }] }); }
   };
-  const pipeline = createPipeline({ records: [], persist() {}, ai, parallel: true, apply: op => applyContentOperation(op), applyPartial: (op, content) => { early++; applyContentOperation(op, { content }); assert.equal(version.notesNeeded, 'ask', 'unfinished notes can be asked for again'); } });
-  version.notesNeeded = 'ask';
+  const pipeline = createPipeline({ records: [], persist() {}, ai, parallel: true, apply: op => applyContentOperation(op), applyPartial: (op, content) => { early++; applyContentOperation(op, { content }); assert.equal(version.notesNeeded, true, 'unfinished notes can be asked for again'); } });
   const spec = { kind: 'notes', language: 'ja-JP', asWritten: true, withReadings: true, input: { difficulty: 'N4', languageCode: 'ja-JP' }, plan: null, prose: { title: version.title, story: version.story }, config: { model: 'm', progressive: true, notesParts: 8 }, target: { storyId: story.id, chapterId: chapter.id, versionId: version.id, index: 0 } };
   const op = pipeline.create(spec);
   assert.ok(Object.keys(op.parallel).includes('readings-1') && !op.parallel.readings, 'readings are split like the notes');
@@ -122,7 +121,7 @@ const makeStory = (extra = {}) => { let n = 0; return importedStory({ title: 'Me
   assert.equal(Object.keys(enrichmentParts({ ...spec, withReadings: false })).some(name => name.startsWith('readings')), false, 'a later rebuild keeps the readings');
 }
 
-{ // Opening an imported chapter starts its notes once; a stopped run is only offered again.
+{ // Opening an imported chapter only offers notes; each run needs a tap.
   const createStoryRebuild = await loadFactory('js/reader/story-rebuild.js', 'createStoryRebuild');
   const story = makeStory(), version = story.chapters[0].versions[0], dom = stubDom(), runs = [], available = bridge.ai.available;
   bridge.ai.available = true;
@@ -131,19 +130,19 @@ const makeStory = (extra = {}) => { let n = 0; return importedStory({ title: 'Me
   const api = createStoryRebuild(deps({
     $: dom.$, state, runtime: { pipeline: { records: [] } }, readerStory: () => story, pathChapters: () => story.chapters, normalizeChapters: item => item.chapters, activeVersion: item => item.versions[0],
     pendingDeletionBlocked: () => state.readerEditBusy, LANGUAGES: { de: 'German' }, LEVELS: { de: { framework: 'CEFR' } }, noteParts: () => 8, profileSnapshot: () => ({}),
-    runContentOperation: async spec => { runs.push(spec); assert.equal(version.notesNeeded, 'ask'); if (stop) throw Object.assign(new Error('x'), { code: 'generation_cancelled' }); delete version.notesNeeded; return spec; }
+    runContentOperation: async spec => { runs.push(spec); if (stop) throw Object.assign(new Error('x'), { code: 'generation_cancelled' }); delete version.notesNeeded; return spec; }
   }));
   const settle = () => new Promise(resolve => setTimeout(resolve, 5));
   dom.$('reader-dialog').open = true;
-  api.prepareChapterNotes(); await settle();
+  api.renderChapterNotes(); await settle();
+  assert.equal(runs.length, 0, 'opening makes no request'); assert.equal(dom.$('reader-notes-needed').hidden, false);
+  await dom.$('reader-notes-add').dispatch('click'); await settle();
   assert.equal(runs.length, 1); assert.equal(runs[0].asWritten, true); assert.equal(runs[0].withReadings, true); assert.equal(runs[0].config.progressive, true);
-  api.prepareChapterNotes(); await settle();
-  assert.equal(runs.length, 1, 'a cancelled run does not repeat by itself'); assert.equal(dom.$('reader-notes-needed').hidden, false);
+  assert.equal(dom.$('reader-notes-needed').hidden, false, 'a cancelled run is offered again');
   stop = false; await dom.$('reader-notes-add').dispatch('click'); await settle();
   assert.equal(runs.length, 2); assert.equal(dom.$('reader-notes-needed').hidden, true);
-  // Without a model nothing starts and the chapter stays waiting.
-  state.readerChapter = 1; state.models = []; api.prepareChapterNotes(); await settle();
-  assert.equal(runs.length, 2); assert.equal(story.chapters[1].versions[0].notesNeeded, true);
+  state.readerChapter = 1; api.renderChapterNotes(); await settle();
+  assert.equal(runs.length, 2); assert.equal(dom.$('reader-notes-needed').hidden, false, 'the next chapter asks again');
   bridge.ai.available = available;
 }
-console.log('PASS text import: encodings, Markdown, HTML, chapter rules, size limits, mixed scripts, and notes on first opening');
+console.log('PASS text import: encodings, Markdown, HTML, chapter rules, size limits, mixed scripts, and notes on request');

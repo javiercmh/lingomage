@@ -311,7 +311,7 @@ function harness(paragraphs, visible = () => 1) {
         renderSavedHelp() {},
         renderCheckpointRecovery() {},
         renderPendingReaderResult() {},
-        prepareChapterNotes() {}, renderMemoryRebuild() {},
+        renderChapterNotes() {}, renderMemoryRebuild() {},
         renderChapterRequest() {},
         renderReaderGeneration() {},
         renderReaderListen() {},

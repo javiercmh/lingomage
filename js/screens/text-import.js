@@ -254,7 +254,7 @@ export const suggestedOption = options => options.find(option => option.rule.typ
 
 // --- Saving --------------------------------------------------------------------------------------
 // Text exactly as imported, without notes yet: `asWritten` versions are exempt from the script rules for generated
-// prose, and `notesNeeded` starts the chapter's notes when it is first opened (js/reader/story-rebuild.js).
+// prose, and `notesNeeded` lets the reader offer to add notes (js/reader/story-rebuild.js).
 export function importedStory({ title, chapters, language, difficulty, framework }, { newId = () => crypto.randomUUID(), now = new Date(), chapterName = n => `Chapter ${n}` } = {}) {
   const kept = fitChapters(chapters.filter(chapter => chapter.include && hasBody(chapter.blocks)), language);
   if (!kept.length) throw fault('empty', 'Choose at least one chapter.');

@@ -5,7 +5,7 @@ import { languageKey, selectedLocale } from '../core/locales.js';
 import { markStoryActivity } from './library-activity.js';
 import { TEXT_IMPORT_MAX_BYTES, blocksText, decodeText, detectLanguage, fitChapters, htmlDocumentBlocks, importedStory, markdownBlocks, readSource, splitChapters, splitOptions, suggestedOption, textBlocks, textFormat, wordCount } from './text-import.js';
 
-const BACK = { marker: 'chapters', chapter: 'chapters', chapters: 'details' };
+const BACK = { marker: 'chapters', chapter: 'chapters', chapters: 'details', details: 'choose' };
 export function createImportDialog({
   $, LANGUAGES, LEVELS, fillLevelOptions, libraryChanged, openReader, persistStories, state, toast,
   workspaceStorage
@@ -40,8 +40,7 @@ export function createImportDialog({
   function heading(title, subtitle = '') { $('import-title').textContent = title; $('import-subtitle').textContent = subtitle; $('import-subtitle').hidden = !subtitle; }
   function render() {
     $('import-choose').hidden = step !== 'choose'; body.hidden = step === 'choose';
-    $('import-close').textContent = BACK[step] ? '‹' : '×';
-    $('import-close').setAttribute('aria-label', BACK[step] ? t('Back') : t('Close'));
+    $('import-back').hidden = !BACK[step]; $('import-close').hidden = Boolean(BACK[step]);
     body.replaceChildren();
     if (step === 'choose') heading(t('Import a story'));
     else ({ details: renderDetails, chapters: renderChapters, marker: renderMarker, chapter: renderChapter })[step]();
@@ -56,7 +55,7 @@ export function createImportDialog({
   }
 
   function renderDetails() {
-    heading(t('Import text'), t('AI adds vocabulary notes'));
+    heading(t('Import text'));
     const row = make('div', 'share-row import-file'), text = make('span', 'share-row-text');
     const summary = make('small', 'helper');
     const summarize = () => { summary.textContent = `${amount(draft.chapters)} · ${chapterCount(included())}`; };
@@ -75,13 +74,13 @@ export function createImportDialog({
       if (!draft.difficulty) { error.textContent = t('Choose a reading level.'); level.focus(); return; }
       if (checksChapters()) show('chapters'); else save(next, error);
     });
-    const label = () => { next.textContent = checksChapters() ? t('Next: chapters') : t('✦ Import story'); };
+    const label = () => { next.textContent = checksChapters() ? t('Next: chapters') : t('Import this story'); };
     language.addEventListener('change', () => {
       setLanguage(language.value); fillLevelOptions(level, draft.key, draft.difficulty); findChapters(); summarize(); label();
     });
     level.addEventListener('change', () => { draft.difficulty = level.value; error.textContent = ''; });
     label();
-    body.append(error, next, make('p', 'usage-note', t('Notes use your AI provider connected in App².')));
+    body.append(error, next);
   }
 
   function renderChapters() {
@@ -90,7 +89,7 @@ export function createImportDialog({
     const refresh = () => {
       const n = included();
       heading(t('Check chapters'), t('Selected: {n} of {m}', { n, m: draft.chapters.length }));
-      importButton.disabled = !n; importButton.textContent = n === 1 ? t('✦ Import story') : `✦ ${tn(n, 'Import {n} chapter', 'Import {n} chapters')}`;
+      importButton.disabled = !n; importButton.textContent = n === 1 ? t('Import this story') : tn(n, 'Import {n} chapter', 'Import {n} chapters');
     };
     const rule = button('share-row share-row-btn import-rule', '', () => show('marker')), ruleText = make('span', 'share-row-text');
     ruleText.append(make('small', 'helper', t('New chapter at')), make('b', '', ruleName(draft.rule)));
@@ -109,7 +108,7 @@ export function createImportDialog({
       paint(); item.append(checkLabel, open); list.append(item);
     });
     refresh();
-    body.append(rule, list, error, importButton, make('p', 'usage-note', t('Notes are written for each chapter when you first open it.')));
+    body.append(rule, list, error, importButton, make('p', 'usage-note', languageKey(draft.language) === 'ja' ? t('You can add vocabulary notes and furigana to each chapter when you read it.') : t('You can add vocabulary notes to each chapter when you read it.')));
     list.scrollTop = listScroll;
   }
 
@@ -215,7 +214,7 @@ export function createImportDialog({
   });
   $('import-story').addEventListener('click', () => { draft = null; step = 'choose'; dialog.showModal(); render(); });
   const back = () => { if (BACK[step]) show(BACK[step]); else dialog.close(); };
-  $('import-close').addEventListener('click', back);
+  $('import-close').addEventListener('click', back); $('import-back').addEventListener('click', back);
   dialog.addEventListener('cancel', event => { if (event.target === dialog && BACK[step]) { event.preventDefault(); back(); } });
   // A stray tap outside only closes the first choice; later steps hold the learner's work.
   dialog.addEventListener('click', event => { if (event.target === dialog && step === 'choose') dialog.close(); });

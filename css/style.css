@@ -888,5 +888,16 @@ select.field.target-explanation { padding-right: 40px; }
 .import-text p { margin: 8px 0; color: #e3eaf4; font: 15px/1.55 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; white-space: pre-wrap; }
 .import-text .import-text-heading { font-weight: 700; }
 .import-split { width: 100%; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--accent); font-size: 13px; font-weight: 650; }
+.reader-notes-needed { margin: 0 0 12px; }
+.reader-notes-needed .secondary-btn { width: 100%; }
+.reader-notes-needed .helper { margin: 6px 0 0; text-align: center; }
+/* Back: a plain arrow centred on the heading's first line, whether or not a subtitle follows. */
+.import-sheet .import-back { display: grid; flex: 0 0 44px; place-items: center; align-self: flex-start; height: 44px; margin: -7px -6px -7px -12px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); }
+.import-sheet .import-back[hidden] { display: none; }
+.import-sheet .import-back svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.import-sheet .import-back:active { background: rgba(255,255,255,.08); }
+.import-sheet .import-back:focus-visible { outline: 2px solid #93c5fd; outline-offset: -2px; }
+.import-sheet .share-head-text { flex: 1; }
+.import-sheet .dialog-head h2 { line-height: 30px; }
 .import-sheet .app-generation-bar { display: none; } /* it would cover the sheet's main button */
 .import-sheet input[type="checkbox"]:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }

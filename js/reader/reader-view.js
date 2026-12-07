@@ -19,7 +19,7 @@ export function createReaderView({
   releaseInvalidReaderResponse, renderCheckpointRecovery, renderGenerationRecovery, renderMemoryRebuild,
   renderPendingReaderResult, renderReaderGeneration, renderReaderListen, renderSavedHelp,
   savePendingReaderResult, selectionMenuRouter, setView, settingsFeedback, showEditPanel, showExplanationForHelp,
-  startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage, prepareChapterNotes = () => {}
+  startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage, renderChapterNotes = () => {}, adoptBackEntry = () => false, closeTopLayer = () => false
 }) {
   // Reader management preserves exact shared versions across surviving paths.
   let restoringPathPosition = false;
@@ -243,7 +243,7 @@ export function createReaderView({
     $('selection-toolbar').hidden = true; state.readerSelection = null;
     renderPendingReaderResult();
     renderMemoryRebuild(); renderChapterRequest(); renderReaderActions(); renderReaderGeneration();
-    prepareChapterNotes();
+    renderChapterNotes();
     if (keepNavigation && !$('reader-navigation-panel').hidden) positionReaderPanel('navigation');
     updateReaderNavigation();
   }
@@ -268,8 +268,9 @@ export function createReaderView({
     $('reader-help-section').hidden = true; $('reader-edit-panel').hidden = true; $('reader-prompt').value = '';
     updateReader();
     if (draft) { showEditPanel(draft.mode, draft.continueMode); $('reader-prompt').value = draft.prompt; if (draft.difficulty) { fillLevelOptions($('reader-level'),story.language,draft.difficulty); $('reader-level-description').textContent=readingDescription(story.language,draft.difficulty); } if (draft.scope) fillScopeOptions($('reader-scope'),draft.scope,$('reader-scope-description')); $('reader-edit-error').textContent = draft.error; }
-    const entry = { ...(history.state && typeof history.state === 'object' ? history.state : {}), lingomageReader: story.id };
-    if (state.readerHistoryEntry) history.replaceState(entry, ''); else history.pushState(entry, '');
+    const entry = { ...(history.state && typeof history.state === 'object' ? history.state : {}), lingomageReader: story.id, lingomageGuard: false };
+    const adopted = adoptBackEntry();
+    if (state.readerHistoryEntry || adopted) history.replaceState(entry, ''); else history.pushState(entry, '');
     state.readerHistoryEntry = true;
     selectionMenuRouter.reset(); $('reader-dialog').showModal(); usage.setReader({ storyId: story.id, language: languageKey(story.language) }); setReaderViewport({ width: window.innerWidth, height: window.innerHeight }); restoreReaderPosition(position); rememberReaderPosition(); rememberReaderLocation(); updateReaderNavigation(); renderGenerationRecovery(); if (typeof renderReaderGeneration === 'function') { renderReaderGeneration(); if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => renderReaderGeneration()); } settingsFeedback.sync();
   }
@@ -284,9 +285,11 @@ export function createReaderView({
   });
   window.addEventListener('popstate', () => {
     if (!$('reader-dialog').open) return;
-    // Back dismisses an open vocabulary note first and restores the reader's history entry, so a second Back leaves the reader.
-    if (!$('word-note-popover').hidden) {
-      closeWordNote(true);
+    // Back first closes what is open over the story (a dialog, the vocabulary note, a menu or panel) and restores the
+    // reader's history entry, so a later Back leaves the reader.
+    const noteOpen = !$('word-note-popover').hidden;
+    if (closeTopLayer() || noteOpen) {
+      if (noteOpen) closeWordNote(true);
       history.pushState({ ...(history.state && typeof history.state === 'object' ? history.state : {}), lingomageReader: state.readerId }, '');
       return;
     }

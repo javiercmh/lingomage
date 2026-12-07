@@ -173,7 +173,7 @@ export function createGenerationResults({
       // Notes rebuilt in place: the learner stays on the same chapter, scroll position and path.
       if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(null);
       if (state.readerId === story.id && $('reader-dialog').open) { const scrollTop = readerPanel().scrollTop; updateReader(); readerPanel().scrollTop = scrollTop; }
-      toast(op.asWritten && op.target.firstNotes ? t('Vocabulary notes ready') : t('Vocabulary notes rebuilt')); return;
+      toast(op.asWritten && op.target.firstNotes ? (op.withReadings && op.result?.storySegments ? t('Vocabulary notes and furigana ready') : t('Vocabulary notes ready')) : t('Vocabulary notes rebuilt')); return;
     }
     if (op.kind !== 'examples') queueBackgroundContext(story.id, isContinue ? resultPathId : op.kind === 'rewrite' ? `path-${op.id}` : null);
     const offer = warmupShown(op.id);

@@ -36,6 +36,7 @@ import { createReaderListen } from './reader/reader-listen.js';
 import { createHelpCards } from './reader/help-cards.js';
 import { createReaderRequests } from './reader/reader-requests.js';
 import { createDefineNote } from './reader/define-note.js';
+import { cancelDialog, createBackNavigation } from './core/back-navigation.js';
 
 // Every ai.start goes through aiSession; multi-request operations scope it with aiSession.run, and
 // cleanup-only paths (finish request, save response, acknowledge, discard) never open a session.
@@ -322,7 +323,8 @@ const {
   activateStoryText: (...args) => activateStoryText(...args),
   clearExplanationSelection: (...args) => clearExplanationSelection(...args), closeStoryMenu,
   confirmStoryDeletion, fillLevelOptions, fillScopeOptions, fitReaderTitle: (...args) => fitReaderTitle(...args),
-  pendingDeletionBlocked, persistReaderStory, persistStories, prepareChapterNotes: (...args) => prepareChapterNotes(...args),
+  pendingDeletionBlocked, persistReaderStory, persistStories, renderChapterNotes: (...args) => renderChapterNotes(...args),
+  adoptBackEntry: () => backNavigation.adopt(), closeTopLayer: () => closeReaderLayer(),
   readerAi: (...args) => readerAi(...args),
   readingDescription, recordNoteLookup,
   releaseInvalidReaderResponse: (...args) => releaseInvalidReaderResponse(...args),
@@ -440,7 +442,7 @@ createImportDialog({
   state, toast, workspaceStorage
 });
 const {
-  prepareChapterNotes, renderChapterNotes, renderMemoryRebuild
+  renderChapterNotes, renderMemoryRebuild
 } = createStoryRebuild({
   $, activeVersion, aiSession, closeReaderActions, createHelpLoading, guideFor, LANGUAGES, LEVELS,
   normalizeChapters, noteParts, pathChapters, pendingDeletionBlocked, persistReaderStory, prepareStoryMemory,
@@ -536,6 +538,33 @@ initializePipeline();
 showStorageErrors();
 refreshModels();
 paintNotificationControls();
+
+// What Android Back closes, topmost first. The reader asks for its own layers; the rest is guarded by backNavigation.
+const openDialog = () => [...document.querySelectorAll('dialog[open]')].filter(dialog => dialog.id !== 'reader-dialog').at(-1);
+function closeReaderLayer() {
+  const dialog = openDialog();
+  if (dialog) cancelDialog(dialog);
+  else if (!$('word-note-popover').hidden) closeWordNote(true);
+  else if (!$('reader-actions-menu').hidden) closeReaderActions(true);
+  else if (document.querySelector('.reader-floating-panel:not([hidden])')) closeReaderPanels(true);
+  else if (state.explanationSelectionMode) clearExplanationSelection();
+  else return false;
+  return true;
+}
+const settingsOpen = () => $('view-settings').classList.contains('active');
+const backNavigation = createBackNavigation({
+  readerOpen: () => $('reader-dialog').open,
+  currentView: () => document.querySelector('.view.active')?.id.slice('view-'.length),
+  isOpen: () => Boolean(openDialog() || state.storyMenu || state.storySelectionMode || settingsOpen()),
+  closeTop() {
+    const dialog = openDialog();
+    if (dialog) cancelDialog(dialog);
+    else if (state.storyMenu) closeStoryMenu(true);
+    else if (state.storySelectionMode) leaveStorySelection(true);
+    else if (settingsOpen()) $('settings-back').click();
+  }
+});
+new MutationObserver(backNavigation.schedule).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });
 
 // A recreated page keeps the current tab and reader entry, rather than returning to Create.
 const restoredNavigation = history.state;

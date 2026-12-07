@@ -214,6 +214,7 @@ const path = require('node:path');
     scrollTo() {}, visualViewport: null, location: { reload() {} }
   };
   globalThis.ResizeObserver = class { observe() {} disconnect() {} unobserve() {} };
+  globalThis.MutationObserver = class { observe() {} };
   globalThis.requestAnimationFrame = () => 0;
   globalThis.cancelAnimationFrame = () => {};
 

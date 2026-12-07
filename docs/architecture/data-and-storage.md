@@ -54,7 +54,7 @@ Library → Import story → LingoMage story reads one chosen `.lingomage.json` 
 Library → Import story → Text file turns a TXT, Markdown or HTML file (at most 8 MiB) into an ordinary story. `js/screens/text-import.js` decodes it (UTF-8, UTF-16, common Japanese and Windows encodings), reduces it to headings, dividers and paragraphs, and splits it into chapters; HTML is parsed as inert text, never rendered. The file itself is not kept, and nothing is saved until the learner imports. A failed save removes the story again.
 
 - The story carries `source: 'text'`. Each version carries `asWritten: true` for good: its text may mix scripts, so script checks do not apply to it or to its notes.
-- `notesNeeded: true` on a version means it has no notes yet and they start when it is first opened. It becomes `'ask'` as soon as a run starts, so a cancelled or failed run is only repeated on request, and is deleted when the notes are complete.
+- `notesNeeded` (truthy) on a version means it has no notes yet; the reader offers to add them and nothing starts by itself. It is deleted when the notes are complete.
 - Chapters are limited in length; a longer one is divided between paragraphs.
 
 ## Reading location

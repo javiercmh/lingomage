@@ -18,7 +18,7 @@ What LingoMage does now, its confirmed requirements and its defaults. Interactio
 | Waiting | Time left while running, estimated from earlier chapters on this device; opt-in ready notification | [runtime](../architecture/generation-pipeline.md#timing-and-estimates) |
 | Waiting | Vocabulary warm-up: the plan's words as flip cards (furigana for Japanese, listen, swipe); reveals and listens count as lookups, nothing scored | [PED-006](../pedagogy/PED-006-vocabulary-warm-up.md) |
 
-Stories can be shared from the reader or Library: canonical chapter or selected-path whole-story text, with optional vocabulary notes, or a complete JSON story file. The Share sheet offers each action directly: Share or Save backup of the story file, and Copy or Share chapter or whole-story text. A story file is never copied. Library → Import story adds a shared story file back as a new story, never replacing an existing one, or turns a TXT, Markdown or HTML file into a story: the learner checks its chapters, the text stays as written, and each chapter gets vocabulary notes (and kanji readings) when first opened.
+Stories can be shared from the reader or Library: canonical chapter or selected-path whole-story text, with optional vocabulary notes, or a complete JSON story file. The Share sheet offers each action directly: Share or Save backup of the story file, and Copy or Share chapter or whole-story text. A story file is never copied. Library → Import story adds a shared story file back as a new story, never replacing an existing one, or turns a TXT, Markdown or HTML file into a story: the learner checks its chapters, the text stays as written, and the learner decides chapter by chapter whether AI adds vocabulary notes (and kanji readings).
 
 ## Confirmed requirements
 
