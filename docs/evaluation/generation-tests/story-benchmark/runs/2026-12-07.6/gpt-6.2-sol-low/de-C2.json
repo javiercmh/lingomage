@@ -1,0 +1,48 @@
+{
+  "id": "de-C2",
+  "language": "de",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.6",
+  "storyPromptHash": "e6a64adb9d8a2fda",
+  "createdAt": "2026-12-07T10:16:50.609Z",
+  "seconds": 54,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "Moment mal",
+        "meaning": "hang on a second"
+      },
+      {
+        "word": "ausgerechnet",
+        "meaning": "of all places"
+      },
+      {
+        "word": "versehentlich",
+        "meaning": "by mistake"
+      },
+      {
+        "word": "umbuchen",
+        "meaning": "change a booking"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal particles: doch and ja",
+        "explanation": "In conversation, doch can push back against an assumption, while ja can present something as already shared knowledge."
+      },
+      {
+        "focus": "Reported speech with Konjunktiv I",
+        "explanation": "Konjunktiv I lets a speaker relay someone else's account without endorsing it."
+      }
+    ],
+    "guidance": "Let the friend holding the agreed-upon ticket tell the scene with affectionate, slightly brittle humor, as if a good punch line could still make it an ordinary mix-up. One friend starts in teasing, particle-rich du, while the other answers in clipped railway-counter language; when the joker borrows that formality to ask about rebooking, the other hears it as a decision being made on their behalf. Never state that the second friend chose to travel separately all along. Let them name their departure platform before glancing at the board, pull out a seat reservation for that same train when the two tickets are compared, and step toward their platform as soon as boarding is announced."
+  },
+  "draft": {
+    "title": "Gleis sieben",
+    "story": "Mara hatte mir eine Mohnschnecke mitgebracht und die Tüte oben zweimal umgefaltet. So machte sie das seit der Schulzeit, obwohl wir beide wussten, dass die Schnecke keine Gelegenheit bekommen würde, trocken zu werden.\n\n„Du hast doch diesmal den Fahrschein nicht wieder in die Hülle vom letzten gesteckt?“\n\n„Nein. Du hast ja gesagt, ich soll ihn ausdrucken. Jetzt kann ich ihn wenigstens auf die altmodische Art verlieren.“\n\n„Gut“, sagte Mara. „Abfahrt für mich ist Gleis sieben.“\n\nErst dann sah sie zur Anzeigetafel hoch. Ich folgte ihrem Blick. Sieben war Basel. Unser Zug nach Freiburg stand zwei Zeilen weiter unten, auf fünf. Von dort waren es zwölf Minuten zu Fuß bis zu dem Hotel, das Mara ausgesucht hatte, weil man dort beim Frühstück nicht gefragt wurde, was man an diesem Tag noch vorhabe.\n\n„Moment mal“, sagte ich. „Für dich?“\n\nMara zog ihr Ticket aus der Manteltasche. Ich hielt meines daneben. Auf beiden stand derselbe Abfahrtsbahnhof. Danach ging es mit der Übereinstimmung rasch bergab.\n\n„Basel“, sagte ich. „Ausgerechnet Basel. Da hättest du mir wenigstens eine zweite Schnecke kaufen können.“\n\n„Das ist eine einfache Fahrt.“\n\n„Schon. Aber du hast doch nicht versehentlich den falschen Zug gebucht und dann auch noch den richtigen Bahnsteig auswendig gelernt.“\n\n„Die Reservierung gilt für diesen Zug.“ Sie zog einen schmalen Ausdruck hinter dem Ticket hervor. Wagen acht, Platz zweiundvierzig, Fenster. Mara saß sonst am Gang. Wenn ich ans Fenster wollte, stand sie jedes Mal auf, noch bevor ich etwas sagte, und behauptete, ich träte ihr ohnehin auf die Füße.\n\nHinter uns war ein Schalter frei geworden. Der Mann dort nahm einen Schluck aus seiner Tasse und sah dabei so gewissenhaft auf den Bildschirm, dass man ihm die Pause gönnen musste. Ich hätte nur zwei Schritte zurücktreten müssen.\n\n„Wäre denn eine Umbuchung auf die ursprünglich vereinbarte Verbindung noch möglich?“, fragte ich. Es klang ganz ordentlich. Mit etwas Übung hätte ich auch den Mann am Schalter vertreten können.\n\nMara faltete die Reservierung einmal in der Mitte. „Lass das bitte.“\n\n„Ich hab doch bloß gefragt.“\n\n„Du hast schon nachgesehen, ob er frei ist.“\n\nDer Mann stellte seine Tasse ab. Ich rückte ein Stück zur Seite, damit die Frau hinter mir mit ihrem Koffer an den Schalter kam.\n\n„Das Hotel hat deinen Namen“, sagte Mara.\n\n„Das Hotel hat beide Namen.“\n\n„Jetzt deinen. Die Frau am Telefon sagte, das sei kein Problem. Du musst nur sagen, dass du das Zimmer mit dem kleinen Balkon hast.“\n\nAus dem Lautsprecher kam die Durchsage für den Zug nach Basel. Man könne auf Gleis sieben jetzt einsteigen. Mara griff nach dem Bügel ihres Koffers und machte einen Schritt auf die Treppe zu. Dann wandte sie sich noch einmal um.\n\n„Die Tüte ist unten ein bisschen fettig“, sagte sie. „Steck sie nicht zu deinem Ticket.“\n\nIch nahm den Fahrschein aus der Hand, in der ich auch die Tüte hielt. Auf der Rückseite hatte Mara mir den Weg vom Freiburger Bahnhof zum Hotel aufgezeichnet. An der Ecke, an der wir links abbiegen sollten, stand in ihrer kleinen Schrift: Hier gibt’s guten Kaffee. Ich strich das Papier auf meinem Koffer glatt. Unter dem Satz war noch Platz für eine Adresse."
+  },
+  "title": "Gleis sieben",
+  "story": "Mara hatte mir eine Mohnschnecke mitgebracht und die Tüte oben zweimal umgefaltet. Das machte sie seit der Schulzeit so. Trocken geworden war mir noch keine.\n\n„Du hast doch diesmal den Fahrschein nicht wieder in die Hülle vom letzten gesteckt?“\n\n„Nein. Du hast ja gesagt, ich soll ihn ausdrucken. Jetzt kann ich ihn wenigstens auf die altmodische Art verlieren.“\n\n„Gut“, sagte Mara. „Meine Abfahrt: Gleis sieben.“\n\nErst dann sah sie zur Anzeigetafel hoch. Ich sah mit. Sieben war Basel. Unser Zug nach Freiburg stand zwei Zeilen tiefer, auf fünf. Vom Freiburger Bahnhof waren es zwölf Minuten zu Fuß bis zu dem Hotel, das Mara ausgesucht hatte. Dort fragte einen beim Frühstück keiner, was man an dem Tag noch vorhabe.\n\n„Moment mal“, sagte ich. „Deine?“\n\nMara zog ihr Ticket aus der Manteltasche. Ich hielt meines daneben. Beim Abfahrtsbahnhof waren wir uns noch einig.\n\n„Basel“, sagte ich. „Ausgerechnet Basel. Da hättest du mir wenigstens eine zweite Schnecke kaufen können.“\n\n„Einfache Fahrt.“\n\n„Ja, das seh ich. Hast du vielleicht versehentlich Basel angeklickt?“\n\n„Die Reservierung gilt für diesen Zug.“ Sie zog einen schmalen Ausdruck hinter dem Ticket hervor. Wagen acht, Platz zweiundvierzig, Fenster. Mara saß sonst am Gang. Wenn ich ans Fenster wollte, stand sie jedes Mal auf, bevor ich den Mund aufmachte. Ich träte ihr ja doch bloß auf die Füße, sagte sie dann.\n\nHinter uns war ein Schalter frei geworden. Der Mann dort trank aus seiner Tasse, ohne den Blick vom Bildschirm zu nehmen. Zwei Schritte, dann hätte ich vor ihm gestanden.\n\n„Ließe sich das noch auf die ursprünglich vereinbarte Verbindung umbuchen?“, fragte ich. Für den Ton hätte ich bloß noch die Tasse gebraucht.\n\nMara faltete die Reservierung in der Mitte. „Lass das bitte.“\n\n„Ich hab doch bloß gefragt.“\n\n„Du hast schon nachgesehen, ob er frei ist.“\n\nDer Mann stellte seine Tasse ab. Ich trat zur Seite und ließ die Frau mit dem Koffer an den Schalter.\n\n„Das Hotel läuft auf deinen Namen“, sagte Mara.\n\n„Auf unsere beiden.“\n\n„Jetzt auf deinen. Die Frau am Telefon sagte, das sei kein Problem. Sag einfach: das Zimmer mit dem kleinen Balkon.“\n\nDer Lautsprecher knackte. In den Zug nach Basel auf Gleis sieben könne man jetzt einsteigen. Mara griff nach dem Kofferbügel und machte einen Schritt auf die Treppe zu. Dann wandte sie sich noch einmal um.\n\n„Die Tüte ist unten ein bisschen fettig“, sagte sie. „Steck sie nicht zu deinem Ticket.“\n\nIch zog den Fahrschein unter der Tüte weg. Auf der Rückseite hatte Mara den Weg vom Freiburger Bahnhof zum Hotel aufgezeichnet. An der Ecke, an der wir links abbiegen sollten, stand in ihrer kleinen Schrift: Hier gibt’s guten Kaffee. Ich strich das Papier auf meinem Koffer glatt. Unter dem Satz war noch Platz für eine Adresse."
+}

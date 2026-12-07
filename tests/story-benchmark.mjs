@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf} from '../scripts/evaluation/story-benchmark.mjs';
 
 const cases = benchmarkCases();
-assert.equal(cases.length, 58, 'four CEFR languages (A1–C2) plus Japanese (N5–N1), two topics each');
+assert.equal(cases.length, 60, 'four CEFR languages (A1–C2) plus Japanese (N5–N1 and C2), two topics each');
 assert.ok(cases.every(item => rankOf(item.level) >= 0 && item.input.levelDescription && item.instructions.includes(item.level)));
 const current = currentPrompts();
 assert.ok(matchesCurrent({...current, cases: cases.slice(0, 12)}, current), 'added cases leave a run current');

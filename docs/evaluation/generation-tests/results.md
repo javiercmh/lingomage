@@ -181,6 +181,24 @@ GPT-6.2 Sol low stays the choice. The final prompt wrote the eight C1/N1 cases o
 
 Limits: the counting model is also the writer, its count is loose (it includes everyday phrases, and Spanish B2 scores above C1), there are two stories per cell, the fiction is public-domain and older, and naturalness was only read informally. The count compares prompts; it is not a difficulty score.
 
+## C2 voice and unstated meaning (2026-12-07)
+
+Question: does C2 differ from C1 when the plan, writer and polish prompts ask for a distinct voice, contrasting registers and unstated meaning instead of harder language? GPT-6.2 Sol low, four languages, two topics. The C1 stories are from run 2026-12-07.3 (same C1 prompts), the previous C2 from 2026-12-07.4 and the first new C2 from 2026-12-07.5. Claude Opus 5.5 scored these 24 from 1 to 5 before the labels were revealed ([scores](story-benchmark/experiments/c2-voice-2026-12-07/scores.json)).
+
+| Mean of eight | Register contrast | Unstated meaning | Naturalness | Easy to follow |
+| --- | --- | --- | --- | --- |
+| C1 | 2.3 | 3.0 | 4.6 | 4.1 |
+| Previous C2 | 2.4 | 3.1 | 4.8 | 4.3 |
+| C2, prompt .5 | 4.8 | 4.5 | 4.0 | 3.3 |
+| C2, prompt .6 | 4.4 | 4.3 | 4.5 | 3.8 |
+| C2, prompt .7 | 4.5 | 4.1 | 4.4 | 3.8 |
+| Japanese N1 (two stories) | 2.5 | 3.0 | 5.0 | 3.5 |
+| Japanese C2, prompt .7 (two stories) | 4.5 | 4.5 | 5.0 | 4.0 |
+
+C2 with prompt .5 scored above both others on register in all eight comparisons and on unstated meaning in seven (one tie). In at least one (English parcel) the judge inferred something other than what was planned. Costs: all eight language plans asked for a dry narrator, sentences became short (7.7 words on average, against 10.1 for previous C2), several stories were harder to follow (above all which parcel was whose), and one German line addresses the wrong person. Prompt 2026-12-07.6 steers away from the dry voice and asks for flowing sentences and easy-to-picture action: more natural and easier to follow, but all eight plans then chose a wry narrator. In 2026-12-07.7 the app suggests one of nine voices: six came up in ten stories and none was dry or wry. Remaining faults: stories given the same voice open alike (four “looking back” narrators doubt the words but remember a gesture); the register shift is usually someone turning suddenly formal, forced in the Spanish station story; one Russian story mixed a Latin letter into a Cyrillic word, was rejected by the validator and passed on retry.
+
+Limits: .6, .7 and Japanese were scored with labels visible; one judge and one reading; the judge wrote the prompts and could recognize their effect, so the scores were not truly blind; no qualified language review. The benchmark sends no locale rule, unlike the app. Higher scores are not a learning effect.
+
 ## Neutral Spanish (2026-12-06)
 
 The Spanish guides now ask for neutral Latin American Spanish (prompt 2026-12-06.3). The ten Spanish benchmark cases, GPT-6.2 Sol low, were written with the language code `es-CL` (kept; the saved run) and `es-419` (`story-benchmark/experiments/spanish-code-2026-12-06/es-419/`). Chilean towns appear in all five ticket stories of the earlier run, one with the new guides and `es-CL`, and none with `es-419`; no local slang was found in any of the ten-story sets. One reader's check, not a qualified language review.

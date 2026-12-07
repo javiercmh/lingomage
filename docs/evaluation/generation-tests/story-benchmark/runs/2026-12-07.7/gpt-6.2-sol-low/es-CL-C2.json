@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-C2",
+  "language": "es-CL",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.7",
+  "storyPromptHash": "d073a03ccb48fa53",
+  "createdAt": "2026-12-07T10:23:04.663Z",
+  "seconds": 49,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "al tiro",
+        "meaning": "right away (casual Chilean Spanish)"
+      },
+      {
+        "word": "no más",
+        "meaning": "just; go ahead (casual softener)"
+      },
+      {
+        "word": "corresponder",
+        "meaning": "to be the one assigned (formal)"
+      },
+      {
+        "word": "desde luego",
+        "meaning": "certainly (polite, here cool)"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Tú and usted in dialogue",
+        "explanation": "A switch to usted can put distance between friends even when neither raises their voice."
+      },
+      {
+        "focus": "Imperfect indicative in tentative requests",
+        "explanation": "A form like quería pedirte softens a request without necessarily placing the wish in the past."
+      }
+    ],
+    "guidance": "Use a tender first-person voice looking back years later, surer of small gestures than of the exact words. On the platform, let the narrator joke in familiar Chilean Spanish while the friend answers in short, practical phrases. When the narrator offers to sort out the tickets, have the friend switch to usted and speak as if at the ticket window, turning a shared problem into two separate departures. Never state that the friend booked the different destination deliberately: they hand over the narrator’s ticket without checking either, their own ticket bears yesterday’s issue date, and they already have a handwritten note with their arrival time at the other station. End as the two boarding queues begin to move."
+  },
+  "draft": {
+    "title": "El andén del medio",
+    "story": "De lo que dijo Inés aquella mañana no me atrevería a repetir mucho. De cómo me pasó el pasaje, en cambio, me acuerdo bien: lo sacó del bolsillo de su abrigo y me lo puso en la mano con la cara impresa hacia arriba. Ni siquiera tuvo que darle vuelta. El suyo, que llevaba en la otra mano, no lo miró tampoco.\n\n—El coche tres queda por allá —dijo.\n\nA los dos lados del andén había trenes. El de Chillán, que era el que íbamos a tomar, tenía las puertas cerradas todavía. Al otro lado, un auxiliar de chaleco amarillo le pedía a la gente del tren a Rancagua que se corriera un poco para dejar libre la escalera. Inés ya había levantado su bolso cuando vi que en su pasaje decía Rancagua.\n\n—Oye, nos separaron hasta de ciudad. Eso sí que es viajar con espacio para las piernas.\n\nMe reí yo no más. Ella dejó el bolso en el suelo, entre sus zapatos.\n\n—El tuyo está bien —dijo.\n\n—Pásame el otro. Voy a la boletería y lo arreglo al tiro.\n\nLe tendí la mano. Inés solía dejarme hasta el vuelto del pan en esa mano, sin contarlo, y seguir hablando de lo que fuera. Esta vez sostuvo el papel por las dos puntas, a la altura de los botones del abrigo. Así alcancé a leer la fecha de emisión. Su pasaje era del día anterior; el mío, de esa mañana.\n\n—No es necesario. A usted le corresponde el tren de este lado.\n\nHabía dicho «usted» con la misma voz con que le habría indicado a un pasajero dónde quedaba el baño. Retiré la mano. Debí de guardármela en el bolsillo, porque me acuerdo de haber abollado sin querer el paquete de galletas que llevaba para el viaje.\n\n—Quería pedirte que, si no salíamos juntas… —empecé.\n\nDetrás de mí, alguien preguntó si esa era la fila de Chillán. Inés le dijo que sí. El hombre se puso a mi espalda, tan cerca que, para volver a hablarle a ella, tuve que bajar la voz.\n\n—¿A qué hora llegas?\n\n—A las diez diecisiete.\n\nSacó del bolsillo un papel doblado. No lo abrió del todo. En la mitad que quedó a la vista decía «Rancagua, 10.17», con esos sietes suyos que parecían tener dos rayas, de tanto repasarles la primera. Volvió a guardarlo junto con el pasaje y se agachó a recoger el bolso.\n\n—Se te va a abrir el cierre —le dije.\n\nLo llevaba a medio cerrar. Se quedó quieta mientras se lo subía. La tela se enganchó un poco y ella acercó el bolso a mi mano para que no tuviera que tirar. Después se lo echó al hombro.\n\nDel lado de Chillán sonó el aviso de las puertas. Casi al mismo tiempo, el auxiliar de Rancagua levantó el brazo y se hizo a un lado. El hombre que tenía detrás recogió su maleta. Inés dio un paso hacia su tren y yo di uno hacia el mío. Entre las dos filas quedó sitio de sobra para que pasara alguien."
+  },
+  "title": "El andén del medio",
+  "story": "Ya no sabría decir qué palabras usó Inés esa mañana. De cómo me pasó el pasaje sí que me acuerdo: lo sacó del bolsillo del abrigo y me lo puso en la mano con la cara impresa hacia arriba. No tuvo ni que darle vuelta. El suyo lo llevaba en la otra mano. Tampoco lo miró.\n\n—Coche tres. Por allá.\n\nHabía un tren a cada lado del andén. El de Chillán, el que íbamos a tomar, todavía tenía las puertas cerradas. Al otro lado, un auxiliar de chaleco amarillo les pedía a los de Rancagua que se corrieran un poco, que dejaran libre la escalera. Inés ya había levantado el bolso cuando le vi Rancagua en el pasaje.\n\n—Oye, a ti te tocó Rancagua. Yo pedí espacio pa las piernas no más.\n\nMe reí yo no más. Ella dejó el bolso entre los zapatos.\n\n—El tuyo está bien.\n\n—Ya, pásame el otro. Voy a la boletería y lo arreglo al tiro.\n\nLe tendí la mano. Inés me echaba ahí hasta el vuelto del pan, sin contarlo y sin parar de hablar. Esta vez tomó el pasaje por las puntas y lo sostuvo a la altura de los botones del abrigo. Alcancé a leer la fecha de emisión. El suyo era de ayer. El mío, de esa mañana.\n\n—No es necesario. A usted le corresponde el tren de este lado.\n\nRetiré la mano. Debí de guardármela en el bolsillo, porque me acuerdo del crujido del paquete de galletas cuando lo apreté sin querer.\n\n—Quería pedirte que, si no salíamos juntas…\n\nAlguien preguntó a mi espalda si esa era la fila de Chillán. Inés le contestó: «Desde luego». El hombre se puso justo detrás de mí. Para volver a hablarle a ella, bajé la voz.\n\n—¿A qué hora llegas?\n\n—Diez diecisiete.\n\nSacó del bolsillo un papel doblado. Lo abrió a medias. En la parte que quedó a la vista decía «Rancagua, 10.17», con uno de esos sietes suyos que parecían tener dos rayas de tanto repasarles la primera. Guardó el papel con el pasaje y se agachó a recoger el bolso.\n\n—Se te va a abrir el cierre.\n\nLo llevaba a medio cerrar. Se quedó quieta mientras se lo subía. Se pilló un poco de tela y ella me acercó el bolso para que no tuviera que tirar. Después se lo echó al hombro.\n\nDel lado de Chillán sonó el aviso de las puertas. Casi al mismo tiempo, el auxiliar de Rancagua levantó el brazo y se hizo a un lado. El hombre de atrás levantó su maleta. Inés dio un paso hacia su tren y yo di uno hacia el mío. Entre las dos filas quedó sitio de sobra para que pasara alguien."
+}

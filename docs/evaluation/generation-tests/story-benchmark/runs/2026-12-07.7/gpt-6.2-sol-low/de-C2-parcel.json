@@ -1,0 +1,48 @@
+{
+  "id": "de-C2-parcel",
+  "language": "de",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.7",
+  "storyPromptHash": "d073a03ccb48fa53",
+  "createdAt": "2026-12-07T10:21:26.124Z",
+  "seconds": 52,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "Ach was",
+        "meaning": "oh, nonsense (casually dismissive)"
+      },
+      {
+        "word": "doch",
+        "meaning": "surely (as if the point were settled)"
+      },
+      {
+        "word": "auf jemanden lauten",
+        "meaning": "to be in someone’s name"
+      },
+      {
+        "word": "eindeutig",
+        "meaning": "unambiguous"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal particles in corrections",
+        "explanation": "In a correction, doch can make the speaker sound as though the other person should already know better."
+      },
+      {
+        "focus": "Fronted contrasts",
+        "explanation": "Putting a contrasted phrase first gives it emphasis without moving the finite verb out of second position."
+      }
+    ],
+    "guidance": "Use slow, lyrical third person, letting the rustle of parcel paper and the light on hands set the pace at the counter. The shopkeeper starts with a childhood nickname, a breezy du and confident particles; the customer sticks to Sie and speaks in complete, measured sentences. When the shopkeeper switches to Sie to ask which label the customer recognizes, the customer finally gets to answer instead of being corrected. Leave it unstated that the customer wants to be treated as an adult: she answers the nickname with her full surname, waits out the shopkeeper’s sing-song reassurance without smiling, and turns the label toward them both only after the shift to Sie."
+  },
+  "draft": {
+    "title": "Auf Ihren Namen",
+    "story": "„Na, Lottchen. Dein Paket ist schon da.“\n\nFrau Seidel zog eines der beiden Pakete zu sich heran und drehte es so, dass Charlotte das Adressfeld lesen konnte. Das braune Papier war an einer Ecke aufgeplatzt. Wenn Frau Seidel mit dem Daumen darüberstrich, hob es sich mit einem leisen Rascheln wieder an.\n\n„Charlotte Winter“, sagte Charlotte. „Ich habe gestern eine Benachrichtigung bekommen.“\n\n„Sag ich doch. Da steht Winter.“\n\nAuf dem Paket stand allerdings nur C. Winter, und darunter die alte Hausnummer. Die Straße ließ sich unter einem Streifen Klebeband noch lesen. Charlotte legte die Abholkarte auf den Tresen, ohne sie hinüberzuschieben.\n\n„Das andere Paket lag gestern schon im Schaufenster“, sagte sie. „Ich glaube, das ist meines.“\n\nFrau Seidel sah zu dem flachen Karton neben der Kasse. „Ach was, der ist für mich. Den hat der Fahrer bloß zu den Abholsachen gelegt. Schau, hier steht doch dein Name. Und die Sieben, das ist euer Haus. Das weiß ich noch.“\n\n„In der Sieben wohnt meine Mutter. Ich wohne in der Neunzehn.“\n\n„Na, die paar Häuser. Das kriegen wir schon hin, nicht wahr?“ Bei den letzten beiden Wörtern ging Frau Seidels Stimme hinauf, genau wie früher, wenn sie hinter dem Tresen nach einem Hocker gesucht hatte, damit Charlotte sich das Wechselgeld selber nehmen konnte. Charlotte wartete, bis Frau Seidel wieder aufs Paket sah. Sie lächelte nicht.\n\nDurchs Schaufenster fiel ein schmaler Streifen Sonne auf ihre Hände. Frau Seidel hielt das braune Paket immer noch an der eingerissenen Ecke fest. Auf dem flachen Karton lag das Etikett so dicht an der Kasse, dass Charlotte von ihrem Platz aus nur den Rand sah.\n\n„Darf ich Ihnen die Nummer auf der Karte zeigen?“, fragte sie.\n\nFrau Seidel streckte schon die Hand aus. Dann zog sie sie zurück und rückte den flachen Karton ein Stück vor.\n\n„Welches Etikett erkennen Sie denn wieder, Frau Winter?“\n\nCharlotte drehte den Karton quer, sodass das Etikett zwischen ihnen lag. „Dieses hier. Die letzten vier Ziffern stehen auch auf meiner Karte. Und die Neunzehn steht unterm Namen.“\n\nFrau Seidel beugte sich vor. Ihre Brille war an einem Bügel mit einem durchsichtigen Faden umwickelt. Sie las erst die Ziffern auf dem Karton, dann die auf der Karte und schließlich, mit etwas mehr Abstand, den Namen.\n\n„Ja“, sagte sie. „Der lautet auf Sie.“\n\nSie schob Charlotte den flachen Karton hin und nahm das braune Paket noch einmal hoch. Diesmal las sie die schmale Zeile über dem Adressfeld. Dort stand der Name eines Großhändlers; seine Lieferungen kamen sonst in weißen Kartons, die Frau Seidel gleich unter dem Tresen aufmachte.\n\n„C. Winter“, sagte sie. „Unter dem Namen läuft das Kundenkonto noch.“\n\nCharlotte nahm die Hand nicht vom flachen Karton. „Das Konto meiner Mutter?“\n\nFrau Seidel nickte. „Sie hat am Dienstag angerufen.“ Sie strich die lose Papierecke glatt und hielt den Daumen darauf. „Hat sie Ihnen das nicht gesagt?“"
+  },
+  "title": "Auf Ihren Namen",
+  "story": "„Na, Lottchen. Dein Paket ist schon da.“\n\nFrau Seidel zog eines der beiden Pakete heran und drehte es mit der Adresse zu Charlotte. An einer Ecke war das braune Papier eingerissen. Frau Seidel strich mit dem Daumen darüber. Sobald sie ihn wegnahm, hob sich das Papier mit einem leisen Rascheln.\n\n„Charlotte Winter“, sagte Charlotte. „Ich habe gestern eine Benachrichtigung bekommen.“\n\n„Sag ich doch. Da steht Winter.“\n\nAuf dem Paket stand C. Winter, darunter die alte Hausnummer. Durch das Klebeband ließ sich der Straßenname noch lesen. Charlotte legte die Abholkarte auf den Tresen, ohne sie hinüberzuschieben.\n\n„Im Schaufenster lag gestern schon das andere Paket“, sagte sie. „Ich glaube, das ist meines.“\n\nFrau Seidel warf einen Blick auf den flachen Karton neben der Kasse. „Ach was, der ist für mich. Den hat der Fahrer bloß zu den Abholsachen gelegt. Guck, hier steht doch dein Name. Und die Sieben, das ist euer Haus. Das weiß ich noch.“\n\n„In der Sieben wohnt meine Mutter. Ich wohne in der Neunzehn.“\n\n„Na, die paar Häuser. Das kriegen wir schon hin, nicht wahr?“ Auf dem ›nicht wahr‹ ging ihre Stimme hinauf wie früher, wenn sie unterm Tresen nach dem Hocker suchte, damit Charlotte sich das Wechselgeld selber nehmen konnte. Charlotte wartete, bis Frau Seidel wieder auf das Paket sah. Sie lächelte nicht.\n\nEin schmaler Streifen Sonne fiel durchs Schaufenster auf ihre Hände. In dem Licht war der Nagel an Frau Seidels Daumen beinahe weiß. Sie hielt das braune Paket noch immer an der eingerissenen Ecke fest. Vom Etikett auf dem flachen Karton sah Charlotte nur den Rand neben der Kasse.\n\n„Darf ich Ihnen die Nummer auf der Karte zeigen?“\n\nFrau Seidel streckte schon die Hand nach der Karte aus. Dann zog sie sie zurück und rückte den flachen Karton ein Stück vor.\n\n„Welches Etikett erkennen Sie denn wieder, Frau Winter?“\n\nCharlotte drehte den Karton quer, sodass beide das Etikett lesen konnten. „Dieses hier. Die letzten vier Ziffern stehen auch auf meiner Karte. Unter meinem Namen steht die Neunzehn.“\n\nFrau Seidel beugte sich vor. Um einen Brillenbügel war ein durchsichtiger Faden gewickelt. Sie las erst die Ziffern auf dem Karton, dann die auf der Karte. Für den Namen rückte sie mit dem Kopf ein wenig zurück.\n\n„Ja“, sagte sie. „Die Nummer ist eindeutig. Der Karton lautet auf Ihren Namen.“\n\nSie schob Charlotte den flachen Karton hin und hob das braune Paket noch einmal an. Diesmal las sie die schmale Zeile über dem Adressfeld. Dort stand der Name eines Großhändlers. Von dem kamen sonst weiße Kartons, die Frau Seidel gleich unterm Tresen aufmachte.\n\n„C. Winter“, sagte sie. „Auf den Namen läuft das Kundenkonto noch.“\n\nCharlotte ließ die Hand auf dem flachen Karton liegen. „Das Konto meiner Mutter?“\n\nFrau Seidel nickte. „Sie hat am Dienstag angerufen.“ Sie strich die lose Papierecke glatt und ließ den Daumen darauf. „Hat sie Ihnen das nicht gesagt?“"
+}

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-07.1",
+  "version": "2026-12-07.3",
   "basis": "Self-selected reading levels. Descriptions are adapted orientation aids; generation guides are app-authored and unvalidated.",
   "languages": {
     "de": {
@@ -124,7 +124,7 @@
           "id": "C2",
           "label": "C2 (Proficient)",
           "description": "I can understand demanding texts, including fine distinctions in style and meaning.",
-          "guide": "Use flexible, precise and sophisticated language appropriate to the narrative without gratuitous complexity. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
+          "guide": "Use any voice and register an educated native adult reads with ease, exact connotations and meaning left unsaid, without rare words or complexity for their own sake. Register can show in du and Sie, modal particles, reported-speech subjunctive and official or spoken syntax. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
         }
       ]
     },
@@ -165,7 +165,7 @@
           "id": "C2",
           "label": "C2 (Proficient)",
           "description": "I can understand demanding texts, including fine distinctions in style and meaning.",
-          "guide": "Use flexible, precise and sophisticated language appropriate to the narrative without gratuitous complexity. Use natural English grammar and spelling."
+          "guide": "Use any voice and register an educated native adult reads with ease, exact connotations and meaning left unsaid, without rare words or complexity for their own sake. Register can show in understatement, hedging, politeness that cools or warms, and plain against formal vocabulary. Use natural English grammar and spelling."
         }
       ]
     },
@@ -206,7 +206,7 @@
           "id": "C2",
           "label": "C2 (Proficient)",
           "description": "I can understand demanding texts, including fine distinctions in style and meaning.",
-          "guide": "Use flexible, precise and sophisticated language appropriate to the narrative without gratuitous complexity. Use correct agreement, tense and aspect."
+          "guide": "Use any voice and register an educated native adult reads with ease, exact connotations and meaning left unsaid, without rare words or complexity for their own sake. Register can show in forms of address, diminutives, mood and tense choices, and spoken against formal phrasing. Use correct agreement, tense and aspect."
         }
       ]
     },
@@ -247,7 +247,7 @@
           "id": "C2",
           "label": "TORFL-IV (C2)",
           "description": "I can understand demanding texts, including fine distinctions in style and meaning.",
-          "guide": "Use flexible, precise and sophisticated language appropriate to the narrative without gratuitous complexity. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
+          "guide": "Use any voice and register an educated native adult reads with ease, exact connotations and meaning left unsaid, without rare words or complexity for their own sake. Register can show in ты and вы, name with patronymic against short names, particles, word order, aspect and official phrasing. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
         }
       ]
     },
@@ -283,6 +283,12 @@
           "label": "N1",
           "description": "I can follow complex texts and understand subtle relationships, intentions and implied meaning.",
           "guide": "Nuanced vocabulary, flexible clause patterns, shifts of viewpoint and implied meaning appropriate to the story. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+        },
+        {
+          "id": "C2",
+          "label": "C2 (beyond N1)",
+          "description": "I can understand demanding texts, including fine distinctions in style and meaning.",
+          "guide": "Use any voice and register an educated native adult reads with ease, exact connotations and meaning left unsaid, without rare words, rare kanji or complexity for their own sake. Register can show in honorific and humble forms, switches between plain and polite style, pronouns and names, sentence endings, role language and the choice of kanji, hiragana or katakana. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
         }
       ]
     }

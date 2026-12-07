@@ -33,7 +33,7 @@ Stories can be shared from the reader or Library: canonical chapter or selected-
 ## Defaults (product assumptions)
 
 - Scope Scene (default) or Chapter; no numeric length quotas.
-- At C1, C2 and N1, a second writing request makes the chapter's language richer; it adds about 20 seconds.
+- At C1, C2 and N1, a second writing request makes the chapter's language richer; it adds about 20 seconds. C2 stories differ from C1 in voice, register and unstated meaning, not in rarer words.
 - Language plan of up to five vocabulary candidates and two grammar focuses, possibly none.
 - Notes only for words and fixed expressions likely to be difficult for a learner just starting the selected level, noting doubtful words (never free word combinations), no density cap.
 - Reasoning choices only where the provider advertises them, plus provider default; higher reasoning may add latency and usage. Model and reasoning are stored in `data/settings.json`, not per account.

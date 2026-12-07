@@ -1,0 +1,52 @@
+{
+  "id": "es-CL-C2-parcel",
+  "language": "es-CL",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.4",
+  "storyPromptHash": "d78665cf13b2e556",
+  "createdAt": "2026-12-07T10:03:00.159Z",
+  "seconds": 54,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "encomienda",
+        "meaning": "parcel sent for delivery"
+      },
+      {
+        "word": "destinatario",
+        "meaning": "person the parcel is addressed to"
+      },
+      {
+        "word": "mostrador",
+        "meaning": "shop counter"
+      },
+      {
+        "word": "dar por hecho",
+        "meaning": "to take for granted"
+      },
+      {
+        "word": "aclarar el malentendido",
+        "meaning": "to clear up the mix-up"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Pluscuamperfecto de indicativo",
+        "explanation": "Use it to show what each person had assumed before they compare the labels."
+      },
+      {
+        "focus": "Posesivos y referentes: «su» frente a «de usted»",
+        "explanation": "Let «su» briefly leave ownership unclear, then name the owner explicitly when the mix-up is resolved."
+      }
+    ],
+    "guidance": "Keep the exchange at the counter in natural Chilean Spanish. Make the ambiguity plausible in dialogue but keep the two parcels distinct in the narration. If you use «encomienda», show the shopkeeper turning the parcel over to read the name on its label."
+  },
+  "draft": {
+    "title": "Por el lado del cordel",
+    "story": "La campanilla del almacén sonó justo cuando Eliana conseguía pasar el cordel por debajo de la caja grande sin botar el tarro de los chupetes. Levantó la vista. Paula traía el casco de la bicicleta puesto y una manga del impermeable arremangada hasta el codo.\n\n—Vengo por lo de mi papá. Me dijo que estaba acá.\n\nSobre el mostrador había dos bultos: la caja grande, que Eliana acababa de amarrar, y una encomienda chata, envuelta en papel kraft, que el chofer había dejado junto a la balanza. Cuando Paula se acercó, Eliana puso la palma entre los dos, sobre el cabo suelto del cordel.\n\n—Sí, ahí está su caja. Cuidado al levantarla, eso sí.\n\nPaula tanteó la encomienda chata con las dos manos.\n\n—No pesa nada.\n\n—¿Cómo que no pesa? Si anoche casi se le cayó a tu papá cuando la trajo.\n\nPaula dejó el paquete donde mismo. A través del papel se notaba el canto duro de algo que podía ser un libro. Su padre le había dicho por teléfono que pasara a buscar «lo de las fotos», y ella había dado por hecho que por fin le mandaba el álbum que llevaba meses pidiéndole. La caja grande, en cambio, tenía una mancha de aceite en una esquina y todavía se leía, bajo el cordel, el nombre de una marca de hervidores.\n\n—¿Él la trajo? Yo pensé que se la habían mandado de Linares.\n\n—De Linares llegó esta otra —dijo Eliana, y dio vuelta la encomienda chata para leer la etiqueta. Se alisó el delantal con la mano libre antes de acercarse el paquete a los lentes—. Destinataria: Eliana Mardones. Mire. Esta es mía.\n\nPaula se inclinó sobre el mostrador. Bajo el nombre de Eliana, en letra de imprenta, figuraba el de su padre como remitente.\n\n—Pero la mandó él.\n\n—Claro. Y la que dejó anoche es de usted. Debí decirle eso en vez de «su caja».\n\nEliana había supuesto que Hernán le había avisado a su hija de que tendría que llevarse algo más que un sobre. Tiró de un extremo del cordel y la lazada se deshizo con una facilidad que pareció contrariarla, después de todo el trabajo que le había costado hacerla.\n\nDentro de la caja grande había seis marcos envueltos en paños de cocina. Paula reconoció el de arriba por la quemadura en el borde: su mamá lo había dejado una Navidad demasiado cerca de una vela. Le quitó el paño. Entre el vidrio y el cartón de fondo no había nada.\n\n—¿Y las fotos?\n\nEliana miró la encomienda chata. Hasta entonces la había tratado como se trata un encargo propio que puede esperar a que se vaya el último cliente. Metió la uña bajo una de las solapas, pero no la levantó.\n\n—Tu papá me pidió que abriera esto contigo —dijo—. Yo creí que te lo había dicho.\n\nPaula se desabrochó el casco y lo dejó en el único sitio despejado del mostrador. Luego volvió el marco boca arriba y le pasó a Eliana el paño para que no tuviera que rasgar el papel con la uña."
+  },
+  "title": "Por el lado del cordel",
+  "story": "La campanilla del almacén sonó justo cuando Eliana conseguía pasar el cordel por debajo de la caja grande sin botar el tarro de los chupetes. Al levantar la vista se encontró con Paula, todavía con el casco de la bicicleta puesto y una manga del impermeable recogida hasta el codo.\n\n—Vengo por lo de mi papá. Me dijo que estaba acá.\n\nEn el mostrador había dos bultos: la caja grande, recién amarrada, y una encomienda chata, envuelta en papel kraft, que el chofer había dejado al lado de la balanza. Cuando Paula se arrimó al mostrador, Eliana sujetó con la palma el cabo suelto del cordel que asomaba entre los dos bultos.\n\n—Sí, ahí está su caja. Ojo al levantarla, eso sí.\n\nPaula sopesó la encomienda chata con las dos manos.\n\n—Pero si no pesa nada.\n\n—¿Cómo que no pesa? Si anoche, cuando la trajo su papá, por poco se le va al suelo.\n\nPaula dejó el paquete ahí mismo. Por debajo del papel se adivinaba un canto duro, como de libro. Su papá le había dicho por teléfono que pasara a buscar «lo de las fotos», y ella había dado por hecho que al fin le mandaba el álbum que llevaba meses pidiéndole. La caja grande, en cambio, tenía una mancha de aceite en una esquina y, por debajo del cordel, todavía se alcanzaba a leer la marca de los hervidores.\n\n—¿La trajo él? Yo pensé que se la habían mandado de Linares.\n\n—De Linares llegó esta otra —dijo Eliana. Dio vuelta la encomienda chata y se alisó el delantal con la mano libre antes de acercarse la etiqueta a los lentes—. A ver, donde dice «destinatario»… Eliana Mardones. Mire. Esta es mía.\n\nPaula se inclinó sobre el mostrador. Debajo del nombre de Eliana figuraba, en letra de imprenta, el de su papá como remitente.\n\n—Pero si la mandó él.\n\n—Claro. Y la que dejó anoche, la grande, es de usted. Eso tendría que haberle dicho, en vez de «su caja».\n\nEliana había supuesto que Hernán le había avisado a su hija de que no venía a buscar un sobre, precisamente. Tiró de un cabo y la lazada cedió al primer tirón, con una facilidad que pareció contrariarla después de lo que le había costado amarrarla.\n\nDentro de la caja grande venían seis marcos envueltos en paños de cocina. Paula reconoció el de arriba por la quemadura en el borde: una Navidad, su mamá lo había dejado demasiado cerca de una vela. Le quitó el paño. Entre el vidrio y el cartón de fondo no había nada.\n\n—¿Y las fotos?\n\nEliana miró la encomienda chata. Hasta ese momento la había dejado para después, como hacía con sus encargos cuando todavía quedaban clientes por atender. Metió la uña bajo una de las solapas, pero no llegó a levantarla.\n\n—Su papá me pidió que abriera esto con usted —dijo—. Yo creí que le había contado.\n\nPaula se desabrochó el casco y lo dejó en el único hueco que quedaba en el mostrador. Después puso el marco boca arriba y le tendió a Eliana el paño para que no tuviera que rasgar el papel con la uña."
+}

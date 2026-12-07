@@ -1,0 +1,358 @@
+{
+ "judge": "Claude Opus 5.5, one reading, labels hidden and order shuffled per topic; the judge also wrote the prompts. Runs 2026-12-07.6 and .7 and the Japanese stories were read with labels visible",
+ "scale": "1 to 5",
+ "scores": [
+  {
+   "run": "2026-12-07.3",
+   "id": "de-C1",
+   "register": 2,
+   "unstated": 3,
+   "natural": 5,
+   "followable": 5
+  },
+  {
+   "run": "2026-12-07.3",
+   "id": "de-C1-parcel",
+   "register": 2,
+   "unstated": 4,
+   "natural": 5,
+   "followable": 5
+  },
+  {
+   "run": "2026-12-07.3",
+   "id": "en-C1",
+   "register": 2,
+   "unstated": 3,
+   "natural": 5,
+   "followable": 5
+  },
+  {
+   "run": "2026-12-07.3",
+   "id": "en-C1-parcel",
+   "register": 3,
+   "unstated": 3,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.3",
+   "id": "es-CL-C1",
+   "register": 2,
+   "unstated": 3,
+   "natural": 5,
+   "followable": 5
+  },
+  {
+   "run": "2026-12-07.3",
+   "id": "es-CL-C1-parcel",
+   "register": 2,
+   "unstated": 3,
+   "natural": 4,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.3",
+   "id": "ru-C1",
+   "register": 2,
+   "unstated": 3,
+   "natural": 4,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.3",
+   "id": "ru-C1-parcel",
+   "register": 3,
+   "unstated": 2,
+   "natural": 4,
+   "followable": 2
+  },
+  {
+   "run": "2026-12-07.4",
+   "id": "de-C2",
+   "register": 2,
+   "unstated": 3,
+   "natural": 5,
+   "followable": 5
+  },
+  {
+   "run": "2026-12-07.4",
+   "id": "de-C2-parcel",
+   "register": 3,
+   "unstated": 3,
+   "natural": 4,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.4",
+   "id": "en-C2",
+   "register": 2,
+   "unstated": 3,
+   "natural": 5,
+   "followable": 5
+  },
+  {
+   "run": "2026-12-07.4",
+   "id": "en-C2-parcel",
+   "register": 2,
+   "unstated": 4,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.4",
+   "id": "es-CL-C2",
+   "register": 3,
+   "unstated": 4,
+   "natural": 5,
+   "followable": 5
+  },
+  {
+   "run": "2026-12-07.4",
+   "id": "es-CL-C2-parcel",
+   "register": 2,
+   "unstated": 3,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.4",
+   "id": "ru-C2",
+   "register": 3,
+   "unstated": 2,
+   "natural": 5,
+   "followable": 5
+  },
+  {
+   "run": "2026-12-07.4",
+   "id": "ru-C2-parcel",
+   "register": 2,
+   "unstated": 3,
+   "natural": 4,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.5",
+   "id": "de-C2",
+   "register": 5,
+   "unstated": 5,
+   "natural": 3,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.5",
+   "id": "de-C2-parcel",
+   "register": 5,
+   "unstated": 5,
+   "natural": 4,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.5",
+   "id": "en-C2",
+   "register": 4,
+   "unstated": 4,
+   "natural": 4,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.5",
+   "id": "en-C2-parcel",
+   "register": 5,
+   "unstated": 5,
+   "natural": 5,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.5",
+   "id": "es-CL-C2",
+   "register": 5,
+   "unstated": 4,
+   "natural": 4,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.5",
+   "id": "es-CL-C2-parcel",
+   "register": 5,
+   "unstated": 4,
+   "natural": 4,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.5",
+   "id": "ru-C2",
+   "register": 4,
+   "unstated": 5,
+   "natural": 4,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.5",
+   "id": "ru-C2-parcel",
+   "register": 5,
+   "unstated": 4,
+   "natural": 4,
+   "followable": 2
+  },
+  {
+   "run": "2026-12-07.6",
+   "id": "en-C2",
+   "register": 4,
+   "unstated": 5,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.6",
+   "id": "en-C2-parcel",
+   "register": 5,
+   "unstated": 4,
+   "natural": 4,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.6",
+   "id": "de-C2",
+   "register": 4,
+   "unstated": 5,
+   "natural": 5,
+   "followable": 5
+  },
+  {
+   "run": "2026-12-07.6",
+   "id": "de-C2-parcel",
+   "register": 4,
+   "unstated": 4,
+   "natural": 4,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.6",
+   "id": "es-CL-C2",
+   "register": 5,
+   "unstated": 5,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.6",
+   "id": "es-CL-C2-parcel",
+   "register": 4,
+   "unstated": 3,
+   "natural": 4,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.6",
+   "id": "ru-C2",
+   "register": 4,
+   "unstated": 4,
+   "natural": 4,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.6",
+   "id": "ru-C2-parcel",
+   "register": 5,
+   "unstated": 4,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.7",
+   "id": "en-C2",
+   "register": 5,
+   "unstated": 4,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.7",
+   "id": "en-C2-parcel",
+   "register": 4,
+   "unstated": 4,
+   "natural": 4,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.7",
+   "id": "de-C2",
+   "register": 4,
+   "unstated": 4,
+   "natural": 4,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.7",
+   "id": "de-C2-parcel",
+   "register": 5,
+   "unstated": 4,
+   "natural": 4,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.7",
+   "id": "es-CL-C2",
+   "register": 4,
+   "unstated": 4,
+   "natural": 3,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.7",
+   "id": "es-CL-C2-parcel",
+   "register": 5,
+   "unstated": 4,
+   "natural": 5,
+   "followable": 3
+  },
+  {
+   "run": "2026-12-07.7",
+   "id": "ru-C2",
+   "register": 4,
+   "unstated": 5,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.7",
+   "id": "ru-C2-parcel",
+   "register": 5,
+   "unstated": 4,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.7",
+   "id": "ja-C2",
+   "register": 4,
+   "unstated": 5,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.7",
+   "id": "ja-C2-parcel",
+   "register": 5,
+   "unstated": 4,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.4",
+   "id": "ja-N1",
+   "register": 2,
+   "unstated": 2,
+   "natural": 5,
+   "followable": 4
+  },
+  {
+   "run": "2026-12-07.4",
+   "id": "ja-N1-parcel",
+   "register": 3,
+   "unstated": 4,
+   "natural": 5,
+   "followable": 3
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "en-C2",
+  "language": "en",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.7",
+  "storyPromptHash": "d073a03ccb48fa53",
+  "createdAt": "2026-12-07T10:21:20.091Z",
+  "seconds": 46,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "hang on",
+        "meaning": "wait a moment (informal)"
+      },
+      {
+        "word": "mix-up",
+        "meaning": "an accidental confusion"
+      },
+      {
+        "word": "I take it",
+        "meaning": "I assume, and expect you to confirm"
+      },
+      {
+        "word": "in that case",
+        "meaning": "if that's so, then"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal perfects with must and might",
+        "explanation": "Use must have for a confident inference about the past and might have for a possibility."
+      },
+      {
+        "focus": "Statement questions",
+        "explanation": "Keep statement word order when a speaker is checking an assumption rather than asking an open question."
+      }
+    ],
+    "guidance": "Write as a personal letter to someone who knows the friends' usual banter but wasn't there, with an affectionate voice that doesn't explain every joke. One friend starts with teasing shorthand while the other answers in careful, full sentences. When the teasing friend switches to a formally polite question, let it end the banter and make a real answer necessary. Never state that the careful friend booked the separate journey deliberately: show their destination circled on the confirmation, a reserved seat on the onward train, and their finger going straight to the right platform on the departure board."
+  },
+  "draft": {
+    "title": "The Other Ticket",
+    "story": "Dear Nell,\n\nYou know how Tom likes to get to the station early enough to disapprove of the people running for the previous train. We were standing under the departure board with twenty minutes to spare, and he had just told a man with a bicycle that there was no hurry. The man, who was not travelling with us, took this surprisingly well.\n\nTom held out his hand for his ticket. I gave him both, since he has never entirely trusted me to keep a ticket on my person between the concourse and the platform.\n\n‘Hang on. York?’ He held mine up. ‘New name for Leeds, is it?’\n\n‘No. That one is mine.’\n\n‘Strong start. And the other one?’\n\n‘The other one is yours. It’s for Leeds.’\n\nHe looked at the tickets again, giving me the little interval in which I generally admit to whatever I’ve done. When I didn’t, he said, ‘Right. Mix-up at the mill. You must have clicked on the wrong thing.’\n\nI took the booking confirmation out of my coat pocket. I might have got away with leaving it there, but he was already looking towards the ticket office, and I could see him spending our twenty minutes on somebody who’d only just opened her window.\n\nThere was a blue circle round YORK. Directly below it was the reservation for the onward train: Scarborough, coach C, seat 27.\n\n‘Window?’ he said.\n\n‘Yes. On the sea side, I think.’\n\nAbove us, a row of departures shifted. Tom tipped his head back. ‘Where do they put York these days?’\n\nMy finger went straight to the third line. Platform six, at the far end of the concourse.\n\n‘Ah,’ he said. ‘Full service.’\n\nHe folded the confirmation along its old crease and handed it back. It would have been quite easy, Nell, if he’d called me an idiot. I had several perfectly good replies to that.\n\n‘Would you mind telling me,’ he said, ‘whether I should expect you in Leeds this evening?’\n\nHe spoke as he does to someone who has answered the door at a house where he used to have a key.\n\n‘No, Tom. Not this evening.’\n\nThe board gave his train a platform then: two, just behind us. He took his ticket out of the pair and gave me mine. He always checks which end the barrier wants and hands it to me that way round. He did it then, too.\n\n‘In that case,’ he said, ‘I’ll ring them when I get there. What would you like me to say about tomorrow?’\n\nA woman came between us to look up at the board. We both stepped aside, the same way, and had to do it again. He almost smiled. I put the ticket in my pocket with the confirmation.\n\n‘What time are you supposed to ring?’ I asked.\n\n‘Six.’\n\nHe left his hand on the handle of his case without drawing it up."
+  },
+  "title": "The Other Ticket",
+  "story": "Dear Nell,\n\nYou know how Tom likes to get to the station early enough to disapprove of the people running for the previous train. We had twenty minutes to spare. Under the departure board he told a man with a bicycle there was no hurry. The man, who wasn’t travelling with us, took it surprisingly well.\n\nTom put out his hand for his ticket. I gave him both. He’s never quite trusted me with a ticket between the concourse and the platform.\n\n‘Hang on. York?’ He held mine up. ‘New name for Leeds, is it?’\n\n‘No. That one is mine.’\n\n‘Strong start. And this one?’\n\n‘That one is yours. It’s for Leeds.’\n\nHe looked at the tickets again and gave me the little interval in which I generally own up. When I didn’t, he said, ‘Right. Mix-up at the mill. You must have clicked on the wrong thing.’\n\nI took the booking confirmation out of my coat pocket. I might have left it there, but he’d already glanced over at the ticket office. A woman was just sliding open her window. Tom could have given her the whole twenty minutes.\n\nThere was a blue circle round YORK. Just below it was the seat reservation for the onward train: Scarborough, coach C, seat 27.\n\n‘Window seat, I take it?’\n\n‘Yes. I think it’s on the sea side.’\n\nA row on the board changed. Tom tipped his head back. ‘Where do they put York these days?’\n\nMy finger went straight to the third line. Platform six, at the far end of the concourse.\n\n‘Ah,’ he said. ‘Full service.’\n\nHe folded the confirmation along its old crease and handed it back. I put it in my coat pocket.\n\n‘Would you mind telling me,’ he said, ‘whether I should expect you in Leeds this evening?’\n\n‘No, Tom. Not this evening.’\n\nThe board gave his train a platform then: two, just behind us. He separated the tickets and gave me mine. He always checks which end the barrier wants and hands it to me that way round. He did it then, too.\n\n‘In that case,’ he said, ‘I’ll ring them when I get there. What would you like me to say about tomorrow?’\n\nA woman came between us to look up at the board. We both stepped aside, the same way, and had to do it again. He almost smiled. I put the ticket in my pocket with the confirmation.\n\n‘What time are you supposed to ring?’ I asked.\n\n‘Six.’\n\nHe kept his hand on the handle of his case without pulling it up."
+}

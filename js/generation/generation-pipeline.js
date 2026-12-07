@@ -3,7 +3,7 @@ import { timingEntry } from './generation-timing.js';
 import { aiNotification } from '../core/ai-notification.js';
 import { decodePlan } from './story-generation.js';
 import { baseLanguage, resolveLocale } from '../core/locales.js';
-import { planInstructions, POLISH_LEVELS, notesInstructions, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
+import { planInput, planInstructions, POLISH_LEVELS, notesInstructions, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
 import { parseContent, validateContentSize, validatePolish, validateProse, validateNotes, validateStory, validateExamples, readingPlan, attachReadings, attachReadingMap, validateReadings, readingSpansFor, notesParts, noteMinUnits, noteTargetUnits, mergeNoteParts, numberedText, SAFEGUARD_VERSION } from './learning-validation.js';
 
 // A saved operation can hold several requests: the main one and, for Japanese notes plus readings,
@@ -193,7 +193,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
       const input = notes ? notesInput(op, canonical, focus ? part : null, focus) : {kind:'readings',languageCode:'ja',spans};
       partPhase='start';
       let id; const startedAt = now();
-      try { id = await ai.start({...stageModel(op,notes ? 'notes' : 'readings'),instructions:notes ? notesInstructions(op.config.noteDensity, resolveLocale(op.input?.languageCode || op.language), op.config.explanationLanguage) : READING_INSTRUCTIONS,input:JSON.stringify(input),...aiNotification(op.kind,notes ? 'notes' : 'readings')}); }
+      try { id = await ai.start({...stageModel(op,notes ? 'notes' : 'readings'),instructions:notes ? notesInstructions(op.config.noteDensity, resolveLocale(op.input?.languageCode || op.language), op.config.explanationLanguage, op.input?.difficulty) : READING_INSTRUCTIONS,input:JSON.stringify(input),...aiNotification(op.kind,notes ? 'notes' : 'readings')}); }
       catch (error) {
         if (START_REFUSALS.has(error?.code)) error.startRefused = true;
         else if (!op.discardRequested && canResendBroken(op, name, error)) { const count = markResent(op, name); save(); onResend(op, name, count, error); changed(); return runPart(op, name); }
@@ -294,8 +294,8 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
             op.result=attachReadings(validate(op),readingPlan(op.prose,op.kind),{readings:[]},op.kind); op.stage='ready'; save(); break;
           }
           const locale = resolveLocale(op.input?.languageCode || op.language);
-          const input = stage === 'plan' ? {...op.input,kind:'language-plan'} : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, op.plan, op.prose) : stage === 'notes' ? notesInput(op, validateProse(op.prose,op.language)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
-          const instructions = stage === 'plan' ? planInstructions(locale, op.config.explanationLanguage) : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language, locale) : stage === 'notes' ? notesInstructions(op.config.noteDensity, locale, op.config.explanationLanguage) : READING_INSTRUCTIONS;
+          const input = stage === 'plan' ? planInput(op.input, op.kind, op.id) : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, op.plan, op.prose) : stage === 'notes' ? notesInput(op, validateProse(op.prose,op.language)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
+          const instructions = stage === 'plan' ? planInstructions(locale, op.config.explanationLanguage, op.input?.difficulty) : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language, locale, op.input.difficulty) : stage === 'notes' ? notesInstructions(op.config.noteDensity, locale, op.config.explanationLanguage, op.input?.difficulty) : READING_INSTRUCTIONS;
           if (!op.request) {
             mark('start');
             const startedAt = now();

@@ -4,6 +4,7 @@ Shared rules: [languages README](README.md).
 
 ## Current requirements
 
+- **C1 and C2** ([PED-004](../pedagogy/PED-004-level-guided-generation.md)): the same vocabulary range; C2 adds a distinct narrator and unstated meaning, and contrasts register through understatement, hedging, politeness that cools or warms, and plain against formal words (Ellis et al. 2020, `ellisEtAl2020Irony`, provisional, on irony). Sources and limits: [register by language](../research/level-descriptors.md#register-by-language).
 - Regional variety is chosen via the shared [locale selector](README.md#locale-selector), defaulting to `en-US` (United States), with Australia (`en-AU`), Canada (`en-CA`), India (`en-IN`), Ireland (`en-IE`), United Kingdom (`en-GB`) and United States (`en-US`) available. `localeGuide(locale)` asks for regional words, spelling, forms of address and grammar without heavy slang, fillers or phonetic spelling, and without setting the story there unless requested. Free-text language preferences and story briefs keep priority.
 - Natural word order, articles, tense/aspect, phrasal verbs and spelling consistent with the chosen locale (product assumption).
 - Vocabulary notes at Standard and More ([PED-002](../pedagogy/PED-002-contextual-reading-support.md)): articles, personal and demonstrative pronouns, auxiliary *be/have/do*, basic negation and yes/no words, numerals, common prepositions and conjunctions are not noted on their own; main-verb uses and phrasal/particle verbs are noted. Split phrasal verbs follow the shared particle-verb anchor rule.

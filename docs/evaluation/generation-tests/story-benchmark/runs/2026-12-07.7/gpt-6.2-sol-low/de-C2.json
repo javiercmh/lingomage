@@ -1,0 +1,48 @@
+{
+  "id": "de-C2",
+  "language": "de",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.7",
+  "storyPromptHash": "d073a03ccb48fa53",
+  "createdAt": "2026-12-07T10:21:24.116Z",
+  "seconds": 50,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "Moment mal",
+        "meaning": "hang on a second"
+      },
+      {
+        "word": "ausgerechnet",
+        "meaning": "of all places"
+      },
+      {
+        "word": "doch wohl",
+        "meaning": "surely (pressing for agreement)"
+      },
+      {
+        "word": "zur Kenntnis nehmen",
+        "meaning": "take note of (formally)"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modalpartikel doch",
+        "explanation": "Unstressed doch can remind someone of an assumption the speaker thought they shared."
+      },
+      {
+        "focus": "Konjunktiv I in der indirekten Rede",
+        "explanation": "The subjunctive can relay an announcement without making its wording the narrator’s own."
+      }
+    ],
+    "guidance": "Use a warm, nosy first-person plural: we’re the people waiting close enough to hear both friends. Let one friend speak in easy, particle-rich du while the other answers in clipped but still familiar phrases. When the first asks how this happened, let the other abruptly borrow the ticket office’s impersonal wording, turning a request for an explanation into a complaint with nowhere to go. Leave unstated that the second friend already knew the tickets led to different cities. Before either ticket is unfolded, have that friend name both cities and point each friend toward the correct platform."
+  },
+  "draft": {
+    "title": "Gleis vier, Gleis fünf",
+    "story": "Wir warteten auf Gleis vier, und weil es auf der Bank nur noch einen trockenen Platz gab, rückten wir für die beiden ein bisschen zusammen. Die mit dem roten Schal setzte sich nicht. Sie zog zwei gefaltete Fahrkarten aus der Manteltasche und hielt sie ihrer Freundin hin. Die nahm die obere, ohne sie aufzufalten.\n\n„Halle hier“, sagte sie und tippte mit der Fahrkarte gegen den Pfosten der Anzeigetafel. Dann deutete sie über die Treppe hinweg. „Leipzig da drüben. Gleis fünf. Da musst du hin.“\n\n„Moment mal. Wir fahren doch beide nach Leipzig.“\n\nJetzt falteten sie ihre Karten auseinander. Die mit dem Schal las erst ihre eigene, dann beugte sie sich zu der anderen hinüber. Ihre Freundin hielt ihr die Karte so hin, dass sie sie lesen konnte. Den Finger, mit dem sie das Papier am unteren Rand festhielt, nahm sie erst weg, als die andere sich wieder aufrichtete.\n\n„Halle“, sagte die mit dem Schal. „Ausgerechnet Halle. Du hast doch gestern noch gefragt, ob wir am Sonntag zusammen zurückfahren.“\n\n„Hab ich.“\n\n„Hast du eine neue Karte gekauft?“\n\n„Nein.“\n\nÜber uns knackte der Lautsprecher. Die Regionalbahn nach Halle, hieß es, habe heute etwa fünf Minuten Verspätung. Wir sahen alle auf dieselbe Uhr, als ließe sich daran ablesen, wie viel von diesen fünf Minuten schon vergangen war.\n\n„Wie ist das denn passiert, Klara?“\n\nKlara strich die Fahrkarte auf ihrem Oberschenkel glatt. „Maßgeblich ist der auf der Fahrkarte angegebene Zielbahnhof. Etwaige Abweichungen sind unmittelbar nach dem Kauf am Schalter zu melden.“\n\nDie mit dem Schal hatte schon den Mund aufgemacht. Sie schloss ihn wieder und sah zur Treppe, über die sie beide heraufgekommen waren. Unten in der Halle war der Schalter seit zwölf zu. Das wussten wir, weil einer von uns dort einen Zehneuroschein hatte wechseln wollen.\n\n„Das wirst du mir doch wohl noch sagen können“, sagte sie schließlich, leiser als vorher. „Ob ich auf dich warten soll.“\n\nKlara hob den Kopf. „In Leipzig?“\n\n„Nein, hier.“\n\nAuf Gleis fünf fuhr der Zug ein. Die Frau mit dem Schal hielt ihre Karte noch immer offen vor sich, und der Luftzug bog ihr das Papier gegen die Finger. Drüben stiegen erst ein paar Leute aus; dann blieb eine Tür frei. Wir kannten das: Solange noch jemand aussteigt, braucht man sich nicht zu entscheiden.\n\n„Du hast meinen Schlüssel“, sagte Klara.\n\nDie andere griff in die Manteltasche. Es klirrte kurz, aber sie zog die Hand leer wieder heraus. „Den kann ich dir auch Sonntag geben.“\n\nKlara schaute jetzt nicht mehr zum Zug. Sie nahm ihre Tasche von der Bank und stellte sie zwischen ihre Füße. Neben ihr war wieder Platz.\n\n„Wann denn Sonntag?“, fragte sie."
+  },
+  "title": "Gleis vier, Gleis fünf",
+  "story": "Wir warteten auf Gleis vier. Auf der Bank war noch ein trockener Platz, und für die beiden rückten wir so weit zusammen, dass auch noch eine Tasche hinpasste. Die mit dem roten Schal blieb stehen. Sie zog zwei gefaltete Fahrkarten aus der Manteltasche und hielt sie ihrer Freundin hin. Die nahm die obere. Das Papier ließ sie zu.\n\n„Ich hier. Halle.“ Sie tippte mit der Fahrkarte an den Pfosten der Anzeigetafel. Dann zeigte sie über die Treppe hinweg. „Du da drüben. Leipzig, Gleis fünf.“\n\n„Moment mal. Wir fahren doch beide nach Leipzig.“\n\nJetzt falteten sie ihre Karten auseinander. Die mit dem Schal las erst ihre eigene, dann beugte sie sich zu der anderen hinüber. Ihre Freundin drehte ihr die Karte zu. Sie hielt den Finger am unteren Rand, bis die mit dem Schal sich wieder aufrichtete.\n\n„Halle“, sagte die mit dem Schal. „Ausgerechnet Halle. Du hast doch gestern noch gefragt, ob wir am Sonntag zusammen zurückfahren.“\n\n„Hab ich.“\n\n„Hast du dir denn noch eine Karte gekauft?“\n\n„Nein.“\n\nÜber uns knackte der Lautsprecher. Die Regionalbahn nach Halle, hieß es, habe heute etwa fünf Minuten Verspätung. Wir guckten alle auf dieselbe Uhr. Vielleicht war von den fünf Minuten ja schon eine rum.\n\n„Wie ist das denn passiert, Klara?“\n\nKlara strich die Fahrkarte auf ihrem Oberschenkel glatt. „Maßgeblich ist der auf der Fahrkarte angegebene Zielbahnhof. Wir bitten, das zur Kenntnis zu nehmen. Abweichungen sind unmittelbar nach dem Kauf am Schalter zu melden.“\n\nDie mit dem Schal machte den Mund auf und wieder zu. Dann sah sie zur Treppe, über die sie beide heraufgekommen waren. Unten in der Halle war der Schalter seit zwölf zu. Das wussten wir, weil einer von uns dort einen Zehneuroschein hatte wechseln wollen.\n\n„Das wirst du mir doch wohl noch sagen können.“ Jetzt mussten wir ein bisschen genauer hinhören. „Ob ich auf dich warten soll.“\n\nKlara hob den Kopf. „In Leipzig?“\n\n„Nein, hier.“\n\nAuf Gleis fünf fuhr der Zug ein. Die mit dem Schal hielt ihre Karte noch offen vor sich. Der Luftzug drückte ihr das Papier gegen die Finger. Drüben stiegen ein paar Leute aus. Der Letzte zog einen Koffer hinter sich her. Dann stand die Tür frei.\n\n„Du hast meinen Schlüssel“, sagte Klara.\n\nDie andere griff in die Manteltasche. Es klirrte kurz. Sie zog die Hand leer wieder heraus. „Den kann ich dir auch Sonntag geben.“\n\nKlara sah nicht mehr zum Zug. Sie nahm ihre Tasche von der Bank und stellte sie zwischen ihre Füße. Neben ihr war wieder Platz.\n\n„Wann denn Sonntag?“, fragte sie."
+}

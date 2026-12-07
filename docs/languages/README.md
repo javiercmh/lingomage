@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | English | [english.md](english.md) | CEFR A1–C2 |
 | German | [german.md](german.md) | CEFR A1–C2 |
-| Japanese | [japanese.md](japanese.md) | JLPT N5–N1 |
+| Japanese | [japanese.md](japanese.md) | JLPT N5–N1, then C2 |
 | Russian | [russian.md](russian.md) | Elementary, Basic, TORFL-I–IV (with A1–C2 references) |
 | Spanish | [spanish.md](spanish.md) | CEFR A1–C2 |
 

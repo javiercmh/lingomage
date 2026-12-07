@@ -1,0 +1,48 @@
+{
+  "id": "en-C2",
+  "language": "en",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.5",
+  "storyPromptHash": "ec908b821bfa4c6e",
+  "createdAt": "2026-12-07T10:04:03.140Z",
+  "seconds": 48,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "as agreed",
+        "meaning": "in line with what we settled earlier"
+      },
+      {
+        "word": "oversight",
+        "meaning": "an unintentional mistake"
+      },
+      {
+        "word": "by all means",
+        "meaning": "go ahead; polite permission that can sound cool"
+      },
+      {
+        "word": "leave it",
+        "meaning": "stop trying to sort it out"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal distancing with would",
+        "explanation": "Use “would” to make a suggestion sound tentative or formally polite."
+      },
+      {
+        "focus": "Echo questions",
+        "explanation": "Repeat part of the previous line as a question to signal surprise or challenge its wording."
+      }
+    ],
+    "guidance": "Use a dry narrator who gives the departure board’s minor updates the same weight as the friends’ mounting discomfort. One friend talks like a booking clerk while the other starts with teasing shorthand. When the teasing friend switches to a clipped, formal offer to fetch a replacement ticket, the first drops the official tone and asks them to stay until boarding. Never state that the first friend booked a different destination because they wanted to travel alone. Let the reader infer it from the alternate route already saved on their phone, the seat they chose at a single-seat table, and the way they pocket their ticket when the other offers to swap it."
+  },
+  "draft": {
+    "title": "As Agreed",
+    "story": "At 10.42 the departure board confirmed that the 10.56 to York would leave from platform six. It had been saying so for eleven minutes, but until then the six had been flashing.\n\n‘Right,’ said Dan. ‘Loo, coffee, train. In that order unless the coffee’s good.’\n\nMartin handed him his ticket. Dan got as far as putting it in his coat pocket, then took it out again.\n\n‘You’ve given me mine.’\n\n‘Yes. I printed both.’\n\n‘Let’s see yours, then.’\n\nMartin held his ticket by one corner. Dan bent to read it without taking it from him.\n\n‘Durham?’\n\n‘The ten fifty-eight,’ Martin said. ‘From five.’\n\n‘Oh, good. I thought for a minute we’d be cutting it fine.’\n\nAn announcement asked passengers to familiarise themselves with the location of their belongings. Dan set his coffee down on the ledge beneath the board. He had bought two; Martin’s still had the little paper tab over the hole in the lid.\n\n‘Your ticket is for York, as agreed,’ Martin said. ‘There’s no issue with the booking.’\n\n‘No issue?’\n\n‘With your booking.’\n\nMartin took out his phone to check whether the Durham train was still on time. The screen opened on an itinerary headed *Saved journeys*. Below the 10.58 was a connection at Durham and, beneath that, the number of a bus. Dan put a finger on the screen just before it went dark.\n\n‘You’ve even got the bus.’\n\n‘It only runs once an hour.’\n\nDan looked down at the ticket still in Martin’s hand. ‘Coach C. Window. Table for one. You always said those seats were a waste of a table.’\n\n‘There’s room for a coffee.’\n\n‘Take mine, then. I’ll have Durham. They won’t care which of us goes where.’\n\nMartin folded his ticket once, along a crease that was already there, and put it in his inside pocket. Dan had held out his own ticket. After a moment he used it to push Martin’s coffee a little further from the edge.\n\nThe 10.56 acquired a note about the buffet. The 10.58 remained on time.\n\n‘It may be possible to amend the York ticket,’ Martin said. ‘I wouldn’t assume there’d be a charge.’\n\nDan picked up his coffee. ‘Very well. I’ll go to the ticket office and ask for a replacement. Would you prefer me to take your booking reference?’\n\n‘Leave it, Dan.’\n\nDan waited.\n\n‘Just stay here with me till they let us on, would you?’\n\n‘All right,’ Dan said. He put his bag back down between his shoes. ‘Have your coffee. It’s not good enough to save.’\n\nMartin peeled back the tab. Dan took out his phone, opened their messages and began to type. Martin’s phone lit up in his hand before Dan had put his away.\n\n*What time’s your bus back?*\n\nAbove it was a photograph Dan had sent the night before: the two of them at a pub table in York, with Martin’s glasses on Dan’s head. Martin wiped a drop of coffee off the corner of the screen with his sleeve. Behind them, the gates to platform six opened."
+  },
+  "title": "As Agreed",
+  "story": "At 10.42 the departure board confirmed that the 10.56 to York would leave from platform six. It had been saying so for eleven minutes. The six had now stopped flashing.\n\n‘Right,’ said Dan. ‘Loo, coffee, train. In that order unless the coffee’s good.’\n\nMartin handed him his ticket. Dan got it halfway into his coat pocket before he looked at it.\n\n‘This is mine.’\n\n‘Yes. I printed both.’\n\n‘Go on, then. Let’s see yours.’\n\nMartin held his ticket by one corner. Dan stooped to read it without taking it from him.\n\n‘Durham?’\n\n‘The ten fifty-eight,’ Martin said. ‘Platform five.’\n\n‘Oh, good. I thought for a minute we’d be cutting it fine.’\n\nAn announcement asked passengers to familiarise themselves with the location of their belongings. Dan set his coffee on the ledge beneath the board. He’d bought two. Martin’s still had the little paper tab over the hole in the lid.\n\n‘Your ticket is for York, as agreed,’ Martin said. ‘There’s no issue with the booking.’\n\n‘No issue?’\n\n‘With your booking.’\n\nMartin took out his phone to check the 10.58. It opened where he’d left it, on *Saved journeys*. Below the train to Durham was a connection, and below that a bus number. Dan touched the screen just before it went dark.\n\n‘Bus and everything.’\n\n‘It only runs once an hour.’\n\nDan looked down at the ticket still in Martin’s hand. ‘Coach C. Window. Table for one. Thought you said those seats were a waste of a table.’\n\n‘There’s room for a coffee.’\n\n‘Here, swap. I’ll have Durham. They won’t care which of us goes where.’\n\nMartin folded his ticket along the crease and slipped it into his inside pocket. Dan’s ticket was still between his outstretched fingers. He used it to nudge Martin’s coffee back from the edge.\n\nThe 10.56 acquired a note about the buffet. The 10.58 was still on time.\n\n‘It may be possible to amend the York ticket,’ Martin said. ‘I wouldn’t assume there’d be a charge.’\n\nDan picked up his coffee. ‘Very well. I’ll ask for a replacement at the ticket office. Would you prefer me to take your booking reference?’\n\n‘Leave it, Dan.’\n\nDan waited.\n\n‘Just stay here with me till they let us on, would you?’\n\n‘All right.’ Dan put his bag back down between his shoes. ‘Have your coffee. It’s not good enough to save.’\n\nMartin peeled back the tab. Dan took out his phone and typed with one thumb. Martin’s screen lit up before Dan had put his phone away.\n\n*What time’s your bus back?*\n\nAbove it was the photograph Dan had sent the night before: the two of them at a pub table in York, Martin’s glasses perched on top of Dan’s head. Martin wiped a drop of coffee off the corner of the screen with his sleeve. Behind them, the gates to platform six opened."
+}

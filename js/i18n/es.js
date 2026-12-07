@@ -436,6 +436,7 @@ export default {
   'C1 (Advanced)': 'C1 (Avanzado)',
   'I can understand complex stories, subtle attitudes and unfamiliar styles with occasional support.': 'Entiendo historias complejas, actitudes sutiles y estilos poco conocidos con ayuda ocasional.',
   'C2 (Proficient)': 'C2 (Dominio)',
+  'C2 (beyond N1)': 'C2 (más allá de N1)',
   'I can understand demanding texts, including fine distinctions in style and meaning.': 'Entiendo textos exigentes, con sus matices de estilo y significado.',
   'Elementary (A1)': 'Elemental (A1)',
   'Basic (A2)': 'Básico (A2)',

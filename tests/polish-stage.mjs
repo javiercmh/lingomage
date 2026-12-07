@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
-import {localeGuide, polishInstructions, storyInstructions} from '../js/generation/prompts.js';
+import {NARRATIVE_VOICES, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, polishInstructions, storyInstructions} from '../js/generation/prompts.js';
 import {validatePolish} from '../js/generation/learning-validation.js';
 import {progressSteps} from '../js/generation/generation-progress.js';
 import {summarizeTimings} from '../js/generation/generation-timing.js';
@@ -32,10 +32,13 @@ async function run({difficulty = 'C1', kind = 'create', reply = polished, retryB
 for (const kind of ['create', 'continue', 'rewrite']) for (const difficulty of ['C1', 'C2', 'N1']) {
   const {op, inputs, kinds, durable} = await run({kind, difficulty});
   assert.deepEqual(kinds, ['language-plan', kind, 'polish', 'notes'], `${kind} ${difficulty}`);
+  assert.equal(inputs[0].suggestedVoice, kind === 'create' && difficulty === 'C2' ? narrativeVoice(op.id) : undefined, 'a new C2 story gets a voice; later chapters keep theirs');
   assert.equal(inputs[2].story, draft.story);
   assert.equal(inputs[2].languageExpectations, 'Austrian German');
   assert.deepEqual(inputs[2].languagePlan, plan);
-  assert.equal(inputs[2].instructions, polishInstructions('German', 'de-DE'));
+  assert.equal(inputs[0].instructions, planInstructions('de-DE', 'en', difficulty));
+  assert.equal(inputs[2].instructions, polishInstructions('German', 'de-DE', difficulty));
+  assert.equal(inputs[3].instructions, notesInstructions('standard', 'de-DE', 'en', difficulty));
   assert.equal(inputs[2].notification, inputs[1].notification, 'the learner sees one writing step');
   assert.ok(inputs[3].chapter.story.includes('Spur'), 'notes explain the polished text');
   assert.equal(op.prose.story, polished.story); assert.equal(durable[0].prose.story, polished.story);
@@ -75,6 +78,23 @@ for (const level of ['A1', 'B2', 'N2']) {
   const prompt = storyInstructions('English', level, 'Guide.', 'en-US');
   assert.match(prompt, /give a nearby clue in simpler language/);
 }
+{ // C2 (PED-004): voice, register and unstated meaning at every stage, not harder words; other levels keep their prompts.
+  const c2 = {plan: planInstructions('en-US', 'en', 'C2'), story: storyInstructions('English', 'C2', 'Guide.', 'en-US'), polish: polishInstructions('English', 'en-US', 'C2'), notes: notesInstructions('standard', 'en-US', 'en', 'C2')};
+  for (const text of ['the narrative voice', 'that of the earlier prose', 'suggestedVoice', 'differ in register', 'that nobody states', 'must not give away']) assert.ok(c2.plan.includes(text), text);
+  for (const text of ['distinct voice', 'shift of register', 'Never state or explain it', 'without a dictionary', 'never rare words', 'wishes about style or tone come first']) assert.ok(c2.story.includes(text), text);
+  assert.doesNotMatch(c2.story, /Prefer clear references/);
+  for (const text of ['Protect what the story leaves unsaid', 'only where it belongs to that voice', 'Keep the plot', 'no pile-up of idioms']) assert.ok(c2.polish.includes(text), text);
+  assert.doesNotMatch(c2.polish, /less common verb|no archaic/);
+  assert.match(c2.notes, /never reveal what the story leaves unstated/);
+  for (const level of ['B2', 'C1', 'N1', '']) {
+    assert.equal(planInstructions('en-US', 'en', level), planInstructions('en-US'));
+    assert.equal(polishInstructions('English', 'en-US', level), polishInstructions('English', 'en-US'));
+    assert.equal(notesInstructions('standard', 'en-US', 'en', level), notesInstructions('standard', 'en-US'));
+    assert.match(storyInstructions('English', level, 'Guide.', 'en-US'), /Prefer clear references/);
+  }
+}
+assert.equal(new Set(Array.from({length: 300}, (_, i) => narrativeVoice(`story-${i}`))).size, NARRATIVE_VOICES.length, 'every voice can come up');
+assert.deepEqual(planInput({difficulty: 'C1'}, 'create', 'x'), {difficulty: 'C1', kind: 'language-plan'});
 // Locale selector prompt
 for (const locale of ['es-CL', 'de-AT', 'es-419', 'ru']) {
   const guide = localeGuide(locale);

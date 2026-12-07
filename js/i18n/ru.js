@@ -436,6 +436,7 @@ export default {
   'C1 (Advanced)': 'C1 (Продвинутый)',
   'I can understand complex stories, subtle attitudes and unfamiliar styles with occasional support.': 'Я понимаю сложные истории, тонкие оттенки и непривычный стиль, иногда с подсказками.',
   'C2 (Proficient)': 'C2 (В совершенстве)',
+  'C2 (beyond N1)': 'C2 (выше N1)',
   'I can understand demanding texts, including fine distinctions in style and meaning.': 'Я понимаю трудные тексты, включая тонкие различия стиля и смысла.',
   'Elementary (A1)': 'Элементарный (A1)',
   'Basic (A2)': 'Базовый (A2)',

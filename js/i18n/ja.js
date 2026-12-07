@@ -436,6 +436,7 @@ export default {
   'C1 (Advanced)': 'C1（上級）',
   'I can understand complex stories, subtle attitudes and unfamiliar styles with occasional support.': '複雑な物語、微妙な態度、慣れない文体を、ときどき助けを借りて理解できます。',
   'C2 (Proficient)': 'C2（熟達）',
+  'C2 (beyond N1)': 'C2（N1超）',
   'I can understand demanding texts, including fine distinctions in style and meaning.': '文体や意味の細かな違いも含め、難しい文章が理解できます。',
   'Elementary (A1)': '初歩（A1）',
   'Basic (A2)': '基礎（A2）',

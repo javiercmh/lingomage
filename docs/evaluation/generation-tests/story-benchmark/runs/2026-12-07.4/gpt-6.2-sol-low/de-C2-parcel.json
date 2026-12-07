@@ -1,0 +1,52 @@
+{
+  "id": "de-C2-parcel",
+  "language": "de",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.4",
+  "storyPromptHash": "d78665cf13b2e556",
+  "createdAt": "2026-12-07T10:02:05.876Z",
+  "seconds": 55,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Abholschein",
+        "meaning": "parcel collection slip"
+      },
+      {
+        "word": "die Sendungsnummer",
+        "meaning": "parcel tracking number"
+      },
+      {
+        "word": "die Verwechslung",
+        "meaning": "mix-up"
+      },
+      {
+        "word": "für jemanden bestimmt sein",
+        "meaning": "be meant for someone"
+      },
+      {
+        "word": "etwas richtigstellen",
+        "meaning": "set something straight"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal particles: doch and ja",
+        "explanation": "Use doch to push back against an assumption and ja to present something as already apparent to both speakers."
+      },
+      {
+        "focus": "Contrastive word order",
+        "explanation": "Put the disputed parcel or recipient first to sharpen a correction while keeping the finite verb in second position."
+      }
+    ],
+    "guidance": "Let each speaker’s assumption emerge through dialogue, but keep the two parcels distinct with visible details. If the Abholschein or Sendungsnummer resolves the mix-up, show the shopkeeper matching the last digits on the slip to those on a label."
+  },
+  "draft": {
+    "title": "Zu Händen",
+    "story": "Als Frau Ahrens ihren Abholschein auf den Ladentisch legte, schob Herr Bender ihr einen flachen Karton entgegen. Auf dem Deckel klebte ein roter Aufkleber: NICHT KNICKEN. Daneben stand ein schmaler, hoher Karton, dessen Boden mit blauem Paketband umwickelt war.\n\n„Den flachen nehme ich nicht“, sagte sie.\n\nBender ließ die Hand darauf liegen. „Sie haben ihn ja noch gar nicht angehoben.“\n\n„Das muss ich nicht. Da passt keine Kanne hinein.“\n\n„Eine Kanne haben Sie bestellt?“\n\n„Meine Schwester schickt sie mir. Die von unserer Mutter, mit dem Sprung im Henkel. Deshalb hat sie mir extra geschrieben, ich soll das Paket nicht am Band tragen.“ Sie deutete auf den hohen Karton. „Der da müsste es sein.“\n\n„Der hohe ist für mich“, sagte Bender. „Den hat der Fahrer heute früh hier abgestellt, zusammen mit den Abholsendungen. Eine Ersatzwalze für den Etikettendrucker.“\n\nFrau Ahrens beugte sich vor. „Auf dem hohen steht aber Ahrens.“\n\nBender drehte den Karton ein Stück. Auf der Schmalseite war tatsächlich ihr Name zu lesen, in schwarzem Filzstift, darunter die Hausnummer. „Das ist die alte Anschrift. Sehen Sie, da hat schon mal jemand ein Etikett abgezogen.“\n\n„Die Hausnummer stimmt doch.“\n\n„Das bestreite ich ja nicht.“ Er sagte es in dem Ton, in dem er sonst erklärte, dass die Postbank seit drei Jahren nicht mehr in seinem Laden sei. Dann zog er den Abholschein zu sich. „Wir können das richtigstellen. Die letzten vier Ziffern sind neun, null, vier, sieben.“\n\nEr strich das gekräuselte Versandetikett auf dem hohen Karton glatt. „Zwei, eins, acht, drei.“ Auf dem flachen fand er die Sendungsnummer unter dem roten Aufkleber, dessen Ecke er mit dem Fingernagel anhob. „Neun, null, vier, sieben. Der ist für Sie bestimmt.“\n\nFrau Ahrens sah auf den flachen Karton. Bender nahm die Hand herunter, als hätte er erst jetzt bemerkt, dass er ihn die ganze Zeit festgehalten hatte.\n\n„Und die Kanne?“, fragte er.\n\nSie holte ihr Handy hervor und las die Nachricht ihrer Schwester noch einmal. „Bring lieber eine Tasche mit, falls du sie nicht am Band tragen willst.“ Sie wischte ein Stück nach oben. „Das mit der Kanne steht in der Nachricht davor.“\n\nBender wartete.\n\n„Da steht, dass sie sie behält.“ Frau Ahrens steckte das Handy ein. „Ich habe wohl bloß wissen wollen, wann sie sie abschickt.“\n\nBender nahm den hohen Karton vom Tisch. Unter dem blauen Band kam ein Stück der alten Anschrift zum Vorschein. „Ihre Mutter hat hier früher auch Pakete abgeholt“, sagte er. „Wenn der Fahrer die Kartons nicht mitnehmen wollte, hat sie sie wieder mit nach Hause genommen.“\n\nFrau Ahrens fuhr mit dem Daumen unter die Lasche des flachen Kartons. Sie hielt inne. „Haben Sie eine Schere?“\n\nEr legte ihr seine hin. Sie setzte an der kurzen Seite an, damit der rote Aufkleber heil blieb. Noch bevor die Lasche ganz offen war, erkannte sie das grüne Vorsatzpapier des Albums. Ihre Schwester hatte behauptet, es sei beim Ausräumen nicht mehr aufgetaucht.\n\n„Die Tasche“, sagte Bender, „brauchen Sie dann wohl trotzdem.“\n\nFrau Ahrens nickte. Sie ließ das Album im Karton. Bevor sie es aufschlug, wollte sie ihre Schwester fragen, wo es gewesen war."
+  },
+  "title": "Zu Händen",
+  "story": "Kaum hatte Frau Ahrens ihren Abholschein auf den Ladentisch gelegt, schob Herr Bender ihr einen flachen Karton hin. Auf dem Deckel klebte ein roter Aufkleber: NICHT KNICKEN. Daneben stand ein schmaler, hoher Karton, unten mit blauem Paketband umwickelt.\n\n„Den flachen nehme ich nicht“, sagte sie.\n\nBender ließ die Hand darauf ruhen. „Sie haben ihn ja noch nicht mal angehoben.“\n\n„Brauch ich nicht. Da geht keine Kanne rein.“\n\n„Sie haben eine Kanne bestellt?“\n\n„Meine Schwester schickt sie mir. Die von unserer Mutter, mit dem Sprung im Henkel. Sie hat mir eigens geschrieben, ich soll das Paket nicht am Band tragen.“ Sie nickte zu dem hohen Karton hinüber. „Das müsste er sein.“\n\n„Der hohe ist für mich“, sagte Bender. „Den hat mir der Fahrer heute früh mit den Abholsendungen dagelassen. Da ist eine Ersatzwalze für den Etikettendrucker drin.“\n\nFrau Ahrens beugte sich über den Ladentisch. „Auf dem hohen steht aber Ahrens.“\n\nBender drehte den Karton ein Stück. Tatsächlich stand ihr Name auf der Schmalseite, mit schwarzem Filzstift geschrieben, darunter die Hausnummer. „Das ist die alte Anschrift. Sehen Sie? Da hat schon mal jemand ein Etikett abgezogen.“\n\n„Die Hausnummer stimmt doch.“\n\n„Das bestreite ich ja gar nicht.“ Er sagte es in demselben Ton, in dem er sonst erklärte, dass die Postbank seit drei Jahren nicht mehr bei ihm im Laden sei. Dann zog er den Abholschein zu sich. „Das lässt sich ja richtigstellen. Die letzten vier Ziffern hier sind neun, null, vier, sieben.“\n\nEr strich das gekräuselte Versandetikett auf dem hohen Karton glatt. „Zwei, eins, acht, drei.“ Beim flachen Karton musste er die Ecke des roten Aufklebers mit dem Fingernagel anheben, um die Sendungsnummer ganz lesen zu können. „Neun, null, vier, sieben. Genau wie auf dem Schein. Der flache ist für Sie bestimmt.“\n\nFrau Ahrens sah auf den flachen Karton. Bender nahm die Hand vom Deckel, als merke er erst jetzt, dass er ihn die ganze Zeit festgehalten hatte.\n\n„Und was ist mit der Kanne?“, fragte er.\n\nSie zog ihr Handy hervor und las die Nachricht ihrer Schwester noch einmal. „Bring lieber eine Tasche mit, falls du sie nicht am Band tragen willst.“ Sie scrollte ein Stück zurück. „Das mit der Kanne steht eins drüber.“\n\nBender wartete.\n\n„Da steht, dass sie sie behält.“ Frau Ahrens steckte das Handy wieder ein. „Ich hab wohl bloß wissen wollen, wann sie sie losschickt.“\n\nBender hob den hohen Karton vom Tisch. Unter dem blauen Band kam ein Rest der alten Anschrift zum Vorschein. „Ihre Mutter hat früher auch hier abgeholt“, sagte er. „Wenn der Fahrer ihre Kartons nicht mitnehmen wollte, hat sie sie eben wieder mit nach Hause genommen.“\n\nFrau Ahrens schob den Daumen unter die Lasche des flachen Kartons, hielt aber inne. „Haben Sie mal eine Schere?“\n\nEr legte ihr seine hin. Sie setzte an der Schmalseite an, damit der rote Aufkleber heil blieb. Noch ehe sie die Lasche ganz aufgebogen hatte, erkannte sie das grüne Vorsatzpapier des Albums. Ihre Schwester hatte behauptet, beim Ausräumen sei es nicht mehr aufgetaucht.\n\n„Die Tasche“, sagte Bender, „brauchen Sie dann wohl trotzdem.“\n\nFrau Ahrens nickte. Das Album ließ sie im Karton. Bevor sie es aufschlug, wollte sie ihre Schwester fragen, wo es gewesen war."
+}

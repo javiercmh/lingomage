@@ -1,0 +1,48 @@
+{
+  "id": "de-C2",
+  "language": "de",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.5",
+  "storyPromptHash": "ec908b821bfa4c6e",
+  "createdAt": "2026-12-07T10:04:09.180Z",
+  "seconds": 54,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "vorgesehen",
+        "meaning": "scheduled or planned (official tone)"
+      },
+      {
+        "word": "ausgerechnet",
+        "meaning": "of all places (with irritation or surprise)"
+      },
+      {
+        "word": "meinetwegen",
+        "meaning": "fine by me (with a hint of reluctance)"
+      },
+      {
+        "word": "umbuchen",
+        "meaning": "to change a booking"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal particles: doch and ja",
+        "explanation": "In conversation, doch can push back against an assumption, while ja can present something as already understood."
+      },
+      {
+        "focus": "Konjunktiv I in reported speech",
+        "explanation": "Forms such as sei and habe can relay what someone said without making it the speaker’s own claim."
+      }
+    ],
+    "guidance": "Let one friend narrate in the dry, meticulous voice of a lost-property report. At the ticket counter, the other friend speaks in clipped half-sentences, while the narrator addresses the clerk in complete, formal questions. When the narrator turns that counter politeness on the friend, the friend stops treating the mismatch as a shared problem. Leave unstated that the friend booked a different destination on purpose: they know the other train’s departure time without looking, have a hotel confirmation for that city dated last week, and ask about the platform rather than a rebooking."
+  },
+  "draft": {
+    "title": "Zwei Fahrkarten",
+    "story": "Am Schalter legte ich zwei Fahrkarten vor. Meine war einmal gefaltet, Maras zweimal. Ich strich beide glatt, damit die Frau hinter der Scheibe die Nummern lesen konnte. Zu klären war, weshalb wir trotz gemeinsamer Buchung keine Plätze nebeneinander hatten.\n\nDie Frau zog zuerst meine Karte zu sich, dann Maras. Sie legte sie so hin, dass die Zielorte auf gleicher Höhe standen.\n\n„Sie fahren nach Leipzig“, sagte sie zu mir. „Und Sie nach Bremen.“\n\n„Bremen“, sagte Mara.\n\nIch wartete auf ein Fragezeichen. Es kam keins.\n\n„Könnten Sie bitte prüfen, ob bei der Buchung nachträglich etwas geändert worden ist?“\n\nDie Frau fragte, ob wir eine gemeinsame Bestätigung hätten. Ich sah Mara an. Sie hatte mir am Dienstag geschrieben, es sei alles gebucht. Am Mittwoch hatte ich ihr meine Hälfte überwiesen, auf den Cent genau. Als Verwendungszweck hatte ich Leipzig eingetragen.\n\n„Zwei Bestätigungen“, sagte Mara. „Hab ich doch geschickt.“\n\nSie hatte mir meine geschickt. Ich öffnete die Nachricht, hielt das Telefon aber noch auf meiner Seite der Scheibe. Die Frau am Schalter hätte darauf nicht mehr gefunden als ich.\n\n„Wäre es möglich, die Fahrkarte nach Bremen auf den Zug nach Leipzig umzubuchen?“\n\n„Dazu müsste ich den Tarif sehen.“\n\nMara hatte ihre Fahrkarte bereits wieder an sich genommen. Sie zog den Reißverschluss ihrer Tasche auf. Dabei rutschte ein Blatt auf die Ablage, mit der bedruckten Seite nach oben. Hotel am Wall, Bremen. Anreise heute, Einzelzimmer. Unter der Anschrift stand das Datum der Bestätigung: Donnerstag vergangener Woche. Am Freitag hatte ich Mara noch gefragt, ob wir in Leipzig ein Zimmer zum Hof nehmen sollten. Zum Hof sei gut, hatte sie geschrieben.\n\n„Bis wann wäre eine Umbuchung möglich?“, fragte ich.\n\n„Wann fährt denn der Zug nach Bremen?“, sagte die Frau. Ihre Hand lag schon auf der Maus.\n\n„Vierzehn Uhr zwölf“, sagte Mara. Die Abfahrtstafel hing hinter uns.\n\nIch legte mein Telefon neben meine Fahrkarte. „Darf ich Sie bitten, der Dame Ihren Fahrschein noch einmal auszuhändigen?“\n\nMara sah mich an. Bis dahin hatte sie dicht genug neben mir gestanden, dass unsere Ärmel sich berührten. Jetzt trat sie vor die Öffnung in der Scheibe. Ich rückte zur Seite.\n\n„Welches Gleis?“, fragte sie.\n\nDie Frau sah auf ihren Bildschirm. „Für Bremen ist Gleis sieben vorgesehen. Für Leipzig die neun. Sie haben beide noch Zeit.“\n\nMara faltete die Hotelbestätigung entlang der vorhandenen Kante. Die Fahrkarte steckte sie ungefaltet in die Außentasche ihres Mantels.\n\n„Hast du den Zimmerschlüssel?“, fragte sie mich.\n\n„Den gibt es erst dort.“\n\n„Ach so. Ja.“ Sie zog den Griff ihres Koffers aus. „Die Adresse hast du?“\n\nIch hatte die Adresse. Ich hatte auch die Nachricht des Hotels, in der es hieß, bei später Anreise möge man anrufen. In beiden Nachrichten standen unsere Namen.\n\n„Soll ich den Platz neben Ihnen noch prüfen?“, fragte die Frau am Schalter.\n\nAuf der Ablage lag nur noch meine Fahrkarte. Ich nahm sie an der Ecke, an der Mara beim Frühstück mit dem Fingernagel die Falz nachgezogen hatte.\n\n„Nein, vielen Dank“, sagte ich. „Darf ich hier kurz telefonieren?“"
+  },
+  "title": "Zwei Fahrkarten",
+  "story": "Am Schalter legte ich zwei Fahrkarten vor. Meine hatte eine Falz, Maras zwei. Ich strich beide glatt, damit die Frau hinter der Scheibe die Nummern lesen konnte. Zu klären war, weshalb wir bei einer gemeinsamen Buchung keine Plätze nebeneinander bekommen hatten.\n\nDie Frau zog erst meine Fahrkarte zu sich, dann Maras. Sie schob die Karten so weit gegeneinander, bis die Zielorte auf gleicher Höhe standen.\n\n„Sie fahren nach Leipzig“, sagte sie zu mir. „Und Sie nach Bremen.“\n\n„Bremen“, sagte Mara.\n\nIch wartete auf ein Fragezeichen. Es kam keins.\n\n„Könnten Sie bitte prüfen, ob die Buchung nachträglich geändert worden ist?“\n\nDie Frau fragte nach der gemeinsamen Bestätigung. Ich sah Mara an. Am Dienstag hatte sie mir geschrieben, es sei alles gebucht. Am Mittwoch hatte ich ihr meine Hälfte überwiesen, auf den Cent genau. Als Verwendungszweck hatte ich Leipzig eingetragen.\n\n„Zwei Bestätigungen. Hab ich doch geschickt.“\n\nSie hatte mir meine geschickt. Ich öffnete die Nachricht. Über der Fahrtnummer stand Leipzig. Ich behielt das Telefon auf meiner Seite der Scheibe.\n\n„Wäre es möglich, die Fahrkarte nach Bremen auf den Zug nach Leipzig umzubuchen?“\n\n„Da muss ich erst mal sehen, was Sie für einen Tarif haben.“\n\nMara hatte ihre Fahrkarte schon wieder an sich genommen. Sie zog den Reißverschluss ihrer Tasche auf. Ein Blatt rutschte auf die Ablage, mit der bedruckten Seite nach oben. Hotel am Wall, Bremen. Anreise heute, Einzelzimmer. Unter der Anschrift das Datum der Bestätigung: Donnerstag vergangener Woche. Am Freitag hatte ich Mara noch gefragt, ob wir in Leipzig ein Zimmer zum Hof nehmen sollten. Zum Hof sei gut, hatte sie geschrieben.\n\n„Bis wann wäre eine Umbuchung möglich?“, fragte ich.\n\n„Wann fährt denn der nach Bremen?“ Die Frau hatte die Hand schon auf der Maus.\n\n„Vierzehn Uhr zwölf.“ Die Abfahrtstafel hing hinter uns.\n\nIch legte mein Telefon neben meine Fahrkarte. „Darf ich Sie bitten, der Dame Ihren Fahrschein noch einmal zu geben?“\n\nMara sah mich an. Bis dahin hatten sich unsere Ärmel berührt. Jetzt stellte sie sich vor die Öffnung in der Scheibe. Ich rückte zur Seite.\n\n„Welches Gleis?“\n\nDie Frau sah auf ihren Bildschirm. „Für Bremen ist Gleis sieben vorgesehen. Leipzig fährt von neun. Sie haben beide noch Zeit.“\n\nMara faltete die Hotelbestätigung an der alten Falz. Ihre Fahrkarte steckte sie ungefaltet in die Außentasche ihres Mantels.\n\n„Hast du den Zimmerschlüssel?“, fragte sie mich.\n\n„Den gibt es erst dort.“\n\n„Ach so. Ja.“ Sie zog den Griff ihres Koffers aus. „Die Adresse hast du?“\n\nIch hatte die Adresse und die Nachricht des Hotels, in der es hieß, bei später Anreise möge man anrufen. In beiden Nachrichten standen unsere Namen.\n\n„Soll ich noch nach dem Platz neben Ihnen schauen?“, fragte die Frau am Schalter.\n\nAuf der Ablage lag nur noch meine Fahrkarte. Ich nahm sie an der Ecke, an der Mara beim Frühstück mit dem Fingernagel die Falz nachgezogen hatte.\n\n„Nein, vielen Dank“, sagte ich. „Darf ich hier kurz telefonieren?“"
+}

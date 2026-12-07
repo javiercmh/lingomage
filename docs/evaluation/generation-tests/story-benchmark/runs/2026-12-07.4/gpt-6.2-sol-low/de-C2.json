@@ -1,0 +1,52 @@
+{
+  "id": "de-C2",
+  "language": "de",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.4",
+  "storyPromptHash": "d78665cf13b2e556",
+  "createdAt": "2026-12-07T10:02:01.857Z",
+  "seconds": 51,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Zielbahnhof",
+        "meaning": "the station named as the destination"
+      },
+      {
+        "word": "der Fahrtabschnitt",
+        "meaning": "one leg of the journey"
+      },
+      {
+        "word": "versehentlich",
+        "meaning": "by mistake"
+      },
+      {
+        "word": "auf etwas bestehen",
+        "meaning": "to insist on something"
+      },
+      {
+        "word": "sich mit etwas abfinden",
+        "meaning": "to accept an unwelcome situation"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal particles: doch and ja",
+        "explanation": "Use doch to push back against an assumption and ja to present something as already obvious or shared."
+      },
+      {
+        "focus": "Past counterfactuals with hätte and wäre",
+        "explanation": "Use hätte or wäre with a past participle as the friends imagine how an earlier choice could have changed the outcome."
+      }
+    ],
+    "guidance": "Let the mismatch emerge as the friends hold their tickets side by side and read two different station names. If Fahrtabschnitt matters, show a friend tracing the route from one stop to the next. Keep dialogue references clear by naming the ticket or station when a pronoun could point to either."
+  },
+  "draft": {
+    "title": "Bis Naumburg",
+    "story": "Am Gleis acht zog es durch die Fugen der gläsernen Wartehalle. Nora hielt den Daumen auf die Ecke ihrer Fahrkarte, während Felix seine aus dem Portemonnaie fädelte. Sie wollten herausfinden, ob sie nebeneinandersaßen. Felix strich den Knick in seinem Ausdruck glatt und schob ihn neben ihren.\n\n„Wagen sieben, Platz zweiundvierzig“, sagte Nora. Dann rückte sie die beiden Blätter so zurecht, dass die Zeilen auf gleicher Höhe lagen. Auf ihrer Fahrkarte stand als Zielbahnhof Weimar. Auf seiner stand Leipzig.\n\n„Du hast bestimmt versehentlich die Rückfahrt ausgedruckt.“\n\nFelix tippte auf das Datum, dann auf den Abfahrtsbahnhof. „Das ist die Hinfahrt.“\n\nDraußen fuhr ein Zug ein, der nicht ihrer war. Die Scheiben der Wartehalle zitterten. Nora wartete, bis das Quietschen der Bremsen nachließ. Felix hatte ihr am Vorabend noch geschrieben, sie solle etwas zu essen mitnehmen, am Bahnhof in Weimar bekomme man um die Uhrzeit ja nichts Vernünftiges mehr.\n\n„Seit wann fährst du nach Leipzig?“\n\n„Seit gestern. Ich wollte es dir auf der Fahrt sagen.“\n\nEr zog Noras Ticket ein Stück zu sich heran. Mit dem Zeigefinger fuhr er von Erfurt nach Weimar und weiter bis zu der Stelle, an der auf seinem Ausdruck Naumburg stand. „Der erste Fahrtabschnitt ist doch derselbe. Du steigst in Weimar aus, ich fahre weiter.“\n\n„Du wolltest es mir in den zwölf Minuten zwischen Erfurt und Weimar sagen?“\n\nEr nahm den Finger vom Papier. In Weimar sollten sie seiner Schwester helfen, die Wohnung ihrer Mutter auszuräumen. Nora hatte sich den Freitag freigenommen, weil Felix darauf bestanden hatte, dass sie die Bücher gemeinsam durchgingen. Seine Schwester hätte sie samt Regal abholen lassen.\n\n„Lena hat mich gebeten, nach Leipzig zu kommen“, sagte er. „Sie hat noch zwei Kartons von meiner Mutter im Keller. Wenn ich sie heute nicht hole, gibt sie sie dem Hausmeister mit.“\n\n„Und Lena kann nicht warten?“\n\n„Die Kartons schon.“\n\nNora sah wieder auf die beiden Fahrkarten. Dass Lena überhaupt angerufen hatte, erfuhr sie erst jetzt. Seit der Beerdigung hatte Felix ihren Namen nur einmal erwähnt, als er beim Frühstück beiläufig gesagt hatte, er müsse noch ihren Wohnungsschlüssel zurückgeben.\n\n„Wenn du mir gestern von dem Anruf erzählt hättest, wäre ich vielleicht mit nach Leipzig gefahren.“\n\n„Das habe ich befürchtet“, sagte Felix.\n\nHinter der Scheibe schlug eine Zugtür zu. Nora faltete ihre Fahrkarte an der alten Kante. Mit den Büchern hätte sie sich abgefunden, selbst mit dem Anruf bei seiner Schwester, der ihr nun offenbar zufiel. Was sie ihm nicht durchgehen lassen wollte, war, dass er noch die Sitzplätze verglichen hatte.\n\nDie Anzeige sprang um. Ihr Zug sollte in zwei Minuten einfahren. Felix stand auf, ließ seine Fahrkarte aber auf der Bank liegen.\n\n„Soll ich in Weimar mit aussteigen?“\n\nNora reichte ihm den Ausdruck. „Das musst du nicht meinetwegen entscheiden.“ Sie schob die Glastür auf und hielt sie mit der Schulter fest. „Aber bevor wir einsteigen, möchte ich wissen, was Lena am Telefon gesagt hat.“\n\nFelix steckte die Fahrkarte nicht ein. Er blieb in der offenen Tür neben ihr stehen, und als er zu sprechen begann, fing er nicht mit den Kartons an."
+  },
+  "title": "Bis Naumburg",
+  "story": "Am Gleis acht pfiff der Wind durch die Fugen der gläsernen Wartehalle. Nora hielt eine Ecke ihrer Fahrkarte mit dem Daumen nieder, während Felix seine aus dem Portemonnaie zog. Sie wollten nachsehen, ob sie nebeneinandersaßen. Felix strich den Knick in seinem Ausdruck glatt und schob ihn neben Noras Fahrkarte.\n\n„Wagen sieben, Platz zweiundvierzig“, las Nora vor. Sie rückte die Blätter zurecht, bis die Zeilen auf gleicher Höhe lagen. Auf ihrer Fahrkarte stand unter Zielbahnhof Weimar. Auf seiner stand Leipzig.\n\n„Du hast bestimmt versehentlich die Rückfahrt ausgedruckt.“\n\nFelix tippte erst aufs Datum, dann auf den Abfahrtsbahnhof. „Das hier ist die Hinfahrt.“\n\nDraußen lief ein Zug ein, nicht ihrer. Die Scheiben der Wartehalle vibrierten, und Nora wartete, bis das Kreischen der Bremsen verklungen war. Am Abend zuvor hatte Felix ihr noch geschrieben, sie solle sich was zu essen einpacken. Am Weimarer Bahnhof kriege man um die Uhrzeit ja nichts Vernünftiges mehr.\n\n„Seit wann steht denn Leipzig fest?“\n\n„Seit gestern. Ich wollte es dir unterwegs sagen.“\n\nEr zog Noras Ticket ein Stück zu sich heran und fuhr mit dem Zeigefinger von Erfurt nach Weimar. Dort glitt er auf seinen Ausdruck hinüber, bis nach Naumburg. „Der erste Fahrtabschnitt ist doch derselbe. Du steigst in Weimar aus, ich bleibe sitzen.“\n\n„Du wolltest mir das auf dem Stück zwischen Erfurt und Weimar sagen? In den zwölf Minuten?“\n\nEr nahm den Finger vom Papier. In Weimar sollten sie seiner Schwester helfen, die Wohnung ihrer Mutter auszuräumen. Nora hatte sich den Freitag freigenommen, weil Felix darauf bestanden hatte, die Bücher mit ihr durchzugehen. Wenn es nach seiner Schwester gegangen wäre, hätte sie die Bücher mitsamt dem Regal abholen lassen.\n\n„Lena hat mich gebeten, nach Leipzig zu kommen“, sagte er. „Bei ihr stehen noch zwei Kartons von meiner Mutter im Keller. Wenn ich die heute nicht abhole, gibt sie sie dem Hausmeister mit.“\n\n„Und Lena kann nicht warten?“\n\n„Die Kartons schon.“\n\nNora blickte wieder auf die beiden Fahrkarten. Dass Lena überhaupt angerufen hatte, erfuhr sie in diesem Moment. Seit der Beerdigung hatte Felix ihren Namen nur ein einziges Mal fallen lassen, beim Frühstück, als ihm nebenbei eingefallen war, dass er ihr noch den Wohnungsschlüssel zurückgeben musste.\n\n„Wenn du mir gestern von dem Anruf erzählt hättest, wäre ich vielleicht mit nach Leipzig gefahren.“\n\n„Genau das habe ich befürchtet“, sagte Felix.\n\nHinter der Scheibe schlug eine Zugtür zu. Nora faltete ihre Fahrkarte im alten Knick zusammen. Mit den Büchern hätte sie sich abgefunden, sogar damit, dass sie jetzt offenbar seine Schwester anrufen musste. Was sie ihm nicht durchgehen lassen wollte: Er hatte sich eben noch neben sie gesetzt und die Sitzplätze verglichen.\n\nDie Anzeige sprang um. Noch zwei Minuten bis zur Einfahrt. Felix erhob sich, seine Fahrkarte blieb auf der Bank liegen.\n\n„Soll ich in Weimar mit aussteigen?“\n\nNora hielt ihm den Ausdruck hin. „Mach das nicht von mir abhängig.“ Sie schob die Glastür auf und hielt sie mit der Schulter offen. „Aber bevor wir einsteigen, will ich wissen, was Lena am Telefon gesagt hat.“\n\nFelix steckte die Fahrkarte nicht ein. Er blieb neben ihr in der offenen Tür stehen. Als er zu reden anfing, war von den Kartons erst einmal nicht die Rede."
+}

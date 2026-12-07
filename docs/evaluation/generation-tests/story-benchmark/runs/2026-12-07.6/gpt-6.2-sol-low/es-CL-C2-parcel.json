@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-C2-parcel",
+  "language": "es-CL",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.6",
+  "storyPromptHash": "e6a64adb9d8a2fda",
+  "createdAt": "2026-12-07T10:17:40.885Z",
+  "seconds": 50,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "encomienda",
+        "meaning": "parcel sent for pickup"
+      },
+      {
+        "word": "al tiro",
+        "meaning": "right away (colloquial Chilean)"
+      },
+      {
+        "word": "no más",
+        "meaning": "go ahead (a casual reassurance)"
+      },
+      {
+        "word": "corresponder",
+        "meaning": "to be the one meant for someone"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Tú and usted in the same exchange",
+        "explanation": "A switch to usted can make a request firmer without making it rude."
+      },
+      {
+        "focus": "Conditional requests with podría",
+        "explanation": "The conditional softens the wording of a request without making it optional."
+      }
+    ],
+    "guidance": "Use the customer’s wry voice, as if recounting to the person who sent them how a quick pickup turned into a negotiation at the counter. Let the shopkeeper use breezy imperatives with no más, while the customer starts out chatty and switches to a measured usted when asking her to check both parcels; that formality gets her to stop waving the question away. Leave unstated that the shopkeeper wants to fix her own labeling error without owning up to it. Show her recognizing the crossed-out names in her own handwriting, turning both labels face down before the customer can read them, and handing over the right parcel without asking the customer’s name again."
+  },
+  "draft": {
+    "title": "Por el lado del cordel",
+    "story": "Me dijiste que pasara al tiro, que era entrar y salir. Entrar, en efecto, no me tomó nada. La señora del almacén tenía dos encomiendas sobre el mesón, las dos envueltas en papel café y amarradas con cordel. Apenas le dije mi apellido, empujó la de la izquierda hacia mí con el canto de la mano.\n\n—Llévatela no más. La otra es mía.\n\n—Qué servicio —le dije—. Ni en la farmacia me tienen las cosas listas.\n\nLevanté la caja. Tú me habías dicho que la llevara derecha, que el frasco iba bien tapado pero que, con lo que costaba sacar la mancha de membrillo, mejor no tentar a la suerte. Adentro se deslizó algo liviano hasta el otro extremo.\n\n—Oye, ¿y si fuera la otra? Esta parece que viene con un puro papel.\n\n—Es el relleno, pues. Tómala por abajo no más, que el cordel corta.\n\nMe mostró cómo, incluso. Puso las dos palmas hacia arriba y las levantó un poquito, como si la caja ya estuviera en el aire y lo único que faltara fuera que yo me diera por enterada. La dejé donde mismo.\n\n—¿Podría usted revisar las dos etiquetas, por favor?\n\nBajó las manos. Hasta entonces me había hablado mirando de reojo la puerta del almacén, por si entraba alguien a quien pudiera atender a la vez. Ahora arrimó la otra caja y se inclinó sobre las dos.\n\nLas etiquetas no venían pegadas al papel: eran pedazos de cartulina sujetos con el cordel. Alcancé a ver un nombre tachado en cada una y, debajo, otro escrito con plumón azul. La señora se detuvo en la primera letra de la caja que me había pasado. La repasó con la uña, siguiendo esa vuelta larga que le daba a la eme en los carteles de «Mañana cerrado». Miró el plumón destapado junto a la caja registradora. Cuando me incliné para leer, dio vuelta una etiqueta y luego la otra. Las dos quedaron con el lado blanco hacia arriba.\n\n—A ver —dijo, y levantó la caja de la derecha con ambas manos.\n\nAlgo dio un golpecito sordo contra el fondo. La bajó con cuidado, de mi lado del mesón.\n\n—Esta te corresponde. Llévala derechita no más.\n\nNo me pidió el apellido de nuevo. Yo tampoco le pregunté cómo sabía lo de llevarla derecha. Metí las manos por debajo, tal como me había enseñado, y ella se quedó con la otra caja delante. Le metió un dedo bajo el cordel, pero no tiró.\n\n—Oye —dijo, cuando yo ya tenía la encomienda levantada—. Tú que vas para allá, ¿vas a pasar por la casa de la señora Marta?"
+  },
+  "title": "Por el lado del cordel",
+  "story": "Me dijiste que pasara al tiro, que era entrar y salir. En lo de entrar tenías razón. La señora del almacén tenía dos encomiendas sobre el mesón, iguales de puro papel café y cordel. Apenas le dije mi apellido, me arrimó la de la izquierda con el canto de la mano.\n\n—Llévatela no más. La otra es mía.\n\n—Qué servicio —le dije—. Ni en la farmacia me tienen las cosas listas.\n\nLevanté la caja. Tú me habías dicho que la llevara derecha. Que el frasco iba bien tapado, sí, pero anda a sacar después una mancha de membrillo. Adentro se corrió algo liviano de una punta a la otra.\n\n—Oye, ¿y si fuera la otra? Esta suena a que trae un puro papel.\n\n—Es el relleno, pues. Tómala por abajo no más, que el cordel corta.\n\nHasta me mostró cómo. Puso las palmas hacia arriba y las levantó un poquito, como si con eso la caja ya pasara por la puerta. La dejé donde mismo.\n\n—¿Podría usted revisar las dos etiquetas, por favor?\n\nBajó las manos. Hasta entonces me había hablado con un ojo puesto en la puerta. Ahora arrimó la otra caja y se inclinó sobre las dos.\n\nLas etiquetas eran de cartulina, pasadas por el cordel. Alcancé a ver un nombre tachado en cada una y, debajo, otro en plumón azul. Se quedó en la primera letra de la etiqueta que tenía de mi lado. Siguió con la uña la vuelta larga de la eme, la misma que hace en los carteles de «Mañana cerrado». Miró el plumón destapado junto a la caja registradora. Me incliné para leer. Dio vuelta una etiqueta y después la otra. Quedaron las dos en blanco.\n\n—A ver —dijo, y levantó con las dos manos la caja de la derecha.\n\nAlgo dio un golpecito sordo contra el fondo. La dejó con cuidado de mi lado del mesón.\n\n—Esta te corresponde. Llévala derechita no más.\n\nMetí las manos por debajo, tal como me había enseñado. Ella se quedó con la otra caja delante. Le metió un dedo bajo el cordel, pero no tiró.\n\n—Oye —dijo, cuando yo ya tenía la encomienda levantada—. Tú que vas para allá, ¿vas a pasar por la casa de la señora Marta?"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-C2",
+  "language": "es-CL",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.6",
+  "storyPromptHash": "e6a64adb9d8a2fda",
+  "createdAt": "2026-12-07T10:17:40.884Z",
+  "seconds": 55,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "pasaje",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "al tiro",
+        "meaning": "right away (colloquial Chilean)"
+      },
+      {
+        "word": "no más",
+        "meaning": "just; go ahead (colloquial softener)"
+      },
+      {
+        "word": "mantener",
+        "meaning": "keep a booking as it is"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Te agradecería que + imperfecto de subjuntivo",
+        "explanation": "This form makes a request courteous while putting some distance between the speakers."
+      },
+      {
+        "focus": "Imperfecto de indicativo en preguntas de confirmación",
+        "explanation": "The imperfect can check what both speakers had previously taken for granted."
+      }
+    ],
+    "guidance": "Let the friend who spots the mismatch narrate with the dry affection of someone who usually gets a shared joke out of a travel mishap. The narrator offers a quick fix in casual Chilean Spanish, but the other friend switches from banter to deliberate courtesy when asking them not to change the ticket, turning a routine offer into a boundary. Never state that the other friend arranged to travel separately on purpose. Let the narrator notice that the other destination is already underlined on the booking receipt, that their friend knows its platform without looking, and that they decline a free exchange."
+  },
+  "draft": {
+    "title": "Sin diferencia de tarifa",
+    "story": "Me di cuenta porque a Paula le había tocado ventana. Llevábamos años viajando juntas y, si había algo que ella no soltaba, ni para ir al baño, era el lado del pasillo. Le pedí su pasaje para ver si el mío quedaba al lado.\n\n—Te puedes sentar en la ventana, si quieres —dijo—. Yo no tengo vocación de paisaje.\n\nEl suyo decía Rancagua. El mío, San Fernando.\n\n—¿No íbamos a San Fernando?\n\nPaula se inclinó apenas para mirar los dos pasajes. Los puse a la misma altura, como si así se fueran a poner de acuerdo.\n\n—El tuyo está bien —dijo.\n\nEstábamos a tres pasos de la boletería de Estación Central y no había nadie en la fila. Le quité el recibo de la reserva de debajo del vaso de café. Lo llevaba doblado en cuatro y, al abrirlo, vi que Rancagua estaba subrayado con lápiz azul. La raya empezaba justo debajo de la erre y terminaba antes de tocar la hora. Paula subrayaba así hasta en las listas del supermercado. Yo suelo pasar a llevar el renglón de abajo.\n\n—Ven, lo arreglamos al tiro. Si queda puro pasillo, te sacrificas no más.\n\nAlcancé a dar un paso. Ella dejó el vaso en el mesón de la boletería.\n\n—Te agradecería que no cambiaras mi pasaje.\n\nSolté la esquina del recibo. Paula me había pedido cosas bastante más difíciles con un «ya, pero hazme la paleteada». La última vez había sido que vaciara con ella el departamento de su papá. Para eso me había llamado un domingo a las siete de la mañana, sin saludar siquiera.\n\nLa mujer de la boletería levantó la vista.\n\n—Si es por el cambio, se lo puedo hacer sin diferencia de tarifa. Quedan dos asientos juntos a San Fernando.\n\nMe dio por mirar la pantalla de la mujer. Desde mi lado se veía negra.\n\n—Muchas gracias —dijo Paula—. Voy a mantener la reserva.\n\nLa mujer asintió y volvió a lo suyo. Paula recogió el café. Yo seguía con los dos pasajes en la mano.\n\n—¿Y de dónde sale el tuyo?\n\n—Del dos. El tuyo del cuatro, al fondo.\n\nEl tablero quedaba a su espalda. Cuando miré por encima de su hombro, todavía estaba mostrando las llegadas.\n\nLe devolví el pasaje y el recibo. Ella metió el pasaje en el bolsillo del abrigo y dobló el recibo por los mismos pliegues, apretándolos con la uña. Después se quedó con él en la mano. Por el altavoz pidieron que no dejáramos el equipaje sin vigilancia. Las dos miramos mi bolso, el único que habíamos dejado en el suelo.\n\n—Mis llaves van en el bolsillo chico —dijo Paula—. Por si mi mamá no escucha el timbre.\n\n—Le dije que llegábamos para almorzar.\n\nPaula se llevó el vaso a la boca y lo bajó sin tomar.\n\n—Dejó hecha la ensalada anoche. Dijo que hoy no quería andar corriendo.\n\nAnunciaron el andén dos. Levanté el bolso y, por costumbre, le ofrecí el asa corta para que lo lleváramos entre las dos. Paula se cambió el café de mano. Antes de que alcanzara a tomar el asa, me pasé la correa por el hombro.\n\n—¿Qué le digo si pregunta a qué hora llegas?\n\nPaula miró hacia el andén. No se había movido todavía.\n\n—A mi mamá déjame llamarla yo."
+  },
+  "title": "Sin diferencia de tarifa",
+  "story": "Me di cuenta por la ventana. En todos los años que llevábamos viajando juntas, Paula no me había cedido el pasillo ni para ir al baño. Le pedí su pasaje para ver si me tocaba al lado.\n\n—Quédate con la ventana, si quieres —dijo—. Yo no tengo vocación de paisaje.\n\nEl suyo decía Rancagua. El mío, San Fernando.\n\n—¿No íbamos a San Fernando?\n\nPaula apenas se inclinó. Emparejé los bordes de los pasajes, a ver si las letras se ponían de acuerdo.\n\n—El tuyo está bien —dijo.\n\nLa boletería de Estación Central nos quedaba a tres pasos y no había nadie en la fila. Saqué el recibo de la reserva de debajo del vaso de café. Estaba doblado en cuatro. Al abrirlo vi que Rancagua estaba subrayado con lápiz azul. La raya partía justo debajo de la erre y paraba antes de tocar la hora. Paula subrayaba así hasta en las listas del supermercado. Yo siempre paso a llevar el renglón de abajo.\n\n—Ven, lo arreglamos al tiro. Si queda puro pasillo, te sacrificas no más.\n\nAlcancé a dar un paso. Paula dejó el vaso en el mesón de la boletería.\n\n—Te agradecería que no cambiaras mi pasaje.\n\nSe me soltó una punta del recibo y el papel se cerró por la mitad. La última vez que Paula me había dicho «ya, pero hazme la paleteada», me había llamado un domingo a las siete de la mañana. Ni hola. Había que vaciar el departamento de su papá.\n\nLa mujer de la boletería levantó la vista.\n\n—El cambio se lo puedo hacer sin diferencia de tarifa. Me quedan dos asientos juntos a San Fernando.\n\nMiré la pantalla. De mi lado se veía negra.\n\n—Muchas gracias —dijo Paula—. Voy a mantener la reserva.\n\nLa mujer asintió y volvió al teclado. Paula recogió el café. Yo seguía con los dos pasajes en la mano.\n\n—¿Y de dónde sale el tuyo?\n\n—Del dos. El tuyo del cuatro, al fondo.\n\nEl tablero le quedaba a la espalda. Miré por encima de su hombro: todavía daba las llegadas.\n\nLe devolví el pasaje y el recibo. Se guardó el pasaje en el bolsillo del abrigo y dobló el recibo por los mismos pliegues, marcándolos con la uña. Se quedó con el papel en la mano. Por el altavoz pidieron que no dejáramos el equipaje sin vigilancia. Las dos bajamos la vista a mi bolso, el único que habíamos dejado en el suelo.\n\n—Mis llaves van en el bolsillo chico —dijo Paula—. Por si mi mamá no escucha el timbre.\n\n—Le dije que llegábamos para almorzar.\n\nPaula se llevó el vaso a la boca y lo bajó sin tomar.\n\n—Anoche dejó hecha la ensalada. Dijo que hoy no quería andar corriendo.\n\nAnunciaron el andén dos. Levanté el bolso y le tendí el asa corta, como siempre. Paula se cambió el café de mano. Antes de que alcanzara a agarrar el asa, me pasé la correa por el hombro.\n\n—¿Qué le digo si pregunta a qué hora llegas?\n\nPaula miró hacia el andén. No se había movido todavía.\n\n—A mi mamá déjame llamarla yo."
+}
