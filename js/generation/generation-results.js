@@ -99,6 +99,7 @@ export function createGenerationResults({
       }
       return;
     }
+    notifyResult(op, story); // readable now; showOperationResult does not notify again when the notes finish
     // A learner who was shown the warm-up for this run is offered the chapter instead (PED-006); the warm-up stays.
     const offer = warmupShown(op.id);
     if (op.kind === 'create') {
@@ -141,7 +142,7 @@ export function createGenerationResults({
   function showOperationResult(op) {
     const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target.storyId);
     if (!story) return;
-    notifyResult(op, story);
+    if (!op.earlyApplied) notifyResult(op, story); // otherwise sent when the chapter became readable
     clearReplacedPositions(story, op);
     const isContinue = op.kind === 'continue';
     const num = isContinue ? continueChapterNumber(op) : 0;

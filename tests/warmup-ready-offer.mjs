@@ -11,7 +11,7 @@ const harnessDocument = globalThis.document;
 const story = () => ({ id: 'story', operationId: 'op1', activePathId: 'original', paths: [{ id: 'original', name: 'Original', entries: [{ chapterId: 'c1', versionId: 'v1' }, { chapterId: 'chapter-op1', versionId: 'version-op1' }] }] });
 
 function build({ shown, readerOpen = true }) {
-  const calls = [], toasts = [], offers = [], current = story(), runtime = { pipeline: null, readerGeneration: null };
+  const calls = [], toasts = [], offers = [], notified = [], current = story(), runtime = { pipeline: null, readerGeneration: null };
   const elements = new Map(), $ = id => { if (!elements.has(id)) elements.set(id, { id, hidden: ['word-note-popover', 'selection-toolbar'].includes(id), open: id === 'reader-dialog' && readerOpen, scrollIntoView() {} }); return elements.get(id); };
   const loading = { openReadyButton: { hidden: true, textContent: '' } };
   globalThis.document = { activeElement: null, visibilityState: 'visible' };
@@ -20,14 +20,26 @@ function build({ shown, readerOpen = true }) {
     selectedPath: s => s.paths[0], readerPanel: () => ({ scrollTop: 0 }), elementInView: () => true, isViewingChapter: () => false,
     ensureReaderOpen: async s => { calls.push(`open:${s.id}`); }, generationAction: () => calls.push('genAction'),
     setReaderGeneration: value => { runtime.readerGeneration = value; }, renderReaderGeneration() {}, updateReader: () => calls.push('updateReader'),
-    renderChapterNavigation() {}, renderReaderActions() {}, updateReaderNavigation() {}, queueBackgroundContext() {}, notifyResult() {},
+    renderChapterNavigation() {}, renderReaderActions() {}, updateReaderNavigation() {}, queueBackgroundContext() {}, notifyResult: op => notified.push(op.kind),
     toast: message => toasts.push(message),
     vocabWarmup: { wasShown: id => shown && id === 'op1', offer: (opId, storyId, offer) => offers.push({ opId, storyId, ...offer }), keep: (opId, host) => { calls.push(`keep:${host.id}`); return true; } }
   }));
-  return { results, calls, toasts, offers, runtime, loading };
+  return { results, calls, toasts, offers, notified, runtime, loading };
 }
 const continueOp = { id: 'op1', kind: 'continue', target: { storyId: 'story', pathId: 'original', entries: [{ chapterId: 'c1', versionId: 'v1' }] } };
 
+// 0. The ready notification goes out once, when the chapter first becomes readable.
+for (const op of [{ id: 'op1', kind: 'create' }, continueOp, { id: 'op1', kind: 'rewrite', target: { storyId: 'story', pathId: 'original', index: 0 } }]) {
+  const early = build({ shown: false });
+  early.results.showEarlyResult(op, true);
+  assert.deepEqual(early.notified, [op.kind], 'sent while the notes are still being written');
+  early.results.showEarlyResult({ ...op, earlyApplied: true }, false);
+  early.results.showOperationResult({ ...op, earlyApplied: true });
+  assert.deepEqual(early.notified, [op.kind], 'not sent again when more notes arrive or all are done');
+  const whole = build({ shown: false });
+  whole.results.showOperationResult(op);
+  assert.deepEqual(whole.notified, [op.kind], 'a chapter that was not shown early notifies at the end');
+}
 // 1. Create: offered on the card and kept on the Create page, not opened, no toast; Read opens the story.
 {
   const t = build({ shown: true });
