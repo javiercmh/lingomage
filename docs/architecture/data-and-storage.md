@@ -39,6 +39,8 @@ A saved follow-up edit replaces its question and answer and drops the later entr
 
 `lastActivityAt` (optional ISO string on a story) orders the Library and drives "Updated". It is stamped in the same save as new content: on first save of a new story with `lastActivityKind: "created"`, and on saving a continue, rewrite, examples, explanation or detail result (`updated`). It is also stamped (`updated`) on an imported story. It rolls back with the content if the save fails, is never lowered, and is not stamped by opening, scrolling, reader positions, pre-request saves, path switching, removals, deletion, failed or cancelled requests, checkpoint stages or story-memory rebuilds; re-applying an operation does not restamp. Stories without it derive activity from the latest valid `createdAt` among story, chapters, versions, explanations and follow-ups (ignoring invalid values and those over a day in the future). Presentation only: prompts, provenance and `PROMPT_VERSION` are unaffected; nothing is backfilled.
 
+`customTitle: true` on a story means the learner renamed it. Otherwise removing chapters or storylines sets a story's `title` to its first chapter's, except for imported text (`source: "text"`). Renaming does not stamp `lastActivityAt`.
+
 ## Story export
 
 A `.lingomage.json` file contains `{format:"lingomage-story", formatVersion:1, appVersion, exportedAt, story}`. The story is a deep clone of the saved record, including unknown fields, all paths and versions, explanations, memories and memory rebuild state. No settings, checkpoints, usage or learning signals are exported. Share → Save backup saves it (App² Save as, or a browser download) and Share story file sends it through the share sheet; it is never copied. Sharing never writes a store.

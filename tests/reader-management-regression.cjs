@@ -250,10 +250,10 @@ const assert = require('node:assert/strict');
     assert.equal(again.c.removeReaderContent(target(again.story, 'alt1', 'chapter', 1)), true);
     assert.equal(again.story.paths[1].forkChapter, undefined, 'the branching chapter was the last one');
   }
-  // An imported story keeps its own title.
-  {
+  // An imported or renamed story keeps its own title.
+  for (const mark of [{ source: 'text' }, { customTitle: true }]) {
     const { c, story } = harness();
-    Object.assign(story, { source: 'text', title: 'The Book' });
+    Object.assign(story, mark, { title: 'The Book' });
     assert.equal(c.removeReaderContent(target(story, 'original', 'chapter', 0)), true);
     assert.equal(story.title, 'The Book');
   }

@@ -128,8 +128,8 @@ const legacy={id:'L',title:'Old',story:'Body'};storyShareText(legacy,model);asse
     const trigger = card.querySelector('.story-menu-toggle');
     trigger.isConnected = true;
     await trigger.dispatch('click');
-    assert.equal(state.storyMenu.popover.children.length, 3);
-    await state.storyMenu.popover.children[1].dispatch('click');
+    assert.equal(state.storyMenu.popover.children.length, 4);
+    await state.storyMenu.popover.children[2].dispatch('click');
 
     assert.equal(dialog.open, true);
     assert.equal(dom.$('share-title').textContent, '日本の話', 'the story title is the heading');

@@ -122,7 +122,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 - **Hero:** the story with the latest saved activity, whatever the sort, with an eyebrow naming it and its language. The only emphasized card: soft accent tint and a decorative read pill inside the same control. Other stories follow once in a labelled list; a single story shows only the hero; no stories, one empty state.
 - **Cards:** up to two title lines, language, one date line; no prompts, practice words or topics.
 - **Dates:** relative for the last week, then day and short month (year when different), in `<time>` elements with full accessible dates. Show updated when activity is later than creation, otherwise created; missing dates omit the segment.
-- **Actions:** a visible 44px Actions button beside each card's open control opens a [menu](#dialogs-sheets-popovers-and-menus) with Select, Share and Delete; filter, sort and opening a story also close it. Delete confirms by name and warns that all chapters, versions and explanations are removed.
+- **Actions:** a visible 44px Actions button beside each card's open control opens a [menu](#dialogs-sheets-popovers-and-menus) with Select, Rename, Share and Delete; filter, sort and opening a story also close it. Rename opens a small dialog with the current name selected; it changes the name in the Library, never chapter titles, and an empty name cannot be saved. Delete confirms by name and warns that all chapters, versions and explanations are removed.
 - **Selecting stories:** [selection mode](#selection-mode) with a sticky toolbar; sorting is disabled meanwhile.
 - **Background updates:** a request finishing in the background re-renders a visible Library, deferred while a selection, menu or Share sheet is open.
 

@@ -304,8 +304,8 @@ const {
   closeStoryMenu, confirmStoryDeletion, libraryChanged, renderLibrary, wireLongPress
 } = createLibraryView({
   $, LANGUAGES: LANGUAGE_LABELS, beginStorySelection, finishDeletedStoryReader: (...args) => finishDeletedStoryReader(...args),
-  leaveStorySelection, openReader: (...args) => openReader(...args),
-  openShareDialog: (...args) => openShareDialog(...args), pendingDeletionBlocked, removeSelectedStories,
+  leaveStorySelection, normalizeChapters: (...args) => normalizeChapters(...args), openReader: (...args) => openReader(...args),
+  openShareDialog: (...args) => openShareDialog(...args), pendingDeletionBlocked, persistStories, removeSelectedStories,
   state, syncStorySelection, toast, toggleStorySelection
 });
 const {

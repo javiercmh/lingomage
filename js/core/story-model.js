@@ -17,8 +17,8 @@ export function pruneStoryContent(story, normalizeChapters) {
   if (story.memoryRebuild && !story.paths.some(path => story.memoryRebuild.entries.length <= path.entries.length && story.memoryRebuild.entries.every((entry, index) => path.entries[index].versionId === entry.versionId))) story.memoryRebuild = null;
   const path = story.paths.find(item => item.id === story.activePathId) || story.paths[0];
   const first = path.entries[0], chapter = story.chapters.find(item => item.id === first.chapterId), version = chapter.versions.find(item => item.id === first.versionId);
-  // An imported text's own title is not its first chapter's.
-  if (story.source !== 'text') story.title = version.title;
+  // An imported text's own title, or one the learner chose, is not its first chapter's.
+  if (story.source !== 'text' && !story.customTitle) story.title = version.title;
   for (const key of ['story', 'glossary', 'titleSegments', 'storySegments', 'providerId', 'model', 'promptVersion']) story[key] = version[key];
   story.activeVersionId = version.id;
 }

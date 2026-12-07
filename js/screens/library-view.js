@@ -6,8 +6,8 @@ import { dateSegments, describeDates, planLibrary } from './library-activity.js'
 import { languageKey, languageName } from '../core/locales.js';
 
 export function createLibraryView({
-  $, LANGUAGES, beginStorySelection, finishDeletedStoryReader, leaveStorySelection, openReader, openShareDialog,
-  pendingDeletionBlocked, removeSelectedStories, state, syncStorySelection, toast, toggleStorySelection
+  $, LANGUAGES, beginStorySelection, finishDeletedStoryReader, leaveStorySelection, normalizeChapters, openReader,
+  openShareDialog, pendingDeletionBlocked, persistStories, removeSelectedStories, state, syncStorySelection, toast, toggleStorySelection
 }) {
   // Story Actions popover: a labelled group of native buttons beside the open control; no drag gesture.
   function closeStoryMenu(restoreFocus = false) {
@@ -27,13 +27,16 @@ export function createLibraryView({
     const select = document.createElement('button'); select.type = 'button'; select.className = 'story-popover-action story-popover-select';
     select.innerHTML = `${icon('m5 12 4.5 4.5L19 7')}<span>${t('Select')}</span>`; select.setAttribute('aria-label', localize(`Select story ${story.title}`));
     select.addEventListener('click', () => { closeStoryMenu(); beginStorySelection(story.id); });
+    const rename = document.createElement('button'); rename.type = 'button'; rename.className = 'story-popover-action';
+    rename.innerHTML = `${icon('M4 20h4L19 9l-4-4L4 16zM13 7l4 4')}<span>${t('Rename')}</span>`; rename.setAttribute('aria-label', localize(`Rename story ${story.title}`));
+    rename.addEventListener('click', () => { closeStoryMenu(); openRename(story, trigger); });
     const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'story-popover-action story-popover-delete';
     remove.innerHTML = `${icon('M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3')}<span>${t('Delete')}</span>`; remove.setAttribute('aria-label', localize(`Delete story ${story.title}`));
     remove.addEventListener('click', () => { state.deleteTrigger = { id: story.id, trigger }; closeStoryMenu(); confirmStoryDeletion(new Set([story.id]), story); });
     const shareButton = document.createElement('button'); shareButton.type = 'button'; shareButton.className = 'story-popover-action';
     shareButton.innerHTML = `${icon('M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7')}<span>${t('Share')}</span>`; shareButton.setAttribute('aria-label', localize(`Share story ${story.title}`));
     shareButton.addEventListener('click', () => { openShareDialog(story, {trigger}); closeStoryMenu(); });
-    popover.append(select, shareButton, remove); document.body.append(popover);
+    popover.append(select, rename, shareButton, remove); document.body.append(popover);
     trigger.setAttribute('aria-expanded', 'true');
     // Fixed placement: right-aligned under the button, flipped above it when it would meet the bottom bar.
     const rect = trigger.getBoundingClientRect(), height = popover.getBoundingClientRect().height, width = popover.offsetWidth || 180;
@@ -42,6 +45,31 @@ export function createLibraryView({
     popover.style.top = `${top}px`; popover.style.left = `${Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8))}px`;
     state.storyMenu = { id: story.id, trigger, popover };
     select.focus({ preventScroll: true });
+  }
+  // The list may have re-rendered while a dialog was open; find the rebuilt Actions button for the same story.
+  function focusStoryActions({ id, trigger }) {
+    (trigger.isConnected ? trigger : $('library-list').querySelector(`[data-story-id="${CSS.escape(id)}"] .story-menu-toggle`))?.focus({ preventScroll: true });
+  }
+  // Rename changes the story's name in the Library; chapter titles stay.
+  let renaming = null;
+  function openRename(story, trigger) {
+    const input = $('rename-story-input');
+    renaming = { id: story.id, trigger }; input.value = story.title || ''; $('rename-story-error').textContent = ''; $('rename-story-confirm').disabled = !input.value.trim();
+    $('rename-story-dialog').showModal(); input.focus(); input.select?.();
+  }
+  function renameStory() {
+    const story = state.stories.find(item => item.id === renaming?.id), title = $('rename-story-input').value.trim().slice(0, 200);
+    if (!title) return false;
+    if (!story || story.title === title) { $('rename-story-dialog').close(); return false; }
+    const before = { ...story };
+    // A story saved before chapters existed has only this title; keep it on its chapter.
+    story.chapters = normalizeChapters(story); story.title = title; story.customTitle = true;
+    try { persistStories(); }
+    catch (error) {
+      for (const key of Object.keys(story)) delete story[key]; Object.assign(story, before);
+      $('rename-story-error').textContent = localize(error.message); return false;
+    }
+    renderLibrary(); $('rename-story-dialog').close(); return true;
   }
   function confirmStoryDeletion(ids, story = null) {
     if (!ids.size || pendingDeletionBlocked()) { toast(t('Finish or save the current AI response before deleting.')); return; }
@@ -183,16 +211,20 @@ export function createLibraryView({
   $('delete-selected-stories').addEventListener('click', () => {
     confirmStoryDeletion(state.selectedStoryIds);
   });
+  $('rename-story-input').addEventListener('input', () => { $('rename-story-confirm').disabled = !$('rename-story-input').value.trim(); });
+  $('rename-story-form').addEventListener('submit', event => { event.preventDefault(); renameStory(); });
+  $('rename-story-cancel').addEventListener('click', () => $('rename-story-dialog').close());
+  $('rename-story-dialog').addEventListener('close', () => { const opener = renaming; renaming = null; if (opener) focusStoryActions(opener); });
+  $('rename-story-dialog').addEventListener('click', event => { if (event.target === $('rename-story-dialog')) $('rename-story-dialog').close(); });
   $('cancel-delete-stories').addEventListener('click', () => $('delete-stories-dialog').close());
   $('delete-stories-dialog').addEventListener('close', () => { const opener = state.deleteTrigger; state.deleteTrigger = null;
-    // The list may have re-rendered while the dialog was open; find the rebuilt Actions button for the same story.
-    if (opener) (opener.trigger.isConnected ? opener.trigger : $('library-list').querySelector(`[data-story-id="${CSS.escape(opener.id)}"] .story-menu-toggle`))?.focus({ preventScroll: true }); if ($('reader-dialog').open && state.deleteStoryIds?.has(state.readerId)) $('reader-actions-toggle').focus(); });
+    if (opener) focusStoryActions(opener); if ($('reader-dialog').open && state.deleteStoryIds?.has(state.readerId)) $('reader-actions-toggle').focus(); });
   $('delete-stories-dialog').addEventListener('click', event => { if (event.target === $('delete-stories-dialog')) $('delete-stories-dialog').close(); });
   $('confirm-delete-stories').addEventListener('click', () => {
     const ids=new Set(state.deleteStoryIds);
     if (removeSelectedStories(ids)) { $('delete-stories-dialog').close(); finishDeletedStoryReader(ids); }
   });
   return {
-    closeStoryMenu, confirmStoryDeletion, libraryChanged, renderLibrary, wireLongPress
+    closeStoryMenu, confirmStoryDeletion, libraryChanged, openRename, renameStory, renderLibrary, wireLongPress
   };
 }
