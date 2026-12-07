@@ -58,10 +58,12 @@ export function validateScript(text, language) {
 }
 export function wordCount(text) { return (text.match(/[\p{L}\p{M}]+(?:['’–-][\p{L}\p{M}]+)*/gu) || []).length; }
 export function sentenceCount(text) { return (text.match(/[。！？!?]+/gu) || []).length; }
-export function validateProse(value, language) {
+// asWritten: text the learner imported. It may mix scripts and is kept as it is, so only generated text is held to
+// the target script; the size bounds still apply.
+export function validateProse(value, language, { asWritten = false } = {}) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) invalid('The response must be a story object.');
   boundedText(value.title, 500, 'Title'); boundedText(value.story, 30000, 'Chapter');
-  validateScript(value.title, language); validateScript(value.story, language);
+  if (!asWritten) { validateScript(value.title, language); validateScript(value.story, language); }
   return {title:value.title, story:value.story};
 }
 // The polish pass (PED-004) rewords finished prose; a reply far from its length lost or added story.
@@ -119,10 +121,10 @@ function wholeWords(story, { start, end }) {
 // null. The ids must spell the form; otherwise the form's own occurrence nearest to the ids is used (a split verb
 // listed with the words between its parts, word splitting that differs from the model's, a slipped number), and
 // without usable ids only a form that occurs once in the part.
-function occurrenceRanges(item, canonical, language, area, resolve) {
+function occurrenceRanges(item, canonical, language, area, resolve, checkScript) {
   if (!Array.isArray(item) || item.length < 2 || typeof item.at(-1) !== 'string') return null;
   const form = item.at(-1), ids = item.slice(0, -1);
-  boundedText(form, 500, 'Note form'); validateScript(form, language);
+  boundedText(form, 500, 'Note form'); checkScript(form);
   const tokens = wordTokens(canonical.story, language);
   const picked = ids.map(id => Number.isInteger(id) ? tokens[id - 1] : null).filter(token => token && inRange(token, area)).sort((a, b) => a.id - b.id);
   if (picked.length === ids.length && picked.length) {
@@ -149,8 +151,9 @@ function occurrenceRanges(item, canonical, language, area, resolve) {
 // explanationLanguage: what a fresh reply was asked to explain in; saved on each note as `lang`, absent for English.
 const EXPLANATION_SCRIPTS = { ja: /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u, ru: /\p{Script=Cyrillic}/u };
 const EXPLANATION_LANGUAGES = new Set(['de', 'es', 'ja', 'ru']);
-export function validateNotes(value, prose, language, { requireNotes = true, anchor = null, explanationLanguage = '' } = {}) {
-  const canonical = validateProse(prose, language);
+export function validateNotes(value, prose, language, { requireNotes = true, anchor = null, explanationLanguage = '', asWritten = false } = {}) {
+  const canonical = validateProse(prose, language, { asWritten });
+  const checkScript = text => { if (!asWritten) validateScript(text, language); };
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => key !== 'glossary')) invalid('Vocabulary notes must contain only a glossary, without rewriting the chapter.');
   validateContentSize({...canonical,...value});
   if (!Array.isArray(value.glossary) || (requireNotes && value.glossary.length < 1)) invalid('The chapter needs at least one useful learning note.');
@@ -166,7 +169,7 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
   for (let note of value.glossary) {
     if (!note || typeof note !== 'object') invalid('A learning note is malformed.');
     boundedText(note.word, 500, 'Note headword'); boundedText(note.meaning, 4000, 'Note explanation');
-    validateScript(note.word, language);
+    checkScript(note.word);
     const russian = baseLanguage(language) === 'ru';
     const word = russian ? stripRussianStress(note.word) : note.word;
     if (russian && !word.trim()) continue;
@@ -182,7 +185,7 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
       // claimed; further places are ignored, so a note can never spread to a different word or sense.
       ranges = []; modelForms = [];
       for (const item of note.at) {
-        const found = occurrenceRanges(item, canonical, language, area, resolve);
+        const found = occurrenceRanges(item, canonical, language, area, resolve, checkScript);
         if (!found || found.some(range => claimed.has(`${range.start}:${range.end}`))) continue;
         if (typeof item.at(-1) === 'string') modelForms.push(...item.at(-1).split(/\s*(?:\.{2,}|…)\s*/u).filter(Boolean));
         ranges = found; break;
@@ -193,7 +196,7 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
         && wholeWords(canonical.story, range));
     } else {
       if (!Array.isArray(note.forms) || !note.forms.length || note.forms.length > 20) invalid('Each learning note needs 1–20 exact chapter forms.');
-      for (const form of note.forms) { boundedText(form, 500, 'Note form'); validateScript(form, language); }
+      for (const form of note.forms) { boundedText(form, 500, 'Note form'); checkScript(form); }
       forms=[...new Set(note.forms.flatMap(form => {
         const exact = resolve(form);
         return exact.length || !russian ? exact : resolve(stripRussianStress(form));
@@ -247,8 +250,8 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
 // Define (PED-002): one vocabulary note the learner asked for, on the selected text. It passes the same
 // repair as chapter notes, and at least one of its forms must cover part of the selection, so the new
 // underline lands where the learner selected. Saved with addedBy: 'learner' beside the chapter notes.
-export function validateDefinedNote(value, prose, language, selection, explanationLanguage = '') {
-  const { glossary } = validateNotes(value, prose, language, { requireNotes: false, explanationLanguage });
+export function validateDefinedNote(value, prose, language, selection, explanationLanguage = '', asWritten = false) {
+  const { glossary } = validateNotes(value, prose, language, { requireNotes: false, explanationLanguage, asWritten });
   // The anchor is the form occurrence at the selection: the smallest range covering it, else one overlapping it.
   let best = null;
   for (const note of glossary) for (const form of note.forms) for (const range of glossaryRanges(prose.story, form)) {

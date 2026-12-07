@@ -18,7 +18,7 @@
       "requirement": "Japanese/Russian canonical output and glossary forms use target script without Latin transliteration; Russian stress is not categorically rejected.",
       "implementation": "js/generation/learning-validation.js",
       "test": "tests/learning-safeguards.mjs",
-      "limitation": "Behavioral tests establish the stated structural contract only."
+      "limitation": "Behavioral tests establish the stated structural contract only. Text the learner imports, and its notes, are exempt."
     },
     {
       "id": "LANG-003",

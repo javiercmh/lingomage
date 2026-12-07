@@ -49,7 +49,7 @@ assert.match(appJs, /name === 'settings' \? 'profile'/, 'Settings keeps the Prof
     state: { stories: [], readerEditDraft: null },
     runtime: { pipeline: { records: [op], busy: false }, readerGeneration: null, backgroundRun: null },
     setScopeDisabled() {},
-    renderReaderGeneration() {}
+    renderChapterNotes() {}, renderReaderGeneration() {}
   }, { strict: true }));
   renderCheckpointRecovery();
   assert.equal(dom.$('checkpoint-recovery-profile').hidden, false, 'checkpoint recovery renders in Profile');

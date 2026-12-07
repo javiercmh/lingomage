@@ -19,7 +19,7 @@ export function createReaderView({
   releaseInvalidReaderResponse, renderCheckpointRecovery, renderGenerationRecovery, renderMemoryRebuild,
   renderPendingReaderResult, renderReaderGeneration, renderReaderListen, renderSavedHelp,
   savePendingReaderResult, selectionMenuRouter, setView, settingsFeedback, showEditPanel, showExplanationForHelp,
-  startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage
+  startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage, prepareChapterNotes = () => {}
 }) {
   // Reader management preserves exact shared versions across surviving paths.
   let restoringPathPosition = false;
@@ -220,6 +220,7 @@ export function createReaderView({
     $('selection-toolbar').hidden = true; state.readerSelection = null;
     renderPendingReaderResult();
     renderMemoryRebuild(); renderChapterRequest(); renderReaderActions(); renderReaderGeneration();
+    prepareChapterNotes();
     if (keepNavigation && !$('reader-navigation-panel').hidden) positionReaderPanel('navigation');
     updateReaderNavigation();
   }

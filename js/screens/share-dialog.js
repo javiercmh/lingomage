@@ -92,9 +92,9 @@ export function createShareDialog({
     catch (error) { state.stories = state.stories.filter(item => item !== story); throw error; }
     return story;
   }
-  $('import-story').addEventListener('click', () => {
+  $('import-file').addEventListener('click', () => {
     const input = $('import-story-input');
-    input.value = ''; // choosing the same file again must fire change
+    input.value = ''; // the sheet closes once a story is imported; choosing the same file again must fire change
     input.click();
   });
   $('import-story-input').addEventListener('change', async () => {
@@ -103,7 +103,7 @@ export function createShareDialog({
     state.importingStory = true; $('import-story').disabled = true;
     try {
       const story = await importStoryFromFile(file);
-      libraryChanged(); toast(localize(`Imported “${story.title || 'Untitled story'}”`));
+      $('import-dialog').close(); libraryChanged(); toast(localize(`Imported “${story.title || 'Untitled story'}”`));
     } catch (error) {
       console.warn(error);
       toast(error.userMessage || (['store_invalid', 'write_failed'].includes(error.code) ? error.message : t('Could not import the story. Your stories are unchanged.')));

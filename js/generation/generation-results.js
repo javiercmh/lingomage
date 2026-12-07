@@ -90,7 +90,7 @@ export function createGenerationResults({
     const isReplace = isContinue && op.target?.continueMode === 'replace';
     const resultPathId = isContinue ? continueResultPathId(op) : '';
     const targetRef = isContinue ? { storyId: story.id, pathId: resultPathId, chapterId: `chapter-${op.id}`, versionId: `version-${op.id}`, chapterNumber: num, isBranch } : null;
-    if (!first) {
+    if (!first || op.kind === 'notes') { // an imported chapter is already open and readable
       refreshReaderInPlace(story.id);
       if (isContinue && !isViewingChapter(targetRef)) {
         setReaderGeneration({ storyId: story.id, phase: 'working', message: localize(`${isBranch ? 'Parallel ' : ''}Chapter ${num} ready · ${notesProgressMessage(op)}`), readyTarget: targetRef });
@@ -173,7 +173,7 @@ export function createGenerationResults({
       // Notes rebuilt in place: the learner stays on the same chapter, scroll position and path.
       if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(null);
       if (state.readerId === story.id && $('reader-dialog').open) { const scrollTop = readerPanel().scrollTop; updateReader(); readerPanel().scrollTop = scrollTop; }
-      toast(t('Vocabulary notes rebuilt')); return;
+      toast(op.asWritten && op.target.firstNotes ? t('Vocabulary notes ready') : t('Vocabulary notes rebuilt')); return;
     }
     if (op.kind !== 'examples') queueBackgroundContext(story.id, isContinue ? resultPathId : op.kind === 'rewrite' ? `path-${op.id}` : null);
     const offer = warmupShown(op.id);

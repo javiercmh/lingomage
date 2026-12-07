@@ -56,12 +56,16 @@ function notesInput(op, canonical, part = null, focus = null) {
   return {...op.input, kind:'notes', languagePlan:op.plan, chapter:{title:canonical.title, story:numberedText(canonical.story, op.language, start, end)}, ...(focus ? {focus} : {})};
 }
 const PROGRESSIVE_KINDS = new Set(['create','continue','rewrite']);
-const wantsProgressive = op => op.config.progressive === true && PROGRESSIVE_KINDS.has(op.kind);
+// Notes for a chapter the learner imported (kind "notes", op.asWritten) also arrive part by part, and its first
+// Japanese run adds the readings the text never had (op.withReadings).
+const wantsProgressive = op => op.config.progressive === true && (PROGRESSIVE_KINDS.has(op.kind) || op.kind === 'notes' && op.asWritten === true);
+const wantsReadings = op => baseLanguage(op.language) === 'ja' && (op.kind !== 'notes' || op.withReadings === true);
+const canonicalProse = op => validateProse(op.prose, op.language, {asWritten:op.asWritten === true});
 // Advanced stories get one more request after prose that makes their language richer (PED-004).
 const wantsPolish = op => PROGRESSIVE_KINDS.has(op.kind) && POLISH_LEVELS.has(op.input?.difficulty);
 export function enrichmentParts(op) {
   const parts = {}, split = notesParts(op.prose.story, Number(op.config.notesParts) || 1, noteMinUnits(op.language), noteTargetUnits(op.language), {lead:wantsProgressive(op)});
-  const readings = baseLanguage(op.language) === 'ja' && op.kind !== 'notes';
+  const readings = wantsReadings(op);
   const readingSplit = readings && split.length && wantsProgressive(op) ? split : []; // the same blocks as the notes
   const addReadings = () => { if (readingSplit.length) readingSplit.forEach((part, index) => { parts[`readings-${index + 1}`] = {request:null, done:false, start:part.start, end:part.end}; }); else parts.readings = {request:null, done:false}; };
   if (split.length) split.forEach((part, index) => { parts[`notes-${index + 1}`] = {request:null, done:false, start:part.start, end:part.end}; if (index === 0 && readings) addReadings(); });
@@ -109,7 +113,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
   const save = () => { const previous=phase; mark('checkpoint'); persist(records); phase=previous; changed(); };
   const cancelled = () => Object.assign(new Error('Generation cancelled.'), {code:'generation_cancelled'});
   const cancelling = new WeakMap();
-  const validate = op => op.kind === 'examples' ? validateExamples(op.prose, op.language) : validateStory(op.prose, op.language, op.length);
+  const validate = op => op.kind === 'examples' ? validateExamples(op.prose, op.language) : op.asWritten ? validateNotes({glossary:op.prose?.glossary}, op.prose, op.language, {asWritten:true}) : validateStory(op.prose, op.language, op.length);
   async function release(op, holder = op) {
     if (!holder.request) return;
     mark('release');
@@ -150,7 +154,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
   // Notes saved so far: validated finished parts merged in chapter order (possibly none yet).
   function notesSoFar(op) {
     const done = Object.entries(op.parallel || {}).filter(([name, part]) => isNotesPart(name) && part.done).map(([, part]) => part.content);
-    return done.length ? validateNotes({glossary:mergeNoteParts(done)}, op.prose, op.language, {requireNotes:false}).glossary : [];
+    return done.length ? validateNotes({glossary:mergeNoteParts(done)}, op.prose, op.language, {requireNotes:false, asWritten:op.asWritten === true}).glossary : [];
   }
   // Readings saved so far as segments: the legacy single part's, or the finished split parts' (other kanji plain).
   function readingsSoFar(op) {
@@ -159,14 +163,14 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
     const done = readingNames(op).filter(name => parts[name].done);
     if (!done.length) return null;
     const map = new Map(done.flatMap(name => parts[name].content.readings.map(item => [item.id, item.reading])));
-    return attachReadingMap(validateProse(op.prose, op.language), readingPlan(validateProse(op.prose, op.language), op.kind), map, op.kind);
+    return attachReadingMap(canonicalProse(op), readingPlan(canonicalProse(op), op.kind), map, op.kind);
   }
   async function applyEarly(op) {
     const parts = op.parallel || {}, lead = parts['notes-1'] || parts.notes, readingLead = parts['readings-1'] || parts.readings;
     if (!lead?.done) return; // the opening paragraph has its notes before the chapter opens
-    if (baseLanguage(op.language) === 'ja' && !readingLead?.done) return; // Japanese opens with the opening paragraph's readings
+    if (wantsReadings(op) && !readingLead?.done) return; // Japanese opens with the opening paragraph's readings
     const segments = readingsSoFar(op);
-    const content = {...validateProse(op.prose, op.language), glossary:notesSoFar(op), ...(segments ? {titleSegments:segments.titleSegments, storySegments:segments.storySegments} : {})};
+    const content = {...canonicalProse(op), glossary:notesSoFar(op), ...(segments ? {titleSegments:segments.titleSegments, storySegments:segments.storySegments} : {})};
     const first = !op.earlyApplied;
     mark('apply'); await applyPartial(op, content, {first});
     if (first) { op.earlyApplied = true; op.openedAt = now(); save(); } // openedAt: time-to-read estimates (js/generation/generation-timing.js)
@@ -183,7 +187,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
     };
     const invalidate = async () => { if (part.request) { part.request.completed=true; part.request.invalid=true; save(); await release(op, part); } };
     await checkCancelled(op, part);
-    const canonical = validateProse(op.prose, op.language), plan = readingPlan(canonical, op.kind), notes = isNotesPart(name);
+    const canonical = canonicalProse(op), plan = readingPlan(canonical, op.kind), notes = isNotesPart(name);
     // A split readings part asks only for the kanji in its range; it saves {readings:[{id, reading}]}.
     const ranges = name.startsWith('readings-') ? readingRanges(op) : null, spans = ranges ? readingSpansFor(plan, ranges, Number(name.slice(9)) - 1) : plan.spans;
     if (name === 'readings' && !plan.spans.length) { part.content = attachReadings(canonical, plan, {readings:[]}, op.kind); part.done = true; save(); return; }
@@ -215,7 +219,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
     }
     try {
       partPhase='validation';
-      part.content = notes ? validateNotes(response, op.prose, op.language, {explanationLanguage:op.config.explanationLanguage, requireNotes:!Number.isInteger(part.start), anchor:Number.isInteger(part.start) ? {start:part.start, end:part.end} : {start:0, end:canonical.story.length}})
+      part.content = notes ? validateNotes(response, op.prose, op.language, {asWritten:op.asWritten === true, explanationLanguage:op.config.explanationLanguage, requireNotes:!Number.isInteger(part.start), anchor:Number.isInteger(part.start) ? {start:part.start, end:part.end} : {start:0, end:canonical.story.length}})
         : ranges ? {readings:[...validateReadings(plan, response, spans)].map(([id, reading]) => ({id, reading}))} : attachReadings(canonical, plan, response, op.kind);
       validateContentSize(part.content);
     } catch (error) {
@@ -252,10 +256,10 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
     if (failure) throw failure;
     const parts = op.parallel, names = Object.keys(parts), noteNames = names.filter(isNotesPart);
     const notes = noteNames.length === 1 && parts.notes ? parts.notes.content
-      : validateNotes({glossary:mergeNoteParts(noteNames.map(name => parts[name].content))}, op.prose, op.language);
+      : validateNotes({glossary:mergeNoteParts(noteNames.map(name => parts[name].content))}, op.prose, op.language, {asWritten:op.asWritten === true});
     let segments = parts.readings ? parts.readings.content : null;
     if (!segments && readingNames(op).length) { // split readings: every kanji must have its reading now
-      const canonical = validateProse(op.prose, op.language), plan = readingPlan(canonical, op.kind);
+      const canonical = canonicalProse(op), plan = readingPlan(canonical, op.kind);
       segments = attachReadings(canonical, plan, {readings:readingNames(op).flatMap(name => parts[name].content.readings).sort((a, b) => a.id - b.id)}, op.kind);
     }
     const result = segments ? {...notes, titleSegments:segments.titleSegments, storySegments:segments.storySegments} : notes;
@@ -294,7 +298,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
             op.result=attachReadings(validate(op),readingPlan(op.prose,op.kind),{readings:[]},op.kind); op.stage='ready'; save(); break;
           }
           const locale = resolveLocale(op.input?.languageCode || op.language);
-          const input = stage === 'plan' ? planInput(op.input, op.kind, op.id) : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, op.plan, op.prose) : stage === 'notes' ? notesInput(op, validateProse(op.prose,op.language)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
+          const input = stage === 'plan' ? planInput(op.input, op.kind, op.id) : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, op.plan, op.prose) : stage === 'notes' ? notesInput(op, canonicalProse(op)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
           const instructions = stage === 'plan' ? planInstructions(locale, op.config.explanationLanguage, op.input?.difficulty) : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language, locale, op.input.difficulty) : stage === 'notes' ? notesInstructions(op.config.noteDensity, locale, op.config.explanationLanguage, op.input?.difficulty) : READING_INSTRUCTIONS;
           if (!op.request) {
             mark('start');
@@ -321,7 +325,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           let content;
           mark('validation');
           try {
-            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language) : validateProse(response,op.language)) : stage === 'polish' ? validatePolish(response,op.prose,op.language) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{explanationLanguage:op.config.explanationLanguage, anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
+            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language) : validateProse(response,op.language)) : stage === 'polish' ? validatePolish(response,op.prose,op.language) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{asWritten:op.asWritten === true, explanationLanguage:op.config.explanationLanguage, anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
             validateContentSize(content);
           } catch (error) {
             if (op.discardRequested) throw error;
@@ -345,7 +349,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
             else { op.result=content; op.stage='ready'; }
           } else if (stage === 'notes') {
             op.prose=content;
-            if (baseLanguage(op.language) === 'ja' && op.kind !== 'notes') op.stage='readings';
+            if (wantsReadings(op)) op.stage='readings';
             else { op.result=content; op.stage='ready'; }
           } else { op.result=content; op.stage='ready'; }
           op.request.completed=true;

@@ -12,6 +12,7 @@ import { createDisplayLanguage } from './core/display-language.js';
 import { unsavedWorkReason } from './core/settings-feedback.js';
 import { createStatsView } from './screens/stats-view.js';
 import { createLanguageSettings } from './screens/language-settings.js';
+import { createImportDialog } from './screens/import-dialog.js';
 import { createShareDialog } from './screens/share-dialog.js';
 import { createReaderPlayerUi } from './reader/reader-player-ui.js';
 import { createLibraryView } from './screens/library-view.js';
@@ -321,7 +322,8 @@ const {
   activateStoryText: (...args) => activateStoryText(...args),
   clearExplanationSelection: (...args) => clearExplanationSelection(...args), closeStoryMenu,
   confirmStoryDeletion, fillLevelOptions, fillScopeOptions, fitReaderTitle: (...args) => fitReaderTitle(...args),
-  pendingDeletionBlocked, persistReaderStory, persistStories, readerAi: (...args) => readerAi(...args),
+  pendingDeletionBlocked, persistReaderStory, persistStories, prepareChapterNotes: (...args) => prepareChapterNotes(...args),
+  readerAi: (...args) => readerAi(...args),
   readingDescription, recordNoteLookup,
   releaseInvalidReaderResponse: (...args) => releaseInvalidReaderResponse(...args),
   renderCheckpointRecovery: (...args) => renderCheckpointRecovery(...args),
@@ -383,7 +385,7 @@ const {
 } = createCheckpointRecovery({
   $, aiSession, closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
   isViewingChapter, LANGUAGES: LANGUAGE_LABELS, notesProgressMessage, notifyStopped, paintProgress, PROFILE_DEFINITIONS,
-  renderChapterRequest, renderReaderGeneration, revealCard, runtime, setReaderGeneration, setScopeDisabled,
+  renderChapterNotes: (...args) => renderChapterNotes(...args), renderChapterRequest, renderReaderGeneration, revealCard, runtime, setReaderGeneration, setScopeDisabled,
   setView, showOperationResult, state, stopBackgroundContext, toast, workspaceStorage
 });
 const {
@@ -433,8 +435,12 @@ const {
   $, activeVersion, libraryChanged, normalizeChapters, pathChapters, persistStories, readJson, renderLibrary,
   selectedPath, state, toast, trySaveSettings, workspaceStorage
 });
+createImportDialog({
+  $, LANGUAGES: LANGUAGE_LABELS, LEVELS, fillLevelOptions, libraryChanged, openReader, persistStories,
+  state, toast, workspaceStorage
+});
 const {
-  renderMemoryRebuild
+  prepareChapterNotes, renderChapterNotes, renderMemoryRebuild
 } = createStoryRebuild({
   $, activeVersion, aiSession, closeReaderActions, createHelpLoading, guideFor, LANGUAGES, LEVELS,
   normalizeChapters, noteParts, pathChapters, pendingDeletionBlocked, persistReaderStory, prepareStoryMemory,

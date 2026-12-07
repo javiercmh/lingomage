@@ -120,7 +120,7 @@ export function createDefineNote({
         let value;
         try { value = JSON.parse(String(raw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
         catch { throw new Error('The AI response was not valid JSON.'); }
-        const note = { ...validateDefinedNote(value, { title: version.title || story.title, story: version.story }, story.language, passage, explaining), createdAt: new Date().toISOString(), providerId: config.providerId, model: config.model, promptVersion: PROMPT_VERSION };
+        const note = { ...validateDefinedNote(value, { title: version.title || story.title, story: version.story }, story.language, passage, explaining, version.asWritten === true), createdAt: new Date().toISOString(), providerId: config.providerId, model: config.model, promptVersion: PROMPT_VERSION };
         state.pendingReaderResult = { story, saved: false, alongsideNotes: alongside, preview: `${note.word} — ${note.meaning}`, readerLocation: { chapterId: chapter.id, versionId: version.id, helpId: '' }, apply() {
           const undoActivity = markStoryActivity(story);
           const before = version.glossary;

@@ -89,15 +89,17 @@ console.log('PASS story import rejects non-LingoMage, newer, malformed and inval
     state.stories = JSON.parse(JSON.stringify(workspaceStorage.load('data/stories.json').value));
     return {state, workspaceStorage, $: dom.$, document: dom.document, files, writes, toasts, get changed() { return changed; }};
   };
-  const choose = async (env, file) => { await env.$('import-story').dispatch('click'); env.$('import-story-input').files = file ? [file] : []; await env.$('import-story-input').dispatch('change'); };
+  const choose = async (env, file) => { await env.$('import-file').dispatch('click'); env.$('import-story-input').files = file ? [file] : []; await env.$('import-story-input').dispatch('change'); };
   const fileOf = (text, size = text.length) => ({size, text:async () => text});
 
   let env = setup();
   env.$('import-story-input').value = 'C:\\fakepath\\old.json';
-  await env.$('import-story').dispatch('click');
+  await env.$('import-file').dispatch('click');
   assert.equal(env.$('import-story-input').clicked, 1, 'the button opens the picker inside its click');
   assert.equal(env.$('import-story-input').value, '', 'the same file can be chosen again');
+  env.$('import-dialog').open = true;
   await choose(env, fileOf(exported));
+  assert.equal(env.$('import-dialog').open, false, 'a story file closes the import sheet');
   const saved = JSON.parse(env.files.get('data/stories.json'));
   assert.equal(saved.length, 2); assert.deepEqual(saved[1], story, 'the existing story is untouched');
   assert.notEqual(saved[0].id, 'S'); assert.equal(saved[0].title, story.title); assert.equal(saved[0].lastActivityKind, 'updated');

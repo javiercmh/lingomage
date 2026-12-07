@@ -247,7 +247,8 @@ html:lang(ja) { word-break: auto-phrase; }
 .story-menu-toggle circle { fill: currentColor; stroke: none; }
 .library-heading .library-count { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 .library-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.library-import-btn { width: auto; min-height: 44px; padding: 0 14px; }
+.library-import-btn { display: inline-flex; width: auto; min-height: 44px; align-items: center; gap: 8px; padding: 0 14px; }
+.library-import-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .library-sort { display: block; flex: 0 0 auto; }
 .library-sort[hidden], .language-chips[hidden] { display: none; }
 .library-sort .filter-select { min-height: 44px; max-width: 170px; }
@@ -855,3 +856,34 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 .explain-chip:disabled:not(.selection-action-active) { opacity: .5; }
 .explain-chip:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 .explain-question-group .primary-btn { min-height: 48px; }
+
+/* Import sheet: the share sheet's geometry with a choice, then the learner's text, its chapters and the chapter marker. */
+.import-sheet .import-choice { padding: 12px 14px 12px 16px; }
+.import-sheet .share-row-text .helper { display: block; }
+.import-sheet #import-title { outline: none; }
+.import-body { min-width: 0; }
+.import-body > .share-row { margin-bottom: 16px; }
+.import-body .create-field-group { margin-bottom: 16px; }
+.import-body .primary-btn + .usage-note { margin-top: 10px; }
+.import-body .secondary-btn + .primary-btn { margin-top: 8px; }
+.import-file { padding: 8px 8px 8px 16px; }
+.import-body .import-rule { padding: 8px 14px 8px 16px; background: var(--field); box-shadow: inset 0 0 0 1px var(--line); }
+.import-change { flex: none; color: var(--accent); font-size: 13px; font-weight: 650; }
+.import-chapters { display: grid; gap: 6px; max-height: 42dvh; margin-bottom: 16px; overflow-y: auto; overscroll-behavior: contain; }
+.import-chapter { padding: 0 8px 0 0; gap: 0; }
+.import-check { display: grid; flex: 0 0 48px; width: 48px; min-height: 56px; place-items: center; }
+.import-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent-strong); }
+.import-chapter-open { display: flex; flex: 1; min-width: 0; min-height: 56px; align-items: center; gap: 8px; padding: 6px 6px 6px 0; border: 0; border-radius: 12px; background: transparent; text-align: left; }
+.import-chapter.is-left-out b { color: var(--muted); }
+.import-arrow { flex: none; color: var(--muted); font-size: 20px; }
+.import-option { padding: 10px 14px 10px 16px; }
+.import-option.is-current { background: rgba(122,167,255,.16); box-shadow: inset 0 0 0 1px var(--accent); }
+.import-option-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.import-option-count { flex: none; color: var(--muted); font-size: 13px; }
+.import-body .explain-divider { margin: 18px 0 12px; }
+.import-text { max-height: 38dvh; margin-bottom: 16px; padding: 4px 14px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 12px; background: var(--field); }
+.import-text p { margin: 8px 0; color: #e3eaf4; font: 15px/1.55 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; white-space: pre-wrap; }
+.import-text .import-text-heading { font-weight: 700; }
+.import-split { width: 100%; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--accent); font-size: 13px; font-weight: 650; }
+.import-sheet .app-generation-bar { display: none; } /* it would cover the sheet's main button */
+.import-sheet input[type="checkbox"]:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }

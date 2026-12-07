@@ -13,7 +13,7 @@ import { languageKey, languageName } from '../core/locales.js';
 export function createCheckpointRecovery({
   $, aiSession, closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
   isViewingChapter, LANGUAGES, notesProgressMessage, notifyStopped, paintProgress, PROFILE_DEFINITIONS,
-  renderChapterRequest, renderReaderGeneration, revealCard, runtime, setReaderGeneration, setScopeDisabled,
+  renderChapterNotes = () => {}, renderChapterRequest, renderReaderGeneration, revealCard, runtime, setReaderGeneration, setScopeDisabled,
   setView, showOperationResult, state, stopBackgroundContext, toast, workspaceStorage
 }) {
   let createProgress = null, resumedCreateCard = false;
@@ -157,6 +157,7 @@ export function createCheckpointRecovery({
       // While the operation runs, Resume has nothing to do; only Cancel request is offered.
       const actions = document.createElement('div'); actions.className='recovery-actions'; actions.append(...(runtime.pipeline.busy ? [discard] : op.discardRequested ? [resume] : [resume, discard])); box.append(actions);
     }
+    renderChapterNotes();
     renderReaderGeneration(); // Re-evaluate visibility after the recovery panels have been updated.
   }
   async function resumeCheckpoint(op) {

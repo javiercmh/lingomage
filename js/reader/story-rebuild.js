@@ -7,6 +7,7 @@ import { beginMemoryRebuild, finishMemoryRebuild } from '../generation/story-mem
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
+import { MAX_NOTE_PARTS, noteTargetUnits } from '../generation/learning-validation.js';
 
 export function createStoryRebuild({
   $, activeVersion, aiSession, closeReaderActions, createHelpLoading, guideFor, LANGUAGES, LEVELS,
@@ -69,12 +70,37 @@ export function createStoryRebuild({
   $('notes-rebuild-cancel').addEventListener('click', () => $('notes-rebuild-dialog').close());
   $('notes-rebuild-dialog').addEventListener('close', () => { if (!state.readerEditBusy) $('reader-actions-toggle').focus({ preventScroll: true }); });
   $('notes-rebuild-submit').addEventListener('click', () => runNotesRebuild(notesRebuildTarget));
-  async function runNotesRebuild(target) {
+  // Imported text (js/screens/text-import.js) has no notes until a chapter is first opened. version.notesNeeded is
+  // true until then; it becomes 'ask' the moment that run starts, so a cancelled or failed run never repeats by itself
+  // and the reader offers a button instead. It is removed when the notes are saved.
+  function viewedVersion() {
+    const story = readerStory(), chapter = story && pathChapters(story)[state.readerChapter], version = chapter && activeVersion(chapter, story);
+    return version ? { story, chapter, version } : null;
+  }
+  function renderChapterNotes() {
+    const panel = $('reader-notes-needed'), viewed = viewedVersion(), op = runtime.pipeline?.records[0];
+    panel.hidden = !viewed?.version.notesNeeded || op?.target?.versionId === viewed.version.id;
+    if (panel.hidden) return;
+    const waiting = Boolean(pendingDeletionBlocked() || state.storageBlocked);
+    $('reader-notes-add').disabled = waiting;
+    $('reader-notes-text').textContent = waiting ? t('This chapter has no vocabulary notes yet. Another AI request is still running.') : t('This chapter has no vocabulary notes yet.');
+  }
+  function chapterTarget({ story, chapter, version }) { return { storyId: story.id, chapterId: chapter.id, versionId: version.id, index: state.readerChapter }; }
+  function prepareChapterNotes() {
+    renderChapterNotes();
+    const viewed = viewedVersion();
+    if (viewed?.version.notesNeeded !== true || pendingDeletionBlocked() || state.storageBlocked || ai.available === false || !state.models.some(item => item.id === state.model)) return;
+    // After the caller has finished opening the reader.
+    const target = chapterTarget(viewed);
+    Promise.resolve().then(() => { if (state.readerId === target.storyId && viewedVersion()?.version.notesNeeded === true && !pendingDeletionBlocked()) runNotesRebuild(target, { report: toast }); });
+  }
+  $('reader-notes-add').addEventListener('click', () => { const viewed = viewedVersion(); if (viewed) runNotesRebuild(chapterTarget(viewed), { report: toast }); });
+  async function runNotesRebuild(target, { report = null } = {}) {
     const story = state.stories.find(item => item.id === target?.storyId);
     const chapter = story && normalizeChapters(story).find(item => item.id === target.chapterId), version = chapter?.versions.find(item => item.id === target.versionId);
     if (!version) { $('notes-rebuild-dialog').close(); return; }
     if (state.checkpointBlocked || runtime.pipeline?.records.length) { $('notes-rebuild-dialog').close(); if (runtime.pipeline?.records.length) showPendingRecovery(); else showStorageErrors(); return; }
-    const fail = message => { $('notes-rebuild-error').textContent = localize(message); };
+    const fail = message => { if (report) report(localize(message)); else $('notes-rebuild-error').textContent = localize(message); };
     if (pendingDeletionBlocked() || state.readerEditBusy || state.readerHelpBusy) { fail(t('Another AI request is still running. Wait for it to finish.')); return; }
     if (ai.available === false) { fail(t('Open App² → Settings → AI and connect a provider, then return here.')); return; }
     if (!String(state.model || '').trim()) { fail(t('No AI model is selected. Open Settings and choose an AI model first.')); return; }
@@ -82,14 +108,18 @@ export function createStoryRebuild({
     const difficulty = version.difficulty || story.difficulty, key = languageKey(story.language), locale = resolveLocale(story.language);
     const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', learnerProfile: version.learnerContext || { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) } };
     const config = { providerId: state.providerId, model: state.model, reasoning: state.reasoning, light: lightModelChoice(state), notesParts: noteParts(), parallelLimit: parallelLimitFor(state.concurrentRequests), noteDensity: state.noteDensity, retryBroken: state.retryBrokenReplies !== false, ...explanationField(state) };
+    const imported = version.asWritten === true, first = imported && Boolean(version.notesNeeded);
+    // A long imported chapter gets more parts, so each stays as small as in a generated chapter.
+    if (imported) Object.assign(config, { progressive: true, notesParts: noteParts() > 1 ? Math.max(MAX_NOTE_PARTS, Math.ceil(version.story.length / noteTargetUnits(story.language))) : 1 });
+    if (first) version.notesNeeded = 'ask';
     $('notes-rebuild-dialog').close();
     state.readerEditBusy = true; renderReaderActions();
-    setReaderGeneration({ storyId: story.id, phase: 'working', message: t('Rebuilding vocabulary notes…') });
+    setReaderGeneration({ storyId: story.id, phase: 'working', message: first ? t('Adding vocabulary notes…') : t('Rebuilding vocabulary notes…') });
     try {
       if (runtime.backgroundRun) await stopBackgroundContext();
       persistReaderStory(story);
       await releaseSavedInference();
-      const op = await runContentOperation({ kind: 'notes', language: story.language, input, plan: version.languagePlan || null, prose: { title: version.title, story: version.story }, config, target: { storyId: story.id, chapterId: chapter.id, versionId: version.id, index: target.index } });
+      const op = await runContentOperation({ kind: 'notes', language: story.language, input, plan: version.languagePlan || null, prose: { title: version.title, story: version.story }, config, ...(imported ? { asWritten: true } : {}), ...(first ? { withReadings: true } : {}), target: { storyId: story.id, chapterId: chapter.id, versionId: version.id, index: target.index, ...(first ? { firstNotes: true } : {}) } });
       showOperationResult(op);
     } catch (error) {
       try { await releaseInvalidReaderResponse(); } catch {}
@@ -98,7 +128,7 @@ export function createStoryRebuild({
       if (cancelled && !runtime.pipeline?.records.length) toast(t('Generation cancelled'));
       else if (runtime.pipeline?.records.length) { renderCheckpointRecovery(); revealRecovery(runtime.pipeline.records[0]); }
       else toast(failureInfo(error, 'notes').message);
-    } finally { state.readerEditBusy = false; renderReaderActions(); }
+    } finally { state.readerEditBusy = false; renderReaderActions(); renderCheckpointRecovery(); if ($('reader-dialog').open) prepareChapterNotes(); else renderChapterNotes(); }
   }
   async function runMemoryRebuild(story) {
     if (!story || pendingDeletionBlocked() || state.storageBlocked) return;
@@ -142,6 +172,7 @@ export function createStoryRebuild({
     }
   }
   return {
+    prepareChapterNotes, renderChapterNotes,
     renderMemoryRebuild, runMemoryRebuild, runNotesRebuild
   };
 }

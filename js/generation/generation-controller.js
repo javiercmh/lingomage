@@ -65,7 +65,9 @@ function applyContentOperation(op, partial = null) {
     if (version.story !== op.prose.story || version.title !== op.prose.title) throw new Error('The chapter text changed. Discard this operation.');
     const learnerNotes=(version.glossary || []).filter(note=>note.addedBy === 'learner');
     version.glossary=[...result.glossary,...learnerNotes];
-    version.notesRebuild={operationId:op.id,promptVersion:op.promptVersion,safeguardVersion:op.safeguardVersion,noteDensity:op.config.noteDensity || 'standard',...(op.config.explanationLanguage ? {explanationLanguage:op.config.explanationLanguage} : {}),providerId:op.config.providerId,model:stageModel(op,'notes').model,createdAt:op.createdAt,savedAt:new Date().toISOString(),...timingField(op)};
+    if (op.withReadings && result.storySegments) Object.assign(version,{titleSegments:result.titleSegments,storySegments:result.storySegments});
+    if (!pending) delete version.notesNeeded; // an imported chapter now has its notes
+    if (!pending) version.notesRebuild={operationId:op.id,promptVersion:op.promptVersion,safeguardVersion:op.safeguardVersion,noteDensity:op.config.noteDensity || 'standard',...(op.config.explanationLanguage ? {explanationLanguage:op.config.explanationLanguage} : {}),providerId:op.config.providerId,model:stageModel(op,'notes').model,createdAt:op.createdAt,savedAt:new Date().toISOString(),...timingField(op)};
   } else if (op.kind === 'examples') {
     const chapter=candidate.chapters.find(c=>c.id === op.target.chapterId), version=chapter?.versions.find(v=>v.id === op.target.versionId);
     const help=chapter?.help?.find(h=>h.id === op.target.helpId);
