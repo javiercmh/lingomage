@@ -1,6 +1,7 @@
 // Settings → AI models: loading providers and models from the host, and the model, reasoning, light-model and
 // generation preference controls.
 // The code is the former app.js section, moved verbatim; app.js calls createModelSettings where it used to be.
+import { t } from '../core/i18n.js';
 import { LIGHT_TASKS } from '../core/light-model.js';
 import { ai } from '../bridge.js';
 
@@ -23,8 +24,8 @@ export function createModelSettings({
         state.models = [];
         $('ai-setup').hidden = false; $('model-controls').hidden = true;
         $('ai-setup').querySelector('.helper').textContent = ai.developmentLive
-          ? 'ChatGPT is not connected in Codex. Run `codex login`, then restart the development server with --chatgpt.'
-          : 'Open App² → Settings → AI, then connect a provider. Return here when it’s ready.';
+          ? t('ChatGPT is not connected in Codex. Run `codex login`, then restart the development server with --chatgpt.')
+          : t('Open App² → Settings → AI, then connect a provider. Return here when it’s ready.');
         return;
       }
       const hadModel = !!state.model;
@@ -45,7 +46,7 @@ export function createModelSettings({
         select.disabled = false;
         if (preferred) { state.model = preferred.id; select.value = preferred.id; select.dispatchEvent(new Event('change')); }
         else { state.model = ''; select.selectedIndex = -1; }
-      } else { state.model = ''; state.reasoning = ''; select.disabled = true; select.innerHTML = '<option>No models available</option>'; }
+      } else { state.model = ''; state.reasoning = ''; select.disabled = true; select.innerHTML = `<option>${t('No models available')}</option>`; }
       if (!state.model) { $('reasoning-select').value = ''; $('reasoning-select').hidden = true; $('reasoning-label').hidden = true; }
       buildLightModelOptions();
     } catch { if (refreshVersion !== modelRefreshVersion) return; $('ai-setup').hidden = false; $('model-controls').hidden = true; }

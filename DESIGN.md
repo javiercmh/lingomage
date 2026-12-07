@@ -16,7 +16,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 - **Copy:** say what learners need to decide or recover: what happened, what is kept, what an action does, consequences they cannot infer. Prefer a clearer label, visible state or familiar symbol over instructions. Short, plain and calm; no exclamation marks or blame. Never promise what the platform cannot guarantee (background work finishing, nothing lost). Interface and glossary text are English.
 - **Never label learning state:** no wording that calls the learner's progress started, completed, known, unknown, learned, correct or mastered, and no "last studied". Time and lookup figures are factual counts.
 - **Don't move the learner:** results, background updates and repaints keep the learner's scroll position, focus, selection and open layer. Navigate only when the learner asked for it or is visibly watching the thing that finished. Never auto-scroll to loading content, and never rebuild under an open note, menu or selection: defer the update until it closes.
-- **Controls:** at least 44px touch targets (also at 320px width and enlarged text), visible keyboard focus, English accessible labels, reduced motion respected (instant scrolls, no pulses or shimmer). No system `alert()`/`confirm()`. Render learner and model text with `textContent` or text nodes.
+- **Controls:** at least 44px touch targets (also at 320px width and enlarged text), visible keyboard focus, accessible labels in the App language, reduced motion respected (instant scrolls, no pulses or shimmer). No system `alert()`/`confirm()`. Render learner and model text with `textContent` or text nodes.
 - **Layout:** mobile first. Combine host and browser safe-area insets, reserve space for the bottom bar and any floating bar so the last content stays reachable, never cause horizontal page scrolling. Browser pinch zoom works everywhere; reader text size is a separate preference.
 - **Field groups:** label, control and helper form one group: 6px from control to helper, 22px after the group. Generic field margins must not push a helper toward the next label. Textareas have internal vertical padding. A helper hides with its field.
 - **Live regions:** status that changes because of the learner's action is announced politely, rewritten only when its text changes, and never takes focus. Figures that tick (timers, time left, practice totals) are not live regions.
@@ -105,7 +105,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 ### Create
 
 - **Order:** one optional multiline story-idea field, then Reading scope, then Language (with a quiet helper noting the active region from Profile when that language offers multiple regions) and Reading level, then Generate. The learning-preferences setup notice sits beside the language fields and links to My languages.
-- **Story idea:** one short note between label and textarea, referenced by the field, says ideas may be written in English, the learning language or a mix. Say it once; never imply writing correction.
+- **Story idea:** one short note between label and textarea, referenced by the field, says ideas may be written in the App language, the learning language or a mix. Say it once; never imply writing correction.
 - **Reading scope:** a segmented radiogroup, Scene (default) and Chapter, 44px tall, with a one-line helper that follows the selection and describes the shape of each (one focused event with a natural stop; several linked scenes, about three times as long). Independent of reading level; no word counts.
 - **Reading level:** the same per-language options as My languages (PED-004).
 - **Progress:** Create's own progress card is the only indicator on the tab, also when resumed from recovery. See [Generation status](#generation-status).
@@ -226,7 +226,8 @@ Every rule here is a product assumption, not evidence of usability or learning e
 
 - A separate view from the Profile gear: a 44px back button (focus returns to the gear), then one card of sections under small uppercase labels. The footer says settings save automatically. Reader preferences stay in the reader.
 - **Helpers:** every option has a one- or two-line helper naming its benefit and any extra AI requests or conditions.
-- **Order:** AI models, Vocabulary notes, While you read, then a closed Advanced [disclosure](#disclosure) for technical options.
+- **Order:** Language, AI models, Vocabulary notes, While you read, then a closed Advanced [disclosure](#disclosure) for technical options.
+- **Language:** App language and Explanations in, each language listed by its own name. A refused App language change keeps the old value and says what to finish first ([display languages](docs/architecture/display-languages.md)).
 - **AI models:** Story model with its Reasoning effort as a muted sub-label (only when offered) and a helper naming the suggested model ([features](docs/product/features.md)). Light model is a collapsible row whose right side summarizes the current choice; once a separate model is chosen, Use it for checkboxes pick its tasks.
 - **Vocabulary notes:** a notes-per-chapter dropdown with short labels that fit narrow screens; the helper says it applies to new chapters.
 - **While you read:** background story context (on by default) and ready notifications (off by default; also turned on from the waiting note; when on but not allowed, a second helper says where to allow them).

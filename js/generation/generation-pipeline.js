@@ -193,7 +193,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
       const input = notes ? notesInput(op, canonical, focus ? part : null, focus) : {kind:'readings',languageCode:'ja',spans};
       partPhase='start';
       let id; const startedAt = now();
-      try { id = await ai.start({...stageModel(op,notes ? 'notes' : 'readings'),instructions:notes ? notesInstructions(op.config.noteDensity, resolveLocale(op.input?.languageCode || op.language)) : READING_INSTRUCTIONS,input:JSON.stringify(input),...aiNotification(op.kind,notes ? 'notes' : 'readings')}); }
+      try { id = await ai.start({...stageModel(op,notes ? 'notes' : 'readings'),instructions:notes ? notesInstructions(op.config.noteDensity, resolveLocale(op.input?.languageCode || op.language), op.config.explanationLanguage) : READING_INSTRUCTIONS,input:JSON.stringify(input),...aiNotification(op.kind,notes ? 'notes' : 'readings')}); }
       catch (error) {
         if (START_REFUSALS.has(error?.code)) error.startRefused = true;
         else if (!op.discardRequested && canResendBroken(op, name, error)) { const count = markResent(op, name); save(); onResend(op, name, count, error); changed(); return runPart(op, name); }
@@ -215,7 +215,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
     }
     try {
       partPhase='validation';
-      part.content = notes ? validateNotes(response, op.prose, op.language, {requireNotes:!Number.isInteger(part.start), anchor:Number.isInteger(part.start) ? {start:part.start, end:part.end} : {start:0, end:canonical.story.length}})
+      part.content = notes ? validateNotes(response, op.prose, op.language, {explanationLanguage:op.config.explanationLanguage, requireNotes:!Number.isInteger(part.start), anchor:Number.isInteger(part.start) ? {start:part.start, end:part.end} : {start:0, end:canonical.story.length}})
         : ranges ? {readings:[...validateReadings(plan, response, spans)].map(([id, reading]) => ({id, reading}))} : attachReadings(canonical, plan, response, op.kind);
       validateContentSize(part.content);
     } catch (error) {
@@ -295,7 +295,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           }
           const locale = resolveLocale(op.input?.languageCode || op.language);
           const input = stage === 'plan' ? {...op.input,kind:'language-plan'} : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, op.plan, op.prose) : stage === 'notes' ? notesInput(op, validateProse(op.prose,op.language)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
-          const instructions = stage === 'plan' ? planInstructions(locale) : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language, locale) : stage === 'notes' ? notesInstructions(op.config.noteDensity, locale) : READING_INSTRUCTIONS;
+          const instructions = stage === 'plan' ? planInstructions(locale, op.config.explanationLanguage) : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language, locale) : stage === 'notes' ? notesInstructions(op.config.noteDensity, locale, op.config.explanationLanguage) : READING_INSTRUCTIONS;
           if (!op.request) {
             mark('start');
             const startedAt = now();
@@ -321,7 +321,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           let content;
           mark('validation');
           try {
-            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language) : validateProse(response,op.language)) : stage === 'polish' ? validatePolish(response,op.prose,op.language) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
+            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language) : validateProse(response,op.language)) : stage === 'polish' ? validatePolish(response,op.prose,op.language) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{explanationLanguage:op.config.explanationLanguage, anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
             validateContentSize(content);
           } catch (error) {
             if (op.discardRequested) throw error;

@@ -1,6 +1,7 @@
 // Reader: the sentence-level listening player (floating controls, spoken-sentence highlight, Follow, rate).
 // The code is the former app.js section, moved verbatim; app.js calls createReaderPlayerUi where it used to be.
 // Playback itself is js/reader/reader-player.js.
+import { localize, t } from '../core/i18n.js';
 import { speechUnits, createReaderPlayer, canonicalRange } from './reader-player.js';
 import { speech } from '../bridge.js';
 import { resolveLocale } from '../core/locales.js';
@@ -11,12 +12,12 @@ export function createReaderPlayerUi({
 }) {
   // Sentence-level listening player: floating controls, spoken-sentence highlight and Follow.
   let playerCollapseTimer = 0, playerScrubbing = false;
-  const PLAYER_ICON_LABELS = { paused: ['Resume', 'Resume listening'], playing: ['Pause', 'Pause listening'] };
+  const PLAYER_ICON_LABELS = { paused: [t('Resume'), t('Resume listening')], playing: [t('Pause'), t('Pause listening')] };
   async function runReaderPlayer(story, version, isCurrent) {
     const language = resolveLocale(story.language) || SPEECH_LANGUAGES[story.language];
     const units = speechUnits(version.title || story.title, version.story, language);
     const player = createReaderPlayer({ speech: trackedSpeech, units, language, rate: state.speechRate, onChange: renderPlayer,
-      onError: error => { if (isCurrent()) toast(`Could not play audio: ${error.message}`); } });
+      onError: error => { if (isCurrent()) toast(localize(`Could not play audio: ${error.message}`)); } });
     state.player = player; state.playerUnits = units; state.playerRate = state.speechRate; state.following = state.followAlong;
     $('player-rate').value = String(state.speechRate); renderPlayerFollow(); setPlayerExpanded(false);
     player.play(0);
@@ -56,10 +57,10 @@ export function createReaderPlayerUi({
     clearTimeout(playerCollapseTimer);
     $('player-more').hidden = !open; $('reader-player').dataset.expanded = String(open);
     $('player-expand').setAttribute('aria-expanded', String(open));
-    $('player-expand').setAttribute('aria-label', open ? 'Fewer listening controls' : 'More listening controls');
+    $('player-expand').setAttribute('aria-label', open ? t('Fewer listening controls') : t('More listening controls'));
     if (open) playerCollapseTimer = setTimeout(() => setPlayerExpanded(false), 5000);
   }
-  function announceSentence() { const { index, count } = state.player.snapshot; $('player-live').textContent = `Sentence ${index + 1} of ${count}`; }
+  function announceSentence() { const { index, count } = state.player.snapshot; $('player-live').textContent = localize(`Sentence ${index + 1} of ${count}`); }
   $('player-toggle').addEventListener('click', () => { const player = state.player; if (player) player.snapshot.state === 'playing' ? player.pause() : player.resume(); });
   $('player-prev').addEventListener('click', () => { if (!state.player) return; state.player.previous(); announceSentence(); });
   $('player-next').addEventListener('click', () => { if (!state.player) return; state.player.next(); announceSentence(); });

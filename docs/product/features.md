@@ -22,7 +22,7 @@ Stories can be shared from the reader or Library: canonical chapter or selected-
 
 ## Confirmed requirements
 
-- Target languages German, Japanese, Russian and Spanish; English interface and English notes for all.
+- Target languages German, Japanese, Russian and Spanish. Interface and explanations in English, German, Spanish, Japanese or Russian, chosen separately ([display languages](../architecture/display-languages.md)).
 - Language-specific presentation rather than one template ([languages](../languages/README.md)): Japanese furigana above kanji by default and no romaji; Russian Cyrillic without transliteration; per-language regional locales (`de-DE`, `es-CL`, `ja-JP`, `ru-RU` defaults) with matching text-to-speech voices when installed. No full-story translation.
 - AI only through App²'s managed connection; providers and accounts belong to the App² library.
 - Everything is saved locally on the device in inspectable JSON.

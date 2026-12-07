@@ -46,6 +46,10 @@ learners. Do not call it the most effective format. Glossary placement and futur
 interactive formats remain design questions. These studies do not validate AI
 translations or guarantee that English is every user's first language.
 
+2026-12-07: learners can now choose the explanation language
+(`docs/architecture/display-languages.md`), so a first-language gloss is possible for speakers
+of the five supported languages. Same-language (L2) glosses are allowed but not the default.
+
 ## E3 — Repeated encounters
 
 Uchihara, T., Webb, S., & Yanagisawa, A. (2019). *The effects of repetition on

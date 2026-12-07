@@ -1,6 +1,6 @@
 # LingoMage
 
-**Learn a language by reading stories made for you.** Pick what the story is about and the words you want to practise. LingoMage writes it at your reading level, with English help whenever you need it.
+**Learn a language by reading stories made for you.** Pick what the story is about and the words you want to practise. LingoMage writes it at your reading level, with help in English, German, Spanish, Japanese or Russian whenever you need it.
 
 Supports **German, Japanese, Russian and Spanish**. LingoMage runs inside [App²](https://github.com/javiercmh/appapp) on Android.
 

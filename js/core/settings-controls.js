@@ -1,6 +1,7 @@
 // Settings persistence and controls: what settings.json loads into state, the save transaction and its notice, and
 // keeping Settings controls (including the AI model and light-model options) in line with state.
 // The code is the former app.js section, moved verbatim; app.js calls createSettingsControls where it used to be.
+import { t } from './i18n.js';
 import { MAX_NOTE_PARTS } from '../generation/learning-validation.js';
 import { createSettingsFeedback } from './settings-feedback.js';
 import { createSettingsPersistence } from './workspace-storage.js';
@@ -9,7 +10,7 @@ import { LANGUAGE_LOCALES, validLocaleFor } from './locales.js';
 
 export function createSettingsControls({
   $, enabledLanguages, LANGUAGES, levelDefinition, LEVELS, paintNotificationControls, renderPlayerFollow,
-  setReaderTextSize, state, STORY_GUIDES, syncLanguageSettings, workspaceStorage
+  setReaderTextSize, state, STORY_GUIDES, syncDisplayLanguage, syncLanguageSettings, workspaceStorage
 }) {
   // What this version loads into runtime state. Every other entry in settings.json is preserved by saves.
   const SETTINGS_ADMIT = {
@@ -32,7 +33,7 @@ export function createSettingsControls({
   // Puts every control a settings save can touch back in line with state after a rollback or a retry.
   // Re-rendered language rows keep keyboard focus and uncommitted typing.
   function syncSettingsControls() {
-    syncLanguageSettings();
+    syncLanguageSettings(); syncDisplayLanguage();
     setReaderTextSize(state.readerFontSize);
     $('furigana-toggle').checked=state.furigana;
     $('reader-story').classList.toggle('hide-furigana', !state.furigana);
@@ -62,8 +63,8 @@ export function createSettingsControls({
     const model=state.models.find(item => item.id === state.model), select=$('reasoning-select');
     if (force || select.dataset.model !== String(state.model)) {
       select.dataset.model=String(state.model);
-      select.textContent=''; const defaultOption=document.createElement('option'); defaultOption.value=''; defaultOption.textContent='Provider default'; select.append(defaultOption);
-      (model?.reasoningLevels || []).forEach(level => { const option=document.createElement('option'); option.value=level; option.textContent=level[0].toUpperCase() + level.slice(1); select.append(option); });
+      select.textContent=''; const defaultOption=document.createElement('option'); defaultOption.value=''; defaultOption.textContent=t('Provider default'); select.append(defaultOption);
+      (model?.reasoningLevels || []).forEach(level => { const option=document.createElement('option'); option.value=level; option.textContent=t(level[0].toUpperCase() + level.slice(1)); select.append(option); });
     }
     $('reasoning-label').hidden=!model; select.hidden=!model; select.disabled=!(model?.reasoningLevels || []).length;
     select.value=model?.reasoningLevels?.includes(state.reasoning) ? state.reasoning : '';
@@ -74,23 +75,23 @@ export function createSettingsControls({
   function buildLightModelOptions() {
     const select = $('light-model-select'), effort = $('light-reasoning-select');
     select.textContent = '';
-    const same = document.createElement('option'); same.value = ''; same.textContent = 'Same as story model'; select.append(same);
+    const same = document.createElement('option'); same.value = ''; same.textContent = t('Same as story model'); select.append(same);
     state.models.forEach(model => { const option = document.createElement('option'); option.value = model.id; option.textContent = model.name; select.append(option); });
     select.disabled = !state.models.length;
     select.value = lightModelChoice(state) ? state.lightModel : '';
     const model = state.models.find(item => item.id === select.value);
     if (effort.dataset.model !== String(select.value)) {
       effort.dataset.model = String(select.value); effort.textContent = '';
-      const defaultOption = document.createElement('option'); defaultOption.value = ''; defaultOption.textContent = 'Provider default'; effort.append(defaultOption);
-      (model?.reasoningLevels || []).forEach(level => { const option = document.createElement('option'); option.value = level; option.textContent = level[0].toUpperCase() + level.slice(1); effort.append(option); });
+      const defaultOption = document.createElement('option'); defaultOption.value = ''; defaultOption.textContent = t('Provider default'); effort.append(defaultOption);
+      (model?.reasoningLevels || []).forEach(level => { const option = document.createElement('option'); option.value = level; option.textContent = t(level[0].toUpperCase() + level.slice(1)); effort.append(option); });
     }
     $('light-reasoning-label').hidden = !model; effort.hidden = !model; effort.disabled = !(model?.reasoningLevels || []).length;
     effort.value = model?.reasoningLevels?.includes(state.lightReasoning) ? state.lightReasoning : '';
     // Settings → AI models → Light model: the collapsed row shows the current choice; its tasks show only once a
     // separate light model is chosen.
     $('light-tasks').hidden = !model;
-    const effortName = model?.reasoningLevels?.includes(state.lightReasoning) ? ` · ${state.lightReasoning[0].toUpperCase()}${state.lightReasoning.slice(1)}` : '';
-    $('light-summary').textContent = model ? `${model.name}${effortName}` : 'Same as story model';
+    const effortName = model?.reasoningLevels?.includes(state.lightReasoning) ? ` · ${t(state.lightReasoning[0].toUpperCase() + state.lightReasoning.slice(1))}` : '';
+    $('light-summary').textContent = model ? `${model.name}${effortName}` : t('Same as story model');
     const ticked = lightTasks(state);
     document.querySelectorAll('[data-light-task]').forEach(box => { box.checked = ticked.includes(box.dataset.lightTask); });
   }

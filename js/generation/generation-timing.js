@@ -4,6 +4,7 @@
 // arrives. A reply collected by a later page after a reload only shows when that page noticed it, so
 // such attempts are marked `approximate` and their step is never used for estimates.
 
+import { localize, t, tn } from '../core/i18n.js';
 export const MIN_SAMPLES = 3;      // similar past runs needed before a step gets an estimate
 export const RECENT_SAMPLES = 20;  // newest similar runs used for one step's median
 const TIMED_STEPS = ['context', 'plan', 'prose', 'notes', 'readings'];
@@ -160,13 +161,13 @@ export function remainingTime(estimate, steps, elapsed = {}) {
   return {ms, over: overdue && ms <= 0};
 }
 
-const minutes = count => `${count} minute${count === 1 ? '' : 's'}`;
+const minutes = count => tn(count, '{n} minute', '{n} minutes');
 // Shown only while running, as one rounded figure; never a precise countdown. opens: the estimate counts to when
 // the chapter can be read (it opens before its notes finish), so it says so.
 export function remainingText(remaining, { opens = false } = {}) {
   if (!remaining) return '';
-  if (remaining.over) return 'Taking longer than usual';
-  if (remaining.ms < 45000) return opens ? 'Ready to read in less than a minute' : 'Less than a minute left';
+  if (remaining.over) return t('Taking longer than usual');
+  if (remaining.ms < 45000) return opens ? t('Ready to read in less than a minute') : t('Less than a minute left');
   const amount = minutes(Math.max(1, Math.round(remaining.ms / 60000)));
-  return opens ? `Ready to read in about ${amount}` : `About ${amount} left`;
+  return opens ? localize(`Ready to read in about ${amount}`) : localize(`About ${amount} left`);
 }

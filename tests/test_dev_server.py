@@ -308,6 +308,19 @@ class MockStoryTests(unittest.TestCase):
                     self.assertNotIn('storySegments', result)  # The app requests readings separately.
 
 
+    def test_notes_for_a_numbered_chapter_with_a_region_tag(self):
+        # What the app sends: every word numbered, and tags such as de-DE (Japanese words can be split by numbers).
+        for language, story in (('de-DE', '[1]Am [2]Morgen [3]gehen'), ('ja-JP', '[1]町[2]へ[3]行き[4]ます'),
+                                ('ru-RU', '[1]Утром [2]Маша [3]идет'), ('es-CL', '[1]Sofía [2]sale')):
+            with self.subTest(language=language):
+                result = json.loads(Handler.mock_notes({'languageCode': language, 'chapter': {'story': story}}))
+                self.assertTrue(result['glossary'])
+        japanese = json.loads(Handler.mock_notes({'languageCode': 'ja-JP', 'chapter': {'story': '[1]行き[2]ます'}}))
+        self.assertEqual([note['forms'] for note in japanese['glossary']], [['行きます']])
+        explained = json.loads(Handler.mock_notes({'languageCode': 'de-DE', 'chapter': {'story': 'Markt'}},
+                                                  'in natural Russian, including grammatical terms'))
+        self.assertRegex(explained['glossary'][0]['meaning'], '[а-я]')
+
     def test_known_readings_and_unknown_fixture_failure(self):
         from types import SimpleNamespace
         handler = SimpleNamespace(server=SimpleNamespace(workspace=Path(__file__).resolve().parents[1]))

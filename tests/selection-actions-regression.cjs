@@ -186,7 +186,7 @@ function deferred() {
   let scheduled, parent;
   const toastNode = {};
   const toastContext = {
-    state: {}, $: () => toastNode, clearTimeout() {}, setTimeout(fn, ms) { scheduled = { fn, ms }; },
+    state: {}, localize: text => text, $: () => toastNode, clearTimeout() {}, setTimeout(fn, ms) { scheduled = { fn, ms }; },
     document: { querySelectorAll: () => [{ append() { throw Error('behind reader'); } }, { append(node) { parent = node; } }], body: { append() { throw Error('behind dialogs'); } } }
   };
   vm.createContext(toastContext);

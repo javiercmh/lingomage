@@ -21,7 +21,7 @@ Product assumptions:
 
 - `puimegeEtAl2025Pretesting` ([DOI](https://doi.org/10.1017/S0272263125100910); [measuring learning](../research/measuring-learning.md)): 143 adults; meaning-recall, meaning-recognition and form-recognition pretests before reading had a small, non-significant effect on incidental vocabulary learning from that reading. Our flip cards resemble a meaning-recall prompt, so this study gives no support for a learning benefit and some reason to expect a small one at most. Abstract summary only; one task and population.
 - The broader literature on pre-teaching vocabulary, advance organizers and the pretesting effect has not been reviewed for this decision. No learning or comprehension benefit is claimed; the feature is justified as a waiting experience.
-- Plan meanings are model-written English glosses and Japanese readings are model-written; neither is checked against a dictionary. Validators check only shape, size and script.
+- Plan meanings are model-written glosses and Japanese readings are model-written; neither is checked against a dictionary. Validators check only shape, size and script.
 
 ## Implementation
 

@@ -1,6 +1,7 @@
 // Reader AI requests: readerAi, saving or releasing pending responses, and Explain with follow-ups and examples.
 // See docs/architecture/generation-pipeline.md (help requests).
 // The code is the former js/reader-help.js section, moved verbatim; app.js calls createReaderRequests where it used to be.
+import { explanationField, explanationLanguage, localize, t } from '../core/i18n.js';
 import { PROMPT_VERSION, helpInstructions } from '../generation/prompts.js';
 import { ai } from '../bridge.js';
 import { aiNotification } from '../core/ai-notification.js';
@@ -43,9 +44,9 @@ export function createReaderRequests({
     let running = true;
     config.onTaskStarted?.();
     const panel = requestPanel || (['continue','rewrite'].includes(kind) ? $('reader-edit-panel') : $('reader-help'));
-    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'small-btn reader-ai-cancel'; cancel.textContent = 'Cancel request';
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'small-btn reader-ai-cancel'; cancel.textContent = t('Cancel request');
     let cancelled = false;
-    cancel.addEventListener('click', async () => { if (shared ? state.requestId !== id : !running) return; cancel.disabled = true; cancelled = true; if (config.signal) config.signal.cancelledByUser=true; try { await ai.cancel(id); } catch (error) { cancelled = false; cancel.disabled = false; toast(`Could not cancel: ${error.message}`); } });
+    cancel.addEventListener('click', async () => { if (shared ? state.requestId !== id : !running) return; cancel.disabled = true; cancelled = true; if (config.signal) config.signal.cancelledByUser=true; try { await ai.cancel(id); } catch (error) { cancelled = false; cancel.disabled = false; toast(localize(`Could not cancel: ${error.message}`)); } });
     panel.append(cancel);
     if (config.signal?.cancelledByUser) cancel.click();
     renderReaderGeneration();
@@ -103,7 +104,7 @@ export function createReaderRequests({
         },
         acknowledge: acknowledgeReaderResult
       });
-      if (!pending.alongsideNotes && runtime.readerGeneration?.storyId === pending.story.id && !(state.readerEditBusy && pending.story.memoryRebuild)) { runtime.readerGeneration.phase = 'ready'; runtime.readerGeneration.message = 'Ready'; }
+      if (!pending.alongsideNotes && runtime.readerGeneration?.storyId === pending.story.id && !(state.readerEditBusy && pending.story.memoryRebuild)) { runtime.readerGeneration.phase = 'ready'; runtime.readerGeneration.message = t('Ready'); }
     } catch (error) { pending.failure=failureInfo(error,'saving',pending.saved ? 'release' : 'save'); throw error; }
     finally { pending.saving = false; renderReaderGeneration(); }
   }
@@ -118,15 +119,15 @@ export function createReaderRequests({
     const host = location?.helpId ? [...box.querySelectorAll('.help-card')].find(card => card.dataset.helpId === location.helpId) || box : box;
     const recovery=document.createElement('section'); recovery.className='recovery-panel reader-response-recovery';
     if (location?.followUp) { const question = document.createElement('p'); question.className = 'help-question help-text-selectable'; question.textContent = location.followUp; recovery.append(question); }
-    const note = document.createElement('p'); note.textContent = pending.saved ? 'Response saved. Finish releasing the AI request to continue.' : `${pending.preview}\n\nThis completed response still needs saving.`;
+    const note = document.createElement('p'); note.textContent = pending.saved ? t('Response saved. Finish releasing the AI request to continue.') : `${pending.preview}\n\n${t('This completed response still needs saving.')}`;
     recovery.append(note);
     if (pending.failure) appendFailureDetails(recovery,pending.failure);
     const actions=document.createElement('div'); actions.className='recovery-actions';
-    const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'secondary-btn save-generated-retry'; retry.textContent = pending.saved ? 'Finish request' : 'Save response';
+    const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'secondary-btn save-generated-retry'; retry.textContent = pending.saved ? t('Finish request') : t('Save response');
     retry.addEventListener('click', async () => {
       retry.disabled = true;
-      try { await savePendingReaderResult(); if (state.readerId === pending.story.id) updateReader(); toast('Response saved'); }
-      catch (error) { note.textContent = `${pending.preview}\n\n${error.message}`; retry.disabled = false; }
+      try { await savePendingReaderResult(); if (state.readerId === pending.story.id) updateReader(); toast(t('Response saved')); }
+      catch (error) { note.textContent = `${pending.preview}\n\n${localize(error.message)}`; retry.disabled = false; }
     });
     actions.append(retry); recovery.append(actions); host.append(recovery);
   }
@@ -160,12 +161,12 @@ export function createReaderRequests({
   async function explainSelection(kind = 'explain', action = 'initial', followUp = '', selected = state.readerSelection, onTaskStarted, followUpEdit) {
     const passage = selected; if (!passage) return;
     if (runtime.backgroundRun) await stopBackgroundContext();
-    if (state.checkpointBlocked || runtime.pipeline?.records.length || state.readerHelpBusy || state.readerEditBusy || state.requestId) { toast('Another AI request is still running. Wait for it to finish.'); return; }
+    if (state.checkpointBlocked || runtime.pipeline?.records.length || state.readerHelpBusy || state.readerEditBusy || state.requestId) { toast(t('Another AI request is still running. Wait for it to finish.')); return; }
     const story = readerStory();
     const chapter = normalizeChapters(story).find(item => item.id === passage.chapterId);
     const version = chapter?.versions.find(item => item.id === passage.versionId);
     if (story.id !== passage.storyId || !version) return;
-    if (!validTextRange(version.story, passage.start, passage.end) || version.story.slice(passage.start, passage.end) !== passage.text) { toast('Select the passage again to request help.'); return; }
+    if (!validTextRange(version.story, passage.start, passage.end) || version.story.slice(passage.start, passage.end) !== passage.text) { toast(t('Select the passage again to request help.')); return; }
     const existingHelp = action !== 'initial' ? chapter.help?.find(entry => entry.id === passage.helpId) : null;
     if (action !== 'initial' && !existingHelp) return;
     if (followUpEdit && (existingHelp !== followUpEdit.item || !savedFollowUps(existingHelp)[followUpEdit.index]?.followUp)) return;
@@ -185,7 +186,7 @@ export function createReaderRequests({
       const box = $('reader-help');
       const helpRequest = { storyId: story.id, chapterId: chapter.id, versionId: version.id, helpId: existingHelp?.id || '', action, loading: createHelpLoading(action, followUp) };
       state.activeHelpRequest = helpRequest;
-      setReaderGeneration({ storyId: story.id, pathId: story.activePathId, chapterId: chapter.id, versionId: version.id, helpId: existingHelp?.id, phase: 'working', message: action === 'initial' ? 'Explaining selection…' : action === 'detail' ? 'Writing more detail…' : 'Generating examples…' });
+      setReaderGeneration({ storyId: story.id, pathId: story.activePathId, chapterId: chapter.id, versionId: version.id, helpId: existingHelp?.id, phase: 'working', message: action === 'initial' ? t('Explaining selection…') : action === 'detail' ? t('Writing more detail…') : t('Generating examples…') });
       renderSavedHelp(chapter, version);
       const clearLoading = () => {
         if (state.activeHelpRequest === helpRequest) state.activeHelpRequest = null;
@@ -197,17 +198,17 @@ export function createReaderRequests({
         const retainedHistory = followUpEdit ? savedHistory.slice(0, followUpEdit.index) : savedHistory;
         const promptHistory = followUpEdit ? retainedHistory.filter(entry => entry.action !== 'examples') : retainedHistory;
         const previousExplanation = existingHelp ? JSON.stringify({ explanation: existingHelp.text, followUps: promptHistory.map(entry => ({ action: entry.action || 'detail', question: entry.followUp || '', text: entry.text || '', examples: entry.examples })) }) : '';
-        const key = languageKey(story.language), locale = resolveLocale(story.language);
+        const key = languageKey(story.language), locale = resolveLocale(story.language), explaining = explanationLanguage(state), explainingField = explanationField(state);
         const helpInput={ action, language:LANGUAGES[key] || languageName(story.language), languageCode:locale, difficulty:story.difficulty, sourceText:version.story, start:passage.start, end:passage.end, passage:passage.text, ...context, profile:passage.profile, followUp, previousExplanation };
         if (action === 'examples') {
-          const op=await runContentOperation({kind:'examples',language:locale,input:helpInput,instructions:helpInstructions(action, locale),config:{providerId,model,reasoning,light:lightModelChoice(state),retryBroken:state.retryBrokenReplies !== false},target:{storyId:story.id,chapterId:chapter.id,versionId:version.id,helpId:existingHelp.id,start:passage.start,end:passage.end,passage:passage.text}});
+          const op=await runContentOperation({kind:'examples',language:locale,input:helpInput,instructions:helpInstructions(action, locale, explaining),config:{providerId,model,reasoning,light:lightModelChoice(state),retryBroken:state.retryBrokenReplies !== false,...explainingField},target:{storyId:story.id,chapterId:chapter.id,versionId:version.id,helpId:existingHelp.id,start:passage.start,end:passage.end,passage:passage.text}});
           clearLoading(); recordSelectionLookup(passage, 'examples'); showOperationResult(op); return;
         }
-        const result = decodeHelp(await readerAi(kind, helpInput, helpInstructions(action, locale), helpRequest.loading, {
+        const result = decodeHelp(await readerAi(kind, helpInput, helpInstructions(action, locale, explaining), helpRequest.loading, {
           ...explainConfig, onTaskStarted
         }), action);
         clearLoading();
-        const item = { id: crypto.randomUUID?.() || `help-${Date.now()}`, kind, action, passage: passage.text, start: passage.start, end: passage.end, chapterId: passage.chapterId, versionId: passage.versionId, text: result.explanation || '', followUp, profile: passage.profile, createdAt: new Date().toISOString(), providerId: explainConfig.providerId, model: explainConfig.model, promptVersion: PROMPT_VERSION };
+        const item = { id: crypto.randomUUID?.() || `help-${Date.now()}`, kind, action, passage: passage.text, start: passage.start, end: passage.end, chapterId: passage.chapterId, versionId: passage.versionId, text: result.explanation || '', followUp, profile: passage.profile, createdAt: new Date().toISOString(), providerId: explainConfig.providerId, model: explainConfig.model, promptVersion: PROMPT_VERSION, ...explainingField };
         if (action === 'examples') item.examples = result.examples;
         if (action === 'initial') Object.assign(item, resolvedHelpContext(version.story, passage, result));
         if (runtime.readerGeneration) runtime.readerGeneration.helpId = existingHelp?.id || item.id;
@@ -248,8 +249,8 @@ export function createReaderRequests({
         try { await releaseInvalidReaderResponse(); } catch {}
         if (runtime.readerGeneration?.storyId === story.id) {
           setReaderGeneration(cancelled
-            ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: 'Could not finish cancelled request.' } : null)
-            : { ...runtime.readerGeneration, phase: 'error', message: 'Request stopped.' });
+            ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish cancelled request.') } : null)
+            : { ...runtime.readerGeneration, phase: 'error', message: t('Request stopped.') });
         }
         if (state.readerId === story.id && activeChapter().id === chapter.id && activeVersion().id === version.id) {
           renderSavedHelp(chapter, version);
@@ -260,29 +261,29 @@ export function createReaderRequests({
             const input = form.querySelector('input'); if (input) input.value = followUp;
             const button = card.querySelector('.help-actions button'); if (button) { button.hidden = true; button.setAttribute('aria-expanded', 'true'); }
           }
-          if (cancelled) { if (!state.pendingReaderRequestId) toast('Request cancelled'); return; }
+          if (cancelled) { if (!state.pendingReaderRequestId) toast(t('Request cancelled')); return; }
           if (runtime.pipeline?.records.length) { renderCheckpointRecovery(); return; }
           const recovery = document.createElement('section'); recovery.className='recovery-panel help-request-recovery';
           const note = document.createElement('p'); note.setAttribute('role','alert');
           note.textContent = recoverySummary({kind:action === 'initial' ? 'explain' : action,error:error.message,failure:failureInfo(error,action)}); recovery.append(note);
           appendFailureDetails(recovery, failureInfo(error,action));
           const actions=document.createElement('div'); actions.className='recovery-actions';
-          const retry=document.createElement('button'); retry.type='button'; retry.className='secondary-btn'; retry.textContent=state.pendingReaderRequestId ? 'Finish request' : 'Retry';
+          const retry=document.createElement('button'); retry.type='button'; retry.className='secondary-btn'; retry.textContent=state.pendingReaderRequestId ? t('Finish request') : t('Retry');
           const retrySelection=JSON.parse(JSON.stringify(passage));
           retry.addEventListener('click', async () => {
             if (state.readerHelpBusy || state.requestId) return;
             if (state.readerId !== retrySelection.storyId) return;
             retry.disabled=true;
             try {
-              const finishing=retry.textContent === 'Finish request';
+              const finishing=retry.textContent === t('Finish request');
               await releaseInvalidReaderResponse();
               if (finishing) {
                 if (followUpEdit) { recovery.remove(); return; }
-                retry.textContent='Retry'; note.textContent='Previous request finished. Retry to request a new response.'; return;
+                retry.textContent=t('Retry'); note.textContent=t('Previous request finished. Retry to request a new response.'); return;
               }
               recovery.remove();
               await explainSelection(kind,action,followUp,retrySelection);
-            } catch (releaseError) { note.textContent='Could not finish the previous request. Try Finish request again.'; }
+            } catch (releaseError) { note.textContent=t('Could not finish the previous request. Try Finish request again.'); }
             finally { retry.disabled=false; }
           });
           if (!followUpEdit || state.pendingReaderRequestId) { actions.append(retry); recovery.append(actions); }

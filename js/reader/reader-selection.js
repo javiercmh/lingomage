@@ -2,6 +2,7 @@
 // actions Translate, Listen, Define, Explain and Copy. PED-002.
 // The code is the former js/reader-help.js section, moved verbatim, with the selection actions (formerly at the end of
 // that module) moved up beside the toolbar; app.js calls createReaderSelection where the section used to be.
+import { localize, t } from '../core/i18n.js';
 import { getCanonicalSelection } from './reader-text.js';
 import { speakSelection } from './reader-speech.js';
 import { resolveLocale } from '../core/locales.js';
@@ -27,7 +28,9 @@ export function createReaderSelection({
     const toolbar = $('selection-toolbar'); if (!rect || toolbar.hidden) return;
     const gap = 10, margin = 8, vw = window.innerWidth, vh = window.visualViewport?.height || window.innerHeight;
     const topLimit = margin;
-    const { width, height } = toolbar.getBoundingClientRect();
+    // Layout size: the opening animation scales the bounding rectangle.
+    const { width: shownWidth, height: shownHeight } = toolbar.getBoundingClientRect();
+    const width = toolbar.offsetWidth || shownWidth, height = toolbar.offsetHeight || shownHeight;
     const left = Math.max(margin, Math.min(vw - width - margin, rect.left + rect.width / 2 - width / 2));
     // Prefer above the selection; fall back to below, clear of mobile selection handles.
     const above = rect.top - height - gap, handles = matchMedia('(pointer: coarse)').matches ? 26 : 0;
@@ -47,7 +50,7 @@ export function createReaderSelection({
     state.readerSelection = passage; toolbar.hidden = false;
     if (translationSelectionChanged) refreshTranslationAvailability();
     $('selection-speak').disabled = !speech.available;
-    $('selection-speak').title = speech.available ? 'Speak selected text' : 'Speech is available in App².';
+    $('selection-speak').title = speech.available ? t('Speak selected text') : t('Speech is available in App².');
     positionSelectionToolbar(passage.rect);
   }
   let translationAvailability = 'unknown';
@@ -57,10 +60,10 @@ export function createReaderSelection({
   function renderTranslationButton() {
     const button = $('selection-translate');
     button.disabled = translationLaunching || translationAvailability !== 'available';
-    button.title = translationLaunching ? 'Opening device translator' :
-      translationAvailability === 'available' ? 'Open selected text in your device translator' :
-      translationAvailability === 'unavailable' ? 'No device translation handler is available. Requires a supported App² host.' :
-      translationCheckPending ? 'Checking device translation availability' : 'Select text again to check device translation availability.';
+    button.title = translationLaunching ? t('Opening device translator') :
+      translationAvailability === 'available' ? t('Open selected text in your device translator') :
+      translationAvailability === 'unavailable' ? t('No device translation handler is available. Requires a supported App² host.') :
+      translationCheckPending ? t('Checking device translation availability') : t('Select text again to check device translation availability.');
   }
   async function refreshTranslationAvailability() {
     if (document.hidden) return;
@@ -146,7 +149,7 @@ export function createReaderSelection({
       translationLaunching = true; renderTranslationButton();
       let opened = false;
       try { await translation.open({ text: passage.text }); opened = true; }
-      catch (error) { toast(`Could not open translator: ${error.message}`); }
+      catch (error) { toast(localize(`Could not open translator: ${error.message}`)); }
       finally { translationLaunching = false; renderTranslationButton(); }
       if (opened) recordSelectionLookup(passage, 'translate');
     });
@@ -155,7 +158,7 @@ export function createReaderSelection({
     void runSelectionAction($('selection-speak'), async () => {
       const passage = state.readerSelection; if (!passage || !speech.available) return;
       try { await speakSelection(speech, passage.text, passage.languageTag); }
-      catch (error) { toast(`Could not play audio: ${error.message}`); }
+      catch (error) { toast(localize(`Could not play audio: ${error.message}`)); }
     });
   });
   $('selection-define').addEventListener('click', () => {
@@ -180,7 +183,7 @@ export function createReaderSelection({
         state.readerSelection = null;
         $('selection-toolbar').hidden = true;
       }
-      catch { toast('Could not copy the selection.'); }
+      catch { toast(t('Could not copy the selection.')); }
     });
   });
   return {};

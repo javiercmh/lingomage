@@ -1,5 +1,6 @@
 // Reader controls: the ⋮ menu and removal dialog, resizing, chapter and storyline pickers, previous/next and furigana.
 // The code is the former app.js section, moved verbatim; app.js calls createReaderControls where it used to be.
+import { t } from '../core/i18n.js';
 
 export function createReaderControls({
   $, clearExplanationSelection, closeReaderActions, closeReaderPanels, closeWordNote, confirmReaderRemoval,

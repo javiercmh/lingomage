@@ -1,3 +1,4 @@
+import { localize, t } from './core/i18n.js';
 import { lightTasks } from './core/light-model.js';
 import { hasMultipleLocales, languageKey, localeLabel, selectedLocale } from './core/locales.js';
 import { ai, readFile, writeFile, listFiles, selectionMenu } from './bridge.js';
@@ -7,6 +8,7 @@ import { parseContent, validateStory } from './generation/learning-validation.js
 import { NOTE_DENSITIES, DEFAULT_NOTE_DENSITY, scopeGuide } from './generation/prompts.js';
 import { createWorkspaceStorage, optionalStore } from './core/workspace-storage.js';
 import { createAiSession } from './core/ai-session.js';
+import { createDisplayLanguage } from './core/display-language.js';
 import { unsavedWorkReason } from './core/settings-feedback.js';
 import { createStatsView } from './screens/stats-view.js';
 import { createLanguageSettings } from './screens/language-settings.js';
@@ -38,6 +40,8 @@ import { createDefineNote } from './reader/define-note.js';
 // cleanup-only paths (finish request, save response, acknowledge, discard) never open a session.
 const aiSession = createAiSession({ ai });
 const LANGUAGES = {de:'German',ja:'Japanese',ru:'Russian','es-CL':'Spanish'};
+// English names go into prompts; labels are what the learner sees.
+const LANGUAGE_LABELS = Object.fromEntries(Object.entries(LANGUAGES).map(([code, name]) => [code, t(name)]));
 const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-CL' };
 const PROFILE_DEFINITIONS = readJson('data/learning-profiles.json', {});
 const STORY_GUIDES = PROFILE_DEFINITIONS.generationGuides;
@@ -50,8 +54,8 @@ function readingDescription(language, id) { const key = languageKey(language); r
 function fillLevelOptions(select, language, selected) {
   const key = languageKey(language);
   select.textContent = '';
-  const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = 'Choose a reading level'; select.append(placeholder);
-  LEVELS[key].levels.forEach(level => { const option = document.createElement('option'); option.value = level.id; option.textContent = level.label; select.append(option); });
+  const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = t('Choose a reading level'); select.append(placeholder);
+  LEVELS[key].levels.forEach(level => { const option = document.createElement('option'); option.value = level.id; option.textContent = t(level.label); select.append(option); });
   select.value = levelDefinition(key, selected) ? selected : '';
 }
 const LEGACY_SCOPES = { longer: 'chapter' };
@@ -59,7 +63,7 @@ function normalizeScope(value) { return SCOPES[value] ? value : SCOPES[LEGACY_SC
 function setScope(input, value, describe) {
   const scope = normalizeScope(value); input.value = scope;
   document.querySelectorAll(`#${input.id}-group [role="radio"]`).forEach(button => { const on = button.dataset.value === scope; button.setAttribute('aria-checked', String(on)); button.tabIndex = on ? 0 : -1; });
-  if (describe) describe.textContent = SCOPES[scope].description;
+  if (describe) describe.textContent = t(SCOPES[scope].description);
 }
 function setScopeDisabled(input, disabled) { input.disabled = disabled; document.querySelectorAll(`#${input.id}-group [role="radio"]`).forEach(button => { button.disabled = disabled; }); }
 function fillScopeOptions(input, selected = 'scene', describe) {
@@ -67,7 +71,7 @@ function fillScopeOptions(input, selected = 'scene', describe) {
   if (group) {
     group.textContent = '';
     Object.entries(SCOPES).forEach(([value, scope]) => {
-      const button = document.createElement('button'); button.type = 'button'; button.setAttribute('role', 'radio'); button.dataset.value = value; button.className = 'segment'; button.textContent = scope.label;
+      const button = document.createElement('button'); button.type = 'button'; button.setAttribute('role', 'radio'); button.dataset.value = value; button.className = 'segment'; button.textContent = t(scope.label);
       button.addEventListener('click', () => { if (!button.disabled) setScope(input, value, describe); });
       button.addEventListener('keydown', event => {
         const keys = Object.keys(SCOPES), step = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 0;
@@ -90,6 +94,7 @@ const state = {
   stories: [], current: null, readerPositions: {}, checkpointBlocked: false, storageBlocked: false,
   // Settings (saved in data/settings.json; SETTINGS_ADMIT in js/core/settings-controls.js limits what loads)
   languageOrder: Object.keys(LANGUAGES), standardizedLevels: {}, targetLanguages: {}, learnerProfiles: {},
+  appLanguage: 'en', explanationLanguage: 'app',
   languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', reasoning: '', lightModel: '',
   lightReasoning: '', lightTasks: null, splitNotes: true, concurrentRequests: true,
   noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true,
@@ -139,7 +144,7 @@ function trySaveSettings() { try { persistSettings(); return true; } catch { ret
 // Unreadable stores only; settings write failures are reported by settingsFeedback.
 function showStorageErrors() {
   const errors=[...workspaceStorage.entries.values()].filter(entry=>entry.status === 'invalid' && !optionalStore(entry.path));
-  const text=errors.map(entry=>entry.error).join(' '), message=$('storage-recovery-message');
+  const text=errors.map(entry=>localize(entry.error)).join(' '), message=$('storage-recovery-message');
   $('storage-recovery').hidden=!errors.length;
   if (message.textContent !== text) message.textContent=text;
   state.storageBlocked=errors.length > 0;
@@ -152,13 +157,13 @@ function applyStorageBlock() {
 }
 $('storage-retry').addEventListener('click', () => {
   const reason=unsavedWorkReason({state, pipeline: runtime.pipeline, persistence:settingsPersistence});
-  $('storage-retry-note').textContent=reason;
+  $('storage-retry-note').textContent=localize(reason);
   if (!reason) window.location.reload();
 });
 function toast(message) {
   const el = $('toast');
   ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append(el);
-  el.textContent = message; el.hidden = false;
+  el.textContent = localize(message); el.hidden = false;
   clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
 }
 function setView(name) {
@@ -192,12 +197,12 @@ function updateCreateRegionNote() {
   if (!hasMultipleLocales(language)) { note.hidden = true; note.textContent = ''; return; }
   const region = localeLabel(selectedLocale(language, state.languageLocales));
   note.hidden = !region;
-  note.textContent = region ? `Region: ${region} (change in Profile).` : '';
+  note.textContent = region ? t('Region: {region} (change in Profile).', { region }) : '';
 }
 function populateDifficulty(selected = '') {
   const language = $('language').value, select = $('difficulty');
   fillLevelOptions(select, language, selected || state.standardizedLevels[language]);
-  $('difficulty-description').textContent = readingDescription(language, select.value) || 'Select the description closest to what you can comfortably read.';
+  $('difficulty-description').textContent = t(readingDescription(language, select.value) || 'Select the description closest to what you can comfortably read.');
   updateCreateRegionNote();
 }
 function populateTargetPicker(preferred = '') {
@@ -207,7 +212,7 @@ function populateTargetPicker(preferred = '') {
   const selectedLanguages = allLanguages.filter(code => state.targetLanguages[code]);
   const availableLanguages = selectedLanguages.length ? selectedLanguages : allLanguages;
   $('language-setup').hidden = Boolean(selectedLanguages.length) || state.languageSetupDismissed;
-  availableLanguages.forEach(code => { const option = document.createElement('option'); option.value = code; option.textContent = LANGUAGES[code]; select.append(option); });
+  availableLanguages.forEach(code => { const option = document.createElement('option'); option.value = code; option.textContent = LANGUAGE_LABELS[code]; select.append(option); });
   select.value = availableLanguages.includes(previous) ? previous : (select.options[0]?.value || '');
   select.disabled = false;
   populateDifficulty();
@@ -263,7 +268,7 @@ const {
 const {
   renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startStatsRefresh, stopStatsRefresh
 } = createStatsView({
-  $, LANGUAGES, SPEECH_LANGUAGES, signals, state, toast, usage
+  $, LANGUAGES: LANGUAGE_LABELS, SPEECH_LANGUAGES, signals, state, toast, usage
 });
 const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast });
 const {
@@ -275,13 +280,14 @@ const {
 const {
   enabledLanguages, renderTargetLanguageSettings, syncLanguageSettings
 } = createLanguageSettings({
-  $, LANGUAGES, applyStorageBlock, fillLevelOptions, levelDefinition, populateDifficulty, populateTargetPicker,
+  $, LANGUAGES: LANGUAGE_LABELS, applyStorageBlock, fillLevelOptions, levelDefinition, populateDifficulty, populateTargetPicker,
   readingDescription, state, trySaveSettings
 });
 const {
   buildLightModelOptions, buildReasoningOptions, noteParts, SETTINGS_ADMIT, settingsFeedback,
   settingsPersistence
 } = createSettingsControls({
+  syncDisplayLanguage: () => displayLanguage.syncDisplayLanguage(),
   $, enabledLanguages, LANGUAGES, levelDefinition, LEVELS, paintNotificationControls,
   renderPlayerFollow: (...args) => renderPlayerFollow(...args),
   setReaderTextSize: (...args) => setReaderTextSize(...args), state, STORY_GUIDES,
@@ -296,7 +302,7 @@ const {
 const {
   closeStoryMenu, confirmStoryDeletion, libraryChanged, renderLibrary, wireLongPress
 } = createLibraryView({
-  $, LANGUAGES, beginStorySelection, finishDeletedStoryReader: (...args) => finishDeletedStoryReader(...args),
+  $, LANGUAGES: LANGUAGE_LABELS, beginStorySelection, finishDeletedStoryReader: (...args) => finishDeletedStoryReader(...args),
   leaveStorySelection, openReader: (...args) => openReader(...args),
   openShareDialog: (...args) => openShareDialog(...args), pendingDeletionBlocked, removeSelectedStories,
   state, syncStorySelection, toast, toggleStorySelection
@@ -311,7 +317,7 @@ const {
   setReaderViewport, setRestoringPathPosition, showWordNote, storyContextReady, toggleReaderActions,
   updateReader, updateReaderNavigation
 } = createReaderView({
-  $, LANGUAGES, PROFILE_DEFINITIONS, SPEECH_LANGUAGES,
+  $, LANGUAGES: LANGUAGE_LABELS, PROFILE_DEFINITIONS, SPEECH_LANGUAGES,
   activateStoryText: (...args) => activateStoryText(...args),
   clearExplanationSelection: (...args) => clearExplanationSelection(...args), closeStoryMenu,
   confirmStoryDeletion, fillLevelOptions, fillScopeOptions, fitReaderTitle: (...args) => fitReaderTitle(...args),
@@ -376,7 +382,7 @@ const {
   runContentOperation, showPendingRecovery
 } = createCheckpointRecovery({
   $, aiSession, closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
-  isViewingChapter, LANGUAGES, notesProgressMessage, notifyStopped, paintProgress, PROFILE_DEFINITIONS,
+  isViewingChapter, LANGUAGES: LANGUAGE_LABELS, notesProgressMessage, notifyStopped, paintProgress, PROFILE_DEFINITIONS,
   renderChapterRequest, renderReaderGeneration, revealCard, runtime, setReaderGeneration, setScopeDisabled,
   setView, showOperationResult, state, stopBackgroundContext, toast, workspaceStorage
 });
@@ -463,7 +469,11 @@ const {
   $, buildLightModelOptions, buildReasoningOptions, PREFERRED_MODEL, setReadyNotifications, setView, state,
   trySaveSettings
 });
-$('reader-level').addEventListener('change', () => { $('reader-level-description').textContent = readingDescription(readerStory().language, $('reader-level').value); });
+const displayLanguage = createDisplayLanguage({
+  $, state, trySaveSettings, reload: () => window.location.reload(),
+  blockedReason: () => unsavedWorkReason({state, pipeline: runtime.pipeline, persistence: settingsPersistence})
+});
+$('reader-level').addEventListener('change', () => { $('reader-level-description').textContent = t(readingDescription(readerStory().language, $('reader-level').value)); });
 $('reader-share').addEventListener('click', () => {
   const story = readerStory(); if (!story) return;
   closeReaderActions(); openShareDialog(story, {chapterIndex:state.readerChapter, trigger:$('reader-actions-toggle')});
@@ -473,6 +483,7 @@ document.documentElement.style.colorScheme = 'dark';
 state.stories = JSON.parse(JSON.stringify(workspaceStorage.load('data/stories.json').value));
 loadReaderPositions();
 const settings = workspaceStorage.load('data/settings.json').value; state.providerId = settings.providerId || ''; state.model = settings.model || PREFERRED_MODEL; state.reasoning = settings.reasoning || ''; state.lightModel = settings.lightModel || ''; state.lightReasoning = settings.lightReasoning || ''; state.lightTasks = lightTasks(settings); state.splitNotes = settings.splitNotes !== false; state.concurrentRequests = settings.concurrentRequests !== false; state.noteDensity = NOTE_DENSITIES.includes(settings.noteDensity) ? settings.noteDensity : DEFAULT_NOTE_DENSITY; state.retryBrokenReplies = settings.retryBrokenReplies !== false; state.notifyWhenReady = settings.notifyWhenReady === true;
+state.appLanguage = settings.appLanguage || 'en'; state.explanationLanguage = settings.explanationLanguage || 'app';
 state.furigana = settings.readingPreferences?.furigana !== false;
 state.readerFontSize = Math.max(15, Math.min(30, Number(settings.readingPreferences?.fontSize) || 19));
 state.speechRate = SPEECH_RATES.includes(Number(settings.readingPreferences?.speechRate)) ? Number(settings.readingPreferences.speechRate) : 1;
@@ -494,6 +505,7 @@ fillScopeOptions($('reading-scope'), 'scene', $('scope-description'));
 state.learnerProfiles = Object.fromEntries(admitted('learnerProfiles', settings.learnerProfiles).map(([code,value]) => [code,value.slice(0,600)]));
 state.languageExpectations = Object.fromEntries(admitted('languageExpectations', settings.languageExpectations).map(([code,value]) => [code,value.slice(0,600)]));
 state.languageLocales = Object.fromEntries(admitted('languageLocales', settings.languageLocales));
+displayLanguage.syncDisplayLanguage();
 settingsPersistence.remember();
 renderTargetLanguageSettings(); populateTargetPicker();
 // Positions update in memory while scrolling; write them when the reader closes or the page is hidden.

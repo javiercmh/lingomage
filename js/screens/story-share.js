@@ -1,8 +1,9 @@
+import { t } from '../core/i18n.js';
 import { validStories } from '../core/workspace-storage.js';
 // Canonical saved text only; presentation readings never enter shared text.
 export function chapterShareText(story, chapter, version, {notes = false} = {}) {
   const parts = [version.title || story.title || '', version.story || ''];
-  if (notes && version.glossary?.length) parts.push(`Vocabulary\n${version.glossary.map(note => `${note.word} — ${note.meaning}`).join('\n')}`);
+  if (notes && version.glossary?.length) parts.push(`${t('Vocabulary')}\n${version.glossary.map(note => `${note.word} — ${note.meaning}`).join('\n')}`);
   return parts.join('\n\n');
 }
 export function storyShareText(story, model, options = {}) {
@@ -10,7 +11,7 @@ export function storyShareText(story, model, options = {}) {
   const copy = JSON.parse(JSON.stringify(story));
   return [copy.title || '', ...model.pathChapters(copy).map((chapter, index) => {
     const version = model.activeVersion(chapter, copy);
-    return `Chapter ${index + 1}: ${chapterShareText(copy, chapter, version, options)}`;
+    return `${t('Chapter {n}', { n: index + 1 })}: ${chapterShareText(copy, chapter, version, options)}`;
   })].join('\n\n');
 }
 export function slugify(title) {

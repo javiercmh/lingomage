@@ -1,4 +1,5 @@
 // Reader vocabulary-note popover and inline Listen playback.
+import { localize, t } from '../core/i18n.js';
 import { stripRussianStress, withRussianStress } from './reader-text.js';
 import { glossaryForTrigger } from './reader-activation.js';
 import { speech } from '../bridge.js';
@@ -24,9 +25,9 @@ export function createWordNote({
   let inlineSpeechButton = null;
   let inlineSpeechStopPending = false;
   function renderInlineSpeech(button, playing, stopping = false) {
-    const label = stopping ? 'Stop audio' : playing ? 'Stop audio' : button.dataset.listenLabel;
+    const label = stopping ? t('Stop audio') : playing ? t('Stop audio') : button.dataset.listenLabel;
     button.disabled = !speech.available;
-    button.title = speech.available ? label : 'Listening requires App²';
+    button.title = speech.available ? label : t('Listening requires App²');
     button.setAttribute('aria-label', label);
     button.setAttribute('aria-pressed', String(playing));
     button.setAttribute('aria-busy', String(stopping));
@@ -34,7 +35,7 @@ export function createWordNote({
   }
   function createInlineListenButton(text, language, onStart) {
     const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'icon-btn inline-listen';
-    listen.dataset.listenLabel = `Listen to ${text || 'expression'}`;
+    listen.dataset.listenLabel = text ? localize(`Listen to ${text}`) : t('Listen');
     renderInlineSpeech(listen, false);
     listen.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>';
     listen.disabled = !speech.available || !text;
@@ -52,7 +53,7 @@ export function createWordNote({
             renderInlineSpeech(listen, false);
           }
         } catch (error) {
-          if (run === inlineSpeechRun) { toast(`Could not stop audio: ${error.message}`); renderInlineSpeech(listen, true); }
+          if (run === inlineSpeechRun) { toast(localize(`Could not stop audio: ${error.message}`)); renderInlineSpeech(listen, true); }
         } finally {
           inlineSpeechStopPending = false;
         }
@@ -66,7 +67,7 @@ export function createWordNote({
         renderInlineSpeech(previous, false);
         try { await speech.stop(); }
         catch (error) {
-          if (run === inlineSpeechRun) toast(`Could not stop audio: ${error.message}`);
+          if (run === inlineSpeechRun) toast(localize(`Could not stop audio: ${error.message}`));
           return;
         }
         if (run !== inlineSpeechRun) return;
@@ -77,7 +78,7 @@ export function createWordNote({
         const { options } = await prepareSpeechOptions(speech, text, resolveLocale(language) || SPEECH_LANGUAGES[language]);
         if (run !== inlineSpeechRun) return;
         await speech.speak(options);
-      } catch (error) { if (run === inlineSpeechRun) toast(`Could not play audio: ${error.message}`); }
+      } catch (error) { if (run === inlineSpeechRun) toast(localize(`Could not play audio: ${error.message}`)); }
       finally {
         if (run === inlineSpeechRun) { inlineSpeechButton = null; renderInlineSpeech(listen, false); }
       }
@@ -106,20 +107,20 @@ export function createWordNote({
         const positions = key ? forms[key] : sameForm ? note.stress : null;
         if (positions) display = withRussianStress(bare, positions);
       }
-      const word = document.createElement('strong'); word.textContent = display || 'Word note';
-      const meaning = document.createElement('span'); meaning.textContent = note.meaning;
+      const word = document.createElement('strong'); word.textContent = display || t('Word note');
+      const meaning = document.createElement('span'); meaning.textContent = note.meaning; meaning.lang = note.lang || 'en';
       const heading = document.createElement('span'); heading.className = 'word-note-heading';
       const listen = createInlineListenButton(shown, readerStory().language, () => {
         recordNoteLookup([note], lookupInfo, 'listen');
       });
       heading.append(word, listen); item.append(heading);
       if (note.word && !sameForm) {
-        const form = document.createElement('span'); form.className = 'word-note-form'; form.textContent = `Dictionary form: ${canonical}`; item.append(form);
+        const form = document.createElement('span'); form.className = 'word-note-form'; form.textContent = localize(`Dictionary form: ${canonical}`); item.append(form);
       }
       item.append(meaning); popover.append(item);
     }
     if (helpId) {
-      const view = document.createElement('button'); view.type = 'button'; view.className = 'word-note-view'; view.textContent = 'View saved explanation ↓';
+      const view = document.createElement('button'); view.type = 'button'; view.className = 'word-note-view'; view.textContent = t('View saved explanation ↓');
       view.addEventListener('click', () => { closeWordNote(); showExplanationForHelp(helpId); });
       popover.append(view);
     }

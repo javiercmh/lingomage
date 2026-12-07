@@ -1,4 +1,5 @@
 // Nonmodal reader panel interactions with explicit lifecycle and injected DOM.
+import { t } from '../core/i18n.js';
 export function createReaderPanels({state, $, window, document, getComputedStyle, readerPanel, closeWordNote, persistSettings, toast, keepReadingLocation = change => change()}) {
   function closeReaderActions(restoreFocus = false) {
     $('reader-actions-menu').hidden = true; $('reader-actions-toggle').setAttribute('aria-expanded', 'false');

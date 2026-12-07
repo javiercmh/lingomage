@@ -1,5 +1,6 @@
 // Profile → Stats: time totals from data/usage.json and "Most looked up" (PED-005) with its detail sheet.
 // The code is the former app.js section, moved verbatim; app.js calls createStatsView where it used to be.
+import { appLanguage, localize, t, tn } from '../core/i18n.js';
 import { summarize, hasUsage, ACTIVITY_LABELS, formatDuration, RANGES } from '../tracking/usage-stats.js';
 import { speech } from '../bridge.js';
 import { prepareSpeechOptions } from '../reader/reader-speech.js';
@@ -33,7 +34,7 @@ export function createStatsView({
     toggle.type = 'button'; toggle.className = 'stats-language-toggle'; toggle.dataset.key = key; toggle.setAttribute('aria-controls', children.id);
     name.textContent = label; amount.textContent = value; chevron.className = 'stats-chevron'; chevron.setAttribute('aria-hidden', 'true');
     toggle.append(name, amount, chevron);
-    const sync = () => { toggle.setAttribute('aria-expanded', String(!children.hidden)); toggle.setAttribute('aria-label', `${label}${value ? `, ${value}` : ''}. ${children.hidden ? 'Show' : 'Hide'} details`); };
+    const sync = () => { toggle.setAttribute('aria-expanded', String(!children.hidden)); toggle.setAttribute('aria-label', localize(`${label}${value ? `, ${value}` : ''}. ${children.hidden ? 'Show' : 'Hide'} details`)); };
     toggle.addEventListener('click', () => { children.hidden = !children.hidden; if (children.hidden) openPractice.delete(key); else openPractice.add(key); sync(); });
     sync(); item.append(toggle, children);
     return item;
@@ -44,7 +45,7 @@ export function createStatsView({
     const summary = summarize(usage.data, state.statsRange, usage.today(), state.languageOrder);
     // The empty state is for no recorded time at all; any positive total shows as at least "Less than 1 minute".
     const empty = !hasUsage(usage.data);
-    const activity = id => ACTIVITY_LABELS[id] || id;
+    const activity = id => t(ACTIVITY_LABELS[id] || id);
     const model = empty ? { empty } : {
       total: formatDuration(summary.app),
       languages: summary.languages.map(item => ({ id: item.id, label: LANGUAGES[item.id] || item.id, value: formatDuration(item.total), children: item.activities.map(entry => ({ label: activity(entry.id), value: formatDuration(entry.ms) })) })),
@@ -57,16 +58,16 @@ export function createStatsView({
     content.textContent = '';
     const text = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value });
     const card = document.createElement('section'); card.className = 'panel stats-section'; content.append(card);
-    if (empty) card.append(text('h4', 'settings-section-label', 'No time tracked yet'), text('p', 'helper', 'Time appears here after you use LingoMage. Earlier use is not counted.'));
+    if (empty) card.append(text('h4', 'settings-section-label', t('No time tracked yet')), text('p', 'helper', t('Time appears here after you use LingoMage. Earlier use is not counted.')));
     else {
-      card.append(text('h4', 'settings-section-label', 'Time in LingoMage'), text('p', 'stats-total', model.total));
-      if (!model.languages.length) card.append(text('p', 'helper', 'No reading time in this period.'));
+      card.append(text('h4', 'settings-section-label', t('Time in LingoMage')), text('p', 'stats-total', model.total));
+      if (!model.languages.length) card.append(text('p', 'helper', t('No reading time in this period.')));
       else {
         const list = document.createElement('ul'); list.className = 'stats-list';
         model.languages.forEach(row => list.append(disclosureRow(`language-${row.id}`, row.label, row.value, row.children)));
         const activities = document.createElement('ul'); activities.className = 'stats-list stats-activities';
-        activities.append(disclosureRow('activity', 'By activity', '', model.activities));
-        card.append(text('h5', 'stats-subtitle', 'By language'), list, activities);
+        activities.append(disclosureRow('activity', t('By activity'), '', model.activities));
+        card.append(text('h5', 'stats-subtitle', t('By language')), list, activities);
       }
     }
     // A row that is gone for this period hands focus to the selected period so it is never lost to the page.
@@ -78,7 +79,7 @@ export function createStatsView({
     renderStats();
   }
   RANGES.forEach(range => {
-    const button = document.createElement('button'); button.type = 'button'; button.className = 'segment'; button.setAttribute('role', 'radio'); button.dataset.value = range.id; button.textContent = range.label;
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'segment'; button.setAttribute('role', 'radio'); button.dataset.value = range.id; button.textContent = t(range.label);
     button.addEventListener('click', () => setStatsRange(range.id));
     button.addEventListener('keydown', event => {
       const step = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 0;
@@ -89,15 +90,15 @@ export function createStatsView({
   });
   setStatsRange('today');
   function renderUsageStatus(status) {
-    const message = status.blocked ? `${status.loadError} Time is still counted for this session but is not saved until the file loads.`
-      : status.saveError ? 'Time tracking could not be saved. Counted time is kept in memory and saved together once writing works.' : '';
+    const message = status.blocked ? localize(`${status.loadError} Time is still counted for this session but is not saved until the file loads.`)
+      : status.saveError ? t('Time tracking could not be saved. Counted time is kept in memory and saved together once writing works.') : '';
     $('usage-notice').hidden = !message;
     if ($('usage-notice-message').textContent !== message) $('usage-notice-message').textContent = message;
-    $('usage-retry').textContent = status.blocked ? 'Retry loading' : 'Retry save';
+    $('usage-retry').textContent = status.blocked ? t('Retry loading') : t('Retry save');
   }
   $('usage-retry').addEventListener('click', () => {
     const blocked = usage.status.blocked, ok = blocked ? usage.retryLoad() : usage.retrySave();
-    $('usage-retry-note').textContent = ok ? '' : blocked ? 'Still unreadable. Repair data/usage.json, then try again.' : 'Still could not save. Your counted time is kept.';
+    $('usage-retry-note').textContent = ok ? '' : blocked ? t('Still unreadable. Repair data/usage.json, then try again.') : t('Still could not save. Your counted time is kept.');
     if (ok) { statsSignature = ''; renderStats(); $('usage-ranges').querySelector('[tabindex="0"]')?.focus(); }
   });
   renderUsageStatus(usage.status);
@@ -106,15 +107,15 @@ export function createStatsView({
   const lookupOpen = new Map(); // language → open; a single language starts open.
   let confirmingLookupClear = '';
   function renderLookupStatus(status) {
-    const message = status.blocked ? `${status.loadError} New lookups won't be saved until it loads.`
-      : status.saveError ? "Couldn't save your lookups. They're kept until saving works." : '';
+    const message = status.blocked ? localize(`${status.loadError} New lookups won't be saved until it loads.`)
+      : status.saveError ? t("Couldn't save your lookups. They're kept until saving works.") : '';
     $('lookups-notice').hidden = !message;
     if ($('lookups-notice-message').textContent !== message) $('lookups-notice-message').textContent = message;
-    $('lookups-retry').textContent = status.blocked ? 'Retry loading' : 'Retry save';
+    $('lookups-retry').textContent = status.blocked ? t('Retry loading') : t('Retry save');
   }
   $('lookups-retry').addEventListener('click', () => {
     const blocked = signals.status.blocked, ok = blocked ? signals.retryLoad() : signals.retrySave();
-    $('lookups-retry-note').textContent = ok ? '' : blocked ? 'Still unreadable. Repair data/learning-signals.json, then try again.' : "Still couldn't save.";
+    $('lookups-retry-note').textContent = ok ? '' : blocked ? t('Still unreadable. Repair data/learning-signals.json, then try again.') : t("Still couldn't save.");
     if (ok) renderLookups();
   });
   renderLookupStatus(signals.status);
@@ -124,7 +125,7 @@ export function createStatsView({
     const card = document.createElement('section'); card.className = 'panel stats-section lookup-section'; content.append(card);
     const codes = [...new Set([...state.languageOrder, ...Object.keys(signals.data.languages)])].filter(code => signals.ranked(code, 1).length);
     $('lookups-footer').hidden = !codes.length;
-    if (!codes.length) { card.append(text('p', 'helper lookup-empty', 'Words you look up while reading appear here.')); return; }
+    if (!codes.length) { card.append(text('p', 'helper lookup-empty', t('Words you look up while reading appear here.'))); return; }
     const list = document.createElement('ul'); list.className = 'stats-list'; card.append(list);
     for (const code of codes) {
       const ranked = signals.ranked(code, LOOKUP_LIMIT), label = LANGUAGES[code] || code, key = `lookups-${code}`;
@@ -144,9 +145,9 @@ export function createStatsView({
         const words = document.createElement('span'); words.className = 'lookup-text';
         const word = text('span', 'lookup-word', entry.word); word.lang = selectedLocale(code, state.languageLocales) || SPEECH_LANGUAGES[code] || code;
         words.append(word);
-        if (entry.meaning) words.append(text('span', 'lookup-meaning', entry.meaning));
+        if (entry.meaning) { const meaning = text('span', 'lookup-meaning', entry.meaning); meaning.lang = entry.meanings?.find(item => item.text === entry.meaning)?.lang || 'en'; words.append(meaning); }
         const times = text('span', 'lookup-count', `${entry.lookups}×`);
-        times.setAttribute('aria-label', `looked up ${entry.lookups} ${entry.lookups === 1 ? 'time' : 'times'}`); times.setAttribute('role', 'img');
+        times.setAttribute('aria-label', t('looked up {count}', { count: plural(entry.lookups, 'time') })); times.setAttribute('role', 'img');
         open.append(words, times);
         open.addEventListener('click', () => openLookupDetail(code, entry.key, open));
         row.append(open);
@@ -155,15 +156,15 @@ export function createStatsView({
       body.append(entries);
       const clear = document.createElement('div'); clear.className = 'lookup-clear';
       if (confirmingLookupClear === code) {
-        const question = text('p', 'helper', `Clear ${label} lookups? This can't be undone.`);
-        const yes = text('button', 'danger-btn', 'Clear'), no = text('button', 'secondary-btn', 'Cancel');
+        const question = text('p', 'helper', localize(`Clear ${label} lookups? This can't be undone.`));
+        const yes = text('button', 'danger-btn', t('Clear')), no = text('button', 'secondary-btn', t('Cancel'));
         yes.type = no.type = 'button';
-        yes.addEventListener('click', () => { confirmingLookupClear = ''; if (!signals.clearLanguage(code)) toast("Couldn't clear lookups."); renderLookups(); $('my-lookups-title').focus(); });
+        yes.addEventListener('click', () => { confirmingLookupClear = ''; if (!signals.clearLanguage(code)) toast(t("Couldn't clear lookups.")); renderLookups(); $('my-lookups-title').focus(); });
         no.addEventListener('click', () => { confirmingLookupClear = ''; renderLookups(); content.querySelector(`[data-clear="${code}"]`)?.focus(); });
         clear.append(question, yes, no);
       } else {
-        const button = text('button', 'small-btn lookup-clear-btn', 'Clear list'); button.type = 'button'; button.dataset.clear = code;
-        button.setAttribute('aria-label', `Clear ${label} lookups`);
+        const button = text('button', 'small-btn lookup-clear-btn', t('Clear list')); button.type = 'button'; button.dataset.clear = code;
+        button.setAttribute('aria-label', localize(`Clear ${label} lookups`));
         button.disabled = signals.status.blocked;
         button.addEventListener('click', () => { confirmingLookupClear = code; renderLookups(); content.querySelector('.lookup-clear .danger-btn')?.focus(); });
         clear.append(button);
@@ -174,10 +175,10 @@ export function createStatsView({
   }
   // Detail for one row of "Most looked up": every meaning with its own count and sentence, recent context
   // sentences for selections, and when it was looked up. Read-only; opening it or listening records nothing.
-  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const plural = (n, word) => tn(n, `{n} ${word}`, `{n} ${word}s`);
   function lookupDate(key) {
     const [y, m, d] = key.split('-').map(Number), date = new Date(y, m - 1, d);
-    return date.toLocaleDateString(undefined, {day:'numeric', month:'short', ...(y !== new Date().getFullYear() && {year:'numeric'})});
+    return date.toLocaleDateString(appLanguage() === 'en' ? undefined : appLanguage(), {day:'numeric', month:'short', ...(y !== new Date().getFullYear() && {year:'numeric'})});
   }
   let lookupDetail = null; // {code, word, opener}
   function openLookupDetail(code, key, opener) {
@@ -187,32 +188,32 @@ export function createStatsView({
     const text = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value });
     lookupDetail = {code, word:entry.word, opener};
     $('lookup-detail-word').textContent = entry.word; $('lookup-detail-word').lang = lang;
-    const summary = [`Looked up ${plural(entry.lookups, 'time')}${entry.days.length > 1 ? ` on ${plural(entry.days.length, 'day')}` : ''}`];
-    if (entry.last) summary.push(`last ${lookupDate(entry.last)}`);
-    if (entry.seenSinceLookup) summary.push(`seen ${plural(entry.seenSinceLookup, 'time')} since`);
+    const summary = [entry.days.length > 1 ? t('Looked up {count} on {days}', { count: plural(entry.lookups, 'time'), days: plural(entry.days.length, 'day') }) : t('Looked up {count}', { count: plural(entry.lookups, 'time') })];
+    if (entry.last) summary.push(t('last {date}', { date: lookupDate(entry.last) }));
+    if (entry.seenSinceLookup) summary.push(t('seen {count} since', { count: plural(entry.seenSinceLookup, 'time') }));
     $('lookup-detail-summary').textContent = summary.join(' · ');
     body.textContent = '';
     const meanings = entry.meanings || (entry.meaning ? [{text:entry.meaning, count:entry.lookups}] : []);
     const sentence = value => { const p = text('p', 'lookup-detail-sentence', value); p.lang = lang; return p; };
     if (meanings.length) {
-      body.append(text('h3', 'lookup-detail-heading', meanings.length === 1 ? 'Meaning' : 'Meanings'));
+      body.append(text('h3', 'lookup-detail-heading', meanings.length === 1 ? t('Meaning') : t('Meanings')));
       const list = document.createElement('ul'); list.className = 'lookup-detail-list';
       for (const meaning of meanings) {
-        const li = document.createElement('li'), head = text('p', 'lookup-detail-meaning', meaning.text);
-        if (meanings.length > 1) { const n = text('span', 'lookup-count', `${meaning.count}×`); n.setAttribute('role', 'img'); n.setAttribute('aria-label', `looked up ${plural(meaning.count, 'time')}`); head.append(' ', n); }
+        const li = document.createElement('li'), head = text('p', 'lookup-detail-meaning', meaning.text); head.lang = meaning.lang || 'en';
+        if (meanings.length > 1) { const n = text('span', 'lookup-count', `${meaning.count}×`); n.setAttribute('role', 'img'); n.setAttribute('aria-label', t('looked up {count}', { count: plural(meaning.count, 'time') })); head.append(' ', n); }
         li.append(head);
         if (meaning.sentence) li.append(sentence(meaning.sentence));
         list.append(li);
       }
       body.append(list);
     } else if (entry.contexts?.length) {
-      body.append(text('h3', 'lookup-detail-heading', 'Where you saw it'));
+      body.append(text('h3', 'lookup-detail-heading', t('Where you saw it')));
       const list = document.createElement('ul'); list.className = 'lookup-detail-list';
       for (const context of entry.contexts) { const li = document.createElement('li'); li.append(sentence(context.sentence)); list.append(li); }
       body.append(list);
     }
     $('lookup-detail-listen').disabled = !speech.available;
-    $('lookup-detail-listen').title = speech.available ? 'Listen' : 'Listening requires App²';
+    $('lookup-detail-listen').title = speech.available ? t('Listen') : t('Listening requires App²');
     $('lookup-detail-dialog').showModal(); $('lookup-detail-close').focus();
   }
   $('lookup-detail-close').addEventListener('click', () => $('lookup-detail-dialog').close());
@@ -222,7 +223,7 @@ export function createStatsView({
     const {code, word} = lookupDetail;
     const detail = lookupDetail; detail.speaking = true;
     try { const { options } = await prepareSpeechOptions(speech, word, selectedLocale(code, state.languageLocales) || SPEECH_LANGUAGES[code]); if (lookupDetail === detail) await speech.speak(options); }
-    catch (error) { if (lookupDetail === detail) toast(`Could not play audio: ${error.message}`); }
+    catch (error) { if (lookupDetail === detail) toast(localize(`Could not play audio: ${error.message}`)); }
     finally { detail.speaking = false; }
   });
   $('lookup-detail-dialog').addEventListener('close', () => {

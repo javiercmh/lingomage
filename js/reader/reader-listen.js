@@ -1,5 +1,6 @@
 // Reader: fitting the chapter title beside Listen, and whole-chapter listening (start, stop, ownership).
 // The code is the former js/reader-help.js section, moved verbatim; app.js calls createReaderListen where it used to be.
+import { localize, t } from '../core/i18n.js';
 import { chapterSpeechText, speakChapter } from './reader-speech.js';
 import { languageKey, resolveLocale } from '../core/locales.js';
 import { speech } from '../bridge.js';
@@ -30,9 +31,9 @@ export function createReaderListen({
     const button = $('reader-listen');
     const playing = Boolean(readerSpeechKey && readerSpeechKey === state.speechVersionKey);
     const stopping = Boolean(readerSpeechStop);
-    const label = stopping ? 'Stopping chapter audio…' : playing ? 'Stop reading this chapter' : 'Listen to this chapter';
+    const label = stopping ? t('Stopping chapter audio…') : playing ? t('Stop reading this chapter') : t('Listen to this chapter');
     button.disabled = !speech.available || stopping;
-    button.title = speech.available ? label : 'Listening requires App²';
+    button.title = speech.available ? label : t('Listening requires App²');
     button.setAttribute('aria-label', label);
     button.setAttribute('aria-busy', String(stopping));
     button.setAttribute('data-playing', String(playing));
@@ -52,7 +53,7 @@ export function createReaderListen({
       state.player?.release();
     }).catch(error => {
       // An explicit failed stop stays retryable while its utterance is still active.
-      if (reportError && readerSpeechKey === key && key === state.speechVersionKey && $('reader-dialog').open) toast(`Could not stop audio: ${error.message}`);
+      if (reportError && readerSpeechKey === key && key === state.speechVersionKey && $('reader-dialog').open) toast(localize(`Could not stop audio: ${error.message}`));
     }).finally(() => { readerSpeechStop = null; renderReaderListen(); });
     renderReaderListen();
     return readerSpeechStop;
@@ -71,7 +72,7 @@ export function createReaderListen({
       if (state.playerEnabled) await runReaderPlayer(story, version, isCurrent);
       else await speakChapter(trackedSpeech, text, resolveLocale(story.language) || SPEECH_LANGUAGES[story.language], isCurrent);
     }
-    catch (error) { if (isCurrent()) toast(`Could not play audio: ${error.message}`); }
+    catch (error) { if (isCurrent()) toast(localize(`Could not play audio: ${error.message}`)); }
     finally {
       // Ownership outlives cancellation, but an old completion cannot reset a new run.
       if (run === readerSpeechOwner) { readerSpeechKey = ''; renderReaderListen(); }

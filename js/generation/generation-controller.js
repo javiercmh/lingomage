@@ -8,7 +8,7 @@ export function createGenerationController({state, normalizeChapters, ensureStor
   // What each step took (js/generation/generation-timing.js); absent when nothing was measured, as in older records.
   const timingField = op => { const timing = summarizeTimings(op); return timing ? {timing} : {}; };
   function operationProvenance(op) {
-  return {operationId:op.id, promptVersion:op.promptVersion, safeguardVersion:op.safeguardVersion, difficulty:op.input.difficulty,framework:op.input.framework,scope:op.input.scope,languagePlan:op.plan,profileVersion:op.profileVersion,learnerContext:op.input.learnerProfile || {readingStartingPoint:op.input.readingStartingPoint,readingSelfReport:op.input.readingSelfReport,languageExpectations:op.input.languageExpectations}, providerId:op.config.providerId, model:op.config.model, ...(op.config.noteDensity ? {noteDensity:op.config.noteDensity} : {}), ...(String(op.config.light?.model || '').trim() ? {lightModel:op.config.light.model} : {}), createdAt:op.createdAt, ...timingField(op)};
+  return {operationId:op.id, promptVersion:op.promptVersion, safeguardVersion:op.safeguardVersion, difficulty:op.input.difficulty,framework:op.input.framework,scope:op.input.scope,languagePlan:op.plan,profileVersion:op.profileVersion,learnerContext:op.input.learnerProfile || {readingStartingPoint:op.input.readingStartingPoint,readingSelfReport:op.input.readingSelfReport,languageExpectations:op.input.languageExpectations}, providerId:op.config.providerId, model:op.config.model, ...(op.config.noteDensity ? {noteDensity:op.config.noteDensity} : {}), ...(op.config.explanationLanguage ? {explanationLanguage:op.config.explanationLanguage} : {}), ...(String(op.config.light?.model || '').trim() ? {lightModel:op.config.light.model} : {}), createdAt:op.createdAt, ...timingField(op)};
 }
 // Reading while notes are written: a version shown early carries notesPending until its final apply. A later call
 // for the same operation updates that version's notes (and readings) instead of creating another one.
@@ -65,7 +65,7 @@ function applyContentOperation(op, partial = null) {
     if (version.story !== op.prose.story || version.title !== op.prose.title) throw new Error('The chapter text changed. Discard this operation.');
     const learnerNotes=(version.glossary || []).filter(note=>note.addedBy === 'learner');
     version.glossary=[...result.glossary,...learnerNotes];
-    version.notesRebuild={operationId:op.id,promptVersion:op.promptVersion,safeguardVersion:op.safeguardVersion,noteDensity:op.config.noteDensity || 'standard',providerId:op.config.providerId,model:stageModel(op,'notes').model,createdAt:op.createdAt,savedAt:new Date().toISOString(),...timingField(op)};
+    version.notesRebuild={operationId:op.id,promptVersion:op.promptVersion,safeguardVersion:op.safeguardVersion,noteDensity:op.config.noteDensity || 'standard',...(op.config.explanationLanguage ? {explanationLanguage:op.config.explanationLanguage} : {}),providerId:op.config.providerId,model:stageModel(op,'notes').model,createdAt:op.createdAt,savedAt:new Date().toISOString(),...timingField(op)};
   } else if (op.kind === 'examples') {
     const chapter=candidate.chapters.find(c=>c.id === op.target.chapterId), version=chapter?.versions.find(v=>v.id === op.target.versionId);
     const help=chapter?.help?.find(h=>h.id === op.target.helpId);

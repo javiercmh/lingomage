@@ -2,12 +2,13 @@
 // the same notice is rendered in the page and inside the reader, and only the visible one is a live alert.
 // A notice is rebuilt only when its content changes, so repeated failures neither move keyboard focus
 // nor re-announce the same alert.
+import { localize, t } from './i18n.js';
 
 // Why a reload would lose the learner's work; an empty string when it is safe.
 export function unsavedWorkReason({state, pipeline, persistence}) {
-  if (persistence?.pending) return 'A preference change has not been saved yet. Use Retry save first.';
-  if (pipeline?.busy || state.requestId || state.readerEditBusy || state.readerHelpBusy) return 'An AI request is running. Cancel it or wait for it to finish before reloading.';
-  if (state.pendingReaderResult || state.pendingGeneration || state.pendingStoryRequestId || state.pendingReaderRequestId) return 'A completed response has not been saved. Save or release it before reloading.';
+  if (persistence?.pending) return t('A preference change has not been saved yet. Use Retry save first.');
+  if (pipeline?.busy || state.requestId || state.readerEditBusy || state.readerHelpBusy) return t('An AI request is running. Cancel it or wait for it to finish before reloading.');
+  if (state.pendingReaderResult || state.pendingGeneration || state.pendingStoryRequestId || state.pendingReaderRequestId) return t('A completed response has not been saved. Save or release it before reloading.');
   return '';
 }
 
@@ -26,9 +27,9 @@ export function createSettingsFeedback({$, document, persistence, readerOpen = (
   const Observer = document.defaultView?.ResizeObserver;
   if (panel && Observer) new Observer(reserveReaderSpace).observe(readerNotice);
   function messageFor(info, inReader) {
-    if (info.code === 'write_failed') return `${info.message} Your previous settings are still in effect.`;
-    if (info.code === 'store_invalid') return `${info.message}${inReader ? ' Close the reader, then use Retry loading.' : ''}`;
-    return info.message;
+    if (info.code === 'write_failed') return localize(`${info.message} Your previous settings are still in effect.`);
+    if (info.code === 'store_invalid') return localize(`${info.message}${inReader ? ' Close the reader, then use Retry loading.' : ''}`);
+    return localize(info.message);
   }
   function render() {
     for (const [id, inReader] of places) {
@@ -38,17 +39,17 @@ export function createSettingsFeedback({$, document, persistence, readerOpen = (
       box.dataset.key = key; box.textContent = ''; box.hidden = !visible;
       if (live) box.setAttribute('role', 'alert'); else box.removeAttribute('role');
       if (!visible) { if (inReader) reserveReaderSpace(); continue; }
-      const heading = document.createElement('strong'); heading.textContent = 'Preference not saved';
+      const heading = document.createElement('strong'); heading.textContent = t('Preference not saved');
       const message = document.createElement('p'); message.className = 'form-error'; message.textContent = messageFor(current, inReader);
       box.append(heading, message);
       if (!current.retryable) { if (inReader) reserveReaderSpace(); continue; }
       const status = document.createElement('p'); status.className = 'helper'; status.setAttribute('role', 'status');
-      const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'secondary-btn'; retry.textContent = 'Retry save';
-      retry.setAttribute('aria-label', 'Retry saving the preference change');
+      const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'secondary-btn'; retry.textContent = t('Retry save');
+      retry.setAttribute('aria-label', t('Retry saving the preference change'));
       retry.addEventListener('click', () => {
         const held = document.activeElement === retry;
         if (persistence.retry()) { if (held && origin?.isConnected !== false) origin?.focus?.(); return; }
-        status.textContent = 'Still could not save. Your previous settings are unchanged.';
+        status.textContent = t('Still could not save. Your previous settings are unchanged.');
       });
       const actions = document.createElement('div'); actions.className = 'recovery-actions'; actions.append(retry);
       box.append(actions, status);

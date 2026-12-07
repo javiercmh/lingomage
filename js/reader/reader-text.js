@@ -1,5 +1,6 @@
 // Align model-provided readings with app-extracted kanji runs. Never guess an
 // ambiguous pronunciation; display fallback preserves legacy annotation data.
+import { localize, t } from '../core/i18n.js';
 export function japaneseSegments(canonical, segments, strict = false) {
   const fail = () => { throw new Error('Japanese readings could not be aligned. Generate again to explicitly retry.'); };
   const valid = Array.isArray(segments) && segments.every(p => p && typeof p.text === 'string' && (p.reading == null || typeof p.reading === 'string')) && segments.map(p => p.text).join('') === canonical;
@@ -234,7 +235,7 @@ export function annotatedText(container, canonical, segments, { glossary = [], l
     if (!controls.has(match)) {
       controls.set(match, trigger);
       trigger.setAttribute('role', 'button'); trigger.tabIndex = 0;
-      trigger.setAttribute('aria-label', `Word note for ${canonical.slice(match.start, match.end)}`);
+      trigger.setAttribute('aria-label', localize(`Word note for ${canonical.slice(match.start, match.end)}`));
       trigger.setAttribute('aria-haspopup', 'dialog');
       trigger.addEventListener('keydown', event => {
         if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -343,7 +344,7 @@ export function applyExplainedMarks(container, ranges) {
       const mark = document.createElement('mark'); mark.className = 'explained-expression'; mark.dataset.helpId = segment.id; mark.textContent = text;
       if (!seen.has(segment.id)) {
         seen.add(segment.id);
-        mark.setAttribute('role', 'button'); mark.tabIndex = 0; mark.setAttribute('aria-label', `Show explanation for ${segment.label}`);
+        mark.setAttribute('role', 'button'); mark.tabIndex = 0; mark.setAttribute('aria-label', localize(`Show explanation for ${segment.label}`));
       }
       fragment.append(mark);
     }

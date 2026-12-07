@@ -1,12 +1,13 @@
 // Library selection mode: selecting several stories and deleting them.
 // The code is the former app.js section, moved verbatim; app.js calls createLibrarySelection where it used to be.
+import { localize } from '../core/i18n.js';
 
 export function createLibrarySelection({
   $, closeStoryMenu, pendingDeletionBlocked, persistStories, renderLibrary, state, toast
 }) {
   function syncStorySelection() {
     $('story-selection-toolbar').hidden = !state.storySelectionMode;
-    $('story-selection-count').textContent = `${state.selectedStoryIds.size} selected`;
+    $('story-selection-count').textContent = localize(`${state.selectedStoryIds.size} selected`);
     $('delete-selected-stories').disabled = !state.selectedStoryIds.size || pendingDeletionBlocked();
     $('library-list').querySelectorAll('.story-card').forEach(card => {
       const selected = state.selectedStoryIds.has(card.dataset.storyId);
@@ -41,7 +42,7 @@ export function createLibrarySelection({
   function removeSelectedStories(ids) {
     if (!ids.size || pendingDeletionBlocked()) return false;
     const previous=state.stories; state.stories=previous.filter(story=>!ids.has(story.id));
-    try { persistStories(); leaveStorySelection(); renderLibrary(); toast(`${ids.size} ${ids.size===1?'story':'stories'} deleted`); return true; }
+    try { persistStories(); leaveStorySelection(); renderLibrary(); toast(localize(`${ids.size} ${ids.size===1?'story':'stories'} deleted`)); return true; }
     catch(error) { state.stories=previous; toast(error.message); return false; }
   }
   return {

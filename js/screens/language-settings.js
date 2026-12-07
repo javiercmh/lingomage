@@ -1,5 +1,6 @@
 // Profile → Learning languages: the reorderable language rows with level, regional variety and preferences.
 // The code is the former app.js section, moved verbatim; app.js calls createLanguageSettings where it used to be.
+import { localize, t } from '../core/i18n.js';
 import { baseLanguage, defaultLocaleFor, hasMultipleLocales, localeLabel, localesFor, selectedLocale } from '../core/locales.js';
 
 export function createLanguageSettings({
@@ -17,7 +18,7 @@ export function createLanguageSettings({
   function enabledLanguages() { return state.languageOrder.filter(code => state.targetLanguages[code]); }
   function setLanguageOrder(enabledOrder) { state.languageOrder = [...enabledOrder, ...state.languageOrder.filter(code => !enabledOrder.includes(code))]; }
   function levelSummary(code) {
-    const level = levelDefinition(code, state.standardizedLevels[code])?.label || 'Choose a reading level';
+    const level = t(levelDefinition(code, state.standardizedLevels[code])?.label || 'Choose a reading level');
     if (!hasMultipleLocales(code)) return level;
     const region = localeLabel(selectedLocale(code, state.languageLocales));
     return region ? `${level} · ${region}` : level;
@@ -61,7 +62,7 @@ export function createLanguageSettings({
     order.splice(newIndex, 0, order.splice(from, 1)[0]);
     setLanguageOrder(order); if (!savePreferences()) return;
     renderTargetLanguageSettings(open); populateTargetPicker();
-    $('language-order-status').textContent = `${LANGUAGES[code]} moved to position ${newIndex + 1} of ${order.length}.`;
+    $('language-order-status').textContent = localize(`${LANGUAGES[code]} moved to position ${newIndex + 1} of ${order.length}.`);
     document.querySelector(`.language-grip[data-code="${code}"]`)?.focus();
   }
   function startLanguageDrag(event, code, container) {
@@ -111,7 +112,7 @@ export function createLanguageSettings({
       const settings = document.createElement('div'); settings.className = 'target-language-settings'; settings.hidden = !expanded.has(code); settings.id = `language-settings-${code}`;
       if (enabled.length > 1) {
         const grip = document.createElement('button'); grip.type = 'button'; grip.className = 'language-grip'; grip.dataset.code = code;
-        grip.setAttribute('aria-label', `Reorder ${LANGUAGES[code]}. Drag, or use the up and down arrow keys.`);
+        grip.setAttribute('aria-label', localize(`Reorder ${LANGUAGES[code]}. Drag, or use the up and down arrow keys.`));
         grip.append(languageIcon('language-grip-icon', '0 0 18 18', GRIP_SHAPES));
         grip.addEventListener('pointerdown', event => startLanguageDrag(event, code, container));
         grip.addEventListener('keydown', event => {
@@ -127,15 +128,15 @@ export function createLanguageSettings({
       text.append(name, summary);
       const chevron = document.createElement('span'); chevron.className = 'stats-chevron'; chevron.setAttribute('aria-hidden', 'true');
       toggle.append(text, chevron);
-      const updateToggle = () => { toggle.setAttribute('aria-expanded', String(!settings.hidden)); toggle.setAttribute('aria-label', `${LANGUAGES[code]}, ${summary.textContent}. ${settings.hidden ? 'Show' : 'Hide'} settings`); row.classList.toggle('open', !settings.hidden); };
+      const updateToggle = () => { toggle.setAttribute('aria-expanded', String(!settings.hidden)); toggle.setAttribute('aria-label', localize(`${LANGUAGES[code]}, ${summary.textContent}. ${settings.hidden ? 'Show' : 'Hide'} settings`)); row.classList.toggle('open', !settings.hidden); };
       toggle.addEventListener('click', () => { settings.hidden = !settings.hidden; updateToggle(); });
       updateToggle();
       header.append(toggle);
-      const level = document.createElement('select'); level.className = 'field target-level'; level.setAttribute('aria-label', `${LANGUAGES[code]} reading level`);
-      const levelLabel = document.createElement('label'); levelLabel.className = 'field-label'; level.id = `starting-point-${code}`; levelLabel.htmlFor = level.id; levelLabel.textContent = 'Reading level';
+      const level = document.createElement('select'); level.className = 'field target-level'; level.setAttribute('aria-label', localize(`${LANGUAGES[code]} reading level`));
+      const levelLabel = document.createElement('label'); levelLabel.className = 'field-label'; level.id = `starting-point-${code}`; levelLabel.htmlFor = level.id; levelLabel.textContent = t('Reading level');
       fillLevelOptions(level, code, state.standardizedLevels[code]);
       const description = document.createElement('p'); description.className = 'helper target-description'; description.id = `journey-${code}`; level.setAttribute('aria-describedby', description.id);
-      const updateDescription = () => { description.textContent = readingDescription(code, level.value) || 'Choose the description closest to what you can comfortably read. You can change it anytime.'; };
+      const updateDescription = () => { description.textContent = t(readingDescription(code, level.value)) || t('Choose the description closest to what you can comfortably read. You can change it anytime.'); };
       updateDescription();
       level.addEventListener('change', () => {
         if (level.value) state.standardizedLevels[code] = level.value; else delete state.standardizedLevels[code];
@@ -147,11 +148,11 @@ export function createLanguageSettings({
       const multiLocale = hasMultipleLocales(code);
       const localeNodes = [];
       if (multiLocale) {
-        const localeLabelEl = document.createElement('label'); localeLabelEl.className = 'field-label locale-label'; localeLabelEl.htmlFor = `locale-${code}`; localeLabelEl.textContent = 'Region';
-        const localeSelect = document.createElement('select'); localeSelect.id = `locale-${code}`; localeSelect.className = 'field target-level target-locale'; localeSelect.setAttribute('aria-label', `${LANGUAGES[code]} region`);
-        const localeHint = document.createElement('p'); localeHint.className = 'helper'; localeHint.id = `locale-hint-${code}`; localeHint.textContent = 'Regional words, spelling, forms of address and voice.';
+        const localeLabelEl = document.createElement('label'); localeLabelEl.className = 'field-label locale-label'; localeLabelEl.htmlFor = `locale-${code}`; localeLabelEl.textContent = t('Region');
+        const localeSelect = document.createElement('select'); localeSelect.id = `locale-${code}`; localeSelect.className = 'field target-level target-locale'; localeSelect.setAttribute('aria-label', localize(`${LANGUAGES[code]} region`));
+        const localeHint = document.createElement('p'); localeHint.className = 'helper'; localeHint.id = `locale-hint-${code}`; localeHint.textContent = t('Regional words, spelling, forms of address and voice.');
         localeSelect.setAttribute('aria-describedby', localeHint.id);
-        localesFor(code).forEach(item => { const option = document.createElement('option'); option.value = item.code; option.textContent = item.label; localeSelect.append(option); });
+        localesFor(code).forEach(item => { const option = document.createElement('option'); option.value = item.code; option.textContent = t(item.label); localeSelect.append(option); });
         localeSelect.value = selectedLocale(code, state.languageLocales);
         localeSelect.addEventListener('change', () => {
           const base = baseLanguage(code);
@@ -164,13 +165,13 @@ export function createLanguageSettings({
         });
         localeNodes.push(localeLabelEl, localeSelect, localeHint);
       }
-      const expectationsLabel = document.createElement('label'); expectationsLabel.className = 'field-label knowledge-label'; expectationsLabel.htmlFor = `expectations-${code}`; expectationsLabel.textContent = 'Language preferences (optional)';
+      const expectationsLabel = document.createElement('label'); expectationsLabel.className = 'field-label knowledge-label'; expectationsLabel.htmlFor = `expectations-${code}`; expectationsLabel.textContent = t('Language preferences (optional)');
       const expectations = document.createElement('textarea'); expectations.id = `expectations-${code}`; expectations.className = 'field knowledge-field'; expectations.maxLength = 600; expectations.value = state.languageExpectations[code] || '';
-      expectations.placeholder = multiLocale ? 'E.g. Casual tone, dialogue-heavy.' : 'E.g. Regional variety, tone, or spelling.';
+      expectations.placeholder = multiLocale ? t('E.g. Casual tone, dialogue-heavy.') : t('E.g. Regional variety, tone, or spelling.');
       expectations.addEventListener('input', () => { state.languageExpectations[code] = expectations.value.trim(); });
       expectations.addEventListener('change', savePreferences);
-      const expectationsHint = document.createElement('p'); expectationsHint.className = 'helper'; expectationsHint.textContent = multiLocale ? 'Tone, style, or extra preferences. Takes priority over region.' : 'Regional variety, tone, or spelling.';
-      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'language-remove'; remove.textContent = 'Stop learning'; remove.setAttribute('aria-label', `Stop learning ${LANGUAGES[code]}`);
+      const expectationsHint = document.createElement('p'); expectationsHint.className = 'helper'; expectationsHint.textContent = multiLocale ? t('Tone, style, or extra preferences. Takes priority over region.') : t('Regional variety, tone, or spelling.');
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'language-remove'; remove.textContent = t('Stop learning'); remove.setAttribute('aria-label', localize(`Stop learning ${LANGUAGES[code]}`));
       remove.addEventListener('click', () => {
         delete state.targetLanguages[code]; setLanguageOrder(enabledLanguages());
         if (!savePreferences()) return;
@@ -182,8 +183,8 @@ export function createLanguageSettings({
     available.forEach(code => {
       const add = document.createElement('button'); add.type = 'button'; add.className = 'language-add'; add.dataset.code = code;
       const label = document.createElement('span'); label.textContent = LANGUAGES[code];
-      const action = document.createElement('span'); action.className = 'language-add-action'; action.textContent = '+ Add';
-      add.setAttribute('aria-label', `Add ${LANGUAGES[code]}`);
+      const action = document.createElement('span'); action.className = 'language-add-action'; action.textContent = t('+ Add');
+      add.setAttribute('aria-label', localize(`Add ${LANGUAGES[code]}`));
       add.append(label, action);
       add.addEventListener('click', () => {
         state.targetLanguages[code] = state.targetLanguages[code] || 'enabled'; setLanguageOrder([...enabledLanguages().filter(item => item !== code), code]);

@@ -1,5 +1,6 @@
 // Reader: story-text activation (vocabulary notes, explained passages), saved help cards with follow-ups and examples,
 // explanation selection mode, help locating in the text, and the loading and chapter status cards. PED-002.
+import { localize, t } from '../core/i18n.js';
 import { applyExplainedMarks } from './reader-text.js';
 import { resolveLocale } from '../core/locales.js';
 import { createReaderActivation, glossaryForTrigger, normalizeReaderControls } from './reader-activation.js';
@@ -29,8 +30,8 @@ export function createHelpCards({
     const dialog = $('replace-help-dialog');
     const quotes = items.map(entry => `“${entry.passage.length > 40 ? `${entry.passage.slice(0, 40)}…` : entry.passage}”`).join(', ');
     $('replace-help-message').textContent = items.length === 1
-      ? `This selection overlaps the saved explanation for ${quotes}. The new explanation will replace it, along with its follow-ups and examples.`
-      : `This selection overlaps ${items.length} saved explanations (${quotes}). The new explanation will replace them, along with their follow-ups and examples.`;
+      ? localize(`This selection overlaps the saved explanation for ${quotes}. The new explanation will replace it, along with its follow-ups and examples.`)
+      : localize(`This selection overlaps ${items.length} saved explanations (${quotes}). The new explanation will replace them, along with their follow-ups and examples.`);
     return new Promise(resolve => {
       let answer = false;
       const done = value => { answer = value; dialog.close(); };
@@ -43,15 +44,15 @@ export function createHelpCards({
       dialog.showModal(); $('replace-help-cancel').focus();
     });
   }
-  function renderHelpExamples(card, examples, language = 'en') {
+  function renderHelpExamples(card, examples, language = 'en', explaining = 'en') {
     const section = document.createElement('section'); section.className = 'help-examples help-text-selectable';
-    const title = document.createElement('h3'); title.textContent = 'Examples';
+    const title = document.createElement('h3'); title.textContent = t('Examples');
     const list = document.createElement('ol');
     for (const example of examples) {
       const row = document.createElement('li');
       const sentence = document.createElement('p'); sentence.className = 'help-example-sentence story-text help-text-selectable'; sentence.lang = resolveLocale(language) || SPEECH_LANGUAGES[language] || 'en';
       renderHighlightedText(sentence, example.sentence, example.segments, example.highlightStart, example.highlightEnd, 0, example.sentence.length, { hideFurigana: !state.furigana });
-      const translation = document.createElement('p'); translation.className = 'help-context-translation help-text-selectable'; translation.textContent = example.translation;
+      const translation = document.createElement('p'); translation.className = 'help-context-translation help-text-selectable'; translation.textContent = example.translation; translation.lang = explaining;
       const line = document.createElement('div'); line.className = 'help-example-line';
       line.append(sentence, createInlineListenButton(example.sentence, language));
       row.append(line, translation); list.append(row);
@@ -73,8 +74,8 @@ export function createHelpCards({
       const total = box.querySelectorAll('.help-card').length;
       all.checked = total > 0 && state.selectedExplanationIds.size === total;
       all.indeterminate = state.selectedExplanationIds.size > 0 && !all.checked;
-      all.setAttribute('aria-label', all.checked ? 'Clear selection and exit selection mode' : 'Select all explanations');
-      toolbar.querySelector('.selection-count').textContent = `${state.selectedExplanationIds.size} selected`;
+      all.setAttribute('aria-label', all.checked ? t('Clear selection and exit selection mode') : t('Select all explanations'));
+      toolbar.querySelector('.selection-count').textContent = localize(`${state.selectedExplanationIds.size} selected`);
       toolbar.querySelector('.delete-selected-explanations').disabled = !state.selectedExplanationIds.size || pendingDeletionBlocked();
     }
     box.querySelectorAll('.help-card').forEach(card => {
@@ -112,15 +113,15 @@ export function createHelpCards({
   function removeSelectedExplanations(story,chapter,version,ids) {
     if (!ids.size || pendingDeletionBlocked()) return false;
     const before=chapter.help || []; chapter.help=before.filter(item=>!(item.versionId===version.id&&ids.has(item.id)));
-    try { persistReaderStory(story); clearExplanationSelection(); renderSavedHelp(chapter,version); toast(`${ids.size} ${ids.size===1?'explanation':'explanations'} deleted`); return true; }
+    try { persistReaderStory(story); clearExplanationSelection(); renderSavedHelp(chapter,version); toast(localize(`${ids.size} ${ids.size===1?'explanation':'explanations'} deleted`)); return true; }
     catch(error) { chapter.help=before; renderSavedHelp(chapter,version); toast(error.message); return false; }
   }
   function createHelpLoading(action, followUp, copyOverride = null) {
     const panel = document.createElement('div'); panel.className = 'help-loading'; panel.setAttribute('role', 'status'); panel.setAttribute('aria-live', 'polite');
     const sparkle = document.createElement('span'); sparkle.className = 'help-loading-sparkle'; sparkle.setAttribute('aria-hidden', 'true'); sparkle.textContent = '✦';
     const copy = document.createElement('div'); copy.className = 'help-loading-copy';
-    const title = document.createElement('strong'); title.textContent = copyOverride?.title || (action === 'continue' ? 'Writing the next chapter…' : action === 'rewrite' ? 'Rewriting this chapter…' : action === 'examples' ? 'Generating examples…' : action === 'detail' ? 'Adding more detail…' : 'Preparing an explanation…');
-    const note = document.createElement('p'); note.textContent = copyOverride?.note || (['continue', 'rewrite'].includes(action) ? 'Your current chapter stays available while this is prepared.' : action === 'detail' && followUp ? `Answering: ${followUp}` : 'Your saved explanations will stay here while this is prepared.');
+    const title = document.createElement('strong'); title.textContent = copyOverride?.title || (action === 'continue' ? t('Writing the next chapter…') : action === 'rewrite' ? t('Rewriting this chapter…') : action === 'examples' ? t('Generating examples…') : action === 'detail' ? t('Adding more detail…') : t('Preparing an explanation…'));
+    const note = document.createElement('p'); note.textContent = copyOverride?.note || (['continue', 'rewrite'].includes(action) ? t('Your current chapter stays available while this is prepared.') : action === 'detail' && followUp ? localize(`Answering: ${followUp}`) : t('Your saved explanations will stay here while this is prepared.'));
     copy.append(title, note);
     panel.append(sparkle, copy); return panel;
   }
@@ -132,7 +133,7 @@ export function createHelpCards({
     const actions = document.createElement('div'); actions.className = 'help-loading-actions';
     const openReady = document.createElement('button'); openReady.type = 'button'; openReady.className = 'small-btn small-btn-strong chapter-open-ready'; openReady.hidden = true;
     openReady.addEventListener('click', () => { panel.onOpenReady?.(); });
-    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'small-btn chapter-cancel'; cancel.textContent = 'Cancel request';
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'small-btn chapter-cancel'; cancel.textContent = t('Cancel request');
     cancel.addEventListener('click', () => { cancel.disabled = true; cancelGeneration().finally(() => { cancel.disabled = false; }); });
     actions.append(openReady, cancel);
     panel.openReadyButton = openReady;
@@ -142,8 +143,8 @@ export function createHelpCards({
     const chars = Array.from(String(item.passage || '').replace(/\s+/g, ' ').trim());
     const passage = chars.length > 60 ? `${chars.slice(0, 59).join('').trimEnd()}…` : chars.join('');
     const show = document.createElement('button'); show.type = 'button'; show.className = 'help-show-in-text';
-    show.setAttribute('aria-label', passage ? `Show in text: “${passage}”` : 'Show in text');
-    const label = document.createElement('span'); label.textContent = 'Show in text';
+    show.setAttribute('aria-label', passage ? localize(`Show in text: “${passage}”`) : t('Show in text'));
+    const label = document.createElement('span'); label.textContent = t('Show in text');
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', 'M12 19V5M6 11l6-6 6 6'); svg.append(path);
     show.append(label, svg); show.addEventListener('click', () => showPassageInText(item.id)); return show;
@@ -174,7 +175,7 @@ export function createHelpCards({
     let focusAfterDelete;
     function onConfirm() {
       try { focusAfterDelete = remove(); dialog.close(); }
-      catch (failure) { error.textContent = failure.message; }
+      catch (failure) { error.textContent = localize(failure.message); }
     }
     const onCancel = () => dialog.close();
     confirm.addEventListener('click', onConfirm);
@@ -189,19 +190,19 @@ export function createHelpCards({
   function renderFollowUpEdit(card, trigger, draft, removesLaterContent, selected) {
     const form = document.createElement('form'); form.className = 'help-edit-follow-up';
     form.id = `edit-follow-up-${draft.item.id}-${draft.index}`;
-    const label = document.createElement('label'); label.className = 'field-label'; label.textContent = 'Edit follow-up question';
+    const label = document.createElement('label'); label.className = 'field-label'; label.textContent = t('Edit follow-up question');
     const input = document.createElement('textarea'); input.rows = 2; input.className = 'field'; input.required = true; input.maxLength = 500;
     input.id = `${form.id}-input`; label.htmlFor = input.id; input.value = draft.question;
     input.addEventListener('input', () => { draft.question = input.value; });
     form.append(label, input);
     if (removesLaterContent) {
       const warning = document.createElement('p'); warning.className = 'helper'; warning.id = `${form.id}-warning`;
-      warning.textContent = 'Later explanations and examples will be removed.';
+      warning.textContent = t('Later explanations and examples will be removed.');
       input.setAttribute('aria-describedby', warning.id); form.append(warning);
     }
     const actions = document.createElement('div'); actions.className = 'reader-edit-actions';
-    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary-btn'; cancel.textContent = 'Cancel';
-    const submit = document.createElement('button'); submit.type = 'submit'; submit.className = 'primary-btn'; submit.textContent = 'Regenerate';
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary-btn'; cancel.textContent = t('Cancel');
+    const submit = document.createElement('button'); submit.type = 'submit'; submit.className = 'primary-btn'; submit.textContent = t('Regenerate');
     actions.append(cancel, submit); form.append(actions); card.append(form);
     draft.syncControls = () => {
       const locked = draft.running || state.pendingReaderResult?.followUpEdit === draft;
@@ -235,9 +236,9 @@ export function createHelpCards({
       return Number.isFinite(at)&&at!==bt ? bt-at : b.index-a.index;
     });
     if (state.explanationSelectionMode && orderedHelp.length) {
-      const toolbar = document.createElement('div'); toolbar.className = 'explanation-selection-toolbar'; toolbar.setAttribute('role', 'toolbar'); toolbar.setAttribute('aria-label', 'Explanation selection');
+      const toolbar = document.createElement('div'); toolbar.className = 'explanation-selection-toolbar'; toolbar.setAttribute('role', 'toolbar'); toolbar.setAttribute('aria-label', t('Explanation selection'));
       const count = document.createElement('span'); count.className = 'selection-count'; count.setAttribute('aria-live', 'polite');
-      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'icon-btn danger-icon-btn delete-selected-explanations'; remove.setAttribute('aria-label', 'Delete selected explanations'); remove.title = 'Delete selected explanations';
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'icon-btn danger-icon-btn delete-selected-explanations'; remove.setAttribute('aria-label', t('Delete selected explanations')); remove.title = t('Delete selected explanations');
       remove.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>';
       remove.addEventListener('click', () => removeSelectedExplanations(readerStory(), chapter, version, new Set(state.selectedExplanationIds)));
       const control = document.createElement('label'); control.className = 'selection-all-control';
@@ -253,33 +254,33 @@ export function createHelpCards({
       if (state.explanationSelectionMode) {
         card.classList.toggle('selected-card', state.selectedExplanationIds.has(item.id)); card.classList.add('selecting');
         const control = document.createElement('label'); control.className = 'explanation-check-control';
-        const check = document.createElement('input'); check.type = 'checkbox'; check.className = 'explanation-select-checkbox'; check.checked = state.selectedExplanationIds.has(item.id); check.setAttribute('aria-label', `Select explanation for ${item.passage}`);
+        const check = document.createElement('input'); check.type = 'checkbox'; check.className = 'explanation-select-checkbox'; check.checked = state.selectedExplanationIds.has(item.id); check.setAttribute('aria-label', localize(`Select explanation for ${item.passage}`));
         check.addEventListener('change', () => toggleExplanationSelection(item.id)); control.append(check); card.append(control);
       } else {
-        const select = document.createElement('button'); select.type = 'button'; select.className = 'card-select-action'; select.textContent = 'Select explanation';
+        const select = document.createElement('button'); select.type = 'button'; select.className = 'card-select-action'; select.textContent = t('Select explanation');
         select.addEventListener('click', event => { event.stopPropagation(); beginExplanationSelection(item.id); }); card.append(select);
       }
-      const title = item.kind === 'translate' ? document.createElement('strong') : null; if (title) { title.className = 'help-text-selectable'; title.textContent = 'Translation'; }
+      const title = item.kind === 'translate' ? document.createElement('strong') : null; if (title) { title.className = 'help-text-selectable'; title.textContent = t('Translation'); }
       const quote = document.createElement('p'); quote.className = 'help-quote story-text help-text-selectable'; quote.lang = resolveLocale(readerStory().language) || SPEECH_LANGUAGES[readerStory().language] || 'en';
       const hasContext = validTextRange(version.story || '', item.contextStart, item.contextEnd) && item.contextStart <= item.start && item.contextEnd >= item.end;
       if (hasContext) renderHighlightedText(quote, version.story, version.storySegments, item.start, item.end, item.contextStart, item.contextEnd, { hideFurigana: !state.furigana });
       else quote.textContent = item.passage;
-      const body = document.createElement('p'); body.className = 'help-text-selectable'; body.textContent = item.text;
+      const body = document.createElement('p'); body.className = 'help-text-selectable'; body.textContent = item.text; body.lang = item.explanationLanguage || 'en';
       const profile = item.profile || {};
       const stale = JSON.stringify(profile) !== JSON.stringify(profileSnapshot(readerStory()));
-      const status = document.createElement('p'); status.className = 'helper help-text-selectable'; status.textContent = stale ? 'Based on an earlier reading profile.' : '';
+      const status = document.createElement('p'); status.className = 'helper help-text-selectable'; status.textContent = stale ? t('Based on an earlier reading profile.') : '';
       if (title) card.append(title);
       if (hasContext && !state.explanationSelectionMode) {
         const context = document.createElement('div'); context.className = 'help-context';
         const footer = document.createElement('div'); footer.className = 'help-context-footer';
         footer.append(createShowInTextButton(item)); context.append(quote, footer); card.append(context);
       } else card.append(quote);
-      if (hasContext && item.contextTranslation) { const translation = document.createElement('p'); translation.className = 'help-context-translation help-text-selectable'; translation.textContent = item.contextTranslation; card.append(translation); }
+      if (hasContext && item.contextTranslation) { const translation = document.createElement('p'); translation.className = 'help-context-translation help-text-selectable'; translation.textContent = item.contextTranslation; translation.lang = item.explanationLanguage || 'en'; card.append(translation); }
       card.append(body);
       const followUps = savedFollowUps(item);
       const selected = () => ({ text: item.passage, start: item.start ?? 0, end: item.end ?? ((item.start ?? 0) + item.passage.length), storyId: readerStory().id, chapterId: chapter.id, versionId: version.id, helpId: item.id, profile: profileSnapshot(readerStory()) });
       for (const [index, followUp] of followUps.entries()) {
-        if (followUp.action === 'examples') { renderHelpExamples(card, followUp.examples, readerStory().language); continue; }
+        if (followUp.action === 'examples') { renderHelpExamples(card, followUp.examples, readerStory().language, followUp.explanationLanguage); continue; }
         if (followUp.followUp) {
           const row = document.createElement('div'); row.className = 'help-question-row';
           const question = document.createElement('p'); question.className = 'help-question help-text-selectable'; question.textContent = followUp.followUp; row.append(question);
@@ -289,11 +290,11 @@ export function createHelpCards({
             const draft = current?.item === item && current.index === index ? current : null;
             const menu = document.createElement('details'); menu.className = 'follow-up-menu';
             const trigger = document.createElement('summary'); trigger.className = 'icon-btn follow-up-menu-toggle';
-            trigger.setAttribute('aria-label', `Actions for follow-up: ${followUp.followUp}`); trigger.title = 'Follow-up actions';
+            trigger.setAttribute('aria-label', localize(`Actions for follow-up: ${followUp.followUp}`)); trigger.title = t('Follow-up actions');
             trigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="12" cy="19" r="1.75"/></svg>';
             const actions = document.createElement('div'); actions.className = 'follow-up-menu-actions';
-            const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'follow-up-edit'; edit.textContent = 'Edit';
-            const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'follow-up-delete'; remove.textContent = 'Delete';
+            const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'follow-up-edit'; edit.textContent = t('Edit');
+            const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'follow-up-delete'; remove.textContent = t('Delete');
             actions.append(edit, remove); menu.append(trigger, actions); row.append(menu);
             menu.addEventListener('keydown', event => {
               if (event.key !== 'Escape' || !menu.open) return;
@@ -302,14 +303,14 @@ export function createHelpCards({
             });
             if (draft) renderFollowUpEdit(card, trigger, draft, index < followUps.length - 1, selected);
             remove.addEventListener('click', () => {
-              if (pendingDeletionBlocked()) { toast('Finish or save the current AI response before deleting.'); return; }
+              if (pendingDeletionBlocked()) { toast(t('Finish or save the current AI response before deleting.')); return; }
               const story = readerStory();
               menu.open = false;
               confirmDeleteFollowUp(trigger, followUp.followUp, () => {
                 deleteFollowUp(story, item, index);
                 renderSavedHelp(chapter, version);
                 const replacement = [...$('reader-help').querySelectorAll('.help-card')].find(node => node.dataset.helpId === item.id);
-                toast('Follow-up deleted');
+                toast(t('Follow-up deleted'));
                 return replacement?.querySelector('.follow-up-menu-toggle') || replacement?.querySelector('.help-actions button');
               });
             });
@@ -324,23 +325,23 @@ export function createHelpCards({
             });
           }
         }
-        const more = document.createElement('div'); more.className = 'help-detail help-text-selectable'; renderDetailText(more, followUp.text); card.append(more);
+        const more = document.createElement('div'); more.className = 'help-detail help-text-selectable'; more.lang = followUp.explanationLanguage || 'en'; renderDetailText(more, followUp.text); card.append(more);
       }
       if (item.kind === 'explain' && !state.explanationSelectionMode) {
         const buttons = document.createElement('div'); buttons.className = 'help-actions';
-        const detail = document.createElement('button'); detail.type = 'button'; detail.className = 'small-btn'; detail.textContent = 'More detail'; detail.setAttribute('aria-expanded', 'false');
-        const examples = document.createElement('button'); examples.type = 'button'; examples.className = 'small-btn'; examples.textContent = 'Generate examples';
+        const detail = document.createElement('button'); detail.type = 'button'; detail.className = 'small-btn'; detail.textContent = t('More detail'); detail.setAttribute('aria-expanded', 'false');
+        const examples = document.createElement('button'); examples.type = 'button'; examples.className = 'small-btn'; examples.textContent = t('Generate examples');
         examples.addEventListener('click', async () => {
           examples.disabled = true;
           try { await explainSelection('explain', 'examples', '', selected()); }
           finally { examples.disabled = false; }
         });
         const form = document.createElement('form'); form.className = 'help-follow-up'; form.hidden = true; form.id = `follow-up-${item.id}`; detail.setAttribute('aria-controls', form.id);
-        const label = document.createElement('label'); label.className = 'field-label'; label.textContent = 'What would you like explained?'; label.htmlFor = `${form.id}-input`;
-        const input = document.createElement('input'); input.type = 'text'; input.id = label.htmlFor; input.className = 'field'; input.maxLength = 500; input.placeholder = 'E.g. How is this form different? (optional)';
+        const label = document.createElement('label'); label.className = 'field-label'; label.textContent = t('What would you like explained?'); label.htmlFor = `${form.id}-input`;
+        const input = document.createElement('input'); input.type = 'text'; input.id = label.htmlFor; input.className = 'field'; input.maxLength = 500; input.placeholder = t('E.g. How is this form different? (optional)');
         const actions = document.createElement('div'); actions.className = 'reader-edit-actions';
-        const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary-btn'; cancel.textContent = 'Cancel';
-        const send = document.createElement('button'); send.type = 'submit'; send.className = 'primary-btn'; send.textContent = 'More detail';
+        const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary-btn'; cancel.textContent = t('Cancel');
+        const send = document.createElement('button'); send.type = 'submit'; send.className = 'primary-btn'; send.textContent = t('More detail');
         actions.append(cancel, send); form.append(label, input, actions);
         detail.addEventListener('click', () => { form.hidden = false; detail.hidden = true; detail.setAttribute('aria-expanded', 'true'); input.focus(); });
         cancel.addEventListener('click', () => { form.hidden = true; detail.hidden = false; detail.setAttribute('aria-expanded', 'false'); detail.focus(); });
@@ -378,7 +379,7 @@ export function createHelpCards({
   }
   function showPassageInText(helpId) {
     const marks = [...$('reader-story').querySelectorAll('mark.explained-expression')].filter(mark => mark.dataset.helpId === helpId);
-    if (!marks.length) { toast('This passage is no longer highlighted.'); return; }
+    if (!marks.length) { toast(t('This passage is no longer highlighted.')); return; }
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     marks[0].scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     pulse(marks);

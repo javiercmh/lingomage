@@ -7,6 +7,7 @@ import binascii
 import json
 import os
 import queue
+import re
 import subprocess
 import tempfile
 import threading
@@ -482,6 +483,8 @@ class Handler(SimpleHTTPRequestHandler):
                 request_data = json.loads(data.get('input', '{}'))
             except (TypeError, ValueError):
                 request_data = {}
+            if isinstance(request_data.get('languageCode'), str):
+                request_data['languageCode'] = fixture_language(request_data['languageCode'])
             if request_data.get('kind') == 'summary':
                 # Memory version 3: the answer lists changes only. The mock adds one minor event per piece
                 # (never dropping any), so long stories reach the compaction step as with a real model.
@@ -515,7 +518,7 @@ class Handler(SimpleHTTPRequestHandler):
             elif request_data.get('kind') == 'readings':
                 response_text = self.mock_readings(request_data)
             elif request_data.get('kind') == 'notes':
-                response_text = self.mock_notes(request_data)
+                response_text = self.mock_notes(request_data, data.get('instructions') or '')
             elif request_data.get('kind') == 'define':
                 response_text = self.mock_define(request_data)
             elif request_data.get('kind') in {'explain', 'translate', 'examples'}:
@@ -687,7 +690,7 @@ class Handler(SimpleHTTPRequestHandler):
             data = json.loads(raw_input)
         except (TypeError, ValueError):
             data = {}
-        code = data.get('languageCode')
+        code = fixture_language(data.get('languageCode'))
         words = data.get('targetWords') if isinstance(data.get('targetWords'), list) else []
         words = [str(word) for word in words[:10]]
         samples = {
@@ -747,17 +750,26 @@ class Handler(SimpleHTTPRequestHandler):
         return json.dumps({'glossary': [{'word': form, 'meaning': f'Offline fixture: the meaning of "{form}" in this sentence.', 'forms': [form]}]}, ensure_ascii=False)
 
     @staticmethod
-    def mock_notes(data):
+    def mock_notes(data, instructions=''):
         """Broad offline notes for the fixed fixture, never new prose."""
         notes = json.loads((Path(__file__).parent / 'data/reader-note-fixtures.json').read_text())
         text = data.get('chapter', {}).get('story', '')
+        text = re.sub(r'\[\d+\]', '', text)  # the app numbers every chapter word
         focus = data.get('focus')
         if isinstance(focus, dict) and isinstance(focus.get('text'), str):
-            text = focus['text']  # a split notes part: only forms in this part's paragraphs
-        glossary = [{'word': word, 'meaning': meaning, 'forms': [form]}
-                    for word, meaning, form in notes.get(data.get('languageCode'), []) if form in text]
+            text = re.sub(r'\[\d+\]', '', focus['text'])  # a split notes part: only forms in this part's paragraphs
+        # The app refuses notes that are not in the script of the chosen explanation language.
+        label = next((label for name, label in (('Japanese', '例：'), ('Russian', 'Пример: '))
+                      if f'in natural {name}, including' in instructions), '')
+        glossary = [{'word': word, 'meaning': label + meaning, 'forms': [form]}
+                    for word, meaning, form in notes.get(fixture_language(data.get('languageCode')), []) if form in text]
         return json.dumps({'glossary': glossary}, ensure_ascii=False)
 
+
+
+def fixture_language(code):
+    """The offline fixtures' key for a language tag the app sends (de-DE, ja-JP); es-CL is already one."""
+    return code if code == 'es-CL' else str(code or '').split('-')[0]
 
 
 if __name__ == '__main__':

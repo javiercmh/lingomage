@@ -33,7 +33,7 @@ export function createLearnerTracking({
     const story = readerStory(), version = story && activeVersion(activeChapter(story)); if (!version) return;
     const sentence = info && Number.isInteger(info.start) ? sentenceContext(version.story, info.start, info.end) : '';
     const paragraphIndex = paragraphIndexAt(version.story, info?.start);
-    for (const note of notes) if (note?.word && note.meaning) recordLookup({language:languageKey(story.language), kind:'note', word:note.word, meaning:note.meaning, action, sentence, where:`${story.id}/${version.id}`, paragraphIndex});
+    for (const note of notes) if (note?.word && note.meaning) recordLookup({language:languageKey(story.language), kind:'note', word:note.word, meaning:note.meaning, ...(note.lang ? {lang:note.lang} : {}), action, sentence, where:`${story.id}/${version.id}`, paragraphIndex});
   }
   // Paragraphs on screen long enough to read count as exposure for tracked items (PED-005).
   const exposure = createExposureTracker({onRead:(paragraph, context) => {

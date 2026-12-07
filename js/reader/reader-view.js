@@ -1,6 +1,7 @@
 // Reader: opening and closing the reader, chapters and paths (exact shared versions), title and navigation,
 // reader panels and preferences, actions and removal, and story memory for a path.
 // Composes reader-panels, word-note, reader-position, story-model, and story-memory.
+import { localize, t, tn } from '../core/i18n.js';
 import { createReaderPanels } from './reader-panels.js';
 import { createWordNote } from './word-note.js';
 import { baseLanguage, languageKey, languageName, resolveLocale } from '../core/locales.js';
@@ -41,11 +42,11 @@ export function createReaderView({
     const story = readerStory(); if (!story) return;
     const path = selectedPath(story), index = state.readerChapter, blocked = pendingDeletionBlocked();
     const remove = $('reader-remove-chapters'), removePath = $('reader-delete-path');
-    remove.textContent = index === path.entries.length - 1 ? `Remove Chapter ${index + 1}…` : `Remove Chapter ${index + 1} onward…`;
-    removePath.textContent = story.paths.length > 1 ? 'Delete this storyline…' : 'Delete story…';
+    remove.textContent = index === path.entries.length - 1 ? localize(`Remove Chapter ${index + 1}…`) : localize(`Remove Chapter ${index + 1} onward…`);
+    removePath.textContent = story.paths.length > 1 ? t('Delete this storyline…') : t('Delete story…');
     $('reader-rebuild-memory').disabled = blocked || state.storageBlocked;
     $('reader-rebuild-notes').disabled = blocked || state.storageBlocked || state.readerEditBusy || state.readerHelpBusy;
-    $('reader-rebuild-memory').textContent = story.memoryRebuild ? 'Resume memory rebuild…' : 'Rebuild story memory…';
+    $('reader-rebuild-memory').textContent = story.memoryRebuild ? t('Resume memory rebuild…') : t('Rebuild story memory…');
     remove.disabled = blocked; removePath.disabled = blocked; $('reader-actions-note').hidden = !blocked;
   }
   function toggleReaderActions() {
@@ -69,29 +70,29 @@ export function createReaderView({
     closeReaderActions(); state.readerId = null; $('reader-dialog').close(); setView('library');
   }
   function confirmReaderRemoval(action) {
-    if (pendingDeletionBlocked()) { toast('Finish or save the current AI response before deleting.'); return; }
+    if (pendingDeletionBlocked()) { toast(t('Finish or save the current AI response before deleting.')); return; }
     const story = readerStory(), path = selectedPath(story), index = state.readerChapter;
     const kind = action === 'chapters' && index > 0 ? 'chapters' : story.paths.length > 1 ? 'path' : 'story';
     closeReaderActions();
     if (kind === 'story') { confirmStoryDeletion(new Set([story.id]), story); return; }
     const end = path.entries.length, first = index + 1;
-    const range = first === end ? `Chapter ${first}` : `Chapters ${first}–${end}`;
+    const range = first === end ? localize(`Chapter ${first}`) : localize(`Chapters ${first}–${end}`);
     const label = pathLabel(story, path);
     state.readerRemoval = { storyId: story.id, pathId: path.id, label, kind, index, entries: JSON.stringify(path.entries) };
-    $('reader-removal-title').textContent = kind === 'path' ? `Delete ${label}?` : `Remove ${range}?`;
+    $('reader-removal-title').textContent = kind === 'path' ? localize(`Delete ${label}?`) : localize(`Remove ${range}?`);
     $('reader-removal-message').textContent = kind === 'path'
-      ? `Delete “${label}”, containing ${end} ${end === 1 ? 'chapter' : 'chapters'}? Other storylines keep their chapters and explanations. Content unused by any remaining storyline is permanently deleted. This cannot be undone.`
-      : `Remove ${range} from “${label}”? Other storylines keep their chapters and explanations. Content unused by any remaining storyline is permanently deleted. This cannot be undone.`;
-    $('reader-removal-confirm').textContent = kind === 'path' ? 'Delete storyline' : `Remove ${first === end ? 'chapter' : 'chapters'}`;
+      ? localize(`Delete “${label}”, containing ${end} ${end === 1 ? 'chapter' : 'chapters'}? Other storylines keep their chapters and explanations. Content unused by any remaining storyline is permanently deleted. This cannot be undone.`)
+      : localize(`Remove ${range} from “${label}”? Other storylines keep their chapters and explanations. Content unused by any remaining storyline is permanently deleted. This cannot be undone.`);
+    $('reader-removal-confirm').textContent = kind === 'path' ? t('Delete storyline') : localize(`Remove ${first === end ? 'chapter' : 'chapters'}`);
     $('reader-removal-error').textContent = '';
     $('reader-removal-dialog').showModal(); $('reader-removal-cancel').focus();
   }
   function removeReaderContent(target = state.readerRemoval) {
-    if (!target || pendingDeletionBlocked()) { $('reader-removal-error').textContent = 'Finish or save the current AI response before deleting.'; return false; }
+    if (!target || pendingDeletionBlocked()) { $('reader-removal-error').textContent = t('Finish or save the current AI response before deleting.'); return false; }
     const story = state.stories.find(item => item.id === target.storyId) || (state.current?.id === target.storyId ? state.current : null);
     const path = story?.paths?.find(item => item.id === target.pathId);
     if (state.readerId !== target.storyId || !['path', 'chapters'].includes(target.kind) || !path || JSON.stringify(path.entries) !== target.entries || target.kind === 'path' && story.paths.length < 2) {
-      $('reader-removal-error').textContent = 'The story changed. Cancel and choose the action again.'; return false;
+      $('reader-removal-error').textContent = t('The story changed. Cancel and choose the action again.'); return false;
     }
     const before = { ...story }, candidate = JSON.parse(JSON.stringify(story));
     const nextPath = candidate.paths.find(item => item.id === path.id);
@@ -105,12 +106,12 @@ export function createReaderView({
       candidate.activePathId = candidate.paths[0].id;
     }
     try { pruneStoryContent(candidate); }
-    catch { $('reader-removal-error').textContent = 'The story has incomplete chapter references. Cancel and reopen the story before trying again.'; return false; }
+    catch { $('reader-removal-error').textContent = t('The story has incomplete chapter references. Cancel and reopen the story before trying again.'); return false; }
     Object.assign(story, candidate);
     try { persistReaderStory(story); }
     catch (error) {
       for (const key of Object.keys(story)) delete story[key]; Object.assign(story, before);
-      $('reader-removal-error').textContent = `${error.message} Try again to save the removal.`; return false;
+      $('reader-removal-error').textContent = localize(`${error.message} Try again to save the removal.`); return false;
     }
     // Clear positions referencing deleted paths/chapters; keep other paths' locations.
     for (const key of Object.keys(state.readerPositions)) {
@@ -124,7 +125,7 @@ export function createReaderView({
     $('reader-removal-dialog').close(); state.readerRemoval = null;
     updateReader(); $('reader-actions-toggle').focus({ preventScroll: true });
     const removedCount = path.entries.length - target.index;
-    toast(target.kind === 'chapters' ? `${removedCount} ${removedCount === 1 ? 'chapter' : 'chapters'} removed` : `${target.label || pathLabel(story, path)} deleted`);
+    toast(target.kind === 'chapters' ? `${removedCount} ${removedCount === 1 ? 'chapter' : 'chapters'} removed` : localize(`${target.label || pathLabel(story, path)} deleted`));
     return true;
   }
   // A rebuild captured its path; it may since have been deleted, so fall back to the captured name.
@@ -132,7 +133,7 @@ export function createReaderView({
     const captured = rebuild && story.paths?.find(item => item.id === rebuild.pathId);
     if (captured) return pathLabel(story, captured);
     if (!rebuild?.pathName) return pathLabel(story, selectedPath(story));
-    return rebuild.pathName === 'Original' ? 'Main story' : pathLabel({paths: []}, {name: rebuild.pathName});
+    return rebuild.pathName === 'Original' ? t('Main story') : pathLabel({paths: []}, {name: rebuild.pathName});
   }
   function profileSnapshot(story) {
     const version = state.readerId === story.id ? activeVersion(activeChapter(), story) : null;
@@ -145,14 +146,14 @@ export function createReaderView({
     const chapters = pathChapters(story);
     const meta = $('reader-title-meta'); meta.textContent = '';
     const summary = document.createElement('span'); summary.className = 'reader-meta-summary';
-    summary.textContent = `${LANGUAGES[languageKey(story.language)] || languageName(story.language) || story.language} · Chapter ${state.readerChapter + 1} of ${chapters.length}`; meta.append(summary);
+    summary.textContent = localize(`${LANGUAGES[languageKey(story.language)] || t(languageName(story.language)) || story.language} · Chapter ${state.readerChapter + 1} of ${chapters.length}`); meta.append(summary);
     if (story.paths.length > 1) {
       const name = document.createElement('span'); name.className = 'reader-meta-path';
       name.textContent = `· ${pathLabel(story, selectedPath(story))}`; name.title = pathLabel(story, selectedPath(story)); meta.append(name);
     }
-    $('reader-chapter-label').textContent = `Chapter ${state.readerChapter + 1}`;
+    $('reader-chapter-label').textContent = localize(`Chapter ${state.readerChapter + 1}`);
     const select = $('chapter-select'); select.textContent = '';
-    chapters.forEach((item, index) => { const option = document.createElement('option'); option.value = String(index); option.textContent = `Chapter ${index + 1}`; select.append(option); });
+    chapters.forEach((item, index) => { const option = document.createElement('option'); option.value = String(index); option.textContent = localize(`Chapter ${index + 1}`); select.append(option); });
     select.value = String(state.readerChapter);
     const path = selectedPath(story), pathList = $('path-list');
     if (pathList) {
@@ -171,8 +172,8 @@ export function createReaderView({
         const name = document.createElement('span'); name.className = 'storyline-option-name'; name.textContent = pathLabel(story, item);
         const meta = document.createElement('span'); meta.className = 'storyline-option-meta';
         const count = item.entries?.length || 0;
-        const countText = `${count} ${count === 1 ? 'chapter' : 'chapters'}`;
-        meta.textContent = item.forkChapter ? `From Chapter ${item.forkChapter} · ${countText}` : countText;
+        const countText = tn(count, '{n} chapter', '{n} chapters');
+        meta.textContent = item.forkChapter ? localize(`From Chapter ${item.forkChapter} · ${countText}`) : countText;
         text.append(name, meta);
         button.append(text);
         if (active) {
@@ -185,7 +186,7 @@ export function createReaderView({
     $('path-control').hidden = story.paths.length < 2;
     $('chapter-prev').disabled = state.readerChapter === 0; $('chapter-next').disabled = state.readerChapter >= chapters.length - 1;
     $('chapter-context-note').hidden = !path.uncertain;
-    $('chapter-context-note').textContent = path.uncertain ? 'This older story has incomplete version history; its original continuity is uncertain.' : '';
+    $('chapter-context-note').textContent = path.uncertain ? t('This older story has incomplete version history; its original continuity is uncertain.') : '';
   }
   function updateReader(keepNavigation = false) {
     renderCheckpointRecovery();

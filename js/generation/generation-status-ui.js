@@ -1,6 +1,7 @@
 // Generation waiting screens: field locks, the stage checklist and segmented bar, time estimates and time left,
 // and opt-in ready notifications. Timing shown here is in memory only (js/generation/generation-timing.js computes it).
 // The code is the former app.js section, moved verbatim; app.js calls createGenerationStatusUi where it used to be.
+import { localize, t } from '../core/i18n.js';
 import { progressSummary } from './generation-progress.js';
 import { remainingText, remainingTime, estimateGeneration, timingSamples } from './generation-timing.js';
 import { lightTaskConfig } from '../core/light-model.js';
@@ -66,7 +67,7 @@ export function createGenerationStatusUi({
         const item = document.createElement('li'); item.dataset.state = step.state; item.dataset.clock = `${clockId}:${step.key}`;
         const mark = document.createElement('span'); mark.className = 'gen-mark'; mark.setAttribute('aria-hidden', 'true'); mark.textContent = step.state === 'done' ? '✓' : '';
         const label = document.createElement('span'); label.className = 'gen-label'; label.textContent = step.label;
-        const hint = document.createElement('span'); hint.className = 'sr-only'; hint.textContent = step.state === 'done' ? ' (done)' : step.state === 'active' ? ' (in progress)' : ' (waiting)';
+        const hint = document.createElement('span'); hint.className = 'sr-only'; hint.textContent = step.state === 'done' ? t(' (done)') : step.state === 'active' ? t(' (in progress)') : t(' (waiting)');
         const time = document.createElement('span'); time.className = 'gen-time';
         item.append(mark, label, hint, time); list.append(item);
       }
@@ -119,7 +120,7 @@ export function createGenerationStatusUi({
     const row = document.createElement('label'); row.className = 'switch-row gen-notify-row';
     const bell = document.createElement('span'); bell.className = 'gen-notify-bell'; bell.setAttribute('aria-hidden', 'true');
     bell.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>';
-    const label = document.createElement('span'); label.className = 'gen-notify-label'; label.textContent = 'Notify me when it’s ready';
+    const label = document.createElement('span'); label.className = 'gen-notify-label'; label.textContent = t('Notify me when it’s ready');
     const toggle = document.createElement('input'); toggle.type = 'checkbox'; toggle.className = 'switch gen-notify-switch'; toggle.setAttribute('role', 'switch');
     row.append(bell, label, toggle);
     const status = document.createElement('p'); status.className = 'helper gen-notify-status';
@@ -158,13 +159,13 @@ export function createGenerationStatusUi({
     const status = note.querySelector('.gen-notify-status'), missing = permissionMissing();
     status.hidden = !missing;
     if (!missing) return;
-    status.children[0].textContent = 'Notifications are off for LingoMage. ';
-    status.children[1].textContent = allowAsked ? 'Open settings' : 'Allow';
+    status.children[0].textContent = t('Notifications are off for LingoMage. ');
+    status.children[1].textContent = allowAsked ? t('Open settings') : t('Allow');
   }
   function paintNotificationControls() {
     document.querySelectorAll('.gen-wait').forEach(paintWaitNote);
     $('notify-ready').checked = state.notifyWhenReady;
-    const hint = $('notify-ready-status'), text = permissionMissing() ? 'Notifications are off for LingoMage. Allow them in App²: LingoMage menu → Permissions.' : '';
+    const hint = $('notify-ready-status'), text = permissionMissing() ? t('Notifications are off for LingoMage. Allow them in App²: LingoMage menu → Permissions.') : '';
     hint.textContent = text; hint.hidden = !text;
   }
   function setReadyNotifications(on) {
@@ -182,11 +183,11 @@ export function createGenerationStatusUi({
   function notifyResult(op, story) {
     if (!['create', 'continue', 'rewrite'].includes(op.kind)) return;
     const number = op.kind === 'continue' ? continueChapterNumber(op) : 0;
-    const title = op.kind === 'create' ? 'Your story is ready' : op.kind === 'continue' ? `${op.target?.continueMode === 'branch' ? 'Parallel ' : ''}Chapter ${number} is ready` : 'Your rewritten chapter is ready';
-    notifyWhileAway(title, story?.title || 'Open LingoMage to read it.');
+    const title = op.kind === 'create' ? t('Your story is ready') : op.kind === 'continue' ? localize(`${op.target?.continueMode === 'branch' ? 'Parallel ' : ''}Chapter ${number} is ready`) : t('Your rewritten chapter is ready');
+    notifyWhileAway(title, story?.title || t('Open LingoMage to read it.'));
   }
   function notifyStopped(kind) {
-    if (['create', 'continue', 'rewrite'].includes(kind)) notifyWhileAway('Generation stopped', 'Open LingoMage to see what happened. Finished steps are kept.');
+    if (['create', 'continue', 'rewrite'].includes(kind)) notifyWhileAway(t('Generation stopped'), t('Open LingoMage to see what happened. Finished steps are kept.'));
   }
   return {
     createProgressView, estimateFor, notifyResult, notifyStopped, operationPlan, paintNotificationControls,

@@ -2,6 +2,7 @@
 // `lastActivityAt` is an optional story-level ISO string stamped when new content is saved, with an optional
 // `lastActivityKind` ('created' for the initial save, otherwise 'updated'); legacy stories fall back to the content
 // timestamps they already carry (approximate: version and example times are operation start times).
+import { appLanguage, t, tn } from '../core/i18n.js';
 import { languageKey } from '../core/locales.js';
 
 const DAY = 86400000, FUTURE_TOLERANCE = DAY;
@@ -78,21 +79,22 @@ function daysBetween(a, b) {
 }
 export function formatDay(ms, now = Date.now()) {
   const days = daysBetween(ms, now);
-  if (days <= 0) return 'today';
-  if (days === 1) return 'yesterday';
-  if (days < 7) return `${days} days ago`;
+  if (days <= 0) return t('today');
+  if (days === 1) return t('yesterday');
+  if (days < 7) return tn(days, '{n} day ago', '{n} days ago');
   return formatDate(ms, now);
 }
 export function formatDate(ms, now = Date.now()) {
+  if (appLanguage() !== 'en') return new Date(ms).toLocaleDateString(appLanguage(), { day: 'numeric', month: 'short', ...(new Date(ms).getFullYear() !== new Date(now).getFullYear() && { year: 'numeric' }) });
   const date = new Date(ms), year = date.getFullYear() === new Date(now).getFullYear() ? '' : ` ${date.getFullYear()}`;
   return `${date.getDate()} ${MONTHS[date.getMonth()]}${year}`;
 }
-export function formatLongDate(ms) { const date = new Date(ms); return `${date.getDate()} ${LONG_MONTHS[date.getMonth()]} ${date.getFullYear()}`; }
+export function formatLongDate(ms) { if (appLanguage() !== 'en') return new Date(ms).toLocaleDateString(appLanguage(), { dateStyle: 'long' }); const date = new Date(ms); return `${date.getDate()} ${LONG_MONTHS[date.getMonth()]} ${date.getFullYear()}`; }
 
 // Visible date segments for a card: [{label, ms, text}]. `style` is hero, recent or created.
 export function dateSegments(entry, style, now = Date.now()) {
-  const created = Number.isFinite(entry.createdAt) ? { label: 'Created', ms: entry.createdAt } : null;
-  const updated = entry.updated && Number.isFinite(entry.activityAt) ? { label: 'Updated', ms: entry.activityAt } : null;
+  const created = Number.isFinite(entry.createdAt) ? { label: t('Created'), ms: entry.createdAt } : null;
+  const updated = entry.updated && Number.isFinite(entry.activityAt) ? { label: t('Updated'), ms: entry.activityAt } : null;
   const relative = segment => ({ ...segment, text: formatDay(segment.ms, now) });
   const absolute = segment => ({ ...segment, text: formatDate(segment.ms, now) });
   if (style === 'hero' || style === 'recent') return [updated ? relative(updated) : created && relative(created)].filter(Boolean);
@@ -100,6 +102,6 @@ export function dateSegments(entry, style, now = Date.now()) {
 }
 // Accessible description with the words and full dates written out, whatever the visible style.
 export function describeDates(entry) {
-  return [entry.updated && Number.isFinite(entry.activityAt) && `Updated ${formatLongDate(entry.activityAt)}`,
-    Number.isFinite(entry.createdAt) && `Created ${formatLongDate(entry.createdAt)}`].filter(Boolean).join('. ');
+  return [entry.updated && Number.isFinite(entry.activityAt) && `${t('Updated')} ${formatLongDate(entry.activityAt)}`,
+    Number.isFinite(entry.createdAt) && `${t('Created')} ${formatLongDate(entry.createdAt)}`].filter(Boolean).join('. ');
 }

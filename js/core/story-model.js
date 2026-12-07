@@ -1,4 +1,5 @@
 // Additive legacy interpretation; paths pin exact versions (PED-003).
+import { t } from './i18n.js';
 export function pruneStoryContent(story, normalizeChapters) {
   const used = new Map();
   for (const path of story.paths) for (const entry of path.entries) {
@@ -86,13 +87,13 @@ export function pathLabel(story, path) {
   if (!path) return '';
   const paths = story?.paths || [];
   if (!path.forkChapter && (paths.find(item => !item.forkChapter)?.id === path.id || (!paths.length && path.name === 'Original'))) {
-    return 'Main story';
+    return t('Main story');
   }
   const alternate = /^Alternate (\d+)$/.exec(path.name || '');
-  if (alternate) return `Storyline ${Number(alternate[1]) + 1}`;
+  if (alternate) return t('Storyline {n}', { n: Number(alternate[1]) + 1 });
   const index = paths.findIndex(item => item.id === path.id);
   if (path.name && path.name !== 'Original') return path.name;
-  return index > 0 ? `Storyline ${index + 1}` : 'Storyline';
+  return index > 0 ? t('Storyline {n}', { n: index + 1 }) : t('Storyline');
 }
 
 export function continuePrefixEntries(target) {

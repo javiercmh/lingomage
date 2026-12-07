@@ -1,6 +1,7 @@
 // Saved generation operations: progress cards, generation locks, the recovery panels (Resume, Retry, Discard, Cancel),
 // resuming a checkpoint and starting a new content operation. See docs/architecture/generation-pipeline.md.
 // The code is the former app.js section, moved verbatim; app.js calls createCheckpointRecovery where it used to be.
+import { localize, t } from '../core/i18n.js';
 import { PROMPT_VERSION } from './prompts.js';
 import { SAFEGUARD_VERSION } from './learning-validation.js';
 import { appendFailureDetails, discardFailureMessage, failureInfo, operationLabel, recoverySummary } from './generation-errors.js';
@@ -42,7 +43,7 @@ export function createCheckpointRecovery({
     if (!runtime.pipeline) return;
     const op = runtime.pipeline.records[0];
     applyGenerationLocks();
-    const taskLabel=operationLabel(op, state.stories, LANGUAGES[languageKey(op?.language)] || languageName(op?.language));
+    const taskLabel=operationLabel(op, state.stories, LANGUAGES[languageKey(op?.language)] || t(languageName(op?.language)));
     let notice=$('reader-pending-progress');
     if (!notice) {
       notice=document.createElement('section'); notice.id='reader-pending-progress'; notice.className='pending-progress';
@@ -51,16 +52,16 @@ export function createCheckpointRecovery({
       const task=document.createElement('span'); task.className='recovery-task';
       const instruction=document.createElement('span'); instruction.className='helper';
       copy.append(heading,task,instruction);
-      const button=document.createElement('button'); button.type='button'; button.className='small-btn'; button.textContent='Review unfinished generation';
+      const button=document.createElement('button'); button.type='button'; button.className='small-btn'; button.textContent=t('Review unfinished generation');
       button.addEventListener('click',()=>showPendingRecovery()); notice.append(copy,button); $('reader-edit-panel').before(notice);
     }
     // Create and the owning reader already provide full recovery controls on the same screen.
     notice.hidden=!op || runtime.pipeline.busy || op.target?.storyId === state.readerId;
     const heading=notice.querySelector('.recovery-heading'), task=notice.querySelector('.recovery-task'), instruction=notice.querySelector('.helper');
-    if (heading) heading.textContent=op?.discardRequested ? 'A cancelled generation needs attention' : 'An unfinished generation needs attention';
+    if (heading) heading.textContent=op?.discardRequested ? t('A cancelled generation needs attention') : t('An unfinished generation needs attention');
     if (task) task.textContent=taskLabel;
-    if (instruction) instruction.textContent=op?.discardRequested ? discardFailureMessage(op) : 'Finish it or discard it before starting another generation.';
-    const stageMessage=op?.discardRequested ? 'Cancelling…' : op?.kind === 'examples' && op.stage === 'prose' ? 'Generating examples…' : op?.stage === 'plan' ? 'Planning suitable language…' : op?.stage === 'notes' ? 'Adding vocabulary notes…' : op?.stage === 'readings' ? 'Adding kanji readings…' : op?.stage === 'enrich' ? (Object.keys(op.parallel || {}).some(name => name.startsWith('readings')) ? 'Adding kanji readings and vocabulary notes…' : 'Adding vocabulary notes…') : op?.kind === 'continue' ? 'Writing the next chapter…' : op?.kind === 'rewrite' ? 'Rewriting this chapter…' : 'Writing your story…';
+    if (instruction) instruction.textContent=op?.discardRequested ? discardFailureMessage(op) : t('Finish it or discard it before starting another generation.');
+    const stageMessage=op?.discardRequested ? t('Cancelling…') : op?.kind === 'examples' && op.stage === 'prose' ? t('Generating examples…') : op?.stage === 'plan' ? t('Planning suitable language…') : op?.stage === 'notes' ? t('Adding vocabulary notes…') : op?.stage === 'readings' ? t('Adding kanji readings…') : op?.stage === 'enrich' ? (Object.keys(op.parallel || {}).some(name => name.startsWith('readings')) ? t('Adding kanji readings and vocabulary notes…') : t('Adding vocabulary notes…')) : op?.kind === 'continue' ? t('Writing the next chapter…') : op?.kind === 'rewrite' ? t('Rewriting this chapter…') : t('Writing your story…');
     // A running operation always uses the same status card, whether it started here or was resumed from recovery.
     if (op && runtime.pipeline.busy && op.kind === 'create' && !runtime.creatingStory && $('loading-card').hidden) { resumedCreateCard = true; $('story-form').hidden = true; $('loading-card').hidden = false; }
     if (resumedCreateCard && !runtime.pipeline.busy) { resumedCreateCard = false; $('loading-card').hidden = true; $('story-form').hidden = false; }
@@ -79,23 +80,23 @@ export function createCheckpointRecovery({
         runtime.readerGeneration.phase = 'working';
         if (op.discardRequested) {
           delete runtime.readerGeneration.readyTarget;
-          runtime.readerGeneration.message = 'Cancelling…';
+          runtime.readerGeneration.message = t('Cancelling…');
         } else if (op.earlyApplied && op.kind === 'continue') {
           const base = Array.isArray(op.target?.baseEntries) ? op.target.baseEntries : (op.target?.entries || []);
           const num = typeof continueChapterNumber === 'function' ? continueChapterNumber(op) : (base.length + 1);
           const resultPathId = typeof continueResultPathId === 'function' ? continueResultPathId(op) : (op.target?.continueMode === 'branch' ? `path-${op.id}` : op.target?.pathId);
           const isBranch = op.target?.continueMode === 'branch';
-          const notesText = typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : 'Adding notes…';
+          const notesText = typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : t('Adding notes…');
           const viewingNew = typeof isViewingChapter === 'function' && isViewingChapter({ storyId: op.target?.storyId, pathId: resultPathId, chapterId: `chapter-${op.id}`, versionId: `version-${op.id}` });
           if (viewingNew) {
             delete runtime.readerGeneration.readyTarget;
             runtime.readerGeneration.message = notesText;
           } else {
             runtime.readerGeneration.readyTarget = { storyId: op.target?.storyId, pathId: resultPathId, chapterId: `chapter-${op.id}`, versionId: `version-${op.id}`, chapterNumber: num, isBranch };
-            runtime.readerGeneration.message = `${isBranch ? 'Parallel ' : ''}Chapter ${num} ready · ${notesText}`;
+            runtime.readerGeneration.message = localize(`${isBranch ? 'Parallel ' : ''}Chapter ${num} ready · ${notesText}`);
           }
         } else if (op.earlyApplied) {
-          runtime.readerGeneration.message = typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : 'Adding notes…';
+          runtime.readerGeneration.message = typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : t('Adding notes…');
         } else {
           runtime.readerGeneration.message = progressSummary(op).text;
         }
@@ -112,7 +113,7 @@ export function createCheckpointRecovery({
           if (showOpen) {
             const base = Array.isArray(op.target?.baseEntries) ? op.target.baseEntries : (op.target?.entries || []);
             const num = typeof continueChapterNumber === 'function' ? continueChapterNumber(op) : (base.length + 1);
-            openBtn.textContent = `Read Chapter ${num}`;
+            openBtn.textContent = localize(`Read Chapter ${num}`);
             state.activeChapterRequest.loading.onOpenReady = () => generationAction();
           }
         }
@@ -122,8 +123,8 @@ export function createCheckpointRecovery({
       const box = $(id);
       if (id === 'checkpoint-recovery-reader') { const anchor = op?.kind === 'examples' ? $('reader-help-section') : $('reader-edit-panel'); if (anchor.nextElementSibling !== box) anchor.after?.(box); }
       const hidden = !op || id === 'checkpoint-recovery-reader' && (op.target?.storyId !== state.readerId || runtime.pipeline.busy && state.activeChapterRequest?.storyId === op.target?.storyId) || id === 'checkpoint-recovery-create' && runtime.pipeline.busy && !$('loading-card').hidden;
-      const messageText = !op ? '' : runtime.pipeline.busy ? stageMessage : op.discardRequested ? recoverySummary(op) : op.promptVersion !== PROMPT_VERSION || op.safeguardVersion !== SAFEGUARD_VERSION ? 'This saved request belongs to an older app definition. Discard it to start with the current requirements.' : recoverySummary(op);
-      const resumeText = !op ? '' : op.discardRequested ? 'Try again' : op.stage === 'applied' || pendingRequests(op).some(request => request.completed) ? 'Finish request' : op.stage === 'ready' ? 'Save response' : op.error ? 'Retry' : 'Resume';
+      const messageText = !op ? '' : runtime.pipeline.busy ? stageMessage : op.discardRequested ? recoverySummary(op) : op.promptVersion !== PROMPT_VERSION || op.safeguardVersion !== SAFEGUARD_VERSION ? t('This saved request belongs to an older app definition. Discard it to start with the current requirements.') : recoverySummary(op);
+      const resumeText = !op ? '' : op.discardRequested ? t('Try again') : op.stage === 'applied' || pendingRequests(op).some(request => request.completed) ? t('Finish request') : op.stage === 'ready' ? t('Save response') : op.error ? t('Retry') : t('Resume');
       const resumeBlocked = Boolean(op) && Boolean(state.storageBlocked || runtime.pipeline.busy || !op.discardRequested && ( /older app definition|destination.*no longer|source explanation changed|destination path changed/i.test(op.error || '') || op.promptVersion !== PROMPT_VERSION || op.safeguardVersion !== SAFEGUARD_VERSION));
       const failure=op?.failure || (op?.error ? failureInfo(new Error(op.error),op.stage) : null);
       const neutral=Boolean(runtime.pipeline.busy || !op?.discardRequested && (!failure || ['cancelled','background','unavailable'].includes(failure.category)));
@@ -134,20 +135,20 @@ export function createCheckpointRecovery({
       box.className=neutral ? 'recovery-panel recovery-neutral' : 'recovery-panel';
       if (hidden) continue;
       const message = document.createElement('p'); message.className='helper'; message.setAttribute('role','status');
-      const heading=document.createElement('strong'); heading.className='recovery-heading'; heading.textContent=runtime.pipeline.busy ? 'Generation in progress' : op.discardRequested ? 'Generation needs attention' : 'Unfinished generation';
+      const heading=document.createElement('strong'); heading.className='recovery-heading'; heading.textContent=runtime.pipeline.busy ? t('Generation in progress') : op.discardRequested ? t('Generation needs attention') : t('Unfinished generation');
       const task=document.createElement('span'); task.className='recovery-task'; task.textContent=taskLabel;
-      const explanation=document.createElement('span'); explanation.textContent=messageText;
+      const explanation=document.createElement('span'); explanation.textContent=localize(messageText);
       message.append(heading,task,explanation);
       if (op.error) message.setAttribute('role', 'alert');
       const resume = document.createElement('button'); resume.type='button'; resume.className='secondary-btn'; resume.textContent=resumeText; resume.disabled=resumeBlocked;
       resume.addEventListener('click', () => resumeCheckpoint(op));
-      const discard = document.createElement('button'); discard.type='button'; discard.className=runtime.pipeline.busy ? 'small-btn reader-ai-cancel' : 'small-btn'; discard.textContent=op.discardRequested && runtime.pipeline.busy ? 'Cancelling…' : runtime.pipeline.busy ? 'Cancel request' : 'Discard'; discard.disabled=Boolean(runtime.pipeline.busy && op.discardRequested);
+      const discard = document.createElement('button'); discard.type='button'; discard.className=runtime.pipeline.busy ? 'small-btn reader-ai-cancel' : 'small-btn'; discard.textContent=op.discardRequested && runtime.pipeline.busy ? t('Cancelling…') : runtime.pipeline.busy ? t('Cancel request') : t('Discard'); discard.disabled=Boolean(runtime.pipeline.busy && op.discardRequested);
       discard.addEventListener('click', async () => {
         try {
           if (runtime.pipeline.busy) {
             discard.disabled=true;
             await runtime.pipeline.cancel();
-          } else { await runtime.pipeline.discard(op); if (runtime.readerGeneration?.storyId === op.target?.storyId && runtime.readerGeneration?.phase !== 'ready') setReaderGeneration(null); toast('Unfinished generation discarded'); }
+          } else { await runtime.pipeline.discard(op); if (runtime.readerGeneration?.storyId === op.target?.storyId && runtime.readerGeneration?.phase !== 'ready') setReaderGeneration(null); toast(t('Unfinished generation discarded')); }
         } catch (error) { op.failure=failureInfo(error,op.stage); op.error=op.failure.message; }
         finally { discard.disabled=Boolean(runtime.pipeline.busy && op.discardRequested); renderCheckpointRecovery(); }
       });
@@ -159,18 +160,18 @@ export function createCheckpointRecovery({
     renderReaderGeneration(); // Re-evaluate visibility after the recovery panels have been updated.
   }
   async function resumeCheckpoint(op) {
-    if (state.storageBlocked) { toast('Retry loading your workspace before resuming generation.'); return; }
+    if (state.storageBlocked) { toast(t('Retry loading your workspace before resuming generation.')); return; }
     if (!runtime.pipeline.records.includes(op) || runtime.pipeline.busy) return;
     if (runtime.backgroundRun) { await stopBackgroundContext(); if (!runtime.pipeline.records.includes(op) || runtime.pipeline.busy) return; }
-    if (state.requestId || state.readerEditBusy || state.readerHelpBusy || state.pendingReaderResult || state.pendingGeneration) { toast('Finish the active request first.'); return; }
+    if (state.requestId || state.readerEditBusy || state.readerHelpBusy || state.pendingReaderResult || state.pendingGeneration) { toast(t('Finish the active request first.')); return; }
     try {
-      if (op.discardRequested) { await runtime.pipeline.discard(op); setReaderGeneration(null); toast('Generation cancelled'); return; }
+      if (op.discardRequested) { await runtime.pipeline.discard(op); setReaderGeneration(null); toast(t('Generation cancelled')); return; }
       if (op.promptVersion !== PROMPT_VERSION || op.safeguardVersion !== SAFEGUARD_VERSION) throw new Error('This saved operation belongs to an older app definition. Discard it to start with the current requirements.');
       if (state.readerEditDraft && state.readerEditDraft.storyId === op.target?.storyId) {
         state.readerEditDraft.error = '';
         $('reader-edit-error').textContent = '';
       }
-      setReaderGeneration({storyId:op.target?.storyId ?? null,phase:'working',message:'Resuming saved progress…'});
+      setReaderGeneration({storyId:op.target?.storyId ?? null,phase:'working',message:t('Resuming saved progress…')});
       if (pendingRequests(op).some(request => request.completed) && !['ready','applied'].includes(op.stage)) { await runtime.pipeline.finishRequest(op); setReaderGeneration(null); return; }
       if (op.config && !String(op.config.model || '').trim() && String(state.model || '').trim()) {
         op.config = { ...op.config, providerId: state.providerId || op.config.providerId || '', model: state.model, reasoning: state.reasoning };
@@ -179,10 +180,10 @@ export function createCheckpointRecovery({
       // and so before any session is opened (sessions open lazily at the next ai.start).
       await aiSession.run(() => runtime.pipeline.run(op)); showOperationResult(op);
     } catch (error) {
-      if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast('Generation cancelled'); return; }
+      if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast(t('Generation cancelled')); return; }
       notifyStopped(op.kind);
       op.error=failureInfo(error,op.stage).message; if (op.failure?.message !== failureInfo(error,op.stage).message) op.failure = failureInfo(error, op.stage);
-      if (runtime.readerGeneration && (runtime.readerGeneration.storyId ?? null) === (op.target?.storyId ?? null)) setReaderGeneration({...runtime.readerGeneration,phase:'error',message:op.discardRequested ? discardFailureMessage(op) : 'Generation stopped.'});
+      if (runtime.readerGeneration && (runtime.readerGeneration.storyId ?? null) === (op.target?.storyId ?? null)) setReaderGeneration({...runtime.readerGeneration,phase:'error',message:op.discardRequested ? discardFailureMessage(op) : t('Generation stopped.')});
       renderCheckpointRecovery(); revealRecovery(op);
     }
   }

@@ -1,0 +1,33 @@
+# Display languages
+
+The interface is available in English, German, Spanish, Japanese and Russian (`DISPLAY_LANGUAGES` in `js/core/i18n.js`). Settings → Language has two independent preferences:
+
+| Preference | Field in `data/settings.json` | Covers | Absent means |
+| --- | --- | --- | --- |
+| App language | `appLanguage`: a language code, or `auto` for the phone's language | Everything the app itself says | English (installs from before the preference). New installs are seeded with `auto` |
+| Explanations in | `explanationLanguage`: a language code, or `app` | AI-written notes, explanations, plan meanings and translations, from the next request on | Same as App language |
+
+App² screens, the device translator and story text are not affected. English is not a learning language.
+
+## Interface wording
+
+- **The English wording is the key.** Code calls `t()` (or `tn()` for counted text) with the English text; `js/i18n/<code>.js` maps it to the translation. Missing wording falls back to English. Changing English wording therefore means renaming its key in every catalog.
+- `js/main.js` is the entry point. It reads the preference, loads one catalog, translates the static page (`translatePage`: text nodes and accessible attributes matched by exact wording) and only then imports `js/app.js`, so module-level `t()` calls work. An unreadable setting or catalog means English.
+- A new App language reloads the page. It is refused while a request runs or something is unsaved.
+- **Messages stay English inside the code.** Errors are thrown, compared, classified and saved in English; `localize()` translates them where they are shown: the whole text (exact, then keys with placeholders), then the longest run of sentences it knows. Unknown text, including host and provider messages, is shown unchanged.
+- Placeholders: `{n}`, `{m}`, `{k}` are whole numbers; a name ending in `_` is localized itself, and one ending in `__` also stays within a sentence; any other name is kept as it is (titles, learner text).
+- Plural entries list the categories of `Intl.PluralRules` for that language, under the plural English key.
+- Register: German *du*, neutral Spanish *tú*, Russian *вы*, Japanese です・ます. App² menu names keep App²'s English wording.
+
+## Explanation language
+
+- `inLanguage()` in `js/generation/prompts.js` adapts the prompts. English requests keep their exact wording. When the explanation language is the one being learned, the prompt asks for a simpler, monolingual-dictionary style.
+- An operation saves the choice with its configuration, so Resume keeps it. Saved content records it (`explanationLanguage` on versions, help and notes rebuilds; `lang` on notes and lookup meanings); absent means English. Existing content is never rewritten; Rebuild vocabulary notes uses the current choice.
+- Validation: English, German and Spanish meanings need a Latin letter. Japanese and Russian replies are refused when no note uses that script. The three Latin-script languages cannot be told apart this way.
+
+## Adding wording or a language
+
+- New interface text: wrap it in `t()`/`tn()` and add the key to all four catalogs. `tests/display-languages.mjs` fails on missing keys, placeholders or plural forms. It cannot find text that was never wrapped, or templates passed to `localize()` without a matching key.
+- New language: add it to `DISPLAY_LANGUAGES` and `ENGLISH_NAMES`, add its catalog and list it in `manifest.json`; for explanations, extend the language sets in `js/generation/learning-validation.js`.
+
+Translations are drafted by AI and corrected from user feedback; no qualified reviewer has checked them.

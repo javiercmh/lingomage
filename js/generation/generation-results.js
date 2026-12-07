@@ -1,6 +1,7 @@
 // Applying generation results: early results while notes are written, final results, announced automatic resends,
 // and creating the pipeline from data/generation-checkpoints.json.
 // The code is the former app.js section, moved verbatim; app.js calls createGenerationResults where it used to be.
+import { localize, t } from '../core/i18n.js';
 import { MAX_BROKEN_RESENDS, createPipeline } from './generation-pipeline.js';
 import { ai } from '../bridge.js';
 import { continueChapterNumber, continuePrefixEntries, continueResultPathId, pathLabel } from '../core/story-model.js';
@@ -21,7 +22,7 @@ export function createGenerationResults({
   // their parts finish. The status bar keeps Cancel and counts saved note parts; the reader keeps its place.
   function notesProgressMessage(op) {
     const parts = Object.entries(op.parallel || {}).filter(([name]) => name === 'notes' || name.startsWith('notes-'));
-    return parts.length > 1 ? `Notes ${parts.filter(([, part]) => part.done).length} of ${parts.length}` : 'Adding notes…';
+    return parts.length > 1 ? localize(`Notes ${parts.filter(([, part]) => part.done).length} of ${parts.length}`) : t('Adding notes…');
   }
   function refreshReaderInPlace(storyId) {
     if (state.readerId !== storyId || !$('reader-dialog').open) return;
@@ -72,7 +73,7 @@ export function createGenerationResults({
   // PED-006: when the learner was shown the warm-up, the chapter is offered on the warm-up card itself (ready
   // message with Read beside it) instead of opening; when the run ends the card moves to a host that stays.
   function offerStory(op, story) {
-    vocabWarmup?.offer?.(op.id, story.id, { message: 'Your story is ready', onRead: () => ensureReaderOpen(story).catch(error => toast(error.message)) });
+    vocabWarmup?.offer?.(op.id, story.id, { message: t('Your story is ready'), onRead: () => ensureReaderOpen(story).catch(error => toast(error.message)) });
   }
   function offerChapter(op, story, message) {
     // Read follows the status bar's chapter offer; once that chapter has been opened there is nothing left to do.
@@ -92,7 +93,7 @@ export function createGenerationResults({
     if (!first) {
       refreshReaderInPlace(story.id);
       if (isContinue && !isViewingChapter(targetRef)) {
-        setReaderGeneration({ storyId: story.id, phase: 'working', message: `${isBranch ? 'Parallel ' : ''}Chapter ${num} ready · ${notesProgressMessage(op)}`, readyTarget: targetRef });
+        setReaderGeneration({ storyId: story.id, phase: 'working', message: localize(`${isBranch ? 'Parallel ' : ''}Chapter ${num} ready · ${notesProgressMessage(op)}`), readyTarget: targetRef });
       } else {
         setReaderGeneration({ storyId: story.id, phase: 'working', message: notesProgressMessage(op) });
       }
@@ -103,7 +104,7 @@ export function createGenerationResults({
     if (op.kind === 'create') {
       setReaderGeneration({ storyId: story.id, phase: 'working', message: notesProgressMessage(op) });
       if (offer) { offerStory(op, story); return; }
-      ensureReaderOpen(story).catch(error => toast(error.message)); toast('Your story is ready. Vocabulary notes are on their way.'); return;
+      ensureReaderOpen(story).catch(error => toast(error.message)); toast(t('Your story is ready. Vocabulary notes are on their way.')); return;
     }
     if (isContinue) {
       const viewingReplaced = isReplace && $('reader-dialog').open && state.readerId === story.id && selectedPath(story)?.id === op.target.pathId && state.readerChapter >= continuePrefixEntries(op.target).length;
@@ -112,7 +113,7 @@ export function createGenerationResults({
         const openedPath = openContinueResult(story, op);
         if (openedPath) {
           setReaderGeneration({ storyId: story.id, phase: 'working', message: notesProgressMessage(op) });
-          toast(isBranch ? `Chapter ${num} opened (${pathLabel(story, openedPath)}). Vocabulary notes are on their way.` : `Chapter ${num} opened. Vocabulary notes are on their way.`);
+          toast(isBranch ? localize(`Chapter ${num} opened (${pathLabel(story, openedPath)}). Vocabulary notes are on their way.`) : localize(`Chapter ${num} opened. Vocabulary notes are on their way.`));
           return;
         }
         if (state.activeChapterRequest?.storyId === story.id) state.activeChapterRequest.opened = false;
@@ -126,16 +127,16 @@ export function createGenerationResults({
       const loading = state.activeChapterRequest?.storyId === story.id ? state.activeChapterRequest.loading : null;
       if (loading?.openReadyButton && !offer) { // with the warm-up, Read sits next to its ready message instead
         loading.openReadyButton.hidden = false;
-        loading.openReadyButton.textContent = `Read Chapter ${num}`;
+        loading.openReadyButton.textContent = localize(`Read Chapter ${num}`);
         loading.onOpenReady = () => generationAction();
       }
-      setReaderGeneration({ storyId: story.id, phase: 'working', message: `${isBranch ? 'Parallel ' : ''}Chapter ${num} ready · ${notesProgressMessage(op)}`, readyTarget: targetRef });
-      if (offer) offerChapter(op, story, `${isBranch ? 'Parallel ' : ''}Chapter ${num} is ready`);
+      setReaderGeneration({ storyId: story.id, phase: 'working', message: localize(`${isBranch ? 'Parallel ' : ''}Chapter ${num} ready · ${notesProgressMessage(op)}`), readyTarget: targetRef });
+      if (offer) offerChapter(op, story, localize(`${isBranch ? 'Parallel ' : ''}Chapter ${num} is ready`));
       return;
     }
     setReaderGeneration({ storyId: story.id, phase: 'working', message: notesProgressMessage(op) });
     if (state.readerId === story.id) { state.readerChapter = op.target.index; $('reader-edit-panel').hidden = true; state.readerEditDraft = null; updateReader(); }
-    toast('New storyline created. Vocabulary notes are on their way.');
+    toast(t('New storyline created. Vocabulary notes are on their way.'));
   }
   function showOperationResult(op) {
     const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target.storyId);
@@ -154,8 +155,8 @@ export function createGenerationResults({
       queueBackgroundContext(story.id, isContinue ? resultPathId : op.kind === 'rewrite' ? `path-${op.id}` : null);
       if (isContinue && !isViewingChapter(targetRef)) {
         const ready = {
-          storyId: story.id, phase: 'ready', persistent: true, actionLabel: `Read Ch. ${num}`,
-          message: isBranch ? `Parallel Chapter ${num} is ready` : `Chapter ${num} is ready`,
+          storyId: story.id, phase: 'ready', persistent: true, actionLabel: localize(`Read Ch. ${num}`),
+          message: isBranch ? localize(`Parallel Chapter ${num} is ready`) : localize(`Chapter ${num} is ready`),
           pathId: resultPathId, chapterId: `chapter-${op.id}`, versionId: `version-${op.id}`, helpId: ''
         };
         if (runtime.readerGeneration && runtime.readerGeneration.storyId === story.id) { Object.assign(runtime.readerGeneration, ready); renderReaderGeneration(); }
@@ -165,13 +166,13 @@ export function createGenerationResults({
       }
       if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(null);
       if (op.kind === 'create' && warmupShown(op.id) && !($('reader-dialog').open && state.readerId === story.id)) { offerStory(op, story); keepWarmup(op, 'warmup-ready-create'); return; }
-      toast('Vocabulary notes ready'); return;
+      toast(t('Vocabulary notes ready')); return;
     }
     if (op.kind === 'notes') {
       // Notes rebuilt in place: the learner stays on the same chapter, scroll position and path.
       if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(null);
       if (state.readerId === story.id && $('reader-dialog').open) { const scrollTop = readerPanel().scrollTop; updateReader(); readerPanel().scrollTop = scrollTop; }
-      toast('Vocabulary notes rebuilt'); return;
+      toast(t('Vocabulary notes rebuilt')); return;
     }
     if (op.kind !== 'examples') queueBackgroundContext(story.id, isContinue ? resultPathId : op.kind === 'rewrite' ? `path-${op.id}` : null);
     const offer = warmupShown(op.id);
@@ -182,13 +183,13 @@ export function createGenerationResults({
         const openedPath = openContinueResult(story, op);
         if (openedPath) {
           if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(null);
-          toast(isBranch ? `Chapter ${num} opened (${pathLabel(story, openedPath)})` : `Chapter ${num} opened`);
+          toast(isBranch ? localize(`Chapter ${num} opened (${pathLabel(story, openedPath)})`) : localize(`Chapter ${num} opened`));
           return;
         }
       }
       const ready = {
-        storyId: story.id, phase: 'ready', persistent: true, actionLabel: `Read Ch. ${num}`,
-        message: isBranch ? `Parallel Chapter ${num} is ready` : `Chapter ${num} is ready`,
+        storyId: story.id, phase: 'ready', persistent: true, actionLabel: localize(`Read Ch. ${num}`),
+        message: isBranch ? localize(`Parallel Chapter ${num} is ready`) : localize(`Chapter ${num} is ready`),
         pathId: resultPathId, chapterId: `chapter-${op.id}`, versionId: `version-${op.id}`, helpId: ''
       };
       if (runtime.readerGeneration && runtime.readerGeneration.storyId === story.id) { Object.assign(runtime.readerGeneration, ready); renderReaderGeneration(); }
@@ -203,24 +204,24 @@ export function createGenerationResults({
       return;
     }
     if (runtime.readerGeneration && runtime.readerGeneration.storyId === story.id) {
-      Object.assign(runtime.readerGeneration,{phase:'ready',message:'Ready',pathId:op.kind === 'rewrite' ? `path-${op.id}` : runtime.readerGeneration.pathId,chapterId:op.kind === 'examples' ? op.target.chapterId : op.target?.chapterId,versionId:op.kind === 'examples' ? op.target.versionId : `version-${op.id}`,helpId:op.kind === 'examples' ? op.target.helpId : ''});
+      Object.assign(runtime.readerGeneration,{phase:'ready',message:t('Ready'),pathId:op.kind === 'rewrite' ? `path-${op.id}` : runtime.readerGeneration.pathId,chapterId:op.kind === 'examples' ? op.target.chapterId : op.target?.chapterId,versionId:op.kind === 'examples' ? op.target.versionId : `version-${op.id}`,helpId:op.kind === 'examples' ? op.target.helpId : ''});
       renderReaderGeneration();
     }
     if (state.readerId === story.id) {
       if (op.kind !== 'examples') state.readerChapter=op.target.index;
       $('reader-edit-panel').hidden=true; state.readerEditDraft=null; updateReader();
     }
-    toast(op.kind === 'examples' ? 'Examples saved' : 'New storyline created');
+    toast(op.kind === 'examples' ? t('Examples saved') : t('New storyline created'));
   }
   // Automatic resends of unreadable replies are announced, never silent (Settings → Advanced).
   function resendStepName(key) {
-    if (key.startsWith('notes-')) return `vocabulary notes (part ${key.slice(6)})`;
-    if (key.startsWith('readings-')) return `kanji readings (part ${key.slice(9)})`;
+    if (key.startsWith('notes-')) return localize(`vocabulary notes (part ${key.slice(6)})`);
+    if (key.startsWith('readings-')) return localize(`kanji readings (part ${key.slice(9)})`);
     return {plan:'language plan',prose:'story text',notes:'vocabulary notes',readings:'kanji readings'}[key] || 'AI';
   }
   function announceResend(op, key, count, error) {
     const what = error?.code === 'invalid_json' ? 'reply was unreadable' : failureInfo(error, key).category === 'validation' ? 'reply did not pass the checks' : 'request failed';
-    toast(`The ${resendStepName(key)} ${what}. Retrying automatically (${count} of ${MAX_BROKEN_RESENDS}).`);
+    toast(localize(`The ${resendStepName(key)} ${what}. Retrying automatically (${count} of ${MAX_BROKEN_RESENDS}).`));
   }
   function initializePipeline() {
     const entry=workspaceStorage.load('data/generation-checkpoints.json');
@@ -236,7 +237,7 @@ export function createGenerationResults({
       $('topic').value=pendingCreate.input.topic || '';
       $('language').value=pendingCreate.language;
       fillLevelOptions($('difficulty'),pendingCreate.language,pendingCreate.input.difficulty);
-      $('difficulty-description').textContent=readingDescription(pendingCreate.language,pendingCreate.input.difficulty);
+      $('difficulty-description').textContent=t(readingDescription(pendingCreate.language,pendingCreate.input.difficulty));
       setScope($('reading-scope'),pendingCreate.input.scope,$('scope-description'));
     }
     renderCheckpointRecovery();

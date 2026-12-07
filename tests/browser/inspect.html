@@ -85,7 +85,7 @@ const fixtures={
   doc().querySelector('[data-view="create"]').click();field('story-form').requestSubmit();await until(()=>!field('loading-card').hidden,'Create progress did not appear');await delay(800);
   await reload();holdResults(true);doc().querySelector('[data-view="create"]').click();await until(()=>!field('checkpoint-recovery-create').hidden,'Saved Create progress missing');
   [...field('checkpoint-recovery-create').querySelectorAll('button')].find(b=>['Resume','Retry'].includes(b.textContent)).click();
-  await until(()=>!field('generation-status-bar').hidden&&field('loading-card').hidden,'Resumed Create status did not appear');},
+  await until(()=>!field('loading-card').hidden&&field('checkpoint-recovery-create').hidden,'Resumed Create progress did not appear');},
  async 'response-recovery'(){await seedHeld();await openStory('Der Markt');
   const node=doc().createTreeWalker(field('reader-story'),4).nextNode(),range=doc().createRange();range.setStart(node,0);range.setEnd(node,Math.min(4,node.length));
   const selection=frame.contentWindow.getSelection();selection.removeAllRanges();selection.addRange(range);doc().dispatchEvent(new frame.contentWindow.Event('selectionchange'));

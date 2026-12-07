@@ -2,6 +2,7 @@
 // requests, painted in the reader bar or the page-level bar; the Ready countdown, swipe to dismiss, the bar's action
 // (Cancel, Read, Review, View result) and jumping to the working card. See DESIGN.md (generation status).
 // The code is the former app.js section, moved verbatim; app.js calls createGenerationBar where it used to be.
+import { localize, t } from '../core/i18n.js';
 
 export function createGenerationBar({
   $, activeChapter, activeVersion, releaseWarmup = () => {}, maybeStartBackgroundContext, notesProgressMessage, openReader,
@@ -29,18 +30,19 @@ export function createGenerationBar({
     const version = typeof activeVersion === 'function' ? activeVersion(chapter, story) : null;
     return Boolean(chapter && version && chapter.id === target.chapterId && version.id === target.versionId);
   }
-  function generationView(status) {
+  const generationView = status => { const view = englishView(status); return view && { ...view, message: localize(view.message) }; };
+  function englishView(status) {
     if (!status) return null;
     const pending = state.pendingReaderResult;
-    if (pending && pending.story.id === status.storyId) return { message: pending.saved ? 'Response saved. Finish request.' : 'Response needs saving.', action: pending.saved ? 'Finish request' : 'Save response', dismiss: false };
+    if (pending && pending.story.id === status.storyId) return { message: pending.saved ? t('Response saved. Finish request.') : t('Response needs saving.'), action: pending.saved ? t('Finish request') : t('Save response'), dismiss: false };
     // Define shows its progress and Cancel in the note popover at the word, so the bar stays hidden while that is open.
     if (status.phase === 'working' && status.kind === 'define' && definePopoverOpen()) return null;
     if (status.phase === 'working') {
       if (!generationLive()) return null;
-      if (status.readyTarget) return { message: status.message, action: `Read Ch. ${status.readyTarget.chapterNumber}`, dismiss: false, working: true, readyJump: true };
-      return { message: status.message, action: 'Cancel', dismiss: false, working: true };
+      if (status.readyTarget) return { message: status.message, action: localize(`Read Ch. ${status.readyTarget.chapterNumber}`), dismiss: false, working: true, readyJump: true };
+      return { message: status.message, action: t('Cancel'), dismiss: false, working: true };
     }
-    return { message: status.message, action: { cleanup: 'Finish request', error: 'Review', ready: status.actionLabel || 'View result' }[status.phase] || '', dismiss: true };
+    return { message: status.message, action: { cleanup: t('Finish request'), error: t('Review'), ready: status.actionLabel || t('View result') }[status.phase] || '', dismiss: true };
   }
   function paintGenerationBar(bar, view) {
     bar.hidden = !view;
@@ -60,7 +62,7 @@ export function createGenerationBar({
     if (jump) {
       jump.disabled = !view.canJump;
       jump.classList?.toggle?.('can-jump', Boolean(view.canJump));
-      jump.setAttribute?.('aria-label', view.canJump ? `${view.message}. Jump to generation details` : view.message);
+      jump.setAttribute?.('aria-label', view.canJump ? localize(`${view.message}. Jump to generation details`) : view.message);
     }
   }
   // Cancel is possible only while an operation stage or a memory request is live; the chapter card follows the bar.
@@ -142,7 +144,7 @@ export function createGenerationBar({
     } else if (runtime.readerGeneration?.phase === 'working' && runtime.readerGeneration.readyTarget && isViewingChapter(runtime.readerGeneration.readyTarget)) {
       delete runtime.readerGeneration.readyTarget;
       const op = runtime.pipeline?.records?.[0];
-      if (op?.earlyApplied) runtime.readerGeneration.message = typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : 'Adding notes…';
+      if (op?.earlyApplied) runtime.readerGeneration.message = typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : t('Adding notes…');
       if (state.activeChapterRequest?.storyId === state.readerId) state.activeChapterRequest.opened = true;
       $('reader-chapter-status').hidden = true;
       releaseWarmup(runtime.readerGeneration.storyId);
@@ -192,12 +194,12 @@ export function createGenerationBar({
   }
   async function openTargetChapter(target) {
     const story = state.stories.find(item => item.id === target.storyId);
-    if (!story) { toast('That story is no longer available.'); setReaderGeneration(null); return null; }
+    if (!story) { toast(t('That story is no longer available.')); setReaderGeneration(null); return null; }
     await ensureReaderOpen(story);
     // The result's own path is used, not whichever path happens to hold the same chapter version first.
     const holds = item => item.entries.some(entry => entry.chapterId === target.chapterId && entry.versionId === target.versionId);
     const path = story.paths.find(item => item.id === target.pathId && holds(item)) || story.paths.find(holds);
-    if (!path) { toast('That result is no longer available.'); setReaderGeneration(null); return null; }
+    if (!path) { toast(t('That result is no longer available.')); setReaderGeneration(null); return null; }
     if (story.activePathId !== path.id) {
       rememberReaderPosition();
       const previous = story.activePathId; story.activePathId = path.id;
@@ -218,8 +220,8 @@ export function createGenerationBar({
       return;
     }
     if (status.phase === 'cleanup') {
-      try { await releaseInvalidReaderResponse(); setReaderGeneration(null); toast('Request cancelled'); }
-      catch { toast('Could not finish cancelled request. Try again.'); }
+      try { await releaseInvalidReaderResponse(); setReaderGeneration(null); toast(t('Request cancelled')); }
+      catch { toast(t('Could not finish cancelled request. Try again.')); }
       return;
     }
     if (status.phase === 'working' && status.readyTarget) {
@@ -228,7 +230,7 @@ export function createGenerationBar({
       if (runtime.readerGeneration === status) {
         delete status.readyTarget;
         const op = runtime.pipeline?.records?.[0];
-        status.message = op?.earlyApplied && typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : 'Adding notes…';
+        status.message = op?.earlyApplied && typeof notesProgressMessage === 'function' ? notesProgressMessage(op) : t('Adding notes…');
         if (state.activeChapterRequest?.storyId === status.storyId) state.activeChapterRequest.opened = true;
         $('reader-chapter-status').hidden = true;
         releaseWarmup(status.storyId);

@@ -1,5 +1,6 @@
 // Reader → Define (PED-002): an on-demand vocabulary note for the selection, its popover and pending underline.
 // The code is the former js/reader-help.js section, moved verbatim; app.js calls createDefineNote where it used to be.
+import { explanationLanguage, localize, t } from '../core/i18n.js';
 import { DEFINE_INSTRUCTIONS, PROMPT_VERSION, defineInstructions } from '../generation/prompts.js';
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
 import { canonicalRange } from './reader-player.js';
@@ -88,8 +89,8 @@ export function createDefineNote({
     // Define also works while a shown chapter's vocabulary notes are still arriving (any chapter of any story):
     // the running operation has already saved its chapter, and the learner's note is kept and prevails.
     const notesOp = runtime.pipeline?.busy ? runtime.pipeline.records.find(op => op.earlyApplied) : null, alongside = Boolean(notesOp);
-    if (state.checkpointBlocked || (runtime.pipeline?.records.length && !alongside) || state.readerHelpBusy || state.readerEditBusy || (state.requestId && !alongside)) { toast('Another AI request is still running. Wait for it to finish.'); return; }
-    if (!validTextRange(version.story, passage.start, passage.end) || version.story.slice(passage.start, passage.end) !== passage.text) { toast('Select the word again to define it.'); return; }
+    if (state.checkpointBlocked || (runtime.pipeline?.records.length && !alongside) || state.readerHelpBusy || state.readerEditBusy || (state.requestId && !alongside)) { toast(t('Another AI request is still running. Wait for it to finish.')); return; }
+    if (!validTextRange(version.story, passage.start, passage.end) || version.story.slice(passage.start, passage.end) !== passage.text) { toast(t('Select the word again to define it.')); return; }
     const config = { ...lightTaskConfig(state, 'notes'), ...(alongside ? { alongsideNotes: true } : {}) };
     // The status bar keeps showing the notes' progress; the note popover shows this request.
     const setStatus = value => { if (!alongside) setReaderGeneration(value); };
@@ -102,24 +103,24 @@ export function createDefineNote({
       // A skeleton of the note: the same heading, with shimmering lines where the meaning will appear.
       showDefinePopover(passage, (item, popover, heading) => {
         item.classList.add('word-note-skeleton');
-        const status = document.createElement('span'); status.className = 'sr-only'; status.setAttribute('role', 'status'); status.textContent = 'Writing a vocabulary note…';
-        const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'icon-btn define-cancel'; cancel.setAttribute('aria-label', 'Cancel vocabulary note'); cancel.title = 'Cancel';
+        const status = document.createElement('span'); status.className = 'sr-only'; status.setAttribute('role', 'status'); status.textContent = t('Writing a vocabulary note…');
+        const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'icon-btn define-cancel'; cancel.setAttribute('aria-label', t('Cancel vocabulary note')); cancel.title = t('Cancel');
         cancel.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
         cancel.addEventListener('click', () => { defineRequestHost.querySelector('.reader-ai-cancel')?.click(); });
         const lines = ['92%', '64%'].map(width => { const line = document.createElement('span'); line.className = 'skeleton-line'; line.style.width = width; return line; });
         heading.append(cancel); item.append(status, ...lines);
       });
       markDefinePending(passage);
-      setStatus({ storyId: story.id, pathId: story.activePathId, chapterId: chapter.id, versionId: version.id, kind: 'define', phase: 'working', message: 'Writing a vocabulary note…' });
+      setStatus({ storyId: story.id, pathId: story.activePathId, chapterId: chapter.id, versionId: version.id, kind: 'define', phase: 'working', message: t('Writing a vocabulary note…') });
       const sameView = () => state.readerId === story.id && activeChapter().id === chapter.id && activeVersion().id === version.id;
       try {
-        const locale = resolveLocale(story.language);
+        const locale = resolveLocale(story.language), explaining = explanationLanguage(state);
         const input = { language: LANGUAGES[languageKey(story.language)] || languageName(story.language), languageCode: locale, difficulty: story.difficulty, chapter: { title: version.title || story.title, story: version.story }, start: passage.start, end: passage.end, passage: passage.text, sentence: passage.sentence || '', profile: passage.profile };
-        const raw = await readerAi('define', input, defineInstructions(locale), defineRequestHost, config);
+        const raw = await readerAi('define', input, defineInstructions(locale, explaining), defineRequestHost, config);
         let value;
         try { value = JSON.parse(String(raw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
         catch { throw new Error('The AI response was not valid JSON.'); }
-        const note = { ...validateDefinedNote(value, { title: version.title || story.title, story: version.story }, story.language, passage), createdAt: new Date().toISOString(), providerId: config.providerId, model: config.model, promptVersion: PROMPT_VERSION };
+        const note = { ...validateDefinedNote(value, { title: version.title || story.title, story: version.story }, story.language, passage, explaining), createdAt: new Date().toISOString(), providerId: config.providerId, model: config.model, promptVersion: PROMPT_VERSION };
         state.pendingReaderResult = { story, saved: false, alongsideNotes: alongside, preview: `${note.word} — ${note.meaning}`, readerLocation: { chapterId: chapter.id, versionId: version.id, helpId: '' }, apply() {
           const undoActivity = markStoryActivity(story);
           const before = version.glossary;
@@ -140,19 +141,19 @@ export function createDefineNote({
         try { await releaseInvalidReaderResponse(); } catch {}
         if (!alongside && runtime.readerGeneration?.storyId === story.id) {
           setReaderGeneration(cancelled
-            ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: 'Could not finish cancelled request.' } : null)
-            : { ...runtime.readerGeneration, phase: 'error', message: 'Request stopped.' });
+            ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish cancelled request.') } : null)
+            : { ...runtime.readerGeneration, phase: 'error', message: t('Request stopped.') });
         }
-        if (cancelled) { if (defineInProgress()) closeWordNote(); if (!state.pendingReaderRequestId) toast('Request cancelled'); return; }
+        if (cancelled) { if (defineInProgress()) closeWordNote(); if (!state.pendingReaderRequestId) toast(t('Request cancelled')); return; }
         // The note popover (or a toast after leaving the chapter) carries the failure and Retry, not the status bar.
         if (!alongside && !state.pendingReaderRequestId && runtime.readerGeneration?.storyId === story.id && !runtime.pipeline?.records.length) setReaderGeneration(null);
-        if (!sameView()) { toast(`Could not define: ${error.message}`); return; }
+        if (!sameView()) { toast(localize(`Could not define: ${error.message}`)); return; }
         if (runtime.pipeline?.records.length && !alongside) { closeWordNote(); renderCheckpointRecovery(); return; }
         const retrySelection = JSON.parse(JSON.stringify(passage));
         showDefinePopover(passage, (item, popover) => {
           const note = document.createElement('span'); note.setAttribute('role', 'alert');
           note.textContent = recoverySummary({ kind: 'define', error: error.message, failure: failureInfo(error, 'define') });
-          const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'word-note-view'; retry.textContent = 'Retry';
+          const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'word-note-view'; retry.textContent = t('Retry');
           retry.addEventListener('click', () => { closeWordNote(); void defineSelection(retrySelection); });
           item.append(note); popover.append(retry);
         });

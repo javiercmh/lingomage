@@ -1,6 +1,7 @@
 // Pure helpers for usage history: local-date keys, ranges, totals and wording. Dates are stored as
 // local calendar keys (YYYY-MM-DD) when the time was spent, so a later timezone change never
 // rewrites history.
+import { t, tn } from '../core/i18n.js';
 export const ACTIVITY_LABELS = {reading: 'Reading'};
 export const RANGES = [{id: 'today', label: 'Today'}, {id: 'week', label: 'Last 7 days'}, {id: 'all', label: 'All time'}];
 
@@ -61,9 +62,9 @@ export function summarize(usage, range, today, languageOrder = []) {
 export const hasUsage = usage => Object.values(usage.days).some(day => day.app > 0);
 
 export function formatDuration(ms) {
-  if (!(ms > 0)) return '0 minutes';
-  if (ms < 60000) return 'Less than 1 minute';
+  if (!(ms > 0)) return tn(0, '{n} minute', '{n} minutes');
+  if (ms < 60000) return t('Less than 1 minute');
   const minutes = Math.floor(ms / 60000), hours = Math.floor(minutes / 60), rest = minutes % 60;
-  const unit = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+  const unit = (count, word) => tn(count, `{n} ${word}`, `{n} ${word}s`);
   return [hours ? unit(hours, 'hour') : '', rest || !hours ? unit(rest, 'minute') : ''].filter(Boolean).join(' ');
 }

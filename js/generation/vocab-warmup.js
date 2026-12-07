@@ -2,6 +2,7 @@
 // as flip cards, one at a time with the meaning hidden until the learner taps (grammar focuses are not shown, learner
 // decision 2026-12-05). It reads the checkpoint and never changes it and makes no request. Nothing is scored; a
 // revealed or listened-to word counts as a lookup in the lookup history (PED-005), once per card and run.
+import { localize, t } from '../core/i18n.js';
 import { japaneseSegments } from '../reader/reader-text.js';
 import { speakSelection } from '../reader/reader-speech.js';
 import { speech } from '../bridge.js';
@@ -51,18 +52,18 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
   }
   function createView() {
     const root = document.createElement('section'); root.className = 'vocab-warmup'; root.hidden = true;
-    root.setAttribute('aria-label', 'Vocabulary warm-up');
+    root.setAttribute('aria-label', t('Vocabulary warm-up'));
     // Shown once the chapter can be read: the ready message with Read and Close beside it (learner decision, 2026-12-05).
     const ready = document.createElement('div'); ready.className = 'warmup-ready'; ready.hidden = true;
     const readyText = document.createElement('p'); readyText.className = 'warmup-ready-text'; readyText.setAttribute('role', 'status');
     const read = document.createElement('button'); read.type = 'button'; read.className = 'small-btn small-btn-strong warmup-read';
-    const close = document.createElement('button'); close.type = 'button'; close.className = 'icon-btn warmup-close'; close.setAttribute('aria-label', 'Close warm-up'); close.title = 'Close';
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'icon-btn warmup-close'; close.setAttribute('aria-label', t('Close warm-up')); close.title = t('Close');
     close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
     ready.append(readyText, read, close);
     read.addEventListener('click', () => { const opId = root.warmup.opId, offer = offers.get(opId); release(held.get(opId)); offer?.onRead?.(); });
     close.addEventListener('click', () => release(held.get(root.warmup.opId)));
     const head = document.createElement('div'); head.className = 'warmup-head';
-    const title = document.createElement('h3'); title.textContent = 'Warm up with this story’s words';
+    const title = document.createElement('h3'); title.textContent = t('Warm up with this story’s words');
     const count = document.createElement('span'); count.className = 'warmup-count sr-only'; // the dots show position visually
     head.append(title, count);
     // A native scroll-snap carousel (learner decision, 2026-12-05): the phone's own scrolling, with the next card
@@ -71,7 +72,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     const live = document.createElement('span'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite');
     const nav = document.createElement('div'); nav.className = 'warmup-nav';
     // Icons match the reader: chapter chevrons for paging; each card has the shared speaker in its corner.
-    const previous = document.createElement('button'); previous.type = 'button'; previous.className = 'small-btn warmup-step'; previous.setAttribute('aria-label', 'Previous card');
+    const previous = document.createElement('button'); previous.type = 'button'; previous.className = 'small-btn warmup-step'; previous.setAttribute('aria-label', t('Previous card'));
     previous.innerHTML = '<svg class="reader-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
     const dots = document.createElement('span'); dots.className = 'warmup-dots'; dots.setAttribute('aria-hidden', 'true');
     const next = document.createElement('button'); next.type = 'button'; next.className = 'small-btn warmup-step';
@@ -150,7 +151,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     if (!item || !speech.available) return;
     recordLookup(view, index, 'listen');
     try { await speakSelection(speech, item.front, resolveLocale(view.language) || SPEECH_LANGUAGES[view.language] || 'en'); }
-    catch (error) { toast(`Could not play audio: ${error.message}`); }
+    catch (error) { toast(localize(`Could not play audio: ${error.message}`)); }
   }
 
   // One slide per word (the card button and its speaker); rebuilt only for a new run or a furigana setting change.
@@ -174,7 +175,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
       card.append(front, back);
       card.addEventListener('click', () => flip(root, index));
       const speaker = document.createElement('button'); speaker.type = 'button'; speaker.className = 'icon-btn inline-listen warmup-listen';
-      speaker.title = 'Listen'; speaker.setAttribute('aria-label', `Listen to ${item.front}`);
+      speaker.title = t('Listen'); speaker.setAttribute('aria-label', localize(`Listen to ${item.front}`));
       speaker.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>';
       speaker.addEventListener('click', () => listen(root, index));
       const slide = document.createElement('div'); slide.className = 'warmup-slide';
@@ -193,22 +194,22 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     if (root.dataset.signature === signature) return;
     root.dataset.signature = signature;
     ready.hidden = !offer; root.classList.toggle('is-ready', Boolean(offer));
-    if (offer) { readyText.textContent = `✓ ${offer.message}`; read.textContent = 'Read'; read.setAttribute('aria-label', `Read: ${offer.message}`); root.dataset.storyId = String(held.get(view.opId)); }
-    count.textContent = `${view.index + 1} of ${view.cards.length}`;
+    if (offer) { readyText.textContent = `✓ ${offer.message}`; read.textContent = t('Read'); read.setAttribute('aria-label', localize(`Read: ${offer.message}`)); root.dataset.storyId = String(held.get(view.opId)); }
+    count.textContent = localize(`${view.index + 1} of ${view.cards.length}`);
     [...track.children].forEach((slide, index) => {
       const current = index === view.index, revealed = current && view.revealed, word = view.cards[index];
       const [card, speaker] = slide.children, back = card.children[1];
       speaker.hidden = !speech.available;
-      back.textContent = revealed ? word.back : current && !revealedOnce ? 'Tap to reveal meaning' : '';
+      back.textContent = revealed ? word.back : current && !revealedOnce ? t('Tap to reveal meaning') : '';
       back.classList.toggle('warmup-hint', !revealed);
       card.dataset.revealed = String(revealed);
-      card.setAttribute('aria-label', revealed ? `${word.front}: ${word.back}` : `${word.front}. Show the meaning`);
+      card.setAttribute('aria-label', revealed ? `${word.front}: ${word.back}` : localize(`${word.front}. Show the meaning`));
     });
     live.textContent = view.revealed ? `${item.front}: ${item.back}` : '';
     previous.disabled = view.index === 0;
     dots.replaceChildren();
     view.cards.forEach((_, index) => { const dot = document.createElement('i'); if (index === view.index) dot.className = 'on'; dots.append(dot); });
-    next.setAttribute('aria-label', view.index === view.cards.length - 1 ? 'Back to the first card' : 'Next card');
+    next.setAttribute('aria-label', view.index === view.cards.length - 1 ? t('Back to the first card') : t('Next card'));
   }
 
   const wasShown = opId => shown.has(opId);

@@ -51,7 +51,7 @@ function occurrences(haystack, needle) {
   return total;
 }
 
-// Every glossary meaning an item was looked up with, most recent first: {text, count, first, last, sentence}.
+// Every glossary meaning an item was looked up with, most recent first: {text, count, first, last, sentence, lang (absent: English)}.
 // The row shows only the latest, but all are kept so homographs can later be split into senses (PED-005).
 // Items saved before this list existed get one entry from their single meaning.
 const meaningsOf = item => item.meanings || (item.meaning ? [{text:item.meaning, count:lookups(item), first:item.first, last:item.last}] : []);
@@ -188,7 +188,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
     // meaning) or 'selection' (canonical selected text, without readings); both are keyed by text.
     // `where` is "storyId/versionId" and `paragraphIndex` the paragraph the lookup came from, when known; the
     // pair is counted per action in paragraphLookups so lookups can be set against reading time.
-    record({language, kind, word, meaning = '', action, sentence = '', where = '', paragraphIndex}) {
+    record({language, kind, word, meaning = '', lang = '', action, sentence = '', where = '', paragraphIndex}) {
       if (!LANGUAGE_ID.test(language || '') || !['note', 'selection'].includes(kind) || !/^[a-z][a-z0-9-]{0,31}$/.test(action || '')) return false;
       const text = lexicalText(kind === 'note' ? nfc(word).trim() : selectionText(word), language);
       if (!text) return false;
@@ -204,7 +204,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
         item.kind = 'note'; item.word = text.slice(0, MAX_WORD);
         const gloss = nfc(meaning).trim();
         if (gloss) {
-          const list = meaningsOf(item), entry = list.find(m => m.text === gloss) || {text:gloss, count:0, first:date};
+          const list = meaningsOf(item), entry = list.find(m => m.text === gloss) || {text:gloss, ...(lang ? {lang} : {}), count:0, first:date};
           entry.count += 1; entry.last = date; if (context) entry.sentence = context;
           item.meanings = [entry, ...list.filter(m => m !== entry)];
           item.meaning = gloss;

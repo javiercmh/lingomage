@@ -1,6 +1,7 @@
 // Shared language and regional locale registry.
 // Adding a regional locale for any language means adding one { code, label } entry to LANGUAGE_LOCALES.
 
+import { t } from './i18n.js';
 export const DEFAULT_LOCALES = {
   de: 'de-DE',
   es: 'es-CL',
@@ -86,5 +87,5 @@ export function selectedLocale(code, languageLocales = {}) {
 
 export function localeLabel(locale) {
   const resolved = resolveLocale(locale);
-  return localesFor(resolved).find(item => item.code === resolved)?.label || '';
+  return localesFor(resolved).find(item => item.code === resolved)?.label ? t(localesFor(resolved).find(item => item.code === resolved).label) : '';
 }

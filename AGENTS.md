@@ -14,6 +14,7 @@ Every doc, what it contains, and when to read or update it. Update the matching 
 | [`docs/architecture/overview.md`](docs/architecture/overview.md) | Platform, module responsibilities, version constants, how to run tests | Adding or moving a module; changing test tooling |
 | [`docs/architecture/data-and-storage.md`](docs/architecture/data-and-storage.md) | Every `data/*.json` file, required vs optional stores, invalid-file and save-failure rules, Library activity stamps | Touching saved data, validators or storage errors |
 | [`docs/architecture/generation-pipeline.md`](docs/architecture/generation-pipeline.md) | Generation stages, checkpoints, recovery, validation bounds, memory, help requests, background AI sessions | Changing prompts' plumbing, AI requests, retries or recovery |
+| [`docs/architecture/display-languages.md`](docs/architecture/display-languages.md) | App language and explanation language, translation catalogs, how messages are localized | Adding or changing any interface text or error message; changing the language of explanations |
 | [`docs/architecture/learner-tracking.md`](docs/architecture/learner-tracking.md) | Time tracking and lookup history/probable reading: counting rules and file formats | Changing what is counted or recorded about the learner |
 | [`docs/architecture/safeguards.md`](docs/architecture/safeguards.md) + `data/language-safeguards.json` | Registered language and generation safeguards and their tests | Changing generation or validation |
 | [`PACKAGING.md`](PACKAGING.md) | Manifest ownership, Chimera standalone build (`chimera.json`), App² updates, packaging, host APIs (AI, translation), local preview | Adding files, changing the manifest or host calls |
@@ -38,7 +39,7 @@ Every doc, what it contains, and when to read or update it. Update the matching 
 
 ## Product and content
 
-- Interface and glossary text are English. Targets: German, Japanese, Russian, Spanish; learners request regional varieties in language preferences.
+- The interface and AI-written explanations are available in English, German, Spanish, Japanese and Russian. Write interface text in English, wrap it in `t()`/`tn()`, and add it to every `js/i18n/` catalog ([display languages](docs/architecture/display-languages.md)). Targets: German, Japanese, Russian, Spanish; learners request regional varieties in language preferences.
 - Docs describe interface text; they never paste it. Wording (labels, helpers, prompts, toasts, errors) lives only in the code, with tests pinning it where it matters; `DESIGN.md` says what a message must convey and how long it may be (its "Write guidelines, not copy" rule). Control and section names may be named. `tests/docs-copy.mjs` fails when a sentence-like interface string appears verbatim in the docs.
 - Label product assumptions and evidence limits. Never claim certified CEFR alignment or proven learning effectiveness.
 - When prompts or learning behavior change: update the PED and language docs, increment `PROMPT_VERSION` in `js/generation/prompts.js` (where all prompts except story memory live), and preserve saved-story provenance. After a story or plan prompt change, offer to generate a new [story benchmark](docs/evaluation/generation-tests/story-benchmark/README.md) run; tests that need generated stories use the newest run.
@@ -46,7 +47,7 @@ Every doc, what it contains, and when to read or update it. Update the matching 
 
 ## Code rules
 
-- Structure: `index.html`, `css/style.css`, `js/app.js`, `js/bridge.js`, area folders `js/core/`, `js/generation/`, `js/reader/`, `js/screens/`, `js/tracking/`, `manifest.json`, `data/`. Keep `manifest.json` `files` and `app2Update` current.
+- Structure: `index.html`, `css/style.css`, `js/main.js` (entry), `js/app.js`, `js/bridge.js`, area folders `js/core/`, `js/generation/`, `js/reader/`, `js/screens/`, `js/tracking/`, `js/i18n/`, `manifest.json`, `data/`. Keep `manifest.json` `files` and `app2Update` current.
 - `js/app.js` only composes the app: state (every field declared upfront), the shared `runtime` bindings and one `create…(deps)` call per UI module in dependency order. Follow the module convention in [overview](docs/architecture/overview.md#module-convention) before moving code between modules. Shared mutable bindings go on `runtime`, never in accessor/setter pairs.
 - Test module behavior through its factory with `tests/support/factory-harness.mjs`, never by slicing source text.
 - Only `js/bridge.js` calls host APIs. No dependencies, no build step.

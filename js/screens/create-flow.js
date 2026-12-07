@@ -3,6 +3,7 @@
 // The code is the former app.js section, moved verbatim except that bindings other app.js code reassigns are
 // read and written on the shared `runtime` object (runtime.pipeline, runtime.readerGeneration, …).
 // app.js calls createCreateFlow where the section used to be.
+import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
 import { storyInstructions } from '../generation/prompts.js';
 import { lightModelChoice } from '../core/light-model.js';
@@ -20,11 +21,11 @@ export function createCreateFlow({
   async function generate(event) {
     event.preventDefault(); $('form-error').textContent = ''; $('create-error-details').textContent='';
     if (state.checkpointBlocked || runtime.pipeline?.records.length) { if (runtime.pipeline?.records.length) showPendingRecovery(); else showStorageErrors(); return; }
-    if (state.pendingReaderResult) { $('form-error').textContent = 'Save the completed reader response before generating another story.'; return; }
-    if (state.pendingGeneration) { $('form-error').textContent = 'Finish saving the completed story before generating another.'; return; }
+    if (state.pendingReaderResult) { $('form-error').textContent = t('Save the completed reader response before generating another story.'); return; }
+    if (state.pendingGeneration) { $('form-error').textContent = t('Finish saving the completed story before generating another.'); return; }
     if (runtime.backgroundRun) await stopBackgroundContext();
-    if (state.requestId || state.readerEditBusy || state.readerHelpBusy) { $('form-error').textContent = 'Finish the current AI request before generating another story.'; return; }
-    if (!ai.available) { $('form-error').textContent = 'Open App² → Settings → AI and connect a provider, then return here.'; return; }
+    if (state.requestId || state.readerEditBusy || state.readerHelpBusy) { $('form-error').textContent = t('Finish the current AI request before generating another story.'); return; }
+    if (!ai.available) { $('form-error').textContent = t('Open App² → Settings → AI and connect a provider, then return here.'); return; }
     try {
       const {providers} = await ai.providers();
       const connected = providers?.filter(provider => provider.connected) || [];
@@ -44,12 +45,12 @@ export function createCreateFlow({
       const requestInput = storyInput();
       const requestProfile = JSON.parse(requestInput);
       $('story-form').hidden = true; $('loading-card').hidden = false; { const root = createProgressRoot(); root.hidden = true; delete root.dataset.signature; }
-      runtime.creatingStory = true; setReaderGeneration({storyId:null,phase:'working',message:'Writing your story…'});
-      $('generation-status').textContent = ai.developmentMock ? 'Using the offline development response.' : 'Weaving your ideas into a story.';
-      const op = await runContentOperation({kind:'create', language:locale, input:requestProfile, profileVersion:PROFILE_DEFINITIONS.version, instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale), config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false}});
+      runtime.creatingStory = true; setReaderGeneration({storyId:null,phase:'working',message:t('Writing your story…')});
+      $('generation-status').textContent = ai.developmentMock ? t('Using the offline development response.') : t('Weaving your ideas into a story.');
+      const op = await runContentOperation({kind:'create', language:locale, input:requestProfile, profileVersion:PROFILE_DEFINITIONS.version, instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale), config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false,...explanationField(state)}});
       showOperationResult(op);
     } catch (error) {
-      if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast('Generation cancelled'); return; }
+      if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast(t('Generation cancelled')); return; }
       notifyStopped('create');
       if (state.requestId && !state.pendingGeneration && !runtime.pipeline?.records.length) {
         try { await ai.acknowledge(state.requestId); state.requestId = null; state.pendingStoryRequestId = null; }
@@ -60,21 +61,21 @@ export function createCreateFlow({
       if (!op) appendFailureDetails($('create-error-details'), failureInfo(error,'setup'));
       else requestAnimationFrame(()=>revealRecovery(op));
       // A deliberate cancel leaves no status; a failure with saved progress points to its recovery.
-      if (runtime.readerGeneration?.storyId == null) setReaderGeneration(op ? {storyId:null,phase:'error',message:op.discardRequested ? discardFailureMessage(op) : 'Story generation stopped.'} : null);
+      if (runtime.readerGeneration?.storyId == null) setReaderGeneration(op ? {storyId:null,phase:'error',message:op.discardRequested ? discardFailureMessage(op) : t('Story generation stopped.')} : null);
     } finally { runtime.creatingStory = false; $('loading-card').hidden = true; $('story-form').hidden = false; renderCheckpointRecovery(); renderReaderGeneration(); }
   }
   $('story-form').addEventListener('submit', generate);
   $('language').addEventListener('change', () => populateDifficulty());
-  $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = readingDescription($('language').value,$('difficulty').value); });
+  $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); });
   $('cancel-generation').addEventListener('click', async () => { try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message); } });
 
   function renderRecoveryPanel(container, pending, savedLabel) {
     container.textContent = ''; container.hidden = !pending;
     if (!pending) return;
     const note = document.createElement('p'); note.className = 'helper';
-    note.textContent = pending.error || (pending.saved ? savedLabel : 'The completed story is waiting to be saved.');
+    note.textContent = localize(pending.error) || (pending.saved ? savedLabel : t('The completed story is waiting to be saved.'));
     const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'secondary-btn';
-    retry.textContent = pending.saved ? 'Finish request' : 'Retry save';
+    retry.textContent = pending.saved ? t('Finish request') : t('Retry save');
     retry.addEventListener('click', async () => {
       retry.disabled = true;
       if (pending.saved) await finishGeneratedRequest();
@@ -85,8 +86,8 @@ export function createCreateFlow({
   }
   function renderGenerationRecovery() {
     const pending = state.pendingGeneration;
-    renderRecoveryPanel($('generation-recovery-create'), pending, 'Story saved. Finish releasing the AI request to continue.');
-    renderRecoveryPanel($('generation-recovery-reader'), pending?.saved ? pending : null, 'Story saved. Finish releasing the AI request to continue.');
+    renderRecoveryPanel($('generation-recovery-create'), pending, t('Story saved. Finish releasing the AI request to continue.'));
+    renderRecoveryPanel($('generation-recovery-reader'), pending?.saved ? pending : null, t('Story saved. Finish releasing the AI request to continue.'));
   }
   async function finishGeneratedRequest() {
     const pending = state.pendingGeneration;
@@ -97,7 +98,7 @@ export function createCreateFlow({
       state.pendingStoryRequestId = null; state.pendingGeneration = null;
       renderGenerationRecovery(); return true;
     } catch (error) {
-      pending.error = `Story saved. Could not finish the AI request: ${error.message}`;
+      pending.error = localize(`Story saved. Could not finish the AI request: ${error.message}`);
       renderGenerationRecovery(); return false;
     }
   }
@@ -115,7 +116,7 @@ export function createCreateFlow({
       if (state.requestId === pending.requestId) state.requestId = null;
       state.pendingStoryRequestId = null; state.pendingGeneration = null;
     } catch (error) {
-      pending.error = pending.saved ? `Story saved. Could not finish the AI request: ${error.message}` : `Could not save the story: ${error.message}`;
+      pending.error = pending.saved ? localize(`Story saved. Could not finish the AI request: ${error.message}`) : localize(`Could not save the story: ${error.message}`);
     }
     renderGenerationRecovery();
     if (!pending.saved) return false;

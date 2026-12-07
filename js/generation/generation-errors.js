@@ -1,3 +1,4 @@
+import { localize, t } from '../core/i18n.js';
 import { pathLabel, continueChapterNumber } from '../core/story-model.js';
 // Background work that Android or the operation session did not allow to continue. Local pause
 // (background_paused) means the page was hidden and no session was held, so no host call was made.
@@ -32,7 +33,7 @@ export function failureInfo(error, stage, phase = '') {
 // Identify the captured destination, rather than whichever chapter the learner is now viewing.
 export function operationLabel(op, stories = [], languageName = '') {
   if (!op) return '';
-  if (op.kind === 'create') return `New ${languageName || op.language || ''} story${op.input?.difficulty ? ` · ${op.input.difficulty}` : ''}`;
+  if (op.kind === 'create') return `${localize(`New ${languageName || op.language || ''} story`)}${op.input?.difficulty ? ` · ${op.input.difficulty}` : ''}`;
   const story=stories.find(item=>item.id === op.target?.storyId);
   const path=story?.paths?.find(item=>item.id === op.target?.pathId)
     || (op.kind === 'examples' || op.kind === 'notes' ? story?.paths?.find(item=>item.entries.some(entry=>entry.chapterId === op.target?.chapterId && entry.versionId === op.target?.versionId)) : null);
@@ -48,11 +49,12 @@ export function operationLabel(op, stories = [], languageName = '') {
     : ({rewrite:'Rewriting',examples:'Examples for',notes:'Vocabulary notes for'}[op.kind] || 'Generating');
   const destination=story ? `“${story.title || 'Untitled story'}”` : 'a saved story';
   const replaceEnd=continueMode === 'replace' && entries ? entries.length : -1;
-  const chapterLabel=index >= 0 ? (replaceEnd > index + 1 ? ` · Chapters ${index + 1}–${replaceEnd}` : ` · Chapter ${index + 1}`) : '';
-  return `${action} ${destination}${chapterLabel}${story?.paths?.length > 1 && path ? ` · ${pathLabel(story, path)}` : ''}`;
+  const chapterLabel=index >= 0 ? (replaceEnd > index + 1 ? ` · ${localize(`Chapters ${index + 1}–${replaceEnd}`)}` : ` · ${localize(`Chapter ${index + 1}`)}`) : '';
+  return `${localize(`${action} ${destination}`)}${chapterLabel}${story?.paths?.length > 1 && path ? ` · ${pathLabel(story, path)}` : ''}`;
 }
 
-export function discardFailureMessage(op) {
+export const discardFailureMessage = op => localize(englishDiscardFailure(op));
+function englishDiscardFailure(op) {
   const failure=op?.failure;
   if (failure?.category === 'storage' || failure?.phase === 'checkpoint') return "Couldn't remove saved progress. Try again.";
   if (failure?.phase === 'cancel') return "Couldn't stop the AI request. Try again.";
@@ -69,10 +71,11 @@ function usageLimitReason(op, failure) {
   const message = failureInfo(new Error(failure.message), op.stage).message;
   return `The AI provider reported a rate limit or usage limit: ${message}${saved} Resume ${parts.length > 1 ? 'runs the missing parts one at a time' : 'runs the unfinished step again'}; if the limit is your plan's quota, it fails again until the quota resets.`;
 }
-export function recoverySummary(op) {
+export const recoverySummary = op => localize(englishSummary(op));
+function englishSummary(op) {
   const names={create:'Story generation',continue:'Story continuation',rewrite:'Chapter rewrite',examples:'Example generation',notes:'Vocabulary notes rebuild',explain:'Explanation',initial:'Explanation',detail:'More detail',define:'Vocabulary note'};
   const stages={plan:'language planning',prose:'writing',polish:'writing',notes:'vocabulary notes',readings:'Japanese readings',enrich:op.parallel && !Object.keys(op.parallel).some(name => name === 'readings' || name.startsWith('readings-')) ? 'vocabulary notes' : 'vocabulary notes and readings',ready:'saving',applied:'finishing the request',setup:'setup',detail:'more detail',initial:'explanation'};
-  if (op.discardRequested) return discardFailureMessage(op);
+  if (op.discardRequested) return englishDiscardFailure(op);
   if (!op.error) return 'An unfinished request has saved progress. Resume it or discard this attempt.';
   const failure=op.failure || failureInfo(new Error(op.error),op.stage);
   const message=failureInfo(new Error(failure.message),op.stage).message;
@@ -90,7 +93,7 @@ export function recoverySummary(op) {
 }
 export function appendFailureDetails(box, failure) {
   const details=document.createElement('details'); details.className='failure-details';
-  const summary=document.createElement('summary'); summary.textContent='Technical details';
+  const summary=document.createElement('summary'); summary.textContent=t('Technical details');
   const text=document.createElement('pre'); text.textContent=[failure.stage && `Stage: ${failure.stage}`,failure.phase && `Operation: ${failure.phase}`,failure.code && `Code: ${failure.code}`,failureInfo(new Error(failure.message),failure.stage).message].filter(Boolean).join('\n');
   details.append(summary,text); box.append(details);
 }

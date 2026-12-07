@@ -1,6 +1,7 @@
 // Reader → Share: the share dialog (notes switch, row summaries, download/send/copy actions) and Library → Import story.
 // The code is the former app.js section, moved verbatim, plus openShareDialog (formerly in js/reader-help.js) at the end;
 // app.js calls createShareDialog where the section used to be.
+import { localize, t } from '../core/i18n.js';
 import { storyExportFile, downloadStoryFile, shareStoryFile, chapterShareText, storyShareText, copyText, shareText, STORY_IMPORT_MAX_BYTES, importStoryFile, shareTargets } from './story-share.js';
 import { pathLabel } from '../core/story-model.js';
 import { save, isNative, share } from '../bridge.js';
@@ -13,7 +14,7 @@ export function createShareDialog({
   // Row summaries state which text each row holds; the notes switch is shown once, above the rows.
   function updateShareSummaries() {
     const context = state.shareDialog; if (!context) return;
-    $('share-story-sub').textContent = `All chapters${context.storyline ? ` · ${context.storyline}` : ''}`;
+    $('share-story-sub').textContent = `${t('All chapters')}${context.storyline ? ` · ${context.storyline}` : ''}`;
     $('share-chapter-sub').textContent = context.chapterTitle || '';
   }
   function resetCopyLabels() {
@@ -59,15 +60,15 @@ export function createShareDialog({
         // Copying keeps the sheet open so both texts can be copied; the button confirms in place.
         const button = $(`share-${scope}-copy`); resetCopyLabels();
         button.classList.toggle('copied', true);
-        $('share-live').textContent = `${scope === 'chapter' ? 'Chapter text' : 'Story text'} copied`;
+        $('share-live').textContent = localize(`${scope === 'chapter' ? 'Chapter text' : 'Story text'} copied`);
         state.shareCopiedTimer = setTimeout(resetCopyLabels, 1500);
         return;
       }
-      if (result.done) toast(`Story file ${result.done}`);
+      if (result.done) toast(localize(`Story file ${result.done}`));
       if (state.shareDialog === context) $('share-dialog').close();
     } catch (error) {
       console.warn(error);
-      toast(file && action === 'download' ? (error.code === 'too_large' ? 'This story is too large to download.' : 'Could not download the story file.') : action === 'copy' ? 'Could not copy the text.' : 'Could not share the story.');
+      toast(file && action === 'download' ? (error.code === 'too_large' ? t('This story is too large to download.') : t('Could not download the story file.')) : action === 'copy' ? t('Could not copy the text.') : t('Could not share the story.'));
     } finally { context.busy = false; SHARE_ACTIONS.forEach(id => { $(id).disabled = false; }); }
   }
   $('share-download').addEventListener('click', () => runShareAction('download', 'file'));
@@ -80,9 +81,9 @@ export function createShareDialog({
   // Library → Import story…: a standard file input (App² serves Android's document picker). The copy gets a new
   // identity and joins the Library through the normal stories save; cancellation and any failure leave data unchanged.
   async function importStoryFromFile(file) {
-    if (file.size > STORY_IMPORT_MAX_BYTES) throw Object.assign(new Error('too large'), {userMessage:'This file is too large to be a LingoMage story file.'});
+    if (file.size > STORY_IMPORT_MAX_BYTES) throw Object.assign(new Error('too large'), {userMessage:t('This file is too large to be a LingoMage story file.')});
     let text;
-    try { text = await file.text(); } catch { throw Object.assign(new Error('unreadable'), {userMessage:'Could not read this file.'}); }
+    try { text = await file.text(); } catch { throw Object.assign(new Error('unreadable'), {userMessage:t('Could not read this file.')}); }
     workspaceStorage.assertWritable(['data/stories.json']);
     const story = importStoryFile(text, {existingIds:state.stories.map(item => item.id), normalizeChapters});
     markStoryActivity(story, new Date(), 'updated');
@@ -102,33 +103,33 @@ export function createShareDialog({
     state.importingStory = true; $('import-story').disabled = true;
     try {
       const story = await importStoryFromFile(file);
-      libraryChanged(); toast(`Imported “${story.title || 'Untitled story'}”`);
+      libraryChanged(); toast(localize(`Imported “${story.title || 'Untitled story'}”`));
     } catch (error) {
       console.warn(error);
-      toast(error.userMessage || (['store_invalid', 'write_failed'].includes(error.code) ? error.message : 'Could not import the story. Your stories are unchanged.'));
+      toast(error.userMessage || (['store_invalid', 'write_failed'].includes(error.code) ? error.message : t('Could not import the story. Your stories are unchanged.')));
     } finally { state.importingStory = false; $('import-story').disabled = false; input.value = ''; $('import-story').focus({preventScroll:true}); }
   });
   function openShareDialog(story, {chapterIndex = null, trigger}) {
     const saved = workspaceStorage.entries.get('data/stories.json')?.value.find(item => item.id === story.id);
-    if (!saved) { toast('Could not share the story.'); return; }
+    if (!saved) { toast(t('Could not share the story.')); return; }
     const snapshot = JSON.parse(JSON.stringify(saved));
     const modelStory = JSON.parse(JSON.stringify(snapshot));
     const chapter = chapterIndex === null ? null : pathChapters(modelStory)[chapterIndex];
     state.shareDialog = {story:snapshot, modelStory, chapter, chapterIndex, trigger, id:story.id};
     const targets = shareTargets({save, share, isNative});
-    $('share-title').textContent = snapshot.title || 'Untitled story';
+    $('share-title').textContent = snapshot.title || t('Untitled story');
     $('share-send-file').hidden = !targets.shareFile; $('share-download').hidden = !targets.download;
     // The first available file action is the primary one (Share in App², Save backup otherwise): only its icon is accent-tinted.
     const primary = targets.shareFile ? $('share-send-file') : $('share-download');
     for (const button of [$('share-send-file'), $('share-download')]) button.querySelector('.share-row-icon').classList.toggle('small-btn-strong', button === primary);
     $('share-chapter-send').hidden = $('share-story-send').hidden = !targets.shareText;
     $('share-chapter-row').hidden = !chapter;
-    const name = chapter ? `Chapter ${chapterIndex + 1}` : '';
+    const name = chapter ? localize(`Chapter ${chapterIndex + 1}`) : '';
     $('share-chapter-name').textContent = name;
     state.shareDialog.chapterTitle = chapter ? activeVersion(chapter, modelStory).title || '' : '';
     state.shareDialog.storyline = modelStory.paths.length > 1 ? pathLabel(modelStory, selectedPath(modelStory)) : '';
-    $('share-chapter-copy').setAttribute('aria-label', `Copy ${name} text`); $('share-chapter-send').setAttribute('aria-label', `Share ${name} text`);
-    $('share-story-copy').setAttribute('aria-label', 'Copy whole story text'); $('share-story-send').setAttribute('aria-label', 'Share whole story text');
+    $('share-chapter-copy').setAttribute('aria-label', localize(`Copy ${name} text`)); $('share-chapter-send').setAttribute('aria-label', localize(`Share ${name} text`));
+    $('share-story-copy').setAttribute('aria-label', t('Copy whole story text')); $('share-story-send').setAttribute('aria-label', t('Share whole story text'));
     $('share-notes').checked = state.shareVocabularyNotes === true; $('share-live').textContent = ''; resetCopyLabels(); updateShareSummaries();
     $('share-dialog').showModal(); primary.focus();
   }

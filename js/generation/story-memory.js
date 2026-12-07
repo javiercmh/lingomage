@@ -5,6 +5,7 @@
 // they start or advance, and to the characters who know about them; beliefs record what characters think,
 // including false beliefs. The model never rewrites memory: it returns changes, and code checks every
 // reference before merging them (PED-003).
+import { t } from '../core/i18n.js';
 export const MEMORY_VERSION = '3';
 // The memory prompts carry their own versions, so a change to other app prompts (PROMPT_VERSION) does not
 // discard every saved summary. Increment one when its instructions change; cache keys and records use it.
@@ -395,7 +396,7 @@ export function createStoryMemory({state, normalizeChapters, readerAi, savePendi
       if (!text || estimateTokens(text) > budget) continue;
       budget -= estimateTokens(text); sourceExcerpts.push({ source: label, text });
     }
-    loading.querySelector('strong').textContent = 'Condensing story memory…';
+    loading.querySelector('strong').textContent = t('Condensing story memory…');
     const raw = await readerAi('memory-compact', {
       previousArcs: memory.arcs,
       maxArcTextCharacters: [...memory.arcs.map(arc => arc.text), ...candidates.map(event => event.event)].join('\n').length - 1,
@@ -466,7 +467,7 @@ export function createStoryMemory({state, normalizeChapters, readerAi, savePendi
         const key = summaryKey(prefix, index);
         let next = saved(records(), prefix, index);
         if (!next) {
-          loading.querySelector('strong').textContent = 'Preparing story context…';
+          loading.querySelector('strong').textContent = t('Preparing story context…');
           const raw = await readerAi('summary', { previousMemory: memory, chapterChunk: chunks[index], chapterTitle: version.title, chunkIndex: index, chunkCount: chunks.length, learnerRequest: version.prompt || '' }, SUMMARY_INSTRUCTIONS, requestPanel, config);
           const { memory: updated, report } = applyUpdate(memory, raw, { chunk: chunks[index], source: { version: version.id, chunk: index } });
           next = updated;

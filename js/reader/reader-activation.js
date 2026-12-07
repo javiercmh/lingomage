@@ -1,5 +1,6 @@
 // Reader text can carry a vocabulary note (glossary trigger) and a saved explanation (mark) on the same
 // characters, nested in either order. These helpers decide what an activation reaches and route it.
+import { localize, t } from '../core/i18n.js';
 import { firstGlossaryMatches } from './reader-text.js';
 
 const GLOSSARY = '.gloss-note-trigger';
@@ -37,7 +38,7 @@ export function indexGlossaryTriggers(root, canonical, glossary = []) {
 export function normalizeReaderControls(root) {
   for (const fragment of root.querySelectorAll(GLOSSARY)) {
     const info = glossaryForTrigger(fragment);
-    if (info) info.trigger.setAttribute('aria-label', `Word note for ${info.surface}`);
+    if (info) info.trigger.setAttribute('aria-label', localize(`Word note for ${info.surface}`));
   }
   const marks = [...root.querySelectorAll(MARK)], labels = new Map(), seen = new Set();
   for (const mark of marks) if (mark.getAttribute('aria-label')) labels.set(mark.dataset.helpId, mark.getAttribute('aria-label'));
@@ -46,11 +47,11 @@ export function normalizeReaderControls(root) {
     mark.removeAttribute('role'); mark.removeAttribute('tabindex'); mark.removeAttribute('aria-label');
     if (mark.closest(GLOSSARY) || seen.has(id)) continue;
     seen.add(id); mark.setAttribute('role', 'button'); mark.tabIndex = 0;
-    mark.setAttribute('aria-label', labels.get(id) || 'Show saved explanation');
+    mark.setAttribute('aria-label', labels.get(id) || t('Show saved explanation'));
   }
   for (const fragment of root.querySelectorAll(GLOSSARY)) {
     const info = glossaryForTrigger(fragment);
-    if (info && fragment.querySelector(MARK)) info.trigger.setAttribute('aria-label', `Word note for ${info.surface}, with a saved explanation`);
+    if (info && fragment.querySelector(MARK)) info.trigger.setAttribute('aria-label', localize(`Word note for ${info.surface}, with a saved explanation`));
   }
 }
 

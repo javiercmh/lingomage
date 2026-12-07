@@ -1,5 +1,6 @@
 // Background story context: prepares story memory for a path while the learner reads (Settings → Story memory).
 // The code is the former app.js section, moved verbatim; app.js calls createBackgroundContext where it used to be.
+import { localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
 import { failureInfo } from './generation-errors.js';
 import { lightTaskConfig } from '../core/light-model.js';
@@ -30,13 +31,13 @@ export function createBackgroundContext({
     const run = runtime.backgroundRun = { storyId: story.id, entries, stopped: false, cancelledByUser: false };
     const loading = document.createElement('div'); loading.append(document.createElement('strong'));
     run.host = document.createElement('span'); run.host.hidden = true; document.body.append(run.host);
-    const status = { storyId: story.id, phase: 'working', message: 'Preparing story context in the background…' };
+    const status = { storyId: story.id, phase: 'working', message: t('Preparing story context in the background…') };
     setReaderGeneration(status);
     run.promise = (async () => {
       try { await prepareStoryMemory(story, entries, loading, { ...lightTaskConfig(state), signal: run }, run.host); }
       catch (error) {
         // Stopping, cancelling or a hidden page is not a failure; Continue prepares whatever is missing.
-        if (!run.stopped && !run.cancelledByUser && error.message !== 'Request cancelled.' && error.code !== 'background_paused') toast(`Story context was not prepared in the background: ${failureInfo(error, 'context', 'request').message} Continue will prepare it.`);
+        if (!run.stopped && !run.cancelledByUser && error.message !== 'Request cancelled.' && error.code !== 'background_paused') toast(localize(`Story context was not prepared in the background: ${failureInfo(error, 'context', 'request').message} Continue will prepare it.`));
       } finally {
         run.host.remove(); runtime.backgroundRun = null;
         // An unsaved summary keeps the status, which then offers Save response.
