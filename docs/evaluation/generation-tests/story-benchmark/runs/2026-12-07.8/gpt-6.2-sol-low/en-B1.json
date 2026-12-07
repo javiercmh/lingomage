@@ -1,0 +1,44 @@
+{
+  "id": "en-B1",
+  "language": "en",
+  "level": "B1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:25.419Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "destination",
+        "meaning": "the place a ticket is for"
+      },
+      {
+        "word": "platform",
+        "meaning": "the area where passengers wait to board a train"
+      },
+      {
+        "word": "compare",
+        "meaning": "look at both tickets to see how they differ"
+      },
+      {
+        "word": "mix-up",
+        "meaning": "a mistake that caused confusion"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past simple and past continuous",
+        "explanation": "Use the past continuous for an ongoing action and the past simple for the moment the friends notice the mistake."
+      },
+      {
+        "focus": "Cause and result with because and so",
+        "explanation": "Use because to give a reason and so to show what the friends decide to do as a result."
+      }
+    ],
+    "guidance": "Keep the discovery at the station and make it visible: have the friends put their tickets side by side and read the two town names aloud to clarify destination. If platform matters, show people waiting there to get on the train. End when the friends agree on what to do next."
+  },
+  "title": "Two Tickets to Milton",
+  "story": "Anna and Ben were standing near the entrance to platform four. Beyond the gate, people with bags and suitcases were waiting to get on the train. Anna pulled her yellow scarf tighter. A cold wind was blowing through the station.\n\n“Your aunt’s café is near the station, right?” Ben asked. “I didn’t have breakfast.”\n\n“Just across the road,” Anna said. “She’s saving us a table by the window.”\n\nBen was taking his ticket out of his coat pocket when he noticed the name at the top. “Wait. Which Milton are we going to?”\n\nAnna stopped. “What do you mean, which Milton?”\n\nBen put his ticket on the wide windowsill beside the gate, and Anna laid hers next to it so they could compare them. Both tickets said Saturday. Both were for trains leaving that morning. But the destinations, printed in large letters, were different.\n\n“Milton-on-Sea,” Anna read from her ticket.\n\n“Milton Green,” Ben read from his.\n\nFor a moment they just looked at each other. Then Ben ran a hand over his short hair. “I only typed ‘Milton’ when I bought mine. I picked the first place on the list.”\n\nAnna looked through the gate. The train was already at the platform, but nobody was getting on yet. Their train was due to leave in twelve minutes.\n\n“Could I just buy another ticket on my phone?” Ben asked.\n\n“You could, but let’s ask at the ticket office first. They might be able to change yours.”\n\nBen glanced at the clock. “Will we have time?”\n\nAnna could see the ticket office from where they stood. There was only one customer at the window, so she picked up both tickets and handed Ben his.\n\n“Let’s ask now,” she said. “If we miss this train, I’ll call my aunt.”\n\n“Agreed,” Ben said. “And this time I’ll say the whole name.”"
+}

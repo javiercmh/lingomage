@@ -1,0 +1,48 @@
+{
+  "id": "de-A2-parcel",
+  "language": "de",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:48:17.046Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Paket",
+        "meaning": "parcel"
+      },
+      {
+        "word": "abholen",
+        "meaning": "to pick up"
+      },
+      {
+        "word": "der Aufkleber",
+        "meaning": "label on the parcel"
+      },
+      {
+        "word": "gehören",
+        "meaning": "to belong to"
+      },
+      {
+        "word": "verwechseln",
+        "meaning": "to mix up"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "gehören + dative",
+        "explanation": "Use the dative for the owner, as in „Das Paket gehört mir.“"
+      },
+      {
+        "focus": "Separable verb abholen",
+        "explanation": "In a simple main clause, the prefix goes at the end, as in „Ich hole mein Paket ab.“"
+      }
+    ],
+    "guidance": "Keep the mix-up at the shop counter. If you use „Aufkleber“, show the shopkeeper pointing to the name on the box; make the mix-up clear by having the customer read the name and say it isn’t theirs."
+  },
+  "title": "Zwei Pakete am Ladentisch",
+  "story": "Mia geht zum Ladentisch. Hinter dem Tisch steht Herr Bauer. Neben ihm liegen zwei Pakete.\n\n„Guten Tag! Ich hole mein Paket ab“, sagt Mia und zeigt ihm die Nachricht auf ihrem Handy.\n\n„Ah, das kleine Paket“, sagt Herr Bauer. Er schiebt es zu Mia. „Das gehört Ihnen.“\n\nMia will das Paket nehmen, aber dann zeigt Herr Bauer auf den Aufkleber oben auf dem Karton. „Hier steht Ihr Name.“\n\nMia liest den Namen laut: „Paul Bauer.“ Sie schaut ihn an. „Das bin ich nicht. Ich heiße Mia Wolf.“\n\nHerr Bauer lacht. „Paul Bauer, das bin ja ich! Ich habe die Pakete verwechselt.“ Er legt das kleine Paket neben die Kasse und dreht das große Paket um. Auf der anderen Seite steht „Mia Wolf“.\n\n„Das gehört mir“, sagt Mia. Sie nimmt das Paket mit beiden Händen. „Oh, das ist aber schwer!“\n\n„Was ist denn da drin?“, fragt Herr Bauer.\n\nMia lächelt. „Das weiß ich auch nicht. Meine Schwester hat mir nur geschrieben: Mach es erst zu Hause auf!“"
+}

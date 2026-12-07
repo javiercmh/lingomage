@@ -1,0 +1,48 @@
+{
+  "id": "de-B1",
+  "language": "de",
+  "level": "B1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:48:37.153Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Reiseziel",
+        "meaning": "destination"
+      },
+      {
+        "word": "die Fahrkarte",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "das Gleis",
+        "meaning": "track where the train stops"
+      },
+      {
+        "word": "auffallen",
+        "meaning": "to catch someone's attention"
+      },
+      {
+        "word": "vergleichen",
+        "meaning": "to compare"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Präteritum in narration",
+        "explanation": "Use common past forms like stand, sah and stand auf to narrate the friends’ actions and what they saw on the tickets."
+      },
+      {
+        "focus": "weil clauses",
+        "explanation": "Use weil with the verb at the end to explain why the friends stop before boarding."
+      }
+    ],
+    "guidance": "Keep the friends on the same platform and let them hold their tickets side by side and read out the two city names as a clue to Reiseziel. If Gleis matters, show the train pulling in beside the numbered sign. Name the friends when switching between their reactions."
+  },
+  "title": "Zwei Fahrkarten, zwei Städte",
+  "story": "Mara und Ben warteten an Gleis 4. Mara trug eine rote Mütze, Ben hatte seinen großen blauen Rucksack dabei. Auf der Bank zwischen ihnen stand eine Tüte mit zwei belegten Brötchen. Die wollten sie erst im Zug essen.\n\nAls der Zug neben dem Schild mit der großen Vier hielt, stand Mara auf und nahm die Tüte. Ben zog seine Fahrkarte aus der Jackentasche.\n\n„Wagen sieben“, sagte er. „Und du?“\n\nMara sah auf ihre Fahrkarte. Dabei fiel ihr auf, dass oben ein anderer Stadtname stand als auf Bens Karte. „Warte mal. Zeig mir deine noch einmal.“\n\nSie hielten die Fahrkarten nebeneinander und verglichen die Reiseziele.\n\n„Bremen“, las Mara vor.\n\n„Bremerhaven“, las Ben. Er schaute zu den offenen Türen. „Aber wir wollten doch nach Bremen.“\n\nDie ersten Leute stiegen ein. Mara blieb neben der Bank stehen, weil sie nicht wusste, ob Bens Fahrkarte auch für diesen Zug galt.\n\nBen holte sein Handy heraus und öffnete die Buchung. „Jetzt weiß ich, was passiert ist“, sagte er. „Ich habe gestern bei der Suche nur ‚Brem‘ eingegeben und dann gleich auf den ersten Vorschlag getippt.“\n\nMara sah ihn an. „Du wolltest doch schon in Bremen mit mir frühstücken, nicht erst am Meer.“\n\nBen lachte kurz, aber dann blickte er wieder zum Zug. Über einer Tür leuchtete das Wort „Bremen“.\n\n„Vielleicht fährt mein Zug auch über Bremen“, sagte Ben. „Aber ich will nicht einfach einsteigen.“\n\nWeiter vorne am Gleis stand eine Zugbegleiterin. Sie half gerade einem Mann mit einem großen Koffer. Mara steckte ihre Fahrkarte ein und reichte Ben die Tüte.\n\n„Komm“, sagte sie. „Wir fragen sie. Und wenn wir den nächsten Zug nehmen müssen, essen wir die Brötchen eben hier.“"
+}

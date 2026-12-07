@@ -1,0 +1,48 @@
+{
+  "id": "de-B2-parcel",
+  "language": "de",
+  "level": "B2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:44:39.365Z",
+  "seconds": 19,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Abholschein",
+        "meaning": "parcel pickup slip"
+      },
+      {
+        "word": "der Empfänger",
+        "meaning": "person the parcel is addressed to"
+      },
+      {
+        "word": "das Etikett",
+        "meaning": "shipping label"
+      },
+      {
+        "word": "verwechseln",
+        "meaning": "to mix up two parcels"
+      },
+      {
+        "word": "für jemanden bestimmt sein",
+        "meaning": "to be meant for someone"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "indirect questions with wem",
+        "explanation": "Use a verb-final clause after wem to ask indirectly who a parcel belongs to."
+      },
+      {
+        "focus": "contrast with während",
+        "explanation": "Use a verb-final während clause to contrast what the customer assumes with what the shopkeeper assumes."
+      }
+    ],
+    "guidance": "Show the customer handing over the Abholschein and the shopkeeper checking the name on the Etikett. Use names or visible details to keep the two parcels distinct, and let the corrected handover resolve the scene."
+  },
+  "title": "Die beiden Pakete",
+  "story": "Als Nora Weiss ihren Abholschein auf den Tresen legte, standen dort schon zwei Pakete: ein langer Karton mit einem blauen Streifen und eine kleine Schachtel aus brauner Pappe.\n\n„Das lange ist bestimmt meins“, sagte sie. „Ich warte auf einen Bilderrahmen.“\n\nHerr Özdemir schob seine Brille hoch und las den Namen auf dem Abholschein. „Weiss. Ja, das liegt schon bereit.“ Er griff nach der kleinen Schachtel.\n\nNora zeigte auf den langen Karton. „Ich meinte den da.“\n\nHerr Özdemir drehte die kleine Schachtel so, dass sie das Etikett sehen konnte. Unter „Empfänger“ stand in großen Buchstaben: Norbert Weiss.\n\n„Weiss schon“, sagte Nora, „aber ich heiße Nora.“\n\nHerr Özdemir sah erst auf das Etikett und dann auf den Schein. „Da habe ich nur auf den Nachnamen geachtet.“\n\nWährend Nora sich wegen der Form des Kartons ziemlich sicher gewesen war, hatte Herr Özdemir die kleine Schachtel wegen des Namens für ihre gehalten. Jetzt zog er den langen Karton näher heran. Das Etikett klebte an der Seite, die zur Wand zeigte. Er drehte den Karton um und las diesmal den ganzen Namen laut vor: „Nora Weiss.“ Dann verglich er auch die Nummer auf dem Etikett mit der auf dem Abholschein.\n\n„Jetzt wissen wir, für wen der lange Karton bestimmt ist“, sagte er. „Unterschreiben Sie bitte hier.“\n\nNora unterschrieb und nahm das Paket mit beiden Händen entgegen. Darin rutschte etwas leise hin und her. Der Karton war leichter, als sie erwartet hatte.\n\n„Hoffentlich passt der Rahmen“, sagte Herr Özdemir.\n\n„Das hoffe ich auch.“ Nora klemmte sich den Karton unter den Arm. Das Bild, für das sie ihn bestellt hatte, wollte sie noch am selben Abend aufhängen. Nur bei der Frage, wem sie es zuerst zeigen wollte, war sie sich plötzlich nicht mehr so sicher."
+}

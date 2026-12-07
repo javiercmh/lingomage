@@ -1,0 +1,52 @@
+{
+  "id": "es-CL-C1-parcel",
+  "language": "es-CL",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:52:35.403Z",
+  "seconds": 48,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "encomienda",
+        "meaning": "parcel sent for delivery"
+      },
+      {
+        "word": "retiro",
+        "meaning": "parcel pickup"
+      },
+      {
+        "word": "a nombre de",
+        "meaning": "under someone's name"
+      },
+      {
+        "word": "dar por hecho",
+        "meaning": "to take for granted"
+      },
+      {
+        "word": "malentendido",
+        "meaning": "mix-up"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfecto y pluscuamperfecto",
+        "explanation": "Use the imperfect for what each person believed and the pluperfect for what had already happened to the parcels."
+      },
+      {
+        "focus": "Reformulación con «o sea que»",
+        "explanation": "Use «o sea que» in dialogue to let a character check what the other person meant."
+      }
+    ],
+    "guidance": "Let the customer and shopkeeper each say «el mío» before it becomes clear they mean different parcels. If «encomienda» or «retiro» needs a clue, show a labeled box on the counter and the customer reaching for it."
+  },
+  "draft": {
+    "title": "A nombre de Teresa",
+    "story": "En el almacén, la única parte del mesón que Teresa mantenía despejada era la que quedaba junto a la balanza. Esa tarde había puesto ahí una caja de cartón, con la etiqueta de RETIRO hacia arriba. Cada vez que alguien abría la puerta, el viento levantaba una de las esquinas de la etiqueta, y Teresa volvía a alisarla con el pulgar.\n\nEntró Gabriel, el vecino del pasaje, con el pelo mojado y el celular en la mano.\n\n—Me avisaron que había llegado. ¿Ese es el mío?\n\nYa iba a tomar la caja cuando Teresa apoyó la palma sobre la tapa.\n\n—Ese es el mío. ¿A nombre de quién viene el tuyo?\n\nGabriel le mostró la pantalla. Teresa se acomodó los anteojos y leyó su propio nombre, con los dos apellidos. Hasta el segundo, que casi nunca usaba, estaba bien escrito.\n\n—Por eso te digo —dijo ella—. Está a mi nombre.\n\n—Sí, po. Yo lo puse.\n\nTeresa levantó la vista. Gabriel no tenía el aire de quien venía a reclamar algo que no le correspondía. Tenía, más bien, la paciencia un poco tiesa de quien ya había dado una explicación y se disponía a darla de nuevo.\n\n—En la página pedían el nombre de la persona que recibe —dijo él—. Como las encomiendas las recibes tú, puse el tuyo.\n\n—O sea que no me estás mostrando que la caja viene para ti. Me estás mostrando por qué viene para mí.\n\nGabriel abrió la boca para contestar, pero acabó por asentir. Teresa había dado por hecho que la caja del mesón era la suya porque, además de llevar su nombre, tenía más o menos el tamaño del hervidor que había encargado. La otra encomienda, un bulto blando que el repartidor había dejado bajo la balanza, ni siquiera la había mirado bien. Se agachó a buscarla. También decía Teresa, con los dos apellidos.\n\n—¿Qué compraste? —preguntó.\n\n—Una cortina. Para la ventana de la cocina.\n\nTeresa dejó el bulto en el mesón. Gabriel lo tanteó con dos dedos y el plástico cedió sobre la tela. Después ella abrió su caja lo justo para que asomara el asa negra del hervidor.\n\n—Ya —dijo—. Menos mal que no te alcanzaste a llevar este.\n\nGabriel se rio y guardó el celular. El malentendido habría quedado ahí si, al levantar su encomienda, no hubiese vuelto a mirar la etiqueta.\n\n—¿Te molesta que haya puesto tu nombre?\n\nTeresa iba a decirle que no. Durante años había recibido paquetes para medio pasaje, incluso los días en que cerraba temprano, y hasta entonces nadie le había hecho la pregunta. Miró el espacio junto a la balanza, que por fin había quedado libre.\n\n—Por esta vez, no —dijo, y sacó de debajo del mesón el cuaderno donde anotaba los retiros—. Pero espera un poquito. Quiero mostrarte una cosa.\n\nGabriel dejó la cortina donde estaba y se arrimó al mesón. Teresa abrió el cuaderno por la última página escrita. Había tres encomiendas que nadie había venido a buscar, y hasta ese momento no se le había ocurrido que tal vez las tres llevaban su nombre por la misma razón."
+  },
+  "title": "A nombre de Teresa",
+  "story": "En el almacén, el único pedazo de mesón que Teresa mantenía despejado era el de al lado de la balanza. Esa tarde había dejado ahí una caja de cartón, con la etiqueta de RETIRO a la vista. Cada vez que se abría la puerta, el viento le levantaba una punta a la etiqueta y Teresa volvía a asentarla con el pulgar.\n\nGabriel, el vecino del pasaje, entró con el pelo mojado y el celular en la mano.\n\n—Me avisaron que ya había llegado. ¿Ese es el mío?\n\nNo alcanzó a agarrar la caja: Teresa plantó la palma sobre la tapa.\n\n—Ese es el mío. ¿A nombre de quién viene el tuyo?\n\nGabriel le tendió el celular. Teresa se acomodó los anteojos y se encontró con su nombre entero. Hasta el segundo apellido, que no usaba casi nunca, estaba bien escrito.\n\n—¿Viste? Si está a mi nombre.\n\n—Sí, po. Yo lo puse.\n\nTeresa alzó la vista. Gabriel no tenía pinta de venir a pelear por algo que no le correspondía. Tenía más bien esa paciencia tirante del que ya se explicó una vez y ve que le toca empezar de nuevo.\n\n—En la página pedían el nombre de quien recibe —dijo él—. Como acá las encomiendas las recibes tú, puse el tuyo.\n\n—O sea que no me estás mostrando que la caja es para ti. Me estás explicando por qué dice que es para mí.\n\nGabriel amagó con contestar, pero se limitó a asentir. Teresa había dado por hecho que la caja del mesón era la suya: llevaba su nombre y, a ojo, calzaba con el hervidor que había encargado. Al bulto blando que el repartidor había dejado bajo la balanza apenas le había echado una mirada. Se agachó a sacarlo. Ahí estaba Teresa otra vez, con los dos apellidos.\n\n—¿Y tú qué pediste?\n\n—Una cortina. Para la ventana de la cocina.\n\nTeresa dejó el bulto en el mesón. Gabriel lo tanteó con dos dedos y el plástico cedió sobre la tela. Ella entreabrió entonces su caja hasta que asomó el asa negra del hervidor.\n\n—Ya —dijo—. Menos mal que no alcanzaste a llevártelo.\n\nGabriel se rio y se guardó el celular. El malentendido habría quedado ahí si, al levantar su encomienda, no se hubiera fijado otra vez en la etiqueta.\n\n—¿Te molesta que haya puesto tu nombre?\n\nTeresa estuvo a punto de decirle que no. Llevaba años recibiéndole paquetes a medio pasaje, incluso los días en que cerraba temprano, y nadie se había tomado la molestia de preguntarle. Bajó la vista al espacio junto a la balanza, por fin despejado.\n\n—Por esta vez, no —dijo, y sacó de debajo del mesón el cuaderno donde anotaba los retiros—. Pero espérate un poquito. Quiero mostrarte algo.\n\nGabriel volvió a dejar la cortina y se arrimó al mesón. Teresa abrió el cuaderno por la última página escrita. Quedaban tres encomiendas que nadie había venido a buscar. Hasta entonces no se le había pasado por la cabeza que las tres podían llevar su nombre por la misma razón."
+}

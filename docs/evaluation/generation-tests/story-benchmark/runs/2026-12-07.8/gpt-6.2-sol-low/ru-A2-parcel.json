@@ -1,0 +1,48 @@
+{
+  "id": "ru-A2-parcel",
+  "language": "ru",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:50:48.872Z",
+  "seconds": 17,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "посылка",
+        "meaning": "parcel"
+      },
+      {
+        "word": "коробка",
+        "meaning": "box"
+      },
+      {
+        "word": "фамилия",
+        "meaning": "last name"
+      },
+      {
+        "word": "перепутать",
+        "meaning": "mix up"
+      },
+      {
+        "word": "забирать",
+        "meaning": "pick up a parcel"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "чей / чья / чьё",
+        "explanation": "Match the question word to the gender of the item, as in «Чья это посылка?»."
+      },
+      {
+        "focus": "мой / моя and ваш / ваша",
+        "explanation": "Match the possessive to the item rather than its owner, as in «моя посылка» and «ваша коробка»."
+      }
+    ],
+    "guidance": "Show what посылка means by having the shopkeeper set a taped box on the counter. Make the mix-up clear by having the customer point to the last name on the box and say it isn’t theirs."
+  },
+  "title": "Две посылки для Орловой",
+  "story": "В маленьком магазине Лена подошла к кассе.\n\n— Здравствуйте! Я пришла забрать посылку. Моя фамилия Орлова.\n\nПродавец в синем фартуке достал с полки коробку, заклеенную скотчем, и поставил её на прилавок.\n\n— Вот ваша посылка.\n\nЛена показала пальцем на фамилию на коробке.\n\n— Это не моя посылка. Тут написано «Орлов», а я Орлова.\n\nПродавец посмотрел на коробку ещё раз.\n\n— Точно, я перепутал. Извините!\n\nОн вернул коробку на полку и поставил на прилавок две другие: большую и маленькую. На обеих было написано «Елена Орлова».\n\n— Большая точно моя, — сказала Лена и показала продавцу сообщение на телефоне. — Вот её номер. Я заказала сапоги.\n\nПродавец проверил номер и подвинул к ней большую коробку.\n\n— А чья маленькая? — спросила Лена.\n\n— На ней тоже ваше имя. Может, вам кто-то прислал подарок?\n\nЛена посмотрела на маленькую коробку. На ней был адрес её сестры.\n\n— Ой, это от Кати! Можно я открою её прямо здесь?"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "en-C1",
+  "language": "en",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:57.589Z",
+  "seconds": 47,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "concourse",
+        "meaning": "the station’s main hall"
+      },
+      {
+        "word": "destination",
+        "meaning": "the place a ticket is for"
+      },
+      {
+        "word": "mix-up",
+        "meaning": "a mistake caused by confusing two things"
+      },
+      {
+        "word": "double-check",
+        "meaning": "look again to make sure"
+      },
+      {
+        "word": "play it down",
+        "meaning": "make the mistake seem less serious"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for earlier assumptions",
+        "explanation": "Use “had assumed” to contrast what a friend believed before arriving with what the tickets show now."
+      },
+      {
+        "focus": "What-clefts for contrast",
+        "explanation": "Use “What we agreed on was the time” to stress one detail and leave the disagreement about the destination implied."
+      }
+    ],
+    "guidance": "Make the mix-up clear by having the friends hold their tickets side by side and read out the two town names. If you use “concourse,” ground it with a concrete detail such as people crossing the hall beneath the departure board. Let a pause or an overly casual reply hint at embarrassment, and end once the friends decide what to do next."
+  },
+  "draft": {
+    "title": "Same Time, Different Trains",
+    "story": "By the time Ruth found Felix on the concourse, he’d bought two coffees and tucked himself against a pillar beneath the departure board. Every time a platform number appeared, people peeled away from the crowd and streamed past him.\n\n“Plenty of time,” he said, handing her a cup. “We’re not up yet.”\n\nRuth took a sip and turned to the board. “There it is. Ten forty-two, Whitby.”\n\nFelix looked up. “Scarborough.”\n\n“No, above that.”\n\n“I mean I’m going to Scarborough.”\n\nHe pulled his ticket out of his coat pocket. Ruth set hers beside it on the ledge around the pillar, holding one corner down with her coffee. The departure times matched. She ran a finger under the destinations.\n\n“Whitby,” she read.\n\n“Scarborough,” Felix said. Then, in the bright, throwaway voice he generally reserved for things he’d dropped or broken, he added, “Well, we got the right station.”\n\nRuth had assumed they were going back to Whitby. The last time they’d gone, the rain had driven them into a café before they’d so much as set foot on the beach. Over lunch they’d agreed to try again when the weather was better. Apparently the promise had stuck with only one of them.\n\n“I did say we could go back,” she said.\n\n“You did. And then I sent you that photo of the lido in Scarborough.”\n\n“I thought you were showing me a lido.”\n\nFelix opened his mouth, then took a sip of coffee instead. “Fair. I do send you a lot of pictures of places I’ve no intention of going.”\n\nOn the board, a platform number appeared next to Scarborough. Felix glanced up but didn’t reach for his ticket.\n\n“What we agreed on was the time,” he said. “I remember that because you said anything before ten was an affront to friendship.”\n\n“Still is.”\n\nSomeone brushed past Ruth’s shoulder, and she moved closer to the pillar. She’d been picturing Whitby all week: a walk out to the end of the pier, lunch somewhere with steamed-up windows. Yet what she’d actually been looking forward to was an afternoon with Felix in which neither of them had to keep an eye on the time. It struck her that they were doing a remarkably thorough job of wasting the first few minutes of it.\n\n“Have you ever actually been to that lido?” she asked.\n\n“No. Have you ever made it to the end of that pier?”\n\n“Not with you. You said your socks were wet.”\n\n“They were. I could wring them out.”\n\nThe queue at the ticket office had dwindled to one man counting change into the tray. Ruth picked up her ticket.\n\n“Let’s see which one costs less to change,” she said. “If it’s the same, you choose.”\n\nFelix pushed himself away from the pillar. “Then Whitby. I brought spare socks.”\n\nThey joined the queue together. At the window, the man had got down to his last handful of coins and was turning them over, one by one."
+  },
+  "title": "Same Time, Different Trains",
+  "story": "By the time Ruth spotted Felix on the concourse, he’d got two coffees in and had installed himself against a pillar beneath the departure board. Each time a platform number came up, a knot of people broke away from the crowd and streamed past him.\n\n“Loads of time,” he said, passing her a cup. “We haven’t come up yet.”\n\nRuth took a sip and tipped her head back to read the board. “There we are. Ten forty-two, Whitby.”\n\nFelix looked up. “Scarborough.”\n\n“No, the one above.”\n\n“No, I mean my ticket’s for Scarborough.”\n\nHe fished it out of his coat pocket. Ruth laid hers alongside it on the ledge around the pillar, pinning a curling corner with the base of her cup. The departure times matched. She slid a finger along the two destinations, as if she might have got the lines crossed.\n\n“Whitby,” she read.\n\n“Scarborough,” Felix said. He let a beat go by, then added, in the breezy voice he usually put on just after breaking something, “Well, we got the right station.”\n\nRuth had assumed they were going back to Whitby. Last time, the rain had sent them scurrying into a café before they’d so much as set foot on the beach, and over lunch they’d agreed to give it another go in better weather. Apparently only one of them had taken that as a standing arrangement.\n\n“I did say we could go back,” she said.\n\n“You did. And then I sent you that photo of the lido in Scarborough.”\n\n“I thought you were just showing me a lido.”\n\nFelix opened his mouth, then thought better of it and took a sip. “Fair. Half the places I send you pictures of, I’ve no intention of going to.”\n\nA platform number flashed up beside Scarborough. Felix glanced at the board but left his ticket where it was.\n\n“What we agreed on was the time,” he said. “That stuck because you said anything before ten was an affront to friendship.”\n\n“Still is.”\n\nSomeone caught Ruth’s shoulder on the way past, and she edged closer to the pillar. She’d been picturing Whitby all week: right out to the end of the pier, then lunch somewhere warm enough for the windows to steam up. But the part she’d been looking forward to was having Felix to herself for an afternoon without either of them having to watch the clock. They were making quite a job of squandering the first few minutes.\n\n“Have you ever actually been to that lido?” she asked.\n\n“No. Have you ever got as far as the end of that pier?”\n\n“Not with you. You said your socks were wet.”\n\n“They were. I could’ve wrung them out.”\n\nThere was only one man left at the ticket office, counting change into the tray. Ruth retrieved her ticket from under her cup.\n\n“Let’s see which one’s cheaper to change,” she said. “If there’s nothing in it, you pick.”\n\nFelix levered himself off the pillar. “Whitby, then. I’ve brought spare socks.”\n\nThey took their place behind the man at the window. He was down to his last handful of coins and was turning them over, one by one."
+}

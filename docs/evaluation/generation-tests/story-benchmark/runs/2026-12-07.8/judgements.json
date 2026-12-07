@@ -1,0 +1,1099 @@
+{
+ "stories": "gpt-6.2-sol-low",
+ "date": "2026-12-07",
+ "judges": {
+  "gemini": "Gemini 4 Neon",
+  "claude": "Claude Opus 5.5, fresh session; the same model wrote the prompts"
+ },
+ "method": "Each judge read every story once, in full. Stories were shuffled within each language under neutral codes together with 60 from earlier prompt versions, with level and version hidden.",
+ "instructions": {
+  "task": "You are an independent, blind literary and language judge. The stories were written for language learners at widely different levels, from beginner to near-native; you are not told which. Many share one of two plots, so judge the telling, not the premise. Read every story in full; use no script or keyword counts. Give five whole-number scores from 1 to 5 and a note of at most 15 words. Use the whole scale, and the same standard in every language.",
+  "register": "Contrast of register and voice. 1 = everyone and the narrator speak the same neutral language; 3 = some noticeable differences; 5 = narrator and speakers are clearly distinct and a shift of register changes what is going on between people.",
+  "unstated": "Meaning left for the reader to infer. 1 = everything is said outright; 3 = some feeling or motive must be inferred; 5 = the most important motive, feeling or fact is never stated, yet the text gives enough evidence to work it out. Mere vagueness or a cliffhanger does not count.",
+  "natural": "Would a good native writer write it like this, for that level of simplicity? 1 = clearly unnatural or wrong; 3 = acceptable with several stiff spots; 5 = fully natural. Simple language alone is not a fault.",
+  "followable": "Is it clear at first reading what physically happens, who is who and whose thing is whose? 1 = confusing; 3 = needs rereading in places; 5 = effortless. Judge clarity of events, not difficulty of language.",
+  "difficulty": "How hard the language (vocabulary, idiom, syntax) is for a foreign learner. 1 = beginner, 2 = elementary, 3 = intermediate, 4 = advanced, 5 = near-native. Do not count a confusing plot here."
+ },
+ "scores": {
+  "de-A1": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Natural, effortless beginner dialogue; flat register and no implicit meaning."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clear; plausible mistake."
+   }
+  },
+  "de-A1-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Simple, fully natural beginner German; completely clear and explicit."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Simple, natural enough."
+   }
+  },
+  "de-A2": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clean, natural elementary German; completely clear with no voice contrast or subtext."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clear; \"Fragst du mit mir?\" slightly odd."
+   }
+  },
+  "de-A2-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clean, natural beginner German; completely clear with no inferable subtext."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 3,
+    "followable": 4,
+    "difficulty": 1,
+    "note": "\"Hier steht Ihr Name\" mistake feels contrived."
+   }
+  },
+  "de-B1": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Natural, clear elementary German; flat register and all motives stated explicitly."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 2,
+    "note": "Clear; \"nicht erst am Meer\" joke slightly opaque."
+   }
+  },
+  "de-B1-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Natural, easy-to-follow elementary story; light humor with minimal subtext."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Natural service talk, mild curiosity ending."
+   }
+  },
+  "de-B2": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Smooth, effortless intermediate German; emotions and plot are fully explicit."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 3,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Explanatory; \"Während auf... stand, war... angegeben\" stiff."
+   }
+  },
+  "de-B2-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Clear intermediate story; ending hint about who sees the picture lacks inferable context."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 3,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Stiff \"Während...\" explanation; final doubt feels tacked on."
+   }
+  },
+  "de-C1": {
+   "gemini": {
+    "register": 3,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Authentic contemporary German; subtle relationship shift conveyed through gestures and restraint."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Subtle friendship repair; suitcase appears from nowhere."
+   }
+  },
+  "de-C1-parcel": {
+   "gemini": {
+    "register": 3,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Idiomatic prose; Paul's quiet embarrassment and sister's thoughtful gesture are nicely implied."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Dry shopkeeper; \"wäre Ihres... zog zu sich heran\" contradictory gesture."
+   }
+  },
+  "de-C2": {
+   "gemini": {
+    "register": 4,
+    "unstated": 5,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 5,
+    "note": "Taut deception exposed via formal clerk query; minor gender slip 'an die Falz'."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 5,
+    "natural": 4,
+    "followable": 2,
+    "difficulty": 5,
+    "note": "Comic queue chorus; friend's secret trip implied; details hard to picture."
+   }
+  },
+  "de-C2-parcel": {
+   "gemini": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 5,
+    "note": "Sharp du-to-Sie shift transforms the encounter; Ruth's hidden sender carries strong subtext."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 5,
+    "note": "Du/Sie shift decisive; hidden sender intriguing, label staging dense."
+   }
+  },
+  "en-A1": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Very clear beginner text; repetitive textbook phrasing with no voice contrast or subtext."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clean beginner story; repetition acceptable."
+   }
+  },
+  "en-A1-parcel": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clean, effortless beginner story; flat voices and all facts stated directly."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Very clear, no subtext."
+   }
+  },
+  "en-A2": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clean, natural elementary narrative; completely clear with no register contrast or subtext."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Natural short exchange, nothing implied."
+   }
+  },
+  "en-A2-parcel": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Effortless elementary text; flat register and textbook gloss on 'the label, a white sticker'."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Simple, clear, small purposeful ending."
+   }
+  },
+  "en-B1": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clear, natural elementary dialogue; flat neutral register and every motive stated outright."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clear and tidy; everything stated, voices alike."
+   }
+  },
+  "en-B1-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural and clear; friendly banter with a mild hint about the broken door."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Pleasant humour; broken door neatly shown, box swap clear."
+   }
+  },
+  "en-B2": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Smooth, natural intermediate dialogue; clear plot with gentle humor and minimal subtext."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Easy wit, natural dialogue; mix-up fully explained."
+   }
+  },
+  "en-B2-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 3,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Crisp, witty prose; Omar's sudden doubt about his tiny parcel is nicely implied."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 3,
+    "followable": 3,
+    "difficulty": 3,
+    "note": "\"Although I'm glad I did\" has unclear logic; assumptions over-explained."
+   }
+  },
+  "en-C1": {
+   "gemini": {
+    "register": 3,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Lively natural voices; Felix's spare socks quietly show care beneath easygoing banter."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 3,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Excellent natural banter; friendship wish stated by narrator."
+   }
+  },
+  "en-C1-parcel": {
+   "gemini": {
+    "register": 4,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Subtle tact and unspoken hesitation over the letter; distinct registers and natural prose."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Letter unexplained but hesitation vivid; who wrapped what needs care."
+   }
+  },
+  "en-C2": {
+   "gemini": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 5,
+    "note": "Devastating secret departure to Glasgow; icy formal shift transforms the entire scene."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 5,
+    "note": "Heartbreak via ironic letter; formal offer lands; ticket details dense."
+   }
+  },
+  "en-C2-parcel": {
+   "gemini": {
+    "register": 5,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 5,
+    "note": "Masterful comic register shift breaks the standoff; mother's link to Mr Vale implied."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 3,
+    "natural": 3,
+    "followable": 3,
+    "difficulty": 5,
+    "note": "Mock-ceremonial comedy; strained \"disposed them\"; note about round tin muddles."
+   }
+  },
+  "es-CL-A1": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clear beginner dialogue; slightly repetitive phrasing with no register contrast or subtext."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clear beginner scene."
+   }
+  },
+  "es-CL-A1-parcel": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clean, fully natural beginner Spanish; effortless to follow and completely explicit."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clear and simple."
+   }
+  },
+  "es-CL-A2": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clean, natural elementary Spanish; completely clear with no voice contrast or subtext."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clear; \"Entonces mi viaje termina en Talca\" textbookish."
+   }
+  },
+  "es-CL-A2-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Warm, clear elementary story; textbook glosses on 'mostrador' and 'etiqueta'."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 3,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Gloss \"la mesa larga donde...\" stiff; warm ending."
+   }
+  },
+  "es-CL-B1": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural Chilean intermediate prose; effortless to follow with light unspoken tension."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural, quiet waiting; little subtext."
+   }
+  },
+  "es-CL-B1-parcel": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clean, natural elementary Spanish; completely clear and stated directly."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 3,
+    "followable": 3,
+    "difficulty": 2,
+    "note": "Left-right bookkeeping heavy; whose gift explained clumsily."
+   }
+  },
+  "es-CL-B2": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Smooth, natural Chilean Spanish; clear events with gentle warmth in final text."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural Chilean speech; good closing message."
+   }
+  },
+  "es-CL-B2-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural Chilean intermediate prose; effortless to follow with a mild curiosity hook."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural and orderly; light curiosity ending."
+   }
+  },
+  "es-CL-C1": {
+   "gemini": {
+    "register": 3,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Authentic Chilean prose; Paula's quiet fear and Andrés's empathy are strongly implied."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Need for company well implied; natural Chilean touches."
+   }
+  },
+  "es-CL-C1-parcel": {
+   "gemini": {
+    "register": 3,
+    "unstated": 3,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Witty, authentic Chilean voices; Teresa's quiet weariness shows before final twist is stated."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Sharp Teresa; two parcels under one name require care."
+   }
+  },
+  "es-CL-C2": {
+   "gemini": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 5,
+    "note": "Masterful Chilean voice; Paula's icy usted exposes narrator's planned trip to Talca."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 5,
+    "note": "Circled Talca and usted reveal betrayal; \"nos correspondió el turno\" stiff."
+   }
+  },
+  "es-CL-C2-parcel": {
+   "gemini": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 5,
+    "note": "Authentic Chilean voice; father's sudden formal usted and face-saving lie shine."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 3,
+    "difficulty": 5,
+    "note": "Superb Chilean voice; usted shift and father's face-saving lie."
+   }
+  },
+  "ja-C2": {
+   "gemini": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 5,
+    "note": "Icy keigo '結構です' shatters intimacy; circled 10:17 exposes Maki's silent withdrawal."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 5,
+    "note": "「結構です」 turns intimacy cold; departure motive beautifully hidden."
+   }
+  },
+  "ja-C2-parcel": {
+   "gemini": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 5,
+    "note": "Keigo melts into maternal warmth; stool height and mended pocket evoke aging and care."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 3,
+    "difficulty": 5,
+    "note": "Keigo to homely speech; lunchbox comedy and memory excellent."
+   }
+  },
+  "ja-N1": {
+   "gemini": {
+    "register": 3,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Nuanced subtext of Natsu's dreaded meeting with mother and Mio's quiet self-reflection."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 5,
+    "note": "Mother tension understated; narrator explains own misunderstanding."
+   }
+  },
+  "ja-N1-parcel": {
+   "gemini": {
+    "register": 3,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Charming 'そちら' perspective play; folded tape and '美緒へ' quietly signal a gift."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "そちら confusion clever but spatially demanding."
+   }
+  },
+  "ja-N2": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural, effortless intermediate Japanese; neutral voices and all motives stated directly."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Similar station names well handled; 食い違っている explanation redundant."
+   }
+  },
+  "ja-N2-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Polished, natural intermediate Japanese; hesitation over writing a note is stated outright."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Good shop politeness; hesitation over note stated."
+   }
+  },
+  "ja-N3": {
+   "gemini": {
+    "register": 2,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clean, natural elementary Japanese; completely clear and explicit."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Clear, orderly, neutral."
+   }
+  },
+  "ja-N3-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Smooth, natural intermediate Japanese; clear plot with mild curiosity about mother's box."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Polite shop speech natural; mix-up explained."
+   }
+  },
+  "ja-N4": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clean, natural elementary Japanese; completely clear with flat voices."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 3,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "「二人とも川口に行くと思っていた」 odd from the mistaken buyer."
+   }
+  },
+  "ja-N4-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clear elementary text; stiff phrasing 'ポケットから電話を出した' instead of 'スマホ'/'携帯'."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 3,
+    "followable": 4,
+    "difficulty": 2,
+    "note": "「家から青い箱で送ると聞いた」 slightly stiff."
+   }
+  },
+  "ja-N5": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clean, natural beginner Japanese; effortless to follow and completely explicit."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clear; natural short dialogue."
+   }
+  },
+  "ja-N5-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clear beginner Japanese; shopkeeper's plain 'あ、本当だ' sounds slightly casual mid-keigo."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clear beginner scene."
+   }
+  },
+  "ru-A1": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clear beginner Russian; slight textbook gloss 'смотрит на кассу. Там продают билеты'."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clear beginner scene."
+   }
+  },
+  "ru-A1-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Warm, fully natural beginner Russian; effortless and completely explicit."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 1,
+    "note": "Clear, friendly tea ending."
+   }
+  },
+  "ru-A2": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clean, natural elementary Russian; completely clear with no voice contrast or subtext."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 3,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "\"Вот почему я выбрал не тот поезд\" textbookish."
+   }
+  },
+  "ru-A2-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 1,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clean, natural elementary Russian; completely clear with no hidden meaning."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 2,
+    "note": "Third box slightly clutters; natural."
+   }
+  },
+  "ru-B1": {
+   "gemini": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Smooth, natural intermediate prose; feelings are stated directly at the end."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 3,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Plain, somewhat wordy; \"заметил, что... были указаны\" stiff."
+   }
+  },
+  "ru-B1-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 2,
+    "note": "Clear elementary story; textbook gloss on 'этикетка' and cliffhanger bookmark."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 3,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Over-explained mistake; grandmother's book padded on."
+   }
+  },
+  "ru-B2": {
+   "gemini": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Smooth, natural intermediate prose; clear plot with feelings mostly stated."
+   },
+   "claude": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 3,
+    "note": "Message chronology needs rereading; mutual concession pleasant."
+   }
+  },
+  "ru-B2-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural, witty intermediate prose; effortless to follow with light humor."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Slippers joke good; \"сколько она весит\" ambiguous."
+   }
+  },
+  "ru-C1": {
+   "gemini": {
+    "register": 3,
+    "unstated": 3,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Lively, idiomatic prose; Lida staying by the counter quietly conveys steady devotion."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Lively speech; aunt, flat, neighbour, machine logistics tangled."
+   }
+  },
+  "ru-C1-parcel": {
+   "gemini": {
+    "register": 3,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Moving unspoken estrangement between brothers and father's quiet gesture; superb prose."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Estranged brothers deftly implied; \"Я не оговорился\" slightly odd."
+   }
+  },
+  "ru-C2": {
+   "gemini": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 5,
+    "note": "Devastating formal 'Будьте добры' shift halts Tosha; Lyonya's quiet departure is crystal clear."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 4,
+    "followable": 2,
+    "difficulty": 5,
+    "note": "Polite demand splits friends; suitcase, two sides, notes hard to track."
+   }
+  },
+  "ru-C2-parcel": {
+   "gemini": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 5,
+    "note": "Formal shift exposes hidden poor eyesight; left-handed teacup reveals deep unspoken affection."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 3,
+    "difficulty": 5,
+    "note": "Rich voice; formality melts into \"Лен\"; number puzzle needs rereading."
+   }
+  }
+ }
+}

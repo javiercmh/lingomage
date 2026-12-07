@@ -1,0 +1,48 @@
+{
+  "id": "ru-A2",
+  "language": "ru",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:50:48.871Z",
+  "seconds": 17,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "вокзал",
+        "meaning": "railway station"
+      },
+      {
+        "word": "билет",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "куда",
+        "meaning": "where to"
+      },
+      {
+        "word": "сравнить",
+        "meaning": "to compare"
+      },
+      {
+        "word": "разные города",
+        "meaning": "different cities"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Куда? — в + винительный падеж",
+        "explanation": "Use в with the accusative to name a destination, as in в Москву."
+      },
+      {
+        "focus": "У меня …, а у тебя …",
+        "explanation": "Use this pattern to contrast what the two friends see on their tickets."
+      }
+    ],
+    "guidance": "Keep the friends together at the station and let them read the city names aloud to reveal the mix-up. If you use «пункт назначения», show the printed city name right next to it."
+  },
+  "title": "Два билета",
+  "story": "Оля и Миша стояли у большого табло на вокзале. Оля сняла красную шапку и убрала её в сумку, а Миша достал из кармана куртки телефон.\n\n— Наш поезд в восемь сорок, да? — спросил он.\n\n— Да. Давай сравним билеты. Мы ведь покупали их отдельно. У меня седьмой вагон, а у тебя?\n\n— Тоже седьмой, — сказал Миша и показал ей экран.\n\nОля посмотрела на его билет, потом на свой.\n\n— Подожди. Куда ты едешь? Прочитай город.\n\n— В Ярославль, — прочитал Миша. — А ты?\n\n— А я в Москву! Смотри: время одно и то же, а города разные.\n\nМиша поднял глаза на табло. Там были оба поезда, и оба отправлялись в восемь сорок.\n\n— Вот почему я выбрал не тот поезд, — сказал он. — Я посмотрел только на время.\n\nДо отправления оставалось двадцать минут. Оля показала на кассу в конце зала.\n\n— Давай спросим, есть ли ещё место в моём вагоне.\n\nУ кассы стоял один человек. Миша открыл свой билет на телефоне и встал за ним."
+}

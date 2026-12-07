@@ -35,7 +35,7 @@ Consensus follow-up on 2026-12-07. Access: publisher abstract via Crossref, exce
 | --- | --- | --- |
 | Any voice and register (writer, plan) | CEFR C2 reading descriptor | That voice improves learning |
 | Meaning left unsaid | CEFR C2 descriptor | That unstated meaning suits C2 more than C1: C1 also reads implicit attitudes |
-| No rare words or longer sentences for their own sake | Uchida et al.; Webb et al. | Uchida et al. is English only |
+| No obscure words or sentences stretched for effect | Uchida et al.; Webb et al. | Uchida et al. is English only |
 | Ceiling: an educated native adult reads it without a dictionary | Hulstijn; Peña Jiménez et al. | Where the ceiling lies for a generated story |
 | The app suggests the voice | Thennal & Hatzel (2026, `thennalHatzel2026SameStories`, [DOI](https://doi.org/10.48550/arxiv.2606.17350), *provisional*, preprint): AI stories resemble each other, and asking a model to avoid this barely helps. Wan & Kalman (2026, `wanKalman2026Personas`, [DOI](https://doi.org/10.1016/j.chbah.2026.100289), *provisional*): varied personas kept plots diverse | Anything about language learners |
 | Later chapters keep the voice | Chen et al. (2023, `chenXuLv2023NarrativeVoice`, [DOI](https://doi.org/10.1080/0163853x.2023.2260247), *provisional*): moving from first to third person slowed reading | Second-language readers or switches between chapters |

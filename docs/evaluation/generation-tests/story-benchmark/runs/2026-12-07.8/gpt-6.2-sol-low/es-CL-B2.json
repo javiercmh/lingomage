@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-B2",
+  "language": "es-CL",
+  "level": "B2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:46:53.973Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "pasaje",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "andén",
+        "meaning": "platform where passengers board"
+      },
+      {
+        "word": "destino",
+        "meaning": "place the train is headed"
+      },
+      {
+        "word": "darse cuenta de",
+        "meaning": "to realize"
+      },
+      {
+        "word": "confundir",
+        "meaning": "to mix up"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfect and preterite contrast",
+        "explanation": "Use the imperfect for what the friends were doing or assuming and the preterite for the moment they noticed the mismatch."
+      },
+      {
+        "focus": "Past perfect with «ya»",
+        "explanation": "Use «ya» with the past perfect to show what one friend had already done before they compared their tickets."
+      }
+    ],
+    "guidance": "Use natural Chilean Spanish. If «andén» might be unfamiliar, show passengers waiting there to board. Make the mix-up clear by having each friend read their destination aloud, and end with what they decide to do next without leaving the station."
+  },
+  "title": "Dos pasajes, dos destinos",
+  "story": "En el andén de Estación Central, la gente esperaba con las maletas junto a los pies. Cada vez que sonaba el altavoz, alguien se levantaba del banco, aunque todavía no habían anunciado el embarque. Paula, con su chaqueta amarilla, vigilaba la pantalla de salidas. A su lado, Diego se acomodaba la correa de la mochila.\n\n—¿En qué coche vas? —preguntó Paula—. A lo mejor nos toca en el mismo.\n\nDiego ya había guardado el celular en el bolsillo interior de la mochila. Lo sacó y abrió el pasaje. Mientras ampliaba la imagen para buscar el número del coche, se dio cuenta de que el nombre de la ciudad no era el que esperaba.\n\n—A ver, ¿qué destino dice el tuyo?\n\n—Chillán —leyó Paula.\n\n—El mío dice Linares.\n\nPaula se inclinó para mirar la pantalla de Diego. Ahí estaba: Linares, con las mismas letras grandes con que aparecía Chillán en su propio pasaje.\n\n—Anoche estaba mirando cuánto salía ir a Linares el próximo fin de semana —dijo Diego—. Dejé abierta esa página y compré desde ahí. Juraba que la había cerrado.\n\nPaula miró la hora. Su hermana los esperaba en Chillán para almorzar. Estuvo a punto de decirle a Diego que se apurara, pero él ya se había echado la mochila al hombro.\n\n—Anda no más si llaman —dijo Diego—. No quiero que pierdas tu pasaje por esperarme.\n\nDesde el andén, Paula alcanzaba a ver la ventanilla de atención al otro lado de los torniquetes. Solo había dos personas en la fila.\n\n—Vamos a preguntar si te lo pueden cambiar —dijo—. Si anuncian mi tren antes de que nos atiendan, vuelvo al andén.\n\nDiego asintió y dejó el pasaje abierto en el celular. Mientras se acercaban a la fila, Paula le mandó un mensaje a su hermana: «No pongas la mesa todavía»."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ja-N2-parcel",
+  "language": "ja",
+  "level": "N2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:45:37.635Z",
+  "seconds": 22,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "包み",
+        "meaning": "wrapped parcel",
+        "reading": "つつみ"
+      },
+      {
+        "word": "控え",
+        "meaning": "copy of the pickup slip",
+        "reading": "ひかえ"
+      },
+      {
+        "word": "取り違える",
+        "meaning": "mix up two parcels",
+        "reading": "とりちがえる"
+      },
+      {
+        "word": "照合する",
+        "meaning": "check one number against another",
+        "reading": "しょうごうする"
+      },
+      {
+        "word": "てっきり",
+        "meaning": "for sure (of a mistaken assumption)"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "てっきり〜と思っていた",
+        "explanation": "Use this pattern to reveal which parcel a character was sure belonged to them before the mix-up came to light."
+      },
+      {
+        "focus": "〜わけではない",
+        "explanation": "Use this pattern to correct one specific inference without denying the rest of what was said."
+      }
+    ],
+    "guidance": "Keep the exchange at the counter and distinguish the parcels by a visible detail, such as ribbon color. If 控え or 照合する appears, show the customer handing over a slip and the shopkeeper pointing to the matching number on the parcel. Use polite dialogue and name the speaker when the mistaken assumption changes hands."
+  },
+  "title": "青いリボンの包み",
+  "story": "商店街の文具店で、真帆はカウンターに並んだ二つの包みを見比べた。どちらも同じ大きさで、片方には青いリボン、もう片方には白いリボンがかかっている。真帆が青いほうに手を伸ばすと、丸い眼鏡をかけた店主の野田が、白いほうをそっと押し出した。\n「ノートをお受け取りの真帆さんですね。こちらです」\n「青いほうではないんですか。注文したのは青い表紙のノートなので、てっきり青いリボンのほうが私のだと思っていました」\n「リボンを表紙の色に合わせているわけではないんです。念のため、注文の控えを見せていただけますか」\n\n真帆は財布から小さな紙を出し、野田に渡した。野田は控えの番号を二つの包みの札と照合し、青いリボンの下に指を置いた。\n「二十七番。控えと同じですね。失礼しました。白いほうが真帆さんのだと思い込んでいました。いつもお渡しする順に手前から並べるのですが、今朝は順番を逆にしてしまったようです」\n「じゃあ、私は合っていたんですね。理由は違いましたけど」\n真帆が笑うと、野田も眼鏡を押し上げながら笑った。\n\n野田が青い包みを差し出した。真帆は両手で受け取ったものの、鞄にはしまわなかった。妹の就職祝いに選んだノートだが、何も書かずに渡すか、最初のページに一言添えるか、まだ決めかねていた。\n「野田さん、ここで包みを開けてもいいですか」\n「ええ。書きものなら、ペンもお貸ししますよ」\n真帆は包みをカウンターに戻し、青いリボンの端をつまんだ。"
+}

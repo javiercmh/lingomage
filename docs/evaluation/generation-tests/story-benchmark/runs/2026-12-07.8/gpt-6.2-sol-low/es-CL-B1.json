@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-B1",
+  "language": "es-CL",
+  "level": "B1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:52:00.232Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "pasaje",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "destino",
+        "meaning": "place the train is headed"
+      },
+      {
+        "word": "andén",
+        "meaning": "train platform"
+      },
+      {
+        "word": "darse cuenta",
+        "meaning": "to realize"
+      },
+      {
+        "word": "boletería",
+        "meaning": "ticket office"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Preterite and imperfect",
+        "explanation": "Use the imperfect for what the friends were doing and the preterite for the moment they noticed the mismatch."
+      },
+      {
+        "focus": "darse cuenta de que",
+        "explanation": "Use this expression to introduce what the friends realize when they compare their tickets."
+      }
+    ],
+    "guidance": "Keep the action at the station and make the mismatch visible by having each friend read a different city name from their pasaje. If you use andén or boletería, show people waiting to board or someone asking at the ticket window to change a ticket."
+  },
+  "title": "Dos pasajes, dos destinos",
+  "story": "Camila y Diego esperaban en el andén con una mochila cada uno y una bolsa de pan amasado para el viaje. Hacía frío, pero por fin había salido el sol. Diego, que llevaba un gorro rojo, se movió un poco para dejar pasar a la gente que hacía fila para subir al tren.\n\n—¿Tienes el pasaje a mano? —preguntó Camila, mientras buscaba el suyo en el bolsillo de la chaqueta.\n\nDiego sacó el celular. Camila alisó su pasaje de papel y leyó el destino en voz alta:\n\n—Chillán.\n\n—El mío dice Talca —dijo Diego.\n\nCamila pensó que era una broma, pero Diego le mostró la pantalla. Entonces se dieron cuenta de que sus pasajes eran para el mismo tren, pero no para el mismo destino. Diego tenía que bajarse antes.\n\n—Debo haber tocado «Talca» sin querer cuando compré el pasaje —dijo él—. Menos mal que lo vimos ahora y no cuando me tocara bajar.\n\nFaltaban doce minutos para la salida. Desde el andén se veía la boletería, al otro lado del hall. Solo había una persona frente a la ventanilla.\n\n—Anda a preguntar si puedes cambiarlo —dijo Camila—. Yo te cuido la mochila.\n\nDiego se quitó la mochila, pero no se movió. Miró el tren y después miró a su amiga.\n\n—¿Y si no hay más asientos hasta Chillán?\n\n—Primero pregunta —dijo ella—. Si no hay, vemos qué hacemos.\n\nCamila se quedó junto a la fila con las dos mochilas entre los pies. Desde allí vio cómo Diego se acercaba a la ventanilla y le mostraba el pasaje a la mujer de la boletería. Ella miró la pantalla del celular y luego empezó a escribir en el computador. Camila abrió la bolsa de pan, pero no sacó nada. Diego se dio vuelta para buscarla con la mirada y levantó un dedo: un minuto más."
+}

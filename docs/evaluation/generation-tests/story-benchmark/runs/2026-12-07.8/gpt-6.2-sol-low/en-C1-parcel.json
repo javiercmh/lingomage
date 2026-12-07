@@ -1,0 +1,52 @@
+{
+  "id": "en-C1-parcel",
+  "language": "en",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:57.591Z",
+  "seconds": 44,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "set aside",
+        "meaning": "keep for someone to collect"
+      },
+      {
+        "word": "collection slip",
+        "meaning": "paper showing which parcel to pick up"
+      },
+      {
+        "word": "mix-up",
+        "meaning": "confusion over which parcel belongs to whom"
+      },
+      {
+        "word": "taken aback",
+        "meaning": "caught off guard"
+      },
+      {
+        "word": "play it off",
+        "meaning": "act as though an awkward mistake was no big deal"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for prior assumptions",
+        "explanation": "Use the past perfect to show what each person had assumed before the mix-up became clear."
+      },
+      {
+        "focus": "Ellipsis in dialogue",
+        "explanation": "Let speakers leave out words they think are obvious, as in ‘The one by the till?’, so their different assumptions emerge naturally."
+      }
+    ],
+    "guidance": "Keep the parcels easy to tell apart by a concrete detail, such as a blue ribbon or a torn corner. If you use ‘collection slip,’ show the shopkeeper matching the number on it to the parcel label. Let a pause or an overly polite reply hint at embarrassment instead of explaining it."
+  },
+  "draft": {
+    "title": "The One by the Till",
+    "story": "The bell above the door gave a half-hearted rattle as Nina stepped into the stationery shop. At the counter, Mr Bell was trying to untie a knot in a blue ribbon without taking off his glasses, which kept sliding down his nose. Beside the parcel he was working on sat a plain brown one with a torn corner.\n\n‘I’ve come for the parcel you set aside,’ Nina said.\n\n‘Ah. The one by the till?’\n\n‘That’s right.’\n\nHe pushed the brown parcel towards her. Nina reached past it for the one with the ribbon. Mr Bell put his palm flat on top of it. Neither of them moved for a moment.\n\n‘If you wouldn’t mind,’ he said, with the elaborate courtesy he usually reserved for people who came in dripping wet and shook their umbrellas over the greetings cards.\n\n‘Not at all,’ said Nina, withdrawing her hand. Then, because she couldn’t think what else to do with it, she held it out again. ‘But it is mine.’\n\nMr Bell looked down at his palm as though it had acted independently of him. ‘I beg your pardon?’\n\n‘The ribbon. I asked for blue.’\n\n‘So did I,’ he said.\n\nNina had assumed that anybody standing on the other side of a shop counter was there to sell things, not buy them. Mr Bell, for his part, had taken it for granted that the parcel his assistant had left under the till was his. He explained that he’d asked her to wrap a notebook for his daughter before she went home. Apparently she’d packed up Nina’s order at the same time.\n\n‘Have you got your collection slip?’ he asked.\n\nNina fished it out of her coat pocket. He read the number aloud, then tipped the ribboned parcel on its side. A small white label, almost hidden beneath the bow, bore the same number. He turned the brown parcel over. On the underside, in pencil, was written *BELL*.\n\n‘Well,’ he said. ‘Good thing I didn’t take scissors to it.’\n\nHe slid Nina’s parcel across the counter, but she didn’t pick it up. One end of the ribbon was now considerably longer than the other. Mr Bell noticed her looking at it.\n\n‘I could have another go,’ he offered.\n\n‘Actually, would you mind leaving it loose? I’ve got a letter to put inside.’ She took an envelope from her coat. The flap had gone soft where she’d held it on the walk over.\n\nMr Bell reached under the counter and brought out a pair of scissors, then seemed to think better of it. He laid them between them with the handles towards her.\n\n‘Take your time,’ he said, and turned his own parcel over so the torn corner faced him.\n\nNina pulled gently on the longer end of the ribbon. The knot gave at once. She’d spent most of the walk deciding whether to put the letter in at all, and now that the paper lay open in front of her, she found herself smoothing it flat instead."
+  },
+  "title": "The One by the Till",
+  "story": "The bell over the door gave a half-hearted rattle as Nina came into the stationery shop. At the counter, Mr Bell was picking at a knot in a blue ribbon, nudging his glasses back up his nose every few seconds. A plain brown parcel with a torn corner sat beside the one he was working on.\n\n‘I’ve come for the parcel you set aside,’ Nina said.\n\n‘Ah. The one by the till?’\n\n‘That’s the one.’\n\nHe nudged the brown parcel towards her. Nina reached past it for the one with the ribbon, and Mr Bell laid his palm flat on top of it. For a moment neither of them moved.\n\n‘If you wouldn’t mind,’ he said, with the elaborate courtesy he saved for customers who came in dripping and shook out their umbrellas over the greetings cards.\n\n‘Of course not,’ said Nina, drawing back her hand. Then, at a loss for what to do with it, she held it out again. ‘Only it’s mine.’\n\nMr Bell glanced down at his palm as if it had got there without consulting him. ‘I beg your pardon?’\n\n‘The ribbon. I asked for blue.’\n\n‘So did I,’ he said.\n\nIt hadn’t occurred to Nina that anybody on that side of a shop counter might be buying rather than selling. Mr Bell, for his part, had taken it for granted that the parcel his assistant had tucked under the till was his. He’d asked her to wrap a notebook for his daughter before she went home, he explained. She must have done Nina’s order at the same time.\n\n‘Have you got your collection slip?’ he asked.\n\nNina fished it out of her coat pocket. He read the number aloud, then tipped the ribboned parcel onto its side. There was the same number on a little white label, all but hidden by the bow. He turned the brown parcel over. On the underside someone had pencilled *BELL*.\n\n‘Well,’ he said. ‘Just as well I didn’t take the scissors to it.’\n\nHe slid Nina’s parcel across the counter, but she left it where it was. One end of the ribbon now trailed well below the other. Mr Bell followed her gaze.\n\n‘Shall I have another go?’\n\n‘Actually, would you mind leaving it loose? I’ve got a letter to put inside.’ She drew an envelope from her coat. The flap had gone soft where she’d gripped it on the walk over.\n\nMr Bell reached under the counter for a pair of scissors, then seemed to think better of whatever he’d meant to do with them. He set them down between them, handles towards her.\n\n‘Take your time,’ he said, turning his own parcel round so the torn corner faced him.\n\nNina drew the longer end of the ribbon towards her. The knot gave at once. She’d spent most of the walk trying to decide whether to put the letter in at all, and now that the wrapping lay open in front of her, she found herself smoothing out the creases instead."
+}

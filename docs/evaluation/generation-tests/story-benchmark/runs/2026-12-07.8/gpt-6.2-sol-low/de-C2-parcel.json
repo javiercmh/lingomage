@@ -1,0 +1,48 @@
+{
+  "id": "de-C2-parcel",
+  "language": "de",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:45:15.537Z",
+  "seconds": 55,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Päckchen",
+        "meaning": "the little parcel"
+      },
+      {
+        "word": "vermeintlich",
+        "meaning": "supposed, but mistaken"
+      },
+      {
+        "word": "aushändigen",
+        "meaning": "hand over formally"
+      },
+      {
+        "word": "schon gut",
+        "meaning": "never mind; it’s all right"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal particles: doch and ja",
+        "explanation": "Use doch to push back against an assumption and ja to present something as already obvious."
+      },
+      {
+        "focus": "Konjunktiv I in reported speech",
+        "explanation": "Use sei to relay what someone said about a parcel without vouching for it."
+      }
+    ],
+    "guidance": "Keep the third-person narration slow and lyrical, following the light on the counter, the rasp of paper and the movement of hands. Let the customer begin with an easy du and the shopkeeper answer in clipped, procedural Sie. Once they sort out the parcels, let the customer switch to Sie and ask for only their own, giving the shopkeeper room to end the exchange. Leave unstated that the shopkeeper wants to keep the sender of her own parcel private: she covers only the sender’s line with her thumb, turns that corner away when the customer leans in, and lifts her thumb only after the customer looks down at their own parcel."
+  },
+  "draft": {
+    "title": "Die obere Zeile",
+    "story": "Bis um vier reichte das Licht im Laden gerade bis zur Kante des Tresens. Dann wanderte es über das Holz und hob aus den Rillen, die das Münzgeld im Laufe der Jahre hinterlassen hatte, einen hellen Staub. Als Ruth die beiden Päckchen nebeneinanderstellte, lag das kleinere schon ganz in der Sonne.\n\n„Da bist du ja“, sagte Lea Brandt. Sie stellte ihre Einkaufstasche ab und schob den Ärmel hoch, als hätte sie vor, gleich mit anzufassen. „Dein Kollege hat gesagt, mein Päckchen sei schon da. Das hier, oder?“\n\nSie legte zwei Finger auf das kleinere. Es war in braunes Papier eingeschlagen, dessen Kanten jemand mit dem Fingernagel nachgezogen hatte.\n\n„Den Abholschein, bitte.“\n\n„Ich hab doch vorige Woche schon eins bei dir abgeholt.“\n\n„Das hier kann ich Ihnen erst aushändigen, wenn ich die Nummer abgeglichen habe.“\n\nLea nahm die Hand vom Papier. Während sie auf dem Handy suchte, zog Ruth das größere Päckchen zu sich heran. Über dem alten Versandaufkleber saß ein neuer, um einen Fingerbreit versetzt. Der Strichcode lag frei, vom Namen war nur das Ende zu sehen: BRANDT. Ruth hatte ihn am Vormittag gelesen, als sie das Päckchen aus dem Regal geholt hatte. Da hatte der lose Rand des neuen Aufklebers noch abgestanden.\n\n„Auf dem kleinen steht er auch“, sagte Lea. „Brandt. Guck doch.“\n\nRuth drehte das kleinere Päckchen um eine Vierteldrehung. Über dem Namen stand die Ladenadresse, darunter, in derselben schmalen Handschrift, die Öffnungszeit am Samstag. Ihren Vornamen hatte jemand dicht an den linken Rand gesetzt, wo Lea ihn von ihrem Platz aus nicht hatte sehen können. Ruth griff um das Päckchen und legte den Daumen auf die Absenderzeile. Die Briefmarken blieben frei, ebenso die kleine blaue Zahl, die der Zusteller neben den Namen geschrieben hatte.\n\n„Das ist an mich adressiert“, sagte sie.\n\n„Ach, du heißt ja auch Brandt.“ Lea beugte sich vor. „Ich seh immer nur Ruth auf deinem Schild.“\n\nDas Papier raspelte über das Holz, als Ruth das Päckchen ein Stück weiterdrehte, die Ecke mit dem Absender von Lea weg. Mit der freien Hand zog sie das größere ganz ins Licht. Unter dem abstehenden Rand kam, als sie ihn anhob, erst das L und dann der Rest von Leas Vornamen zum Vorschein.\n\n„Hier“, sagte Lea und hielt ihr das Handy hin. Ruth las die letzten vier Ziffern auf dem Display und dann noch einmal auf dem Aufkleber. Sie stimmten überein.\n\n„Dann geben Sie mir bitte nur meins“, sagte Lea. „Das große.“\n\nRuth schob es über den Tresen. Lea fing es mit beiden Händen auf und senkte den Blick auf ihren Namen, den Ruth eben freigelegt hatte. Erst da hob Ruth den Daumen. Wo er gelegen hatte, blieb das Papier einen Augenblick flach, ehe sich die Falte wieder aufrichtete.\n\nLea hob die Einkaufstasche mit dem Fuß an, bis sie den Henkel zu fassen bekam. „Danke, Frau Brandt.“\n\nAn der Tür musste sie das Paket noch einmal anders unter den Arm nehmen. Ruth schob ihres nicht zurück unter den Tresen. Sie strich mit dem Nagel unter die erste Lasche, und als die Ladenglocke anschlug, hielt sie inne, den Nagel noch zwischen Papier und Pappe."
+  },
+  "title": "Die obere Zeile",
+  "story": "Bis vier Uhr kam das Licht im Laden nicht über die Tresenkante. Dann schob es sich übers Holz, und in den Rillen, die das Münzgeld mit den Jahren hineingeschliffen hatte, trat der Staub weiß hervor. Als Ruth die beiden Päckchen nebeneinanderstellte, stand das kleinere schon ganz in der Sonne.\n\n„Da bist du ja“, sagte Lea Brandt. Sie stellte ihre Einkaufstasche ab und schob sich den Ärmel hoch. „Dein Kollege hat gesagt, mein Päckchen sei schon da. Das da ist es, oder?“\n\nSie legte zwei Finger auf das kleinere. Es steckte in braunem Papier, an den Kanten so scharf gefalzt, als hätte jemand jede mit dem Fingernagel nachgezogen.\n\n„Den Abholschein, bitte.“\n\n„Ich hab doch vorige Woche erst eins bei dir abgeholt.“\n\n„Ich gleiche die Nummer ab. Vorher darf ich Ihnen nichts aushändigen.“\n\nLea nahm die Hand von ihrer vermeintlichen Sendung und suchte auf dem Handy, während Ruth das größere Päckchen zu sich heranzog. Der neue Versandaufkleber saß um einen Fingerbreit gegen den alten versetzt. Der Strichcode lag frei, vom Namen sah man nur den Schluss: BRANDT. Am Vormittag, als Ruth das Päckchen aus dem Regal genommen hatte, war ihr der Name gleich ins Auge gefallen. Da hatte der lose Rand des neuen Aufklebers noch ein wenig weiter abgestanden.\n\n„Auf dem kleinen steht’s doch auch. Brandt. Guck mal.“\n\nRuth drehte das kleinere Päckchen um eine Vierteldrehung. Über dem Namen stand die Ladenadresse, darunter in derselben schmalen Handschrift die Öffnungszeit am Samstag. Ruths Vorname saß dicht am linken Rand; von Leas Platz aus war er nicht zu lesen gewesen. Ruth griff um das Päckchen und legte den Daumen quer auf die Absenderzeile. Die Briefmarken blieben frei und auch die kleine blaue Zahl, die der Zusteller neben den Namen gesetzt hatte.\n\n„Das ist an mich adressiert.“\n\n„Ach, du heißt ja auch Brandt.“ Lea beugte sich vor. „Auf deinem Schild steht immer bloß Ruth.“\n\nDas Papier raspelte auf dem Holz, als Ruth das Päckchen noch ein Stück drehte, die Ecke mit dem Absender von Lea weg. Mit der freien Hand zog sie das größere ganz ins Licht. Sie hob den losen Rand an; darunter kam erst das L zum Vorschein, dann der Rest von Leas Vornamen.\n\n„Hier.“ Lea hielt ihr das Handy hin. Ruth ging die letzten vier Ziffern auf dem Display durch, dann dieselben vier auf dem Aufkleber.\n\n„Dann geben Sie mir bitte nur meins“, sagte Lea. „Das große.“\n\nRuth schob es ihr über den Tresen. Lea nahm es mit beiden Händen entgegen und senkte den Blick auf ihren Namen. Erst da hob Ruth den Daumen. Das Papier blieb an der Stelle noch einen Augenblick flach, dann stellte sich die Falte wieder auf.\n\nLea kippte die Einkaufstasche mit der Schuhspitze zu sich, bis sie den Henkel zu fassen bekam. „Danke, Frau Brandt.“ – „Schon gut.“\n\nAn der Tür klemmte sich Lea das Päckchen noch einmal anders unter den Arm. Ruth ließ ihres auf dem Tresen stehen und fuhr mit dem Nagel unter die erste Lasche. Als die Ladenglocke anschlug, hielt sie inne, den Nagel noch zwischen Papier und Pappe."
+}

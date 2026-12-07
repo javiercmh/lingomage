@@ -1,0 +1,44 @@
+{
+  "id": "en-A2-parcel",
+  "language": "en",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:10.332Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "parcel",
+        "meaning": "a package sent to someone"
+      },
+      {
+        "word": "label",
+        "meaning": "the sticker with the name and address"
+      },
+      {
+        "word": "pick up",
+        "meaning": "collect from the shop"
+      },
+      {
+        "word": "belong to",
+        "meaning": "be someone's"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Possessive pronouns: mine and yours",
+        "explanation": "Use mine and yours instead of repeating my parcel and your parcel."
+      },
+      {
+        "focus": "Questions with which",
+        "explanation": "Use which to ask someone to choose between the parcels."
+      }
+    ],
+    "guidance": "Keep both parcels on the counter and give each a clear visual detail. Show the customer picking up a small box to clarify “parcel,” then have the shopkeeper point to the printed name to clarify “label” and resolve the mix-up."
+  },
+  "title": "Which Parcel Is Mine?",
+  "story": "Maya came into the shop to pick up a parcel. Two parcels sat on the counter. One was a small brown box with blue tape. The other was a long white box.\n\n“Which one is mine?” Maya asked.\n\n“The small one is yours,” said Ben, the shopkeeper.\n\nMaya picked up the little brown box. “That’s funny. I’m waiting for a long picture frame. It won’t fit in here.”\n\nBen looked at the label, a white sticker on the side of the box. He pointed to the name printed above the address. It said Ben Hill.\n\n“Oh, this one is mine!” he said. “I mixed them up.”\n\nMaya put the small box back on the counter. Ben turned the long parcel so she could read the name on its label.\n\n“Maya Green,” she read. “Yes, that one belongs to me.”\n\nBen pushed the white box towards her. “Do you want to open it here?”\n\nMaya smiled. “Yes, please. I brought the photo with me. Let’s see if it fits.”"
+}

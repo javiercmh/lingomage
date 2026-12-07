@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-B2-parcel",
+  "language": "es-CL",
+  "level": "B2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:47:01.001Z",
+  "seconds": 23,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "encomienda",
+        "meaning": "parcel sent for delivery"
+      },
+      {
+        "word": "retirar",
+        "meaning": "to pick up an order or parcel"
+      },
+      {
+        "word": "a nombre de",
+        "meaning": "under someone's name"
+      },
+      {
+        "word": "comprobante",
+        "meaning": "pickup receipt"
+      },
+      {
+        "word": "confundir",
+        "meaning": "to mix up one parcel with another"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfect vs. preterite",
+        "explanation": "Use the imperfect for what each person thought and the preterite for the action that cleared up the mix-up."
+      },
+      {
+        "focus": "Creía que + imperfect",
+        "explanation": "Use this pattern to report a mistaken assumption, as in «Creía que esa encomienda era mía»."
+      }
+    ],
+    "guidance": "Use encomienda naturally for the Chilean setting and make its meaning clear when the shopkeeper sets a box on the counter. Distinguish the two parcels by their labels or size, and resolve the mix-up by having the customer and shopkeeper compare the name on the label with the name on the receipt."
+  },
+  "title": "La etiqueta de abajo",
+  "story": "La campanilla del almacén sonó justo cuando Marta, la dueña, bajaba una caja del estante. La dejó sobre el mesón con tanto cuidado que Paula, que venía a retirar una encomienda, se acercó para ayudarla.\n\n—¿A nombre de quién viene? —preguntó Marta.\n\n—De Paula Rojas.\n\nMarta miró la etiqueta de la caja. Una cinta transparente le tapaba parte del nombre, pero el apellido se leía bien.\n\n—Rojas. Aquí está.\n\nPaula pasó la mano por el cartón. Su papá le había avisado que le mandaría una taza envuelta en papel de diario. La caja era lo bastante grande como para que cupieran seis.\n\n—Qué raro —dijo, aunque ya había metido los dedos por debajo para levantarla—. Mi papá siempre guarda las cajas grandes. Capaz que haya usado una de esas.\n\nMarta le pidió el comprobante antes de que se la llevara. Paula abrió el mensaje en el celular y se lo mostró. Para leer el nombre completo en la etiqueta, Marta inclinó la caja hacia la luz de la vitrina.\n\n—Aquí dice Pablo Rojas —leyó. Luego miró la pantalla—. Y acá, Paula Rojas. Las confundí por el apellido.\n\nPaula soltó la caja.\n\n—Y yo que ya estaba tratando de imaginarme cómo iba a llevarla en la micro.\n\nMarta sacó del estante una caja más chica, que había quedado justo debajo de la primera. Esta vez giró la etiqueta hacia Paula y esperó a que ella misma comparara el nombre con el del comprobante.\n\n—Esa sí es mía.\n\nPaula firmó y se acomodó la encomienda bajo el brazo. Al inclinarla, oyó que algo se deslizaba dentro, como un sobre suelto. Su papá no le había dicho nada de una carta. Ya tenía la mano en el picaporte cuando se volvió hacia el mesón.\n\n—Marta, ¿me presta unas tijeras?"
+}

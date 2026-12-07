@@ -1,0 +1,52 @@
+{
+  "id": "de-C1-parcel",
+  "language": "de",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:13.347Z",
+  "seconds": 49,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Abholschein",
+        "meaning": "parcel pickup slip"
+      },
+      {
+        "word": "der Namensvetter",
+        "meaning": "person with the same name"
+      },
+      {
+        "word": "für jemanden bestimmt sein",
+        "meaning": "to be meant for someone"
+      },
+      {
+        "word": "auf etwas bestehen",
+        "meaning": "to insist on something"
+      },
+      {
+        "word": "kleinlaut",
+        "meaning": "sheepish after being proven wrong"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Konjunktiv I in reported speech",
+        "explanation": "Use forms such as „das Paket sei für ihn bestimmt“ to report a claim without presenting it as fact."
+      },
+      {
+        "focus": "Concessive clauses with „obwohl“",
+        "explanation": "Use „obwohl“ to contrast a character’s certainty with a detail that should make them doubt it."
+      }
+    ],
+    "guidance": "Let polite dialogue hint at irritation without naming it. If you use „Abholschein“, show the shopkeeper matching its number to a parcel label; keep each claim tied to a speaker and let one visible detail settle who gets which parcel."
+  },
+  "draft": {
+    "title": "Die letzten beiden Ziffern",
+    "story": "Als Paul Brenner seinen Abholschein auf den Ladentisch legte, schob Frau Özdemir die Tasse beiseite, die auf dem zweiten Paket stand. Das erste, ein flacher Karton mit eingedrückter Ecke, lag bereits zwischen ihnen.\n\n„Für Sie habe ich das hier“, sagte sie und zog den flachen Karton näher heran.\n\nPaul sah auf das andere Paket. Es war kaum größer als ein Schuhkarton und mit blauem Klebeband verschlossen. Seine Schwester benutzte dieses Band für alles, vom Umzugskarton bis zur aufgeplatzten Mehltüte.\n\n„Ich glaube, das da ist meins.“\n\nFrau Özdemir drehte das Paket ein Stück, bis sie das Etikett lesen konnte. „Das ist für Ihren Namensvetter bestimmt.“\n\n„Meinen was?“\n\n„Sie sind seit Dienstag zu zweit. Vorher hatten wir hier nur einen Paul Brenner.“\n\nSie sagte es in dem Ton, in dem sie ihm sonst mitteilte, dass die Zeitung noch nicht da sei. Paul beugte sich vor. Auf dem Etikett des blauen Pakets stand tatsächlich sein Name. Die Anschrift darunter war vom Klebeband halb verdeckt.\n\n„Meine Schwester hat mir gestern geschrieben, das Paket sei schon da. Und das blaue Band ist von ihr.“\n\n„Das will ich Ihnen gar nicht ausreden“, sagte Frau Özdemir. Sie hielt den Finger auf den Abholschein, den er gerade wieder an sich nehmen wollte. „Darf ich noch mal?“\n\nPaul ließ das Papier los. Obwohl er von seiner Schwester weder ein Foto noch eine Beschreibung des Pakets bekommen hatte, kam es ihm übertrieben vor, wegen eines Stücks Klebeband die ganze Sache aufzuhalten. Erst als Frau Özdemir ihre Lesebrille aufsetzte, fiel ihm auf, dass er es war, der auf dem blauen Paket bestand.\n\n„Hier“, sagte sie und legte den Schein neben das Etikett auf dem flachen Karton. Mit dem Fingernagel fuhr sie unter den letzten beiden Ziffern entlang. „Vier, sieben. Auf Ihrem Schein und auf dem Karton. Und da drüben?“\n\nSie drehte das blaue Paket zu ihm. Paul musste sich nicht einmal vorbeugen. Die Nummer endete auf vierundsiebzig.\n\n„Dann nehme ich wohl das flache“, sagte er etwas kleinlaut.\n\n„Das hatte ich gehofft.“ Frau Özdemir reichte ihm den Stift. Während er unterschrieb, stellte sie ihre Tasse wieder auf das blaue Paket. „Wobei ich Ihren Namensvetter heute Morgen auch schon hierhatte. Der wollte wissen, ob ich Sie kenne.“\n\nPaul setzte den Punkt hinter seine Unterschrift, eine Angewohnheit, die er von seinem Vater hatte. „Weshalb denn?“\n\n„Das wollte er mir nicht sagen. Nur, dass er noch mal vorbeikommt.“\n\nPaul klemmte sich den flachen Karton unter den Arm. Darin rutschte etwas mit einem leisen, trockenen Rascheln von einer Seite auf die andere. Er hatte seiner Schwester seit Wochen nicht gesagt, dass er die alten Fotos gern hätte. Ihr zuzutrauen, dass sie sie ihm trotzdem schickte, war offenbar vernünftiger, als sich auf die Farbe ihres Klebebands zu verlassen.\n\n„Falls er wiederkommt“, sagte Paul und schob den Stift über den Tresen zurück, „können Sie ihm sagen, dass er mich donnerstags gegen sechs hier antrifft.“"
+  },
+  "title": "Die letzten beiden Ziffern",
+  "story": "Als Paul Brenner seinen Abholschein auf den Ladentisch legte, nahm Frau Özdemir die Tasse vom zweiten Paket und stellte sie beiseite. Das erste, ein flacher Karton mit eingedrückter Ecke, lag schon zwischen ihnen.\n\n„Das hier wäre Ihres“, sagte sie und zog den flachen Karton zu sich heran.\n\nPauls Blick blieb an dem anderen Paket hängen. Es war kaum größer als ein Schuhkarton und mit blauem Klebeband zugeklebt. Seine Schwester nahm dieses Band für alles, vom Umzugskarton bis zur aufgeplatzten Mehltüte.\n\n„Ich hätte jetzt gedacht, das da ist meins.“\n\nFrau Özdemir rückte das Paket so weit herum, dass sie das Etikett lesen konnte. „Das ist für Ihren Namensvetter bestimmt.“\n\n„Meinen was?“\n\n„Seit Dienstag gibt’s Sie hier zweimal. Bis dahin hatten wir nur einen Paul Brenner.“\n\nSie sagte das im selben Ton, in dem sie ihm sonst Bescheid gab, die Zeitung sei noch nicht da. Paul beugte sich über den Tresen. Auf dem Etikett des blau verklebten Pakets stand tatsächlich sein Name; von der Anschrift war unter dem Klebeband nur die Hälfte zu sehen.\n\n„Meine Schwester hat mir gestern geschrieben, das Paket sei schon da. Und das blaue Band, das ist von ihr.“\n\n„Das will ich Ihnen gar nicht ausreden.“ Frau Özdemir legte den Zeigefinger auf den Abholschein, den er gerade wieder zu sich ziehen wollte. „Darf ich noch mal?“\n\nPaul gab den Schein frei. Obwohl seine Schwester ihm weder ein Foto geschickt noch das Paket beschrieben hatte, fand er, man müsse die Sache wegen eines Stücks Klebeband nicht unnötig in die Länge ziehen. Erst als Frau Özdemir die Lesebrille aufsetzte, ging ihm auf, dass er es war, der auf dem blauen Paket bestand.\n\n„Sehen Sie“, sagte sie und legte den Abholschein neben das Etikett auf dem flachen Karton. Mit dem Fingernagel strich sie unter den letzten beiden Ziffern entlang. „Vier, sieben. Auf Ihrem Schein und hier auf dem Karton. Und auf dem anderen?“\n\nSie drehte ihm das blaue Paket zu. Paul konnte es lesen, ohne sich vorzubeugen: Die Nummer endete auf vierundsiebzig.\n\n„Dann nehme ich wohl doch das flache“, sagte er etwas kleinlaut.\n\n„Das hatte ich gehofft.“ Frau Özdemir reichte ihm den Stift. Während er unterschrieb, stellte sie ihre Tasse wieder auf dem blauen Paket ab. „Wobei Ihr Namensvetter heute Morgen auch schon da war. Er wollte wissen, ob ich Sie kenne.“\n\nPaul setzte einen Punkt hinter seine Unterschrift. Das hatte er sich bei seinem Vater abgeguckt. „Weshalb denn?“\n\n„Das hat er für sich behalten. Er meinte nur, er komme noch mal vorbei.“\n\nPaul klemmte sich den flachen Karton unter den Arm. Drinnen glitt etwas mit einem leisen, trockenen Rascheln von einer Seite zur anderen. Seit Wochen nahm er sich vor, seiner Schwester zu sagen, dass er die alten Fotos gern hätte. Ihr zuzutrauen, dass sie ihm die Fotos auch so schickte, war offenbar vernünftiger, als sich auf die Farbe ihres Klebebands zu verlassen.\n\n„Falls er wiederkommt“, sagte Paul und schob den Stift über den Tresen zurück, „können Sie ihm ja sagen, dass er mich donnerstags gegen sechs hier antrifft.“"
+}

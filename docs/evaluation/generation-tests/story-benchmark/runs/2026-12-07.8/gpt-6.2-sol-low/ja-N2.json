@@ -1,0 +1,53 @@
+{
+  "id": "ja-N2",
+  "language": "ja",
+  "level": "N2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:45:35.626Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "乗車券",
+        "meaning": "train ticket",
+        "reading": "じょうしゃけん"
+      },
+      {
+        "word": "見比べる",
+        "meaning": "compare side by side",
+        "reading": "みくらべる"
+      },
+      {
+        "word": "食い違う",
+        "meaning": "not match",
+        "reading": "くいちがう"
+      },
+      {
+        "word": "思い込む",
+        "meaning": "be sure of something without checking",
+        "reading": "おもいこむ"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜はずなのに",
+        "explanation": "Use this to contrast the friends’ expectation of traveling together with what the tickets show."
+      },
+      {
+        "focus": "〜わけではない",
+        "explanation": "Use this in dialogue to push back on an assumption without denying everything the other friend said."
+      }
+    ],
+    "guidance": "Make 乗車券 clear by having the friends put their tickets side by side and point to the two different station names. Keep the narration precise and the dialogue casual, and end when they agree what to do next."
+  },
+  "title": "二枚の乗車券",
+  "story": "改札の手前で、美咲は赤いマフラーを巻き直した。隣では、丸い眼鏡をかけた直人が、コートのポケットから乗車券を取り出していた。\n「温泉に着いたら、先にお昼にしない？」\n「いいね。川沿いにそば屋があったよね。川原温泉駅から歩いてすぐの」\n「川原温泉駅？　降りるのは川原駅だよ」\n\n美咲は改札の脇に寄り、時刻表の下にある細い台に自分の乗車券を置いた。直人もその横に一枚置く。二枚を見比べると、美咲が指で押さえた行き先には「川原」、直人の指先には「川原温泉」とあった。同じ駅で降りるはずなのに、駅名が食い違っている。\n\n「昨日、『川原の温泉に行こう』って言ったでしょ。てっきり川原温泉駅で降りるんだと思い込んでた」\n「ああ、駅の名前を言ったわけじゃないよ。川原駅の近くに、前に話した小さな温泉があるんだ。でも、ちゃんと駅名まで言えばよかったね」\n\n直人が顔を上げると、改札の上の電光掲示板に、二人が乗るつもりだった列車の発車時刻が出ていた。あと七分。窓口には三人並んでいる。\n「じゃあ、急いで買い直してくる」\n「買い直す前に、この券で川原まで行けるか聞いてみようよ。無理なら次の列車でいいし」\n\n直人はもう一度掲示板を見上げ、それからうなずいた。\n「そうしよう。今度は駅の名前を言って聞くよ」\n美咲は笑って二枚の券を拾い、直人と窓口の列の最後に並んだ。"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "en-C2-parcel",
+  "language": "en",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:45:50.694Z",
+  "seconds": 48,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "lay claim to",
+        "meaning": "say that a parcel is yours"
+      },
+      {
+        "word": "set aside",
+        "meaning": "keep a parcel for someone"
+      },
+      {
+        "word": "by all means",
+        "meaning": "certainly; go ahead"
+      },
+      {
+        "word": "if you would be so kind",
+        "meaning": "please, in a ceremoniously polite request"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Would you mind + -ing?",
+        "explanation": "This form makes a request without assuming the other person will agree."
+      },
+      {
+        "focus": "Contrastive stress in dialogue",
+        "explanation": "Emphasising a possessive can turn a simple identification into a correction."
+      }
+    ],
+    "guidance": "Use a wholehearted mock-heroic third person that treats the handover as a ceremony. Let the shopkeeper speak in polished counter formulas while the customer starts out brisk and conversational. At the impasse, have the customer adopt the shopkeeper’s formality and offer to read both labels aloud, turning a challenge into a joint check. Leave unstated that the shopkeeper cannot read: the labels are in large, clear print, he holds one upside down without noticing, and he points to the right parcel as soon as its name is read aloud."
+  },
+  "draft": {
+    "title": "The Order of Presentation",
+    "story": "At five minutes to six, with the pavement outside turning silver in the rain, Mr Vale brought forth two parcels from beneath the counter. He set them down with the care of a man laying rival claims before the Crown. One was square and the other long and narrow; both were wrapped in brown paper and tied with the same handsome green string. Miss Harcourt, who had come straight from the bus, put her wet umbrella between her shoes and laid claim to the square one.\n\n“That's mine. Mum said she'd dropped off a cake tin.”\n\n“The article set aside for you, madam, is this one.” Mr Vale advanced the narrow parcel by an inch.\n\n“That's a rolling pin if ever I saw one.”\n\n“I wouldn't care to speculate as to the contents.”\n\n“Well, I would. I'm the one who's got to make a cake in it.”\n\nMr Vale turned the square parcel round, lifted it and considered the label, which now presented itself to him upside down. There was nothing retiring about the lettering: the black capitals were as broad as the bars on the shop's front gate. He set the parcel back precisely within the dry rectangle it had left on the counter.\n\n“I was given to understand that the square parcel was *mine*.”\n\n“Yours personally?”\n\n“That is correct.”\n\nThis was a considerable promotion for the square parcel, which until then had merely been in dispute. Miss Harcourt took her hand off it. Behind Mr Vale a kettle came to the boil and switched itself off, having discharged its duties without the assistance of either party.\n\n“Would you mind turning—” she began. Mr Vale moved one hand towards the square parcel, though whether to oblige her or to keep it where it was could not with justice have been determined. Miss Harcourt straightened, as she might have done if there had been a chair to address. “Would you mind bringing both parcels a little nearer, if you would be so kind? I could read the labels aloud, and then we'd have the same information.”\n\n“By all means, Miss Harcourt.”\n\nHe brought them forward together, one under each hand. She bent over the counter. “Square parcel: for Mr Vale.” His forefinger went straight to the green bow on the square parcel. “Long parcel: for Miss Harcourt.”\n\n“There we are, then,” he said, in quite a different voice. “Go on, open yours. Let's see what she's given you to bake a cake in.”\n\nMiss Harcourt pulled the string loose and peeled back the paper. Inside was a bread tin, with a folded note tucked down one side. ‘Borrowed your round one,’ her mother had written. ‘This will do if you make half.’\n\nMr Vale laughed, and Miss Harcourt, who had bought enough eggs to make two cakes, laughed a little after him. She began winding her string into a neat coil. Across the counter Mr Vale had got a thumb under his own bow, but instead of pulling it free he slid the square parcel into the space between them.\n\n“Would you mind staying a minute?” he said. “In case she's put a note in mine as well.”"
+  },
+  "title": "The Order of Presentation",
+  "story": "At five minutes to six, with the rain silvering the pavement outside, Mr Vale brought forth two parcels from beneath the counter and disposed them side by side, as though laying rival claims before the Crown. One was square, the other long and narrow; both wore brown paper and the same handsome green string. Miss Harcourt, fresh off the bus, stood her dripping umbrella between her shoes and proceeded to lay claim to the square one.\n\n“That's mine. Mum said she'd dropped off a cake tin.”\n\n“The article set aside for you, madam, is this one.” Mr Vale advanced the narrow parcel by an inch.\n\n“That's a rolling pin if ever I saw one.”\n\n“I wouldn't venture an opinion as to the contents.”\n\n“Well, I would. I've got to make a cake in it.”\n\nMr Vale turned the square parcel about and raised it for inspection. The label presented itself upside down, every letter a stout black capital, every stroke as broad as a bar of the shop grille. He set the parcel down precisely within the dry rectangle it had left on the counter.\n\n“I was given to understand that the square parcel was *mine*.”\n\n“Yours personally?”\n\n“That is correct.”\n\nThis was a considerable promotion for the square parcel, which till then had merely been in dispute. Miss Harcourt took her hand off it. Behind Mr Vale the kettle came to the boil and clicked off, having discharged its duties without reference to either party.\n\n“Would you mind turning—” she began. Mr Vale put out a hand towards the square parcel, though whether to turn it or hold it fast was not yet apparent. Miss Harcourt drew herself up as if to address the chair. “Would you mind bringing both parcels a little nearer, if you would be so kind? I could read the labels aloud. Then we can check them together.”\n\n“By all means, Miss Harcourt.”\n\nHe brought them forward abreast, one under each hand. She bent over the counter. “Square parcel: for Mr Vale.” His forefinger went straight to the green bow on the square parcel. “Long parcel: for Miss Harcourt.”\n\n“There we are, then. Go on, open yours. Let's see what she's given you to bake a cake in.”\n\nMiss Harcourt pulled the string loose and peeled back the paper. Inside lay a bread tin, with a folded note tucked down one side. ‘Borrowed your round one,’ her mother had written. ‘This will do if you make half.’\n\nMr Vale laughed, and Miss Harcourt, who had bought enough eggs for two cakes, laughed a beat after him. She wound her string into a neat coil. Across the counter Mr Vale had got a thumb under his own bow, but instead of pulling it free he slid the square parcel into the space between them.\n\n“Would you mind staying a minute?” he said. “In case she's put a note in mine as well.”"
+}

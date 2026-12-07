@@ -1,0 +1,44 @@
+{
+  "id": "de-A1-parcel",
+  "language": "de",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:48:17.049Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Paket",
+        "meaning": "parcel"
+      },
+      {
+        "word": "der Name",
+        "meaning": "name on the parcel"
+      },
+      {
+        "word": "gehören",
+        "meaning": "to belong to"
+      },
+      {
+        "word": "das falsche Paket",
+        "meaning": "the wrong parcel"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "mein / Ihr + Paket",
+        "explanation": "Use „mein Paket“ for ‘my parcel’ and „Ihr Paket“ for ‘your parcel’ when speaking politely."
+      },
+      {
+        "focus": "Wem gehört das Paket?",
+        "explanation": "Use „wem“ to ask who the parcel belongs to."
+      }
+    ],
+    "guidance": "Keep the exchange at the shop counter. If Paket or gehören is unfamiliar, show the shopkeeper pointing to a name on the box, then have the customer say „Das ist nicht mein Name.“ Repeat the names to make clear which parcel is which."
+  },
+  "title": "Das Paket auf dem Tisch",
+  "story": "Frau Klein kommt in den Laden. Sie trägt eine rote Jacke. Herr Berg steht hinter dem Tisch. Vor ihm steht ein großer Karton.\n\n„Guten Tag, ich möchte mein Paket abholen“, sagt Frau Klein.\n\n„Guten Tag, Frau Klein. Hier ist Ihr Paket.“ Herr Berg schiebt den Karton zu ihr.\n\nFrau Klein liest den Namen auf dem Karton. „Berg? Das ist nicht mein Name. Wem gehört das Paket?“\n\nHerr Berg zeigt auf den Namen. Da liest er ihn auch. „Oh! Da steht ja Paul Berg. Das bin ich. Das ist mein Paket!“\n\nFrau Klein lacht. „Dann haben Sie mir das falsche Paket gegeben.“\n\n„Ja. Ihr Paket steht bestimmt hier unten.“ Herr Berg sieht unter den Tisch. Dort steht ein kleiner Karton. Er stellt ihn auf den Tisch.\n\nFrau Klein liest den Namen laut: „Eva Klein. Ja, das bin ich!“ Sie nimmt das Paket in beide Hände. „Es ist ganz leicht. Was hat meine Schwester mir da geschickt?“"
+}

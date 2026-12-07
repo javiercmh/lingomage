@@ -1,0 +1,48 @@
+{
+  "id": "ja-N3",
+  "language": "ja",
+  "level": "N3",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:50:16.698Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "切符",
+        "meaning": "train ticket",
+        "reading": "きっぷ"
+      },
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "見比べる",
+        "meaning": "compare by looking at both",
+        "reading": "みくらべる"
+      },
+      {
+        "word": "窓口",
+        "meaning": "ticket counter",
+        "reading": "まどぐち"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜と思っていた",
+        "explanation": "Use this to show that a friend had assumed they were going to the same place."
+      },
+      {
+        "focus": "〜たら",
+        "explanation": "Use this after the friends compare their tickets to introduce what they discover."
+      }
+    ],
+    "guidance": "Keep both friends in one spot at the station and show whose ticket is whose. Make 行き先 clear by having each friend point to a different station name on their ticket. If 窓口 appears, show them asking the person there for help."
+  },
+  "title": "二枚の切符",
+  "story": "駅の改札前で、青いリュックを背負った健太が時計を見上げた。待ち合わせの時間ちょうどに、赤いマフラーを巻いた美咲がやって来た。二人は川のそばで開かれる古本市に行く約束をしていた。\n\n「先に切符を買っておいたよ」と健太が言った。\n「私も。じゃあ、もう入れるね」\n\n美咲が改札に向かおうとしたとき、健太の手にある切符が目に入った。自分の切符にはない文字が見えた気がして、美咲は足を止めた。\n\n「ねえ、ちょっと切符を見せて」\n\n二人で切符を並べて見比べたら、行き先が違っていた。美咲は自分の切符に印刷された「川原駅」を指さした。健太も自分の切符の駅名を指で押さえた。そこには「川原町駅」と書いてあった。\n\n「古本市があるのは川原駅の近くだよ」と美咲は言った。\n「あ、川原町駅だと思っていた。名前が似てるから、地図を見たときに間違えたみたい」\n\n健太はもう一度、自分の切符を見た。それから改札のすぐ横にある窓口に目を向けた。窓口の駅員は、ちょうど前のお客さんを見送ったところだった。\n\n「すみません。行き先を間違えて買ったんですが、この切符は交換できますか」\n\n駅員が「切符を見せていただけますか」と手を出した。健太が切符を渡す横で、美咲は発車案内の表示を見上げた。川原駅に止まる次の電車までは、まだ十分ほどあった。"
+}

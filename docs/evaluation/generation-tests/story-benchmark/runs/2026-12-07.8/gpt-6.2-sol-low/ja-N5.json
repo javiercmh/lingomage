@@ -1,0 +1,53 @@
+{
+  "id": "ja-N5",
+  "language": "ja",
+  "level": "N5",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:41.505Z",
+  "seconds": 16,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "駅",
+        "meaning": "train station",
+        "reading": "えき"
+      },
+      {
+        "word": "切符",
+        "meaning": "train ticket",
+        "reading": "きっぷ"
+      },
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "見せる",
+        "meaning": "to show someone",
+        "reading": "みせる"
+      },
+      {
+        "word": "違う",
+        "meaning": "to be different",
+        "reading": "ちがう"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Place + で",
+        "explanation": "Use で after the place where an action happens, as in 駅で切符を見る."
+      },
+      {
+        "focus": "Destination + に行く",
+        "explanation": "Use に before the place someone is going, as in 京都に行く."
+      }
+    ],
+    "guidance": "Keep the discovery at the station and make it clear who holds each ticket. If you use 行き先, give a nearby clue: have each friend point to the city name on their ticket and read it aloud."
+  },
+  "title": "二枚の切符",
+  "story": "駅で、赤い帽子のユキと青いかばんのケンは、電車を待っていました。二人は京都に行きます。\n\n「ねえ、切符を見せて」とユキが言いました。\nケンはポケットから切符を出しました。ユキも自分の切符を出しました。\n\n「私の切符の行き先は、ここ。京都」\nユキは切符の「京都」を指でさしました。ケンも自分の切符の町の名前を指でさしました。\n「僕のは……大阪。あれ、違うね」\n\nケンはもう一度、自分の切符を見ました。\n「京都の切符を買ったと思ったよ」\n「駅の人に聞こう。まだ時間があるよ」\n二人は切符を持って、駅の人がいる窓口に行きました。前に二人並んでいます。ケンはユキに小さな声で聞きました。\n「この切符、京都の切符にできるかな」"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "de-C2",
+  "language": "de",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:45:14.530Z",
+  "seconds": 54,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "Moment mal",
+        "meaning": "hang on a second"
+      },
+      {
+        "word": "gebucht auf",
+        "meaning": "booked for the service to"
+      },
+      {
+        "word": "wie bitte?",
+        "meaning": "sorry, what did you say?"
+      },
+      {
+        "word": "selbstverständlich",
+        "meaning": "of course, in a formal reply"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Konjunktiv I in reported speech",
+        "explanation": "The bystanders can relay what the clerk says without presenting it as their own account."
+      },
+      {
+        "focus": "Modal particle denn in questions",
+        "explanation": "Denn can make a question sound like a spontaneous response to what has just been said."
+      }
+    ],
+    "guidance": "Use the attentive, talkative ‘we’ of regulars in the station queue, passing along what they catch without claiming to know either friend’s mind. Let the friends speak in clipped du and the clerk in unhurried service-counter Sie. When one friend stops asking the other and turns to the clerk with a precise Sie question, the other loses the chance to explain it away. Leave unstated that the second friend chose the different destination before arriving: they name the town before the clerk turns the ticket over and unfold a handwritten itinerary with the same town and departure time already underlined."
+  },
+  "draft": {
+    "title": "Die nächste Verbindung",
+    "story": "Wir am Schalter zwei rückten an diesem Freitag erst vor, als die beiden vor uns ihre Kaffeebecher vom Sims nahmen. Bis dahin hatten wir die Becher für eine Art Platzhalter gehalten, wie man sie beim Bäcker auf den Tisch stellt, wenn man noch mal zur Theke muss. Aber die beiden blieben stehen. Der Größere schob der Frau am Schalter zwei Fahrkarten hin und sagte, sie hätten gern Plätze nebeneinander, Fenster oder Gang sei egal. Sein Freund stellte die Becher auf den Boden, genau zwischen seine Schuhe.\n\nDie Frau am Schalter sah auf die erste Karte. Auf der Rückseite der zweiten klebte ein feuchter Zuckertütenzipfel, den sie mit dem Fingernagel ablöste.\n\n„Für Erfurt“, sagte der Freund.\n\n„Wie bitte?“ Der Größere hatte die Hand schon wieder nach den Karten ausgestreckt, als müsse er bloß noch das Wechselgeld entgegennehmen.\n\nDie Frau drehte die zweite Karte um. „Diese Fahrkarte ist bis Erfurt gebucht, ja. Die andere gilt bis Weimar.“\n\nBei uns hinten wollte einer wissen, ob sie den Anschluss verpasst hätten. Bis zu ihm war nur das Wort Weimar gekommen. Wir gaben weiter, die eine Karte gelte bis Weimar, die andere bis Erfurt; von einem Anschluss sei bisher nicht die Rede gewesen. Das konnten wir mit einiger Sicherheit sagen. Der Mann hinten trägt sein Hörgerät nur links und stellt sich ausgerechnet immer rechts von uns an.\n\n„Moment mal“, sagte der Größere. „Warum hast du denn Erfurt gesagt?“\n\n„Ist doch derselbe Zug.“\n\n„Hab ich nicht gefragt.“\n\nDer Freund bückte sich nach den Bechern. Er reichte dem Größeren den mit dem eingerissenen Deckel, ohne hinzusehen, und der nahm ihn ebenso, ohne hinzusehen. So viel konnten die beiden offenbar erledigen, ohne auch nur einen Satz zu Ende zu bringen.\n\n„Du kannst doch in Weimar mit raus“, sagte der Größere.\n\n„Klar.“\n\nDas hätte man, mit dem Becher schon am Mund, für eine Zusage nehmen können. Der Größere trank aber nicht. Er stellte den Kaffee neben das Kartenlesegerät und wandte sich der Frau hinter der Scheibe zu.\n\n„Können Sie bitte nachsehen, ob für die Fahrkarte nach Erfurt bereits ein Sitzplatz reserviert ist? Und wenn ja, für welchen Zug?“\n\n„Selbstverständlich.“ Sie zog die Karte näher heran. Der Freund setzte mit „Nee, das ist doch …“ an, kam aber nicht weiter. Die Frau wartete, bis auch das letzte bisschen von seinem Satz verklungen war, ehe sie ihm die Antwort gab: Ja, Wagen sieben, Platz zweiundvierzig, Abfahrt um vierzehn Uhr dreiundzwanzig.\n\n„Den Zettel hast du noch?“, fragte der Größere.\n\nDer Freund zog ein zweimal gefaltetes Blatt aus der Manteltasche. Er musste es auf dem Sims mit der flachen Hand niederhalten, weil es sich an den Knicken wieder aufstellte. Oben stand in breiter Handschrift Erfurt, daneben 14.23 Uhr, beides mit demselben blauen Strich unterzogen. Weiter unten verlief die Schrift so dicht an der Falz, dass wir nichts mehr lesen konnten, obwohl inzwischen keiner von uns mehr auf die Abfahrtstafel sah.\n\nDie Frau am Schalter schob die beiden Karten zurück, jede für sich. Der Größere nahm seine und trat zur Seite, gerade weit genug, dass wir an den Schalter gekonnt hätten. Dann legte er zwei Finger auf die untere Hälfte des Blatts.\n\n„Warte“, sagte er. „Lass noch offen.“"
+  },
+  "title": "Die nächste Verbindung",
+  "story": "Wir am Schalter zwei rückten an diesem Freitag erst auf, als die beiden vor uns ihre Kaffeebecher vom Sims nahmen. Bis dahin hatten wir die Becher für Platzhalter gehalten, wie beim Bäcker, wenn man schon einen Tisch hat und noch mal an die Theke muss. Die beiden machten aber keinen Schritt vom Schalter weg. Der Größere schob zwei Fahrkarten unter der Scheibe durch. Sie hätten gern Plätze nebeneinander, sagte er, Fenster oder Gang sei egal. Sein Freund stellte die Becher ab, einen dicht neben den anderen zwischen seine Schuhe.\n\nDie Frau am Schalter las die erste Karte. Die zweite klebte mit einem nassen Zuckertütenzipfel am Sims; sie ging mit dem Fingernagel drunter und löste das Papier ab.\n\n„Für Erfurt“, sagte der Freund.\n\n„Wie bitte?“ Der Größere hatte die Hand schon wieder nach den Karten ausgestreckt, als müsste er nur noch das Wechselgeld einstreichen.\n\nDie Frau drehte die zweite Karte um. „Ja, diese hier ist gebucht auf die Verbindung bis Erfurt. Die andere gilt bis Weimar.“\n\nHinten bei uns fragte einer, ob die zwei ihren Anschluss verpasst hätten. Bis zu ihm war bloß Weimar durchgedrungen. Wir reichten nach hinten durch, die eine Karte gelte bis Weimar, die andere bis Erfurt; von einem Anschluss sei bisher nicht die Rede gewesen. Der Mann trägt sein Hörgerät nur links und stellt sich ausgerechnet immer rechts von uns an.\n\n„Moment mal“, sagte der Größere. „Warum sagst du denn Erfurt?“\n\n„Ist doch derselbe Zug.“\n\n„Hab ich nicht gefragt.“\n\nDer Freund bückte sich nach den Bechern. Ohne hinzusehen, reichte er dem Größeren den mit dem eingerissenen Deckel, und der griff danach, ohne den Blick von ihm zu nehmen.\n\n„Du kannst doch in Weimar mit raus“, sagte der Größere.\n\n„Klar.“\n\nDer Größere hatte den Becher schon an den Lippen. Er setzte ihn ungetrunken neben dem Kartenlesegerät ab und wandte sich der Frau hinter der Scheibe zu.\n\n„Können Sie bitte nachsehen, ob zu der Fahrkarte nach Erfurt schon ein Sitzplatz reserviert ist? Und wenn ja, für welchen Zug?“\n\n„Selbstverständlich.“ Sie zog die Karte näher heran. „Nee, das ist doch …“, setzte der Freund an. Die Frau ließ ihm Zeit für den Rest. Als keiner kam, sah sie den Größeren an. „Ja. Wagen sieben, Platz zweiundvierzig. Ihr Zug fährt um vierzehn Uhr dreiundzwanzig.“\n\n„Hast du den Zettel noch?“, fragte der Größere.\n\nDer Freund zog ein zweimal gefaltetes Blatt aus der Manteltasche. Auf dem Sims sperrte es sich an den Knicken, und er hielt es mit der flachen Hand nieder. Oben stand in breiter Handschrift Erfurt, daneben 14.23 Uhr. Unter beidem lief ein einziger blauer Strich durch. Weiter unten rückte die Schrift so dicht an die Falz, dass wir nichts mehr entziffern konnten, obwohl inzwischen keiner von uns mehr auf die Abfahrtstafel sah.\n\nDie Frau schob die Karten zurück, eine nach der anderen. Der Größere nahm seine und trat gerade so weit zur Seite, dass wir an den Schalter gekonnt hätten. Dann legte er zwei Finger auf die untere Hälfte des Blatts.\n\n„Warte“, sagte er. „Lass noch offen.“"
+}

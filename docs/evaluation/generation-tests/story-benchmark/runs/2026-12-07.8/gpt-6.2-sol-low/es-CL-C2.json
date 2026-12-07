@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-C2",
+  "language": "es-CL",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:47:46.192Z",
+  "seconds": 52,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "al tiro",
+        "meaning": "right away (casual Chilean Spanish)"
+      },
+      {
+        "word": "un ratito",
+        "meaning": "a little while (a softened request)"
+      },
+      {
+        "word": "corresponder",
+        "meaning": "to be the one assigned"
+      },
+      {
+        "word": "disculpe",
+        "meaning": "excuse me (formal address)"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Tuteo and ustedeo",
+        "explanation": "A switch from tú to usted can put distance between friends without a word of reproach."
+      },
+      {
+        "focus": "Imperfect subjunctive in polite requests",
+        "explanation": "Quisiera makes a request less direct and suits a courteous exchange at a ticket window."
+      }
+    ],
+    "guidance": "Use a tender first-person voice looking back years later, precise about small gestures but less reliable about the narrator’s own part. Let the narrator keep the friends’ casual Chilean register while the friend switches to usted after reading both tickets and asks the narrator for theirs as if speaking across a counter. Leave unstated that the narrator deliberately booked a different destination. In the station, show the narrator’s pocket timetable with only their own destination circled, have them give its departure time without looking, and let them ask the clerk to change the seat but keep the destination when offered an exchange."
+  },
+  "draft": {
+    "title": "El asiento de pasillo",
+    "story": "De esa mañana en la estación me acuerdo mejor de las manos de la Paula que de lo que le dije. Tenía una uña partida y, mientras esperábamos frente a la boletería, se la iba emparejando con la del pulgar. La fila no avanzaba. Yo sostenía los dos pasajes porque los había comprado y porque ella, desde que nos conocíamos, me encargaba hasta las cosas que ya tenía en la mano.\n\n—Pásame el mío, poh. Quiero ver si me tocó ventana.\n\nLe di el de arriba. Lo alisó contra el vidrio de la boletería cerrada que teníamos al lado.\n\n—Ya. Chillán. ¿Y a ti qué asiento te tocó?\n\nLe tendí el otro sin soltarlo del todo. Ella tuvo que tirar un poco. Puso los dos pasajes juntos contra el vidrio y los fue corriendo hasta que los nombres de las estaciones quedaron a la misma altura.\n\n—El tuyo dice Talca.\n\nMe parece que le dije que a lo mejor el hombre de la boletería me había entendido mal. Lo que recuerdo con seguridad es que le dije «al tiro», como si ella me hubiera apurado.\n\n—Dame un ratito y lo vemos al tiro.\n\nMe devolvió el de Talca. Avanzamos un puesto. Ella se puso a buscar algo en el bolsillo del abrigo y al verla metí también yo la mano en el mío. Saqué el horario plegable; se abrió justo por el doblez gastado. De todos los nombres impresos en esa cara, solo Talca tenía un círculo, repasado dos veces donde el lápiz había saltado sobre el pliegue. La Paula quitó la mano de su bolsillo.\n\n—¿Y a qué hora sale ese?\n\n—A las diez cuarenta.\n\nTodavía la estaba mirando a ella. Cerré el horario por el mismo doblez y me lo guardé. Detrás de nosotros alguien arrastró una maleta para ocupar el espacio que habíamos dejado.\n\n—¿Me facilita su pasaje, por favor? —dijo la Paula.\n\nLo pidió con la mano abierta, sin acercármela. Se lo puse encima. Cuando nos correspondió el turno, dejó los dos pasajes en la ranura de la ventanilla y esperó a que el boletero terminara de contar unas monedas.\n\n—Disculpe. Quisiera saber si estos dos pasajes corresponden al mismo tren.\n\nEl hombre los miró apenas.\n\n—Son servicios distintos. Si van las dos a Chillán, todavía le puedo cambiar este.\n\nPuso un dedo sobre mi pasaje. La Paula se corrió lo justo para dejarme frente a la ranura.\n\n—Quisiera cambiar el asiento, no más. Si le queda uno de pasillo. El destino déjelo como está.\n\nEl boletero tecleó un rato. La Paula recogió su pasaje y lo dobló con cuidado para que le cupiera en el bolsillo chico del abrigo. Siempre se le quedaba el forro afuera al sacar la mano; esa vez se tomó el tiempo de meterlo, empujando las puntas con el índice.\n\n—Ya —dijo el hombre—. Pasillo.\n\nMe pasó el pasaje nuevo. La Paula echó a andar hacia el tablero de salidas, pero se detuvo antes de que yo tuviera que llamarla. Se acercó de nuevo y me enderezó la solapa, que se me había quedado metida bajo la correa del bolso.\n\n—¿A quién vas a ver a Talca? —preguntó, todavía con la mano en mi abrigo."
+  },
+  "title": "El asiento de pasillo",
+  "story": "De esa mañana en la estación se me quedaron las manos de la Paula; de lo que le dije no podría dar la misma cuenta. Tenía una uña partida y, mientras hacíamos fila en la boletería, le iba limando el borde con la del pulgar. La fila no se movía. Los dos pasajes los tenía yo, que los había comprado y a quien ella, desde que nos conocíamos, le encargaba hasta lo que ya tenía en la mano.\n\n—Pásame el mío, poh. A ver si me tocó ventana.\n\nLe di el de arriba. Lo alisó con la palma contra el vidrio de la ventanilla cerrada que teníamos al lado.\n\n—Ya. Chillán. ¿Y a ti qué asiento te tocó?\n\nLe tendí el otro, todavía prendido entre el pulgar y el índice, y ella tuvo que dar un tironcito. Juntó los pasajes contra el vidrio y deslizó uno junto al otro hasta dejar los nombres de las estaciones a la misma altura.\n\n—El tuyo dice Talca.\n\nMe parece que le eché la culpa al hombre de la boletería: a lo mejor me había entendido mal. De lo que sí me acuerdo es de haber dicho «al tiro», como si ella me hubiera apurado.\n\n—Dame un ratito y lo vemos al tiro.\n\nMe devolvió el de Talca. La fila dio un paso. Ella se puso a hurgar en el bolsillo del abrigo y al verla metí también yo la mano en el mío. Saqué el horario de bolsillo, que se abrió por el doblez más gastado. De todos los nombres de ese lado, el único encerrado en un círculo era Talca; sobre el pliegue, donde había saltado el lápiz, el trazo estaba repasado. La Paula sacó la mano del bolsillo.\n\n—¿Y a qué hora sale ese?\n\n—A las diez cuarenta.\n\nSe lo dije sin dejar de mirarla. Plegué el horario por la misma raya y me lo guardé. A nuestras espaldas, alguien arrastró una maleta hasta el hueco que habíamos dejado.\n\n—¿Me facilita su pasaje, por favor? —dijo la Paula.\n\nTenía la palma hacia arriba, a la altura de la cintura. No adelantó la mano; se lo dejé ahí. Cuando nos correspondió el turno, puso los dos pasajes en la ranura de la ventanilla y esperó a que el boletero acabara de contar las monedas.\n\n—Disculpe. Quisiera saber si estos dos pasajes corresponden al mismo tren.\n\nAl hombre le bastó una ojeada.\n\n—Son dos trenes. Si van las dos a Chillán, este todavía se lo puedo cambiar.\n\nPuso el índice sobre mi pasaje. La Paula se hizo a un lado, lo justo para que yo quedara frente a la ranura.\n\n—Quisiera cambiar el asiento, no más. Si le queda uno de pasillo. El destino déjelo como está.\n\nEl boletero tecleó un rato. La Paula recogió su pasaje y lo dobló para que le cupiera en el bolsillo chico del abrigo. Siempre se le venía el forro con la mano; esa vez se quedó metiéndolo de a poco, empujando las puntas con el índice.\n\n—Ya —dijo el hombre—. Pasillo.\n\nMe pasó el pasaje nuevo. La Paula echó a andar hacia el tablero de salidas, pero se paró antes de que yo la llamara. Volvió a mi lado y me sacó de debajo de la correa del bolso la punta de la solapa. Después la alisó con dos dedos.\n\n—¿A quién vas a ver a Talca? —preguntó, todavía con la mano en mi abrigo."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "de-B2",
+  "language": "de",
+  "level": "B2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:44:44.386Z",
+  "seconds": 24,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Zielbahnhof",
+        "meaning": "destination station"
+      },
+      {
+        "word": "das Gleis",
+        "meaning": "platform track"
+      },
+      {
+        "word": "die Anzeigetafel",
+        "meaning": "departure board"
+      },
+      {
+        "word": "etwas verwechseln",
+        "meaning": "to mix something up"
+      },
+      {
+        "word": "umbuchen",
+        "meaning": "to change a booking"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Contrast with während",
+        "explanation": "Use während with verb-final order to contrast the destinations printed on the two tickets."
+      },
+      {
+        "focus": "Past assumptions with hatte gedacht, dass …",
+        "explanation": "Use this pattern to show what one friend believed before checking the tickets."
+      }
+    ],
+    "guidance": "Make the mismatch visible by having the friends point to the two different city names under ‘Ziel’ on their tickets, giving a nearby clue for Zielbahnhof. Keep both friends at the station and end once they decide what to do next."
+  },
+  "title": "Zwei Fahrkarten, zwei Städte",
+  "story": "Auf der Anzeigetafel sprang ihr Zug eine Zeile nach oben. Noch zwölf Minuten bis zur Abfahrt. Mara zog den Reißverschluss ihrer roten Jacke zu und nickte in Richtung Treppe.\n\n„Gleis sechs. Gehen wir?“\n\nNeben ihr stellte Jonas seinen grünen Rucksack auf den Boden. „Warte kurz. Steht auf deiner Fahrkarte auch Magdeburg?“\n\n„Wieso Magdeburg?“ Mara zog ihre Fahrkarte aus der Jackentasche und strich sie auf dem Griff ihres Koffers glatt. Jonas hielt seine daneben. Während auf Maras Fahrkarte unter „Ziel“ Leipzig stand, war auf seiner Magdeburg angegeben. Jonas zeigte mit dem Finger auf Magdeburg, Mara auf Leipzig.\n\n„Leipzig ist unser Zielbahnhof“, sagte sie. „Da ist das Konzert.“\n\n„Ich hatte gedacht, dass ich Leipzig ausgewählt hätte.“ Jonas sah noch einmal auf seine Fahrkarte, als könnte sich der Name darauf ändern. „Ich habe gestern auch eine Verbindung nach Magdeburg gesucht, für den Besuch bei meiner Schwester. Beim Buchen muss ich die beiden offenen Tabs verwechselt haben.“\n\nVon der Treppe her hörten sie das Klappern von Kofferrollen. Mara sah zur Anzeige hoch. Neben Leipzig leuchtete noch immer die Sechs.\n\n„Du kannst schon mal zum Gleis gehen“, sagte Jonas. „Ich frage drüben am Schalter, ob ich umbuchen kann.“\n\nMara hatte sich auf einen Kaffee im Zug gefreut. Vor allem aber hatte sie sich darauf gefreut, endlich wieder einen ganzen Tag mit Jonas zu verbringen. In den letzten Wochen hatten sie sich immer nur kurz gesehen, meistens auf dem Weg zur Arbeit.\n\n„Ich komme mit“, sagte sie und zog den Griff ihres Koffers wieder hoch. „Wenn es für diesen Zug nicht klappt, fragen wir nach dem nächsten.“\n\nJonas hob seinen Rucksack auf. „Und wenn wir dann erst nach Konzertbeginn ankommen?“\n\n„Dann entscheiden wir am Schalter, ob sich die Fahrt trotzdem lohnt.“ Mara steckte ihre Fahrkarte nicht wieder ein. „Erst mal finden wir heraus, ob wir heute noch zwei Karten für dieselbe Stadt bekommen.“"
+}

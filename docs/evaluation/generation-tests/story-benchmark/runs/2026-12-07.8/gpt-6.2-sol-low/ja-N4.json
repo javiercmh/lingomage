@@ -1,0 +1,48 @@
+{
+  "id": "ja-N4",
+  "language": "ja",
+  "level": "N4",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:57.590Z",
+  "seconds": 17,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "切符",
+        "meaning": "train ticket",
+        "reading": "きっぷ"
+      },
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "見せ合う",
+        "meaning": "show each other",
+        "reading": "みせあう"
+      },
+      {
+        "word": "違う",
+        "meaning": "be different",
+        "reading": "ちがう"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜と思っていた",
+        "explanation": "Use this to show that a friend thought they were both going to the same station."
+      },
+      {
+        "focus": "〜と書いてある",
+        "explanation": "Use this to say which station name is printed on a ticket."
+      }
+    ],
+    "guidance": "Keep the friends in one spot at the station and make it clear whose ticket is whose. Make 行き先 clear by having each friend point to the station name on their ticket and read it aloud. End with their immediate reaction or decision, before either friend leaves."
+  },
+  "title": "二枚の切符",
+  "story": "土曜日の朝、ミカとケンは駅の改札の前で待ち合わせた。青い帽子のミカはポケットから切符を出した。赤いかばんを持ったケンも、自分の切符を出した。\n\n「行き先、合ってるかな。切符を見せ合おう」とミカが言った。ミカは自分の切符にある駅の名前を指でさした。\n「私のには『川口』と書いてあるよ」\nケンも自分の切符の駅の名前を指でさした。\n「あれ、ぼくのは『川越』だ。行き先が違うね」\n\n「二人とも川口に行くと思っていたよ」とケンは言って、もう一度自分の切符を見た。\n「じゃあ、まだ改札に入らないでおこう。この切符を取り替えられるか、駅の人に聞いてみよう」\nミカがそう言うと、ケンは切符を手に持ったまま、「うん、そうしよう」とうなずいた。"
+}

@@ -1,5 +1,7 @@
 # Generation test results
 
+Stories from older benchmark runs and experiments named here are [no longer tracked](story-benchmark/README.md#saved-runs).
+
 The production workflow is language plan → canonical prose → contextual English notes → Japanese readings, when applicable → saved chapter. Completed stages are checkpointed before releasing requests. An explicit notes retry reuses the completed prose. Example requests retain their separate workflow.
 
 The learner requested more definitions, including common words. Prompt policy .19, retained in current prompt .20, therefore asks for broad contextual coverage without a fixed note quota. This is a product preference, not evidence of improved learning or certified level alignment. See PED-002 and PED-004.
@@ -198,6 +200,28 @@ Question: does C2 differ from C1 when the plan, writer and polish prompts ask fo
 C2 with prompt .5 scored above both others on register in all eight comparisons and on unstated meaning in seven (one tie). In at least one (English parcel) the judge inferred something other than what was planned. Costs: all eight language plans asked for a dry narrator, sentences became short (7.7 words on average, against 10.1 for previous C2), several stories were harder to follow (above all which parcel was whose), and one German line addresses the wrong person. Prompt 2026-12-07.6 steers away from the dry voice and asks for flowing sentences and easy-to-picture action: more natural and easier to follow, but all eight plans then chose a wry narrator. In 2026-12-07.7 the app suggests one of nine voices: six came up in ten stories and none was dry or wry. Remaining faults: stories given the same voice open alike (four “looking back” narrators doubt the words but remember a gesture); the register shift is usually someone turning suddenly formal, forced in the Spanish station story; one Russian story mixed a Latin letter into a Cyrillic word, was rejected by the validator and passed on retry.
 
 Limits: .6, .7 and Japanese were scored with labels visible; one judge and one reading; the judge wrote the prompts and could recognize their effect, so the scores were not truly blind; no qualified language review. The benchmark sends no locale rule, unlike the app. Higher scores are not a learning effect.
+
+## All levels with a second judge (2026-12-07)
+
+Question: does prompt 2026-12-07.8 make C2 language at least as hard as C1 and the plots below C2 easier to follow? Before: 60 stories from earlier runs (2026-12-06.2 to 2026-12-07.7). After: all 60 regenerated with .8, GPT-6.2 Sol low, five languages, six levels, two topics. Gemini 4 Neon and a fresh Claude Opus 5.5 session each scored all 120 from 1 to 5 from the same files, in random order with level and version hidden ([scores after](story-benchmark/runs/2026-12-07.8/judgements.json); the scores before are kept only as the means below). Measured difficulty is `overallDifficulty`.
+
+| Mean of ten, before → after | B2/N2 | C1/N1 | C2 |
+| --- | --- | --- | --- |
+| Measured difficulty | 0.45 → 0.95 | 1.22 → 1.27 | 0.42 → 1.42 |
+| Difficulty, Gemini | 3.0 → 3.0 | 4.0 → 4.0 | 5.0 → 5.0 |
+| Difficulty, Claude | 3.1 → 3.1 | 4.3 → 4.1 | 4.4 → 5.0 |
+| Register contrast, Gemini | 1.9 → 1.7 | 3.0 → 3.1 | 5.0 → 4.9 |
+| Register contrast, Claude | 2.0 → 1.7 | 2.6 → 2.8 | 4.9 → 4.9 |
+| Unstated meaning, Gemini | 2.8 → 1.9 | 4.6 → 4.0 | 4.8 → 4.9 |
+| Unstated meaning, Claude | 2.7 → 2.0 | 4.0 → 3.4 | 4.7 → 4.5 |
+| Naturalness, Gemini | 5.0 → 4.9 | 5.0 → 5.0 | 4.9 → 4.9 |
+| Naturalness, Claude | 4.0 → 3.9 | 4.1 → 4.1 | 4.3 → 4.2 |
+| Easy to follow, Gemini | 5.0 → 5.0 | 4.6 → 5.0 | 4.4 → 4.7 |
+| Easy to follow, Claude | 3.7 → 4.2 | 3.2 → 3.6 | 3.1 → 2.9 |
+
+C2 now measures hardest in every language except English (1.17 against 1.63 at C1). Claude also saw C2 language barely harder than C1 before and clearly harder after; Gemini rated it hardest both times. Below C2 no judge found a level harder to follow after the change, though Gemini's scores were nearly all 5. At C2 they disagree: Gemini found it easier to follow, Claude slightly harder and the hardest level of all. The likely cost of simpler plots is less unstated meaning at B2 and C1, seen by both. Register remains the clearest difference between C1 and C2. Over all 120 stories the judges agree on difficulty (Spearman 0.96), unstated meaning (0.92) and register (0.84), but little on ease of following (0.39) and naturalness (0.35).
+
+Limits: several prompt versions are mixed in the earlier set; one reading per judge; the Claude judge is the same model that wrote the prompts; the difficulty scale runs from beginner to near-native, so it invites matching levels; no qualified language review. Higher scores are not a learning effect.
 
 ## Neutral Spanish (2026-12-06)
 

@@ -1,0 +1,48 @@
+{
+  "id": "en-A1-parcel",
+  "language": "en",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:48:55.249Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "parcel",
+        "meaning": "a package to pick up"
+      },
+      {
+        "word": "shopkeeper",
+        "meaning": "the person who runs the shop"
+      },
+      {
+        "word": "label",
+        "meaning": "the paper on the parcel with a name on it"
+      },
+      {
+        "word": "mine",
+        "meaning": "my parcel"
+      },
+      {
+        "word": "yours",
+        "meaning": "your parcel"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Possessive pronouns: mine and yours",
+        "explanation": "Use mine and yours in place of my parcel and your parcel once it is clear which parcel the speakers mean."
+      },
+      {
+        "focus": "Yes/no questions with is",
+        "explanation": "Put is first to ask who has the right parcel: “Is this your parcel?”"
+      }
+    ],
+    "guidance": "Show two boxes on the counter and give each a clear name or color. If you use parcel or label, show the shopkeeper pointing to a box and reading the name on the paper. Keep dialogue speakers clear and end when the customer gets the right box."
+  },
+  "title": "Which Parcel Is Mine?",
+  "story": "Mia walks into a small shop. Ben, the shopkeeper, is behind the counter. There are two boxes on the counter. One is brown. One is white.\n\n“Hello, Ben,” says Mia. “I’m here to pick up my parcel.”\n\nBen points to the brown box. “This one is yours. The white one is mine.”\n\nMia puts her hands on the brown box. Then she sees a small piece of paper on the side. There is a name on it.\n\n“Ben, is this your name?” Mia asks.\n\nBen bends down and reads the label. “Yes, it says Ben. This parcel is mine!”\n\nHe turns the white box around. There is a label on the back. Ben points to it and reads the name out loud. “Mia!”\n\n“Is that one mine, then?” Mia asks.\n\n“Yes, this one is yours,” says Ben. He gives her the white box.\n\n“Thanks, Ben,” says Mia. She takes the white box in both hands."
+}

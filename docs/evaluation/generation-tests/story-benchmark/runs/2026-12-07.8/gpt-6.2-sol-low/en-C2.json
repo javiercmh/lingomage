@@ -1,0 +1,48 @@
+{
+  "id": "en-C2",
+  "language": "en",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:45:46.673Z",
+  "seconds": 47,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "hang on",
+        "meaning": "wait a moment (informal)"
+      },
+      {
+        "word": "I take it",
+        "meaning": "I assume, but want you to confirm"
+      },
+      {
+        "word": "if you’d rather",
+        "meaning": "if that’s what you’d prefer"
+      },
+      {
+        "word": "fair enough",
+        "meaning": "I accept that, even if I don’t like it"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Tag questions",
+        "explanation": "A tag such as “isn’t it?” can ask for confirmation or quietly press for agreement."
+      },
+      {
+        "focus": "Would rather",
+        "explanation": "“Would rather” frames a choice as a preference rather than a demand."
+      }
+    ],
+    "guidance": "Write as a tender letter from one friend to the other, trusting the addressee to remember their shared shorthand. At the station, the addressee speaks in clipped booking terms while the narrator starts with their usual teasing. At the departure board, have the narrator switch to a formally polite question, giving the other friend room to decline company. Leave one fact unstated: the addressee chose the different destination deliberately. Let the narrator glimpse the booking confirmation dated before they agreed to travel together, then notice an onward ticket from that destination and a note in the friend’s handwriting with the onward platform and time."
+  },
+  "draft": {
+    "title": "The Usual End",
+    "story": "Dear Kit,\n\nYou were holding my coffee under the departure board, with your thumb over the hole in the lid to keep it warm. I wish I hadn’t made you laugh before I took it from you. There’s a little brown crescent on the cuff of your good coat, which you’ll no doubt discover when you’re somewhere without a tap.\n\n‘Well,’ I said, ‘shall we go and disappoint the sea?’\n\nYou tucked the cup into my hand. ‘Ticket first. What have you got?’\n\nI showed you the screen. ‘Whitby. Window seat, in deference to your very serious work counting sheep.’\n\n‘Whitby,’ you said. Then you turned your own phone towards me. Under your name, where mine said WHITBY, yours said YORK.\n\n‘Hang on. We’re on the same train as far as York, aren’t we?’\n\n‘Same service. Different coaches. Mine terminates there.’\n\nI nearly said that the train didn’t terminate there, your ticket did. You know how useful I find a distinction when there’s absolutely nothing to be gained from making it. Instead I said, ‘Let’s see if they sent you another email.’\n\nYou opened the confirmation yourself, then handed me the phone while you did up the coat. It was dated Tuesday the fourth, the night of the quiz when we put down Oslo for two answers running. On the Thursday, when I asked if you fancied coming to Whitby with me, you’d said, ‘What time are you going?’ I’d taken that for a yes and sent you the timetable.\n\nThe confirmation was for a single. When I went back to the wallet, there was another ticket beside it, York to Glasgow, and behind the clear case of the phone was a strip of paper with ‘York — 11.36 — Platform 5’ in your small, upright handwriting. You always cross a seven, even when there’s nothing it could reasonably be mistaken for. I had time to notice there wasn’t a seven anywhere on the slip.\n\nAbove us the board cleared and came back with a number beside our train. You held out your hand for the phone, and I gave it back without saying Glasgow.\n\n‘Would you care for company as far as York?’ I asked.\n\nYou looked at me properly then. I don’t think I’ve spoken to you like that since the afternoon I turned up at your office and had to pretend to be somebody with an appointment.\n\n‘If you’d rather not,’ I said, ‘I’ve got my book.’\n\n‘You always bring that book.’\n\n‘It’s got a very good first chapter.’\n\nYou smiled into your coffee. ‘Walk down with me? I’m at the far end.’\n\nWe waited for a man with a bicycle to get through the gate. While he was turning it sideways, you took the lid off your cup and fished out the tea bag with the wooden stirrer. You’ve never liked it left in. I held out the paper sleeve from my cup, and you dropped the bag into it without either of us having to look. Then the man got his back wheel clear and you held the gate for me."
+  },
+  "title": "The Usual End",
+  "story": "Dear Kit,\n\nYou were holding my coffee under the departure board, your thumb over the hole in the lid to keep the heat in. I wish I’d waited till I had the cup to make you laugh. There’s a little brown crescent on the cuff of your good coat, which you’ll no doubt discover the moment there isn’t a tap to be had.\n\n‘Well,’ I said, ‘shall we go and disappoint the sea?’\n\nYou pressed the cup into my hand. ‘Ticket first. What have you got?’\n\nI held up my phone. ‘Whitby. Window seat, in deference to your very serious work counting sheep.’\n\n‘Whitby,’ you said, and turned your phone round. Under your name, in the same stout capitals as my WHITBY, it said YORK.\n\n‘Hang on. We’re on the same train as far as York, aren’t we?’\n\n‘Same service. Different coaches. Mine terminates there.’\n\nI nearly said it was your ticket that terminated there, not the train. You know how fond I am of a fine distinction, particularly when it’s no earthly use. What I said was, ‘Let’s see if they sent you another email.’\n\nYou brought up the confirmation yourself, then passed me the phone while you buttoned your coat. Tuesday the fourth, it said. That was the night of the quiz when we put Oslo down twice running. On Thursday I’d asked if you fancied coming to Whitby with me and you’d said, ‘What time are you going?’ I’d sent you the timetable.\n\nThe confirmation was for a single. Back in the wallet there was a second ticket, York to Glasgow. Tucked inside the clear case was a strip of paper: ‘York — 11.36 — Platform 5’, in that little upright hand of yours. I found myself looking for a crossed seven. There wasn’t a seven on it.\n\nOver our heads the board went blank, then came back with a platform number beside our train. You held out your hand, and I gave you back the phone without saying Glasgow.\n\n‘Would you care for company as far as York?’ I asked.\n\nYou looked up at me then. The last time I’d used quite that voice with you, I’d turned up at your office and had to pass myself off as somebody with an appointment.\n\n‘If you’d rather not,’ I said, ‘I’ve got my book.’\n\n‘You always bring that book.’\n\n‘It’s got a very good first chapter.’\n\nYou smiled into your cup. ‘Walk down with me? Far end.’\n\nWe waited while a man with a bicycle turned it sideways to get it through the gate. You prised the lid off your tea and fished out the bag with a wooden stirrer. I slipped the paper sleeve off my coffee and held it open; you dropped the bag in without either of us looking. Then the man got his back wheel clear and you held the gate for me."
+}

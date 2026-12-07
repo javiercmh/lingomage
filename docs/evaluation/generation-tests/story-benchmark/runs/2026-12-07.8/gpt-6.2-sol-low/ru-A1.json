@@ -1,0 +1,48 @@
+{
+  "id": "ru-A1",
+  "language": "ru",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:50:31.781Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "вокзал",
+        "meaning": "train station"
+      },
+      {
+        "word": "билет",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "поезд",
+        "meaning": "train"
+      },
+      {
+        "word": "ехать",
+        "meaning": "to travel by train"
+      },
+      {
+        "word": "разные",
+        "meaning": "different"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "у меня билет / у тебя билет",
+        "explanation": "Use «у меня» and «у тебя» to say who has each ticket."
+      },
+      {
+        "focus": "билет в + винительный падеж",
+        "explanation": "Use «в» with the accusative to show the destination, as in «билет в Москву»."
+      }
+    ],
+    "guidance": "Keep the friends at the station and repeat their names when switching speakers. Ground «вокзал» by showing a train nearby, and make «разные» clear by having each friend point to and read the city on their own ticket."
+  },
+  "title": "Два билета",
+  "story": "Оля и Борис стоят на вокзале у окна. За окном стоит поезд. Оля в красной куртке, а Борис в синей. Они хотят вместе поехать в Москву. Там живёт их друг.\n\nОля достаёт билет из кармана и показывает Борису название города.\n\n— У меня билет в Москву. А у тебя?\n\nБорис достаёт свой билет. Он показывает Оле название города на своём билете и читает:\n\n— Тула. Ой, у меня билет в Тулу!\n\nОля кладёт свой билет рядом с билетом Бориса. На одном билете написано «Москва», а на другом — «Тула».\n\n— У нас билеты в разные города, — говорит Оля. — Почему у тебя Тула?\n\n— Я, наверное, не тот город выбрал, — говорит Борис. — А в Москву ещё есть билеты?\n\nОля смотрит на кассу. Там продают билеты. У кассы стоит только один человек.\n\n— Пойдём спросим, — говорит Оля.\n\nБорис берёт свой билет, и друзья идут к кассе."
+}

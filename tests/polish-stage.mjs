@@ -81,8 +81,9 @@ for (const level of ['A1', 'B2', 'N2']) {
 { // C2 (PED-004): voice, register and unstated meaning at every stage, not harder words; other levels keep their prompts.
   const c2 = {plan: planInstructions('en-US', 'en', 'C2'), story: storyInstructions('English', 'C2', 'Guide.', 'en-US'), polish: polishInstructions('English', 'en-US', 'C2'), notes: notesInstructions('standard', 'en-US', 'en', 'C2')};
   for (const text of ['the narrative voice', 'that of the earlier prose', 'suggestedVoice', 'differ in register', 'that nobody states', 'must not give away']) assert.ok(c2.plan.includes(text), text);
-  for (const text of ['distinct voice', 'shift of register', 'Never state or explain it', 'without a dictionary', 'never rare words', 'wishes about style or tone come first']) assert.ok(c2.story.includes(text), text);
+  for (const text of ['distinct voice', 'shift of register', 'Never state or explain it', 'without a dictionary', 'never obscure words', 'wishes about style or tone come first']) assert.ok(c2.story.includes(text), text);
   assert.doesNotMatch(c2.story, /Prefer clear references/);
+  assert.match(c2.story, /at least as rich and precise as in a C1 story/);
   for (const text of ['Protect what the story leaves unsaid', 'only where it belongs to that voice', 'Keep the plot', 'no pile-up of idioms']) assert.ok(c2.polish.includes(text), text);
   assert.doesNotMatch(c2.polish, /less common verb|no archaic/);
   assert.match(c2.notes, /never reveal what the story leaves unstated/);
@@ -90,7 +91,7 @@ for (const level of ['A1', 'B2', 'N2']) {
     assert.equal(planInstructions('en-US', 'en', level), planInstructions('en-US'));
     assert.equal(polishInstructions('English', 'en-US', level), polishInstructions('English', 'en-US'));
     assert.equal(notesInstructions('standard', 'en-US', 'en', level), notesInstructions('standard', 'en-US'));
-    assert.match(storyInstructions('English', level, 'Guide.', 'en-US'), /Prefer clear references/);
+    assert.match(storyInstructions('English', level, 'Guide.', 'en-US'), /Prefer clear references.*at most one mistake or misunderstanding/);
   }
 }
 assert.equal(new Set(Array.from({length: 300}, (_, i) => narrativeVoice(`story-${i}`))).size, NARRATIVE_VOICES.length, 'every voice can come up');

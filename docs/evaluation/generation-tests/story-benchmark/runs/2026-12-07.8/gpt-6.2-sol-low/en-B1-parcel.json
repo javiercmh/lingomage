@@ -1,0 +1,48 @@
+{
+  "id": "en-B1-parcel",
+  "language": "en",
+  "level": "B1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:25.418Z",
+  "seconds": 18,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "parcel",
+        "meaning": "a package to be picked up"
+      },
+      {
+        "word": "label",
+        "meaning": "a tag showing the name on a parcel"
+      },
+      {
+        "word": "pick up",
+        "meaning": "collect from the shop"
+      },
+      {
+        "word": "belong to",
+        "meaning": "be someone’s"
+      },
+      {
+        "word": "mix-up",
+        "meaning": "a mistake about which parcel is whose"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past simple and past continuous",
+        "explanation": "Use the past continuous for an action in progress and the past simple for the event that interrupts it."
+      },
+      {
+        "focus": "Possessive pronouns: mine and yours",
+        "explanation": "Use mine and yours to show whose parcel it is without repeating the noun."
+      }
+    ],
+    "guidance": "Show the shopkeeper turning a box to read the name on its label. Give the two parcels distinct details, and make the cause of the mix-up clear when the names are checked."
+  },
+  "title": "The Box with the Green Tape",
+  "story": "Mr Patel was putting tins of soup on a shelf when Maya came into his shop. There were two parcels on the counter: a long brown box with green tape and a small white box with a dent in one corner.\n\n“I'm here to pick up my parcel,” Maya said. “It came this morning.”\n\n“So did mine,” said Mr Patel. He set down the last tin and pushed the long box towards her. “This one's yours. The white one is mine.”\n\nMaya put both hands on the brown box. It was heavier than she expected. “That's strange. I only ordered a scarf.”\n\n“And I ordered a new handle for the shop door,” said Mr Patel. He picked up the white box and looked at it. “Come to think of it, my handle wouldn't fit in here.”\n\nHe turned the brown box on its side so he could read the name on the label. “Ravi Patel,” he read aloud. “Well, this one belongs to me after all.”\n\nMaya turned the white box around. Her own name was on the end that had been facing the wall.\n\n“I put my parcel on the left when the driver brought it in,” Mr Patel said. “Then I moved the boxes to make room for the soup. I must have put them back the other way round.”\n\n“Good thing I didn't get home and open yours,” Maya said. “I'd have had a hard time wearing a door handle.”\n\nMr Patel laughed and slid the white parcel across the counter. As Maya tucked it under her arm, she noticed that the front door was still open a little. She had pulled it shut when she came in.\n\n“Is that why you need a new handle?” she asked.\n\n“That's what I'm hoping,” he said. He reached for the box with the green tape. “Would you mind staying a minute? I'd like to show you what the door does when I try to close it.”"
+}

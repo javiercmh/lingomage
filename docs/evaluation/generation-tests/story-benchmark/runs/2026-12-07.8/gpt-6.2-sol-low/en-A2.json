@@ -1,0 +1,44 @@
+{
+  "id": "en-A2",
+  "language": "en",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:05.303Z",
+  "seconds": 14,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "ticket",
+        "meaning": "paper or phone pass for the train"
+      },
+      {
+        "word": "destination",
+        "meaning": "place a train journey ends"
+      },
+      {
+        "word": "platform",
+        "meaning": "place where passengers wait to get on a train"
+      },
+      {
+        "word": "check",
+        "meaning": "look at something to make sure it is right"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Simple past for actions",
+        "explanation": "Use the simple past to tell how the friends checked their tickets and noticed the difference."
+      },
+      {
+        "focus": "Mine and yours",
+        "explanation": "Use mine and yours in dialogue to compare the tickets without repeating the word ticket."
+      }
+    ],
+    "guidance": "Make the discovery clear by having each friend point to a different town name on their ticket. If you use 'platform,' show people waiting there to get on a train. Keep the scene at the station and end when the friends decide what to do next."
+  },
+  "title": "Two Tickets, Two Towns",
+  "story": "Mia and Ben stood on the platform. Around them, people waited to get on the train. Mia looked at the clock. They had ten minutes.\n\n“Let’s check our tickets,” she said.\n\nBen took his ticket out of his coat pocket. Mia opened hers on her phone.\n\n“Mine says Ashford.” Mia pointed to the town name on her screen. “What does yours say?”\n\n“Alford,” Ben said. He pointed to the name on his ticket and held it next to her phone.\n\n“Alford? We’re going to Ashford to see your sister!”\n\nBen looked at the two names again. “Oh! I chose the wrong town when I bought my ticket.”\n\nJust then, a train came into the station. Ben picked up his bag, but Mia stayed where she was.\n\n“Let’s go to the ticket office,” she said. “We can ask if you can change yours.”\n\n“Okay,” Ben said. “I’ll text my sister on the way. She’s making lunch for us.”"
+}

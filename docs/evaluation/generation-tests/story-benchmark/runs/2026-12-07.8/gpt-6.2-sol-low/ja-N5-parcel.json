@@ -1,0 +1,53 @@
+{
+  "id": "ja-N5-parcel",
+  "language": "ja",
+  "level": "N5",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:40.501Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "箱",
+        "meaning": "box",
+        "reading": "はこ"
+      },
+      {
+        "word": "店の人",
+        "meaning": "shopkeeper",
+        "reading": "みせのひと"
+      },
+      {
+        "word": "名前",
+        "meaning": "name",
+        "reading": "なまえ"
+      },
+      {
+        "word": "違う",
+        "meaning": "be the wrong one",
+        "reading": "ちがう"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Ownership with の",
+        "explanation": "Use 私の荷物 for “my parcel” and 私の for “mine” once the parcel is clear."
+      },
+      {
+        "focus": "この箱 and その箱",
+        "explanation": "Use この箱 for the box near the speaker and その箱 for the box near the listener."
+      }
+    ],
+    "guidance": "Show the shopkeeper putting two boxes on the counter so 荷物 is clear from the action. Give the boxes different colors and have the customer point to a name on one box to clear up the mix-up."
+  },
+  "title": "白い箱と青い箱",
+  "story": "ミカは荷物を取りに、小さな店に来ました。\n「ミカです。私の荷物はありますか」\n店の人は白い箱と青い箱をカウンターに置きました。\n「この白い箱がミカさんのです」\n店の人は白い箱をミカの前に置きました。ミカは箱の上の名前を見ました。\n「あ、これは私のじゃありません。『リナ』と書いてあります」\nミカは店の人の前にある青い箱を指さしました。\n「その箱に『ミカ』と書いてあります。そっちが私のです」\n店の人は二つの箱の名前を見ました。\n「あ、本当だ。すみません。はい、どうぞ」\nミカは青い箱を受け取りました。箱は思ったより重かったです。\n「何が入っているのかな」"
+}

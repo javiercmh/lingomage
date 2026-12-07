@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-A2-parcel",
+  "language": "es-CL",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:51:41.133Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "paquete",
+        "meaning": "parcel"
+      },
+      {
+        "word": "etiqueta",
+        "meaning": "label on the parcel"
+      },
+      {
+        "word": "mostrador",
+        "meaning": "shop counter"
+      },
+      {
+        "word": "confundir",
+        "meaning": "mix up"
+      },
+      {
+        "word": "entregar",
+        "meaning": "hand over"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Posesivos: mío, suyo",
+        "explanation": "Use mío and suyo to talk about who owns each parcel."
+      },
+      {
+        "focus": "Demostrativos: este, ese",
+        "explanation": "Use este and ese as the speakers point to or compare the two parcels."
+      }
+    ],
+    "guidance": "Keep both parcels in view and distinguish them by size or color. Show the shopkeeper setting a parcel on the counter and reading the name on its label so mostrador and etiqueta are clear from the action."
+  },
+  "title": "Los dos paquetes",
+  "story": "Clara entró en el almacén del barrio. Detrás del mostrador, la mesa larga donde don Luis atendía a los clientes, había dos paquetes: uno pequeño de color azul y otro grande de color café.\n\n—Hola, don Luis. Vengo a buscar mi paquete.\n\nDon Luis puso el paquete azul sobre el mostrador. En un lado tenía un papel blanco pegado: la etiqueta. Se puso los lentes y leyó el nombre en voz alta:\n\n—Clara. Este es suyo.\n\n—¿El azul? Pero ese no puede ser mío. Estoy esperando una lámpara.\n\nDon Luis miró otra vez la etiqueta.\n\n—Ah, aquí dice «De Clara». Y abajo dice «Para Luis». ¡Me confundí! Este es el regalo que me dejó ayer.\n\nClara se rio. Había envuelto el regalo en papel azul, pero no esperaba verlo junto a su pedido.\n\nDon Luis leyó la etiqueta del paquete grande y se lo entregó.\n\n—Ahora sí: este es suyo.\n\nClara tomó la caja con las dos manos. Antes de que se fuera, don Luis puso una mano sobre el paquete azul.\n\n—¿Tiene un minuto? Me gustaría abrir el mío con usted."
+}

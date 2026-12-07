@@ -1,0 +1,48 @@
+{
+  "id": "de-B1-parcel",
+  "language": "de",
+  "level": "B1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:48:40.169Z",
+  "seconds": 23,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Paket",
+        "meaning": "parcel"
+      },
+      {
+        "word": "abholen",
+        "meaning": "pick up a parcel"
+      },
+      {
+        "word": "verwechseln",
+        "meaning": "mix up two parcels"
+      },
+      {
+        "word": "gehören",
+        "meaning": "belong to someone"
+      },
+      {
+        "word": "das Etikett",
+        "meaning": "label with the recipient’s name"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "wem + gehören",
+        "explanation": "Use the dative to ask or say who a parcel belongs to: „Wem gehört das Paket?“"
+      },
+      {
+        "focus": "weil clauses",
+        "explanation": "Use weil with the conjugated verb at the end to explain why the shopkeeper picked up the wrong parcel."
+      }
+    ],
+    "guidance": "Keep the mix-up at the counter and distinguish the parcels by size or color. If Etikett is unfamiliar, show the customer pointing to the name printed on it."
+  },
+  "title": "Die beiden Pakete",
+  "story": "Als Nora an die Ladentheke trat, stellte Herr Berger gerade ein großes braunes Paket neben die Kasse. Daneben stand ein kleiner weißer Karton.\n\n„Guten Abend“, sagte Nora. „Ich möchte ein Paket abholen. Es ist ziemlich groß. Meine Schwester hat mir eine Lampe geschickt.“\n\n„Dann ist das hier wohl Ihres.“ Herr Berger schob ihr das braune Paket hin. „Haben Sie Ihren Ausweis dabei?“\n\nWährend Nora in ihrer Tasche suchte, sah sie auf das Etikett oben auf dem Paket. Unter der Adresse des Ladens stand ein Name, den sie nicht kannte. Sie zeigte mit dem Finger darauf.\n\n„Hier steht Max Keller. Ich heiße Nora Wolf.“\n\nHerr Berger beugte sich über das Paket. „Ach, entschuldigen Sie. Ich habe die beiden verwechselt, weil Sie gesagt haben, dass Ihres groß ist.“\n\nNora sah auf den weißen Karton. Er war kaum größer als ein Schuhkarton. „Und wem gehört das kleine Paket?“\n\nHerr Berger drehte es um, damit beide das Etikett lesen konnten. Da stand tatsächlich Nora Wolf. Nora legte ihren Ausweis auf die Theke. Herr Berger verglich die Namen und gab ihr den kleinen Karton.\n\n„Meine Schwester hat gesagt, dass die Lampe auf meinen Schreibtisch passt“, sagte Nora und hob das Paket an. „Aber ich hätte nicht gedacht, dass sie so klein ist.“\n\n„Vielleicht ist sie zum Zusammenklappen“, sagte Herr Berger.\n\nNora wollte den Karton schon in ihre Tasche stecken, als sie auf der Seite einen Satz in der Handschrift ihrer Schwester entdeckte: „Bitte vorsichtig öffnen. Die Schrauben liegen ganz oben.“\n\nSie stellte den Karton noch einmal auf die Theke. „Haben Sie vielleicht eine Schere? Jetzt möchte ich doch sehen, wie da eine Lampe reinpasst.“\n\nHerr Berger zog die Schublade unter der Kasse auf. „Klar“, sagte er. „Ein bisschen Platz zum Auspacken haben wir auch.“ Er hob das braune Paket von der Theke."
+}

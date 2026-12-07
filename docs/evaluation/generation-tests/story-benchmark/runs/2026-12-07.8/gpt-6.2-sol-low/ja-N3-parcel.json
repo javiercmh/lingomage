@@ -1,0 +1,48 @@
+{
+  "id": "ja-N3-parcel",
+  "language": "ja",
+  "level": "N3",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:50:16.697Z",
+  "seconds": 19,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "宛名",
+        "meaning": "recipient’s name on the label",
+        "reading": "あてな"
+      },
+      {
+        "word": "受け取る",
+        "meaning": "to collect a parcel",
+        "reading": "うけとる"
+      },
+      {
+        "word": "取り違える",
+        "meaning": "to mix up two parcels",
+        "reading": "とりちがえる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜と思っていた",
+        "explanation": "Use this to show what someone believed before noticing the mistake."
+      },
+      {
+        "focus": "〜たら",
+        "explanation": "Use this to introduce what someone discovers when they check the label."
+      }
+    ],
+    "guidance": "Keep both parcels at the shop counter and distinguish them by one visible detail, such as a red sticker. Make 宛名 clear by having the customer point to the label and say that the name on it isn’t theirs."
+  },
+  "title": "赤いシールの荷物",
+  "story": "美咲が駅前の小さな店に荷物を受け取りに行くと、カウンターには同じ大きさの箱が二つ並んでいた。片方には赤いシールが貼ってあった。\n\n「佐藤美咲です。荷物を受け取りに来ました」\n\n店主の田中さんは、赤いシールのない方を美咲の前に押し出した。\n\n「佐藤さんのは、こちらですね。赤い方は私のです。店で使う紙袋を注文したんですよ」\n\n美咲は箱を持ち上げようとして、横に貼ってあるラベルに気づいた。箱を少し回してよく見たら、そこには「田中」と書いてあった。\n\n「あの、この宛名、私の名前じゃないです」\n\n美咲がラベルを指さすと、田中さんは眼鏡をかけ直し、赤いシールの箱もくるりと回した。二つの宛名を見比べてから、田中さんは小さく笑った。\n\n「赤いシールが目に入って、いつもの紙袋の箱だと思っていたんです。すみません、取り違えましたね。赤い方が佐藤さんのです」\n\n美咲は今度こそ自分の名前を確かめてから、箱を両手で受け取った。思っていたより軽くて、少し首をかしげた。\n\n「母からなんですけど、何を送ったか聞いていないんです」\n\n「ここで開けていきますか」\n\n田中さんがカウンターの端を空けてくれた。美咲は一度持ち上げた箱を、赤いシールが上になるように、そっとそこに置いた。"
+}

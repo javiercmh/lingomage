@@ -1,0 +1,51 @@
+{
+  "id": "ja-C2-parcel",
+  "language": "ja",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:46:37.912Z",
+  "seconds": 60,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "お預かりする",
+        "meaning": "hold for safekeeping (humble)",
+        "reading": "おあずかりする"
+      },
+      {
+        "word": "お渡しする",
+        "meaning": "hand over (humble)",
+        "reading": "おわたしする"
+      },
+      {
+        "word": "取り違える",
+        "meaning": "mistake one parcel for another",
+        "reading": "とりちがえる"
+      },
+      {
+        "word": "そっち",
+        "meaning": "that one by you (casual)"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "「〜だと思っていた」と「〜かと思っていました」",
+        "explanation": "The second form makes a past assumption sound more tentative and polite."
+      },
+      {
+        "focus": "「〜でございます」から「〜だよ」へ",
+        "explanation": "Switching from formal service language to a plain ending changes how personally the speaker addresses the listener."
+      }
+    ],
+    "guidance": "Keep the whole exchange at the counter, told tenderly by the customer years later, surer of where things sat than of the exact words. The shopkeeper starts in formal service language while the customer uses casual shorthand, treating the shopkeeper as an old acquaintance. When the customer reaches for the wrong parcel, have them switch to careful politeness and wait for the shopkeeper to hand them the right one rather than reaching again. Leave it unsaid that the shopkeeper wants a little company. Once the parcels are sorted, have the shopkeeper pull a stool up to the counter, set out two cups, and pour their own tea only after the customer sits."
+  },
+  "draft": {
+    "title": "包みの置き場所",
+    "story": "あの日のおばさんが「お渡しする」と言ったか、「お返しする」と言ったか、今となっては定かでない。包みが二つ、帳場の台に並んでいたことならよく覚えている。私から見て右の、角がきちんと出ているほうは手前に、左の、腹のふくらんだほうは、おばさんの肘のそばにあった。どちらも、あの店で反物を包むときの茶色い紙にくるまれていた。\n\n「先日お預かりしたお直しの品でございますね」\n「うん、母の前掛け。そっちね」\n\n　私は右の包みを引き寄せかけた。おばさんが「あ、そちらは」と言って、包みの上に手を置いた。取り上げるでもなく、私の指が抜けるのを待つ手つきだったので、かえって指の置き場に困った。\n\n「すみません。手前のが、うちのかと思っていました」\n「紐まで同じですからね。こちらが、お母さまの」\n\n　左の包みに目を落としたまま、私は両手を台の縁から下ろした。おばさんはそれを持ち上げたが、すぐには渡さなかった。紐の下から紙の折り返しを少し起こし、紺地に白い糸が走っているところを見せた。母がいつも右手で探るポケットの口だった。\n\n「ここも縫ってくださったんですか。裾だけお願いしたつもりでした」\n「そこはね、指が引っかかるんだよ。私のも同じとこがほつれるから」\n\n　おばさんは折り返しを戻し、今度こそ包みを私の手に載せた。私が掴んだのを見てから下の手を抜く。その加減は、子どもの私に釣り銭を渡したときと変わらなかった。\n\n「じゃあ、そっちは誰か取りに来るの」\n「私の弁当。朝、持ってきたときに風呂敷が濡れちゃってね。紙で包み直したら、ずいぶん立派になった」\n\n　おばさんは右の包みを自分のほうへ引いた。紙の底が台をこする音がして、包みのあったところだけ、午後の日が四角く戻った。\n\n「もうお昼、食べたのかい」\n「食べたよ。おばさんは？」\n「箸は出してある」\n\n　台の端に立てかけてあった丸椅子を、おばさんは脇から手を回して私の膝の前まで引いた。私が前掛けの包みを抱え直しているあいだに、台の上に湯呑みが二つ並んだ。片方にはすぐ茶を注いだが、もう片方は空のまま、急須を持った手ごと引っ込めた。\n\n「そこ、前より低いね」\n「椅子は替えてないよ」\n\n　座ってみると、台の角がちょうど肘の高さに来た。昔はここに顎を載せて、母の用が済むのを待ったものだ。私が包みを膝に落ち着かせてから、おばさんは空いていたほうの湯呑みに茶を注いだ。それから弁当の紐に指をかけたまま、「お母さん、前掛けはまだ毎日するの」と聞いた。"
+  },
+  "title": "包みの置き場所",
+  "story": "あの日、おばさんの口から出たのが「お渡しする」だったか「お返しする」だったか、そこはもうおぼつかない。包みが二つ、帳場の台のどこにあったかなら、今でも指で示せる。私から見て右、角のぴんと出たほうが手前にあって、左の、腹のふくらんだほうはおばさんの肘もとにあった。どちらも、あの店で反物を包む茶色い紙がかかっていた。\n\n「先日お預かりした、お直しの品でございますね」\n「うん、母の前掛け。そっちね」\n\n　右の包みに指をかけて引き寄せかけると、おばさんが「あ、そちらは」と包みの上に手を置いた。押さえつけるでもなく、私が指を抜くのを待つ手つきで、私はいったん浮かせた指を台の縁に置いた。\n\n「すみません。手前のがうちのかと思っていました」\n「紐まで同じですからね。私でも取り違えます。こちらがお母さまの」\n\n　左の包みに目を落としたまま、私は両手を台の縁から下ろした。おばさんは包みを持ち上げると、紐の下から紙の折り返しをちょいと起こして、紺地に白い糸の走っているところを見せた。母がいつも右手で探る、ポケットの口だった。\n\n「ここも縫ってくださったんですか。裾だけお願いしたつもりでした」\n「そこはね、指が引っかかるんだよ。私のも同じとこがほつれるから」\n\n　おばさんは紙を折り戻し、今度こそ包みを私の手に載せた。私の指が包みの両脇にかかってから、下に添えた手を抜いた。子どもの私に釣り銭をくれたときも、指を閉じるまで掌を下に添えていてくれた。\n\n「じゃあ、そっちは誰か取りに来るの」\n「私の弁当。朝、持ってくるときに風呂敷が濡れちゃってね。紙で包み直したら、ずいぶん立派になった」\n\n　おばさんが右の包みを引き寄せると、紙の底が台をこすって鳴り、そのあとへ午後の日が四角く差し戻した。\n\n「もうお昼、食べたのかい」\n「食べたよ。おばさんは？」\n「箸は出してある」\n\n　おばさんは台の脇へ手を回し、端に立てかけてあった丸椅子を私の膝先まで引き寄せた。私が前掛けの包みを抱え直しているうちに、台の上に湯呑みが二つ並んだ。おばさんは手前の一つに茶を注ぎ、もう一つは空のまま、急須を手もとに引いた。\n\n「そこ、前より低いね」\n「椅子は替えてないよ」\n\n　腰を下ろすと、台の角がちょうど肘の高さに来た。昔はそこに顎を載せて、母の用が済むのを待ったものだ。私が膝の上に包みを落ち着かせてから、おばさんは空いていたほうの湯呑みに茶を注いだ。それから弁当の紐に指をかけたまま、「お母さん、前掛けはまだ毎日するの」と聞いた。"
+}

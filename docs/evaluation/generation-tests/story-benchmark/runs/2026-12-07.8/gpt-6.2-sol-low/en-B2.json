@@ -1,0 +1,48 @@
+{
+  "id": "en-B2",
+  "language": "en",
+  "level": "B2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:44:59.448Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "destination",
+        "meaning": "the place a ticket is for"
+      },
+      {
+        "word": "departure board",
+        "meaning": "a screen showing which trains leave and when"
+      },
+      {
+        "word": "mix-up",
+        "meaning": "a mistake that caused confusion"
+      },
+      {
+        "word": "double-check",
+        "meaning": "check again to make sure"
+      },
+      {
+        "word": "sort out",
+        "meaning": "fix a problem"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for an earlier assumption",
+        "explanation": "Use “had assumed” to contrast what a friend believed before checking with what the tickets actually show."
+      },
+      {
+        "focus": "Contrast with whereas",
+        "explanation": "Use “whereas” to put the two destinations side by side so the mismatch is clear."
+      }
+    ],
+    "guidance": "Make the mix-up visible by having the friends hold their tickets side by side and read out the two town names. If you use “departure board,” show a train time next to a town name on the screen. End with the friends agreeing on what to do next, without leaving the station."
+  },
+  "title": "Two Tickets, Two Towns",
+  "story": "Maya set her yellow backpack between her feet and looked up at the departure board. The 10:42 to Ashford was leaving from platform four. They still had twelve minutes, which was enough time to finish their coffee without having to carry it onto the train.\n\n“Platform four,” she told Ben.\n\nHe pulled a folded ticket out of his coat pocket. “Mine says platform six.”\n\n“Maybe they’ve changed it. Let me double-check.” Maya took out her own ticket, and Ben held his beside it so they could read both at once.\n\n“Ashford,” Maya read aloud.\n\n“Oakford,” said Ben. He looked up at the board. The 10:44 to Oakford was still listed under platform six.\n\nFor a moment, neither of them moved. Maya had assumed that Ben, who had offered to book his own ticket, would copy the destination from her message. Now she remembered what she’d actually written: ‘I’ve booked the 10:42. See you at the station.’\n\n“I searched for the town on my phone,” Ben said. “Oakford came up first, and I thought, yes, that sounds right.”\n\nMaya almost laughed. “It would have sounded right to me too if I hadn’t spent half an hour finding a café in Ashford.”\n\nBen glanced from one ticket to the other. “Yours would get you there in forty minutes, whereas mine would get me to a town where I don’t know anyone.”\n\n“You’d probably find a café.”\n\n“But who would finish my cake?”\n\nAcross the hall, there was only one person waiting at the ticket counter. Maya picked up her backpack. “Let’s see if they can sort out the mix-up. If we miss the 10:42, we’ll ask when the next train to Ashford leaves.”\n\n“Together this time,” Ben said. He tucked his ticket into his coat, then took it straight back out. “And you can say the name at the counter.”"
+}

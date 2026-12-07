@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-A1-parcel",
+  "language": "es-CL",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:51:26.056Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "paquete",
+        "meaning": "parcel"
+      },
+      {
+        "word": "caja",
+        "meaning": "box"
+      },
+      {
+        "word": "cliente",
+        "meaning": "customer"
+      },
+      {
+        "word": "nombre",
+        "meaning": "name"
+      },
+      {
+        "word": "equivocarse",
+        "meaning": "to make a mistake"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "¿De quién es…? / Es de…",
+        "explanation": "Use these present-tense patterns to ask and say who a parcel belongs to."
+      },
+      {
+        "focus": "Este paquete / esa caja",
+        "explanation": "Use este and esa to point out different parcels, matching each word to the noun’s gender."
+      }
+    ],
+    "guidance": "Keep the mix-up at the shop counter. If paquete is unfamiliar, show the shopkeeper putting a box on the counter. Give the two boxes different colors and show the customer reading the name on each one."
+  },
+  "title": "La caja azul y la caja verde",
+  "story": "Ana entra en la tienda con su bolso rojo. Luis, el dueño de la tienda, está detrás del mesón. A su lado hay dos cajas: una azul y una verde.\n\n—Hola, Luis. Vengo a buscar mi paquete.\n\nLuis pone la caja azul en el mesón.\n\n—Aquí tienes, Ana.\n\nAna lee el nombre en la caja azul.\n\n—Aquí dice «Ana Soto». Yo soy Ana Rojas. ¿De quién es este paquete?\n\nLuis mira el nombre.\n\n—Es de Ana Soto. Me equivoqué. Las dos se llaman Ana.\n\nAna señala la caja verde.\n\n—¿Y esa caja?\n\nLuis pone la caja verde al lado de la azul. Ana lee el nombre en la caja verde.\n\n—«Ana Rojas». ¡Esa caja es mía!\n\nLuis le pasa la caja verde. Ana sonríe y la toma con las dos manos.\n\n—Es un regalo de mi hermana —dice Ana—. No sé qué hay dentro."
+}

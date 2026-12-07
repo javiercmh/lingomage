@@ -1,0 +1,40 @@
+{
+  "id": "en-A1",
+  "language": "en",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:48:51.227Z",
+  "seconds": 14,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "train station",
+        "meaning": "place where people get on and off trains"
+      },
+      {
+        "word": "ticket",
+        "meaning": "paper or phone pass for a train ride"
+      },
+      {
+        "word": "different",
+        "meaning": "not the same"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "My and your",
+        "explanation": "Use my and your to show whose ticket each friend is looking at."
+      },
+      {
+        "focus": "To + place",
+        "explanation": "Use to before a town name to show where a train goes or where a ticket lets someone travel."
+      }
+    ],
+    "guidance": "Keep the friends together at the station and show them holding their tickets side by side. Give each ticket a clearly different town name and have each friend read theirs aloud, so readers can see the problem without needing the word destination."
+  },
+  "title": "Two Tickets, Two Towns",
+  "story": "Mia and Ben are at the train station. Mia has a red coat, and Ben has a blue bag. They want to go to Green Hill for the day.\n\nMia takes a train ticket out of her pocket. Ben takes his ticket out of his bag. They hold their tickets side by side.\n\n“My ticket says ‘to Green Hill,’” Mia reads.\n\nBen looks down at his ticket. “My ticket says ‘to Lake Wood.’”\n\n“Lake Wood?” Mia looks at both tickets again. “Our tickets are different. My train goes to Green Hill. Your train goes to Lake Wood.”\n\n“Oh,” says Ben. “I bought the wrong ticket.”\n\nA train stops next to them. Mia looks up. The sign on the train says ‘Green Hill.’\n\n“That’s your train,” says Ben.\n\n“I’m not going without you,” says Mia. “Let’s ask for help.”\n\nThey walk to the ticket window. A woman looks up at them, and Ben shows her his ticket.\n\n“Can I change my ticket?” he asks. “I want to go to Green Hill with my friend.”"
+}

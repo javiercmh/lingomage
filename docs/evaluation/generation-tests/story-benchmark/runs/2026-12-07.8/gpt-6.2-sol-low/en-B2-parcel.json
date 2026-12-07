@@ -1,0 +1,48 @@
+{
+  "id": "en-B2-parcel",
+  "language": "en",
+  "level": "B2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:45:02.467Z",
+  "seconds": 18,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "parcel",
+        "meaning": "a package to be collected"
+      },
+      {
+        "word": "pick up",
+        "meaning": "collect from the shop"
+      },
+      {
+        "word": "hand over",
+        "meaning": "give to the other person"
+      },
+      {
+        "word": "mix up",
+        "meaning": "mistake one parcel for another"
+      },
+      {
+        "word": "label",
+        "meaning": "the sticker showing who the parcel is for"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for earlier assumptions",
+        "explanation": "Use the past perfect to show what each person had assumed before they noticed the mix-up."
+      },
+      {
+        "focus": "Contrast with while",
+        "explanation": "Use contrastive while to put the customer's and shopkeeper's interpretations side by side."
+      }
+    ],
+    "guidance": "Keep both parcels easy to track with a visible difference. If 'label' might be unfamiliar, have the shopkeeper point to the name on the sticker as the mix-up becomes clear."
+  },
+  "title": "The Box by the Till",
+  "story": "When Nina came in to pick up her parcel, there were two boxes by the till. One was long and narrow, with a bright strip of blue tape. The other was square and small enough to hold in one hand.\n\n‘That’ll be mine,’ Nina said, pointing to the long box. ‘I’ve been waiting for it all week.’\n\nOmar, the shopkeeper, had set the long box aside for himself. He had been expecting a new handle for the shop door, while Nina had assumed the long box contained the rolling pin she’d ordered for her sister. Neither of them had turned the box over to look at the label.\n\n‘This one’s yours,’ Omar said. He handed over the square parcel.\n\nNina held it flat on her palm. ‘If there’s a rolling pin in here, my sister’s going to have to make very small pies.’\n\nOmar looked at her, then at the box in her hand. ‘Let’s see what the labels say.’\n\nHe tipped the long box onto its side and pointed to the name printed on the white sticker. ‘Nina Patel,’ he read. ‘Well, there goes my new door handle.’\n\nNina turned the square parcel around. Omar’s name was on the bottom. She slid it back across the counter, and he pushed the long box towards her.\n\n‘I shouldn’t have gone by the shape,’ he said.\n\n‘Neither should I,’ Nina said, tucking the box under her arm. ‘Although I’m glad I did.’\n\nOmar picked up his parcel and weighed it in his hand. From where she stood, Nina could see the old door handle hanging at an angle.\n\n‘Are you going to open it?’ she asked.\n\n‘I was going to wait until closing,’ he said. Then he glanced at the door and reached for his scissors."
+}

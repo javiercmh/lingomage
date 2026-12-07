@@ -1,0 +1,52 @@
+{
+  "id": "es-CL-C1",
+  "language": "es-CL",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:52:28.369Z",
+  "seconds": 46,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "andén",
+        "meaning": "train platform"
+      },
+      {
+        "word": "pasaje",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "dar por sentado",
+        "meaning": "to take for granted"
+      },
+      {
+        "word": "percatarse de",
+        "meaning": "to notice or realize"
+      },
+      {
+        "word": "titubear",
+        "meaning": "to hesitate before speaking"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Pluscuamperfecto de indicativo",
+        "explanation": "Use it when the friends realize what each had assumed before comparing their tickets."
+      },
+      {
+        "focus": "Como si + imperfecto de subjuntivo",
+        "explanation": "Use this construction to suggest a friend's unspoken reaction without stating it as fact."
+      }
+    ],
+    "guidance": "Keep the discovery on the platform and let a pause or a half-finished remark hint at who assumed what. If a term such as 'boletería' matters, show someone at the window asking to change a ticket. Keep both destination names visible as the friends compare their tickets."
+  },
+  "draft": {
+    "title": "Hasta dónde llegaba el pasaje",
+    "story": "El tren llevaba un par de minutos detenido junto al andén. Desde donde estaban, se veía al auxiliar pasar de un coche a otro y levantar, de vez en cuando, la mano para orientar a alguien. Paula, con el pelo recogido a medias y el bolso todavía abierto, buscó el pasaje en el bolsillo interior. Andrés se había adelantado unos pasos; con su chaqueta amarilla era fácil distinguirlo entre la gente.\n\n—¿En qué coche vas? —preguntó él, volviéndose.\n\n—En el tres. ¿Y tú?\n\n—En el cuatro. A ver, capaz que nos puedan cambiar de asiento.\n\nVolvió junto a ella y puso su pasaje al lado del suyo. Paula se percató de la diferencia antes de que él alcanzara a señalar los números. En su pasaje decía CHILLÁN. En el de Andrés, SAN FERNANDO. La hora de salida era la misma.\n\n—Pero tú te bajas antes —dijo.\n\nAndrés ladeó el papel para leerlo, como si esperara que, mirándolo desde otro ángulo, dijera otra cosa.\n\n—Sí, po. En San Fernando.\n\nPaula dejó de sujetar el bolso con el codo y la correa se le resbaló hasta la muñeca. Se lo acomodó antes de contestar.\n\nHabían quedado en tomar el tren juntos. Ella le había dicho que no quería hacer sola el viaje a Chillán, aunque no le había contado por qué. Cuando Andrés le respondió que podía tomar el de las nueve y media, había dado por sentado que la acompañaría hasta allá. Él, en cambio, llevaba toda la semana hablando del almuerzo en casa de su hermana, en San Fernando. Paula incluso le había preguntado qué iba a llevar de postre.\n\n—Yo pensé que lo de tu hermana era mañana —dijo, y apenas lo hubo dicho recordó que no le había preguntado qué día era el almuerzo. Habría sido más fácil preguntárselo que admitir lo contenta que se había puesto cuando él le mandó la hora del tren.\n\nAndrés abrió la boca, titubeó y se guardó el pasaje en el bolsillo de la chaqueta.\n\n—En todo caso, hasta San Fernando falta harto.\n\nLo dijo sin sonreír, y Paula se lo agradeció. Si hubiera hecho un chiste, a ella le habría tocado reírse y después encontrar la manera de volver a lo que importaba. Miró hacia el coche tres. Ya no quedaba nadie en la fila de esa puerta.\n\n—¿Podemos sentarnos juntos hasta que te bajes?\n\n—Preguntemos. Si no se puede, me quedo un rato de pie al lado tuyo.\n\nAndrés se agachó a recoger su mochila. Paula habría podido dejarlo ahí: un rato juntos y luego cada cual a lo suyo, tal como figuraba en los pasajes. Pero en Chillán tendría que bajarse, cruzar el andén y reconocer entre la gente a alguien a quien no veía desde hacía doce años.\n\n—Antes de subir —dijo—. ¿Te conté quién me va a estar esperando?\n\nAndrés dejó la mochila otra vez en el suelo. No miró hacia el tren."
+  },
+  "title": "Hasta dónde llegaba el pasaje",
+  "story": "El tren llevaba un par de minutos detenido junto al andén. Desde donde estaban, se veía al auxiliar ir de coche en coche, alzando de vez en cuando la mano para indicarle a algún rezagado por dónde subir. Paula, con el pelo a medio recoger y el bolso todavía abierto, tanteó el bolsillo interior en busca del pasaje. Andrés se le había adelantado unos pasos; con esa chaqueta amarilla no había cómo perderlo de vista entre la gente.\n\n—¿En qué coche te tocó? —preguntó él, volviéndose.\n\n—En el tres. ¿Y a ti?\n\n—En el cuatro. A ver, capaz que nos puedan cambiar de asiento.\n\nVolvió sobre sus pasos y puso los dos pasajes lado a lado. Paula se percató de la diferencia antes de que él alcanzara a señalar los números: en el suyo decía CHILLÁN; en el de Andrés, SAN FERNANDO. La hora de salida sí coincidía.\n\n—Pero tú te bajas antes.\n\nAndrés ladeó el papel, como si esperara que, mirándolo desde otro ángulo, dijera otra cosa.\n\n—Sí, po. En San Fernando.\n\nPaula aflojó el codo con que apretaba el bolso contra el cuerpo y la correa se le escurrió hasta la muñeca. Se la subió de nuevo al hombro antes de contestar.\n\nHabían quedado en tomar el tren juntos. Ella le había dicho que no quería hacer sola el viaje a Chillán, sin entrar en el porqué, y cuando Andrés le respondió que podía tomar el de las nueve y media, había dado por sentado que la acompañaría hasta allá. Él llevaba toda la semana hablando del almuerzo en casa de su hermana, en San Fernando; Paula hasta le había preguntado qué iba a llevar de postre.\n\n—Yo pensé que lo de tu hermana era mañana —dijo, y en cuanto se oyó se acordó de que ni siquiera le había preguntado cuándo era el almuerzo. Habría sido más fácil preguntárselo que admitir lo contenta que se había puesto cuando él le mandó la hora del tren.\n\nAndrés abrió la boca, titubeó y acabó por guardarse el pasaje en el bolsillo de la chaqueta.\n\n—Igual queda harto hasta San Fernando.\n\nLo dijo sin sonreír, y Paula se lo agradeció. Si salía con un chiste, a ella le iba a tocar reírse y después buscar cómo retomar lo que de veras quería decirle. Miró hacia el coche tres. Frente a la puerta ya no quedaba nadie.\n\n—¿Y si nos sentamos juntos hasta que te bajes?\n\n—Preguntemos. Si no se puede, me quedo un rato de pie al lado tuyo.\n\nAndrés se agachó a recoger la mochila. Paula podría haberlo dejado ahí: un rato juntos y después cada cual por su lado, tal como figuraba en los pasajes. Pero en Chillán le tocaba bajarse, cruzar el andén y distinguir entre la gente una cara que no veía desde hacía doce años.\n\n—Antes de subir… —dijo—. ¿Te conté quién me va a estar esperando?\n\nAndrés volvió a dejar la mochila en el suelo. No miró hacia el tren."
+}

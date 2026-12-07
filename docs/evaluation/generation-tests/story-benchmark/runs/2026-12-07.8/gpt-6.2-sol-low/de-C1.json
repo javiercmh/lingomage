@@ -1,0 +1,52 @@
+{
+  "id": "de-C1",
+  "language": "de",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:07.313Z",
+  "seconds": 50,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Zielbahnhof",
+        "meaning": "destination station"
+      },
+      {
+        "word": "die Zugbindung",
+        "meaning": "requirement to take the booked train"
+      },
+      {
+        "word": "die Fahrkarte umbuchen",
+        "meaning": "change the ticket booking"
+      },
+      {
+        "word": "stutzig werden",
+        "meaning": "begin to suspect something is wrong"
+      },
+      {
+        "word": "etwas überspielen",
+        "meaning": "play something down to hide discomfort"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Konjunktiv II der Vergangenheit (hätte … sollen)",
+        "explanation": "Use this form to express what one friend now thinks they should have done before booking."
+      },
+      {
+        "focus": "Als-ob-Sätze mit Konjunktiv II",
+        "explanation": "Use an als-ob clause to contrast a friend's outward composure with what their behavior suggests."
+      }
+    ],
+    "guidance": "Let the friends discover the mismatch by reading the two city names aloud. If Zugbindung matters to their decision, have one friend point to the train number on the ticket and explain that the ticket is only valid on that train."
+  },
+  "draft": {
+    "title": "Welches Frankfurt?",
+    "story": "Mara hatte am Berliner Hauptbahnhof zwei Kaffee gekauft, obwohl Jonas ihr am Abend zuvor geschrieben hatte, er wolle auf dem Bahnsteig keinen Kaffee mehr trinken. Er verschütte ihn beim Einsteigen sowieso. Jetzt nahm er den Becher mit beiden Händen entgegen und sagte: »Ach, gut.«\n\nSie stellten sich unter die Abfahrtstafel. In der Zugluft bewegte sich der Saum von Jonas’ gelbem Regenmantel. Mara schob ihre Reisetasche mit dem Fuß näher an die Bank und zog das Handy heraus.\n\n»Gleis elf«, sagte sie.\n\nJonas hob den Kopf. »Seit wann fährt der von oben?«\n\n»Steht in der App.«\n\nEr sah auf sein eigenes Display, erst flüchtig, dann noch einmal. »Was steht bei dir als Zielbahnhof?«\n\n»Frankfurt am Main.«\n\n»Frankfurt an der Oder«, las Jonas von seinem Handy ab.\n\nMara wartete auf sein Lachen. Früher hatte er solche Sätze mit vollkommen unbewegtem Gesicht gesagt und erst nachgegeben, wenn sie sich schon halb aufgeregt hatte. Diesmal hielt er ihr das Display hin. Auf seiner Fahrkarte stand tatsächlich der andere Fluss.\n\n»Du hast geschrieben: Samstag nach Frankfurt.«\n\n»Ja. Zu meiner Schwester.«\n\nMara nahm einen Schluck Kaffee. Er war noch zu heiß. »Ich dachte, die wohnt noch in Offenbach.«\n\n»Seit dem Sommer nicht mehr.« Jonas strich mit dem Daumen über den Rand seines Becherdeckels, als ob sich dort eine lose Stelle befände. »Ich hätte dir vor dem Buchen die Adresse schicken sollen.«\n\n»Und ich hätte stutzig werden sollen, als du meintest, wir könnten nach dem Frühstück los und wären zum Mittagessen da.«\n\n»Du hast geschrieben, das sei sportlich.«\n\nJetzt lachten sie doch, ein bisschen zu laut für den kurzen Satz. Mara öffnete die Buchung und suchte nach einer Möglichkeit, die Fahrkarte umzubuchen. Jonas beugte sich zu ihr und tippte auf die Zugnummer neben der Abfahrtszeit.\n\n»Siehst du? Zugbindung. Mit der Fahrkarte kannst du nur diesen ICE nehmen. Für unseren Zug brauchst du eine andere.«\n\n»Na, dann fahre ich eben nach Offenbach«, sagte sie, um zu überspielen, wie sehr sie der Fehlkauf ärgerte. »Irgendwer wird mir schon ein Mittagessen geben.«\n\nJonas stellte seinen Kaffee auf die Bank. »Ich kann dir die Hälfte von der neuen Fahrkarte zahlen.«\n\nMara wollte schon abwinken. Das tat sie bei ihm so zuverlässig, dass er meistens gar nicht mehr auf ihre Antwort wartete. Jetzt aber blieb er vor ihr stehen, die Hände leer, und sah sie an.\n\n»Lass mich erst mal nachsehen«, sagte sie.\n\nDie nächste Verbindung nach Frankfurt an der Oder wurde ihr gleich angezeigt. Sie hielt Jonas das Handy hin. Er nickte, nahm seinen Becher wieder und zog den Koffer von der Bank weg, damit sie sich setzen konnte. Auf dem Display stand der Preis. Mara rückte ein Stück zur Seite, bis auch für ihn Platz war.\n\n»Also«, sagte sie, »das mit der Hälfte war ernst gemeint?«"
+  },
+  "title": "Welches Frankfurt?",
+  "story": "Mara hatte am Berliner Hauptbahnhof zwei Kaffee geholt, obwohl Jonas ihr am Vorabend noch geschrieben hatte, er sei mit Kaffee auf dem Bahnsteig durch. Beim Einsteigen kippe er ihn sich sowieso bloß über die Jacke. Jetzt nahm er den Becher mit beiden Händen und sagte: »Ach, gut.«\n\nSie blieben unter der Abfahrtstafel stehen. Die Zugluft zupfte am Saum von Jonas’ gelbem Regenmantel. Mara schob ihre Reisetasche mit der Fußspitze dicht an die Bank und zog das Handy aus der Tasche.\n\n»Gleis elf«, sagte sie.\n\nJonas hob den Kopf. »Seit wann fährt der denn oben ab?«\n\n»Steht so in der App.«\n\nSein Blick streifte das eigene Display, glitt schon wieder weg und kehrte zurück. »Was steht bei dir als Zielbahnhof?«\n\n»Frankfurt am Main.«\n\n»Frankfurt an der Oder«, las Jonas von seinem Handy ab.\n\nMara wartete darauf, dass er grinste. Früher hatte er bei solchen Sprüchen keine Miene verzogen und sie erst aufgeklärt, wenn sie sich schon halb in Rage geredet hatte. Diesmal hielt er ihr das Handy hin. Auf seiner Fahrkarte stand tatsächlich der andere Fluss.\n\n»Du hast geschrieben: Samstag nach Frankfurt.«\n\n»Ja. Zu meiner Schwester.«\n\nMara verbrannte sich beim ersten Schluck die Zunge. »Ich dachte, die wohnt noch in Offenbach.«\n\n»Seit dem Sommer nicht mehr.« Jonas sagte es ganz beiläufig und fuhr dabei immer wieder mit dem Daumen über dieselbe Stelle am Becherdeckel, als ob er dort etwas festdrücken müsste. »Ich hätte dir vor dem Buchen die Adresse schicken sollen.«\n\n»Und ich hätte stutzig werden sollen, als du meintest, wir könnten nach dem Frühstück los und kämen noch rechtzeitig zum Mittagessen an.«\n\n»Du hast geschrieben, das sei sportlich.«\n\nDa lachten sie doch, ein bisschen lauter, als der Satz es hergab. Mara rief ihre Buchung auf und suchte nach einer Möglichkeit, die Fahrkarte umzubuchen. Jonas beugte sich über ihre Schulter und tippte auf die Zugnummer neben der Abfahrtszeit.\n\n»Hier, siehst du? Zugbindung. Die Fahrkarte gilt nur für diesen ICE. Wenn du mit mir fahren willst, brauchst du eine neue.«\n\n»Na, dann fahre ich eben nach Offenbach.« Mara versuchte, ihren Ärger über den Fehlkauf mit einem Witz zu überspielen. »Irgendwer wird mir schon was zu essen geben.«\n\nJonas stellte seinen Kaffee auf die Bank. »Ich leg dir die Hälfte für die neue Fahrkarte dazu.«\n\nMara wollte schon abwinken. Bei ihm war das so sehr zum Reflex geworden, dass er ihre Antwort meist gar nicht mehr abwartete. Diesmal blieb er mit leeren Händen vor ihr stehen und hielt ihren Blick aus.\n\n»Lass mich erst mal nachsehen«, sagte sie.\n\nDie nächste Verbindung nach Frankfurt an der Oder stand gleich ganz oben. Sie hielt Jonas das Handy hin. Er nickte, nahm seinen Becher wieder an sich und hob den Koffer von der Bank, damit sie sich setzen konnte. Auf dem Display stand der Preis. Mara rückte ein Stück zur Seite, bis auch für ihn Platz war.\n\n»Also«, sagte sie, »das mit der Hälfte war ernst gemeint?«"
+}

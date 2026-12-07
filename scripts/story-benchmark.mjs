@@ -1,6 +1,7 @@
 // Story benchmark (development only). See docs/evaluation/generation-tests/story-benchmark/README.md.
 //   node scripts/story-benchmark.mjs status
 //   node scripts/story-benchmark.mjs score [--run <folder name>]
+//   node scripts/story-benchmark.mjs plot --out <file.html> [--run <folder name>]
 //   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es-CL] [--levels C1,N1] [--endpoint http://localhost:8889]
 // --language <code> and --levels C1,N1 limit generate to the cases a prompt change affects.
 // Live through `dev_server.py --chatgpt`: generate sends two requests per missing story (language plan, prose; a third, polish, at C1/N1),
@@ -10,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {RUNS, MEASURES, currentPrompts, matchesCurrent, readingPrompt, loadRuns, latestRun, scoreStories, orderedPairs} from './evaluation/story-benchmark.mjs';
+import {plotPage} from './evaluation/story-plots.mjs';
 import {connect as connectTo, runAll, write, writeStory} from './evaluation/live-stories.mjs';
 import {parseContent, readingPlan, attachReadings} from '../js/generation/learning-validation.js';
 
@@ -37,6 +39,15 @@ function score() {
     console.table(Object.fromEntries(scored.sort((a, b) => run.prompts.cases.findIndex(c => c.id === a.id) - run.prompts.cases.findIndex(c => c.id === b.id)).map(story => [story.id, Object.fromEntries(Object.keys(MEASURES).map(m => [m, story.features[m] ?? '']))])));
     console.log('Higher level measured as harder: ' + Object.keys(MEASURES).map(m => { const {correct, total} = orderedPairs(scored, m); return `${m} ${correct}/${total}`; }).join(', '));
   }
+}
+
+function plot() {
+  const name = option('--run'), out = option('--out');
+  const run = loadRuns().findLast(item => (!name || path.basename(item.dir) === name) && fs.existsSync(path.join(item.dir, 'judgements.json')));
+  if (!run) throw Error('No saved run with judgements.');
+  if (!out) throw Error('Give --out <file.html>.');
+  fs.writeFileSync(out, plotPage(run));
+  console.log(`Run ${path.basename(run.dir)} plotted in ${out}`);
 }
 
 async function generate() {
@@ -71,6 +82,6 @@ async function readings() {
   });
 }
 
-const commands = {status, score, generate, readings};
-if (!commands[command]) throw Error('Expected status, score, generate or readings.');
+const commands = {status, score, plot, generate, readings};
+if (!commands[command]) throw Error('Expected status, score, plot, generate or readings.');
 await commands[command]();

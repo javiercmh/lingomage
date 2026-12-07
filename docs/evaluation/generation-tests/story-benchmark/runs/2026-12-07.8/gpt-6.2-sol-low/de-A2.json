@@ -1,0 +1,48 @@
+{
+  "id": "de-A2",
+  "language": "de",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:48:24.084Z",
+  "seconds": 22,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Bahnhof",
+        "meaning": "train station"
+      },
+      {
+        "word": "die Fahrkarte",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "das Reiseziel",
+        "meaning": "destination"
+      },
+      {
+        "word": "das Gleis",
+        "meaning": "track where the train leaves"
+      },
+      {
+        "word": "vergleichen",
+        "meaning": "compare the tickets"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "nach + city name",
+        "explanation": "Use nach before a city name to say where a train goes or where a ticket is for."
+      },
+      {
+        "focus": "aber",
+        "explanation": "Use aber to contrast the two destinations while keeping normal main-clause word order."
+      }
+    ],
+    "guidance": "Let the friends discover the mix-up by putting their tickets side by side and reading the two city names aloud. If you use Reiseziel, clue it with the city name printed on the ticket; if Gleis matters, show the friends matching its number to a sign."
+  },
+  "title": "Zwei Fahrkarten, zwei Städte",
+  "story": "Mila und Ben stehen am Bahnhof unter der großen Uhr. Mila trägt einen roten Mantel, Ben hat eine blaue Mütze auf. Sie wollen nach Bonn fahren und dort am Rhein spazieren gehen.\n\n„Unser Zug fährt von Gleis vier“, sagt Mila. Sie zeigt auf das Schild mit der großen Vier über der Treppe.\n\nBen schaut auf seine Fahrkarte. „Bei mir steht Gleis sechs.“\n\nNeben der Uhr steht eine Bank. Mila legt ihre Fahrkarte auf die Bank, und Ben legt seine direkt daneben. So können sie die beiden Karten vergleichen.\n\nMila zeigt auf den Namen der Stadt auf ihrer Karte. „Bonn“, liest sie laut. Ben liest den Namen auf seiner Karte vor: „Bochum.“\n\n„Mein Zug fährt nach Bonn, aber deiner fährt nach Bochum“, sagt Mila.\n\nBen zieht seine Mütze ein Stück nach unten. „Oh! Beim Kauf habe ich nur auf das ‚Bo‘ am Anfang geschaut.“\n\nMila sieht zur Uhr. „Wir haben noch zwanzig Minuten. Fragen wir am Schalter, ob du die Karte umtauschen kannst.“\n\nBen nimmt seine Fahrkarte von der Bank. „Fragst du mit mir?“\n\n„Klar“, sagt Mila und steckt ihre Karte ein."
+}

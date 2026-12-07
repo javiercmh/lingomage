@@ -1,0 +1,53 @@
+{
+  "id": "ja-N4-parcel",
+  "language": "ja",
+  "level": "N4",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:49:56.586Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "店員",
+        "meaning": "shop clerk",
+        "reading": "てんいん"
+      },
+      {
+        "word": "名前",
+        "meaning": "name on the parcel",
+        "reading": "なまえ"
+      },
+      {
+        "word": "渡す",
+        "meaning": "to hand over",
+        "reading": "わたす"
+      },
+      {
+        "word": "間違える",
+        "meaning": "to pick the wrong one",
+        "reading": "まちがえる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～のですか (ownership)",
+        "explanation": "Use これはだれのですか to ask whose parcel this is without repeating the noun."
+      },
+      {
+        "focus": "～と思う",
+        "explanation": "Use 自分のだと思いました to show that a character thought the parcel was theirs."
+      }
+    ],
+    "guidance": "Keep both parcels on the counter and distinguish them by color. Show the shopkeeper pointing to a name written on one box so the reader can see why the customer picked up the wrong parcel."
+  },
+  "title": "青い箱と白い箱",
+  "story": "花は近所の店に荷物を取りに来た。カウンターには青い箱と白い箱があった。店の主人は白い箱を花のほうに押した。花は青い箱に手をかけた。\n「青いほうをお待ちでしたか」\n「はい。家から青い箱で送ると聞いたので、自分のだと思いました。じゃあ、これはだれのですか」\n店の主人は青い箱に書いてある名前を指でさした。\n「これは田中さんのです。白いほうに花さんの名前がありますよ」\n花は青い箱から手をはなして、白い箱をのぞきこんだ。たしかに自分の名前が書いてあった。\n「色だけ見て、間違えました」\n店の主人は白い箱を花に渡した。箱の横には、母の字で「開ける前に電話してね」と書いてあった。花は箱を抱えたまま、ポケットから電話を出した。"
+}

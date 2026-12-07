@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-C2-parcel",
+  "language": "es-CL",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:47:53.222Z",
+  "seconds": 52,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "casera",
+        "meaning": "regular customer, addressed warmly"
+      },
+      {
+        "word": "al tiro",
+        "meaning": "right away"
+      },
+      {
+        "word": "retirar",
+        "meaning": "pick up an order"
+      },
+      {
+        "word": "si no es molestia",
+        "meaning": "if it’s no trouble"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Tuteo y trato de usted",
+        "explanation": "A switch from tú to usted can restore courtesy without making the exchange colder."
+      },
+      {
+        "focus": "Imperfecto de cortesía",
+        "explanation": "In «Venía a retirar un pedido», the imperfect softens the request."
+      }
+    ],
+    "guidance": "Use an earnest first-person teen narrator who catches every gesture but mistakes the shopkeeper’s sudden formality for annoyance. The customer makes her request in carefully polite phrases; the shopkeeper greets her with «casera» and tuteo, then switches to usted when the customer insists the wrong parcel is hers, giving her room to back down. Never say that the shopkeeper is saving her from embarrassment. Have him lower his voice when he spots the customer’s name on the other parcel, turn that label so only she can read it, and tell the waiting customers he brought out the wrong parcel even though the teenager saw her point to it."
+  },
+  "draft": {
+    "title": "El paquete de arriba",
+    "story": "Mi papá me había dejado a cargo de la caja del almacén mientras él entregaba los pedidos. Yo tenía dieciséis años y llevaba una semana de práctica, de modo que, cuando se juntaba gente, procuraba que al menos el vuelto no me pillara improvisando. Ya tenía separadas las monedas de la señora del pan cuando entró la casera de los jueves. Digo de los jueves porque así la tenía ubicada yo; mi papá sabía hasta qué pan dejarle si venía tarde.\n\n—Hola, casera. ¿Te guardo la marraqueta de siempre?\n\n—Hoy no, muchas gracias. Venía a retirar un pedido, si no es molestia. A nombre de Eliana Soto.\n\nEn la repisa, detrás de él, había dos paquetes de papel café, uno encima del otro. El de arriba tenía una punta abollada. La señora se empinó apenas y lo señaló por encima del hombro de mi papá.\n\n—Ese mismo, el de arriba. Mi hija me mandó una foto.\n\n—Te lo paso al tiro.\n\nMi papá dejó el paquete en el mesón con la etiqueta hacia arriba. La señora ya había abierto la bolsa de género que traía doblada bajo el brazo. Alcanzó a meter una de las esquinas cuando mi papá puso dos dedos sobre el papel, justo donde decía «Eliana Silva».\n\n—Un segundo, casera. Este dice Silva.\n\n—Sí, lo veo. Pero el mío es ese —dijo ella, sin soltar la bolsa—. Me fijé en la punta. A lo mejor anotaron mal el apellido.\n\nLa señora del pan estiró el cuello. Yo le acerqué el vuelto, aunque todavía no me había pagado.\n\n—¿Me permitiría revisar el otro, señora Eliana?\n\nA mi papá le salió un usted tan entero que me dieron ganas de hacerme la ocupada. Cuando se enojaba conmigo delante de alguien, también se ponía a hablar sin comerse una sola sílaba. Bajé la vista a la caja, pero desde ahí se veía perfectamente cómo la señora sacaba del paquete la esquina que ya tenía adentro, despacio, para que el papel no se enganchara en la costura.\n\nMi papá bajó el segundo paquete. La etiqueta venía pegada cerca de un borde y él giró el paquete hasta dejarla frente a la señora, resguardada de la fila por la bolsa que ella aún sostenía abierta. Desde mi lado alcancé a leer «Eliana Soto» antes de que él lo girara del todo.\n\n—¿Así está bien escrito? —preguntó, bastante más bajo.\n\nElla pasó el pulgar por el apellido.\n\n—Tal cual —dijo. Y, después de acomodar el paquete en la bolsa—: Póngame la marraqueta también, por favor.\n\n—Disculpen la espera —les dijo mi papá a los de la fila—. Les había sacado el paquete que no era.\n\nLe iba a decir que no, que yo había visto clarito el dedo de la señora apuntando a la repisa, pero él ya me estaba pidiendo que le cobrara el pan. La señora dejó las monedas de a una en mi mano y, antes de correrse del mesón, miró el paquete que quedaba.\n\n—¿A la otra Eliana le guarda pan también?\n\nMi papá se volvió hacia la panera. Quedaba una sola marraqueta, y la señora que seguía en la fila acababa de abrir el monedero."
+  },
+  "title": "El paquete de arriba",
+  "story": "Mi papá me había dejado a cargo de la caja del almacén para poder despachar los pedidos. Yo tenía dieciséis años y llevaba una semana de práctica, así que, si se armaba fila, por lo menos el vuelto tenía que pillarme con las monedas contadas. Ya le tenía listo el de la señora del pan cuando entró la casera de los jueves. Digo de los jueves porque así la ubicaba yo; mi papá sabía hasta qué marraqueta apartarle cuando se atrasaba.\n\n—Hola, casera. ¿Te guardo la marraqueta de siempre?\n\n—Hoy no, muchas gracias. Venía a retirar un pedido, si no es molestia. Está a nombre de Eliana Soto.\n\nEn la repisa, a espaldas de mi papá, había dos paquetes de papel café, uno encima del otro. El de arriba tenía una punta hundida. La señora se empinó lo justo para señalarlo por encima del hombro de mi papá.\n\n—Ese mismo, el de arriba. Mi hija me mandó una foto.\n\n—Te lo paso al tiro.\n\nMi papá dejó el paquete en el mesón, con la etiqueta a la vista. La señora ya había desplegado la bolsa de género que traía bajo el brazo y alcanzó a meterle una esquina del paquete antes de que mi papá apoyara dos dedos en el papel, justo donde decía «Eliana Silva».\n\n—Un segundo, casera. Aquí dice Silva.\n\n—Sí, lo veo. Pero ese es el mío —dijo ella, sin soltar la bolsa—. Me fijé en la punta. Puede que hayan anotado mal el apellido.\n\nLa señora del pan estiró el cuello y yo le arrimé el vuelto, aunque todavía no me pagaba.\n\n—¿Me permite revisar el otro, señora Eliana?\n\nA mi papá le salió un usted tan entero que me puse a ordenar las monedas otra vez. Así hablaba cuando se enojaba conmigo delante de alguien, sin comerse ni una sílaba. Desde la caja le vi a la señora sacar de la bolsa la esquina que ya había metido, de a poquito, cuidando que el papel no se enganchara en la costura.\n\nMi papá bajó el segundo paquete. La etiqueta quedaba pegada al borde y, antes de que él terminara de girarlo, alcancé a leer «Eliana Soto» desde la caja. La dejó de cara a la señora, detrás de la bolsa que ella todavía sostenía abierta entre el mesón y la fila.\n\n—¿Así está bien escrito? —preguntó, bajando la voz.\n\nElla pasó el pulgar por el apellido.\n\n—Tal cual —dijo. Acomodó el paquete en la bolsa—. Póngame la marraqueta también, por favor.\n\n—Disculpen la espera —les dijo mi papá a los de la fila—. Saqué el paquete que no era.\n\nEstuve a punto de decirle que no, que yo había visto clarito el dedo de la señora apuntando a la repisa, pero ya me estaba pidiendo que le cobrara el pan. La señora me puso las monedas de a una en la palma y, antes de correrse del mesón, miró el paquete que quedaba.\n\n—¿A la otra Eliana le guarda pan también?\n\nMi papá se volvió hacia la panera. Quedaba una sola marraqueta y la señora que seguía en la fila acababa de abrir el monedero."
+}

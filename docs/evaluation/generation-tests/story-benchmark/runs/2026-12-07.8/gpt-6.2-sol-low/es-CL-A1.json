@@ -1,0 +1,44 @@
+{
+  "id": "es-CL-A1",
+  "language": "es-CL",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:51:25.053Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "pasaje",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "estación",
+        "meaning": "train station"
+      },
+      {
+        "word": "destino",
+        "meaning": "city the ticket is for"
+      },
+      {
+        "word": "distinto",
+        "meaning": "different"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Mi pasaje dice… / Tu pasaje dice…",
+        "explanation": "Use mi and tu to show whose ticket has each city name."
+      },
+      {
+        "focus": "Present tense with named subjects",
+        "explanation": "Name each friend before a simple action like mira or lee so the reader knows who acts."
+      }
+    ],
+    "guidance": "Use pasaje as the everyday Chilean term and show each friend holding and reading one. If you use destino, put a city name right next to it. Repeat the two city names in matching phrases so the mismatch is clear."
+  },
+  "title": "Dos pasajes, dos destinos",
+  "story": "Camila y Diego están en la estación de tren. Camila lleva un gorro rojo. Diego lleva una chaqueta azul. Los dos quieren ir a Chillán.\n\nCamila tiene su pasaje en la mano. Diego saca el suyo del bolsillo.\n\n—¿A qué hora sale el tren? —pregunta Diego.\n\nCamila mira su pasaje.\n\n—A las diez. Mira, aquí dice «Destino: Chillán».\n\nDiego lee su pasaje. Mira el nombre de la ciudad y después mira a Camila.\n\n—Mi pasaje dice «Destino: Talca».\n\nCamila pone su pasaje al lado del de Diego.\n\n—Mi pasaje dice Chillán y tu pasaje dice Talca. Son dos destinos distintos.\n\n—Pero yo quiero ir a Chillán contigo —dice Diego.\n\nCamila señala una ventanilla. Detrás del vidrio hay una mujer que vende pasajes.\n\n—Vamos a preguntar si puedes cambiar tu pasaje.\n\nDiego mira el reloj de la estación. Son las nueve y media. Los dos van a la ventanilla con los pasajes en la mano."
+}

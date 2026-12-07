@@ -1,0 +1,48 @@
+{
+  "id": "es-CL-B1-parcel",
+  "language": "es-CL",
+  "level": "B1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:51:59.226Z",
+  "seconds": 18,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "paquete",
+        "meaning": "parcel"
+      },
+      {
+        "word": "etiqueta",
+        "meaning": "label with the recipient’s name"
+      },
+      {
+        "word": "mostrador",
+        "meaning": "shop counter"
+      },
+      {
+        "word": "recoger",
+        "meaning": "to pick up a parcel"
+      },
+      {
+        "word": "confundir",
+        "meaning": "to mix up two parcels"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfect and preterite",
+        "explanation": "Use the imperfect for how the parcels looked and the preterite for the moment someone noticed the mix-up."
+      },
+      {
+        "focus": "Expressing ownership with «de»",
+        "explanation": "Use «el paquete de Ana» and «el de Luis» to show which parcel belongs to whom."
+      }
+    ],
+    "guidance": "Keep both parcels on the counter and name their owners when references might be unclear. Make «etiqueta» clear by having the shopkeeper point to the name on the box, then use that name to explain the mix-up."
+  },
+  "title": "Los dos paquetes",
+  "story": "Ana entró al almacén de la esquina para recoger un paquete. Detrás del mostrador estaba Marta, la dueña, con su delantal verde. Sobre el mostrador había dos cajas del mismo tamaño. Las dos eran de cartón café y tenían una cinta azul.\n\n—Hola, Marta. Vengo por el paquete de Ana Rojas.\n\n—Aquí está —dijo Marta. Acercó la caja de la derecha al borde del mostrador—. Llegó junto con el de Luis.\n\nAna sacó el celular para avisarle a su hermana que ya tenía el regalo. Mientras escribía, vio un nombre en la etiqueta de la caja que Marta le había acercado.\n\n—Un momento. Aquí dice «Luis».\n\nMarta se puso los lentes y se inclinó sobre el mostrador. Con el dedo, siguió las letras del nombre.\n\n—Luis Soto —leyó. Luego señaló la etiqueta de la otra caja—. Y acá dice «Ana Rojas». Los confundí porque son iguales. El tuyo es el de la izquierda.\n\nAna se rio y borró el mensaje que todavía no había enviado.\n\n—Menos mal que miré. Mi hermana cumple años hoy. Si llego con el paquete de Luis, vamos a tener una sorpresa las dos.\n\nMarta acercó el paquete de Ana y dejó el de Luis a la derecha. Antes de tomar su caja, Ana leyó su nombre completo en voz alta. Esta vez las dos se rieron.\n\n—¿Y qué le compraste a tu hermana? —preguntó Marta.\n\n—Nada. Lo mandó mi abuela. Me pidió que no lo abriera hasta que estuviéramos juntas.\n\nAna levantó su paquete del mostrador. Algo se movió dentro con un ruido suave. Estuvo a punto de agitar la caja para oírlo otra vez, pero se la apretó contra el pecho.\n\n—Ya me dio curiosidad —dijo—. Ojalá mi hermana salga temprano del trabajo."
+}

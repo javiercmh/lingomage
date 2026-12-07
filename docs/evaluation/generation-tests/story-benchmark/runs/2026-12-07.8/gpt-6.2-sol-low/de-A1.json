@@ -1,0 +1,44 @@
+{
+  "id": "de-A1",
+  "language": "de",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:48:17.050Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Bahnhof",
+        "meaning": "train station"
+      },
+      {
+        "word": "die Fahrkarte",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "der Zug",
+        "meaning": "train"
+      },
+      {
+        "word": "nach",
+        "meaning": "to (a city)"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "nach + city name",
+        "explanation": "Use nach before a city name to say where a train goes."
+      },
+      {
+        "focus": "mein / dein + Fahrkarte",
+        "explanation": "Use meine Fahrkarte for 'my ticket' and deine Fahrkarte for 'your ticket'."
+      }
+    ],
+    "guidance": "Show each friend looking at their own Fahrkarte and reading the city name aloud. Repeat the two city names so the mix-up is clear without a word like Reiseziel."
+  },
+  "title": "Zwei Fahrkarten",
+  "story": "Mia und Paul stehen am Bahnhof. Mia trägt eine rote Jacke. Paul hat eine blaue Mütze. Die beiden wollen zusammen nach Bonn fahren. Dort wohnt Mias Schwester.\n\n„Kommt unser Zug um zehn?“, fragt Paul.\n\nMia holt ihre Fahrkarte aus der Tasche. Sie liest laut: „Bonn, zehn Uhr.“\n\nPaul sieht auf seine Fahrkarte. „Köln, zehn Uhr“, liest er laut. Dann schaut er Mia an. „Moment. Auf meiner Fahrkarte steht Köln!“\n\n„Darf ich mal sehen?“ Mia hält ihre Fahrkarte neben Pauls Fahrkarte. „Ja, deine Fahrkarte ist für den Zug nach Köln. Meine Fahrkarte ist für den Zug nach Bonn.“\n\n„Oh nein“, sagt Paul. „Ich habe beim Kauf auf die Uhrzeit geschaut, aber nicht auf die Stadt.“\n\nMia schaut auf die große Uhr am Bahnhof. Es ist erst halb zehn.\n\n„Wir haben noch Zeit“, sagt sie. „Komm, da vorne kann man Fahrkarten kaufen. Vielleicht gibt es noch eine für den Zug nach Bonn.“\n\nPaul nimmt seine Fahrkarte. „Dann frage ich auch, was ich mit der Karte nach Köln machen kann.“"
+}

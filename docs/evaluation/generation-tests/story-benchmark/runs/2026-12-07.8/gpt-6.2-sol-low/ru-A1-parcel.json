@@ -1,0 +1,44 @@
+{
+  "id": "ru-A1-parcel",
+  "language": "ru",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:50:31.780Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "посылка",
+        "meaning": "parcel"
+      },
+      {
+        "word": "продавец",
+        "meaning": "shopkeeper"
+      },
+      {
+        "word": "покупатель",
+        "meaning": "customer"
+      },
+      {
+        "word": "перепутать",
+        "meaning": "to mix up"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Чья это посылка?",
+        "explanation": "Use чья to ask who owns a feminine noun such as посылка."
+      },
+      {
+        "focus": "моя посылка / ваша посылка",
+        "explanation": "Use моя for “my” and ваша for polite “your,” with both forms agreeing with посылка."
+      }
+    ],
+    "guidance": "Show each посылка as a box with a name on it. If you use перепутать, make the mix-up visible: the shopkeeper hands over one box, and the customer points to their name on the other."
+  },
+  "title": "Две посылки",
+  "story": "В маленьком магазине Оля стоит у кассы. За кассой стоит продавец Антон. На столе рядом с ним две посылки: большая коробка и маленькая коробка. На каждой коробке есть имя.\n\n— Здравствуйте! Я за посылкой, — говорит Оля.\n\n— Здравствуйте! Вот ваша посылка, — говорит Антон и даёт ей большую коробку.\n\nОля смотрит на коробку. На ней написано: «Антон».\n\n— Чья это посылка? Здесь ваше имя.\n\nАнтон смотрит на имя и улыбается.\n\n— Ой, это моя посылка! Я перепутал коробки.\n\nОля показывает на маленькую коробку.\n\n— А вот моё имя. Значит, это моя посылка.\n\nОля ставит большую коробку на стол. Антон даёт ей маленькую.\n\n— Да, вот ваша посылка. А в моей коробке новый чай. Хотите чашку?\n\n— А какой у вас чай? — спрашивает Оля.\n\n— Сейчас посмотрим, — говорит Антон и открывает свою коробку."
+}

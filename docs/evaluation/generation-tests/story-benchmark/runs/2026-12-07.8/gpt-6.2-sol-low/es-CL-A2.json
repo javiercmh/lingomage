@@ -1,0 +1,44 @@
+{
+  "id": "es-CL-A2",
+  "language": "es-CL",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.8",
+  "storyPromptHash": "a8996f78d93693d4",
+  "createdAt": "2026-12-07T10:51:42.140Z",
+  "seconds": 17,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "pasaje",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "destino",
+        "meaning": "place the train goes to"
+      },
+      {
+        "word": "andén",
+        "meaning": "train platform"
+      },
+      {
+        "word": "darse cuenta",
+        "meaning": "to realize"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Possessives: mi, tu",
+        "explanation": "Use mi and tu to make clear whose ticket each friend is looking at."
+      },
+      {
+        "focus": "Contrast with pero",
+        "explanation": "Use pero to contrast the destination on one ticket with the destination on the other."
+      }
+    ],
+    "guidance": "Use pasaje as the everyday Chilean term and show both friends looking at their tickets. Make destino clear by having each friend point to a different city name. If andén fits naturally, show people waiting there to get on the train."
+  },
+  "title": "Dos pasajes, dos destinos",
+  "story": "Clara y Diego esperaban en la estación con sus mochilas. Iban a pasar el fin de semana en Chillán. En el andén, varias personas ya estaban de pie, listas para subir al tren.\n\n—¿A qué hora sale? —preguntó Diego.\n\nClara sacó su pasaje del bolsillo. Diego abrió el suyo en el celular. Los dos miraron la hora: las diez y cuarto.\n\n—Perfecto —dijo Diego—. Tenemos diez minutos.\n\nClara miró la pantalla de Diego y se dio cuenta de que había un problema.\n\n—Espera. Mi pasaje dice Chillán, pero tu pasaje dice Talca.\n\nClara puso el dedo sobre el nombre de Chillán en su pasaje. Diego señaló Talca en la pantalla.\n\n—Ahí dice «Destino» —dijo él—. Entonces mi viaje termina en Talca. Elegí la ciudad equivocada cuando compré el pasaje.\n\nEn ese momento, llegó el tren y la gente del andén se acercó a las puertas. Clara vio a una mujer con uniforme junto a la primera puerta.\n\n—Vamos a preguntarle si puedes cambiar tu pasaje —dijo.\n\nDiego dejó abierta la pantalla del celular y los dos se acercaron a la mujer."
+}
