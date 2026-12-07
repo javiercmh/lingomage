@@ -187,7 +187,7 @@ function deferred() {
   firstChip.dispatch('click');
   await flush();
   assert.equal(explainCalls, 1, 'Tapping a chip immediately starts the explanation');
-  assert.equal(lastExplainQuestion, explainChipsFor('de')[0].question, 'Chip sends its language-specific prompt');
+  assert.equal(lastExplainQuestion, 'Phrase meaning', 'Chip sends its short label directly');
   assert.equal(firstChip.getAttribute('aria-busy'), 'false', 'Chip clears busy at AI task handoff');
   assert.equal(dom.$('explain-dialog').open, false, 'Explain sheet closes at AI task handoff');
 
@@ -269,7 +269,7 @@ function deferred() {
   {
     const reqStory = { id: 's', language: 'de', difficulty: 'A2', activePathId: 'p', chapters: [{ id: 'c', versions: [{ id: 'v', story: 'Hallo Welt.' }], help: [] }] };
     const reqState = { providerId: 'p', model: 'm', reasoning: '', models: [{ id: 'm' }], readerId: 's', stories: [reqStory], retryBrokenReplies: false };
-    let startDeferred, waitDeferred;
+    let startDeferred, waitDeferred, lastStartInput, lastLoadingFollowUp;
     bridge.ai.available = true;
     bridge.ai.providers = async () => ({ providers: [{ id: 'p', connected: true }] });
     bridge.ai.wait = () => waitDeferred.promise;
@@ -279,7 +279,7 @@ function deferred() {
       LANGUAGES: { de: 'German' },
       state: reqState,
       runtime: { readerGeneration: null, pipeline: null, backgroundRun: null },
-      aiSession: { start: () => startDeferred.promise },
+      aiSession: { start: args => { lastStartInput = JSON.parse(args.input); return startDeferred.promise; } },
       workspaceStorage: { assertWritable() {} },
       readerStory: () => reqStory,
       normalizeChapters: s => s.chapters,
@@ -288,7 +288,7 @@ function deferred() {
       readerPanel: () => ({ scrollTop: 0 }),
       overlappingHelp: () => [],
       helpContext: () => ({ before: '', after: '' }),
-      createHelpLoading: () => dom.document.createElement('div'),
+      createHelpLoading: (_action, followUp) => { lastLoadingFollowUp = followUp; return dom.document.createElement('div'); },
       resolvedHelpContext: () => ({}),
       savedFollowUps: () => [],
       validTextRange: (text, start, end) => Number.isInteger(start) && Number.isInteger(end) && start >= 0 && end > start && end <= text.length
@@ -331,6 +331,23 @@ function deferred() {
     await flush();
     assert.equal(reqStory.chapters[0].help.length, 1);
     assert.equal(reqStory.chapters[0].help[0].followUp, 'Why is this capitalized?');
+
+    // 3. Tapping a quick-prompt chip sends, displays, and saves its short label directly.
+    reqStory.chapters[0].help = [];
+    state.readerSelection = { kind: 'body', text: 'Hallo', language: 'de', languageTag: 'de-DE', storyId: 's', chapterId: 'c', versionId: 'v', start: 0, end: 5, profile: {} };
+    buttons['selection-toolbar'].hidden = false;
+    startDeferred = deferred(); waitDeferred = deferred();
+    buttons['selection-explain'].dispatch('click');
+    await flush();
+    dom.$('explain-chips').children[0].dispatch('click');
+    await flush();
+    startDeferred.resolve('req-chip-1');
+    await flush();
+    waitDeferred.resolve(JSON.stringify({ explanation: 'Whole phrase meaning.' }));
+    await flush();
+    assert.equal(lastStartInput.followUp, 'Phrase meaning', 'AI receives the short chip label directly');
+    assert.equal(lastLoadingFollowUp, 'Phrase meaning', 'Loading card shows the short chip label');
+    assert.equal(reqStory.chapters[0].help[0].followUp, 'Phrase meaning', 'Saved explanation stores the short chip label');
   }
 
   // Explain sheet renders a single selected word inside its surrounding sentence with only that word highlighted.
@@ -357,18 +374,13 @@ function deferred() {
     assert.equal(marks[0].textContent, 'ihn');
   }
 
-  // Per-language Explain chips match the evidence-aligned labels and distinct language-specific questions.
-  const chipLanguages = ['de', 'en', 'ja', 'ru', 'es-CL'];
-  const middleQuestions = new Set();
-  for (const lang of chipLanguages) {
-    const chips = explainChipsFor(lang);
+  // Per-language Explain chips match the expected 4 labels.
+  for (const lang of ['de', 'en', 'ja', 'ru', 'es-CL']) {
     const expectedLabels = lang === 'en'
       ? ['Phrase meaning', 'How it connects', 'Who does what?', 'Tone & nuance']
       : ['Phrase meaning', 'Why this form?', 'Who does what?', 'Tone & nuance'];
-    assert.deepEqual(chips.map(c => c.label), expectedLabels, `${lang} uses expected chip labels`);
-    middleQuestions.add(chips[1].question);
+    assert.deepEqual(explainChipsFor(lang), expectedLabels, `${lang} uses expected chip labels`);
   }
-  assert.equal(middleQuestions.size, chipLanguages.length, 'Each supported language has its own tailored second chip question');
 
   assert.match(fs.readFileSync('css/style.css', 'utf8'), /\.selection-toolbar button\.selection-action-active/);
   assert.match(fs.readFileSync('css/style.css', 'utf8'), /\.selection-toolbar button:focus-visible \{ outline:/);
