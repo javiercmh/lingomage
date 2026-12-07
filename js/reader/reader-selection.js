@@ -14,27 +14,32 @@ export function explainChipsFor(language) {
     de: [
       { label: t('Phrase meaning'), question: t('Is this part of a larger idiom or fixed phrase in this sentence? State what the whole expression means here.') },
       { label: t('Why this form?'), question: t('State what role this word plays here, then explain what the case ending or article shows.') },
-      { label: t('Who does what?'), question: t('State plainly who does what to whom (and who any pronoun refers to), then point to the case cues that show it.') }
+      { label: t('Who does what?'), question: t('State plainly who does what to whom (and who any pronoun refers to), then point to the case cues that show it.') },
+      { label: t('Tone & nuance'), question: t('What does this say about tone, politeness, modal particles or what is implied here?') }
     ],
     en: [
       { label: t('Phrase meaning'), question: t('Is this part of a phrasal verb, idiom or fixed phrase in this sentence (even if split)? State what the whole expression means here.') },
       { label: t('How it connects'), question: t('What does this pronoun, relative word or connective (e.g., although, since) refer to or signal between clauses?') },
-      { label: t('Who does what?'), question: t('State plainly who does what to whom here, then break down the main clause and any relative clause.') }
+      { label: t('Who does what?'), question: t('State plainly who does what to whom here, then break down the main clause and any relative clause.') },
+      { label: t('Tone & nuance'), question: t('What does this say about tone, register, irony or what is implied here?') }
     ],
     ja: [
       { label: t('Phrase meaning'), question: t('Is this a kanji compound or set expression? Explain how its parts combine or what the whole phrase means here.') },
       { label: t('Why this form?'), question: t('Break this form into parts and explain what each ending or auxiliary adds to the meaning here.') },
-      { label: t('Who does what?'), question: t('State plainly who does what (including omitted subjects) and what modifies what in any noun-modifying clause.') }
+      { label: t('Who does what?'), question: t('State plainly who does what (including omitted subjects) and what modifies what in any noun-modifying clause.') },
+      { label: t('Tone & nuance'), question: t('What does this say about tone, politeness, sentence-final particles or the speakers’ relationship?') }
     ],
     ru: [
       { label: t('Phrase meaning'), question: t('Is this part of a fixed phrase in this sentence? State what the whole expression means here.') },
       { label: t('Why this form?'), question: t('For a verb: why perfective or imperfective here? For a noun or adjective: what role does the case ending show?') },
-      { label: t('Who does what?'), question: t('State plainly who does what to whom here, then point to the case endings and word order that show it.') }
+      { label: t('Who does what?'), question: t('State plainly who does what to whom here, then point to the case endings and word order that show it.') },
+      { label: t('Tone & nuance'), question: t('What does this say about tone, politeness, register or what is implied here?') }
     ],
     'es-CL': [
       { label: t('Phrase meaning'), question: t('Is this part of an idiom or fixed phrase in this sentence? State what the whole expression means here.') },
       { label: t('Why this form?'), question: t('Why this verb form here (e.g., preterite vs imperfect, or subjunctive vs indicative), and what meaning does it add?') },
-      { label: t('Who does what?'), question: t('State plainly who does what to whom here, and what any pronoun (lo, la, le, se) or “a” refers to.') }
+      { label: t('Who does what?'), question: t('State plainly who does what to whom here, and what any pronoun (lo, la, le, se) or “a” refers to.') },
+      { label: t('Tone & nuance'), question: t('What does this say about tone, politeness, register or what is implied here?') }
     ]
   };
   return byLanguage[languageKey(language)] || byLanguage.en;
@@ -198,25 +203,43 @@ export function createReaderSelection({
     void runSelectionAction($('selection-define'), () => defineSelection(state.readerSelection));
   });
   let explainDraft = null;
+  let explainSubmitting = false;
+  function setExplainControlsDisabled(disabled) {
+    $('explain-submit').disabled = disabled;
+    const chips = $('explain-chips');
+    for (const chip of chips.children || []) chip.disabled = disabled;
+  }
+  function submitExplain(trigger, question) {
+    const passage = explainDraft;
+    if (!passage || explainSubmitting) return;
+    explainSubmitting = true;
+    setExplainControlsDisabled(true);
+    const done = () => {
+      explainSubmitting = false;
+      setExplainControlsDisabled(false);
+    };
+    void runSelectionAction(trigger, finish => explainSelection('explain', 'initial', question, passage, () => {
+      explainDraft = null;
+      $('explain-dialog').close();
+      $('selection-toolbar').hidden = true;
+      finish();
+      done();
+    })).finally(done);
+  }
   function syncExplainSubmit() {
     $('explain-submit').textContent = $('explain-question').value.trim() ? t('Ask & Explain') : t('Explain');
   }
   function renderExplainChips(language) {
     const container = $('explain-chips');
-    container.textContent = '';
-    for (const chip of explainChipsFor(language)) {
+    const nodes = explainChipsFor(language).map(chip => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'explain-chip';
       button.textContent = chip.label;
-      button.addEventListener('click', () => {
-        const input = $('explain-question');
-        input.value = chip.question;
-        syncExplainSubmit();
-        input.focus();
-      });
-      container.append(button);
-    }
+      button.addEventListener('click', () => submitExplain(button, chip.question));
+      return button;
+    });
+    container.replaceChildren(...nodes);
   }
   function openExplainDialog(passage) {
     if (!passage) return;
@@ -266,18 +289,7 @@ export function createReaderSelection({
   $('explain-dialog').addEventListener('close', () => { explainDraft = null; });
   $('explain-form').addEventListener('submit', event => {
     event.preventDefault();
-    const passage = explainDraft;
-    if (!passage) return;
-    const question = $('explain-question').value.trim();
-    const submit = $('explain-submit');
-    if (submit.disabled || submit.getAttribute('aria-busy') === 'true') return;
-    submit.disabled = true;
-    void runSelectionAction(submit, finish => explainSelection('explain', 'initial', question, passage, () => {
-      explainDraft = null;
-      $('explain-dialog').close();
-      $('selection-toolbar').hidden = true;
-      finish();
-    })).finally(() => { submit.disabled = false; });
+    submitExplain($('explain-submit'), $('explain-question').value.trim());
   });
   $('selection-explain').addEventListener('click', () => {
     if (state.readerSelection?.kind === 'title' || !state.readerSelection) return;

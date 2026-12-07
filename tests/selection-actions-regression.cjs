@@ -137,8 +137,13 @@ function deferred() {
 
   // Tapping Explain opens the bottom sheet without starting a request and clears native selection handles.
   let explainCalls = 0;
+  let lastExplainQuestion = null;
   const baseExplainHandler = explainHandler;
-  explainHandler = (...args) => { explainCalls++; return baseExplainHandler(...args); };
+  explainHandler = (kind, action, followUp, sel, onTaskStarted) => {
+    explainCalls++;
+    lastExplainQuestion = followUp;
+    return baseExplainHandler(kind, action, followUp, sel, onTaskStarted);
+  };
   selectionCleared = false;
   buttons['selection-explain'].dispatch('click');
   await flush();
@@ -153,26 +158,53 @@ function deferred() {
   assert.equal(dom.$('explain-quote').children.some(child => child.className === 'help-highlight' && child.textContent === 'Hallo'), true, 'Explain sheet highlights the selected passage inside its context');
   assert.equal(dom.$('explain-submit').textContent, 'Explain', 'Empty question keeps Explain button label');
   assert.equal(explainCalls, 0, 'Opening the Explain sheet makes no AI request');
-  assert(dom.$('explain-chips').children.length >= 3, 'Explain sheet renders suggested question chips');
+  assert.equal(dom.$('explain-chips').children.length, 4, 'Explain sheet renders a 2x2 grid of 4 suggested question buttons');
 
-  // Tapping a chip pre-fills the question and updates the submit label; cancelling closes with no request.
-  dom.$('explain-chips').children[0].dispatch('click');
-  assert(dom.$('explain-question').value.trim().length > 0, 'Tapping a chip fills the question box');
+  // Typing updates the submit label; cancelling closes with no request.
+  dom.$('explain-question').value = 'Custom question';
+  dom.$('explain-question').dispatch('input');
   assert.equal(dom.$('explain-submit').textContent, 'Ask & Explain', 'Non-empty question updates submit label');
   dom.$('explain-cancel').dispatch('click');
   dom.$('explain-dialog').dispatch('close');
   assert.equal(dom.$('explain-dialog').open, false, 'Cancel closes the Explain sheet');
   assert.equal(explainCalls, 0, 'Cancelling the Explain sheet makes no AI request');
 
-  // Re-opening resets the field and submitting with a blank question hands off to Explain.
+  // Tapping a quick-prompt button triggers the explanation immediately without copying into the textarea.
   state.readerSelection = { kind: 'body', text: 'Hallo', language: 'de', languageTag: 'de-DE', storyId: 's', chapterId: 'c', versionId: 'v', start: 0, end: 5 };
   buttons['selection-toolbar'].hidden = false;
   buttons['selection-explain'].dispatch('click');
   await flush();
   assert.equal(dom.$('explain-question').value, '', 'Re-opening clears previous question draft');
+  const firstChip = dom.$('explain-chips').children[0];
+  explainHandler = (_kind, _action, followUp, _sel, onTaskStarted) => {
+    explainCalls++;
+    lastExplainQuestion = followUp;
+    assert.equal(firstChip.getAttribute('aria-busy'), 'true', 'Tapped chip stays busy until handoff');
+    assert.equal(dom.$('explain-question').value, '', 'Tapped chip sends its prompt internally without copying into the textarea');
+    onTaskStarted();
+    return pending.generation.promise;
+  };
+  firstChip.dispatch('click');
+  await flush();
+  assert.equal(explainCalls, 1, 'Tapping a chip immediately starts the explanation');
+  assert.equal(lastExplainQuestion, explainChipsFor('de')[0].question, 'Chip sends its language-specific prompt');
+  assert.equal(firstChip.getAttribute('aria-busy'), 'false', 'Chip clears busy at AI task handoff');
+  assert.equal(dom.$('explain-dialog').open, false, 'Explain sheet closes at AI task handoff');
+
+  // Submitting with a blank question hands off to Explain with empty followUp.
+  explainHandler = (kind, action, followUp, sel, onTaskStarted) => {
+    explainCalls++;
+    lastExplainQuestion = followUp;
+    return baseExplainHandler(kind, action, followUp, sel, onTaskStarted);
+  };
+  state.readerSelection = { kind: 'body', text: 'Hallo', language: 'de', languageTag: 'de-DE', storyId: 's', chapterId: 'c', versionId: 'v', start: 0, end: 5 };
+  buttons['selection-toolbar'].hidden = false;
+  buttons['selection-explain'].dispatch('click');
+  await flush();
   dom.$('explain-form').dispatch('submit');
   await flush();
-  assert.equal(explainCalls, 1, 'Submitting the Explain sheet starts the explanation');
+  assert.equal(explainCalls, 2, 'Submitting the Explain sheet starts the explanation');
+  assert.equal(lastExplainQuestion, '', 'Blank submission sends empty followUp');
   assert.equal(dom.$('explain-submit').getAttribute('aria-busy'), 'false', 'Explain submit clears at AI task handoff');
   assert(!dom.$('explain-submit').classList.contains('selection-action-active'), 'Explain submit is no longer highlighted during generation');
   assert.equal(dom.$('explain-dialog').open, false, 'Explain sheet closes at AI task handoff');
@@ -331,8 +363,8 @@ function deferred() {
   for (const lang of chipLanguages) {
     const chips = explainChipsFor(lang);
     const expectedLabels = lang === 'en'
-      ? ['Phrase meaning', 'How it connects', 'Who does what?']
-      : ['Phrase meaning', 'Why this form?', 'Who does what?'];
+      ? ['Phrase meaning', 'How it connects', 'Who does what?', 'Tone & nuance']
+      : ['Phrase meaning', 'Why this form?', 'Who does what?', 'Tone & nuance'];
     assert.deepEqual(chips.map(c => c.label), expectedLabels, `${lang} uses expected chip labels`);
     middleQuestions.add(chips[1].question);
   }
