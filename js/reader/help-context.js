@@ -58,10 +58,13 @@ export function renderHighlightedText(container, canonical, segments, highlightS
       const rt = document.createElement('rt'); rt.textContent = part.reading; target.append(rt); container.append(target);
     }
   }
-  container.addEventListener('copy', event => {
-    const selection = getCanonicalSelection(container); if (!selection) return;
-    event.clipboardData?.setData('text/plain', selection.text); event.preventDefault();
-  });
+  if (!container._canonicalCopyWired) {
+    container._canonicalCopyWired = true;
+    container.addEventListener('copy', event => {
+      const selection = getCanonicalSelection(container); if (!selection) return;
+      event.clipboardData?.setData('text/plain', selection.text); event.preventDefault();
+    });
+  }
 }
 
 // Render a deliberately small formatting subset without interpreting HTML.

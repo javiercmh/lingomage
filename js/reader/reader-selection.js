@@ -4,6 +4,7 @@
 // that module) moved up beside the toolbar; app.js calls createReaderSelection where the section used to be.
 import { localize, t } from '../core/i18n.js';
 import { getCanonicalSelection } from './reader-text.js';
+import { helpContext, renderHighlightedText, validTextRange } from './help-context.js';
 import { speakSelection } from './reader-speech.js';
 import { languageKey, resolveLocale } from '../core/locales.js';
 import { speech, translation } from '../bridge.js';
@@ -225,8 +226,21 @@ export function createReaderSelection({
     state.readerSelection = null;
     $('selection-toolbar').hidden = true;
     const quote = $('explain-quote');
-    quote.textContent = passage.text;
     quote.lang = passage.languageTag || 'en';
+    const story = readerStory?.();
+    const chapter = story ? activeChapter?.(story) : null;
+    const version = chapter ? activeVersion?.(chapter) : null;
+    const canonical = version?.story || '';
+    if (canonical && validTextRange(canonical, passage.start, passage.end) && canonical.slice(passage.start, passage.end) === passage.text) {
+      const ctx = helpContext(canonical, passage.start, passage.end);
+      let excerptStart = passage.start - ctx.selectionStart;
+      let excerptEnd = excerptStart + ctx.sentence.length;
+      while (excerptStart < passage.start && /\s/.test(canonical[excerptStart])) excerptStart++;
+      while (excerptEnd > passage.end && /\s/.test(canonical[excerptEnd - 1])) excerptEnd--;
+      renderHighlightedText(quote, canonical, version.storySegments, passage.start, passage.end, excerptStart, excerptEnd, { hideFurigana: !state.furigana });
+    } else {
+      quote.textContent = passage.text;
+    }
     const input = $('explain-question');
     input.value = '';
     const submit = $('explain-submit');

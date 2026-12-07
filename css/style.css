@@ -842,7 +842,7 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 
 /* Explain bottom sheet: reuses .share-sheet geometry with quoted selection, optional question and quick-prompt chips. */
 .explain-sheet .dialog-panel { gap: 14px; }
-.explain-sheet-quote { margin: 0; max-height: 120px; overflow: auto; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.explain-sheet-quote { margin: 0; max-height: 140px; overflow: auto; overflow-wrap: anywhere; }
 .explain-question-group { display: flex; flex-direction: column; gap: 10px; }
 .explain-question-group .field-label { margin: 0; }
 .explain-question { height: auto; min-height: 76px; margin: 0; padding: 10px 12px; line-height: 1.45; resize: vertical; }

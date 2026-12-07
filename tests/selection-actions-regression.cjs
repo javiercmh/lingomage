@@ -146,7 +146,11 @@ function deferred() {
   assert.equal(state.readerSelection, null, 'Explain clears readerSelection once captured in the sheet draft');
   assert.equal(buttons['selection-toolbar'].hidden, true, 'Explain closes the selection toolbar when opening the sheet');
   assert.equal(dom.$('explain-dialog').open, true, 'Explain opens the bottom sheet');
-  assert.equal(dom.$('explain-quote').textContent, 'Hallo', 'Explain sheet quotes the selected passage');
+  const quoteText = node => node.children.length
+    ? node.children.map(child => child.textContent ?? child.nodeValue ?? '').join('')
+    : node.textContent;
+  assert.equal(quoteText(dom.$('explain-quote')), 'Hallo', 'Explain sheet quotes the selected passage');
+  assert.equal(dom.$('explain-quote').children.some(child => child.className === 'help-highlight' && child.textContent === 'Hallo'), true, 'Explain sheet highlights the selected passage inside its context');
   assert.equal(dom.$('explain-submit').textContent, 'Explain', 'Empty question keeps Explain button label');
   assert.equal(explainCalls, 0, 'Opening the Explain sheet makes no AI request');
   assert(dom.$('explain-chips').children.length >= 3, 'Explain sheet renders suggested question chips');
@@ -295,6 +299,30 @@ function deferred() {
     await flush();
     assert.equal(reqStory.chapters[0].help.length, 1);
     assert.equal(reqStory.chapters[0].help[0].followUp, 'Why is this capitalized?');
+  }
+
+  // Explain sheet renders a single selected word inside its surrounding sentence with only that word highlighted.
+  {
+    const ctxDom = stubDom();
+    const ctxState = {
+      furigana: true,
+      readerSelection: { kind: 'body', text: 'ihn', language: 'de', languageTag: 'de-DE', storyId: 's', chapterId: 'c', versionId: 'v', start: 10, end: 13 }
+    };
+    createReaderSelection(deps({
+      $: ctxDom.$, state: ctxState, SPEECH_LANGUAGES: { de: 'de-DE' },
+      readerStory: () => ({ id: 's', language: 'de' }),
+      activeChapter: () => ({ id: 'c' }),
+      activeVersion: () => ({ id: 'v', story: 'Ben sieht ihn am Fenster. Dann geht er.' }),
+      sentenceContext: () => 'Ben sieht ihn am Fenster.',
+      profileSnapshot: () => ({})
+    }));
+    ctxDom.$('selection-explain').dispatch('click');
+    await flush();
+    const parts = ctxDom.$('explain-quote').children;
+    assert.equal(parts.map(part => part.textContent ?? part.nodeValue ?? '').join(''), 'Ben sieht ihn am Fenster.');
+    const marks = parts.filter(part => part.className === 'help-highlight');
+    assert.equal(marks.length, 1);
+    assert.equal(marks[0].textContent, 'ihn');
   }
 
   // Per-language Explain chips match the evidence-aligned labels and distinct language-specific questions.
