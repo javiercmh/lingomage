@@ -5,10 +5,11 @@
 Supports **English, German, Japanese, Russian and Spanish**. LingoMage runs inside [App²](https://github.com/javiercmh/appapp) on Android.
 
 <p align="center">
-  <img src="docs/images/create-mia-story.jpg" width="40%" alt="Creating a Japanese story about Mia buying bread and meeting a friend, at level N5">
-  <img src="docs/images/reader-context-examples.jpg" width="40%" alt="Reading Chapter 3 with furigana, a vocabulary note and an explanation with examples">
+  <img src="docs/images/create-mia-story.jpg" width="31%" alt="Creating a Japanese story about Mia buying bread and meeting a friend, at level N5">
+  <img src="docs/images/explain-selection.jpg" width="31%" alt="Explaining the selected Japanese form 青く highlighted in its sentence with furigana, one-tap prompt buttons and an optional question box">
+  <img src="docs/images/reader-context-examples.jpg" width="31%" alt="Reading Chapter 3 with furigana, a vocabulary note and an explanation with examples">
 </p>
-<p align="center"><sub><b>Create a story</b> · <b>Read with help</b></sub></p>
+<p align="center"><sub><b>Create a story</b> · <b>Ask about any passage</b> · <b>Read with help</b></sub></p>
 
 ## Get started
 
@@ -21,12 +22,12 @@ Supports **English, German, Japanese, Russian and Spanish**. LingoMage runs insi
 
 | | |
 | :--- | :--- |
-| ✍️ **Make it personal** | Choose the story idea, practice topics, reading level and length. |
-| 📖 **Read comfortably** | Change text size, show Japanese furigana and open word notes. |
-| 💡 **Get explanations** | Select any passage and tap **Explain** for its meaning and usage. |
-| ➕ **Continue the story** | Add chapters or rewrite one while keeping the original. |
+| ✍️ **Make it personal** | Choose the story idea, practice topics, regional variety, reading level and length. |
+| 📖 **Read and listen** | Change text size, toggle Japanese furigana, listen to chapters with follow-along audio, and tap **Define** for on-demand word notes. |
+| 💡 **Get explanations** | Select any passage and tap **Explain** for one-tap focused prompts, custom questions, follow-ups and examples. |
+| ➕ **Continue and branch** | Add chapters, start parallel storylines or rewrite a chapter while keeping the original. |
 | 🔁 **Review your lookups** | See the words you look up most, with every meaning and sentence. |
-| 📴 **Read offline** | Stories and explanations are saved on your phone. |
+| 📴 **Read offline and share** | Stories and explanations are saved on your phone and can be shared or backed up. |
 
 Reading levels are targets you choose, not official assessments.
 
@@ -52,6 +53,6 @@ node scripts/reading-analysis/analyze.mjs --data .dev-data/data --unit chapter -
 
 `--unit` is `paragraph`, `chapter` or `language`. Word frequency comes from `data/word-frequency/` (`wordfreq` data, CC BY-SA 4.0; regenerate with `scripts/word-frequency/build.py`). See [reading time and difficulty](docs/research/reading-time-difficulty.md#analysis-script).
 
-Code lives in `js/`: `app.js` starts and wires the app, `bridge.js` talks to App², and the modules are grouped in `analysis/`, `core/`, `generation/`, `reader/`, `screens/` and `tracking/` ([architecture overview](docs/architecture/overview.md#modules)).
+Code lives in `js/`: `app.js` starts and wires the app, `bridge.js` talks to App², and the modules are grouped in `analysis/`, `core/`, `generation/`, `i18n/`, `reader/`, `screens/` and `tracking/` ([architecture overview](docs/architecture/overview.md#modules)).
 
 Contributors and coding agents start with [AGENTS.md](AGENTS.md). See also the [pedagogical decisions](docs/pedagogy/README.md).
