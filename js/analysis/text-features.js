@@ -19,15 +19,16 @@ const letters = word => (word.match(/[\p{L}\p{N}]/gu) || []).length;
 
 // Syllables per word. Russian: one per vowel letter (exact). Spanish: vowel nuclei with diphthongs (a weak
 // unaccented i/u next to another vowel joins it; two strong vowels split), silent u in que/qui/gue/gui, and
-// final y after a vowel. German: runs of vowel letters (diphthongs and long vowels count once; hiatus such
-// as "Theater" is undercounted).
-const SYLLABLES = new Set(['de', 'es', 'ru']);
+// final y after a vowel. English: vowel runs with a trailing silent e dropped (except consonant + le).
+// German: runs of vowel letters (diphthongs and long vowels count once; hiatus such as "Theater" is undercounted).
+const SYLLABLES = new Set(['de', 'en', 'es', 'ru']);
 const RU_VOWELS = /[аеёиоуыэюя]/giu;
 const ES_STRONG = new Set([...'aeoáéóíú']), ES_VOWEL = new Set([...'aeiouáéíóúü']);
 export function syllables(word, language) {
   const w = word.toLocaleLowerCase(language);
-  if (String(language || '').split('-')[0].toLowerCase() === 'ru') return (w.match(RU_VOWELS) || []).length;
-  if (language === 'es') {
+  const base = String(language || '').split('-')[0].toLowerCase();
+  if (base === 'ru') return (w.match(RU_VOWELS) || []).length;
+  if (base === 'es') {
     let count = 0, previous = '';
     for (let i = 0; i < w.length; i++) {
       const c = w[i];
@@ -38,6 +39,12 @@ export function syllables(word, language) {
       previous = c;
     }
     return Math.max(count, /\p{L}/u.test(w) ? 1 : 0);
+  }
+  if (base === 'en') {
+    const clean = w.replace(/[^a-z]/g, '');
+    if (!clean) return 0;
+    const trimmed = clean.length > 2 && clean.endsWith('e') && !/[bcdfghjklmnpqrstvwxz]le$/.test(clean) ? clean.slice(0, -1) : clean;
+    return Math.max((trimmed.match(/[aeiouy]+/g) || []).length, 1);
   }
   const runs = w.match(/[aeiouäöüy]+/g) || [];
   return Math.max(runs.length, /\p{L}/u.test(w) ? 1 : 0);

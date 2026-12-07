@@ -2,13 +2,15 @@
 // overall difficulty averages it with words per sentence. Each part is measured against the saved benchmark
 // stories of the same language, so 0 is an average benchmark story, +1 one standard deviation harder. Compare
 // within a language only. Equal weights are an assumption, not fitted to readers.
-// The norms are frozen so scores stay comparable: 20 stories per language, all levels, from benchmark run
-// 2026-12-06.2 (docs/evaluation/generation-tests/story-benchmark). Values are [mean, standard deviation].
+// The norms are frozen so scores stay comparable: de/es/ja/ru use 20 stories per language (A1–C1 / N5–N1) from
+// benchmark run 2026-12-06.2; en uses 10 stories (A1–C1, gpt-6.2-sol low) from run 2026-12-07.2
+// (docs/evaluation/generation-tests/story-benchmark). Values are [mean, standard deviation].
 export const DIFFICULTY_NORMS = {
   de: {windowContentZipf: [4.829, 0.150], wordsPerSentence: [7.464, 1.508]},
+  en: {windowContentZipf: [4.781, 0.078], wordsPerSentence: [7.853, 1.373]},
   es: {windowContentZipf: [4.741, 0.160], wordsPerSentence: [9.207, 1.949]},
   ja: {windowContentZipf: [4.783, 0.123], wordsPerSentence: [12.286, 2.152]},
-  ru: {windowContentZipf: [4.467, 0.144], wordsPerSentence: [7.985, 1.815]}
+  ru: {windowContentZipf: [4.459, 0.147], wordsPerSentence: [7.985, 1.815]}
 };
 
 const round = value => Math.round(value * 1000) / 1000;

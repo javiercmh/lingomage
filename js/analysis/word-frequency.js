@@ -32,7 +32,17 @@ export function parseFrequencyList(text, language) {
     }
   });
   if (!zipf.size) throw new Error(`Empty word-frequency list for ${language}`);
-  return {language, size: zipf.size, longest, lookup: word => zipf.get(normalizeWord(word, language)) ?? null, zipf};
+  // Russian web/subtitle corpora in wordfreq usually write е instead of ё; fall back to the ё→е form
+  // (taking the higher Zipf) so proper ё spelling is not penalized or dropped below the list floor.
+  const isRu = String(language || '').split('-')[0].toLowerCase() === 'ru';
+  const lookup = word => {
+    const key = normalizeWord(word, language);
+    const exact = zipf.get(key) ?? null;
+    if (!isRu || !key.includes('ё')) return exact;
+    const folded = zipf.get(key.replace(/ё/g, 'е')) ?? null;
+    return exact === null ? folded : folded === null ? exact : Math.max(exact, folded);
+  };
+  return {language, size: zipf.size, longest, lookup, zipf};
 }
 
 const scriptOf = c => /\p{Script=Han}/u.test(c) ? 'han' : /\p{Script=Hiragana}/u.test(c) ? 'hiragana'

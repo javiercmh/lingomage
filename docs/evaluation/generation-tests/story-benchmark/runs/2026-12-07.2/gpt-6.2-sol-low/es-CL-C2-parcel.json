@@ -1,0 +1,52 @@
+{
+  "id": "es-CL-C2-parcel",
+  "language": "es-CL",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.2",
+  "storyPromptHash": "a991716c7c81c32c",
+  "createdAt": "2026-12-07T08:33:10.798Z",
+  "seconds": 53,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "encomienda",
+        "meaning": "parcel sent for delivery"
+      },
+      {
+        "word": "destinatario",
+        "meaning": "intended recipient"
+      },
+      {
+        "word": "a nombre de",
+        "meaning": "under someone’s name"
+      },
+      {
+        "word": "dar por hecho",
+        "meaning": "to take for granted"
+      },
+      {
+        "word": "cotejar",
+        "meaning": "to cross-check"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Pluperfect for prior assumptions",
+        "explanation": "Use the pluperfect to distinguish what each person had assumed from what they discover at the counter."
+      },
+      {
+        "focus": "Contrastive clarification: no…, sino…",
+        "explanation": "Use this contrast to correct which parcel belongs to whom without making either speaker sound overly formal."
+      }
+    ],
+    "guidance": "Keep the exchange at the counter and use natural Chilean Spanish without piling on regionalisms. Anchor each parcel with a visible detail, and clarify destinatario by having the shopkeeper point to the name under «Para» on the label."
+  },
+  "draft": {
+    "title": "El nombre de abajo",
+    "story": "La señora Eliana puso las dos encomiendas sobre el mesón, apartando con el codo el plato donde dejaba el vuelto. Una venía en una caja de zapatos, con una esquina hundida; la otra, envuelta en papel kraft, llevaba un cordel azul tan tenso que ya había empezado a cortar el papel.\n\n—Esa —dijo Paula, y estiró la mano hacia la del cordel.\n\nEliana la atrajo hacia sí.\n\n—Esta es la mía. La tuya es la de la esquina machucada.\n\nPaula dejó el carnet sobre el mesón. Su hermana le había mandado una foto de la encomienda antes de despacharla. Se veía el cordel, el nudo doble y hasta una mancha de aceite en el papel. No le había dicho qué iba adentro. «Para que no te pongas a hacer preguntas», había escrito, con lo que naturalmente había conseguido que Paula se pasara la mañana haciéndoselas.\n\n—Mire, si tengo la foto.\n\nEliana se inclinó sobre el teléfono sin tocarlo. Después levantó la encomienda y examinó la base, donde el cordel describía la misma curva torcida que en la pantalla.\n\n—Es esta, sí. Pero dice Eliana Soto. Yo había dado por hecho que me la mandaba mi hijo. Siempre se le olvida avisar.\n\n—¿Y la otra por qué sería mía?\n\nEliana señaló con la uña un apellido en la etiqueta de la caja de zapatos.\n\n—Arancibia.\n\n—Mi hermana es Arancibia también. Y ella no usa cajas de zapatos ni para guardar zapatos.\n\nLo dijo con tanta seguridad que Eliana volvió a mirar la etiqueta. Estaba pegada de lado: para leerla había que girar la caja o torcer el cuello. Giró la caja. El nombre que había leído, Paula Arancibia, figuraba debajo de «De». Más abajo, al lado de «Para», decía Eliana Soto.\n\n—No eres la destinataria —dijo, apoyando el índice en su propio nombre—, sino la remitente. ¿Tú me mandaste una caja?\n\nPaula negó con la cabeza. Mientras Eliana buscaba la planilla para cotejar los números de envío, ella alisó la etiqueta de la encomienda del cordel. Uno de los dobleces del papel tapaba la última línea. Lo levantó apenas. Allí, bajo «Para», estaba su nombre; el de Eliana aparecía arriba, en el espacio del remitente.\n\nLas dos se quedaron mirando las etiquetas. Cada una tenía delante una encomienda que, según el papel, le había enviado la otra.\n\n—La dirección de la tienda se la di yo a mi hermana —dijo Paula—. Su nombre, no.\n\n—El mío está en el letrero de afuera —dijo Eliana. Pasó el dedo por la fila de la planilla que acababa de encontrar—. Mira. Las dejaron juntas.\n\nEmpujó hacia Paula la encomienda del cordel azul. Paula la recibió con las dos manos: pesaba tan poco que, de no haberla visto sobre el mesón, habría jurado que le estaban pasando solo el envoltorio. Dio un tirón al nudo y se detuvo al oír que Eliana levantaba la tapa de la caja de zapatos.\n\n—Espérate un poquito —dijo Eliana—. Si de veras no me la mandaste tú, prefiero abrirla contigo aquí."
+  },
+  "title": "El nombre de abajo",
+  "story": "La señora Eliana puso las dos encomiendas sobre el mesón y corrió con el codo el platito del vuelto. Una venía en una caja de zapatos con una esquina hundida; la otra, envuelta en papel kraft, llevaba un cordel azul tan tirante que ya se había empezado a comer el papel.\n\n—Esa —dijo Paula, alargando la mano hacia la del cordel.\n\nEliana la arrimó a su lado del mesón.\n\n—Esta es la mía. La tuya es la de la esquina machucada.\n\nPaula dejó el carnet sobre el mesón. Su hermana le había mandado una foto de la encomienda antes de despacharla: se distinguían el cordel, el nudo doble y hasta una mancha de aceite en el papel. De lo que iba adentro no le había soltado prenda. «Para que no te pongas a hacer preguntas», había escrito, con lo que, naturalmente, había conseguido que Paula se pasara la mañana dándole vueltas al asunto.\n\n—Mire, si acá tengo la foto.\n\nEliana se inclinó sobre el teléfono sin ponerle un dedo encima. Luego dio vuelta la encomienda: por debajo, el cordel hacía el mismo recodo que en la pantalla.\n\n—Sí, es esta. Pero está a nombre de Eliana Soto. Yo había dado por hecho que me la mandaba mi hijo. Nunca se acuerda de avisarme.\n\n—¿Y de dónde sacó que la otra era mía?\n\nEliana le marcó con la uña un apellido en la etiqueta de la caja de zapatos.\n\n—Arancibia.\n\n—Mi hermana también es Arancibia. Y no usa cajas de zapatos ni para guardar zapatos.\n\nLo dijo con tal aplomo que Eliana volvió a la etiqueta. Estaba pegada de lado: o giraba la caja o se torcía el cuello. Giró la caja. Paula Arancibia, el nombre que había leído, figuraba debajo de «De». Más abajo, junto a «Para», decía Eliana Soto.\n\n—Ah, no está a tu nombre, sino al mío. La destinataria soy yo —dijo Eliana, plantando el índice sobre su nombre, debajo de «Para»—. ¿Tú me mandaste una caja?\n\nPaula negó con la cabeza. Mientras Eliana buscaba la planilla para cotejar los números de envío, ella alisó la etiqueta de la encomienda del cordel. Un pliegue del papel escondía la última línea. Lo levantó apenas: ahí, bajo «Para», estaba su nombre; el de Eliana figuraba arriba, en la casilla del remitente.\n\nLas dos se quedaron con la vista clavada en las etiquetas. Según el papel, cada una tenía delante una encomienda que le había mandado la otra.\n\n—La dirección del negocio se la di yo a mi hermana —dijo Paula—. Su nombre, no.\n\n—El mío está en el letrero de afuera —dijo Eliana. Recorrió con el dedo la fila de la planilla que acababa de encontrar—. Mira. Las dejaron juntas.\n\nDeslizó hacia Paula la encomienda del cordel azul. Paula la recibió con las dos manos: apenas pesaba y, de no haberla visto sobre el mesón, habría jurado que le estaban pasando puro envoltorio. Le pegó un tirón al nudo, pero se quedó quieta al oír el roce de la tapa de la caja de zapatos: Eliana la estaba levantando.\n\n—Espérate un poquito —dijo Eliana—. Si de veras no me la mandaste tú, prefiero abrirla contigo aquí."
+}

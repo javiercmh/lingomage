@@ -22,8 +22,8 @@ Stories can be shared from the reader or Library: canonical chapter or selected-
 
 ## Confirmed requirements
 
-- Target languages German, Japanese, Russian and Spanish. Interface and explanations in English, German, Spanish, Japanese or Russian, chosen separately ([display languages](../architecture/display-languages.md)).
-- Language-specific presentation rather than one template ([languages](../languages/README.md)): Japanese furigana above kanji by default and no romaji; Russian Cyrillic without transliteration; per-language regional locales (`de-DE`, `es-CL`, `ja-JP`, `ru-RU` defaults) with matching text-to-speech voices when installed. No full-story translation.
+- Target languages English, German, Japanese, Russian and Spanish. Interface and explanations in English, German, Spanish, Japanese or Russian, chosen separately ([display languages](../architecture/display-languages.md)).
+- Language-specific presentation rather than one template ([languages](../languages/README.md)): Japanese furigana above kanji by default and no romaji; Russian Cyrillic without transliteration; per-language regional locales (`de-DE`, `en-US`, `es-CL`, `ja-JP`, `ru-RU` defaults) with matching text-to-speech voices when installed. No full-story translation.
 - AI only through App²'s managed connection; providers and accounts belong to the App² library.
 - Everything is saved locally on the device in inspectable JSON.
 - No learning languages are enabled at first. Create then shows a dismissible prompt (Open Profile) and still allows generation, but always requires an explicit level. Dismissal persists as `languageSetupDismissed`.
@@ -45,7 +45,7 @@ Stories can be shared from the reader or Library: canonical chapter or selected-
 - Split vocabulary notes (Settings → Advanced, on by default): long chapters get notes in paragraph parts of about 1,000 UTF-16 units (400 for Japanese), at most 8, plus a short lead part for the opening paragraph of a new chapter, each with the whole chapter as context. Off gives one notes request. Allow concurrent requests (Settings → Advanced, on by default) runs up to six parts at once; off runs them one at a time. Rate limits stop with saved parts and explicit Resume; they are never retried automatically.
 - Light model (Settings → AI models, a collapsed row, default Same as story model): a second model and effort, with **Use it for** checkboxes choosing its tasks: vocabulary notes (including Define), Japanese readings, story context summaries and condensing (on by default), explanations and follow-ups, and examples (off by default). Language plans and story prose always use the story model. A light model the provider no longer offers falls back to the story model; changing provider clears it.
 - Background story context (Settings → Story memory, on by default): each new chapter's story memory is summarized while the learner reads, so Continue usually starts with planning. Costs one AI request per new chapter, also when never continued.
-- New stories save their chosen locale in `story.language` (`es-CL` default for Spanish, `de-DE` for German, `ja-JP` for Japanese, `ru-RU` for Russian) so continuing, rewriting, help and speech keep that variety; existing stories with bare codes keep working.
+- New stories save their chosen locale in `story.language` (`es-CL` default for Spanish, `de-DE` for German, `en-US` for English, `ja-JP` for Japanese, `ru-RU` for Russian) so continuing, rewriting, help and speech keep that variety; existing stories with bare codes keep working.
 
 Never claim certified CEFR/JLPT/TORFL alignment, map one framework to another, or claim proven learning effectiveness. Model-suggested vocabulary and difficulty are estimates.
 

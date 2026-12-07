@@ -2,7 +2,7 @@
 
 **Learn a language by reading stories made for you.** Pick what the story is about and the words you want to practise. LingoMage writes it at your reading level, with help in English, German, Spanish, Japanese or Russian whenever you need it.
 
-Supports **German, Japanese, Russian and Spanish**. LingoMage runs inside [App²](https://github.com/javiercmh/appapp) on Android.
+Supports **English, German, Japanese, Russian and Spanish**. LingoMage runs inside [App²](https://github.com/javiercmh/appapp) on Android.
 
 <p align="center">
   <img src="docs/images/create-mia-story.jpg" width="40%" alt="Creating a Japanese story about Mia buying bread and meeting a friend, at level N5">

@@ -39,10 +39,10 @@ import { createDefineNote } from './reader/define-note.js';
 // Every ai.start goes through aiSession; multi-request operations scope it with aiSession.run, and
 // cleanup-only paths (finish request, save response, acknowledge, discard) never open a session.
 const aiSession = createAiSession({ ai });
-const LANGUAGES = {de:'German',ja:'Japanese',ru:'Russian','es-CL':'Spanish'};
+const LANGUAGES = {de:'German',en:'English',ja:'Japanese',ru:'Russian','es-CL':'Spanish'};
 // English names go into prompts; labels are what the learner sees.
 const LANGUAGE_LABELS = Object.fromEntries(Object.entries(LANGUAGES).map(([code, name]) => [code, t(name)]));
-const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-CL' };
+const SPEECH_LANGUAGES = { de: 'de-DE', en: 'en-US', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-CL' };
 const PROFILE_DEFINITIONS = readJson('data/learning-profiles.json', {});
 const STORY_GUIDES = PROFILE_DEFINITIONS.generationGuides;
 const JOURNEY_DESCRIPTIONS = PROFILE_DEFINITIONS.languages;

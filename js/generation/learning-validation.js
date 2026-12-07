@@ -158,7 +158,7 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
   // with no attested form is dropped instead of failing a chapter whose prose is already saved.
   const glossary=[], resolved=new Map();
   const resolve=form=>{ if(!resolved.has(form)) resolved.set(form,resolveGlossaryForms(canonical.story,form)); return resolved.get(form); };
-  const article=new Set(({de:'der die das den dem des ein eine einen einem einer eines',es:'el la los las un una unos unas'})[String(language).split('-')[0]]?.split(' ')||[]);
+  const article=new Set(({de:'der die das den dem des ein eine einen einem einer eines',en:'a an the',es:'el la los las un una unos unas'})[String(language).split('-')[0]]?.split(' ')||[]);
   const area = anchor ? { start: Math.max(0, anchor.start | 0), end: Math.min(canonical.story.length, Number.isInteger(anchor.end) ? anchor.end : canonical.story.length) } : null;
   // One occurrence, one note: a chapter range already explained by an earlier note (chapter order) is not given a
   // second explanation. Different occurrences of one spelling can still carry different notes (homographs).

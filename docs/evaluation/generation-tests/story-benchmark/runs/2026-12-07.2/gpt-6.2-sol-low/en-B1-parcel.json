@@ -1,0 +1,48 @@
+{
+  "id": "en-B1-parcel",
+  "language": "en",
+  "level": "B1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.2",
+  "storyPromptHash": "a991716c7c81c32c",
+  "createdAt": "2026-12-07T08:26:51.752Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "parcel",
+        "meaning": "a wrapped package ready to collect"
+      },
+      {
+        "word": "label",
+        "meaning": "a tag showing a name or address"
+      },
+      {
+        "word": "pick up",
+        "meaning": "collect from the shop"
+      },
+      {
+        "word": "belong to",
+        "meaning": "be someone's property"
+      },
+      {
+        "word": "mix-up",
+        "meaning": "a mistake in which two things get confused"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past simple and past continuous",
+        "explanation": "Use the past continuous for an action in progress and the past simple for the event that interrupts it."
+      },
+      {
+        "focus": "Reasons with because",
+        "explanation": "Use because to explain why the shopkeeper thought the parcel belonged to the customer."
+      }
+    ],
+    "guidance": "Show what ‘parcel’ and ‘label’ mean by having the shopkeeper turn over a wrapped box and read the name on its sticker. Give the two parcels distinct details, and repeat those details when ownership is cleared up."
+  },
+  "title": "The Name on the Parcel",
+  "story": "Mr Ellis was stacking tins behind the counter when Nora came into the shop.\n\n“I'm here to pick up a parcel,” she said. “It should be under Bell.”\n\n“Here you are.” Mr Ellis took a flat box wrapped in brown paper from the shelf. It had a green sticker in one corner.\n\nNora reached for it, then stopped. “I was expecting a mug,” she said. “That box doesn’t look deep enough.”\n\nMr Ellis turned the parcel over and read the name on the label, a white sticker on the bottom. “N. Bell,” he said. “I thought it belonged to you because your first name is Nora.”\n\n“It might belong to my brother, Ned Bell,” Nora said. “He’s staying with me this week. He said he’d ordered a book.”\n\nMr Ellis looked back at the shelf. Beside the cash register was a small white box with blue tape. “I put this one here because I thought it was mine,” he said. He turned it so Nora could see the label. It said ‘Ellis News’. That was the name of the shop.\n\n“Oh, I used the shop’s address when I ordered the mug,” Nora said. “I must have put the shop name where my own name should go.” She pulled out her phone and showed him the order. The number on the screen matched the number on the white box.\n\n“Well, that explains the mix-up,” Mr Ellis said. He handed her the white box with the blue tape and put the flat brown parcel with the green sticker back on the shelf for Ned.\n\nNora tucked the box under her arm. “If Ned comes in today, don’t tell him what I picked up, will you?”\n\nMr Ellis looked at the box, then at her. “A birthday present?”\n\n“Sort of,” said Nora. “It depends what’s in his parcel.”"
+}

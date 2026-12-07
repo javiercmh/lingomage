@@ -1,0 +1,52 @@
+{
+  "id": "en-C1",
+  "language": "en",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.2",
+  "storyPromptHash": "a991716c7c81c32c",
+  "createdAt": "2026-12-07T08:27:38.997Z",
+  "seconds": 47,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "destination",
+        "meaning": "the place a ticket lets you travel to"
+      },
+      {
+        "word": "departure board",
+        "meaning": "a screen showing upcoming trains and where they go"
+      },
+      {
+        "word": "mix-up",
+        "meaning": "a mistake that leaves the friends with tickets to different places"
+      },
+      {
+        "word": "double-check",
+        "meaning": "look again to make sure"
+      },
+      {
+        "word": "play it down",
+        "meaning": "make the mistake sound less serious than it feels"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for an earlier assumption",
+        "explanation": "Use a phrase like “I’d assumed” to contrast what a friend believed when booking with what the tickets show now."
+      },
+      {
+        "focus": "Ellipsis in dialogue",
+        "explanation": "A reply like “Mine doesn’t” can leave out “say York” when the previous line makes it clear."
+      }
+    ],
+    "guidance": "Make the mismatch visible by having each friend read out the town printed on their ticket. If you use ‘departure board’, show one friend looking up to match a town name to a train. Let a pause or a too-casual reply hint at who feels responsible."
+  },
+  "draft": {
+    "title": "Two Tickets North",
+    "story": "‘York,’ said Nina, reading the destination aloud as she smoothed her ticket against the lid of her suitcase.\n\n‘Nottingham,’ said Sam.\n\nNina waited for the rest of the joke. When it didn’t come, she leaned over. There it was, in the same uncompromising capitals as YORK on hers. Sam rubbed the corner of his ticket with his thumb, as though the print might come off.\n\n‘Which one of us is wrong?’ he asked.\n\n‘The wedding’s in York.’\n\n‘Right. That does narrow it down.’\n\nNina looked up at the departure board. The York train was due at platform six in twelve minutes. Nottingham was first on the board, already boarding at platform two. Until then, she’d assumed the two tickets Sam had slid across her kitchen table that morning were identical. She’d checked the date on hers, congratulated him on remembering to book at all, and gone back to buttering her toast.\n\n‘How did you even get Nottingham?’\n\n‘I was looking at trains for next Friday as well. Mum’s birthday.’ He folded the ticket in half. ‘Anyway, it’s a mix-up, not a diplomatic incident. I’ll buy another one.’\n\nHe said it casually enough that Nina might have let it go, had he not put his wallet back in his pocket without opening it.\n\n‘Let’s double-check what you bought first,’ she said.\n\nSam handed her his phone. There were two booking confirmations. The first was Nina’s ticket to York. The second was a ticket to Nottingham, departing today. In the search bar above both emails he’d typed ‘cheap trains’.\n\n‘What were you going to do if they were too expensive?’ she asked.\n\n‘For Nottingham?’\n\n‘For York.’\n\nPeople were beginning to gather beneath the board, leaving just enough room for a woman with a coffee to squeeze past them. Sam moved his bag out of her way before he answered.\n\n‘I was going to say I couldn’t get the day off.’\n\n‘You told me you’d got it weeks ago.’\n\n‘Yes. I hadn’t thought that part through.’\n\nNina gave him back the phone. The annoying thing was that she understood the impulse. She’d nearly offered to pay for his ticket in the kitchen that morning, but she’d been afraid he’d hear it as pity. Instead, she’d made that crack about him remembering to book.\n\n‘There’s a later train,’ she said. ‘We’d miss the photographs at the house, but not the ceremony. And we can see what that one costs before we decide anything.’\n\n‘You don’t have to miss the photographs.’\n\n‘I know. I was planning to stand at the back and complain about them to you.’\n\nSam looked up. The platform number beside York had started to flash. A family hurried past, the smallest child dragging a suitcase that kept tipping onto one wheel.\n\n‘We could ask at the counter,’ he said. ‘See if they can do anything with this one.’\n\nHe unfolded the Nottingham ticket and flattened it against his palm. There were three people in the queue. Nina wheeled her suitcase over to join them, and after a moment she heard Sam’s bag bump against the back of her heel.\n\n‘Sorry,’ he said.\n\nShe moved the suitcase to her other side so he could stand beside her."
+  },
+  "title": "Two Tickets North",
+  "story": "‘York,’ said Nina, reading the destination aloud as she smoothed her ticket against the lid of her suitcase.\n\n‘Nottingham,’ said Sam.\n\nNina gave him a second to come up with the punchline, then leaned over. There it was in capitals just as emphatic as the YORK on hers. Sam worried a corner of his ticket with his thumb, as though he might rub the name off.\n\n‘Which of us has got it wrong?’ he asked.\n\n‘The wedding’s in York.’\n\n‘Right. That does narrow it down.’\n\nNina looked up at the departure board and ran her eye down the list until she found York: platform six, twelve minutes. Nottingham was at the top, already boarding at platform two. She’d assumed the tickets Sam had slid across her kitchen table that morning were identical. She’d glanced at the date on hers, congratulated him on remembering to book at all and gone back to buttering her toast.\n\n‘How did you end up with Nottingham?’\n\n‘I was looking at trains for next Friday as well. Mum’s birthday.’ He folded the ticket in half. ‘Anyway, it’s a mix-up, not a diplomatic incident. I’ll buy another one.’\n\nHe’d have managed to play it down if he hadn’t slipped his wallet back into his pocket without opening it.\n\n‘Let’s double-check what you paid for first,’ she said.\n\nSam passed her his phone. Two booking confirmations: hers to York and his to Nottingham, both for today. In the search bar above them he’d typed ‘cheap trains’.\n\n‘What were you going to do if you couldn’t get a cheap one?’ she asked.\n\n‘To Nottingham?’\n\n‘To York.’\n\nA knot of people had formed beneath the board. A woman with a coffee edged through the gap, and Sam took his time shifting his bag out of her way before he answered.\n\n‘I was going to say I couldn’t get the day off.’\n\n‘You told me weeks ago you’d got it.’\n\n‘Yes. I hadn’t thought that part through.’\n\nNina handed back the phone. The annoying thing was she could see exactly why he’d do it. She’d come close to offering to pay for his ticket over breakfast, then stopped herself in case he took it for pity. She’d made that crack about him remembering to book instead.\n\n‘There’s a later train,’ she said. ‘We’d miss the photographs at the house, but we’d make the ceremony. We can at least see how much it is.’\n\n‘No reason for you to miss the photographs.’\n\n‘I know. I was planning to stand at the back and complain about them to you.’\n\nSam looked up. The platform number beside York had started flashing. A family hurried past, the smallest child dragging a suitcase that kept lurching onto one wheel.\n\n‘We could try the ticket counter,’ he said. ‘See if they can do anything with this one.’\n\nHe opened out the Nottingham ticket and pressed it flat against his palm. There were three people in the queue. Nina wheeled her suitcase over to join them; a moment later, Sam’s bag bumped the back of her heel.\n\n‘Sorry,’ he said.\n\nShe swung the suitcase round to her other side to make room for him."
+}

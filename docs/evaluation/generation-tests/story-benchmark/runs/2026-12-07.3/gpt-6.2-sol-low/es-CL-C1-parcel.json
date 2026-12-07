@@ -1,0 +1,52 @@
+{
+  "id": "es-CL-C1-parcel",
+  "language": "es-CL",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.3",
+  "storyPromptHash": "d3ad3dac6b130748",
+  "createdAt": "2026-12-07T08:59:17.081Z",
+  "seconds": 51,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "encomienda",
+        "meaning": "parcel sent for pickup"
+      },
+      {
+        "word": "a nombre de",
+        "meaning": "under someone’s name"
+      },
+      {
+        "word": "mostrador",
+        "meaning": "shop counter"
+      },
+      {
+        "word": "resguardo",
+        "meaning": "receipt kept as proof"
+      },
+      {
+        "word": "dar por hecho",
+        "meaning": "take for granted"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Pluperfect for prior assumptions",
+        "explanation": "Use «había dado por hecho» to show what a character assumed before the mix-up came to light."
+      },
+      {
+        "focus": "Imperfect subjunctive with «como si»",
+        "explanation": "Use «como si fuera suyo» to suggest that someone acts like the parcel is theirs without confirming it."
+      }
+    ],
+    "guidance": "Let polite dialogue hint that each person thinks the other is mistaken. Ground «encomienda» by having the shopkeeper set a taped box on the counter, then make the correction clear by showing which name is on the label and who takes the box."
+  },
+  "draft": {
+    "title": "A nombre de quién",
+    "story": "La campanilla del almacén sonó justo cuando el hombre del delantal bajaba una caja de la repisa. La dejó sobre el mostrador, con el lado de la etiqueta hacia él. La cinta de embalar tenía un pliegue en una esquina y Elisa, por costumbre, lo alisó con el pulgar.\n\n—Vengo por una encomienda —dijo.\n\n—Sí, me imaginé. ¿Trajo el resguardo?\n\nElisa sacó del bolsillo el papel que le habían pasado la tarde anterior. Mientras lo desdoblaba, el hombre atrajo la caja hacia sí con el antebrazo, como si fuera suya. A Elisa le pareció una precaución un tanto exagerada: ni siquiera había abierto el bolso.\n\n—Está a nombre de Elisa Vergara.\n\n—Eso dice aquí, efectivamente.\n\nÉl no se movió. Elisa dejó el papel en el mostrador, entre los dos.\n\n—¿Necesita que le muestre el carnet también?\n\n—No, si a usted la ubico. Lo que no sabía era que venía a buscarla personalmente.\n\nElisa había dado por hecho que el hombre tenía lista su encomienda. La había llamado esa misma mañana para avisarle que ya estaba en el almacén, y hasta le había pedido que pasara antes de las seis, porque a esa hora tenía que salir. Le molestó un poco que ahora hablara como si le estuviera haciendo un favor fuera de horario. Faltaban veinte minutos.\n\n—Bueno, me dijo que viniera yo —contestó.\n\n—Le dije que había llegado. Esta otra quedamos en que la retiraban de aquí.\n\nGiró la caja. En la etiqueta, debajo de una mancha de tinta, se leía: «Remitente: Elisa Vergara». Más abajo, en letra bastante más grande, figuraba el nombre del propio almacenero: «Destinatario: Manuel Soto».\n\nElisa volvió a mirar el pliegue de la cinta. La tarde anterior había embalado la caja en su cocina y se la había dejado a su hermano para que se la llevara a Manuel. No la había reconocido sin el cordel con que la había amarrado.\n\n—Ah, esta es la suya.\n\n—Eso pensaba yo —dijo Manuel, y se rio apenas—. Pero como le puso la mano encima con tanta seguridad…\n\nRecogió la caja y la dejó junto a la caja registradora. Después se agachó y sacó de debajo del mostrador un paquete largo, envuelto en papel café. Antes de empujárselo, giró la etiqueta hacia ella. Esta vez «Elisa Vergara» aparecía bajo «Destinataria». Elisa cotejó el número con el del resguardo y se guardó el papel.\n\n—Mi hermano dijo que usted necesitaba las fotos para el aniversario del barrio —dijo, acomodándose el paquete bajo el brazo.\n\n—Las fotos sí. Pero me dijo que también venía el cuaderno de su mamá.\n\nElisa se quedó con la mano libre apoyada en el mostrador. Había dejado el cuaderno abierto en la mesa de la cocina, en una página que su hermano no le había visto leer. Estuvo a punto de decir que se le había olvidado.\n\n—¿Para qué lo necesita? —preguntó.\n\nManuel miró el reloj, se quitó el delantal y, en vez de salir, arrimó el piso bajo en que se sentaba para hacer la caja.\n\n—Primero tendría que contarle quién me lo pidió."
+  },
+  "title": "A nombre de quién",
+  "story": "La campanilla del almacén tintineó justo cuando el hombre del delantal bajaba una caja de la repisa. La dejó sobre el mostrador, con la etiqueta de cara a él. En una esquina se le había hecho un pliegue a la cinta de embalar; Elisa lo alisó con el pulgar, por puro hábito.\n\n—Vengo por una encomienda —dijo.\n\n—Eso me imaginé. ¿Trajo el resguardo?\n\nElisa se sacó del bolsillo el papel que le habían pasado la tarde anterior. Mientras lo desdoblaba, el hombre arrimó la caja a su lado del mostrador con el antebrazo, como si fuera suya. A Elisa le pareció mucho recelo para alguien que ni siquiera había abierto el bolso.\n\n—Está a nombre de Elisa Vergara.\n\n—Sí, eso mismo dice aquí.\n\nComo él no hizo ademán de pasarle la caja, Elisa dejó el papel en el mostrador, entre los dos.\n\n—¿Quiere que le muestre el carnet también?\n\n—No, si a usted la ubico. Lo que no sabía era que iba a venir a buscarla en persona.\n\nElisa había dado por hecho que el hombre le tendría lista la encomienda. La había llamado esa misma mañana para avisarle que ya estaba en el almacén, y hasta le había encargado que pasara antes de las seis, que a esa hora tenía que salir. Le picó un poco que ahora le hablara como si la estuviera atendiendo después del cierre. Todavía faltaban veinte minutos.\n\n—Es que usted me dijo que viniera yo —contestó.\n\n—Le dije que había llegado. Esta otra quedamos en que me la dejaban acá para que yo la retirara.\n\nLe dio media vuelta a la caja. En la etiqueta, debajo de una mancha de tinta, se alcanzaba a leer: «Remitente: Elisa Vergara». Más abajo, en letras bastante más grandes, estaba el nombre del propio almacenero: «Destinatario: Manuel Soto».\n\nElisa bajó la vista al pliegue de la cinta. La tarde anterior había embalado la caja en su cocina y se la había dejado a su hermano para que se la llevara a Manuel. Sin el cordel con que la había amarrado, no la había reconocido.\n\n—Ah, si esta es la suya.\n\n—Eso tenía entendido —dijo Manuel con una risita—. Pero como le puso la mano encima tan segura…\n\nRetiró su caja del mostrador y la dejó junto a la registradora. Después se agachó y sacó de abajo un paquete largo, envuelto en papel café. Antes de deslizárselo por el mostrador, se aseguró de que ella pudiera leer la etiqueta. Esta vez «Elisa Vergara» figuraba bajo «Destinataria». Elisa cotejó el número con el del resguardo y se guardó el papel.\n\n—Mi hermano me dijo que andaba necesitando las fotos para el aniversario del barrio —dijo, acomodándose el paquete bajo el brazo.\n\n—Las fotos sí. Pero él me dijo que venía también el cuaderno de su mamá.\n\nElisa dejó la mano libre plantada en el mostrador. El cuaderno había quedado abierto sobre la mesa de la cocina, justo en una página que su hermano no la había visto leer. Por poco le dice que se le había olvidado.\n\n—¿Y para qué lo necesita? —preguntó.\n\nManuel miró el reloj, se desató el delantal y, en vez de enfilar hacia la puerta, arrimó el piso bajo donde se sentaba a hacer la caja.\n\n—Primero tendría que contarle quién me lo pidió."
+}

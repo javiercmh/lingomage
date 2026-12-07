@@ -4,6 +4,7 @@
 import { t } from './i18n.js';
 export const DEFAULT_LOCALES = {
   de: 'de-DE',
+  en: 'en-US',
   es: 'es-CL',
   ja: 'ja-JP',
   ru: 'ru-RU'
@@ -14,6 +15,14 @@ export const LANGUAGE_LOCALES = {
     { code: 'de-AT', label: 'Austria' },
     { code: 'de-DE', label: 'Germany' },
     { code: 'de-CH', label: 'Switzerland' }
+  ],
+  en: [
+    { code: 'en-AU', label: 'Australia' },
+    { code: 'en-CA', label: 'Canada' },
+    { code: 'en-IN', label: 'India' },
+    { code: 'en-IE', label: 'Ireland' },
+    { code: 'en-GB', label: 'United Kingdom' },
+    { code: 'en-US', label: 'United States' }
   ],
   es: [
     { code: 'es-AR', label: 'Argentina' },
@@ -34,8 +43,8 @@ export const LANGUAGE_LOCALES = {
 // Existing saved stores (settings.json pre-existing maps, usage.json, learning-signals.json,
 // learning-profiles.json) key Spanish under 'es-CL'. Map the 2-letter base language back to
 // that storage key at the boundary so saved learner data stays readable without migration.
-const STORAGE_KEYS = { de: 'de', es: 'es-CL', ja: 'ja', ru: 'ru' };
-const NAMES = { de: 'German', es: 'Spanish', ja: 'Japanese', ru: 'Russian' };
+const STORAGE_KEYS = { de: 'de', en: 'en', es: 'es-CL', ja: 'ja', ru: 'ru' };
+const NAMES = { de: 'German', en: 'English', es: 'Spanish', ja: 'Japanese', ru: 'Russian' };
 
 export function baseLanguage(code) {
   return String(code || '').trim().split('-')[0].toLowerCase();

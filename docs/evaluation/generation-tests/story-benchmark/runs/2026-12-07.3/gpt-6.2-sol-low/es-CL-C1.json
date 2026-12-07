@@ -1,0 +1,52 @@
+{
+  "id": "es-CL-C1",
+  "language": "es-CL",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.3",
+  "storyPromptHash": "d3ad3dac6b130748",
+  "createdAt": "2026-12-07T08:59:10.048Z",
+  "seconds": 51,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "pasaje",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "andén",
+        "meaning": "train platform"
+      },
+      {
+        "word": "boletería",
+        "meaning": "ticket office"
+      },
+      {
+        "word": "dar por hecho",
+        "meaning": "to take for granted"
+      },
+      {
+        "word": "hacerse cargo",
+        "meaning": "to take responsibility"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Pluscuamperfecto de indicativo",
+        "explanation": "Use «había comprado» to place the ticket purchase before the moment the friends notice the mismatch."
+      },
+      {
+        "focus": "Como si + imperfecto de subjuntivo",
+        "explanation": "Use «como si no le importara» to suggest indifference without saying what the friend actually feels."
+      }
+    ],
+    "guidance": "Make the mismatch clear by having the friends hold their tickets side by side and read out the two destinations. If they head to the boletería, show one asking at the window whether the ticket can be changed. Let an unfinished reply or a small gesture hint at who feels responsible."
+  },
+  "draft": {
+    "title": "Lo que queda de camino",
+    "story": "En el vestíbulo de la estación, Elisa le pidió a Andrés que sacara el pasaje antes de que anunciaran el andén. Él llevaba la mochila puesta desde que se habían sentado, con las correas tan apretadas que, para alcanzar el bolsillo delantero, tuvo que inclinarse como si fuera a hacerle una reverencia.\n\n—A ver si por lo menos nos tocaron asientos juntos —dijo ella.\n\nPusieron los pasajes uno al lado del otro sobre el banco. Andrés buscó el número de asiento; Elisa, en cambio, se quedó mirando la línea de arriba.\n\n—Chillán —leyó, con el dedo sobre su propio pasaje.\n\n—Talca —leyó Andrés.\n\nEn ambos figuraba la misma hora de salida. Elisa juntó los bordes de los papeles, como si al alinearlos pudiera aparecer una diferencia que explicara la otra.\n\n—¿Hasta Talca no más?\n\n—Sí. Yo había comprado el pasaje antes de que me mandaras lo de tu mamá.\n\nElisa levantó la vista. Andrés se puso a sacar una pelusa de la manga, como si no le importara que ella demorara en contestar. Tenía la costumbre de doblar en cuatro los boletos usados. El suyo, mientras tanto, ya iba por el segundo doblez.\n\n—Te mandé la dirección para que supieras dónde nos íbamos a quedar —dijo ella.\n\n—Ah. Yo entendí que me avisabas dónde te ibas a quedar tú.\n\nLa noche en que habían hablado del viaje, Andrés le había dicho que no quería llegar solo a Talca. Elisa había dado por hecho que se refería al trayecto, al rato de mirar por la ventana sin tener con quién comentar nada. Ahora se le ocurrió que, si de eso se hubiera tratado, él habría dicho viajar y no llegar.\n\n—¿Y qué hay en Talca?\n\nAndrés deshizo el último doblez con la uña.\n\n—Mi papá me va a estar esperando.\n\nElla conocía al padre de Andrés por una foto en la que los dos aparecían sosteniendo un pescado, cada uno por un extremo. Nunca había sabido si habían dejado de hablarse después de esa foto o si ya entonces eran capaces de posar juntos sin dirigirse la palabra.\n\nSobre la boletería se encendió el número del andén. Andrés se levantó, pero en vez de ir hacia el acceso fue hasta la ventanilla. Elisa lo siguió con los dos pasajes. Cuando se los pasó por debajo del vidrio a la mujer que atendía, Andrés apoyó las manos en el mesón.\n\n—Disculpe, ¿se puede cambiar uno de estos pasajes?\n\nLa mujer los acercó hacia sí.\n\n—¿Cuál de los dos?\n\n—El mío —dijeron al mismo tiempo.\n\nElisa soltó una risa breve. Había dejado a su mamá encargada de comprar pan para tres; de eso podía hacerse cargo con una llamada. No sabía si Andrés quería que lo acompañara a ver a su papá o si le bastaba con que alguien lo viera bajarse del tren.\n\n—Si tú quieres, me bajo contigo —dijo.\n\nAndrés se quitó la mochila y la dejó en el suelo, entre los dos.\n\n—Es que no sé si él cree que voy solo.\n\nLa mujer de la boletería apartó las manos del teclado. Andrés sacó el celular; antes de marcar, giró un poco la pantalla para que Elisa pudiera ver el nombre."
+  },
+  "title": "Lo que queda de camino",
+  "story": "En el vestíbulo de la estación, Elisa le pidió a Andrés que tuviera a mano el pasaje antes de que anunciaran el andén. Seguía con la mochila puesta, aunque llevaban un rato sentados, y tenía tan tirantes las correas que, para alcanzar el bolsillo delantero, casi tuvo que hacerle una reverencia.\n\n—A ver si al menos nos tocó sentarnos juntos —dijo ella.\n\nExtendieron los pasajes uno al lado del otro sobre el banco. Andrés se fue directo al número de asiento; a Elisa se le quedó pegada la vista en la línea de arriba.\n\n—Chillán —leyó, con el índice sobre su pasaje.\n\n—Talca —leyó Andrés.\n\nLa hora de salida era la misma. Elisa hizo calzar los bordes de los papeles, como si al ponerlos parejos fuera a saltar a la vista algún detalle que explicara el resto.\n\n—¿Hasta Talca no más?\n\n—Sí. Yo ya había comprado el pasaje cuando me mandaste lo de tu mamá.\n\nElisa alzó la vista. Andrés se entretuvo sacándose una pelusa de la manga, como si no le importara cuánto se demorara ella en contestar. Tenía la costumbre de doblar en cuatro los boletos usados. El suyo ya iba por el segundo doblez, y todavía no se subían al tren.\n\n—Pero si te mandé la dirección para que supieras dónde nos íbamos a quedar.\n\n—Ah. Yo entendí que me estabas avisando dónde te quedabas tú.\n\nLa noche en que hablaron del viaje, Andrés le había dicho que no quería llegar solo a Talca. Elisa había dado por hecho que hablaba del trayecto, de ese rato de mirar por la ventana sin nadie a quien decirle «mira». Ahora caía en la cuenta de que, si se hubiera referido a eso, habría dicho viajar y no llegar.\n\n—¿Y qué hay en Talca?\n\nAndrés deshizo con la uña el último doblez.\n\n—Mi papá me va a estar esperando.\n\nAl papá de Andrés, Elisa solo lo conocía por una foto en que los dos sostenían un pescado, cada uno por una punta. Nunca había sabido si habían dejado de hablarse después de la foto o si ya entonces eran capaces de posar hombro con hombro sin cruzar palabra.\n\nSobre la boletería se encendió el número del andén. Andrés se puso de pie, pero enfiló hacia la ventanilla en vez de seguir al acceso. Elisa fue detrás con los dos pasajes; mientras ella los deslizaba por debajo del vidrio, él plantó las manos en el mesón.\n\n—Disculpe, ¿habrá manera de cambiar uno de estos pasajes?\n\nLa mujer arrimó los pasajes a su lado del mesón.\n\n—¿Cuál de los dos?\n\n—El mío —dijeron al mismo tiempo.\n\nA Elisa se le escapó una risa corta. Le había encargado a su mamá que comprara pan para tres; de eso podía hacerse cargo con una llamada. Lo que no sabía era si Andrés quería que lo acompañara a ver a su papá o si le bastaba con que alguien lo viera bajarse del tren.\n\n—Si quieres, me bajo contigo.\n\nAndrés se sacó la mochila y la dejó en el suelo, entre los dos.\n\n—Es que no sé si él cree que voy solo.\n\nLa mujer de la boletería retiró las manos del teclado. Andrés sacó el celular y, antes de marcar, ladeó apenas la pantalla para que Elisa alcanzara a leer el nombre."
+}

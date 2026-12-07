@@ -20,6 +20,14 @@ import {paragraphRows, chapterRows, languageRows, toCsv, loadFrequency} from '..
   assert.equal(syllables('Haus', 'de'), 1, 'German diphthong counts once');
   assert.equal(syllables('Brötchen', 'de'), 2);
   assert.equal(syllables('Liebe', 'de'), 2);
+  assert.equal(syllables('bake', 'en'), 1, 'English drops trailing silent e');
+  assert.equal(syllables('table', 'en'), 2, 'English keeps syllabic -le');
+  assert.equal(syllables('morning', 'en'), 2);
+  assert.equal(syllables('the', 'en'), 1);
+  const en = parseFrequencyList(fs.readFileSync(new URL('../data/word-frequency/en.txt', import.meta.url), 'utf8'), 'en');
+  assert.ok(en.lookup('morning') > 4 && en.lookup('the') > 7, 'committed English word-frequency list loads');
+  const ru = parseFrequencyList(fs.readFileSync(new URL('../data/word-frequency/ru.txt', import.meta.url), 'utf8'), 'ru');
+  assert.ok(ru.lookup('достаёт') > 3 && ru.lookup('всё') > 6, 'Russian ё falls back to е in wordfreq');
 }
 
 // --- Japanese: morae from readings, script runs --------------------------------------------------------
@@ -81,6 +89,7 @@ function round(value) { return Math.round(value * 1000) / 1000; }
   const {windowContentZipf: zipf, wordsPerSentence: length} = DIFFICULTY_NORMS.es, at = (z, w) => ({windowContentZipf: zipf[0] + z * zipf[1], wordsPerSentence: length[0] + w * length[1]});
   assert.equal(overallDifficulty(at(0, 0), 'es-CL'), 0, 'an average benchmark story scores 0');
   assert.equal(overallDifficulty(at(-1, 1), 'es'), 1, 'rarer words and longer sentences are harder');
+  assert.equal(overallDifficulty({wordsPerSentence: DIFFICULTY_NORMS.en.wordsPerSentence[0], windowContentZipf: DIFFICULTY_NORMS.en.windowContentZipf[0]}, 'en-GB'), 0, 'English norms resolve regional codes');
   assert.equal(overallDifficulty({wordsPerSentence: 9, windowContentZipf: null}, 'es'), null, 'no score without both parts');
 }
 

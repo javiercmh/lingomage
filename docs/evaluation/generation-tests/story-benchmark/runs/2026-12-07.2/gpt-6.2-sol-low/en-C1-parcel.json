@@ -1,0 +1,48 @@
+{
+  "id": "en-C1-parcel",
+  "language": "en",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.2",
+  "storyPromptHash": "a991716c7c81c32c",
+  "createdAt": "2026-12-07T08:27:37.991Z",
+  "seconds": 45,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "set aside",
+        "meaning": "keep for someone to collect"
+      },
+      {
+        "word": "claim slip",
+        "meaning": "small ticket shown when collecting a parcel"
+      },
+      {
+        "word": "presume",
+        "meaning": "assume without checking"
+      },
+      {
+        "word": "at cross purposes",
+        "meaning": "talking about different things without realising it"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for earlier assumptions",
+        "explanation": "Use forms like “I'd assumed” to distinguish what a character believed earlier from what they discover at the counter."
+      },
+      {
+        "focus": "Cleft sentences for clarification",
+        "explanation": "Use a construction like “It was the other parcel I meant” to stress exactly what was misunderstood."
+      }
+    ],
+    "guidance": "Keep the misunderstanding at the counter and let polite, tentative corrections reveal it. Give the parcels distinct visible details so readers can track them; if a claim slip matters, show the shopkeeper matching its number to a parcel label."
+  },
+  "draft": {
+    "title": "The Other Parcel",
+    "story": "By the time Ruth reached the counter, Mr Bell had set aside two parcels. One was wrapped in brown paper and tied with green string; the other was a white box with a dent in one corner. He rested his hand on the white box.\n\n“Mrs Vale?”\n\n“Not anymore,” Ruth said. “But I expect that’s what it says on the label.”\n\nMr Bell glanced down. “Just Vale. We don’t get much room on these things.”\n\nRuth took a folded claim slip from her coat pocket. Before she could open it, he pushed the white box towards her.\n\n“Oh, I don’t think that one’s mine.”\n\n“Your mother was quite definite.”\n\n“I’m sure she was,” said Ruth, who had spent most of the walk to the shop trying to remember a time when her mother hadn’t been. “But she said there’d be green string.”\n\nMr Bell put a hand on the brown parcel as well, as though both might slide off the counter if he didn’t keep them still. “Yes, she was quite definite about that too. She tied it herself. We normally use tape.”\n\n“Then may I take it?”\n\n“Of course. Only I’d understood you wanted it sent.”\n\n“Sent where?”\n\nHe turned the brown parcel round. Her brother’s name was written across the top in her mother’s square handwriting. Underneath was an address Ruth didn’t recognise.\n\n“Right,” she said. “I think we’re at cross purposes. Mum said she’d left a parcel with you for me. I’d assumed she meant the one she’d wrapped.”\n\n“And I presumed you’d come about both.” Mr Bell lifted his hands from the parcels. “It was the white box she asked me to set aside for you. The other one’s waiting to go out. Let’s see your slip, shall we?”\n\nRuth unfolded it. He held it alongside the label on the white box and ran a finger under the two numbers.\n\n“Six-four-one-nine,” he said. “There we are.”\n\nOn the label, above the number, was her old surname. Below it, in much smaller print, was the sender’s: Daniel Vale.\n\nRuth drew the box towards her, then stopped with its dented corner just over the edge of the counter. “Did she leave his here before this one arrived?”\n\n“No, she brought it in when she came to collect yours. I couldn’t let her take yours without the slip, so she rang you from here.” He reached for the brown parcel, then paused. “She did ask me to hold on to this one until you’d been in. I thought she was saving you the postage.”\n\n“I don’t think it was the postage,” Ruth said.\n\nMr Bell waited. Behind him, a kettle clicked off. Ruth took her phone out and laid it next to the green string. She could hardly ring her mother and ask why she hadn’t mentioned Daniel. Her mother would say she had, and in a way she’d be right.\n\n“How long can you keep that one here?” Ruth asked.\n\n“Till tomorrow, easily.”\n\nRuth nodded and put the phone back in her pocket. “Let’s start with tomorrow, then.”"
+  },
+  "title": "The Other Parcel",
+  "story": "By the time Ruth got to the counter, Mr Bell had set aside two parcels: one done up in brown paper and green string, the other a white box with a dent in one corner. He rested his palm on the white box.\n\n“Mrs Vale?”\n\n“Not any more,” Ruth said. “Though I expect that’s what it says on the label.”\n\nMr Bell glanced down. “Just Vale. Not much room on these things.”\n\nRuth fished a folded claim slip out of her coat pocket, but before she could unfold it, he slid the white box towards her.\n\n“Oh, I don’t think that one’s for me.”\n\n“Your mother was quite definite.”\n\n“I’m sure she was,” said Ruth, who’d spent most of the walk to the shop trying to think of an occasion on which her mother hadn’t been. “Only she said there’d be green string.”\n\nMr Bell laid his other hand on the brown parcel, as if neither could be trusted to stay put. “Yes, she was quite definite about that too. Tied it herself. We generally use tape.”\n\n“May I take it, then?”\n\n“Of course. Only I’d understood you wanted it sent on.”\n\n“Sent where?”\n\nHe turned the brown parcel round. There was her brother’s name in her mother’s square handwriting, with an address underneath that meant nothing to Ruth.\n\n“Right,” she said. “I think we’re at cross purposes. Mum said she’d left a parcel with you for me. I’d assumed she meant the one she’d wrapped.”\n\n“And I presumed you’d come about both.” Mr Bell took his hands off the parcels. “It was the white box she asked me to set aside for you. The other one’s waiting to go out. Let’s see your slip, shall we?”\n\nRuth unfolded it. He held it flush with the label on the white box and ran a finger beneath each number in turn.\n\n“Six-four-one-nine on both,” he said. “There we are.”\n\nAbove the number on the box was her old surname. Below it, in much smaller type, was the sender’s name: Daniel Vale.\n\nRuth drew the box towards her, then stopped with the dented corner jutting out over the counter. “Had she already left his here when this one came in?”\n\n“No, she brought it in when she came to collect yours. I couldn’t let her have it without the slip, so she rang you from here.” He reached for the brown parcel, then thought better of it. “She did ask me to hang on to this one till you’d been in. I thought she was saving you the postage.”\n\n“I don’t think it was the postage,” Ruth said.\n\nMr Bell waited. Behind him, a kettle clicked off. Ruth took out her phone and set it beside the green string. She could hardly ring her mother and ask why she hadn’t mentioned Daniel. Her mother would say she had, and in a way she’d be right.\n\n“How long could you hang on to that one?” Ruth asked.\n\n“Till tomorrow, easily.”\n\nRuth nodded and slipped the phone back into her pocket. “Let’s start with tomorrow, then.”"
+}

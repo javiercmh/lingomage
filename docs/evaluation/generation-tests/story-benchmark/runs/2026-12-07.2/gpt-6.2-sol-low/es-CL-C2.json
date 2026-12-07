@@ -1,0 +1,52 @@
+{
+  "id": "es-CL-C2",
+  "language": "es-CL",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.2",
+  "storyPromptHash": "a991716c7c81c32c",
+  "createdAt": "2026-12-07T08:33:04.769Z",
+  "seconds": 50,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "andén",
+        "meaning": "train platform"
+      },
+      {
+        "word": "pasaje",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "boletería",
+        "meaning": "ticket counter"
+      },
+      {
+        "word": "equívoco",
+        "meaning": "mix-up"
+      },
+      {
+        "word": "dar por sentado",
+        "meaning": "take for granted"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Pluscuamperfecto de indicativo",
+        "explanation": "Use it to reveal what each friend had assumed before they compared their tickets."
+      },
+      {
+        "focus": "Si + pluscuamperfecto de subjuntivo",
+        "explanation": "Use it to imagine how things might have gone if the friends had checked their tickets earlier."
+      }
+    ],
+    "guidance": "Keep the discovery in one continuous station scene and make the mismatch visible by placing the two printed destinations side by side. If boletería is unfamiliar, show someone buying a ticket at the window. Let the friends’ reactions carry the nuance rather than forcing both grammar patterns."
+  },
+  "draft": {
+    "title": "Hasta San Fernando",
+    "story": "En el andén de Estación Central, Paula abrió la bolsa de papel para contar las marraquetas. Eran cuatro. Su madre le había pedido dos, pero había comprado una para el viaje y otra por si Andrés se tentaba. Él nunca aceptaba nada cuando se lo ofrecían entero; había que partirlo y dejarle la mitad al alcance de la mano.\n\n—¿Qué asiento te tocó? —preguntó Andrés.\n\nPaula sacó el pasaje del bolsillo. Él alisó el suyo sobre la tapa de la maleta y ella puso el propio al lado. Los dos decían coche tres. Más abajo, en la misma línea y con idéntica letra negra, uno decía SAN FERNANDO y el otro CHILLÁN.\n\n—¿Chillán? —dijo Paula.\n\nAndrés miró los pasajes como si, al cambiar uno de sitio, pudiera hacer coincidir los nombres.\n\n—Me dijiste que ibas al sur el viernes.\n\n—Te dije que iba a ver a mi mamá.\n\n—Y yo te dije que tenía que ir a Chillán.\n\nPaula se acordó entonces del mensaje, o más bien de la foto que venía debajo: una mancha de humedad en el cielo de una pieza, justo encima de una lámpara. Había ampliado la imagen para distinguir si la mancha llegaba al cable. Al texto apenas le había prestado atención. Andrés, por su parte, había dado por sentado que la madre de Paula seguía viviendo en Chillán. La última vez que la había visto, los tres habían almorzado allá.\n\n—Se cambió a San Fernando en marzo —dijo Paula.\n\n—Ah. No sabía.\n\nLo dijo sin reproche, y eso le dio a Paula más vergüenza que si le hubiera sacado en cara los meses que llevaban contestándose a medias. Si hubieran mirado los pasajes antes, todavía habrían podido elegir asientos juntos. Ahora quedaban seis minutos para la salida. Desde el andén se veía la boletería: una señora con un coche de guagua se inclinaba hacia la ventanilla para recibir su pasaje; detrás de ella, la fila daba vuelta junto a la escalera.\n\n—Igual podemos preguntarle a alguien si nos cambia el asiento —dijo Andrés—. Hasta San Fernando, por lo menos.\n\nPaula iba a decir que no valía la pena. Ya tenía la boca abierta cuando él añadió:\n\n—Es que quería contarte lo de la casa. La foto que te mandé era de mi pieza.\n\nElla había supuesto que se trataba de la casa de un cliente. Le había respondido con un pulgar hacia arriba, convencida de que Andrés solo quería mostrarle otro de esos arreglos que siempre terminaban dando más trabajo del previsto.\n\n—¿Tu pieza de antes?\n\n—Sí. Mi papá no ha movido ni la cama.\n\nPor el altavoz anunciaron el embarque. Andrés recogió los dos pasajes y le tendió el de San Fernando sin necesidad de volver a leerlo. Paula partió una marraqueta dentro de la bolsa y le pasó la mitad.\n\n—Preguntemos —dijo—. Y si nadie se quiere cambiar, me cuentas de pie.\n\nAndrés mordió el pan mientras levantaba la maleta. Paula sostuvo la bolsa abierta para que las migas no le cayeran en la camisa, y así, caminando casi hombro con hombro, se pusieron al final de la fila del coche tres."
+  },
+  "title": "Hasta San Fernando",
+  "story": "En el andén de Estación Central, Paula abrió la bolsa de papel y contó las marraquetas. Cuatro: las dos que le había encargado su madre, una para el viaje y otra por si Andrés se tentaba. A él no había que ofrecerle un pan entero. Bastaba con partirlo y dejarle la mitad a mano.\n\n—¿En qué asiento vas? —preguntó Andrés.\n\nPaula se sacó el pasaje del bolsillo. Andrés alisó el suyo sobre la tapa de la maleta y ella puso el propio al lado. Coche tres en los dos. Más abajo, a la misma altura y en la misma letra negra, quedaron SAN FERNANDO y CHILLÁN, uno al lado del otro.\n\n—¿Chillán? —dijo Paula.\n\nAndrés corrió un poco su pasaje sobre la tapa, como si el equívoco estuviera en la forma de ponerlos.\n\n—Pero si me dijiste que ibas al sur el viernes.\n\n—Que iba a ver a mi mamá, te dije.\n\n—Y yo te dije que tenía que ir a Chillán.\n\nPaula se acordó del mensaje, aunque lo que le volvió primero fue la foto que venía debajo: una mancha de humedad en el cielo de una pieza, justo encima de una lámpara. Había agrandado la imagen para ver si el borde de la mancha alcanzaba el cable; el texto apenas lo había leído. Andrés, por su parte, había dado por sentado que la mamá de Paula seguía en Chillán. La última vez que la había visto habían almorzado los tres allá.\n\n—Se cambió a San Fernando en marzo —dijo Paula.\n\n—Ah. No sabía.\n\nNo se lo dijo en son de reproche, y eso le dio más vergüenza que si le hubiera sacado en cara todos esos meses de contestarse a medias. Si hubieran mirado los pasajes antes, todavía habrían podido elegir asientos juntos. Faltaban seis minutos para que saliera el tren. Desde el andén se veía la boletería: una señora con un coche de guagua se inclinaba hacia la ventanilla para recibir el pasaje; a sus espaldas, la fila doblaba junto a la escalera.\n\n—Igual le podemos pedir a alguien que se cambie de asiento —dijo Andrés—. Hasta San Fernando, por lo menos.\n\nPaula alcanzó a abrir la boca para decirle que no valía la pena, pero él se le adelantó:\n\n—Es que te quería contar lo de la casa. La foto que te mandé era de mi pieza.\n\nElla había supuesto que era la casa de un cliente. Le había contestado con un pulgar hacia arriba, convencida de que Andrés solo quería mostrarle otro de esos arreglos que empiezan con una mancha y terminan dando el doble de trabajo.\n\n—¿Tu pieza de antes?\n\n—Sí. Mi papá no ha movido ni la cama.\n\nPor el altavoz dieron el aviso de embarque. Andrés recogió los dos pasajes y le tendió el de San Fernando sin volver a mirarlo. Paula partió una marraqueta dentro de la bolsa y le pasó la mitad.\n\n—Ya, preguntemos —dijo—. Y si nadie se quiere cambiar, me cuentas de pie.\n\nAndrés le dio un mordisco al pan al levantar la maleta. Paula sostuvo la bolsa abierta debajo de la marraqueta para que no se le llenara de migas la camisa y, así, casi hombro con hombro, se pusieron al final de la fila del coche tres."
+}

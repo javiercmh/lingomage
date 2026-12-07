@@ -7,7 +7,7 @@ The interface is available in English, German, Spanish, Japanese and Russian (`D
 | App language | `appLanguage`: a language code, or `auto` for the phone's language | Everything the app itself says | English (installs from before the preference). New installs are seeded with `auto` |
 | Explanations in | `explanationLanguage`: a language code, or `app` | AI-written notes, explanations, plan meanings and translations, from the next request on | Same as App language |
 
-App² screens, the device translator and story text are not affected. English is not a learning language.
+App² screens, the device translator and story text are not affected.
 
 ## Interface wording
 
@@ -21,7 +21,7 @@ App² screens, the device translator and story text are not affected. English is
 
 ## Explanation language
 
-- `inLanguage()` in `js/generation/prompts.js` adapts the prompts. English requests keep their exact wording. When the explanation language is the one being learned, the prompt asks for a simpler, monolingual-dictionary style.
+- `inLanguage()` in `js/generation/prompts.js` adapts the prompts. English requests keep their exact wording when learning another language. When the explanation language is the one being learned (including English for English stories), the prompt asks for a simpler, monolingual-dictionary style.
 - An operation saves the choice with its configuration, so Resume keeps it. Saved content records it (`explanationLanguage` on versions, help and notes rebuilds; `lang` on notes and lookup meanings); absent means English. Existing content is never rewritten; Rebuild vocabulary notes uses the current choice.
 - Validation: English, German and Spanish meanings need a Latin letter. Japanese and Russian replies are refused when no note uses that script. The three Latin-script languages cannot be told apart this way.
 

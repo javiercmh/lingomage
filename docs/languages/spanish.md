@@ -1,6 +1,6 @@
 # Spanish
 
-Shared rules: [languages README](README.md). (The file name reflects the earlier Chilean default; the language code remains `es-CL`.)
+Shared rules: [languages README](README.md). (The storage key remains `es-CL` for existing learner data.)
 
 ## Current requirements
 

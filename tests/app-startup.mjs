@@ -70,7 +70,7 @@ assert.equal(app.file('data/generation-checkpoints.json'), JSON.stringify([check
 
 // Unknown and legacy nested settings survive ordinary saves; deliberate Stop learning / Add still apply.
 const longProfile = 'y'.repeat(900);
-const future = {futureTop: {a: 1}, targetLanguages: {de: 'enabled', fr: 'enabled'}, standardizedLevels: {de: 'A1', fr: 'B1', ja: 'N0'}, languageOrder: ['fr', 'de', 'ja', 'ru', 'es-CL', 'xx'], learnerProfiles: {fr: 'future', de: longProfile}, languageExpectations: {fr: 'tu', de: 'Austrian'}, readingPreferences: {fontSize: 14, futurePreference: 7}};
+const future = {futureTop: {a: 1}, targetLanguages: {de: 'enabled', fr: 'enabled'}, standardizedLevels: {de: 'A1', fr: 'B1', ja: 'N0'}, languageOrder: ['fr', 'de', 'en', 'ja', 'ru', 'es-CL', 'xx'], learnerProfiles: {fr: 'future', de: longProfile}, languageExpectations: {fr: 'tu', de: 'Austrian'}, readingPreferences: {fontSize: 14, futurePreference: 7}};
 app = await bootApp({files: {...base, 'data/settings.json': JSON.stringify(future)}});
 app.el('furigana-toggle').checked = false; app.dispatch('furigana-toggle', 'change');
 let result = settingsFile(app);

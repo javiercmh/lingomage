@@ -88,6 +88,8 @@ for (const build of [x => notesInstructions(undefined, 'de', x), x => defineInst
   assert.match(spanish, /natural Spanish/); assert.doesNotMatch(spanish.replaceAll('a short English string', ''), /English/);
 }
 assert.match(notesInstructions(undefined, 'de', 'de'), /monolingual/); assert.doesNotMatch(notesInstructions(undefined, 'de', 'es'), /monolingual/);
+assert.match(notesInstructions(undefined, 'en-GB', 'en'), /monolingual/); assert.match(notesInstructions(undefined, 'en', undefined), /monolingual/);
+assert.doesNotMatch(notesInstructions(undefined, 'en', 'es'), /monolingual/); assert.doesNotMatch(notesInstructions(undefined, 'de', 'en'), /monolingual/);
 
 // Notes record the language they were asked for; a reply entirely in the wrong script is refused.
 const PROSE = { title: 'Haus', story: 'Das Haus.' };

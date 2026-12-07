@@ -4,7 +4,7 @@ Generated stories kept with the exact prompts that produced them, so any test of
 
 ## Cases
 
-Forty fixed cases: German, Russian and Spanish at A1 to C1, and Japanese at N5 to N1, each on two topics (railway tickets; `-parcel`: a mixed-up parcel). Each is a new Scene with no learner preferences, sent as the app sends it (language plan, then prose; at C1/N1 also the polish pass, with the draft saved as `draft`). Japanese readings are a separate step; notes are not generated. Cases stay fixed so that scores remain comparable; add cases rather than change them.
+Fifty-eight fixed cases: English, German, Russian and Spanish at A1 to C2, and Japanese at N5 to N1, each on two topics (railway tickets; `-parcel`: a mixed-up parcel). Each is a new Scene with no learner preferences, sent as the app sends it (language plan, then prose; at C1/C2/N1 also the polish pass, with the draft saved as `draft`). Japanese readings are a separate step; notes are not generated. Cases stay fixed so that scores remain comparable; add cases rather than change them.
 
 ## Saved runs
 

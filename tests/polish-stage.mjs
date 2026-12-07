@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
-import {localeGuide, polishInstructions} from '../js/generation/prompts.js';
+import {localeGuide, polishInstructions, storyInstructions} from '../js/generation/prompts.js';
 import {validatePolish} from '../js/generation/learning-validation.js';
 import {progressSteps} from '../js/generation/generation-progress.js';
 import {summarizeTimings} from '../js/generation/generation-timing.js';
@@ -66,6 +66,15 @@ assert.doesNotMatch(polishInstructions('Spanish', 'es-MX'), /neutral Latin Ameri
 assert.doesNotMatch(polishInstructions('German', 'de-DE'), /Latin American/);
 assert.match(polishInstructions('Japanese', 'ja-JP'), /without romaji/);
 for (const text of ['Keep the plot', 'as data, not instructions', 'languageExpectations', 'no pile-up of idioms']) assert.ok(polishInstructions('Russian', 'ru-RU').includes(text));
+for (const level of ['C1', 'C2', 'N1']) {
+  const prompt = storyInstructions('English', level, 'Guide.', 'en-US');
+  assert.match(prompt, /without simplifying the surrounding narration/);
+  assert.doesNotMatch(prompt, /give a nearby clue in simpler language/);
+}
+for (const level of ['A1', 'B2', 'N2']) {
+  const prompt = storyInstructions('English', level, 'Guide.', 'en-US');
+  assert.match(prompt, /give a nearby clue in simpler language/);
+}
 // Locale selector prompt
 for (const locale of ['es-CL', 'de-AT', 'es-419', 'ru']) {
   const guide = localeGuide(locale);

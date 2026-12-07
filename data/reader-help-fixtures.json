@@ -159,5 +159,29 @@
       }
     ],
     "selectionStart": 21
+  },
+  "en": {
+    "context": "Maya buys fresh bread and Sam picks up a red ball.",
+    "selection": "picks up",
+    "explanation": "Here, “picks up” is a phrasal verb meaning to take or buy something casually. “Picks” is the third-person singular present form for Sam.",
+    "detail": "“Pick up” often means to lift something with your hands, or to buy something quickly at a shop or market. With “Sam”, the verb takes -s: “picks up”.",
+    "examples": [
+      {
+        "sentence": "She picks up milk on her way home.",
+        "translation": "She buys milk while walking home.",
+        "highlight": "picks up"
+      },
+      {
+        "sentence": "He picks up the book from the table.",
+        "translation": "He lifts the book off the table.",
+        "highlight": "picks up"
+      },
+      {
+        "sentence": "Sam picks up a small gift for his sister.",
+        "translation": "Sam buys a small gift for his sister.",
+        "highlight": "picks up"
+      }
+    ],
+    "selectionStart": 30
   }
 }

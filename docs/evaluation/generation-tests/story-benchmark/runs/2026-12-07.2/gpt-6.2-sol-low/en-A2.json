@@ -1,0 +1,44 @@
+{
+  "id": "en-A2",
+  "language": "en",
+  "level": "A2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.2",
+  "storyPromptHash": "a991716c7c81c32c",
+  "createdAt": "2026-12-07T08:26:30.634Z",
+  "seconds": 16,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "ticket",
+        "meaning": "pass that lets you travel by train"
+      },
+      {
+        "word": "platform",
+        "meaning": "place where you wait to get on a train"
+      },
+      {
+        "word": "destination",
+        "meaning": "place the ticket lets you travel to"
+      },
+      {
+        "word": "check",
+        "meaning": "look at something to make sure it is right"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Simple past for actions",
+        "explanation": "Use the simple past to show what the friends did in order: they checked their tickets and saw two different town names."
+      },
+      {
+        "focus": "Possessives with mine and yours",
+        "explanation": "Use mine and yours to compare the tickets without repeating the noun: 'Mine says York, but yours says Leeds.'"
+      }
+    ],
+    "guidance": "Keep both friends in one spot at the station as they compare tickets. If you use 'destination,' make it clear by having each friend point to a different town name and say where their ticket takes them."
+  },
+  "title": "Two Tickets, Two Towns",
+  "story": "Mia and Tom stood on platform three, where they were waiting for their train. Mia opened her bag and took out two sandwiches.\n\n“Cheese or egg?” she asked.\n\n“Cheese, please.” Tom put his ticket down on the bench so he could take the sandwich. Mia’s ticket was already there.\n\n“Wait,” Mia said. She put the two tickets next to each other. “Mine says York, but yours says Leeds.”\n\nTom put his sandwich back in the bag and checked his ticket. “You’re right. Look, next to ‘Destination’ it says ‘Leeds.’ That’s where my ticket takes me.”\n\n“And we’re going to York,” Mia said. “My sister’s meeting us at the station.”\n\n“I think I bought the wrong ticket,” Tom said. “Can I change it?”\n\nJust then, a woman in a station uniform stopped by the bench. “Are you two waiting for the York train?” she asked.\n\n“We both want to go to York,” Tom said. He picked up his ticket. “Could you have a look at this?”"
+}

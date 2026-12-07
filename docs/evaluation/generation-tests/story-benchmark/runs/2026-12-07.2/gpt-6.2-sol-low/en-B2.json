@@ -1,0 +1,44 @@
+{
+  "id": "en-B2",
+  "language": "en",
+  "level": "B2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.2",
+  "storyPromptHash": "a991716c7c81c32c",
+  "createdAt": "2026-12-07T08:26:54.771Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "destination",
+        "meaning": "the place a ticket is for"
+      },
+      {
+        "word": "compare notes",
+        "meaning": "share what each person knows to see if it matches"
+      },
+      {
+        "word": "mix-up",
+        "meaning": "a mistake caused by confusing two things"
+      },
+      {
+        "word": "departure board",
+        "meaning": "a screen showing which trains are leaving and when"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for earlier assumptions",
+        "explanation": "Use the past perfect to show what each friend had assumed before they checked their tickets."
+      },
+      {
+        "focus": "Contrast clauses with whereas",
+        "explanation": "Use whereas to contrast the destination printed on one ticket with the destination on the other."
+      }
+    ],
+    "guidance": "Make the mismatch visible by having the friends hold their tickets side by side and read out the two town names. If you mention the departure board, show one friend looking up to check which train leaves first."
+  },
+  "title": "Two Tickets to Ashford",
+  "story": "Maya had already bought two coffees when Leo came through the station doors, carrying a bag that looked much too heavy for a night away.\n\n“Did you pack the whole kitchen?” she asked.\n\n“Just the cake. Your aunt said there’d be twelve of us.”\n\n“Thirteen, if we get there.” Maya handed him a cup. “Which platform?”\n\n“Four,” Leo said, pulling out his ticket.\n\nMaya glanced at hers. “Mine says seven.”\n\nThey held their tickets side by side on top of the cake box. Maya’s listed Ashford Green as the destination, whereas Leo’s said Ashford Bridge.\n\n“Ashford Green,” Maya read aloud.\n\n“Ashford Bridge,” Leo replied. “There are two?”\n\nThey moved out of the way of a family with suitcases and stopped beside a pillar to compare notes. Maya had assumed Leo would book the same train she had, since she’d sent him a screenshot of the journey. Leo had thought the screenshot was just to show him what time they were leaving.\n\n“You said your aunt would meet us by the bridge,” he pointed out.\n\n“There’s a bridge in Ashford Green.” Maya took a sip of coffee. “Although I can see how that didn’t help.”\n\nLeo looked up at the departure board to see which train left first. “Mine. In three minutes. Yours is in eleven.”\n\n“Then we’ve got eleven minutes to sort out the mix-up.”\n\nAt the ticket counter, a woman was counting out change for a customer. There was only one person ahead of them. Leo set the cake box down between his feet and took out his phone.\n\n“What are you doing?” Maya asked.\n\n“Checking the invitation. Before I buy another ticket, I’d like to know which Ashford your aunt actually lives in.”\n\nMaya opened her mouth to answer, then shut it again. The last time she’d visited her aunt, someone else had driven.\n\n“Put the postcode in,” she said, leaning closer so they could both see the screen."
+}

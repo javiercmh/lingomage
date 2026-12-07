@@ -26,7 +26,7 @@ const density=text=>{const matches=c.firstGlossaryMatches(text,notes);const toke
 assert.deepEqual(density(shortText),{total:20,linked:3});assert.deepEqual(density(longText),{total:100,linked:3});
 console.log('PASS controlled underline density: same three glossary entries link 3/20 words (15%) versus 3/100 words (3%); only first occurrences are linked');
 const defs=JSON.parse(fs.readFileSync('data/learning-profiles.json'));
-for(const lang of ['de','es-CL','ru']) assert.deepEqual(defs.standardizedLevels[lang].levels.map(x=>x.id),['A1','A2','B1','B2','C1','C2']);
+for(const lang of ['de','en','es-CL','ru']) assert.deepEqual(defs.standardizedLevels[lang].levels.map(x=>x.id),['A1','A2','B1','B2','C1','C2']);
 assert.deepEqual(defs.standardizedLevels.ja.levels.map(x=>x.id),['N5','N4','N3','N2','N1']);
 assert.deepEqual(Object.keys(defs.scopes),['scene','chapter']);
 (async()=>{

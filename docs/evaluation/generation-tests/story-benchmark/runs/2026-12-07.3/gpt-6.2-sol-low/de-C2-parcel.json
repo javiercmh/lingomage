@@ -1,0 +1,52 @@
+{
+  "id": "de-C2-parcel",
+  "language": "de",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.3",
+  "storyPromptHash": "d3ad3dac6b130748",
+  "createdAt": "2026-12-07T08:56:46.427Z",
+  "seconds": 57,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Abholschein",
+        "meaning": "parcel collection slip"
+      },
+      {
+        "word": "das Versandetikett",
+        "meaning": "shipping label"
+      },
+      {
+        "word": "die Verwechslung",
+        "meaning": "mix-up"
+      },
+      {
+        "word": "für jemanden bestimmt sein",
+        "meaning": "be meant for someone"
+      },
+      {
+        "word": "aneinander vorbeireden",
+        "meaning": "talk at cross-purposes"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal particles: doch and ja",
+        "explanation": "Use doch to push back against an assumption and ja to present something as already understood."
+      },
+      {
+        "focus": "Contrast with zwar … aber",
+        "explanation": "Use zwar … aber to concede one point, such as a matching surname, before introducing the decisive difference."
+      }
+    ],
+    "guidance": "Let both speakers say „das Paket“ while pointing to different boxes. If Abholschein needs a clue, show the shopkeeper comparing the number on the slip with the one on the label. End once the right parcel changes hands."
+  },
+  "draft": {
+    "title": "Für Frau Winter",
+    "story": "Frau Winter legte den Abholschein auf den Ladentisch, gerade noch rechtzeitig, bevor Herr Behrens die Kasse zuschob. Er ließ die Schublade offen und griff unter den Tisch.\n\n„Ah, das Paket“, sagte er.\n\n„Genau, das Paket.“ Frau Winter deutete an ihm vorbei auf einen schmalen Karton im Regal. Aus einem Riss an der Stirnseite ragte ein Büschel Holzwolle. Ihre Schwester polsterte alles mit Holzwolle, seit sie einmal einen Karton voller Scherben ausgepackt hatte, in dem bei der Aufgabe noch sechs Suppenteller gewesen waren.\n\nHerr Behrens stellte ihr einen würfelförmigen Karton hin. Auf dem Deckel stand in seiner Handschrift WINTER.\n\n„Nein, das da hinten.“\n\nEr folgte ihrem Finger. „Das ist für mich.“\n\n„Da steht doch mein Name drauf.“\n\n„Auf diesem hier auch“, sagte er und klopfte auf den Würfel.\n\nFrau Winter zog den Abholschein zu sich zurück. Es war eine jener Bewegungen, die erst durch den Blick des anderen unhöflich werden. Herr Behrens nahm die Hand vom Karton.\n\n„Meine Schwester hat gesagt, es sei ein flaches Paket. Ich soll es nicht hochkant tragen.“\n\n„Was ist denn drin?“\n\n„Das hat sie nicht gesagt. Nur, dass ich es vor Sonntag nicht aufmachen soll.“\n\n„Dann wissen Sie immerhin schon mehr als ich über meins.“ Er drehte sich um und nahm den schmalen Karton aus dem Regal. „Meine Tochter hat es angekündigt. Sie hat nur gesagt: ein Paket aus Lübeck.“\n\n„Meine Schwester wohnt in Lübeck.“\n\nJetzt sah er sie an, als hätte sie diesen Umstand eigens herbeigeführt. Dann zog er den schmalen Karton ganz auf den Ladentisch. Das Versandetikett saß auf der Unterseite; sichtbar gewesen war im Regal nur ein weißer Aufkleber mit zwei handschriftlichen Zeilen. Frau Winter beugte sich darüber. In der ersten stand tatsächlich ihr Name, allerdings mit einem Wort davor, das der Klebestreifen bisher gegen das Licht verschluckt hatte: *Von*.\n\n„Ihre Tochter heißt Winter?“, fragte sie.\n\n„Seit der Hochzeit.“ Er sagte es mit einem Anflug von Verlegenheit. „Sie hat ja früher hier im Laden ausgeholfen. Für mich ist sie immer noch die Behrens, wenn ich ihren Namen irgendwo lese.“\n\n„Für mich wäre sie das vermutlich auch, wenn ich sie kennen würde.“\n\nEr lächelte kurz. „Wir reden aneinander vorbei. Sie meinen das Paket mit dem Namen, ich das mit der Nummer.“ Er hielt die Hand hin, und sie schob ihm den Abholschein wieder zu. Er strich ihn mit dem Daumen glatt und verglich die Ziffern mit denen auf dem Versandetikett des Würfels. „Hier. Die letzten vier: null, sechs, zwei, neun.“\n\nFrau Winter las selbst nach. Die Nummer stimmte. Auf dem Etikett stand ihr Vorname, und unter der Absenderadresse erkannte sie die Straße ihrer Schwester. Der Karton war zwar nicht flach, aber auf einer Seite hatte jemand einen Pfeil gemalt und *So lassen, Klara!* dazugeschrieben. Das Ausrufezeichen, dessen Punkt mehr Platz beanspruchte als der Strich, hätte sie auch ohne den Vornamen erkannt.\n\nHerr Behrens wollte den Würfel zu ihr herüberschieben, hielt aber inne, als er den Pfeil sah. Er ging mit dem Karton um den Ladentisch herum und wartete, bis sie beide Hände daruntergeschoben hatte."
+  },
+  "title": "Für Frau Winter",
+  "story": "Frau Winter legte den Abholschein auf den Ladentisch, als Herr Behrens schon die Hand an der Kassenschublade hatte. Er ließ sie offen und griff unter die Theke.\n\n„Ah, das Paket“, sagte er und deutete mit dem Kinn unter den Ladentisch.\n\n„Genau, das Paket.“ Frau Winter zeigte an ihm vorbei auf einen schmalen Karton im Regal. Aus einem Riss an der Stirnseite quoll ein Büschel Holzwolle. Ihre Schwester polsterte inzwischen alles damit, seit sie einmal einen Karton voller Scherben ausgepackt hatte, in dem bei der Aufgabe noch sechs Suppenteller gewesen waren.\n\nHerr Behrens hievte einen würfelförmigen Karton auf den Ladentisch. Quer über den Deckel hatte er WINTER geschrieben.\n\n„Nein, das da hinten.“\n\nEr folgte ihrem Finger. „Das ist für mich bestimmt.“\n\n„Da steht doch mein Name drauf.“\n\n„Auf dem hier steht er auch.“ Er klopfte auf den Deckel.\n\nFrau Winter zog den Abholschein wieder an sich, eine jener Bewegungen, denen erst der Blick des anderen etwas Unhöfliches gibt. Herr Behrens nahm die Hand vom Karton.\n\n„Meine Schwester hat gesagt, es sei flach. Ich soll’s bloß nicht hochkant tragen.“\n\n„Was ist denn drin?“\n\n„Das hat sie für sich behalten. Vor Sonntag soll ich’s jedenfalls nicht aufmachen.“\n\n„Da sind Sie mir schon voraus.“ Er wandte sich um und nahm den schmalen Karton aus dem Regal. „Meine Tochter hat ihres angekündigt. Mehr als ›ein Paket aus Lübeck‹ war aus ihr nicht herauszubekommen.“\n\n„In Lübeck wohnt meine Schwester.“\n\nEr sah sie an, als hätte sie es eigens darauf angelegt, dass ihre Schwester ausgerechnet dort wohnte. Dann zog er den schmalen Karton ganz auf den Ladentisch. Das Versandetikett klebte auf der Unterseite; vom Laden aus hatte man nur einen weißen Aufkleber mit zwei handschriftlichen Zeilen sehen können. Frau Winter beugte sich darüber. In der ersten stand tatsächlich ihr Nachname, davor allerdings, wo der Klebestreifen im Licht gespiegelt hatte, ein kleines Wort: *Von*.\n\n„Ihre Tochter heißt Winter?“\n\n„Seit der Hochzeit.“ Es klang beinahe wie eine Entschuldigung. „Sie hat ja früher hier im Laden ausgeholfen. Wenn ich ihren Namen irgendwo lese, ist sie für mich immer noch die Behrens.“\n\n„Das wär sie für mich vermutlich auch, wenn ich sie von damals kennen würde.“\n\nEr lächelte kurz. „Wir reden aneinander vorbei. Der Name ist zwar derselbe, aber ich geh nach der Nummer. Sonst haben wir am Ende wirklich eine Verwechslung.“ Er hielt die Hand auf. Frau Winter schob ihm den Abholschein hin, und er strich ihn mit dem Daumen glatt, ehe er die Ziffern mit denen auf dem Versandetikett des Würfels verglich. „Hier, die letzten vier: null, sechs, zwei, neun.“\n\nFrau Winter las selbst nach. Die Nummer stimmte. Auf dem Etikett stand ihr Vorname; in der Absenderadresse erkannte sie die Straße ihrer Schwester. Der Karton war alles andere als flach, doch auf einer Seite hatte jemand einen Pfeil gemalt und *So lassen, Klara!* dazugeschrieben. Das Ausrufezeichen, dessen Punkt mehr Platz einnahm als der Strich, hätte sie auch ohne den Vornamen erkannt.\n\nHerr Behrens setzte schon an, ihr den Würfel hinüberzuschieben, hielt aber inne, als er den Pfeil bemerkte. Er trug den Karton um den Ladentisch herum und ließ ihn erst los, als sie beide Hände darunter hatte."
+}

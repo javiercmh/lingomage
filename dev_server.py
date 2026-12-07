@@ -502,10 +502,11 @@ class Handler(SimpleHTTPRequestHandler):
                     arcs.append({'text': ' '.join(self.mock_words(str(event.get('event', '')), 60) for event in events), 'covers': [event.get('id') for event in events]})
                 response_text = json.dumps({'arcs': arcs})
             elif request_data.get('kind') == 'language-plan':
-                code = request_data.get('languageCode', 'de')
+                code = fixture_language(request_data.get('languageCode', 'de'))
                 # Three words and one grammar focus, so the waiting card's vocabulary warm-up has cards to show.
                 plans = {
                     'de': ([('Markt', 'market'), ('kaufen', 'to buy'), ('frisch', 'fresh')], ('zum Markt', 'zu + dem: going to a place.')),
+                    'en': ([('market', 'an open place where people buy and sell goods'), ('stroll', 'to walk slowly and comfortably'), ('outing', 'a short trip taken for enjoyment')], ('pick up', 'phrasal verb: to take or buy something')),
                     'ja': ([('公園', 'park', 'こうえん'), ('買う', 'to buy', 'かう'), ('パン', 'bread')], ('〜に行く', 'に marks where someone goes.')),
                     'ru': ([('рынок', 'market'), ('купить', 'to buy'), ('свежий', 'fresh')], ('на рынок', 'на + accusative: going to a place.')),
                     'es-CL': ([('feria', 'market'), ('comprar', 'to buy'), ('fresco', 'fresh')], ('ir a la feria', 'ir a + place: going somewhere.')),
@@ -695,6 +696,7 @@ class Handler(SimpleHTTPRequestHandler):
         words = [str(word) for word in words[:10]]
         samples = {
             'de': ('Ein kleiner Ausflug', 'Am Morgen gehen Mia und Leo zum Markt. Sie sehen viele Menschen und hören leise Musik. Mia kauft Brot und Leo findet einen roten Ball. Zusammen gehen sie zum Fluss. Die Sonne scheint, und der Tag ist sehr schön. Am Abend erzählen sie ihrer Familie von dem kleinen Ausflug.'),
+            'en': ('A Quiet Morning', 'In the morning, Maya and Sam walk to the market. They see many people and hear soft music. Maya buys fresh bread and Sam picks up a red ball. Together they stroll along the river. The sun is bright, and the breeze feels warm. In the evening, they tell their family about the outing.'),
             'ja': ('小さな一日', '今日はミアが町へ行きます。\n店でパンを買います。友だちと公園で話します。\n空は青く、風はやさしいです。\n二人は笑って家へ帰ります。'),
             'ru': ('Небольшая прогулка', 'Утром Маша идет на рынок. Там она встречает друга и покупает хлеб. Потом они гуляют у реки и слушают музыку. День теплый и спокойный. Вечером Маша возвращается домой и рассказывает семье о прогулке.'),
             'es-CL': ('Una tarde tranquila', 'Sofía sale a caminar por el barrio. Pasa por una feria y compra pan y palta. Después se junta con una amiga en una plaza. Conversan un rato y miran el cielo. Cuando baja el sol, vuelven a casa contentas.'),
@@ -704,6 +706,7 @@ class Handler(SimpleHTTPRequestHandler):
         story = '\n\n'.join([story] * repetitions)
         notes = {
             'de': [('Ausflug', 'outing', 'Ausflug'), ('Markt', 'market', 'Markt')],
+            'en': [('outing', 'a short trip taken for enjoyment', 'outing'), ('stroll', 'to walk slowly and comfortably', 'stroll')],
             'ja': [('公園', 'park', '公園'), ('買う', 'to buy', '買います')],
             'ru': [('рынок', 'market', 'рынок'), ('хлеб', 'bread', 'хлеб')],
             'es-CL': [('feria', 'market', 'feria'), ('palta', 'avocado', 'palta')],

@@ -12,7 +12,7 @@ import sys
 
 from wordfreq import get_frequency_list
 
-LANGUAGES = ['de', 'es', 'ja', 'ru']
+LANGUAGES = ['de', 'en', 'es', 'ja', 'ru']
 OUT = pathlib.Path(__file__).resolve().parents[2] / 'data' / 'word-frequency'
 
 

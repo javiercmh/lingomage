@@ -13,12 +13,12 @@ export const RUNS = path.join(ROOT, 'docs/evaluation/generation-tests/story-benc
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 // Fixed: changing a case makes scores incomparable with earlier runs. Add cases instead.
-const LANGUAGES = {de: 'German', ja: 'Japanese', ru: 'Russian', 'es-CL': 'Spanish'};
+const LANGUAGES = {de: 'German', en: 'English', ja: 'Japanese', ru: 'Russian', 'es-CL': 'Spanish'};
 const TOPICS = {
   '': 'Two friends at a railway station discover their tickets are for different destinations.',
   '-parcel': 'A customer and a shopkeeper misunderstand which parcel belongs to whom.'
 };
-const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1'], JLPT = ['N5', 'N4', 'N3', 'N2', 'N1'];
+const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], JLPT = ['N5', 'N4', 'N3', 'N2', 'N1'];
 export const rankOf = level => Math.max(CEFR.indexOf(level), JLPT.indexOf(level));
 
 // The requests the app sends for a new Scene with each topic and no other preferences (storyInput in js/app.js).

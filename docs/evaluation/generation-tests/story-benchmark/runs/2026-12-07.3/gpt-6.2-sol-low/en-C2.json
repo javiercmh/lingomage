@@ -1,0 +1,48 @@
+{
+  "id": "en-C2",
+  "language": "en",
+  "level": "C2",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.3",
+  "storyPromptHash": "d3ad3dac6b130748",
+  "createdAt": "2026-12-07T08:57:31.637Z",
+  "seconds": 47,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "departure board",
+        "meaning": "station display listing trains and their destinations"
+      },
+      {
+        "word": "terminus",
+        "meaning": "the last station on a train’s route"
+      },
+      {
+        "word": "double-check",
+        "meaning": "look again to make sure the details are right"
+      },
+      {
+        "word": "exchange",
+        "meaning": "swap a ticket for one to the intended destination"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for earlier assumptions",
+        "explanation": "Use a phrase like “I’d assumed” to contrast what a friend believed when booking with what the tickets show now."
+      },
+      {
+        "focus": "Contrastive ellipsis in dialogue",
+        "explanation": "Omit repeated words in a reply like “Mine says York; yours, Leeds” to put the emphasis on the two destinations."
+      }
+    ],
+    "guidance": "Let the mismatch emerge as the friends compare the printed place names. If ‘terminus’ matters, give a nearby clue by having one friend point to where the train ends, and keep that distinct from the destination printed on each ticket."
+  },
+  "draft": {
+    "title": "The Return Half",
+    "story": "Under the departure board, where people kept stopping abruptly and being resented for it, Nina handed Rob his ticket.\n\n‘Which platform?’ he asked.\n\n‘It hasn’t come up yet.’\n\nRob looked from his ticket to the board. ‘Leeds has. Platform six.’\n\n‘That’s the terminus.’ Nina pointed to the smaller line of text unspooling beneath the departure time. ‘It stops at York on the way.’\n\n‘Then why does my ticket say Leeds?’\n\nShe held out her hand. He gave her the ticket and watched her do what she always did when something refused to make sense: clear a small space for it. She tucked her coffee between her feet and laid both tickets on the flat lid of his suitcase.\n\n‘Mine says York,’ she said. ‘Yours, Leeds.’\n\n‘Can you double-check the returns?’\n\nNina turned both tickets over before she realised what he meant. The return halves were still in the envelope. She drew them out. His was from Leeds on Sunday afternoon; hers, from York on Sunday evening.\n\n‘That’s too specific to be a mistake,’ she said.\n\nA man edging past them caught the wheel of Rob’s suitcase with his own. Rob steadied the case with one hand and put the other flat over the tickets.\n\n‘I changed mine last night,’ he said. ‘I’d assumed they’d send me a new one separately. I didn’t realise it would change what you picked up at the machine.’\n\nNina bent to retrieve her coffee. It gave her something to do while she decided which part of that to answer.\n\n‘You could have told me you weren’t coming.’\n\n‘I was going to get off with you. The woman on the phone said I could break the journey at York. I thought I’d stay for lunch and go on afterwards.’\n\n‘And when were you going to tell me that?’\n\nHe looked up at the board. Platform six was still there, unwavering. ‘Before lunch.’\n\nNina laughed once, to her own surprise. He had a way of being scrupulously honest about the least important part of a lie. She remembered him at her kitchen table, choosing the Sunday train because it would give them time to walk by the river. She’d been the one who wanted to get home early.\n\n‘What’s in Leeds?’ she asked.\n\n‘A flat. I’m meant to see it at four.’\n\n‘You hate Leeds.’\n\n‘I hated visiting my dad in Leeds.’\n\nThe distinction was so plainly overdue that she felt embarrassed to have made him state it. She took a sip of coffee. It had gone lukewarm.\n\n‘Do you want me to see if I can exchange mine?’ she asked. ‘Come with you after lunch?’\n\nRob lifted his hand from the tickets. There were four of them on the suitcase lid, and for a moment neither of them reached for any.\n\n‘I don’t know,’ he said. Then, looking at her rather than the board, ‘I brought the photos. Would you look at those first?’\n\nNina slipped the tickets back into their envelope. They had twelve minutes. She nodded towards the bench beneath the board, where there was just enough room if they sat close."
+  },
+  "title": "The Return Half",
+  "story": "Under the departure board, where anyone who stopped short was made to feel the inconvenience of it, Nina handed Rob his ticket.\n\n‘Have we got a platform?’ he asked.\n\n‘Nothing yet.’\n\nRob glanced from his ticket to the board. ‘Leeds has. Platform six.’\n\n‘That’s the terminus.’ Nina pointed to the smaller print threading its way beneath the departure time. ‘It calls at York on the way.’\n\n‘Why have I got Leeds, then?’\n\nShe held out her hand. He passed her the ticket and watched her do what she always did when something wouldn’t tally: clear a little space around it. She wedged her coffee between her shoes and squared the two tickets on the lid of his suitcase.\n\n‘Mine says York,’ she said. ‘Yours, Leeds.’\n\n‘Can you double-check the returns?’\n\nNina had already turned both tickets over by the time she took his meaning. She fished the return halves out of the envelope. His was from Leeds on Sunday afternoon; hers, from York on Sunday evening.\n\n‘That’s a rather particular sort of mistake,’ she said.\n\nA man squeezing past snagged a wheel of Rob’s suitcase with one of his own. Rob caught the case with one hand and laid the other flat across the tickets.\n\n‘I changed mine last night,’ he said. ‘I’d assumed they’d issue the new one separately. It didn’t occur to me it would be there when you collected them.’\n\nNina stooped for her coffee, buying herself a moment to decide which part of that merited an answer.\n\n‘You could have said you weren’t coming.’\n\n‘I was getting off with you. The woman on the phone said I could break the journey at York. I thought I’d stay for lunch and carry on afterwards.’\n\n‘And when were you planning to mention that?’\n\nHe consulted the board, which still said platform six. ‘Before lunch.’\n\nA laugh escaped her, short enough that he might have missed it. He could be scrupulous about the one part of a lie that didn’t matter. At her kitchen table he’d picked the Sunday train himself, on the grounds that they’d have time for a walk by the river. She’d been the one angling for an early return.\n\n‘What’s in Leeds?’ she asked.\n\n‘A flat. I’ve got a viewing at four.’\n\n‘You hate Leeds.’\n\n‘I hated visiting my dad in Leeds.’\n\nThe distinction, once he’d made it, was obvious enough to make her wish she hadn’t obliged him to. She took a sip of coffee; it was barely warm.\n\n‘Shall I see if I can exchange mine?’ she asked. ‘Come along after lunch?’\n\nRob lifted his hand. All four tickets lay exposed on the suitcase lid, and for a moment neither of them reached for one.\n\n‘I don’t know.’ When he spoke again, he was looking at her rather than the board. ‘I brought the photos. Would you look at those first?’\n\nNina slid the tickets back into their envelope. They had twelve minutes. She nodded towards the bench beneath the board, where there was room for both of them if they sat close."
+}

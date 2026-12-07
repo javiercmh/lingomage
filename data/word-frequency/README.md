@@ -1,6 +1,6 @@
 # Word frequency lists
 
-`de.txt`, `es.txt`, `ja.txt` and `ru.txt` are the small word lists of [wordfreq](https://github.com/rspeer/wordfreq) 3.1.1 by Robyn Speer, written out by `scripts/word-frequency/build.py`. Line *i* (counted from 0) holds the words at −*i* centibels, separated by spaces, so a word's Zipf frequency is 9 − *i* / 100. Each list covers words with a Zipf value of at least 3.
+`de.txt`, `en.txt`, `es.txt`, `ja.txt` and `ru.txt` are the small word lists of [wordfreq](https://github.com/rspeer/wordfreq) 3.1.1 by Robyn Speer, written out by `scripts/word-frequency/build.py`. Line *i* (counted from 0) holds the words at −*i* centibels, separated by spaces, so a word's Zipf frequency is 9 − *i* / 100. Each list covers words with a Zipf value of at least 3.
 
 ## Licence
 

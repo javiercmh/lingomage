@@ -1,11 +1,16 @@
 {
-  "version": "2026-12-06.2",
+  "version": "2026-12-07.1",
   "basis": "Self-selected reading levels. Descriptions are adapted orientation aids; generation guides are app-authored and unvalidated.",
   "languages": {
     "de": {
       "beginner": "I am starting out, or I can understand familiar words and short sentences about daily life with help.",
       "intermediate": "I can follow a short everyday story and connect events, although I still need help with some words and longer sentences.",
       "advanced": "I can follow detailed stories, viewpoints, and implied meaning, even when the vocabulary or sentence structure is unfamiliar."
+    },
+    "en": {
+      "beginner": "I am starting out, or I can understand familiar English words and short sentences about daily life with help.",
+      "intermediate": "I can follow a short everyday story and connect events, although unfamiliar words and longer sentences can slow me down.",
+      "advanced": "I can follow detailed English stories, viewpoints, and implied meaning, although unfamiliar expressions may still need support."
     },
     "ja": {
       "beginner": "I can read hiragana and katakana. I am learning basic words and need support to understand short sentences and kanji.",
@@ -33,6 +38,11 @@
       "intermediate": "Everyday situations with connected sentences, common past forms, and some subordinate clauses.",
       "advanced": "Nuanced everyday or cultural situations with varied clause structures, idioms, and precise vocabulary."
     },
+    "en": {
+      "beginner": "Short, concrete scenes with familiar everyday words and simple present-tense sentences, using natural English.",
+      "intermediate": "Everyday situations with connected sentences, common past forms, and straightforward subordinate clauses, using natural English.",
+      "advanced": "Nuanced situations with varied clause structures, idioms, phrasal verbs, and precise vocabulary, using natural English."
+    },
     "ja": {
       "beginner": "Short, concrete scenes using common words, basic particles, and simple polite forms; keep kanji limited and provide readings.",
       "intermediate": "Familiar situations with connected sentences, common kanji with readings, and a mix of polite and plain forms where natural.",
@@ -51,6 +61,11 @@
   },
   "settingsDescriptions": {
     "de": {
+      "beginner": "Familiar words and short everyday sentences, with help.",
+      "intermediate": "Short everyday stories, with help for unfamiliar words.",
+      "advanced": "Detailed stories, viewpoints, and implied meaning."
+    },
+    "en": {
       "beginner": "Familiar words and short everyday sentences, with help.",
       "intermediate": "Short everyday stories, with help for unfamiliar words.",
       "advanced": "Detailed stories, viewpoints, and implied meaning."
@@ -110,6 +125,47 @@
           "label": "C2 (Proficient)",
           "description": "I can understand demanding texts, including fine distinctions in style and meaning.",
           "guide": "Use flexible, precise and sophisticated language appropriate to the narrative without gratuitous complexity. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
+        }
+      ]
+    },
+    "en": {
+      "framework": "CEFR",
+      "levels": [
+        {
+          "id": "A1",
+          "label": "A1 (Beginner)",
+          "description": "I can understand familiar names, everyday words and very simple sentences.",
+          "guide": "Use familiar concrete words, explicit subjects, one idea per clause and clear repetition. Use natural English word order, articles, tense and spelling."
+        },
+        {
+          "id": "A2",
+          "label": "A2 (Elementary)",
+          "description": "I can understand short everyday texts and find information in notices, menus and messages.",
+          "guide": "Use frequent everyday vocabulary and connected simple clauses; explain unfamiliar words through context. Use natural English word order, articles, tense and spelling."
+        },
+        {
+          "id": "B1",
+          "label": "B1 (Intermediate)",
+          "description": "I can follow connected stories about familiar situations, events and feelings.",
+          "guide": "Use connected narrative, common past forms, clear cause and effect and straightforward subordinate clauses. Use natural English word order, articles, tense, aspect and spelling."
+        },
+        {
+          "id": "B2",
+          "label": "B2 (Upper intermediate)",
+          "description": "I can follow detailed stories and viewpoints, including some implied meaning.",
+          "guide": "Use varied clauses, precise everyday vocabulary, natural phrasal verbs and viewpoints; keep references and narrative connections clear. Use natural English grammar and spelling."
+        },
+        {
+          "id": "C1",
+          "label": "C1 (Advanced)",
+          "description": "I can understand complex stories, subtle attitudes and unfamiliar styles with occasional support.",
+          "guide": "Use nuanced vocabulary, flexible syntax, idiomatic expressions and implied meaning; support uncommon or specialized expressions when useful. Use natural English grammar and spelling."
+        },
+        {
+          "id": "C2",
+          "label": "C2 (Proficient)",
+          "description": "I can understand demanding texts, including fine distinctions in style and meaning.",
+          "guide": "Use flexible, precise and sophisticated language appropriate to the narrative without gratuitous complexity. Use natural English grammar and spelling."
         }
       ]
     },

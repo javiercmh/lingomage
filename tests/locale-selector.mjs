@@ -20,6 +20,8 @@ assert.equal(baseLanguage('es-MX'), 'es');
 assert.equal(baseLanguage('es-419'), 'es');
 assert.equal(baseLanguage('de-AT'), 'de');
 assert.equal(baseLanguage('de'), 'de');
+assert.equal(baseLanguage('en-GB'), 'en');
+assert.equal(baseLanguage('en'), 'en');
 assert.equal(baseLanguage('ja-JP'), 'ja');
 assert.equal(baseLanguage('ru-RU'), 'ru');
 
@@ -27,15 +29,20 @@ assert.equal(languageKey('es-MX'), 'es-CL');
 assert.equal(languageKey('es-CL'), 'es-CL');
 assert.equal(languageKey('es'), 'es-CL');
 assert.equal(languageKey('de-AT'), 'de');
+assert.equal(languageKey('en-GB'), 'en');
+assert.equal(languageKey('en'), 'en');
 assert.equal(languageKey('ja-JP'), 'ja');
 assert.equal(languageKey('ru-RU'), 'ru');
 
 assert.equal(languageName('es-MX'), 'Spanish');
 assert.equal(languageName('de-CH'), 'German');
+assert.equal(languageName('en-AU'), 'English');
 assert.equal(languageName('ja-JP'), 'Japanese');
 assert.equal(languageName('ru-RU'), 'Russian');
 
 assert.equal(resolveLocale('de'), 'de-DE');
+assert.equal(resolveLocale('en'), 'en-US');
+assert.equal(resolveLocale('en-GB'), 'en-GB');
 assert.equal(resolveLocale('ja'), 'ja-JP');
 assert.equal(resolveLocale('ru'), 'ru-RU');
 assert.equal(resolveLocale('es'), 'es-CL');
@@ -46,6 +53,7 @@ assert.equal(resolveLocale('es-419'), 'es-419');
 
 assert.equal(defaultLocaleFor('es'), 'es-CL');
 assert.equal(defaultLocaleFor('de'), 'de-DE');
+assert.equal(defaultLocaleFor('en'), 'en-US');
 assert.equal(defaultLocaleFor('ja'), 'ja-JP');
 assert.equal(defaultLocaleFor('ru'), 'ru-RU');
 
@@ -53,17 +61,25 @@ assert.equal(selectedLocale('es-CL', {}), 'es-CL');
 assert.equal(selectedLocale('es-CL', { es: 'es-MX' }), 'es-MX');
 assert.equal(selectedLocale('es-CL', { es: 'invalid' }), 'es-CL');
 assert.equal(selectedLocale('de', { de: 'de-AT' }), 'de-AT');
+assert.equal(selectedLocale('en', {}), 'en-US');
+assert.equal(selectedLocale('en', { en: 'en-GB' }), 'en-GB');
 assert.equal(selectedLocale('ja', {}), 'ja-JP');
 assert.equal(selectedLocale('ru', {}), 'ru-RU');
 
 assert.equal(hasMultipleLocales('es-CL'), true);
 assert.equal(hasMultipleLocales('de'), true);
+assert.equal(hasMultipleLocales('en'), true);
 assert.equal(hasMultipleLocales('ja'), false);
 assert.equal(hasMultipleLocales('ru'), false);
 
 // Plain-language labels, sorted alphabetically per language.
 assert.deepEqual(localesFor('es').map(item => item.label), ['Argentina', 'Chile', 'Colombia', 'Latin America', 'Mexico', 'Spain']);
 assert.deepEqual(localesFor('de').map(item => item.label), ['Austria', 'Germany', 'Switzerland']);
+assert.deepEqual(localesFor('en').map(item => item.label), ['Australia', 'Canada', 'India', 'Ireland', 'United Kingdom', 'United States']);
+assert.equal(localeLabel('en-GB'), 'United Kingdom');
+assert.equal(localeLabel('en-US'), 'United States');
+assert.equal(validLocaleFor('en', 'en-AU'), true);
+assert.equal(validLocaleFor('en', 'de-AT'), false);
 assert.equal(localeLabel('es-419'), 'Latin America');
 assert.equal(localeLabel('es-CL'), 'Chile');
 assert.equal(localeLabel('de-AT'), 'Austria');
@@ -75,7 +91,7 @@ const profiles = JSON.parse(fs.readFileSync(new URL('../data/learning-profiles.j
 for (const level of profiles.standardizedLevels['es-CL'].levels) {
   assert.doesNotMatch(level.guide, /neutral Latin American Spanish/i, `Spanish ${level.id} guide should not hardcode neutral Spanish`);
 }
-for (const locale of ['es-CL', 'es-MX', 'es-419', 'de-AT', 'de-CH', 'ja-JP', 'ru-RU']) {
+for (const locale of ['es-CL', 'es-MX', 'es-419', 'de-AT', 'de-CH', 'en-US', 'en-GB', 'en-AU', 'ja-JP', 'ru-RU']) {
   assert.ok(planInstructions(locale).includes(localeGuide(locale)), `plan prompt includes localeGuide for ${locale}`);
   assert.ok(storyInstructions('Spanish', 'B1', 'Guide.', locale).includes(localeGuide(locale)), `story prompt includes localeGuide for ${locale}`);
   assert.ok(chapterInstructions('Spanish', 'B1', 'Guide.', 'continue', locale).includes(localeGuide(locale)), `continue prompt includes localeGuide for ${locale}`);

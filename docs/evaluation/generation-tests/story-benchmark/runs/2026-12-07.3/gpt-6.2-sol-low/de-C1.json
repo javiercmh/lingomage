@@ -1,0 +1,52 @@
+{
+  "id": "de-C1",
+  "language": "de",
+  "level": "C1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.3",
+  "storyPromptHash": "d3ad3dac6b130748",
+  "createdAt": "2026-12-07T08:56:44.419Z",
+  "seconds": 55,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Zielbahnhof",
+        "meaning": "the destination station"
+      },
+      {
+        "word": "die Zugbindung",
+        "meaning": "a ticket restriction to a specific train"
+      },
+      {
+        "word": "die Durchsage",
+        "meaning": "the station announcement over the speakers"
+      },
+      {
+        "word": "stutzig werden",
+        "meaning": "to notice that something seems off"
+      },
+      {
+        "word": "etwas stillschweigend voraussetzen",
+        "meaning": "to take something for granted without saying so"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Konjunktiv II der Vergangenheit",
+        "explanation": "Use a past counterfactual such as „Hätten wir die Tickets früher verglichen …“ to show what could have gone differently."
+      },
+      {
+        "focus": "zwar … aber",
+        "explanation": "Use this pair to acknowledge one fact before introducing the contrast that matters."
+      }
+    ],
+    "guidance": "Let the mismatch emerge as the friends compare the city names printed on their tickets. If Zugbindung affects their next move, make its meaning clear when one friend points out the specific train number on the ticket. Let a brief reply or hesitation hint at who assumed what."
+  },
+  "draft": {
+    "title": "Bis Halle",
+    "story": "Auf Gleis sieben reichte der Wind bis unter das Bahnsteigdach. Jonas stellte seinen Kaffeebecher auf die Bank und zog die beiden Fahrkarten aus der Innentasche. Nadja hatte ihre am Vorabend auf seinem Drucker ausgedruckt. Als sie gegangen war, hatte das Blatt noch im Ausgabefach gelegen.\n\n„Wagen zwölf“, sagte er und reichte ihr die obere Fahrkarte. „Du hast sogar einen Fensterplatz.“\n\n„Du nicht?“\n\n„Doch. Platz vierundvierzig.“\n\nNadja wurde stutzig. „Ich hab auch vierundvierzig.“\n\nSie legten die Blätter nebeneinander auf die Bank und hielten sie an den Ecken fest. Abfahrt 10.36 Uhr, ICE 803, Wagen zwölf. Nadja strich mit dem Zeigefinger über die Zeile darunter. Auf ihrer Fahrkarte stand als Zielbahnhof Halle (Saale) Hbf, auf seiner Leipzig Hbf.\n\n„Du steigst in Halle aus?“\n\nJonas hätte sich über seine Frage geärgert, wenn Nadja nicht im selben Augenblick gefragt hätte: „Du fährst bis Leipzig?“\n\nEine Durchsage bat darum, die gesamte Länge des Bahnsteigs zu nutzen. Jonas nahm seinen Becher von der Bank, obwohl niemand sich setzen wollte.\n\n„Als du gesagt hast, du würdest mitkommen“, sagte Nadja, „dachte ich, du meinst zu meiner Mutter.“\n\n„Ich dachte, du meinst die Zugfahrt.“\n\n„Die zwanzig Minuten bis Halle?“\n\nEr nickte. Es kam ihm jetzt ausgesprochen dürftig vor, ihr für zwanzig Minuten Gesellschaft angeboten und sich dafür am Vorabend noch bedankt zu haben, als hätte sie ihm einen Gefallen getan. Dabei hatte er sich tatsächlich darauf gefreut. Seit Wochen sahen sie einander fast nur noch im Vorbeigehen, unten vor der Haustür oder oben auf dem Treppenabsatz, wo immer einer von beiden schon den Schlüssel in der Hand hielt.\n\n„Hätten wir die Tickets gestern verglichen, hätte ich dich gleich gefragt“, sagte Nadja.\n\n„Ob ich mit zu deiner Mutter komme?“\n\n„Ob du mit reinkommst. Bis vor die Tür hätte ich es auch allein geschafft.“\n\nSie faltete ihr Blatt einmal in der Mitte, genau durch den Namen der Stadt. Jonas sah zu der Anzeige über ihnen. Noch vier Minuten.\n\n„Ich könnte in Halle mit aussteigen. Dann nehme ich später einen anderen Zug.“\n\nNadja tippte auf seine Fahrkarte. „Du hast Zugbindung. Da steht extra ICE 803.“\n\n„Dann kaufe ich eben noch eine.“\n\nSie sah ihn an. „Ich will nicht, dass du aussteigst, weil es dir peinlich ist, sitzen zu bleiben.“\n\nDer Kaffee war inzwischen lauwarm. Jonas trank trotzdem. Er hatte zwar in Leipzig erst am Nachmittag etwas vor, aber das war nicht der Grund, nach dem Nadja fragte. Hinter ihnen rollte ein Koffer über die Fuge zwischen zwei Betonplatten. Auf der Anzeige rückte die Abfahrtszeit um zwei Minuten nach hinten.\n\n„Weiß deine Mutter denn, dass du kommst?“, fragte er.\n\n„Seit gestern.“ Nadja schob die gefaltete Fahrkarte in ihre Manteltasche. „Du kannst mich ruhig fragen, warum ich hinfahre.“\n\nJonas stellte den Becher wieder ab. „Warum fährst du hin?“\n\nNadja sah kurz zum anderen Ende des Bahnsteigs, als müsste sie sich vergewissern, dass der Zug noch nicht kam. Dann setzte sie sich."
+  },
+  "title": "Bis Halle",
+  "story": "Auf Gleis sieben zog der Wind bis unters Bahnsteigdach. Jonas stellte seinen Kaffeebecher auf die Bank und zog die beiden Fahrkarten aus der Innentasche. Nadja hatte ihre am Vorabend bei ihm ausgedruckt und war gegangen, ohne das Blatt aus dem Ausgabefach zu nehmen.\n\n„Wagen zwölf.“ Er reichte ihr die obere Fahrkarte. „Du hast sogar einen Fensterplatz erwischt.“\n\n„Und du?“\n\n„Auch. Vierundvierzig.“\n\nNadja wurde stutzig. „Moment, ich hab auch vierundvierzig.“\n\nSie breiteten die Blätter nebeneinander auf der Bank aus und hielten die Ecken fest, damit der Wind sie nicht mitnahm. Abfahrt 10.36 Uhr, ICE 803, Wagen zwölf. Nadja fuhr mit dem Zeigefinger die Zeile darunter entlang. Auf ihrer Fahrkarte stand als Zielbahnhof Halle (Saale) Hbf, auf seiner Leipzig Hbf.\n\n„Du steigst in Halle aus?“\n\nJonas hätte sich über seine Frage geärgert, wäre Nadja ihm nicht im selben Augenblick mit ihrer eigenen ins Wort gefallen: „Du fährst bis Leipzig?“\n\nIn einer Durchsage wurden die Reisenden gebeten, sich über die gesamte Länge des Bahnsteigs zu verteilen. Jonas nahm seinen Becher von der Bank, obwohl niemand Anstalten machte, sich zu setzen.\n\n„Als du gesagt hast, du würdest mitkommen“, sagte Nadja, „dachte ich, du kommst mit zu meiner Mutter.“\n\n„Ich dachte, es geht bloß um die Zugfahrt.“\n\n„Um die zwanzig Minuten bis Halle?“\n\nEr nickte. Jetzt kam es ihm dürftig vor, ihr für zwanzig Minuten Gesellschaft angeboten und sich am Vorabend auch noch dafür bedankt zu haben, als hätte sie ihm einen Gefallen getan. Dabei hatte er sich tatsächlich auf die Fahrt gefreut. Seit Wochen liefen sie sich fast nur noch an der Haustür oder oben auf dem Treppenabsatz über den Weg, und immer hatte einer von beiden schon den Schlüssel in der Hand.\n\n„Hätten wir die Tickets gestern verglichen, hätte ich dich gleich gefragt“, sagte Nadja.\n\n„Ob ich mit zu deiner Mutter komme?“\n\n„Ob du mit reinkommst. Bis vor die Tür hätte ich’s auch allein geschafft.“\n\nSie faltete ihr Blatt in der Mitte, der Knick ging genau durch den Namen der Stadt. Jonas blickte zur Anzeige hoch. Noch vier Minuten.\n\n„Ich kann doch in Halle mit aussteigen und später weiterfahren.“\n\nNadja tippte auf seine Fahrkarte. „Du hast Zugbindung. Siehst du? ICE 803. Die Karte gilt nur für den hier.“\n\n„Dann kauf ich mir eben noch eine.“\n\nSie sah ihn an. „Ich will nicht, dass du bloß aussteigst, weil’s dir peinlich wäre, sitzen zu bleiben.“\n\nDer Kaffee war nur noch lauwarm. Jonas nahm trotzdem einen Schluck. Er hatte zwar in Leipzig erst am Nachmittag etwas vor, aber darum ging es Nadja nicht. Hinter ihnen rumpelten Kofferrollen über die Fuge zwischen zwei Betonplatten. Auf der Anzeige sprang die Abfahrtszeit um zwei Minuten nach hinten.\n\n„Weiß deine Mutter überhaupt, dass du kommst?“, fragte er.\n\n„Seit gestern.“ Nadja steckte die gefaltete Fahrkarte in die Manteltasche. „Du kannst mich ruhig fragen, warum ich zu ihr fahre.“\n\nJonas stellte den Becher wieder ab. „Warum fährst du hin?“\n\nNadja blickte kurz ans andere Ende des Bahnsteigs, als wollte sie sich vergewissern, dass der Zug noch nicht in Sicht war. Dann setzte sie sich."
+}

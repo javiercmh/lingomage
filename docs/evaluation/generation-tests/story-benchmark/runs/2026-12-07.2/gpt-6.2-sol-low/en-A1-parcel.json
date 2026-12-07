@@ -1,0 +1,44 @@
+{
+  "id": "en-A1-parcel",
+  "language": "en",
+  "level": "A1",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-07.2",
+  "storyPromptHash": "a991716c7c81c32c",
+  "createdAt": "2026-12-07T08:26:33.651Z",
+  "seconds": 19,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "parcel",
+        "meaning": "a box sent to someone"
+      },
+      {
+        "word": "shopkeeper",
+        "meaning": "the person who runs the shop"
+      },
+      {
+        "word": "customer",
+        "meaning": "a person the shopkeeper helps"
+      },
+      {
+        "word": "label",
+        "meaning": "a piece of paper with a name on it"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "my and your",
+        "explanation": "Use “my” and “your” before “parcel” to show who it belongs to."
+      },
+      {
+        "focus": "Is this ...?",
+        "explanation": "Use “Is this your parcel?” to ask who a parcel belongs to."
+      }
+    ],
+    "guidance": "Keep both boxes on the shop counter. Show the shopkeeper handing a box to the customer, then have the customer point to the label and say, “That’s not my name.” Give the boxes different colors so readers can follow the mix-up."
+  },
+  "title": "The Two Parcels",
+  "story": "Anna walks into a small shop. Two parcels sit on the counter. One is a red box. The other is a blue box.\n\n“Hello,” Anna says. “I’m here for my parcel.”\n\nBen, the shopkeeper, picks up the blue box. “Here’s your parcel,” he says. He hands it to Anna.\n\nAnna puts the box back on the counter. She points to the label, a white piece of paper with a name on it.\n\n“That’s not my name,” she says. “It says Ben.”\n\n“Oh!” Ben says. “That’s my parcel.”\n\nAnna looks at the red box. “Is this your parcel too?” she asks. “It says Ben here too.”\n\nBen looks at the label on the red box. “Yes, but look here.” He points to a second line. “It says ‘For Anna.’ My name is on it because it came to my shop.”\n\n“So the red one is my parcel,” Anna says.\n\n“Yes,” says Ben. “But now I want to look at the blue one again. Does it have a second line too?”"
+}
