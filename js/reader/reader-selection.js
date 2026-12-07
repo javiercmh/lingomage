@@ -220,6 +220,9 @@ export function createReaderSelection({
   function openExplainDialog(passage) {
     if (!passage) return;
     explainDraft = passage;
+    window.getSelection()?.removeAllRanges();
+    clearTimeout(selectionTimer);
+    state.readerSelection = null;
     $('selection-toolbar').hidden = true;
     const quote = $('explain-quote');
     quote.textContent = passage.text;

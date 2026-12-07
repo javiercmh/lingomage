@@ -135,12 +135,15 @@ function deferred() {
   });
   await clickAndCheck('selection-define', pending.define);
 
-  // Tapping Explain opens the bottom sheet without starting a request; cancelling makes no request.
+  // Tapping Explain opens the bottom sheet without starting a request and clears native selection handles.
   let explainCalls = 0;
   const baseExplainHandler = explainHandler;
   explainHandler = (...args) => { explainCalls++; return baseExplainHandler(...args); };
+  selectionCleared = false;
   buttons['selection-explain'].dispatch('click');
   await flush();
+  assert.equal(selectionCleared, true, 'Explain clears the native selection so mobile handles do not float over the sheet');
+  assert.equal(state.readerSelection, null, 'Explain clears readerSelection once captured in the sheet draft');
   assert.equal(buttons['selection-toolbar'].hidden, true, 'Explain closes the selection toolbar when opening the sheet');
   assert.equal(dom.$('explain-dialog').open, true, 'Explain opens the bottom sheet');
   assert.equal(dom.$('explain-quote').textContent, 'Hallo', 'Explain sheet quotes the selected passage');
@@ -158,6 +161,7 @@ function deferred() {
   assert.equal(explainCalls, 0, 'Cancelling the Explain sheet makes no AI request');
 
   // Re-opening resets the field and submitting with a blank question hands off to Explain.
+  state.readerSelection = { kind: 'body', text: 'Hallo', language: 'de', languageTag: 'de-DE', storyId: 's', chapterId: 'c', versionId: 'v', start: 0, end: 5 };
   buttons['selection-toolbar'].hidden = false;
   buttons['selection-explain'].dispatch('click');
   await flush();
@@ -170,6 +174,7 @@ function deferred() {
   assert.equal(dom.$('explain-dialog').open, false, 'Explain sheet closes at AI task handoff');
   pending.generation.resolve({});
 
+  state.readerSelection = { kind: 'body', text: 'Hallo', language: 'de', languageTag: 'de-DE', storyId: 's', chapterId: 'c', versionId: 'v', start: 0, end: 5 };
   globalThis.navigator.clipboard.writeText = async text => { assert.equal(text, 'Hallo'); throw Error('clipboard denied'); };
   buttons['selection-toolbar'].hidden = false;
   buttons['selection-copy'].dispatch('click'); await flush();
