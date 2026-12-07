@@ -18,6 +18,10 @@ Sixty fixed cases: English, German, Russian and Spanish at A1 to C2, and Japanes
 
 Never edit or regenerate a saved story. Git tracks only the newest complete run, the one `.gitignore` names; older runs and experiment stories stay local (those from before 2026-12-07.8 are also in Git history up to commit `c584064`). `PROMPT_VERSION` also changes for notes or help prompts, so a run counts as current while its plan prompt and its cases' prompts and inputs are unchanged. Cases added later join the current run.
 
+## Published fiction
+
+`reference/` holds ten public-domain excerpts, two per language and about as long as a C2 story, each with author, title, year and source: Joyce, Mansfield, Kafka, Mann, Quiroga, Arlt, Chekhov, Ilf and Petrov, and two by Dazai. They are scenes chosen to stand alone, mostly from the middle or end of a work. `reference/judgements.json` scores them together with one run's C1/N1 and C2 stories. Copyrighted texts stay out.
+
 ## Use
 
 ```sh

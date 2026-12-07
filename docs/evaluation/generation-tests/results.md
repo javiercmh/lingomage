@@ -223,6 +223,23 @@ C2 now measures hardest in every language except English (1.17 against 1.63 at C
 
 Limits: several prompt versions are mixed in the earlier set; one reading per judge; the Claude judge is the same model that wrote the prompts; the difficulty scale runs from beginner to near-native, so it invites matching levels; no qualified language review. Higher scores are not a learning effect.
 
+## C2 beside published fiction (2026-12-07)
+
+Question: how close are the C2 stories to good fiction? Gemini 4 Neon and a fresh Claude Opus 5.5 session scored [ten published excerpts](story-benchmark/README.md#published-fiction) shuffled with the 20 C1/N1 and C2 stories of run 2026-12-07.8, without titles or authors ([scores](story-benchmark/reference/judgements.json)).
+
+| Mean: Gemini / Claude | C1/N1 | C2 | Published fiction |
+| --- | --- | --- | --- |
+| Measured difficulty | 1.27 | 1.42 | 2.51 |
+| Difficulty | 3.0 / 3.2 | 3.7 / 4.0 | 4.3 / 4.3 |
+| Register contrast | 1.8 / 2.4 | 4.8 / 4.2 | 3.9 / 4.2 |
+| Unstated meaning | 2.1 / 3.0 | 4.4 / 4.1 | 3.9 / 3.9 |
+| Naturalness | 3.9 / 4.2 | 4.9 / 3.9 | 5.0 / 4.9 |
+| Easy to follow | 4.9 / 3.9 | 4.6 / 3.0 | 4.7 / 4.4 |
+
+C2 is at or above published fiction in register contrast and unstated meaning, and below it in difficulty. Claude also finds C2 clearly harder to follow and less natural; Gemini sees almost no difference there.
+
+A first Claude scoring used mostly openings: unstated meaning averaged 3.1 instead of 3.9, so the choice of excerpt matters as much as the author. Other limits: both judges recognized all ten excerpts, so reputation may raise their scores; most are about a century old; measured difficulty varies widely between excerpts (0.2 to 5.4), because some authors write very long sentences; two excerpts per language; and both judges scored the same stories mostly lower than in the previous section, so only scores from one session compare.
+
 ## Neutral Spanish (2026-12-06)
 
 The Spanish guides now ask for neutral Latin American Spanish (prompt 2026-12-06.3). The ten Spanish benchmark cases, GPT-6.2 Sol low, were written with the language code `es-CL` (kept; the saved run) and `es-419` (`story-benchmark/experiments/spanish-code-2026-12-06/es-419/`). Chilean towns appear in all five ticket stories of the earlier run, one with the new guides and `es-CL`, and none with `es-419`; no local slang was found in any of the ten-story sets. One reader's check, not a qualified language review.

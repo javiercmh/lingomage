@@ -1,0 +1,559 @@
+{
+ "run": "2026-12-07.8",
+ "date": "2026-12-07",
+ "judges": {
+  "gemini": "Gemini 4 Neon",
+  "claude": "Claude Opus 5.5, fresh session; the same model wrote the prompts of the generated stories"
+ },
+ "method": "Each judge read every text once, in full. The ten published excerpts were shuffled within each language under neutral codes with the run's C1/N1 and C2 stories, without titles or authors. Both judges recognized all ten excerpts. Scores differ from the same stories' scores in the run's own judgements, so compare within this file.",
+ "instructions": {
+  "task": "You are an independent, blind literary and language judge. The texts are short stories or scenes from longer ones, from various sources; you are not told which. Some start or stop in the middle of a story: judge only what is there, and do not count missing earlier or later events as a fault. If you recognize a text or its author, do not let reputation, or what you know of the rest of the story, change its scores. Read every text in full; use no script or keyword counts. Give five whole-number scores from 1 to 5 and a note of at most 15 words. Use the whole scale, and the same standard in every language.",
+  "register": "Contrast of register and voice. 1 = everyone and the narrator speak the same neutral language; 3 = some noticeable differences; 5 = narrator and speakers are clearly distinct and a shift of register changes what is going on between people.",
+  "unstated": "Meaning left for the reader to infer. 1 = everything is said outright; 3 = some feeling or motive must be inferred; 5 = the most important motive, feeling or fact is never stated, yet the text gives enough evidence to work it out. Mere vagueness or a cliffhanger does not count.",
+  "natural": "Would a good native writer write it like this, for that level of simplicity? 1 = clearly unnatural or wrong; 3 = acceptable with several stiff spots; 5 = fully natural. Simple language alone is not a fault, nor are old-fashioned spelling and usage.",
+  "followable": "Is it clear at first reading what physically happens, who is who and whose thing is whose? 1 = confusing; 3 = needs rereading in places; 5 = effortless. Judge clarity of events, not difficulty of language.",
+  "difficulty": "How hard the language (vocabulary, idiom, syntax) is for a foreign learner. 1 = beginner, 2 = elementary, 3 = intermediate, 4 = advanced, 5 = near-native. Do not count a confusing plot here."
+ },
+ "scores": {
+  "de-C1": {
+   "gemini": {
+    "register": 1,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Clear, natural station mix-up between two Frankfurts, with flat register and explicit feelings."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Believable friends; hurt and reflexes partly explained; luggage briefly inconsistent."
+   }
+  },
+  "de-C1-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 3,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Clear parcel mix-up with a couple of stiff narrator lines and explicit reasoning."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Dry shopkeeper voice; mistake clear; final reasoning somewhat spelled out."
+   }
+  },
+  "de-C2": {
+   "gemini": {
+    "register": 4,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Sharp collective narration and formal counter inquiry expose a friend's secret Erfurt plans."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Communal queue voice; polite inquiry signals suspicion; friend's plan inferred."
+   }
+  },
+  "de-C2-parcel": {
+   "gemini": {
+    "register": 5,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Icy Sie versus casual du reshapes the encounter while concealing a guarded personal sender."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Du/Sie shift carries coolness; concealed sender hinted; label geometry laborious."
+   }
+  },
+  "de-kafka": {
+   "gemini": {
+    "register": 3,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Stark, uncanny prose implies an unnamed execution through K.'s calm irony and lifeless grip."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Official stiffness and K.'s readiness imply execution without stating it."
+   }
+  },
+  "de-mann": {
+   "gemini": {
+    "register": 4,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 5,
+    "note": "Masterful, dense prose lets an unnamed epidemic emerge through euphemisms, smells, and denials."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 5,
+    "note": "Ornate narrator against evasive locals; the epidemic is never named."
+   }
+  },
+  "en-C1": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural, effortless banter over mismatched train tickets, with feelings and misunderstandings mostly stated."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 3,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural banter; affection and misunderstanding are mostly explained."
+   }
+  },
+  "en-C1-parcel": {
+   "gemini": {
+    "register": 3,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Clean, natural parcel mix-up; Nina's letter hesitation is stated, Mr Bell's tact implied."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Tidy polite mix-up; letter's meaning withheld; motives partly explained."
+   }
+  },
+  "en-C2": {
+   "gemini": {
+    "register": 4,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Formal shift and withheld Glasgow ticket convey quiet hurt and lingering intimacy."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Formal offer exposes separation; Glasgow left unsaid; itinerary clues need effort."
+   }
+  },
+  "en-C2-parcel": {
+   "gemini": {
+    "register": 5,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Witty register shifts resolve a parcel dispute, hinting at an unstated personal connection."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 3,
+    "natural": 3,
+    "followable": 2,
+    "difficulty": 4,
+    "note": "Mock-pompous narrator contrasts with blunt customer; parcel logic is muddled."
+   }
+  },
+  "en-joyce": {
+   "gemini": {
+    "register": 3,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Plain Irish prose conceals devastating unspoken truths about death, loneliness, and quiet pity."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Innocent narration hides clay omen and skipped verse's significance."
+   }
+  },
+  "en-mansfield": {
+   "gemini": {
+    "register": 4,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Brutal youthful speech shatters lyrical self-delusion; heartbreak emerges only through unstated closing actions."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Rapture broken by cruel slang; her hurt is displaced onto the fur."
+   }
+  },
+  "es-CL-C1": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural Chilean prose with clear events, explicit feelings, and an unforeshadowed cliffhanger ending."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 3,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Smooth and clear; Paula's hopes mostly explained, waiting person hinted."
+   }
+  },
+  "es-CL-C1-parcel": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Effortless, friendly Chilean prose where both the name mix-up and realization are stated outright."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Shared-name confusion takes thought; her resentment is only partly inferred."
+   }
+  },
+  "es-CL-C2": {
+   "gemini": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Icy usted destroys a ticket bluff, revealing quiet betrayal and tenderness without saying either."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Chilly usted marks betrayal; secret Talca visit emerges through objects."
+   }
+  },
+  "es-CL-C2-parcel": {
+   "gemini": {
+    "register": 5,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Sudden formal usted resolves a parcel claim while quietly protecting pride and hinting jealousy."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Sudden usted changes the mood; father quietly saves her face."
+   }
+  },
+  "es-arlt": {
+   "gemini": {
+    "register": 4,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 3,
+    "difficulty": 5,
+    "note": "Vivid, difficult Rioplatense voices; motives are mostly explicit, and missing punctuation blurs speakers."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 5,
+    "note": "Vivid River Plate speech against ornate narration; suspicion stated outright."
+   }
+  },
+  "es-quiroga": {
+   "gemini": {
+    "register": 4,
+    "unstated": 3,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Sharp contrast between subdued jeweler and hysterical wife; Kassim's chilling final resolve stays unspoken."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Hysterical demands against his meek replies; his hidden resolve builds."
+   }
+  },
+  "ja-C2": {
+   "gemini": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "One cold keigo refusal shatters shared plans, conveying unspoken separation and quiet heartbreak."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 5,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Cold polite refusal signals parting; deliberate different train never explained."
+   }
+  },
+  "ja-C2-parcel": {
+   "gemini": {
+    "register": 5,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Graceful keigo-to-familiar shift evokes lifelong warmth and unspoken concern for an aging mother."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Service formality melts into familiarity; mother's decline hinted; speakers sometimes blur."
+   }
+  },
+  "ja-N1": {
+   "gemini": {
+    "register": 2,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Natural, clear station conversation; Natsu's heavier agenda with her mother is lightly implied."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 3,
+    "note": "Mother conflict implied quietly; voices similar; some thoughts explained."
+   }
+  },
+  "ja-N1-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Clear, polite parcel mix-up with slightly neat dialogue and gentle unspoken sisterly care."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 3,
+    "note": "Polite deictic confusion; sister's care inferred; spatial layout needs attention."
+   }
+  },
+  "ja-dazai-joseito": {
+   "gemini": {
+    "register": 4,
+    "unstated": 3,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 5,
+    "note": "Fierce teen monologue clashes with polite mask; family vulnerability underlies explicitly voiced resentment."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 2,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Vivid private tirade against polite hypocrisy; feelings stated outright."
+   }
+  },
+  "ja-dazai-villon": {
+   "gemini": {
+    "register": 4,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Distinct period voices; unspoken assault silently drives her detached choice to leave home."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Polite narration understates assault; chatty husband and despair left implicit."
+   }
+  },
+  "ru-C1": {
+   "gemini": {
+    "register": 1,
+    "unstated": 1,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Clear, natural station mix-up over Yaroslavl and Danilov, with uniform voice and explicit explanations."
+   },
+   "claude": {
+    "register": 2,
+    "unstated": 2,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 3,
+    "note": "Good-natured dialogue; travel misunderstanding is fully explained but convoluted."
+   }
+  },
+  "ru-C1-parcel": {
+   "gemini": {
+    "register": 2,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 5,
+    "difficulty": 3,
+    "note": "Smooth, clear parcel mix-up gently hinting at sibling estrangement and quiet reconciliation."
+   },
+   "claude": {
+    "register": 3,
+    "unstated": 3,
+    "natural": 4,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "Brothers' estrangement hinted; a few forced exchanges in the parcel confusion."
+   }
+  },
+  "ru-C2": {
+   "gemini": {
+    "register": 5,
+    "unstated": 5,
+    "natural": 5,
+    "followable": 4,
+    "difficulty": 4,
+    "note": "One icy formal demand halts a ticket swap, exposing a deliberate parting without explanation."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Choral narrator; sudden formality marks rupture; Lyonya's plan is inferred."
+   }
+  },
+  "ru-C2-parcel": {
+   "gemini": {
+    "register": 5,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Formal receipt demand melts into intimate warmth, subtly revealing pride and deep old affection."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 4,
+    "natural": 4,
+    "followable": 3,
+    "difficulty": 4,
+    "note": "Shop formality yields to ты; affection shown by cup; parcels fiddly."
+   }
+  },
+  "ru-chekhov": {
+   "gemini": {
+    "register": 4,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Stark voice and pronoun contrast; silent watermelon-eating deepens emotional chasm alongside explicit narration."
+   },
+   "claude": {
+    "register": 4,
+    "unstated": 3,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 4,
+    "note": "Вы/ты asymmetry and watermelon reveal distance; feelings often stated."
+   }
+  },
+  "ru-ilf-petrov": {
+   "gemini": {
+    "register": 5,
+    "unstated": 3,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 5,
+    "note": "Dazzling satirical register shifts clinch a bribe; narrator states key thoughts and hidden facts."
+   },
+   "claude": {
+    "register": 5,
+    "unstated": 4,
+    "natural": 5,
+    "followable": 5,
+    "difficulty": 5,
+    "note": "Brilliant mock-courtesy; both lie knowingly while negotiating a bribe."
+   }
+  }
+ }
+}
