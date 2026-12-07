@@ -11,6 +11,7 @@ function deferred() {
 (async () => {
   const { loadFactory, deps, stubDom, bridge } = await import('./support/factory-harness.mjs');
   const createReaderSelection = await loadFactory('js/reader/reader-selection.js', 'createReaderSelection');
+  const explainChipsFor = await loadFactory('js/reader/reader-selection.js', 'explainChipsFor');
   const createReaderRequests = await loadFactory('js/reader/reader-requests.js', 'createReaderRequests');
   const flush = async () => { await new Promise(resolve => setTimeout(resolve, 0)); };
 
@@ -66,8 +67,8 @@ function deferred() {
     return pending.define.promise;
   };
   let explainHandler = (_kind, _action, _followUp, _selection, onTaskStarted) => {
-    assert.equal(buttons['selection-explain'].getAttribute('aria-busy'), 'true', 'Explain stays active while the AI task is being created');
-    assert.equal(buttons['selection-toolbar'].hidden, false, 'Explain toolbar stays visible until handoff');
+    assert.equal(dom.$('explain-submit').getAttribute('aria-busy'), 'true', 'Explain submit stays active while the AI task is being created');
+    assert.equal(dom.$('explain-dialog').open, true, 'Explain sheet stays open until handoff');
     onTaskStarted();
     return pending.generation.promise;
   };
@@ -134,11 +135,39 @@ function deferred() {
   });
   await clickAndCheck('selection-define', pending.define);
 
+  // Tapping Explain opens the bottom sheet without starting a request; cancelling makes no request.
+  let explainCalls = 0;
+  const baseExplainHandler = explainHandler;
+  explainHandler = (...args) => { explainCalls++; return baseExplainHandler(...args); };
   buttons['selection-explain'].dispatch('click');
   await flush();
-  assert.equal(buttons['selection-explain'].getAttribute('aria-busy'), 'false', 'Explain clears at AI task handoff');
-  assert(!buttons['selection-explain'].classList.contains('selection-action-active'), 'Explain is no longer highlighted during generation');
-  assert.equal(buttons['selection-toolbar'].hidden, true, 'Explain toolbar closes at AI task handoff');
+  assert.equal(buttons['selection-toolbar'].hidden, true, 'Explain closes the selection toolbar when opening the sheet');
+  assert.equal(dom.$('explain-dialog').open, true, 'Explain opens the bottom sheet');
+  assert.equal(dom.$('explain-quote').textContent, 'Hallo', 'Explain sheet quotes the selected passage');
+  assert.equal(dom.$('explain-submit').textContent, 'Explain', 'Empty question keeps Explain button label');
+  assert.equal(explainCalls, 0, 'Opening the Explain sheet makes no AI request');
+  assert(dom.$('explain-chips').children.length >= 3, 'Explain sheet renders suggested question chips');
+
+  // Tapping a chip pre-fills the question and updates the submit label; cancelling closes with no request.
+  dom.$('explain-chips').children[0].dispatch('click');
+  assert(dom.$('explain-question').value.trim().length > 0, 'Tapping a chip fills the question box');
+  assert.equal(dom.$('explain-submit').textContent, 'Ask & Explain', 'Non-empty question updates submit label');
+  dom.$('explain-cancel').dispatch('click');
+  dom.$('explain-dialog').dispatch('close');
+  assert.equal(dom.$('explain-dialog').open, false, 'Cancel closes the Explain sheet');
+  assert.equal(explainCalls, 0, 'Cancelling the Explain sheet makes no AI request');
+
+  // Re-opening resets the field and submitting with a blank question hands off to Explain.
+  buttons['selection-toolbar'].hidden = false;
+  buttons['selection-explain'].dispatch('click');
+  await flush();
+  assert.equal(dom.$('explain-question').value, '', 'Re-opening clears previous question draft');
+  dom.$('explain-form').dispatch('submit');
+  await flush();
+  assert.equal(explainCalls, 1, 'Submitting the Explain sheet starts the explanation');
+  assert.equal(dom.$('explain-submit').getAttribute('aria-busy'), 'false', 'Explain submit clears at AI task handoff');
+  assert(!dom.$('explain-submit').classList.contains('selection-action-active'), 'Explain submit is no longer highlighted during generation');
+  assert.equal(dom.$('explain-dialog').open, false, 'Explain sheet closes at AI task handoff');
   pending.generation.resolve({});
 
   globalThis.navigator.clipboard.writeText = async text => { assert.equal(text, 'Hallo'); throw Error('clipboard denied'); };
@@ -227,36 +256,54 @@ function deferred() {
     explainHandler = (kind, action, followUp, sel, onTaskStarted) =>
       requests.explainSelection(kind, action, followUp, sel, () => { handoffs++; onTaskStarted(); });
 
-    // 1. Failed aiSession.start never triggers handoff.
-    state.readerSelection = { kind: 'body', text: 'Hallo', languageTag: 'de-DE', storyId: 's', chapterId: 'c', versionId: 'v', start: 0, end: 5, profile: {} };
+    // 1. Failed aiSession.start never triggers handoff and keeps the sheet open with the typed question.
+    state.readerSelection = { kind: 'body', text: 'Hallo', language: 'de', languageTag: 'de-DE', storyId: 's', chapterId: 'c', versionId: 'v', start: 0, end: 5, profile: {} };
     buttons['selection-toolbar'].hidden = false;
     startDeferred = deferred(); waitDeferred = deferred();
     buttons['selection-explain'].dispatch('click');
     await flush();
-    assert.equal(buttons['selection-explain'].getAttribute('aria-busy'), 'true');
-    assert.equal(buttons['selection-toolbar'].hidden, false);
+    dom.$('explain-question').value = 'Why is this capitalized?';
+    dom.$('explain-question').dispatch('input');
+    dom.$('explain-form').dispatch('submit');
+    await flush();
+    assert.equal(dom.$('explain-submit').getAttribute('aria-busy'), 'true');
+    assert.equal(dom.$('explain-dialog').open, true);
     startDeferred.reject(new Error('start failed'));
     await flush();
     assert.equal(handoffs, 0, 'Explain handoff does not fire if aiSession.start fails');
-    assert.equal(buttons['selection-explain'].getAttribute('aria-busy'), 'false');
+    assert.equal(dom.$('explain-submit').getAttribute('aria-busy'), 'false');
+    assert.equal(dom.$('explain-dialog').open, true, 'Explain sheet stays open on start failure');
+    assert.equal(dom.$('explain-question').value, 'Why is this capitalized?', 'Typed question is preserved on start failure');
 
-    // 2. Successful aiSession.start hands off immediately while ai.wait is still pending.
+    // 2. Successful aiSession.start hands off immediately while ai.wait is still pending, preserving the initial question.
     startDeferred = deferred(); waitDeferred = deferred();
-    buttons['selection-toolbar'].hidden = false;
-    state.readerSelection = { kind: 'body', text: 'Hallo', languageTag: 'de-DE', storyId: 's', chapterId: 'c', versionId: 'v', start: 0, end: 5, profile: {} };
-    buttons['selection-explain'].dispatch('click');
+    dom.$('explain-form').dispatch('submit');
     await flush();
-    assert.equal(buttons['selection-explain'].getAttribute('aria-busy'), 'true', 'Explain stays busy until aiSession.start resolves');
-    assert.equal(buttons['selection-toolbar'].hidden, false, 'Explain toolbar stays visible until aiSession.start resolves');
+    assert.equal(dom.$('explain-submit').getAttribute('aria-busy'), 'true', 'Explain submit stays busy until aiSession.start resolves');
+    assert.equal(dom.$('explain-dialog').open, true, 'Explain sheet stays open until aiSession.start resolves');
     startDeferred.resolve('req-1');
     await flush();
-    assert.equal(buttons['selection-toolbar'].hidden, true, 'Explain handoff follows aiSession.start before ai.wait completes');
-    assert.equal(buttons['selection-explain'].getAttribute('aria-busy'), 'false');
-    assert(!buttons['selection-explain'].classList.contains('selection-action-active'));
+    assert.equal(dom.$('explain-dialog').open, false, 'Explain handoff follows aiSession.start before ai.wait completes');
+    assert.equal(dom.$('explain-submit').getAttribute('aria-busy'), 'false');
+    assert(!dom.$('explain-submit').classList.contains('selection-action-active'));
     waitDeferred.resolve(JSON.stringify({ explanation: 'Hello' }));
     await flush();
     assert.equal(reqStory.chapters[0].help.length, 1);
+    assert.equal(reqStory.chapters[0].help[0].followUp, 'Why is this capitalized?');
   }
+
+  // Per-language Explain chips match the evidence-aligned labels and distinct language-specific questions.
+  const chipLanguages = ['de', 'en', 'ja', 'ru', 'es-CL'];
+  const middleQuestions = new Set();
+  for (const lang of chipLanguages) {
+    const chips = explainChipsFor(lang);
+    const expectedLabels = lang === 'en'
+      ? ['Phrase meaning', 'How it connects', 'Who does what?']
+      : ['Phrase meaning', 'Why this form?', 'Who does what?'];
+    assert.deepEqual(chips.map(c => c.label), expectedLabels, `${lang} uses expected chip labels`);
+    middleQuestions.add(chips[1].question);
+  }
+  assert.equal(middleQuestions.size, chipLanguages.length, 'Each supported language has its own tailored second chip question');
 
   assert.match(fs.readFileSync('css/style.css', 'utf8'), /\.selection-toolbar button\.selection-action-active/);
   assert.match(fs.readFileSync('css/style.css', 'utf8'), /\.selection-toolbar button:focus-visible \{ outline:/);

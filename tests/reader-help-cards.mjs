@@ -471,3 +471,36 @@ function treeDom() {
   assert.equal(revealed.length, 2, 'keyboard activation is never swallowed');
   console.log('PASS tapping outside a vocabulary note closes it without opening another');
 }
+
+// 10. Initial explanation with an optional question renders the question in loading and saved cards.
+{
+  const dom = treeDom();
+  globalThis.document = dom.document;
+  const version = { id: 'v1', story: 'Brot und Käse.' };
+  const chapter = {
+    id: 'c1',
+    help: [
+      { id: 'with-q', kind: 'explain', passage: 'Brot', start: 0, end: 4, versionId: 'v1', text: 'Answer.', followUp: 'Why is this capitalized?' },
+      { id: 'no-q', kind: 'explain', passage: 'Käse', start: 9, end: 13, versionId: 'v1', text: 'Cheese.', followUp: '' }
+    ]
+  };
+  const story = { id: 'S', language: 'de', chapters: [chapter] };
+  const cards = createHelpCards(deps({
+    $: dom.$,
+    state: { explanationSelectionMode: false, selectedExplanationIds: new Set() },
+    SPEECH_LANGUAGES,
+    readerStory: () => story,
+    activeChapter: () => chapter,
+    activeVersion: () => version,
+    readerPanel: () => ({ scrollTop: 0, classList: { toggle() {} } }),
+    profileSnapshot: () => ({})
+  }));
+  const loading = cards.createHelpLoading('initial', 'Why is this capitalized?');
+  assert.match(loading.textContent, /Answering: Why is this capitalized\?/);
+  cards.renderSavedHelp(chapter, version);
+  const rendered = dom.$('reader-help').querySelectorAll('.help-card');
+  assert.equal(rendered.length, 2);
+  assert.equal(rendered[0].querySelector('.help-question')?.textContent, 'Why is this capitalized?');
+  assert.equal(rendered[1].querySelector('.help-question'), null);
+  console.log('PASS initial explanation question appears in loading and saved cards');
+}

@@ -839,3 +839,17 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 .share-sheet button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 .share-row-btn:disabled, .share-icon-btn:disabled { opacity: .55; }
 .share-row[hidden], .share-icon-btn[hidden] { display: none; }
+
+/* Explain bottom sheet: reuses .share-sheet geometry with quoted selection, optional question and quick-prompt chips. */
+.explain-sheet .dialog-panel { gap: 14px; }
+.explain-sheet-quote { margin: 0; max-height: 120px; overflow: auto; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.explain-question-group { display: flex; flex-direction: column; gap: 10px; }
+.explain-question-group .field-label { margin: 0; }
+.explain-question { height: auto; min-height: 76px; margin: 0; padding: 10px 12px; line-height: 1.45; resize: vertical; }
+.explain-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.explain-chips:empty { display: none; }
+.explain-chip { min-height: 44px; padding: 0 14px; border: 1px solid rgba(122,167,255,.24); border-radius: 999px; background: rgba(79,131,241,.12); color: #cfe0ff; font-size: 13px; font-weight: 600; }
+.explain-chip:hover { background: rgba(79,131,241,.22); }
+.explain-chip:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.explain-sheet-actions { display: grid; grid-template-columns: 1fr; }
+.explain-sheet-actions .primary-btn { min-height: 48px; }

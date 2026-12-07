@@ -121,7 +121,7 @@ export function createHelpCards({
     const sparkle = document.createElement('span'); sparkle.className = 'help-loading-sparkle'; sparkle.setAttribute('aria-hidden', 'true'); sparkle.textContent = '✦';
     const copy = document.createElement('div'); copy.className = 'help-loading-copy';
     const title = document.createElement('strong'); title.textContent = copyOverride?.title || (action === 'continue' ? t('Writing the next chapter…') : action === 'rewrite' ? t('Rewriting this chapter…') : action === 'examples' ? t('Generating examples…') : action === 'detail' ? t('Adding more detail…') : t('Preparing an explanation…'));
-    const note = document.createElement('p'); note.textContent = copyOverride?.note || (['continue', 'rewrite'].includes(action) ? t('Your current chapter stays available while this is prepared.') : action === 'detail' && followUp ? localize(`Answering: ${followUp}`) : t('Your saved explanations will stay here while this is prepared.'));
+    const note = document.createElement('p'); note.textContent = copyOverride?.note || (['continue', 'rewrite'].includes(action) ? t('Your current chapter stays available while this is prepared.') : ['initial', 'detail'].includes(action) && followUp ? localize(`Answering: ${followUp}`) : t('Your saved explanations will stay here while this is prepared.'));
     copy.append(title, note);
     panel.append(sparkle, copy); return panel;
   }
@@ -276,6 +276,7 @@ export function createHelpCards({
         footer.append(createShowInTextButton(item)); context.append(quote, footer); card.append(context);
       } else card.append(quote);
       if (hasContext && item.contextTranslation) { const translation = document.createElement('p'); translation.className = 'help-context-translation help-text-selectable'; translation.textContent = item.contextTranslation; translation.lang = item.explanationLanguage || 'en'; card.append(translation); }
+      if (item.followUp) { const initialQuestion = document.createElement('p'); initialQuestion.className = 'help-question help-text-selectable'; initialQuestion.textContent = item.followUp; card.append(initialQuestion); }
       card.append(body);
       const followUps = savedFollowUps(item);
       const selected = () => ({ text: item.passage, start: item.start ?? 0, end: item.end ?? ((item.start ?? 0) + item.passage.length), storyId: readerStory().id, chapterId: chapter.id, versionId: version.id, helpId: item.id, profile: profileSnapshot(readerStory()) });

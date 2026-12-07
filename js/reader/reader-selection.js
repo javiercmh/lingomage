@@ -5,8 +5,39 @@
 import { localize, t } from '../core/i18n.js';
 import { getCanonicalSelection } from './reader-text.js';
 import { speakSelection } from './reader-speech.js';
-import { resolveLocale } from '../core/locales.js';
+import { languageKey, resolveLocale } from '../core/locales.js';
 import { speech, translation } from '../bridge.js';
+
+export function explainChipsFor(language) {
+  const byLanguage = {
+    de: [
+      { label: t('Phrase meaning'), question: t('Is this part of a larger idiom or fixed phrase in this sentence? State what the whole expression means here.') },
+      { label: t('Why this form?'), question: t('State what role this word plays here, then explain what the case ending or article shows.') },
+      { label: t('Who does what?'), question: t('State plainly who does what to whom (and who any pronoun refers to), then point to the case cues that show it.') }
+    ],
+    en: [
+      { label: t('Phrase meaning'), question: t('Is this part of a phrasal verb, idiom or fixed phrase in this sentence (even if split)? State what the whole expression means here.') },
+      { label: t('How it connects'), question: t('What does this pronoun, relative word or connective (e.g., although, since) refer to or signal between clauses?') },
+      { label: t('Who does what?'), question: t('State plainly who does what to whom here, then break down the main clause and any relative clause.') }
+    ],
+    ja: [
+      { label: t('Phrase meaning'), question: t('Is this a kanji compound or set expression? Explain how its parts combine or what the whole phrase means here.') },
+      { label: t('Why this form?'), question: t('Break this form into parts and explain what each ending or auxiliary adds to the meaning here.') },
+      { label: t('Who does what?'), question: t('State plainly who does what (including omitted subjects) and what modifies what in any noun-modifying clause.') }
+    ],
+    ru: [
+      { label: t('Phrase meaning'), question: t('Is this part of a fixed phrase in this sentence? State what the whole expression means here.') },
+      { label: t('Why this form?'), question: t('For a verb: why perfective or imperfective here? For a noun or adjective: what role does the case ending show?') },
+      { label: t('Who does what?'), question: t('State plainly who does what to whom here, then point to the case endings and word order that show it.') }
+    ],
+    'es-CL': [
+      { label: t('Phrase meaning'), question: t('Is this part of an idiom or fixed phrase in this sentence? State what the whole expression means here.') },
+      { label: t('Why this form?'), question: t('Why this verb form here (e.g., preterite vs imperfect, or subjunctive vs indicative), and what meaning does it add?') },
+      { label: t('Who does what?'), question: t('State plainly who does what to whom here, and what any pronoun (lo, la, le, se) or “a” refers to.') }
+    ]
+  };
+  return byLanguage[languageKey(language)] || byLanguage.en;
+}
 
 export function createReaderSelection({
   $, activeChapter, activeVersion, closeWordNote, defineSelection, explainSelection, profileSnapshot,
@@ -165,12 +196,75 @@ export function createReaderSelection({
     if (state.readerSelection?.kind === 'title') return;
     void runSelectionAction($('selection-define'), () => defineSelection(state.readerSelection));
   });
-  $('selection-explain').addEventListener('click', () => {
-    if (state.readerSelection?.kind === 'title') return;
-    void runSelectionAction($('selection-explain'), finish => explainSelection('explain', 'initial', '', state.readerSelection, () => {
+  let explainDraft = null;
+  function syncExplainSubmit() {
+    $('explain-submit').textContent = $('explain-question').value.trim() ? t('Ask & Explain') : t('Explain');
+  }
+  function renderExplainChips(language) {
+    const container = $('explain-chips');
+    container.textContent = '';
+    for (const chip of explainChipsFor(language)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'explain-chip';
+      button.textContent = chip.label;
+      button.addEventListener('click', () => {
+        const input = $('explain-question');
+        input.value = chip.question;
+        syncExplainSubmit();
+        input.focus();
+      });
+      container.append(button);
+    }
+  }
+  function openExplainDialog(passage) {
+    if (!passage) return;
+    explainDraft = passage;
+    $('selection-toolbar').hidden = true;
+    const quote = $('explain-quote');
+    quote.textContent = passage.text;
+    quote.lang = passage.languageTag || 'en';
+    const input = $('explain-question');
+    input.value = '';
+    const submit = $('explain-submit');
+    submit.disabled = false;
+    submit.setAttribute('aria-busy', 'false');
+    submit.classList.remove('selection-action-active');
+    syncExplainSubmit();
+    renderExplainChips(passage.language);
+    $('explain-dialog').showModal();
+    submit.focus();
+  }
+  $('explain-question').addEventListener('input', syncExplainSubmit);
+  $('explain-question').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      $('explain-form').dispatchEvent(new Event('submit', { cancelable: true }));
+    }
+  });
+  $('explain-cancel').addEventListener('click', () => $('explain-dialog').close());
+  $('explain-dialog').addEventListener('click', event => {
+    if (event.target === $('explain-dialog')) $('explain-dialog').close();
+  });
+  $('explain-dialog').addEventListener('close', () => { explainDraft = null; });
+  $('explain-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const passage = explainDraft;
+    if (!passage) return;
+    const question = $('explain-question').value.trim();
+    const submit = $('explain-submit');
+    if (submit.disabled || submit.getAttribute('aria-busy') === 'true') return;
+    submit.disabled = true;
+    void runSelectionAction(submit, finish => explainSelection('explain', 'initial', question, passage, () => {
+      explainDraft = null;
+      $('explain-dialog').close();
       $('selection-toolbar').hidden = true;
       finish();
-    }));
+    })).finally(() => { submit.disabled = false; });
+  });
+  $('selection-explain').addEventListener('click', () => {
+    if (state.readerSelection?.kind === 'title' || !state.readerSelection) return;
+    openExplainDialog(state.readerSelection);
   });
   $('selection-copy').addEventListener('click', () => {
     void runSelectionAction($('selection-copy'), async () => {

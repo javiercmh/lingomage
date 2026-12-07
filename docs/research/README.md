@@ -22,7 +22,7 @@ Add a Markdown record under this directory for each reviewed topic. Include:
 
 - Research question and review date.
 - Authors, year, title, publication, DOI, and source link.
-- Access level: full text, abstract only (publisher or Crossref), metadata only, secondary summary (for example an abstract seen only in a Consensus record, which stays provisional and is not adopted evidence) or unverified. Never infer sample, design or metadata that was not seen.
+- Access level: full text, abstract only (publisher, Crossref or verbatim Consensus abstract), metadata only, secondary summary (for example an AI-generated Consensus synthesis where the abstract itself was not read, which stays provisional and is not adopted evidence) or unverified. Never infer sample, design or metadata that was not seen.
 - Study design, sample, languages, proficiency, intervention, comparison, and outcomes.
 - Relevant findings and methodological limitations.
 - Applicability to LingoMage; distinguish direct evidence from extrapolation.
@@ -41,7 +41,7 @@ Any change to learning behavior (prompts, reading support, difficulty, a new act
 - the intended learning outcome and how it would be evaluated (see the [evaluation gates](../evaluation/learning-evaluation-plan.md#evaluation-gates): reviewed quality, comprehension, delayed retention and transfer are different things, and AI scoring is not proof of learning);
 - the conditions under which the decision will be revisited.
 
-Before adopting a new or materially revised research claim, verify it with a Consensus search, including contradictory findings and applicability gaps, then inspect the original abstract or text. If Consensus access is unavailable, adoption is blocked: record the gap, do not substitute another source for the check. Sources seen only as Consensus abstracts remain provisional candidates and may be cited only with that label.
+Before adopting a new or materially revised research claim, verify it with a Consensus search, including contradictory findings and applicability gaps, then inspect the original abstract (including verbatim abstracts in Consensus) or full text. If Consensus access is unavailable, adoption is blocked: record the gap, do not substitute another source for the check. AI-generated summaries without reading the abstract remain provisional secondary summaries and may be cited only with that label.
 
 Review is due when relevant feature work starts, when major new evidence appears, or when an evaluation contradicts a recorded decision. Keep existing bibliography keys stable; add new keys rather than renaming.
 
@@ -74,6 +74,7 @@ not systematic, unless a review says otherwise.
 | Learner self-report and levels | [Reading self-assessment](self-assessment.md), [level descriptors](level-descriptors.md) | [PED-001](../pedagogy/PED-001-learner-self-report.md) |
 | Generation at a target level | [Level-guided generation](level-guided-generation.md) | [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
 | Reading support, glossing, extensive reading and repeated encounters | [Reading and glossing](reading-and-glossing.md), [lexical-unit terminology](lexical-units.md) | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
+| Beyond-definition reading explanations: syntax, reference, connectives, multiword units, aspect and implied meaning per language | [L2 reading explanations](l2-reading-explanations.md) (provisional, Consensus records only) | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) Explain and Define (no change yet) |
 | Story memory: rolling summaries, compaction, event importance and graph structure | [Story memory](story-memory.md) | [PED-003](../pedagogy/PED-003-story-memory-and-paths.md) |
 | Lookups, probable-reading exposure and learner modelling | [Consultation signals](consultation-signals.md) | [PED-005](../pedagogy/PED-005-consultation-signals.md) |
 | Reading time as a sign of text difficulty | [Reading time and difficulty](reading-time-difficulty.md) | [PED-005](../pedagogy/PED-005-consultation-signals.md) (data collection only) |
