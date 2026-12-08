@@ -6,6 +6,7 @@
 // including false beliefs. The model never rewrites memory: it returns changes, and code checks every
 // reference before merging them (PED-003).
 import { t } from '../core/i18n.js';
+import { storyEffort } from '../core/model-suggestions.js';
 export const MEMORY_VERSION = '3';
 // The memory prompts carry their own versions, so a change to other app prompts (PROMPT_VERSION) does not
 // discard every saved summary. Increment one when its instructions change; cache keys and records use it.
@@ -440,7 +441,7 @@ export function createStoryMemory({state, normalizeChapters, readerAi, savePendi
   }
 
   // `requestPanel` receives each request's cancel control; it defaults to the loading card itself.
-  async function prepareStoryMemory(story, entries, loading, config = { providerId: state.providerId, model: state.model, reasoning: state.reasoning }, requestPanel = loading) {
+  async function prepareStoryMemory(story, entries, loading, config = { providerId: state.providerId, model: state.model, reasoning: storyEffort(state) }, requestPanel = loading) {
     let memory = emptyMemory(), compactionFailed = false;
     const prefix = [], records = () => new Map((story.memories || []).map(item => [item.key, item]));
     const chapters = normalizeChapters(story);

@@ -87,9 +87,8 @@ function fillScopeOptions(input, selected = 'scene', describe) {
   setScope(input, selected, describe);
 }
 
-// Suggested ChatGPT starting points (2026-11-25 comparison, generation-tests/results.md) are shown as
-// reference text in index.html. PREFERRED_MODEL preselects the story model on first use only.
-const PREFERRED_MODEL = 'gpt-6.2-sol', SUGGESTED_LIGHT_MODEL = 'gpt-6-luna';
+// PREFERRED_MODEL preselects the story model on first use only.
+const PREFERRED_MODEL = 'gpt-6.2-sol';
 const $ = id => document.getElementById(id);
 // Runtime state by area. Every field a module reads or sets is declared here with its initial value.
 const state = {
@@ -472,7 +471,7 @@ const {
   setReaderGeneration, setScopeDisabled, settleBackgroundContext, showOperationResult, showPendingRecovery,
   showStorageErrors, state, storyContextReady, toast, updateReader
 });
-const modelSheet = createModelSheet({ $, state, SUGGESTED_MODELS: { story: PREFERRED_MODEL, light: SUGGESTED_LIGHT_MODEL }, trySaveSettings });
+const modelSheet = createModelSheet({ $, state, trySaveSettings });
 const {
   refreshModels
 } = createModelSettings({

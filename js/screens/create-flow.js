@@ -7,6 +7,7 @@ import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
 import { storyInstructions } from '../generation/prompts.js';
 import { lightModelChoice } from '../core/light-model.js';
+import { storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
 import { recoverySummary, failureInfo, appendFailureDetails, discardFailureMessage } from '../generation/generation-errors.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
@@ -40,7 +41,7 @@ export function createCreateFlow({
       const model = state.models.find(item => item.id === state.model);
       if (!model) throw new Error(String(state.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model before generating.');
       state.model = model.id;
-      const chosenEffort = model.reasoningLevels?.includes(state.reasoning) ? state.reasoning : undefined;
+      const chosenEffort = storyEffort(state) || undefined;
       const languageCode = $('language').value, locale = selectedLocale(languageCode, state.languageLocales), difficulty = $('difficulty').value;
       const requestInput = storyInput();
       const requestProfile = JSON.parse(requestInput);

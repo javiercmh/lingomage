@@ -2,25 +2,19 @@
 // effort (and, for the light model, its tasks). Every choice applies immediately.
 import { t } from '../core/i18n.js';
 import { LIGHT_TASKS, lightTasks } from '../core/light-model.js';
+import { modelParts, resolveEffort, suggestedEffort } from '../core/model-suggestions.js';
 
 const CHECK = '<svg class="model-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
-const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const STAR = '<svg class="model-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
 
-// The provider heading and short name of a model. Hosts without group/label put both in a Combined name.
-export function modelParts(model, providerId) {
-  if (model.group || model.label) return { group: model.group || '', label: model.label || model.name };
-  const at = providerId === 'combined' ? model.name.indexOf(' · ') : -1;
-  return at > 0 ? { group: model.name.slice(0, at), label: model.name.slice(at + 3) } : { group: '', label: model.name };
-}
-
-export function createModelSheet({ $, state, SUGGESTED_MODELS, trySaveSettings }) {
+export function createModelSheet({ $, state, trySaveSettings }) {
   const dialog = $('model-dialog');
   const FIELDS = { story: ['model', 'reasoning'], light: ['lightModel', 'lightReasoning'] };
   let kind = 'story';
   const chosen = which => state.models?.find(model => model.id === state[FIELDS[which][0]]);
   const parts = model => modelParts(model, state.providerId);
   const effortName = level => level ? t(level[0].toUpperCase() + level.slice(1)) : t('Default');
-  const suggested = (model, which) => [model.id, model.name, parts(model).label].some(name => normalize(name) === normalize(SUGGESTED_MODELS[which]));
+  const recommended = (model, which) => suggestedEffort(model, which, state.providerId);
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -29,7 +23,7 @@ export function createModelSheet({ $, state, SUGGESTED_MODELS, trySaveSettings }
     return node;
   }
   function paintRow(which) {
-    const row = $(`${which}-model-open`), model = chosen(which), effort = state[FIELDS[which][1]];
+    const row = $(`${which}-model-open`), model = chosen(which), effort = model && resolveEffort(model, state[FIELDS[which][1]], which, state.providerId);
     row.disabled = !state.models?.length || Boolean(state.storageBlocked);
     row.dataset.model = model?.id || '';
     $(`${which}-model-value`).textContent = model
@@ -43,22 +37,30 @@ export function createModelSheet({ $, state, SUGGESTED_MODELS, trySaveSettings }
     return node;
   }
   function choice(model) {
-    const id = model?.id || '', on = id === (chosen(kind)?.id || ''), tag = model && suggested(model, kind);
+    const id = model?.id || '', on = id === (chosen(kind)?.id || ''), tag = model && recommended(model, kind);
     const card = element('div', `model-choice${on ? ' on' : ''}`), row = button('share-row', `model:${id}`, on, () => chooseModel(id));
     const text = element('span', 'share-row-text'); text.append(element('b', '', model ? parts(model).label : t('Same as story model')));
     row.append(text);
-    if (tag) row.append(element('span', 'model-tag', t('Suggested')));
+    if (tag) row.append(element('span', 'model-tag', t('Recommended')));
     row.insertAdjacentHTML?.('beforeend', CHECK);
     card.append(row);
     if (on && model?.reasoningLevels?.length) {
       const effort = element('div', 'model-effort'), levels = element('div', 'segmented');
-      const current = model.reasoningLevels.includes(state[FIELDS[kind][1]]) ? state[FIELDS[kind][1]] : '';
+      // A recommended model stars its recommended level, preselected until another is chosen, and offers no provider default.
+      const starred = model.reasoningLevels.includes(tag), current = resolveEffort(model, state[FIELDS[kind][1]], kind, state.providerId);
       levels.setAttribute('role', 'group'); levels.setAttribute('aria-label', t('Reasoning effort'));
-      ['', ...model.reasoningLevels].forEach(level => {
+      [...(starred ? [] : ['']), ...model.reasoningLevels].forEach(level => {
         const segment = button('segment', `effort:${level}`, level === current, () => chooseEffort(level));
-        segment.textContent = effortName(level); levels.append(segment);
+        segment.textContent = effortName(level);
+        if (starred && level === tag) { segment.insertAdjacentHTML?.('afterbegin', STAR); segment.setAttribute('aria-label', `${effortName(level)}, ${t('Recommended')}`); }
+        levels.append(segment);
       });
-      effort.append(element('p', 'helper', t('Reasoning effort') + (tag && model.reasoningLevels.includes('low') ? ` · ${t('Low suggested')}` : '')), levels);
+      const helper = element('p', 'helper', t('Reasoning effort') + (starred ? ' ·' : ''));
+      if (starred) {
+        const legend = element('span', 'model-legend', t('Recommended').toLowerCase());
+        legend.insertAdjacentHTML?.('afterbegin', STAR); helper.append(' ', legend);
+      }
+      effort.append(helper, levels);
       card.append(effort);
     }
     return card;
@@ -93,7 +95,8 @@ export function createModelSheet({ $, state, SUGGESTED_MODELS, trySaveSettings }
     const [modelField, effortField] = FIELDS[kind], model = state.models.find(item => item.id === id);
     if (state[modelField] !== id) {
       state[modelField] = id;
-      if (kind === 'light' || !model?.reasoningLevels?.includes(state[effortField])) state[effortField] = '';
+      // A recommended model starts at its recommended effort.
+      if (kind === 'light' || (model && recommended(model, kind)) || !model?.reasoningLevels?.includes(state[effortField])) state[effortField] = '';
       save();
     }
     // Stay open only while there is something more to choose.

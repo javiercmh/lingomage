@@ -7,6 +7,7 @@ import { ai } from '../bridge.js';
 import { aiNotification } from '../core/ai-notification.js';
 import { appendFailureDetails, failureInfo, recoverySummary } from '../generation/generation-errors.js';
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
+import { storyEffort } from '../core/model-suggestions.js';
 import { markStoryActivity } from '../screens/library-activity.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { timingEntry } from '../generation/generation-timing.js';
@@ -20,7 +21,7 @@ export function createReaderRequests({
   runContentOperation, runtime, setReaderGeneration, showOperationResult, state,
   stopBackgroundContext, toast, updateReader, workspaceStorage
 }) {
-  async function readerAi(kind, input, instructions, requestPanel, config = { providerId: state.providerId, model: state.model, reasoning: state.reasoning }) {
+  async function readerAi(kind, input, instructions, requestPanel, config = { providerId: state.providerId, model: state.model, reasoning: storyEffort(state) }) {
     if (config.signal?.stopped || config.signal?.cancelledByUser) throw new Error('Request cancelled.');
     workspaceStorage.assertWritable();
     if (state.pendingReaderResult) throw new Error('Save the completed response before starting another request.');
@@ -174,7 +175,7 @@ export function createReaderRequests({
       const overlaps = overlappingHelp(chapter, version.id, passage.start, passage.end);
       if (overlaps.length && !await confirmReplaceHelp(overlaps)) return;
     }
-    const providerId = state.providerId, model = state.model, reasoning = state.reasoning;
+    const providerId = state.providerId, model = state.model, reasoning = storyEffort(state);
     // Explain and More detail use the light model when Settings → Advanced ticks Explanations; Examples go
     // through the pipeline, which applies the Examples task itself.
     const explainConfig = lightTaskConfig(state, 'explanations');

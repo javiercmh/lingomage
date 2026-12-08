@@ -281,3 +281,17 @@ This review makes no new inference requests, uses no AI judge and promotes no pr
 ## Earlier sample review (Android, 2026-10-09)
 
 One sample per language from the retired Android design (100–150 words, five learner-chosen items) received a preliminary AI review (no qualified human reviewer). It found consistent script, agreement and glossary mapping with some extra vocabulary beyond beginner level, and confirmed the okurigana correction in a second Japanese sample (readings only above kanji runs). The record and samples are in Git history before commit `f47e17d` (`docs/validation/sample-review.md`, `docs/validation/samples/`).
+
+## Gemini equivalent of GPT-6.2 Sol low (2026-12-08)
+
+Question: which Gemini model and effort writes stories about as well as GPT-6.2 Sol low? Benchmark cases de-A2, de-B1, de-C1, ja-N4, ja-N3 and ja-N1 with the same app prompts, one story per case. Two Opus 5.5 reviewers scored shuffled, coded stories from 1 to 10 for naturalness, flow, story and level. The mean leaves out ja-N1, which Neon low lacks.
+
+| Model | Mean score | Median time per story |
+| --- | --- | --- |
+| Gemini 4 Neon, medium | 8.2 | 39 s |
+| GPT-6.2 Sol, low | 7.9 | 21 s |
+| Gemini 4 Hydrogen, low | 7.4 | 15 s |
+| Gemini 4 Neon, low | 7.3 | 31 s |
+| GPT-6 Luna, high | 5.1 | 17 s |
+
+Neon medium became the suggested Gemini story model, and Hydrogen low the suggested Gemini light model as the counterpart of Luna high. Limits: six stories per model, no native reviewer, and Neon medium ran through the Gemini API (about 12 cents per story) while the other Gemini stories ran through Antigravity. Neon medium's German and N1 stories measure harder than Sol's. Notes, readings and other light tasks were not compared.

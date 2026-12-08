@@ -6,6 +6,7 @@ import { chapterInstructions, scopeGuide } from '../generation/prompts.js';
 import { chapterLoadingCopy, hasStoryContext, progressSummary } from '../generation/generation-progress.js';
 import { discardFailureMessage, failureInfo } from '../generation/generation-errors.js';
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
+import { storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
 import { pathLabel } from '../core/story-model.js';
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
@@ -109,7 +110,7 @@ export function createContinueFlow({
     const continueMode = mode === 'continue' ? ($('reader-edit-panel').dataset.continueMode || 'append') : '';
     const path = selectedPath(story), entries = path.entries.map(entry => ({ ...entry })), rewriteIndex = state.readerChapter;
     const sourceVersion = mode === 'continue' ? (continueMode === 'append' ? activeVersion(chapters[chapters.length - 1]) : version) : version;
-    const providerId = state.providerId, model = state.model, config = { providerId, model, reasoning: state.reasoning, light: lightModelChoice(state), notesParts: noteParts(), parallelLimit: parallelLimitFor(state.concurrentRequests), noteDensity: state.noteDensity, progressive: true, retryBroken: state.retryBrokenReplies !== false, ...explanationField(state, story.language) }, memoryConfig = lightTaskConfig(state);
+    const providerId = state.providerId, model = state.model, config = { providerId, model, reasoning: storyEffort(state), light: lightModelChoice(state), notesParts: noteParts(), parallelLimit: parallelLimitFor(state.concurrentRequests), noteDensity: state.noteDensity, progressive: true, retryBroken: state.retryBrokenReplies !== false, ...explanationField(state, story.language) }, memoryConfig = lightTaskConfig(state);
     const difficulty = $('reader-level').value, scope = $('reader-scope').value;
     const key = languageKey(story.language), locale = resolveLocale(story.language);
     if (!levelDefinition(key,difficulty)) { $('reader-edit-error').textContent=t('Choose a reading level for this generation.'); return; }

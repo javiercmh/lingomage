@@ -1,6 +1,7 @@
 // Light tasks model: choice resolution, stage routing in the pipeline, provenance and the settings file.
 import assert from 'node:assert/strict';
 import { lightModelChoice, lightTaskConfig, lightTasks, DEFAULT_LIGHT_TASKS } from '../js/core/light-model.js';
+import { storyEffort } from '../js/core/model-suggestions.js';
 import { stageModel, createPipeline } from '../js/generation/generation-pipeline.js';
 import { createGenerationController } from '../js/generation/generation-controller.js';
 import { validSettings, settingsSnapshot } from '../js/core/workspace-storage.js';
@@ -16,6 +17,16 @@ const models = [{ id: 'main', reasoningLevels: ['low', 'high'] }, { id: 'fast', 
   const state = { models, providerId: 'p', model: 'main', reasoning: 'high' };
   assert.deepEqual(lightTaskConfig(state), { providerId: 'p', model: 'main', reasoning: 'high' }, 'story memory falls back to the story model');
   assert.deepEqual(lightTaskConfig({ ...state, lightModel: 'fast', lightReasoning: 'low' }), { providerId: 'p', model: 'fast', reasoning: 'low' });
+}
+
+{ // Recommended models use their recommended effort until the learner picks one; others use the provider default.
+  const offered = [{ id: 'gpt-6.2-sol', reasoningLevels: ['low', 'high'] }, { id: 'models-1', name: 'Gemini · gemini-4-neon', reasoningLevels: ['low', 'medium'] }, { id: 'gpt-6-luna', reasoningLevels: ['low', 'high'] }, { id: 'gemini-4-hydrogen', reasoningLevels: [] }];
+  const state = { models: offered, providerId: 'combined', model: 'gpt-6.2-sol', reasoning: '' };
+  assert.equal(storyEffort(state), 'low'); assert.equal(storyEffort({ ...state, reasoning: 'high' }), 'high', 'a choice wins');
+  assert.equal(storyEffort({ ...state, model: 'models-1' }), 'medium'); assert.equal(lightTaskConfig(state).reasoning, 'low');
+  assert.equal(storyEffort({ ...state, model: 'gpt-6-luna' }), '', 'a light recommendation does not apply to stories');
+  assert.equal(lightModelChoice({ ...state, lightModel: 'gpt-6-luna' }).reasoning, 'high');
+  assert.equal(lightModelChoice({ ...state, lightModel: 'gemini-4-hydrogen' }).reasoning, '', 'an effort the host does not offer is never sent');
 }
 
 { // Settings → Advanced → Use the light model for: defaults, saved choices and per-task configs.

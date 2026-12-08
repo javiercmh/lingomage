@@ -9,6 +9,7 @@ import { chapterLoadingCopy, progressSummary } from './generation-progress.js';
 import { continueChapterNumber, continueResultPathId } from '../core/story-model.js';
 import { pendingRequests } from './generation-pipeline.js';
 import { languageKey, languageName } from '../core/locales.js';
+import { storyEffort } from '../core/model-suggestions.js';
 
 export function createCheckpointRecovery({
   $, aiSession, closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
@@ -175,7 +176,7 @@ export function createCheckpointRecovery({
       setReaderGeneration({storyId:op.target?.storyId ?? null,phase:'working',message:t('Resuming saved progress…')});
       if (pendingRequests(op).some(request => request.completed) && !['ready','applied'].includes(op.stage)) { await runtime.pipeline.finishRequest(op); setReaderGeneration(null); return; }
       if (op.config && !String(op.config.model || '').trim() && String(state.model || '').trim()) {
-        op.config = { ...op.config, providerId: state.providerId || op.config.providerId || '', model: state.model, reasoning: state.reasoning };
+        op.config = { ...op.config, providerId: state.providerId || op.config.providerId || '', model: state.model, reasoning: storyEffort(state) };
       }
       // An outstanding request is polled, saved and acknowledged by the pipeline before any new request,
       // and so before any session is opened (sessions open lazily at the next ai.start).
