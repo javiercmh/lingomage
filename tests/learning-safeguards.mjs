@@ -118,6 +118,19 @@ for (const prompt of [
   }
 }
 tested('LANG-008');
+// Language gaps (PED-004): mistakes in the learner's idea steer the plan and are never corrected or repeated.
+for (const text of ['First fill gaps from the learner’s own writing: prompt when it is not empty, otherwise topic', 'One slip is enough', 'leave gaps empty when the writing is correct or in another language', 'always in the correct form', 'guidance must begin with “Priority focuses:”', 'Never mention a mistake, a correction or the learner’s wording in any other field']) assert.ok(PLAN_INSTRUCTIONS.includes(text), text);
+for (const prompt of [prompts.storyInstructions('German', 'A2', 'Guide.'), ...['continue', 'rewrite'].map(mode => prompts.chapterInstructions('German', 'C2', 'Guide.', mode))]) {
+  assert.ok(prompt.includes('never copy their language mistakes or allude to them'));
+  assert.ok(prompt.includes('The exception is guidance that begins with “Priority focuses:”'));
+}
+{
+  const { decodePlan } = await import('../js/generation/story-generation.js');
+  const plan = { vocabulary: [], grammar: [{ focus: 'Perfekt mit sein', explanation: 'Motion verbs use sein.' }], guidance: 'Priority focuses: ist gefahren.' };
+  assert.deepEqual(decodePlan(JSON.stringify({ gaps: [{ wrote: 'hat gefahrt', correct: 'ist gefahren' }], ...plan }), 'de'), plan, 'the analysis is never saved or shown');
+}
+assert.ok(prompts.planInstructions('de-DE', 'en', 'C2').includes('gaps still come first'), 'C2 has its own planning rules');
+assert.ok(prompts.polishInstructions('German', 'de-DE', 'C1').includes('keep languagePlan words and grammar focuses'));
 // Exercise the production renderer: notes stay inline and canonical text is intact.
 function element(tag) { return {tagName:tag,children:[],events:{},querySelector(tag){return this.children.find(node=>node.tagName===tag) || null;},append(...nodes){this.children.push(...nodes);},setAttribute(){},addEventListener(n,f){this.events[n]=f;},set textContent(v){this.children=v?[{textContent:v}]:[];},get textContent(){return this.children.map(n=>n.textContent).join('');}}; }
 const previousDocument=globalThis.document;globalThis.document={createElement:element,createTextNode:text=>({textContent:text})};
