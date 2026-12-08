@@ -5,20 +5,20 @@ const assert = require('node:assert/strict');
   const createModelSettings = await loadFactory('js/generation/model-settings.js', 'createModelSettings');
   function fixture(providerId, storedProvider, storedModel, models) {
     let saves = 0;
-    const { $ } = stubDom();
+    const { $ } = stubDom(); let paints = 0; const modelSheet = { paint() { paints++; }, close() {} };
     const state = {providerId:storedProvider,model:storedModel,reasoning:'high',models:[]};
-    const { refreshModels } = createModelSettings(deps({ $, state, PREFERRED_MODEL:'preferred', trySaveSettings:()=>{saves++;return true;} }));
+    const { refreshModels } = createModelSettings(deps({ $, state, modelSheet, PREFERRED_MODEL:'preferred', trySaveSettings:()=>{saves++;return true;} }));
     // The host exposes one connected provider and its models.
     const refresh = async () => {
       Object.assign(bridge.ai, { available:true, providers:async()=>({providers:[{id:providerId,connected:true}]}), models:async id=>{assert.equal(id,providerId);return {models};} });
       await refreshModels();
     };
-    return {refresh,state,$,saves:()=>saves};
+    return {refresh,state,$,paints:()=>paints,saves:()=>saves};
   }
   const switched=fixture('openrouter','chatgpt','same',[{id:'same',name:'OpenRouter model',reasoningLevels:[]}]);
   await switched.refresh();
   assert.equal(switched.state.providerId,'openrouter');assert.equal(switched.state.model,'');assert.equal(switched.state.reasoning,'');
-  assert.equal(switched.$('model-select').selectedIndex,-1);assert.equal(switched.$('reasoning-select').hidden,true);assert.equal(switched.saves(),1);
+  assert.equal(switched.paints(),1,'the model rows are repainted');assert.equal(switched.saves(),1);
   assert.equal(switched.$('model-controls').hidden,false,'the model controls stay visible after a successful refresh');
   const retained=fixture('combined','combined','v1:openrouter:model',[{id:'v1:openrouter:model',name:'OpenRouter · Model',reasoningLevels:[]}]);
   await retained.refresh();assert.equal(retained.state.model,'v1:openrouter:model');

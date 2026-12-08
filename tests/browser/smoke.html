@@ -14,9 +14,9 @@ function pass(message){const li=document.createElement('li');li.textContent=`PAS
 function change(id,value){const control=field(id);control.value=value;control.dispatchEvent(new Event('change',{bubbles:true}));}
 async function write(name,value){const response=await fetch('/__bridge/writeFile?'+new URLSearchParams({name}),{method:'POST',body:typeof value==='string'?value:JSON.stringify(value)});assert(response.ok,'Test file write failed');}
 async function read(name){const response=await fetch('/__bridge/readFile?'+new URLSearchParams({name}));assert(response.ok,'Test file read failed');return response.text();}
-async function reload(){const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));frame.contentWindow.location.reload();await loaded;await until(()=>field('language')?.options.length && (!field('storage-recovery').hidden || field('model-select').value==='development-mock' && !field('model-select').disabled),'App did not finish startup');}
+async function reload(){const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));frame.contentWindow.location.reload();await loaded;await until(()=>field('language')?.options.length && (!field('storage-recovery').hidden || field('story-model-open').dataset.model==='development-mock' && !field('story-model-open').disabled),'App did not finish startup');}
 // Real click on Retry loading; the frame reloads itself as it does for a learner.
-async function retryLoading(){const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));field('storage-retry').click();await loaded;await until(()=>field('language')?.options.length && (!field('storage-recovery').hidden || field('model-select').value==='development-mock' && !field('model-select').disabled),'App did not finish startup after Retry loading');}
+async function retryLoading(){const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));field('storage-retry').click();await loaded;await until(()=>field('language')?.options.length && (!field('storage-recovery').hidden || field('story-model-open').dataset.model==='development-mock' && !field('story-model-open').disabled),'App did not finish startup after Retry loading');}
 // Simulates an unavailable disk for settings.json only, through the app's real write path (the bridge request fails).
 function failSettingsWrites(on){const win=frame.contentWindow;win.__failSettings=on;const proto=win.XMLHttpRequest.prototype;if(proto.__plainOpen)return;proto.__plainOpen=proto.open;proto.open=function(method,url,...rest){if(win.__failSettings&&/writeFile\?/.test(url)&&decodeURIComponent(url).includes('name=data/settings.json'))url='/__bridge/unavailable';return proto.__plainOpen.call(this,method,url,...rest);};}
 const fire=(control,type)=>control.dispatchEvent(new Event(type,{bubbles:true}));
@@ -37,7 +37,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
   assert(marker.disposable===true && info.mockAi===true && !info.liveAi,'Use scripts/browser_smoke.py; existing workspaces are not safe test targets');
   // Each run starts fresh; the marker and mock guard above are mandatory.
   for(const [path,value] of [['data/stories.json',[]],['data/settings.json',{}],['data/generation-checkpoints.json',[]]])await write(path,value);
-  await reload();await until(()=>field('model-select').value==='development-mock','Mock model did not initialize');pass('Startup discovers the offline model');
+  await reload();await until(()=>field('story-model-open').dataset.model==='development-mock','Mock model did not initialize');pass('Startup discovers the offline model');
   const viewport=doc().querySelector('meta[name="viewport"]').content;
   assert(!/user-scalable=no|maximum-scale=1(?:,|$)/.test(viewport),'Zoom remains restricted');
   pass('Page allows browser zoom');
@@ -157,7 +157,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
    await write('data/stories.json','[null]');await write('data/settings.json',JSON.stringify({targetLanguages:{de:'enabled'},standardizedLevels:{de:'A1'}}));await reload();await until(()=>!field('storage-recovery').hidden,'No persistent storage error');
    tab('profile');const toggle=doc().querySelector('.language-toggle');assert(toggle && !toggle.disabled,'Settings cannot be read while a store is unreadable');
    toggle.click();assert(doc().querySelector('.target-language-settings').hidden===false,'The language disclosure did not expand');
-   assert([...doc().querySelectorAll('#view-settings select, #my-languages select, #my-languages textarea, .language-remove, #model-select')].every(item=>item.disabled),'Settings stay editable while a store is unreadable');
+   assert([...doc().querySelectorAll('#view-settings select, #view-settings .model-row, #my-languages select, #my-languages textarea, .language-remove')].every(item=>item.disabled),'Settings stay editable while a store is unreadable');
    await write('data/stories.json',storiesBefore);await write('data/settings.json','{}');await retryLoading();
    pass('Stories stay readable while settings are unreadable; preference edits are blocked with an in-modal explanation; Settings are read-only');
   }
@@ -220,7 +220,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
    await new Promise(resolve=>{frame.addEventListener('load',resolve,{once:true});frame.src='about:blank';});
    await write('data/usage.json',fixture);await write('data/stories.json',[]);await write('data/settings.json',{targetLanguages:{de:'enabled'},standardizedLevels:{de:'A1'}});await write('data/generation-checkpoints.json',[]);
    await new Promise(resolve=>{frame.addEventListener('load',resolve,{once:true});frame.src='/';});
-   await until(()=>field('language')?.options.length && field('model-select').value==='development-mock','Profile fixture did not load');
+   await until(()=>field('language')?.options.length && field('story-model-open').dataset.model==='development-mock','Profile fixture did not load');
    const tabs=[...doc().querySelectorAll('.tabbar .tab')];
    assert(tabs.map(item=>item.dataset.view).join()==='create,library,profile','Bottom navigation is not Create, Library, Profile');
    tab('profile');
@@ -229,7 +229,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
    assert(field('my-languages').querySelector('.target-language-row[data-code="de"]'),'My languages lost the enabled language row');
    const gear=field('open-settings');assert(gear.getAttribute('aria-label')==='Settings' && gear.getBoundingClientRect().width>=44 && gear.getBoundingClientRect().height>=44,'Gear is not an accessible 44px button');
    gear.click();
-   assert(field('view-settings').classList.contains('active') && !field('view-profile').classList.contains('active') && field('model-select') && doc().querySelector('.tab[data-view="profile"]').getAttribute('aria-current')==='page','Gear did not open Settings under the Profile tab');
+   assert(field('view-settings').classList.contains('active') && !field('view-profile').classList.contains('active') && field('story-model-open') && doc().querySelector('.tab[data-view="profile"]').getAttribute('aria-current')==='page','Gear did not open Settings under the Profile tab');
    assert(doc().activeElement===field('settings-back') && /Back to Profile/.test(field('settings-back').textContent),'Settings did not focus Back to Profile');
    field('settings-back').click();
    assert(field('view-profile').classList.contains('active') && doc().activeElement===gear,'Back to Profile did not return focus to the gear');

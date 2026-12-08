@@ -31,6 +31,7 @@ import { createStoryRebuild } from './reader/story-rebuild.js';
 import { createReaderControls } from './reader/reader-controls.js';
 import { createContinueFlow } from './reader/continue-flow.js';
 import { createModelSettings } from './generation/model-settings.js';
+import { createModelSheet } from './generation/model-sheet.js';
 import { createReaderSelection } from './reader/reader-selection.js';
 import { createReaderListen } from './reader/reader-listen.js';
 import { createHelpCards } from './reader/help-cards.js';
@@ -88,7 +89,7 @@ function fillScopeOptions(input, selected = 'scene', describe) {
 
 // Suggested ChatGPT starting points (2026-11-25 comparison, generation-tests/results.md) are shown as
 // reference text in index.html. PREFERRED_MODEL preselects the story model on first use only.
-const PREFERRED_MODEL = 'gpt-6.2-sol';
+const PREFERRED_MODEL = 'gpt-6.2-sol', SUGGESTED_LIGHT_MODEL = 'gpt-6-luna';
 const $ = id => document.getElementById(id);
 // Runtime state by area. Every field a module reads or sets is declared here with its initial value.
 const state = {
@@ -286,10 +287,10 @@ const {
   readingDescription, state, trySaveSettings
 });
 const {
-  buildLightModelOptions, buildReasoningOptions, noteParts, SETTINGS_ADMIT, settingsFeedback,
+  noteParts, SETTINGS_ADMIT, settingsFeedback,
   settingsPersistence
 } = createSettingsControls({
-  syncDisplayLanguage: () => displayLanguage.syncDisplayLanguage(),
+  syncDisplayLanguage: () => displayLanguage.syncDisplayLanguage(), syncModelControls: () => modelSheet.paint(),
   $, enabledLanguages, LANGUAGES, levelDefinition, LEVELS, paintNotificationControls,
   renderPlayerFollow: (...args) => renderPlayerFollow(...args),
   setReaderTextSize: (...args) => setReaderTextSize(...args), state, STORY_GUIDES,
@@ -471,10 +472,11 @@ const {
   setReaderGeneration, setScopeDisabled, settleBackgroundContext, showOperationResult, showPendingRecovery,
   showStorageErrors, state, storyContextReady, toast, updateReader
 });
+const modelSheet = createModelSheet({ $, state, SUGGESTED_MODELS: { story: PREFERRED_MODEL, light: SUGGESTED_LIGHT_MODEL }, trySaveSettings });
 const {
   refreshModels
 } = createModelSettings({
-  $, buildLightModelOptions, buildReasoningOptions, PREFERRED_MODEL, setReadyNotifications, setView, state,
+  $, modelSheet, PREFERRED_MODEL, setReadyNotifications, setView, state,
   trySaveSettings
 });
 const displayLanguage = createDisplayLanguage({

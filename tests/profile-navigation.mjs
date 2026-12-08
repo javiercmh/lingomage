@@ -20,7 +20,7 @@ const at = (text, needle) => { const index = text.indexOf(needle); assert.ok(ind
 assert.ok(at(profile, 'id="my-practice"') < at(profile, 'id="my-languages"'), 'My practice precedes My languages');
 for (const id of ['open-settings', 'usage-notice', 'usage-ranges', 'usage-content', 'target-language-options', 'target-language-add', 'language-order-status']) at(profile, `id="${id}"`);
 assert.match(profile, /id="open-settings"[^>]*aria-label="Settings"/, 'gear has an accessible name');
-for (const id of ['settings-back', 'model-select', 'reasoning-select', 'ai-setup']) at(settings, `id="${id}"`);
+for (const id of ['settings-back', 'story-model-open', 'light-model-open', 'ai-setup']) at(settings, `id="${id}"`);
 assert.match(settings, /Back to Profile/);
 assert.ok(!settings.includes('target-language-options'), 'language controls live in Profile only');
 assert.ok(!/avatar|identity/i.test(profile), 'no avatar or identity banner');

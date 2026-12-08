@@ -699,16 +699,7 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 .memory-settings { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line, rgba(255,255,255,.08)); }
 .settings-check { display: flex; min-height: 44px; align-items: center; gap: 10px; color: var(--ink); font-size: 14px; cursor: pointer; }
 .settings-check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent-strong); }
-#reasoning-select[hidden] ~ #reasoning-hint { display: none; }
-#light-model-hint { margin-bottom: 12px; }
-.sub-label { font-weight: 500; color: var(--muted); }
-.light-details { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line, rgba(255,255,255,.08)); }
-.light-details > summary { display: flex; min-height: 44px; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
-.light-details > summary::-webkit-details-marker { display: none; }
-.light-details > summary::after { content: '›'; color: var(--muted); font-size: 18px; transition: transform .15s; }
-.light-details[open] > summary::after { transform: rotate(90deg); }
-.summary-value { min-width: 0; margin-left: auto; overflow: hidden; color: var(--muted); font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
-.light-tasks { min-width: 0; margin: 0 0 6px; padding: 0; border: 0; }
+.light-tasks { min-width: 0; margin: 0; padding: 0; border: 0; }
 .light-tasks[hidden] { display: none; }
 .light-tasks > legend { padding: 0; margin-bottom: 2px; }
 .light-tasks .settings-check { min-height: 44px; }
@@ -901,3 +892,28 @@ select.field.target-explanation { padding-right: 40px; }
 .import-sheet .dialog-head h2 { line-height: 30px; }
 .import-sheet .app-generation-bar { display: none; } /* it would cover the sheet's main button */
 .import-sheet input[type="checkbox"]:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+
+/* Settings → AI models: one row per model, opening the model sheet. */
+.model-row { display: flex; width: 100%; min-height: 60px; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: none; color: var(--ink); text-align: left; }
+.model-row + .model-row { border-top: 1px solid var(--line); }
+.model-row .share-row-text b { font-size: 14px; }
+.model-row .helper { display: block; font-size: 13px; }
+.model-row svg, .model-check { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.model-row svg { color: var(--muted); }
+.model-row:disabled { opacity: .55; cursor: default; }
+.model-sheet .dialog-panel { gap: 18px; }
+.model-sheet .dialog-head { position: sticky; z-index: 1; top: -21px; margin: -21px -21px -8px; padding: 21px 21px 8px; background: #172235; }
+.model-list { display: flex; flex-direction: column; gap: 18px; }
+.model-choice { flex: none; border-radius: 18px; background: rgba(255,255,255,.07); }
+.model-choice.on { background: rgba(122,167,255,.2); box-shadow: inset 0 0 0 1px var(--accent); }
+.model-choice > .share-row { padding: 6px 16px; background: none; }
+.model-choice .model-check { color: var(--accent); visibility: hidden; }
+.model-choice.on .model-check { visibility: visible; }
+.model-tag { flex: none; padding: 3px 8px; border-radius: 99px; background: rgba(122,167,255,.16); color: #c7d7f5; font-size: 11px; font-weight: 650; }
+.model-effort { padding: 0 12px 12px; }
+.model-effort .helper { margin: 0 4px 6px; }
+.model-effort .segmented { display: flex; flex-wrap: wrap; background: rgba(9,13,22,.4); }
+.model-effort .segment { flex: 1 1 auto; padding: 0 5px; font-size: 13px; }
+.segment[aria-pressed="true"] { background: rgba(122,167,255,.2); color: #fff; box-shadow: inset 0 0 0 1px var(--accent); }
+.model-footer { margin: 0; text-align: center; }
+.model-sheet .model-choice > .share-row:focus-visible { border-radius: 18px; outline-offset: -4px; }
