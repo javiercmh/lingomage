@@ -152,7 +152,7 @@ const definitions = {
   [USAGE_PATH]: {fallback:emptyUsage(), validate:validUsage},
   [SIGNALS_PATH]: {fallback:emptySignals(), validate:validSignals}
 };
-export function createWorkspaceStorage({read, write, exists}) {
+export function createWorkspaceStorage({read, write, writeAsync = write, exists}) {
   const entries = new Map();
   function load(path) {
     const definition = definitions[path];
@@ -186,11 +186,22 @@ export function createWorkspaceStorage({read, write, exists}) {
       if (!entry || entry.status === 'invalid') throw fault(entry?.error || `Load ${path} before saving.`, 'store_invalid');
     }
   }
+  function assertSavable(path, value) {
+    assertWritable([path]);
+    if (!definitions[path].validate(value)) throw fault(`Could not save ${path}: unexpected data shape.`, 'invalid_data');
+  }
   return {
     load, entries, assertWritable,
+    // Rejects with the errors save() throws. The value is handed over before this returns, so it may change
+    // afterwards. The entry keeps its loaded value: use it only for a store whose owner holds the current data.
+    async saveAsync(path, value) {
+      assertSavable(path, value);
+      let written = false;
+      try { written = await writeAsync(path, value); } catch { written = false; }
+      if (!written) throw fault(`Could not save ${path}. Your changes were not saved.`, 'write_failed');
+    },
     save(path, value) {
-      assertWritable([path]);
-      if (!definitions[path].validate(value)) throw fault(`Could not save ${path}: unexpected data shape.`, 'invalid_data');
+      assertSavable(path, value);
       let written = false;
       try { written = write(path, value); } catch { written = false; }
       if (!written) throw fault(`Could not save ${path}. Your changes were not saved.`, 'write_failed');

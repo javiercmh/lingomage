@@ -277,6 +277,40 @@ const note = (extra = {}) => ({language: 'de', kind: 'note', word: 'kaufen', mea
   assert.deepEqual(JSON.parse(fs.readFileSync(new URL('../data/learning-signals.json', import.meta.url), 'utf8')), emptySignals());
 }
 
+// --- Asynchronous recording: content handed over at once, outcomes matched to the change they cover ---------
+{
+  const pending = [], disk = {sync: 0, fail: false};
+  const clock = {wall: Date.UTC(2026, 10, 8), now() { return this.wall; }};
+  const tracker = createSignalsTracker({clock, calendar, persistence: {
+    load: () => ({status: 'missing', value: emptySignals()}),
+    save() { if (disk.fail) throw Object.assign(new Error('Could not save.'), {code: 'write_failed'}); disk.sync++; },
+    saveAsync: value => new Promise((resolve, reject) => pending.push({value: JSON.stringify(value), resolve, reject}))
+  }});
+  const settle = () => new Promise(resolve => setImmediate(resolve));
+  const refuse = () => Object.assign(new Error('Could not save.'), {code: 'write_failed'});
+  tracker.record(note()); tracker.record(note({action: 'listen'}));
+  assert.equal(pending.length, 2, 'a second change does not wait for the first write');
+  assert.equal(disk.sync, 0);
+  assert.doesNotMatch(pending[0].value, /listen/); assert.match(pending[1].value, /listen/);
+  pending[0].resolve(); await settle();
+  assert.equal(tracker.status.dirty, true, 'an earlier write does not cover a later change');
+  pending[1].reject(refuse()); await settle();
+  assert.equal(tracker.status.saveError.code, 'write_failed'); assert.equal(tracker.status.dirty, true);
+  // Retry is synchronous and reports its outcome.
+  disk.fail = true; assert.equal(tracker.retrySave(), false);
+  disk.fail = false; assert.equal(tracker.retrySave(), true);
+  assert.equal(disk.sync, 1); assert.equal(tracker.status.saveError, null); assert.equal(tracker.status.dirty, false);
+  // A write that fails after a later one succeeded lost nothing.
+  tracker.record(note({word: 'Brot'})); tracker.record(note({word: 'Milch'}));
+  pending[3].resolve(); pending[2].reject(refuse()); await settle();
+  assert.equal(tracker.status.saveError, null); assert.equal(tracker.status.dirty, false);
+  // The next recorded change retries a failed one, because it writes the whole file.
+  tracker.record(note({word: 'Ei'})); pending[4].reject(refuse()); await settle();
+  tracker.record(note({word: 'Salz'})); assert.match(pending[5].value, /Ei/); pending[5].resolve(); await settle();
+  assert.equal(tracker.status.saveError, null); assert.equal(tracker.status.dirty, false);
+  assert.equal(tracker.clearLanguage('de'), true); assert.equal(disk.sync, 2, 'clearing is synchronous');
+}
+
 // --- Story deletion does not touch signals: the tracker never reads stories ------------------------------
 {
   const source = fs.readFileSync(new URL('../js/tracking/consultation-signals.js', import.meta.url), 'utf8');

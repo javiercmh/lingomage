@@ -27,7 +27,10 @@ export function createLearnerTracking({
   // Chapter audio in flight counts as activity for reading exposure (following along is not idle).
   const {speech:trackedSpeech, inFlight:chapterAudioPlaying} = trackSpeechActivity(usage.trackSpeech(speech, () => runtime.playbackContext));
   // Lookup history and reading exposure (PED-005) are optional data like usage: recording never blocks reading.
-  const signals = createSignalsTracker({persistence:{load:() => workspaceStorage.load(SIGNALS_PATH), save:value => workspaceStorage.save(SIGNALS_PATH, value)}, onStatus:status => renderLookupStatus(status)});
+  const signals = createSignalsTracker({persistence:{load:() => workspaceStorage.load(SIGNALS_PATH), save:value => workspaceStorage.save(SIGNALS_PATH, value),
+    // A hidden page may be stopped at any moment, so it finishes the write before returning.
+    saveAsync:async value => document.visibilityState === 'hidden' ? workspaceStorage.save(SIGNALS_PATH, value) : workspaceStorage.saveAsync(SIGNALS_PATH, value)
+  }, onStatus:status => renderLookupStatus(status)});
   function recordLookup(entry) { try { signals.record(entry); } catch (error) { console.error('Could not record lookup', error); } }
   function recordNoteLookup(notes, info, action) {
     const story = readerStory(), version = story && activeVersion(activeChapter(story)); if (!version) return;

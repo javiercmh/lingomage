@@ -1,7 +1,7 @@
 import { localize, t } from './core/i18n.js';
 import { lightTasks } from './core/light-model.js';
 import { hasMultipleLocales, languageKey, localeLabel, selectedLocale } from './core/locales.js';
-import { ai, readFile, writeFile, listFiles, selectionMenu } from './bridge.js';
+import { ai, readFile, writeFile, writeFileAsync, listFiles, selectionMenu } from './bridge.js';
 import { createSelectionMenuRouter } from './core/selection-menu.js';
 import { SPEECH_RATES } from './reader/reader-player.js';
 import { parseContent, validateStory } from './generation/learning-validation.js';
@@ -129,7 +129,7 @@ function readJson(path, fallback) {
   try { const text = readFile(path); return text.trim() ? JSON.parse(text) : fallback; }
   catch (error) { console.error(`Could not read ${path}`, error); return fallback; }
 }
-const workspaceStorage = createWorkspaceStorage({read:readFile, write:writeFile, exists:path => { const files=listFiles({strict:true}); return files.some(file=>file.name === path); }});
+const workspaceStorage = createWorkspaceStorage({read:readFile, write:writeFile, writeAsync:writeFileAsync, exists:path => { const files=listFiles({strict:true}); return files.some(file=>file.name === path); }});
 // Android's own selection menu would compete with the LingoMage bar on story text, but fields need Cut/Copy/Paste.
 const selectionMenuRouter = createSelectionMenuRouter({ host: selectionMenu, document, window });
 

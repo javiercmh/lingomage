@@ -245,12 +245,20 @@ export function readFile(name) {
   return localStorage.getItem(`file:${name}`) || '';
 }
 
+// Objects are saved as compact JSON: every save rewrites the whole file.
 export function writeFile(name, content) {
-  const text = typeof content === 'string' ? content : JSON.stringify(content, null, 2);
+  const text = typeof content === 'string' ? content : JSON.stringify(content);
   if (N) return N.writeFile(name, text);
   if (DEV) return devWrite('writeFile', { name }, text);
   localStorage.setItem(`file:${name}`, text);
   return true;
+}
+
+// Same result as writeFile, as a Promise: App² 1.14+ writes in the background, in call order, and later synchronous
+// file calls wait for it. The content is captured before this returns. Elsewhere it writes synchronously.
+export async function writeFileAsync(name, content) {
+  const text = typeof content === 'string' ? content : JSON.stringify(content);
+  return typeof N?.writeFileAsync === 'function' ? N.writeFileAsync(name, text) : writeFile(name, text);
 }
 
 // Binary write. Accepts a bare base64 payload or a full `data:...;base64,...` URL.

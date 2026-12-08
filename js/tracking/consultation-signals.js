@@ -163,11 +163,14 @@ export function storyReadingTime(signals, language, storyId) {
 }
 
 export function createSignalsTracker({clock = {now: () => Date.now()}, calendar = localCalendar, persistence, onStatus = () => {}}) {
-  let data = emptySignals(), blocked = false, loadError = '', saveError = null, dirty = false;
+  let data = emptySignals(), blocked = false, loadError = '', saveError = null;
+  // Each change is a revision; asynchronous saves may finish after later changes, so compare revisions.
+  let revision = 0, savedRevision = 0, failedRevision = 0;
+  const dirty = () => revision > savedRevision;
   // In-memory only: where each item was last looked up, so reading the very chapter version the lookup came
   // from that day still counts as exposure but not as a later encounter since the lookup.
   const recent = new Map(), lookedUpIn = new Map();
-  const status = () => ({blocked, loadError, saveError, dirty});
+  const status = () => ({blocked, loadError, saveError, dirty:dirty()});
   const notify = () => onStatus(status());
   const today = () => calendar.dateKey(clock.now());
   function load() {
@@ -175,10 +178,30 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
     if (entry.status === 'invalid') { blocked = true; loadError = entry.error || 'Lookup history could not be read.'; data = emptySignals(); }
     else { blocked = false; loadError = ''; data = rekey(structuredClone(entry.value)); }
   }
+  function saved(at) {
+    savedRevision = Math.max(savedRevision, at);
+    if (savedRevision >= failedRevision) saveError = null;
+    notify();
+  }
+  function failed(at, error) {
+    if (at <= savedRevision) return; // A later whole-file write already includes these changes.
+    failedRevision = Math.max(failedRevision, at);
+    saveError = {message:error.message, code:error.code || 'write_failed'}; notify();
+  }
+  // For actions that report the outcome.
   function save() {
-    if (blocked || !dirty) return true;
-    try { persistence.save(data); dirty = false; saveError = null; notify(); return true; }
-    catch (error) { saveError = {message:error.message, code:error.code || 'write_failed'}; notify(); return false; }
+    if (blocked || !dirty()) return true;
+    try { persistence.save(data); saved(revision); return true; }
+    catch (error) { failed(revision, error); return false; }
+  }
+  // For recording while reading: does not hold up the page. Each call hands over the whole file at once, never
+  // waiting for an earlier write, so no change is left behind when the page goes away.
+  function recorded() {
+    revision++;
+    if (!persistence.saveAsync) { save(); return; }
+    if (blocked) return;
+    const at = revision;
+    persistence.saveAsync(data).then(() => saved(at), error => failed(at, error));
   }
   const languageData = code => data.languages[code] ||= {};
 
@@ -219,7 +242,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
         counts[action] = (counts[action] || 0) + 1;
       }
       if (context && item.contexts?.[0]?.sentence !== context) item.contexts = [{sentence:context, date}, ...(item.contexts || []).filter(old => old.sentence !== context)].slice(0, CONTEXTS_KEPT);
-      dirty = true; save();
+      recorded();
       return true;
     },
     // Records a paragraph the learner probably read. Counts once per paragraph, version and local day.
@@ -244,7 +267,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
         if (!(origin && origin.where === mark && origin.date === date)) item.seenSinceLookup = (item.seenSinceLookup || 0) + found;
         item.lastExposure = date;
       }
-      dirty = true; save();
+      recorded();
       return true;
     },
     // Adds reading time per paragraph for one chapter version: `silent`, `audio`, `first` (the first-read part
@@ -263,7 +286,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       if (!changed) return false;
       const started = languageData(language).readStarted ||= {}, mark = `${storyId}/${versionId}`;
       started[mark] ||= today();
-      dirty = true; save();
+      recorded();
       return true;
     },
     // Paragraph indices of a chapter version already marked probably read on any day.
@@ -275,7 +298,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
     readingTotals(language) { return data.languages[language]?.reading || {}; },
     clearLanguage(language) {
       if (blocked || !data.languages[language]) return false;
-      delete data.languages[language]; dirty = true;
+      delete data.languages[language]; revision++;
       return save();
     },
     retrySave() { return save(); },
@@ -285,7 +308,8 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       load();
       if (blocked) { data = counted; return false; }
       mergeSignals(data, counted);
-      dirty = Object.keys(counted.languages).length > 0;
+      savedRevision = revision;
+      if (Object.keys(counted.languages).length) revision++;
       notify(); save();
       return true;
     },

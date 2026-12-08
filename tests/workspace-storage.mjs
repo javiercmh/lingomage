@@ -226,5 +226,34 @@ console.log('PASS glossary alias migration: term/text normalized once, conflicts
   assert.equal(settingsSnapshot(base).noteDensity,'standard');
   const state={...base,noteDensity:'more'},snapshot=settingsSnapshot(state);assert.equal(snapshot.noteDensity,'more');
   state.noteDensity='fewer';restoreSettingsSnapshot(state,snapshot);assert.equal(state.noteDensity,'more','a rollback restores the saved choice');
-  console.log('PASS vocabulary-notes density preference: validation, default standard, snapshot and rollback');
+  // saveAsync: same checks and error codes as save, value captured before it returns.
+{
+  const files=new Map(); let result=true;
+  const storage=createWorkspaceStorage({read:path=>files.get(path) ?? '',exists:path=>files.has(path),write:()=>{throw Error('synchronous write');},
+    writeAsync:async(path,value)=>{const text=JSON.stringify(value);await null;if(result instanceof Error)throw result;if(result)files.set(path,text);return result;}});
+  const path='data/learning-signals.json',value={version:1,languages:{}};
+  await assert.rejects(storage.saveAsync(path,value),{code:'store_invalid'});
+  storage.load(path);
+  const saving=storage.saveAsync(path,value); value.languages.de={}; await saving;
+  assert.equal(files.get(path),'{"version":1,"languages":{}}');
+  await assert.rejects(storage.saveAsync(path,{version:9}),{code:'invalid_data'});
+  for (result of [false,Error('disk full')]) await assert.rejects(storage.saveAsync(path,value),{code:'write_failed'});
+  files.set(path,'{bad'); storage.load(path); result=true;
+  await assert.rejects(storage.saveAsync(path,value),{code:'store_invalid'}); assert.equal(files.get(path),'{bad','an unreadable file is never overwritten');
+}
+
+// The real bridge.js: compact JSON, native asynchronous writes, and synchronous writes on an older App².
+{
+  const vm=await import('node:vm'), fs=await import('node:fs');
+  const source=fs.readFileSync(new URL('../js/bridge.js',import.meta.url),'utf8').replace(/^export /gm,'')+'\nglobalThis.api={writeFile,writeFileAsync};';
+  const load=native=>{const context={window:{AndroidStorage:native,addEventListener(){}},document:{},console,setTimeout,clearTimeout,URLSearchParams};vm.runInContext(source,vm.createContext(context));return context.api;};
+  const calls=[], writeFile=(...args)=>{calls.push(['sync',...args]);return true;};
+  const modern=load({writeFile,writeFileAsync:async(...args)=>{calls.push(['async',...args]);return false;}});
+  assert.equal(modern.writeFile('data/a.json',{a:[1]}),true);
+  assert.equal(await modern.writeFileAsync('data/a.json',{a:[2]}),false,'the host result is passed on');
+  assert.equal(await load({writeFile}).writeFileAsync('data/a.json',{a:[3]}),true);
+  assert.deepEqual(calls,[['sync','data/a.json','{"a":[1]}'],['async','data/a.json','{"a":[2]}'],['sync','data/a.json','{"a":[3]}']]);
+}
+
+console.log('PASS vocabulary-notes density preference: validation, default standard, snapshot and rollback');
 }

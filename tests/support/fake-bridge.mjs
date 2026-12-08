@@ -22,6 +22,7 @@ export const ai = bridge.ai, speech = bridge.speech, translation = bridge.transl
 export const selectionMenu = bridge.selectionMenu, share = bridge.share, save = bridge.save;
 export function readFile(path) { return files.get(path) ?? ''; }
 export function writeFile(path, text) { files.set(path, String(text)); return true; }
+export async function writeFileAsync(path, text) { return writeFile(path, text); }
 export function listFiles() { return [...files.keys()].map(name => ({ name, size: files.get(name).length, lastModified: 0 })); }
 export function notify(...args) { return bridge.notify(...args); }
 export function hasNotificationPermission(...args) { return bridge.hasNotificationPermission(...args); }
