@@ -81,7 +81,7 @@ Every doc, what it contains, and when to read or update it. Update the matching 
 ## Branches and releases
 
 - All changes, including these instructions and release fixes, go through `dev`. `main` moves only on publication.
-- Release: bump `version` in `manifest.json` on `dev`, then `git merge --ff-only dev` into `main` and push both, so they point to the same commit. No separate copies of a change on both branches and no release-only commits on `main`; bring any unavoidable main-only fix back into `dev` first.
+- Release: bump `version` in `manifest.json` on `dev` and add its learner-facing notes to `app2Update.whatsNew` ([release notes](PACKAGING.md#release-notes)), then `git merge --ff-only dev` into `main` and push both, so they point to the same commit. No separate copies of a change on both branches and no release-only commits on `main`; bring any unavoidable main-only fix back into `dev` first.
 - Version numbers are semantic: **minor** for a new feature, **patch** for fixes or polish only, **major** only for a change that breaks saved learner data or removes a feature. Docs-only or tooling-only changes don't bump.
 - Commit and push only on explicit instruction. Local changes reach App² users only once published.
 - Authorship: the human responsible for the work, with their own name and email. Never list an AI tool as author or co-author.

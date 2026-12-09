@@ -64,6 +64,14 @@ def main():
     for name in ['data/stories.json', 'data/settings.json', 'data/generation-checkpoints.json', 'data/usage.json', 'data/learning-signals.json']:
         assert name in update['seedFiles']
     assert update['seedDefaults']['data/generation-checkpoints.json'] == []
+    # Release notes (PACKAGING.md#release-notes): one entry per published version, never removed.
+    notes = update['whatsNew']
+    assert manifest['version'] in notes, 'Add app2Update.whatsNew for version ' + manifest['version']
+    for version, items in notes.items():
+        assert re.fullmatch(r'\d+\.\d+\.\d+', version), 'Release-note key is not a version: ' + version
+        assert isinstance(items, list) and items and all(isinstance(item, str) and item.strip() == item and item for item in items), 'Release notes for ' + version + ' must be non-empty strings'
+        assert sum(len(item) for item in items) <= 500, 'Release notes for ' + version + ' are longer than 500 characters'
+    assert list(notes) == sorted(notes, key=lambda v: tuple(map(int, v.split('.'))), reverse=True), 'List release notes newest first'
     assert update['seedDefaults']['data/usage.json'] == {'version': 1, 'days': {}}
     assert update['seedDefaults']['data/learning-signals.json'] == {'version': 1, 'languages': {}}
     assert json.loads((ROOT / 'data/learning-signals.json').read_text(encoding='utf-8')) == {'version': 1, 'languages': {}}, 'Learner lookup history must not be committed'

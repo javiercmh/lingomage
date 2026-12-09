@@ -23,6 +23,10 @@ How LingoMage ships through App². Branch and release rules are in [`AGENTS.md`]
 - App² Dev build 11+ keeps a source branch per installation: Library → LingoMage menu → Update app → Change source → `dev` to try unreleased work, `main` to return. Each switch shows as a source change and needs Update.
 - `updates.available` and `updates.open()` (App² version code 4+) open native review; installation always needs confirmation. Browser previews hide the control. The control belongs in Settings when added.
 
+### Release notes
+
+`app2Update.whatsNew` maps each published version to a few short, learner-facing lines, newest first: `{"1.7.0": ["…", "…"]}`. Every release adds an entry for its `version`; entries are never removed, so the field is the complete history from 1.7.0 on. Write what a learner can now do, not how it was built, in English, at most 500 characters per version (the Google Play and F-Droid limit). `scripts/check.py` enforces the entry, the order and the limit. App² does not show the notes yet; it lists commit subjects instead and ignores the field.
+
 ## Packaging
 
 Package with App²'s `scripts/package_subapp.py`. It writes empty declared seed defaults and never copies local stories, settings, checkpoints or history. ZIP installation belongs to the App² library; Share & Package is export-only.

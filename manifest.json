@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -212,6 +212,18 @@
       "data/generation-checkpoints.json": [],
       "data/usage.json": {"version": 1, "days": {}},
       "data/learning-signals.json": {"version": 1, "languages": {}}
+    },
+    "whatsNew": {
+      "1.7.0": [
+        "Use LingoMage in English, German, Spanish, Japanese or Russian, and learn English too",
+        "Choose a regional variety for each language you learn",
+        "Import text files as stories; rename stories and delete chapters",
+        "Explain a passage with one tap, or ask your own question",
+        "Pick the AI model and reasoning effort, with a recommendation for each provider",
+        "Get notified as soon as a chapter can be read",
+        "Richer C1 and C2 stories, and Japanese C2",
+        "Mistakes in your story idea now shape what the story practises"
+      ]
     }
   },
   "icons": [
