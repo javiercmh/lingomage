@@ -20,15 +20,20 @@ async function retryLoading(){const loaded=new Promise(resolve=>frame.addEventLi
 // Simulates an unavailable disk for settings.json only, through the app's real write path (the bridge request fails).
 function failSettingsWrites(on){const win=frame.contentWindow;win.__failSettings=on;const proto=win.XMLHttpRequest.prototype;if(proto.__plainOpen)return;proto.__plainOpen=proto.open;proto.open=function(method,url,...rest){if(win.__failSettings&&/writeFile\?/.test(url)&&decodeURIComponent(url).includes('name=data/settings.json'))url='/__bridge/unavailable';return proto.__plainOpen.call(this,method,url,...rest);};}
 const fire=(control,type)=>control.dispatchEvent(new Event(type,{bubbles:true}));
-// Back dismisses an open vocabulary note first and restores the reader's history entry, so only a second Back leaves the reader.
+// Back dismisses an open vocabulary note or reader panel first and restores the reader's history entry, so only a second
+// Back leaves the reader. (A reader panel can still be open here: a settings check below changes furigana while the
+// reader is closed, which keeps the text-size panel open for the next story.)
 // Waits for the dialog's close event, not just `open` turning false: the event (and the reader's close handler, which
 // may call history.back) runs as a later task, and reopening a story before it has run lets that late handler close
 // the reopened reader. The app's own closeReader waits the same way.
-async function closeReader(){const note=field('word-note-popover');const noteOpen=!note.hidden;const dialog=field('reader-dialog');let closed=false;dialog.addEventListener('close',()=>{closed=true;},{once:true});frame.contentWindow.history.back();
+async function closeReader(){const note=field('word-note-popover');const noteOpen=!note.hidden;const panel=()=>doc().querySelector('.reader-floating-panel:not([hidden])');const panelOpen=!noteOpen&&Boolean(panel());const dialog=field('reader-dialog');let closed=false;dialog.addEventListener('close',()=>{closed=true;},{once:true});frame.contentWindow.history.back();
  if(noteOpen){await until(()=>note.hidden,'Back did not dismiss the vocabulary note');assert(dialog.open,'Back closed the reader before the vocabulary note');await delay(50);frame.contentWindow.history.back();}
+ if(panelOpen){await until(()=>!panel(),'Back did not close the reader panel');assert(dialog.open,'Back closed the reader before its panel');await delay(50);frame.contentWindow.history.back();}
  await until(()=>!dialog.open && closed,'Reader did not close');}
 function tab(name){doc().querySelector(`[data-view="${name}"]`).click();}
-async function completeGeneration(){await until(()=>field('reader-dialog').open && field('reader-story').textContent.trim(),'Generation did not open the reader');await until(()=>!field('generate').disabled,'Generation remained blocked');}
+// After the vocabulary warm-up a new story waits for Read on the warm-up card instead of opening; the learner taps it.
+function readOffer(){return [...doc().querySelectorAll('.warmup-read')].find(button=>button.offsetParent);}
+async function completeGeneration(){await until(()=>field('reader-dialog').open || readOffer(),'Generation did not offer the story');if(!field('reader-dialog').open)readOffer().click();await until(()=>field('reader-dialog').open && field('reader-story').textContent.trim(),'Read did not open the reader');await until(()=>!field('generate').disabled,'Generation remained blocked');}
 document.querySelector('#run').addEventListener('click',async event=>{
  event.target.disabled=true;results.textContent='';status.textContent='Running…';
  try{
@@ -54,6 +59,8 @@ document.querySelector('#run').addEventListener('click',async event=>{
   const range=doc().createRange();range.setStart(node,0);range.setEnd(node,Math.min(node.textContent.length,3));
   const selection=frame.contentWindow.getSelection();selection.removeAllRanges();selection.addRange(range);doc().dispatchEvent(new Event('selectionchange'));
   await until(()=>!field('selection-toolbar').hidden,'Selection toolbar did not open');field('selection-explain').click();
+  // Explain opens a sheet with suggested questions; Explain without a question asks for the plain explanation.
+  await until(()=>field('explain-dialog').open,'Explain sheet did not open');field('explain-submit').click();
   await until(()=>field('reader-help').querySelector('.help-card') && !field('reader-help').querySelector('.reader-ai-cancel'),'Explanation did not save');
   selection.removeAllRanges();pass('Canonical selection creates a saved contextual explanation');
   // Define: a plain word becomes a saved vocabulary note, underlined like the chapter notes and opened in place.
@@ -205,7 +212,8 @@ document.querySelector('#run').addEventListener('click',async event=>{
    const furigana=field('furigana-toggle');furigana.checked=!furigana.checked;fire(furigana,'change');
    let saved=JSON.parse(await read('data/settings.json'));
    assert(saved.futureTop.keep && saved.targetLanguages.fr==='enabled' && saved.standardizedLevels.fr==='B1' && saved.standardizedLevels.ja==='N0','Unknown nested settings were dropped');
-   assert(saved.languageOrder[0]==='fr' && saved.languageOrder.at(-1)==='xx' && saved.learnerProfiles.de.length===900 && saved.readingPreferences.fontSize===14 && saved.readingPreferences.futurePreference===7,'Legacy values were rewritten by an ordinary save');
+   // The stored order is kept as it was; languages it doesn't list yet (such as en) are added after it.
+   assert(future.languageOrder.every((code,index)=>saved.languageOrder[index]===code) && saved.learnerProfiles.de.length===900 && saved.readingPreferences.fontSize===14 && saved.readingPreferences.futurePreference===7,'Legacy values were rewritten by an ordinary save');
    tab('profile');doc().querySelector('.target-language-row[data-code="de"] .language-toggle').click();doc().querySelector('.target-language-row[data-code="de"] .language-remove').click();
    saved=JSON.parse(await read('data/settings.json'));
    assert(!saved.targetLanguages.de && saved.targetLanguages.fr==='enabled','Stop learning was not honoured, or removed the future language');
