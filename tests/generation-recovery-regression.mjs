@@ -17,7 +17,7 @@ function recovery(pipeline,{state={},...given}={}){
 }
 const prose={title:'Brot',story:'Mia kauft Brot.'};
 const notes={glossary:[{word:'Brot',meaning:'bread',forms:['Brot']}]};
-const examples={examples:Array.from({length:3},()=>({sentence:'Brot',translation:'Bread',highlightStart:0,highlightEnd:4}))};
+const examples={examples:Array.from({length:3},()=>({sentence:'Brot',translation:'Bread',highlight:'Brot'}))};
 // Labels identify the saved destination, including continuation from an earlier viewed chapter.
 const paths=[{id:'original',name:'Original',entries:[{chapterId:'c1',versionId:'v1'},{chapterId:'c2',versionId:'v2'}]}, {id:'alt',name:'Alternate 1',entries:[{chapterId:'c1',versionId:'v1'},{chapterId:'c3',versionId:'v3'}]}];
 const labelStories=[{id:'story',title:'Der Markt',paths,chapters:[{id:'c1'},{id:'c2'},{id:'c3'}]}];

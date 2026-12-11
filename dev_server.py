@@ -667,13 +667,8 @@ class Handler(SimpleHTTPRequestHandler):
         if action in {'detail', 'examples'} and not matched:
             return json.dumps({'explanation': 'This selection has no dedicated offline follow-up fixture. Connect a model in App² to request help for this passage.'})
         if action == 'examples':
-            examples = []
-            for sample in fixture['examples']:
-                item = {key: value for key, value in sample.items() if key != 'highlight'}
-                start = sample['sentence'].index(sample['highlight'])
-                item['highlightStart'] = utf16_len(sample['sentence'][:start])
-                item['highlightEnd'] = item['highlightStart'] + utf16_len(sample['highlight'])
-                examples.append(item)
+            examples = [{key: value for key, value in sample.items() if key != 'segments'}
+                        for sample in fixture['examples']]
             return json.dumps({'examples': examples}, ensure_ascii=False)
         if action == 'detail':
             return json.dumps({'explanation': fixture['detail']}, ensure_ascii=False)

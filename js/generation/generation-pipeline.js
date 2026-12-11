@@ -325,7 +325,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           let content;
           mark('validation');
           try {
-            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language) : validateProse(response,op.language)) : stage === 'polish' ? validatePolish(response,op.prose,op.language) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{asWritten:op.asWritten === true, explanationLanguage:op.config.explanationLanguage, anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
+            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language,{requireHighlight:true}) : validateProse(response,op.language)) : stage === 'polish' ? validatePolish(response,op.prose,op.language) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{asWritten:op.asWritten === true, explanationLanguage:op.config.explanationLanguage, anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
             validateContentSize(content);
           } catch (error) {
             if (op.discardRequested) throw error;

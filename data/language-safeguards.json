@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-06.1",
+  "version": "2026-12-11.1",
   "basis": "Current App\u00b2 requirements; legacy code contributes selected techniques only. Structural and prompt checks do not certify linguistic quality or learning effectiveness.",
   "requirements": [
     {
@@ -51,7 +51,7 @@
       "id": "LANG-006",
       "status": "active",
       "enforcement": "deterministic",
-      "requirement": "Exactly three examples have canonical target-script sentences, translations and valid UTF-16 highlights; Japanese examples use app-owned readings.",
+      "requirement": "Exactly three examples have canonical target-script sentences and translations. Each new example names a verbatim highlight that occurs once in its sentence, from which the app computes a valid UTF-16 range. Japanese examples use app-owned readings.",
       "implementation": "js/generation/learning-validation.js",
       "test": "tests/learning-safeguards.mjs",
       "limitation": "Behavioral tests establish the stated structural contract only."

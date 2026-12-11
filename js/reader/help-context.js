@@ -32,6 +32,13 @@ export function savedFollowUps(item) {
   return item.followUps || (item.more ? [{ ...(item.detailProvenance || {}), action: 'detail', text: item.more }] : []);
 }
 
+// Older example replies could put a three-character range one character into the quotative.
+export function exampleHighlightRange({ sentence, highlightStart: start, highlightEnd: end }, passage) {
+  if (typeof passage === 'string' && passage.trim() === 'という' && validTextRange(sentence, start, end) && end - start === 3 &&
+      /[」』]という$/u.test(sentence.slice(Math.max(0, start - 2), end - 1))) return [start - 1, end - 1];
+  return [start, end];
+}
+
 export function overlappingHelp(chapter, versionId, start, end) {
   return (chapter.help || []).filter(entry => entry.versionId === versionId && Number.isFinite(entry.start) && Number.isFinite(entry.end) && entry.start < end && start < entry.end);
 }

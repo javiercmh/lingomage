@@ -27,7 +27,7 @@ h.repair();const records=structuredClone(h.durable);const reloaded=createPipelin
 for(const failure of ['ack','save']){h=harness(failure);await assert.rejects(h.pipeline.run(h.op),failure==='ack'?/notes release/:/notes disk/);await h.pipeline.run(h.op);assert.deepEqual(h.events,['language-plan','create','notes','apply']);}
 h=harness('cancel');await assert.rejects(h.pipeline.run(h.op),/cancelled/);assert.equal(h.op.stage,'notes');assert.deepEqual(h.op.prose,prose);assert.deepEqual(h.durable,[]);assert.equal(h.pipeline.records.length,0);assert.ok(!h.events.includes('apply'));
 // Examples still use only prose; the story-note stage is not applicable.
-let stages=[];const examples={examples:Array(3).fill({sentence:'Brot',translation:'Bread',highlightStart:0,highlightEnd:4})};
+let stages=[];const examples={examples:Array(3).fill({sentence:'Brot',translation:'Bread',highlight:'Brot'})};
 const pipeline=createPipeline({records:[],persist(){},ai:{start:async args=>{stages.push(JSON.parse(args.input).kind);return 'examples';},wait:async()=>JSON.stringify(examples),acknowledge:async()=>{}},apply(){}});
 await pipeline.run(pipeline.create({kind:'examples',language:'de',input:{},instructions:'examples',config:{}}));assert.deepEqual(stages,['examples']);
 console.log('PASS fixed prose, broad-note prompt, exact forms, note-only reload/retry, cancellation, durable save/release recovery and examples bypass');

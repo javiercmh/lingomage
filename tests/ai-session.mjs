@@ -153,7 +153,7 @@ const plan = { vocabulary: [{ word: '町', meaning: 'town' }], grammar: [], guid
 const jaProse = { title: '今日', story: '今日は町へ行きます。町へ行きます。', glossary: [{ word: '町', meaning: 'town', forms: ['町'] }] };
 const deProse = { title: 'Brot', story: 'Mia kauft Brot.' };
 const deNotes = { glossary: [{ word: 'Brot', meaning: 'bread', forms: ['Brot'] }] };
-const exampleSet = sentence => ({ examples: Array.from({ length: 3 }, () => ({ sentence, translation: 'Example', highlightStart: 0, highlightEnd: 1 })) });
+const exampleSet = sentence => ({ examples: Array.from({ length: 3 }, () => ({ sentence, translation: 'Example', highlight: sentence })) });
 
 function workflow({ kind, language, ...options }) {
   const h = host(options);

@@ -5,7 +5,7 @@ import { applyExplainedMarks } from './reader-text.js';
 import { resolveLocale } from '../core/locales.js';
 import { createReaderActivation, glossaryForTrigger, normalizeReaderControls } from './reader-activation.js';
 import {
-  helpContext, overlappingHelp, renderDetailText, renderHighlightedText, resolvedHelpContext, savedFollowUps,
+  exampleHighlightRange, helpContext, overlappingHelp, renderDetailText, renderHighlightedText, resolvedHelpContext, savedFollowUps,
   validTextRange
 } from './help-context.js';
 
@@ -44,14 +44,15 @@ export function createHelpCards({
       dialog.showModal(); $('replace-help-cancel').focus();
     });
   }
-  function renderHelpExamples(card, examples, language = 'en', explaining = 'en') {
+  function renderHelpExamples(card, examples, passage, language = 'en', explaining = 'en') {
     const section = document.createElement('section'); section.className = 'help-examples help-text-selectable';
     const title = document.createElement('h3'); title.textContent = t('Examples');
     const list = document.createElement('ol');
     for (const example of examples) {
       const row = document.createElement('li');
       const sentence = document.createElement('p'); sentence.className = 'help-example-sentence story-text help-text-selectable'; sentence.lang = resolveLocale(language) || SPEECH_LANGUAGES[language] || 'en';
-      renderHighlightedText(sentence, example.sentence, example.segments, example.highlightStart, example.highlightEnd, 0, example.sentence.length, { hideFurigana: !state.furigana });
+      const [start, end] = exampleHighlightRange(example, passage);
+      renderHighlightedText(sentence, example.sentence, example.segments, start, end, 0, example.sentence.length, { hideFurigana: !state.furigana });
       const translation = document.createElement('p'); translation.className = 'help-context-translation help-text-selectable'; translation.textContent = example.translation; translation.lang = explaining;
       const line = document.createElement('div'); line.className = 'help-example-line';
       line.append(sentence, createInlineListenButton(example.sentence, language));
@@ -281,7 +282,7 @@ export function createHelpCards({
       const followUps = savedFollowUps(item);
       const selected = () => ({ text: item.passage, start: item.start ?? 0, end: item.end ?? ((item.start ?? 0) + item.passage.length), storyId: readerStory().id, chapterId: chapter.id, versionId: version.id, helpId: item.id, profile: profileSnapshot(readerStory()) });
       for (const [index, followUp] of followUps.entries()) {
-        if (followUp.action === 'examples') { renderHelpExamples(card, followUp.examples, readerStory().language, followUp.explanationLanguage); continue; }
+        if (followUp.action === 'examples') { renderHelpExamples(card, followUp.examples, item.passage, readerStory().language, followUp.explanationLanguage); continue; }
         if (followUp.followUp) {
           const row = document.createElement('div'); row.className = 'help-question-row';
           const question = document.createElement('p'); question.className = 'help-question help-text-selectable'; question.textContent = followUp.followUp; row.append(question);

@@ -1,7 +1,7 @@
 import { glossaryRanges, resolveGlossaryForms, stripRussianStress, withRussianStress } from '../reader/reader-text.js';
 const baseLanguage = code => String(code || '').trim().split('-')[0].toLowerCase();
 
-export const SAFEGUARD_VERSION = '2026-12-06.1';
+export const SAFEGUARD_VERSION = '2026-12-11.1';
 // A generous transport/storage bound, independent of note count and reading level.
 export const MAX_CONTENT_UNITS = 1000000;
 export function validateContentSize(value) {
@@ -322,12 +322,18 @@ export function validateStory(value, language, unusedLegacyLength) {
   return validateNotes({glossary:value?.glossary}, validateProse(value, language), language);
 }
 
-export function validateExamples(value, language) {
+export function validateExamples(value, language, { requireHighlight = false } = {}) {
   if (!value || !Array.isArray(value.examples) || value.examples.length !== 3) invalid('The response needs exactly three examples.');
   return { examples: value.examples.map(example => {
     boundedText(example?.sentence, 2000, 'Example'); boundedText(example.translation, 4000, 'Example translation');
     validateScript(example.sentence, language);
-    const {highlightStart:start, highlightEnd:end} = example;
+    let {highlightStart:start, highlightEnd:end} = example;
+    if (requireHighlight || example.highlight !== undefined) {
+      boundedText(example.highlight, example.sentence.length, 'Example highlight');
+      start = example.sentence.indexOf(example.highlight);
+      if (start < 0 || start !== example.sentence.lastIndexOf(example.highlight)) invalid('An example highlight must occur exactly once in its sentence.');
+      end = start + example.highlight.length;
+    }
     const splitsPair = offset => offset > 0 && offset < example.sentence.length && /[\uD800-\uDBFF]/.test(example.sentence[offset-1]) && /[\uDC00-\uDFFF]/.test(example.sentence[offset]);
     if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end <= start || end > example.sentence.length || splitsPair(start) || splitsPair(end)) invalid('An example highlight does not identify a complete source range.');
     return {sentence:example.sentence, translation:example.translation, highlightStart:start, highlightEnd:end};

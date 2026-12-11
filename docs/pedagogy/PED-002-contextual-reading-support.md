@@ -1,6 +1,6 @@
 # PED-002: Contextual help for selected text and vocabulary notes
 
-- Date: 2026-10-11; current state at prompt version `2026-11-26.4`
+- Date: 2026-10-11; current state at prompt version `2026-12-11.1`
 - Status: implemented; learner usefulness and language quality unvalidated; qualified language review pending
 - Scope: reading support in German, Japanese, Russian and Spanish stories
 - Evidence basis: product requirements and evidence-informed extrapolation; no direct evaluation of this feature
@@ -19,7 +19,7 @@ Interaction details are in [`DESIGN.md`](../../DESIGN.md); pipeline and storage 
 - Russian vocabulary notes give stress on the form from the passage as a pronunciation cue; the dictionary form is shown unmarked. They keep the exact inflected form from the passage available for listening and share one lookup identity across stressed and unstressed spellings.
 
 - **More detail** is opt-in (opening the field makes no request) with an optional one-line question; follow-ups stay on the same selection and may build on earlier answers. Plain paragraphs; light formatting only, model HTML never interpreted. Editing a saved question regenerates its answer from the original explanation and earlier follow-ups. Later answers and examples are removed on save because they may depend on the replaced answer.
-- **Generate examples:** three short sentences showing the same meaning or grammatical function in varied contexts, each with a validated highlight and translation.
+- **Generate examples:** three short sentences showing the same meaning or grammatical function in varied contexts, each with a translation and a highlight anchored to the exact form in the sentence.
 - Help stays attached to the exact chapter version and selection for offline reference; saved help is never rewritten.
 - **Translate** opens the learner's device translation tool with canonical text (no readings); the external tool chooses languages and may process text online. It does not change the explanation contract.
 - **Listening:** selected text, note headwords and whole chapters can be spoken through Android TTS in the story language, always canonical text without readings, glossary or explanations. Sentence controls are conveniences: Pause stops and Resume repeats the sentence (the host exposes no native pause or word position); sentence boundaries come from `Intl.Segmenter` or punctuation and may differ from a teacher's; one utterance per sentence adds short gaps.

@@ -70,7 +70,16 @@ tested('LANG-005');
 const example={sentence:'町へ行きます。',translation:'I go to town.',highlightStart:0,highlightEnd:1};
 const examples=validateExamples({examples:Array(3).fill(example)},'ja');assert.ok(attachReadings(examples,readingPlan(examples,'examples'),{readings:readingPlan(examples,'examples').spans.map(s=>({id:s.id,reading:'まち'}))},'examples').examples.every(e=>e.segments));
 assert.throws(()=>validateExamples({examples:[example]},'ja'));assert.throws(()=>validateExamples({examples:Array(3).fill({...example,highlightEnd:100})},'ja'));
-assert.throws(()=>validateExamples({examples:Array(3).fill({...example,sentence:'𠮷へ',highlightEnd:1})},'ja'));tested('LANG-006');
+assert.throws(()=>validateExamples({examples:Array(3).fill({...example,sentence:'𠮷へ',highlightEnd:1})},'ja'));
+const quoteExample = {sentence:'𠮷の店のドアに「休み」という紙がはってある。', translation:'There is a closed sign on the door.', highlight:'という'};
+const validateNewExamples = item => validateExamples({examples:Array(3).fill(item)}, 'ja', {requireHighlight:true});
+const [resolvedQuote] = validateNewExamples(quoteExample).examples;
+assert.equal(resolvedQuote.sentence.slice(resolvedQuote.highlightStart, resolvedQuote.highlightEnd), 'という');
+assert.throws(() => validateNewExamples(example), /Example highlight/);
+assert.throws(() => validateNewExamples({...quoteExample, highlight:'といった'}), /exactly once/);
+assert.throws(() => validateNewExamples({...quoteExample, sentence:'「休み」といったら「終了」という紙もあるという。'}), /exactly once/);
+assert.throws(() => validateNewExamples({...quoteExample, highlight:'\uD842'}), /complete source range/);
+tested('LANG-006');
 assert.deepEqual(japaneseSegments('行きます',[{text:'行きます',reading:'いきます'}]),[{text:'行',reading:'い'},{text:'きます'}]);
 const legacy=[{text:'食べ物',reading:'たべべもの'}];assert.deepEqual(japaneseSegments('食べ物',legacy),legacy);assert.equal(legacy[0].text,'食べ物');tested('LANG-007');
 for (const language of ['German','Japanese','Russian','Spanish']) {

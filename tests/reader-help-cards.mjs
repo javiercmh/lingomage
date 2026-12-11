@@ -352,6 +352,26 @@ function treeDom() {
   assert.equal(dom.descendants(escapedQuote).filter(node => node.tagName === 'IMG').length, 0);
   assert.equal(escapedQuote.textContent, '<img src=x>く');
 
+  // An older reply anchored いう紙 instead of という, crossing into a ruby segment for 紙.
+  const quotedSentence = 'ドアに「休み」という紙がはってある。';
+  const quotedStart = quotedSentence.indexOf('という');
+  const quotedExample = {
+    sentence: quotedSentence,
+    translation: 'There is a notice on the door that says “Closed.”',
+    highlightStart: quotedStart + 1,
+    highlightEnd: quotedStart + 4,
+    segments: [{ text: 'ドアに「' }, { text: '休', reading: 'やす' }, { text: 'み」という' }, { text: '紙', reading: 'かみ' }, { text: 'がはってある。' }]
+  };
+  const quotative = { ...sample, passage: 'という', followUps: [{ action: 'examples', examples: [quotedExample] }] };
+  cards.renderSavedHelp({ id: 'C', help: [quotative] }, v);
+  const row = dom.$('reader-help').querySelector('.help-example-sentence');
+  assert.deepEqual(dom.descendants(row).filter(node => node.tagName === 'MARK').map(node => node.textContent), ['という']);
+  assert.ok(dom.descendants(row).some(node => node.tagName === 'RT' && node.textContent === 'かみ'));
+  assert.equal(quotedExample.highlightStart, quotedStart + 1);
+  cards.renderSavedHelp({ id: 'C', help: [{ ...quotative, passage: 'いう' }] }, v);
+  const otherRow = dom.$('reader-help').querySelector('.help-example-sentence');
+  assert.equal(dom.descendants(otherRow).filter(node => node.tagName === 'MARK').map(node => node.textContent).join(''), 'いう紙');
+
   // Legacy card without context offsets / followUps array remains readable.
   const legacyCard = { ...sample, id: 'legacy', contextStart: undefined, contextEnd: undefined, followUps: undefined, more: 'Old detail' };
   cards.renderSavedHelp({ id: 'C', help: [legacyCard] }, v);
