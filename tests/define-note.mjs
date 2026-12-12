@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { validateDefinedNote } from '../js/generation/learning-validation.js';
 import { findGlossaryMatches, firstGlossaryMatches } from '../js/reader/reader-text.js';
-import { DEFINE_INSTRUCTIONS } from '../js/generation/prompts.js';
+import { DEFINE_INSTRUCTIONS, NOTE_DENSITIES, notesInstructions } from '../js/generation/prompts.js';
 
 const prose = { title: 'Der Markt', story: 'Am Morgen geht Lena zum Markt. Sie kauft frische Äpfel. Der Markt ist voll.' };
 const at = text => { const start = prose.story.indexOf(text); return { start, end: start + text.length }; };
@@ -49,4 +49,6 @@ assert.equal(russian.word, 'рынок'); assert.deepEqual(russian.stress, [1]);
 assert.match(DEFINE_INSTRUCTIONS, /exactly one note/);
 assert.match(DEFINE_INSTRUCTIONS, /"glossary":\[\{"word"/);
 assert.match(DEFINE_INSTRUCTIONS, /forms must include the exact form at the selection/);
+// PED-002: notes define the word itself; context only selects the sense.
+for (const prompt of [DEFINE_INSTRUCTIONS, ...NOTE_DENSITIES.map(density => notesInstructions(density))]) assert.match(prompt, /Use context to choose the sense, not to add to it/);
 console.log('PASS Define note validation, occurrence anchors, selection coverage, Russian stress and prompt contract');
