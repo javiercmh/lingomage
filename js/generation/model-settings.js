@@ -3,6 +3,7 @@
 // The code is the former app.js section, moved verbatim; app.js calls createModelSettings where it used to be.
 import { t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
+import { bindAiSetupButton, canOpenAiSetup } from '../core/ai-setup.js';
 
 export function createModelSettings({
   $, modelSheet, PREFERRED_MODEL, setReadyNotifications, setView, state,
@@ -12,6 +13,7 @@ export function createModelSettings({
   async function refreshModels() {
     if (state.storageBlocked) return;
     const refreshVersion = ++modelRefreshVersion;
+    $('ai-models-error').hidden = true;
     if (!ai.available) { $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close(); return; }
     try {
       const {providers} = await ai.providers();
@@ -21,15 +23,22 @@ export function createModelSettings({
       if (!provider) {
         state.models = [];
         $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close();
-        $('ai-setup').querySelector('.helper').textContent = ai.developmentLive
+        const helper = $('ai-setup').querySelector('.helper');
+        helper.textContent = ai.developmentLive
           ? t('ChatGPT is not connected in Codex. Run `codex login`, then restart the development server with --chatgpt.')
           : t('Open App² → Settings → AI, then connect a provider. Return here when it’s ready.');
+        $('ai-setup-open').hidden = true;
+        if (!ai.developmentLive && await canOpenAiSetup() && refreshVersion === modelRefreshVersion) {
+          helper.textContent = t('Connect an AI provider in App² to write stories.');
+          $('ai-setup-open').hidden = false;
+        }
         return;
       }
       const hadModel = !!state.model;
       const providerChanged = !!state.providerId && state.providerId !== provider.id;
       if (providerChanged) { state.model = ''; state.reasoning = ''; state.lightModel = ''; state.lightReasoning = ''; state.models = []; }
-      state.providerId = provider.id; $('ai-setup').hidden = true; $('model-controls').hidden = false;
+      // A provider is connected now, so the Create form's "Set up AI" button has done its job too.
+      state.providerId = provider.id; $('ai-setup').hidden = true; $('model-controls').hidden = false; $('form-ai-setup').hidden = true;
       const response = await ai.models(provider.id);
       if (refreshVersion !== modelRefreshVersion) return;
       state.models = response.models || [];
@@ -43,8 +52,15 @@ export function createModelSettings({
         if (preferred) { if (!preferred.reasoningLevels?.includes(state.reasoning)) state.reasoning = ''; trySaveSettings(); }
       } else { state.model = ''; state.reasoning = ''; }
       modelSheet.paint();
-    } catch { if (refreshVersion !== modelRefreshVersion) return; $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close(); }
+    } catch {
+      // The host or the provider could not answer (often the network): offer a retry, not "connect a provider",
+      // which would send someone with a working connection back to setup.
+      if (refreshVersion !== modelRefreshVersion) return;
+      $('ai-setup').hidden = true; $('model-controls').hidden = true; $('ai-models-error').hidden = false; modelSheet.close();
+    }
   }
+  $('ai-models-retry').addEventListener('click', () => refreshModels());
+  bindAiSetupButton($('ai-setup-open'), message => { $('ai-setup').querySelector('.helper').textContent = message; });
   $('language-settings-open').addEventListener('click', () => { setView('profile'); $('my-languages').scrollIntoView({ block: 'start' }); });
   $('language-setup-dismiss').addEventListener('click', () => {
     state.languageSetupDismissed = true;

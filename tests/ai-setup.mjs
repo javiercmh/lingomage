@@ -1,0 +1,83 @@
+// Set up AI: Settings → AI models (js/generation/model-settings.js) and the Create form
+// (js/screens/create-flow.js) offer App² Settings → AI only on hosts that report ai.settingsSupported().
+import assert from 'node:assert/strict';
+import { loadFactory, deps, stubDom, bridge } from './support/factory-harness.mjs';
+
+const createModelSettings = await loadFactory('js/generation/model-settings.js', 'createModelSettings');
+const createCreateFlow = await loadFactory('js/screens/create-flow.js', 'createCreateFlow');
+
+function host({ supported, connected = false }) {
+  let opened = 0;
+  Object.assign(bridge.ai, {
+    available: true,
+    providers: async () => ({ providers: [{ id: 'chatgpt', connected }] }),
+    models: async () => ({ models: [{ id: 'm', name: 'M', reasoningLevels: [] }] }),
+    settingsSupported: supported === undefined ? undefined : async () => { if (supported instanceof Error) throw supported; return supported; },
+    openSettings: async () => { opened++; return true; }
+  });
+  return { opened: () => opened };
+}
+
+function settings() {
+  const { $ } = stubDom();
+  const helper = $('ai-setup-helper');
+  $('ai-setup').querySelector = () => helper;
+  const state = { providerId: '', model: '', reasoning: '', models: [] };
+  const api = createModelSettings(deps({ $, state, modelSheet: { paint() {}, close() {} }, PREFERRED_MODEL: 'm', trySaveSettings: () => true }));
+  return { $, helper, api };
+}
+
+for (const [name, supported, shown] of [['supporting host', true, true], ['older host', false, false], ['host without the method', undefined, false], ['failing probe', new Error('timeout'), false]]) {
+  const fake = host({ supported });
+  const { $, helper, api } = settings();
+  await api.refreshModels();
+  assert.equal($('ai-setup').hidden, false, `${name}: the setup card is shown`);
+  assert.equal($('ai-setup-open').hidden, !shown, `${name}: Set up AI is ${shown ? 'shown' : 'hidden'}`);
+  assert.match(helper.textContent, shown ? /^Connect an AI provider in App²/ : /^Open App² → Settings → AI/, `${name}: helper text`);
+  if (shown) { await $('ai-setup-open').dispatch('click'); assert.equal(fake.opened(), 1, 'the button opens App² Settings → AI'); }
+}
+
+{ // A connection made in App² hides both buttons on the next refresh.
+  host({ supported: true, connected: true });
+  const { $, api } = settings();
+  $('ai-setup-open').hidden = false; $('form-ai-setup').hidden = false;
+  await api.refreshModels();
+  assert.equal($('ai-setup').hidden, true); assert.equal($('form-ai-setup').hidden, true);
+}
+
+{ // A failed open is reported where the button is.
+  host({ supported: true });
+  bridge.ai.openSettings = async () => { throw new Error('AI settings can only be opened while the app is on screen.'); };
+  const { $, helper, api } = settings();
+  await api.refreshModels();
+  await $('ai-setup-open').dispatch('click');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(helper.textContent, /on screen/);
+}
+
+{ // A model list that fails to load (network) offers Try again, not setup; a later success clears it.
+  host({ supported: true, connected: true });
+  let fail = true;
+  bridge.ai.models = async () => { if (fail) throw Object.assign(new Error('The connection failed.'), { code: 'network' }); return { models: [{ id: 'm', name: 'M', reasoningLevels: [] }] }; };
+  const { $, api } = settings();
+  await api.refreshModels();
+  assert.equal($('ai-models-error').hidden, false, 'the load error is shown');
+  assert.equal($('ai-setup').hidden, true, 'the setup card is not shown for a connected provider');
+  assert.equal($('model-controls').hidden, true);
+  fail = false;
+  await $('ai-models-retry').dispatch('click');
+  assert.equal($('ai-models-error').hidden, true, 'Try again reloads and clears the error');
+  assert.equal($('model-controls').hidden, false);
+}
+
+for (const [supported, shown] of [[true, true], [false, false]]) {
+  const fake = host({ supported });
+  const { $ } = stubDom();
+  const state = { providerId: '', model: 'm', models: [] };
+  createCreateFlow(deps({ $, state, runtime: {}, renderCheckpointRecovery() {}, renderReaderGeneration() {} }));
+  await $('story-form').dispatch('submit');
+  assert.equal($('form-ai-setup').hidden, !shown, `Create form: Set up AI ${shown ? 'shown' : 'hidden'}`);
+  assert.match($('form-error').textContent, shown ? /^Connect an AI provider in App²/ : /^Open App² → Settings → AI/);
+  if (shown) { await $('form-ai-setup').dispatch('click'); assert.equal(fake.opened(), 1); }
+}
+console.log('PASS Set up AI is offered only where App² can open Settings → AI, opens it, reports a failed open and hides once a provider connects; a failed model list offers Try again instead');

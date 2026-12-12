@@ -12,6 +12,7 @@ import { parallelLimitFor } from '../generation/generation-pipeline.js';
 import { recoverySummary, failureInfo, appendFailureDetails, discardFailureMessage } from '../generation/generation-errors.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { selectedLocale } from '../core/locales.js';
+import { bindAiSetupButton, canOpenAiSetup } from '../core/ai-setup.js';
 
 export function createCreateFlow({
   $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, guideFor, noteParts, notifyStopped, openReader, persistReaderStory,
@@ -20,7 +21,7 @@ export function createCreateFlow({
   showStorageErrors, state, stopBackgroundContext, storyInput, toast
 }) {
   async function generate(event) {
-    event.preventDefault(); $('form-error').textContent = ''; $('create-error-details').textContent='';
+    event.preventDefault(); $('form-error').textContent = ''; $('create-error-details').textContent=''; $('form-ai-setup').hidden = true;
     if (state.checkpointBlocked || runtime.pipeline?.records.length) { if (runtime.pipeline?.records.length) showPendingRecovery(); else showStorageErrors(); return; }
     if (state.pendingReaderResult) { $('form-error').textContent = t('Save the completed reader response before generating another story.'); return; }
     if (state.pendingGeneration) { $('form-error').textContent = t('Finish saving the completed story before generating another.'); return; }
@@ -31,7 +32,7 @@ export function createCreateFlow({
       const {providers} = await ai.providers();
       const connected = providers?.filter(provider => provider.connected) || [];
       const provider = connected.find(item => item.id === state.providerId) || connected[0];
-      if (!provider) throw new Error('Open App² → Settings → AI and connect a provider, then return here.');
+      if (!provider) { await showAiSetup(); return; }
       if (state.providerId && state.providerId !== provider.id) {
         state.model = ''; state.reasoning = ''; state.models = [];
       }
@@ -65,6 +66,13 @@ export function createCreateFlow({
       if (runtime.readerGeneration?.storyId == null) setReaderGeneration(op ? {storyId:null,phase:'error',message:op.discardRequested ? discardFailureMessage(op) : t('Story generation stopped.')} : null);
     } finally { runtime.creatingStory = false; $('loading-card').hidden = true; $('story-form').hidden = false; renderCheckpointRecovery(); renderReaderGeneration(); }
   }
+  // No connected provider: a "Set up AI" button where App² can open its AI settings, written directions elsewhere.
+  async function showAiSetup() {
+    const canOpen = await canOpenAiSetup();
+    $('form-error').textContent = canOpen ? t('Connect an AI provider in App² to write stories.') : t('Open App² → Settings → AI and connect a provider, then return here.');
+    $('form-ai-setup').hidden = !canOpen;
+  }
+  bindAiSetupButton($('form-ai-setup'), message => { $('form-error').textContent = message; });
   $('story-form').addEventListener('submit', generate);
   $('language').addEventListener('change', () => populateDifficulty());
   $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); });

@@ -103,6 +103,8 @@ select.field { padding-right: 48px; appearance: none; -webkit-appearance: none; 
 .concepts-field { height: 84px; min-height: 84px; margin: 12px 0 0; padding: 13px 14px; resize: vertical; line-height: 1.45; }
 .form-error { min-height: 0; margin: 4px 0; color: var(--danger); font-size: 13px; line-height: 1.4; }
 .form-error:not(:empty) { margin: 10px 0; }
+.ai-setup-btn { margin: 4px 0 10px; }
+.setup-instructions .ai-setup-btn { margin: 10px 0 0; }
 .primary-btn, .secondary-btn, .danger-btn { width: 100%; min-height: 50px; border: 0; border-radius: 12px; font-size: 14px; font-weight: 680; transition: transform .12s, background .16s, filter .16s; }
 .primary-btn { background: var(--accent-strong); color: white; box-shadow: 0 6px 16px rgba(45,93,190,.25); }
 .primary-btn:hover { background: #6594f4; }
