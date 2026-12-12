@@ -14,6 +14,7 @@ export function pruneStoryContent(story, normalizeChapters) {
   });
   story.memories = (story.memories || []).filter(record => Array.isArray(record.lineage) && record.lineage.length && story.paths.some(path =>
     record.lineage.length <= path.entries.length && record.lineage.every((id, index) => path.entries[index].versionId === id)));
+  if (Array.isArray(story.bookmarks)) story.bookmarks = story.bookmarks.filter(mark => used.get(mark?.chapterId)?.has(mark.versionId));
   if (story.memoryRebuild && !story.paths.some(path => story.memoryRebuild.entries.length <= path.entries.length && story.memoryRebuild.entries.every((entry, index) => path.entries[index].versionId === entry.versionId))) story.memoryRebuild = null;
   const path = story.paths.find(item => item.id === story.activePathId) || story.paths[0];
   const first = path.entries[0], chapter = story.chapters.find(item => item.id === first.chapterId), version = chapter.versions.find(item => item.id === first.versionId);

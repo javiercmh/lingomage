@@ -10,6 +10,7 @@ What LingoMage does now, its confirmed requirements and its defaults. Interactio
 | Story generation | Story practice based on the learner’s writing. Likely errors in target-language prompts guide which correct forms appear in the story. | [PED-004](../pedagogy/PED-004-level-guided-generation.md#decisions) |
 | Levels | One self-selected standardized reading level per language, per-story override | [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
 | Reader | Canonical text, furigana (Japanese), text size, vocabulary notes at first occurrence | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
+| Reader | Bookmarks in the chapter text, listed per storyline; draggable scrollbar with bookmark ticks | `DESIGN.md` (navigation only) |
 | Help | Explain a selection, Define a word as a saved vocabulary note, More detail, edit and delete saved follow-up questions, examples, device Translate, Speak | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Listening | Chapter listening with a sentence player | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Reader | Chapter brief: the chapter's learning goal and request under the title, with a read-only sheet that opens Rewrite filled in | [PED-004](../pedagogy/PED-004-level-guided-generation.md#decisions) |

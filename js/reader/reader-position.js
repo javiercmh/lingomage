@@ -19,6 +19,29 @@ export function createReaderPosition({
     }
     return null;
   }
+  // The text in view: below the navigation row, down to the bottom of the reader.
+  function readableArea() {
+    const box = readerPanel().getBoundingClientRect();
+    return { top: Math.max(0, box.top, $('reader-navigation-bar').getBoundingClientRect().bottom || 0), bottom: Math.min(window.innerHeight, box.bottom) };
+  }
+  function textOffsetRect(offset) { return storyCharRect($('reader-story'), offset, (activeVersion().story || '').length); }
+  // First character of the first line whose centre is below `y`; null when the text ends above it.
+  function textOffsetAt(y) {
+    const text = activeVersion().story || '', root = $('reader-story');
+    let low = 0, high = text.length;
+    while (low < high) {
+      const index = Math.floor((low + high) / 2), rect = storyCharRect(root, index, text.length);
+      if (!rect || (rect.top + rect.bottom) / 2 <= y) low = index + 1; else high = index;
+    }
+    return low < text.length ? low : null;
+  }
+  // Puts a passage just below the navigation row. The row itself moves until it sticks, hence the second pass.
+  function scrollToTextOffset(offset, gap) {
+    for (let pass = 0; pass < 2; pass++) {
+      const rect = textOffsetRect(offset); if (!rect) return;
+      readerPanel().scrollTop += rect.top - readableArea().top - gap;
+    }
+  }
   function readerTextAnchor() {
     const root = $('reader-story'); if (!root.textContent) return {};
     const text = activeVersion().story || ''; if (!text) return {};
@@ -101,7 +124,8 @@ export function createReaderPosition({
     }
   }
   return {
-    keepReaderLocation, loadReaderPositions, persistReaderPosition, readerPanel, readerPositionLocked,
-    rememberReaderLocation, rememberReaderPosition, restoreReaderPosition, setReaderViewport
+    keepReaderLocation, loadReaderPositions, persistReaderPosition, readableArea, readerPanel, readerPositionLocked,
+    rememberReaderLocation, rememberReaderPosition, restoreReaderPosition, scrollToTextOffset, setReaderViewport,
+    textOffsetAt, textOffsetRect
   };
 }

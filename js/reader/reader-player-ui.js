@@ -83,10 +83,12 @@ export function createReaderPlayerUi({
   $('reader-player').addEventListener('pointerdown', () => { if (!$('player-more').hidden) setPlayerExpanded(true); });
   $('reader-story').addEventListener('pointerdown', () => { if (!$('player-more').hidden) setPlayerExpanded(false); });
   // Scrolling by hand takes over from Follow for this playback; the saved preference is unchanged.
-  for (const type of ['wheel', 'touchmove']) readerPanel().addEventListener(type, event => {
+  const stopFollowing = event => {
     if (!state.player || !state.following || event.target.closest?.('#reader-player')) return;
     state.following = false; renderPlayerFollow();
-  }, { passive: true });
+  };
+  for (const type of ['wheel', 'touchmove']) readerPanel().addEventListener(type, stopFollowing, { passive: true });
+  for (const type of ['pointerdown', 'keydown']) $('reader-scroll-handle').addEventListener(type, stopFollowing);
   state.playerEnabled = speech.available;
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !$('word-note-popover').hidden) {

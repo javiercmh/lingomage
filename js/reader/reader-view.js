@@ -1,11 +1,13 @@
 // Reader: opening and closing the reader, chapters and paths (exact shared versions), title and navigation,
 // reader panels and preferences, actions and removal, and story memory for a path.
-// Composes reader-panels, word-note, reader-position, story-model, and story-memory.
+// Composes reader-panels, word-note, reader-position, reader-bookmarks, reader-scrollbar, story-model, and story-memory.
 import { localize, t, tn } from '../core/i18n.js';
 import { createReaderPanels } from './reader-panels.js';
 import { createWordNote } from './word-note.js';
 import { baseLanguage, languageKey, languageName, resolveLocale } from '../core/locales.js';
 import { createReaderPosition } from './reader-position.js';
+import { bookmarkSnippet, createReaderBookmarks } from './reader-bookmarks.js';
+import { createReaderScrollbar } from './reader-scrollbar.js';
 import { pathLabel, createStoryModel } from '../core/story-model.js';
 import { createStoryMemory } from '../generation/story-memory.js';
 import { annotatedText } from './reader-text.js';
@@ -31,13 +33,36 @@ export function createReaderView({
     $, SPEECH_LANGUAGES, readerStory, recordNoteLookup, renderReaderGeneration, showExplanationForHelp, state, toast
   });
   const {
-    keepReaderLocation, loadReaderPositions, persistReaderPosition, readerPanel, readerPositionLocked,
-    rememberReaderLocation, rememberReaderPosition, restoreReaderPosition, setReaderViewport
+    keepReaderLocation, loadReaderPositions, persistReaderPosition, readableArea, readerPanel, readerPositionLocked,
+    rememberReaderLocation, rememberReaderPosition, restoreReaderPosition, scrollToTextOffset, setReaderViewport,
+    textOffsetAt, textOffsetRect
   } = createReaderPosition({
     $, activeChapter, activeVersion, persistStories, readerStory, selectedPath, state
   });
   const readerPanels = createReaderPanels({state, $, window, document, getComputedStyle, readerPanel, closeWordNote, persistSettings: trySaveSettings, toast, keepReadingLocation: change => keepReaderLocation(change)});
   const { closeReaderActions, closeReaderPanels, positionReaderPanel, toggleReaderPanel, setReaderTextSize, updateReaderNavigation } = readerPanels;
+  const JUMP_GAP = 14; // space between the navigation row and a passage jumped to
+  const { bookmarkPlaces, placeBookmarks, renderBookmarks, updateBookmarkButton } = createReaderBookmarks({
+    $, activeChapter, activeVersion, normalizeChapters, onChange: () => renderTicks(), openBookmark, persistReaderStory,
+    positionReaderPanel, readableArea, readerStory, selectedPath, state, textOffsetAt, textOffsetRect, toast
+  });
+  const { renderTicks } = createReaderScrollbar({
+    $, bookmarkPlaces, jumpGap: JUMP_GAP, readableArea, readerPanel, readerPositionLocked,
+    passageAtTop: () => { const offset = textOffsetAt(readableArea().top); return offset === null ? '' : bookmarkSnippet(activeVersion().story, offset); }
+  });
+  // Any reflow of the text (size, rotation, readings, highlights) moves the bookmarks with it.
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(() => { if ($('reader-dialog').open && readerStory()) placeBookmarks(); });
+    observer.observe($('reader-story')); observer.observe(readerPanel());
+  }
+  function openBookmark(mark, chapterIndex) {
+    closeReaderPanels(true);
+    if (chapterIndex !== state.readerChapter) {
+      if (!state.readerEditBusy) { $('reader-edit-panel').hidden = true; state.readerEditDraft = null; }
+      state.readerChapter = chapterIndex; clearExplanationSelection(); updateReader();
+    }
+    scrollToTextOffset(mark.textOffset, JUMP_GAP);
+  }
   function renderReaderActions() {
     const story = readerStory(); if (!story) return;
     const blocked = pendingDeletionBlocked();
@@ -245,6 +270,7 @@ export function createReaderView({
     renderPendingReaderResult();
     renderMemoryRebuild(); renderChapterRequest(); renderReaderActions(); renderReaderGeneration();
     renderChapterNotes();
+    renderBookmarks();
     if (keepNavigation && !$('reader-navigation-panel').hidden) positionReaderPanel('navigation');
     updateReaderNavigation();
   }
@@ -273,7 +299,7 @@ export function createReaderView({
     const adopted = adoptBackEntry();
     if (state.readerHistoryEntry || adopted) history.replaceState(entry, ''); else history.pushState(entry, '');
     state.readerHistoryEntry = true;
-    selectionMenuRouter.reset(); $('reader-dialog').showModal(); usage.setReader({ storyId: story.id, language: languageKey(story.language) }); setReaderViewport({ width: window.innerWidth, height: window.innerHeight }); restoreReaderPosition(position); rememberReaderPosition(); rememberReaderLocation(); updateReaderNavigation(); renderGenerationRecovery(); if (typeof renderReaderGeneration === 'function') { renderReaderGeneration(); if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => renderReaderGeneration()); } settingsFeedback.sync();
+    selectionMenuRouter.reset(); $('reader-dialog').showModal(); usage.setReader({ storyId: story.id, language: languageKey(story.language) }); setReaderViewport({ width: window.innerWidth, height: window.innerHeight }); restoreReaderPosition(position); rememberReaderPosition(); rememberReaderLocation(); updateReaderNavigation(); placeBookmarks(); renderGenerationRecovery(); if (typeof renderReaderGeneration === 'function') { renderReaderGeneration(); if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => renderReaderGeneration()); } settingsFeedback.sync();
   }
   $('reader-dialog').addEventListener('close', () => {
     usage.setReader(null); stopExposure();
@@ -304,7 +330,7 @@ export function createReaderView({
     // Resizing prose can emit scroll events through reflow/scroll anchoring.
     // Keep the native range mounted and still while its preferences panel is open.
     if (!restoringPathPosition && $('reader-preferences-panel').hidden) closeReaderPanels();
-    closeReaderActions(); updateReaderNavigation(); rememberReaderPosition();
+    closeReaderActions(); updateReaderNavigation(); updateBookmarkButton(); rememberReaderPosition();
   });
   function sentenceContext(text, start, end) {
     const boundary = /[.!?。！？\n]/u;

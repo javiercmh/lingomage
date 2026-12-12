@@ -21,7 +21,7 @@ export function slugify(title) {
 // explanations, examples and follow-up questions (each chapter's `help`).
 // When a saved record gains a field like these, add it here.
 const LEARNER_FIELDS = ['readingStartingPoint', 'readingSelfReport', 'languageExpectations', 'learnerKnowledge', 'learnerContext'];
-const READING_FIELDS = ['readerPositions', 'lastActivityAt', 'lastActivityKind'];
+const READING_FIELDS = ['readerPositions', 'bookmarks', 'lastActivityAt', 'lastActivityKind'];
 const omit = (record, keys) => { for (const key of keys) delete record[key]; };
 export function storyForExport(story) {
   const copy = JSON.parse(JSON.stringify(story));
