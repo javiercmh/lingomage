@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-12.6';
+export const PROMPT_VERSION = '2026-12-12.7';
 
 // Regional locale guidance for any language (docs/languages/README.md).
 export const localeGuide = locale => `Write for the locale ${locale}. Where everyday words, spelling, forms of address or grammar differ between regions, use the ones usual in that locale; if the code names no region, use widely understood ones. Keep the language natural and not overly informal: no heavy slang, fillers or phonetic spelling, also in dialogue, unless the learner’s preferences or the story brief ask for it. The locale sets the language, not the place: do not set the story there unless the brief asks for it.`;

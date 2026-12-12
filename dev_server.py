@@ -618,7 +618,10 @@ class Handler(SimpleHTTPRequestHandler):
                     self.finish_live_request(request, params.get('turn') or {})
                     return
                 if method == 'error' and params.get('threadId') == thread_id:
-                    raise RuntimeError(params.get('message') or 'ChatGPT request failed.')
+                    if params.get('willRetry'):  # Codex is reconnecting, for example after a brief rate limit.
+                        continue
+                    detail = params.get('error') or {}
+                    raise RuntimeError(detail.get('message') or params.get('message') or 'ChatGPT request failed.')
                 if method == '__closed__':
                     raise app_server.failure or RuntimeError('Codex app-server stopped unexpectedly.')
         except Exception as error:

@@ -106,19 +106,19 @@
           "id": "B1",
           "label": "B1 (Intermediate)",
           "description": "I can follow connected stories about familiar situations, events and feelings.",
-          "guide": "Use connected narrative, common past forms, clear cause and effect and straightforward subordinate clauses. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
+          "guide": "Tell a connected story in clear time order, in frequent everyday words and common past forms. Say openly what people feel and think and why. Link cause and effect with common conjunctions and straightforward subordinate clauses. Avoid idioms and figurative wording whose meaning is not clear from the words. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
         },
         {
           "id": "B2",
           "label": "B2 (Upper intermediate)",
           "description": "I can follow detailed stories and viewpoints, including some implied meaning.",
-          "guide": "Use varied clauses, precise everyday vocabulary and viewpoints; keep references and narrative connections clear. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
+          "guide": "Carry the story with a strong plot in straightforward prose: varied clauses, precise everyday vocabulary and common fixed expressions, without rare idioms or ornate description. Show viewpoints, and let some feelings be inferred from clear clues; keep references and narrative connections clear. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
         },
         {
           "id": "C1",
           "label": "C1 (Advanced)",
           "description": "I can understand complex stories, subtle attitudes and unfamiliar styles with occasional support.",
-          "guide": "Use nuanced vocabulary, flexible syntax and implied meaning; support uncommon or specialized expressions when useful. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
+          "guide": "Use contemporary standard language with nuanced, less common vocabulary, natural word combinations, idiomatic expressions and flexible syntax. Show the level through exact words and fuller phrases more than through longer sentences. Leave attitudes and motives implied; support uncommon or specialized expressions when useful. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
         },
         {
           "id": "C2",
@@ -147,19 +147,19 @@
           "id": "B1",
           "label": "B1 (Intermediate)",
           "description": "I can follow connected stories about familiar situations, events and feelings.",
-          "guide": "Use connected narrative, common past forms, clear cause and effect and straightforward subordinate clauses. Use natural English word order, articles, tense, aspect and spelling."
+          "guide": "Tell a connected story in clear time order, in frequent everyday words and common past forms. Say openly what people feel and think and why. Link cause and effect with common conjunctions and straightforward subordinate clauses. Avoid idioms and figurative wording whose meaning is not clear from the words. Use natural English word order, articles, tense, aspect and spelling."
         },
         {
           "id": "B2",
           "label": "B2 (Upper intermediate)",
           "description": "I can follow detailed stories and viewpoints, including some implied meaning.",
-          "guide": "Use varied clauses, precise everyday vocabulary, natural phrasal verbs and viewpoints; keep references and narrative connections clear. Use natural English grammar and spelling."
+          "guide": "Carry the story with a strong plot in straightforward prose: varied clauses, precise everyday vocabulary, natural phrasal verbs and common fixed expressions, without rare idioms or ornate description. Show viewpoints, and let some feelings be inferred from clear clues; keep references and narrative connections clear. Use natural English grammar and spelling."
         },
         {
           "id": "C1",
           "label": "C1 (Advanced)",
           "description": "I can understand complex stories, subtle attitudes and unfamiliar styles with occasional support.",
-          "guide": "Use nuanced vocabulary, flexible syntax, idiomatic expressions and implied meaning; support uncommon or specialized expressions when useful. Use natural English grammar and spelling."
+          "guide": "Use contemporary standard language with nuanced, less common vocabulary, natural word combinations, idiomatic expressions and flexible syntax. Show the level through exact words and fuller phrases more than through longer sentences. Leave attitudes and motives implied; support uncommon or specialized expressions when useful. Use natural English grammar and spelling."
         },
         {
           "id": "C2",
@@ -188,19 +188,19 @@
           "id": "B1",
           "label": "B1 (Intermediate)",
           "description": "I can follow connected stories about familiar situations, events and feelings.",
-          "guide": "Use connected narrative, common past forms, clear cause and effect and straightforward subordinate clauses. Use correct agreement, tense and aspect."
+          "guide": "Tell a connected story in clear time order, in frequent everyday words and common past forms. Say openly what people feel and think and why. Link cause and effect with common conjunctions and straightforward subordinate clauses. Avoid idioms and figurative wording whose meaning is not clear from the words. Use correct agreement, tense and aspect."
         },
         {
           "id": "B2",
           "label": "B2 (Upper intermediate)",
           "description": "I can follow detailed stories and viewpoints, including some implied meaning.",
-          "guide": "Use varied clauses, precise everyday vocabulary and viewpoints; keep references and narrative connections clear. Use correct agreement, tense and aspect."
+          "guide": "Carry the story with a strong plot in straightforward prose: varied clauses, precise everyday vocabulary and common fixed expressions, without rare idioms or ornate description. Show viewpoints, and let some feelings be inferred from clear clues; keep references and narrative connections clear. Use correct agreement, tense and aspect."
         },
         {
           "id": "C1",
           "label": "C1 (Advanced)",
           "description": "I can understand complex stories, subtle attitudes and unfamiliar styles with occasional support.",
-          "guide": "Use nuanced vocabulary, flexible syntax and implied meaning; support uncommon or specialized expressions when useful. Use correct agreement, tense and aspect."
+          "guide": "Use contemporary standard language with nuanced, less common vocabulary, natural word combinations, idiomatic expressions and flexible syntax. Show the level through exact words and fuller phrases more than through longer sentences. Leave attitudes and motives implied; support uncommon or specialized expressions when useful. Use correct agreement, tense and aspect."
         },
         {
           "id": "C2",
@@ -229,19 +229,19 @@
           "id": "B1",
           "label": "TORFL-I (B1)",
           "description": "I can follow connected stories about familiar situations, events and feelings.",
-          "guide": "Use connected narrative, common past forms, clear cause and effect and straightforward subordinate clauses. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
+          "guide": "Tell a connected story in clear time order, in frequent everyday words and common past forms. Say openly what people feel and think and why. Link cause and effect with common conjunctions and straightforward subordinate clauses. Avoid idioms and figurative wording whose meaning is not clear from the words. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
         },
         {
           "id": "B2",
           "label": "TORFL-II (B2)",
           "description": "I can follow detailed stories and viewpoints, including some implied meaning.",
-          "guide": "Use varied clauses, precise everyday vocabulary and viewpoints; keep references and narrative connections clear. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
+          "guide": "Carry the story with a strong plot in straightforward prose: varied clauses, precise everyday vocabulary and common fixed expressions, without rare idioms or ornate description. Show viewpoints, and let some feelings be inferred from clear clues; keep references and narrative connections clear. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
         },
         {
           "id": "C1",
           "label": "TORFL-III (C1)",
           "description": "I can understand complex stories, subtle attitudes and unfamiliar styles with occasional support.",
-          "guide": "Use nuanced vocabulary, flexible syntax and implied meaning; support uncommon or specialized expressions when useful. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
+          "guide": "Use contemporary standard language with nuanced, less common vocabulary, natural word combinations, idiomatic expressions and flexible syntax. Show the level through exact words and fuller phrases more than through longer sentences. Leave attitudes and motives implied; support uncommon or specialized expressions when useful. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
         },
         {
           "id": "C2",
@@ -270,19 +270,19 @@
           "id": "N3",
           "label": "N3",
           "description": "I can follow everyday stories and understand their main points and relationships between events.",
-          "guide": "Connected everyday narrative, common compound sentences and contextual support for less familiar expressions. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+          "guide": "Concrete, connected everyday narrative in clear time order, with common compound sentences. Say openly what people feel and think and why. Avoid idioms whose meaning is not clear from the words. When a less familiar expression is needed, make it clear nearby in easier words. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
         },
         {
           "id": "N2",
           "label": "N2",
           "description": "I can follow detailed texts on varied topics and understand viewpoints and narrative intent.",
-          "guide": "Varied clause patterns and register, precise vocabulary and clear narrative cohesion; support specialized expressions. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+          "guide": "A strong plot in straightforward prose, with varied clause patterns and register, precise vocabulary, common fixed expressions and clear narrative cohesion, without rare idioms. Show viewpoints, and let some feelings be inferred from clear clues; support specialized expressions. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
         },
         {
           "id": "N1",
           "label": "N1",
           "description": "I can follow complex texts and understand subtle relationships, intentions and implied meaning.",
-          "guide": "Nuanced vocabulary, flexible clause patterns, shifts of viewpoint and implied meaning appropriate to the story. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+          "guide": "Contemporary standard language with nuanced vocabulary, natural word combinations, idiomatic expressions, flexible clause patterns and shifts of viewpoint. Show the level through exact words and fuller phrases more than through longer sentences. Leave attitudes and motives implied. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
         },
         {
           "id": "C2",

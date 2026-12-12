@@ -16,6 +16,41 @@ Describing observable text features per level (familiarity and concreteness; sen
 3. **Tominaga (2014)**, "Validating the scoring inference of the Japanese OPI ratings: The use of extended turns, connective expressions, and discourse organization" ([record](https://consensus.app/papers/validating-the-scoring-inference-of-the-japanese-opi-tominaga/f1d5fb9897375af09c94390318fc436c/)). Conversation analysis of 15 Japanese OPIs: higher levels used connectives more effectively; text-type descriptions did not always match performance, especially lower intermediate. Small oral sample.
 4. **Eda, Itomitsu & Noda (2008)**, "The Japanese Skills Test as an on-demand placement test: Validity comparisons and reliability", *Foreign Language Annals* 41, 218–236. [DOI](https://doi.org/10.1111/j.1944-9720.2008.tb03290.x). Validity and reliability for one placement test in a nine-week intensive program (first vs second year). A specific test and context.
 
+## B1, B2 and C1
+
+Consensus follow-up on 2026-12-12. Access: full text for Zhang & Lu, Weiss et al. and the CEFR scale (2018 text); abstracts for the others.
+
+The [CEFR Companion Volume](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2018/1680787989) scale "Reading as a leisure activity" is the most direct source, because it describes stories:
+
+| Level | The reader can follow | In the guide |
+| --- | --- | --- |
+| B1 | Stories and simple novels with a clear linear storyline in high-frequency everyday language; explicitly expressed feelings and perspectives | Clear time order, frequent words, feelings and reasons said openly |
+| B2 | Novels with a strong narrative plot in straightforward, unelaborated language; low-frequency idioms still cause difficulty | Plot first, plain prose, common fixed expressions, no rare idioms; some feelings inferred from clear clues |
+| C1 | Contemporary literary texts in the standard form of the language, with implicit meanings and ideas | Standard contemporary language, implied attitudes and motives |
+| C2 | Virtually all forms, classical or colloquial, with subtle distinctions of style | Any voice and register ([C1 and C2](#c1-and-c2)) |
+
+What research adds:
+
+- **Words separate the levels most.** Over 1,181 English texts, later-acquired words marked every step. Word variety and sentence length mattered more between A and B, academic words and complex noun phrases between B and C (Zhang & Lu 2025, `zhangLu2025LinguisticComplexity`, [DOI](https://doi.org/10.1017/s0272263125101125)). Four experienced teachers first disagreed on 36.7% of the texts.
+- **Longer sentences do not make C1.** Sentence length and depth did not separate B2 from C1 in 7,511 English sentences (Uchida et al. 2024, `uchidaEtAl2024SentenceProfile`). In English and German learner magazines, easy, medium and advanced articles did differ in rarer words, noun-phrase length and dependent clauses (Weiss et al. 2021, [record](https://consensus.app/papers/details/w:9e39ee9f-5ef3-473e-a5b3-af1f7dea0f74/)); these are articles, not stories.
+- **Links help weaker readers.** Causal and contrastive connectives helped comprehension, mainly in difficult texts, in 794 Dutch adolescents reading their own language (Kleijn et al. 2019, [DOI](https://doi.org/10.1080/0163853x.2019.1605257)). Among 100 Japanese learners of English, weaker readers understood relations better in cohesive texts and stronger readers in less cohesive ones (Hosoda 2016, [DOI](https://doi.org/10.20581/arele.27.0_201)); expository texts.
+- **Idioms and plot count too.** Interviews with 83 Japanese learners found that idioms, figurative language, literary devices and plot structure make graded readers harder (Gillis-Furutaka 2015, [record](https://consensus.app/papers/details/w:728caac1-8557-4b43-a405-6fcb3dcdf529/)).
+- **Spanish:** 50 graded readers did not grow evenly more complex from level to level (López-Solà et al. 2025, [DOI](https://doi.org/10.1093/applin/amaf017)). **Russian:** word features predicted the level of 7,322 textbook fragments best (Glazkova et al. 2026, [DOI](https://doi.org/10.63317/27p9pbh4oods)); non-fiction only. **Japanese:** official JLPT reading texts move from practical topics at N5–N4 to abstract ones at N2–N1, with N3 in between ([record](https://consensus.app/papers/details/w:a807d780-64bb-4780-b4de-508f1964936a/)).
+
+Not shown: that these guides improve learning or comprehension, or which grammar belongs to which level in Russian, Spanish or Japanese, so the guides name none.
+
+### Japanese: N3 to N1
+
+The [JLPT level summary](https://www.jlpt.jp/e/about/levelsummary.html) ([Japanese](https://www.jlpt.jp/about/levelsummary.html)) and its [CEFR reference](https://www.jlpt.jp/e/about/cefr_reference.html) were read on 2026-12-12 in Internet Archive copies ([summary](https://web.archive.org/web/20260102000810/https://www.jlpt.jp/e/about/levelsummary.html), [Japanese summary](https://web.archive.org/web/20260104142900/https://www.jlpt.jp/about/levelsummary.html), [CEFR reference](https://web.archive.org/web/20261025190706/https://www.jlpt.jp/e/about/cefr_reference.html)), because the site was down for maintenance.
+
+| Level | JLPT reading summary | CEFR level shown on a pass | In the guide |
+| --- | --- | --- | --- |
+| N3 | Concrete content on everyday topics; slightly harder texts when rephrasings are given | A2 or B1 | Concrete everyday narrative; harder expressions made clear nearby in easier words |
+| N2 | Clearly written texts; general reading matter, following the flow of the story and what the writer means to express | B1 or B2 | Strong plot, clear cohesion, some feelings inferred from clear clues |
+| N1 | Reading matter with depth, following the flow of the story and detailed expressive intent | B2 or C1 | Nuanced vocabulary, implied attitudes and motives |
+
+The CEFR level depends on the total score and comes from expert judgements of the reading and listening questions. Each JLPT level therefore spans two CEFR levels, so N3, N2 and N1 stories should not be harder than B1, B2 and C1 ones. The summary does not mention feelings or idioms; those parts of the N3–N1 guides come from the CEFR scale.
+
 ## C1 and C2
 
 Consensus follow-up on 2026-12-07. Access: publisher abstract via Crossref, except the CEFR Companion Volume (2018 text read), Webb et al. (open full-text excerpts) and sources marked *provisional* (abstract seen only in a Consensus record). Keys are in [references.bib](references.bib).

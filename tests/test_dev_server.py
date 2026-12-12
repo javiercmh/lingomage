@@ -35,6 +35,9 @@ for line in sys.stdin:
     elif method == 'turn/start':
         sys.stdout.write(json.dumps({'jsonrpc': '2.0', 'id': ident, 'result': {'turn': {'id': 'turn-1', 'status': 'inProgress'}}}) + '\n'); sys.stdout.flush()
         value = (params.get('input') or [{}])[0].get('text', '')
+        if 'retry-request' in value or 'broken-request' in value:
+            problem = {'threadId': 'thread-1', 'willRetry': 'retry-request' in value, 'error': {'message': 'fake stream problem'}}
+            sys.stdout.write(json.dumps({'jsonrpc': '2.0', 'method': 'error', 'params': problem}) + '\n'); sys.stdout.flush()
         time.sleep(1.3 if 'slow-request' in value else 0.2)
         status = 'failed' if 'fail-request' in value else 'completed'
         turn = {'id': 'turn-1', 'status': status, 'items': [{'type': 'agentMessage', 'text': 'fake response'}]}
@@ -266,6 +269,18 @@ class DevelopmentServerTests(unittest.TestCase):
         self.assertEqual(status, 400)
         self.assertIn('fake provider failure', result['error']['message'])
         self.assertEqual(self.ai(server, 'acknowledge', requestId=request_id)[1], True)
+
+    def test_stream_error_waits_while_codex_retries(self):
+        server = self.start_live()
+        for text, expected in (('retry-request', (200, 'fake response')), ('broken-request', (400, 'fake stream problem'))):
+            _, request_id = self.start_request(server, text)
+            for _ in range(60):
+                status, result = self.ai(server, 'result', requestId=request_id)
+                if status != 200 or result is not None:
+                    break
+                time.sleep(0.05)
+            self.assertEqual((status, result if status == 200 else result['error']['message']), expected)
+            self.ai(server, 'acknowledge', requestId=request_id)
 
     def test_cancel_and_subprocess_shutdown(self):
         server = self.start_live()
