@@ -55,6 +55,7 @@ export function createGenerationBar({
     if ($(message).textContent !== view.message) $(message).textContent = view.message;
     $(action).hidden = !view.action; $(action).textContent = view.action;
     $(action).disabled = Boolean(view.working && !view.readyJump) && !cancelAvailable();
+    $(action).classList?.toggle?.('is-cancel', Boolean(view.working && !view.readyJump)); // quiet; actions that lead somewhere are tinted
     $(dismiss).hidden = !view.dismiss;
     bar.classList.toggle('working', Boolean(view.working)); // the compact bar shows a spinner while work runs
     bar.classList?.toggle?.('dismissible', Boolean(view.dismiss));
