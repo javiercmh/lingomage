@@ -62,6 +62,15 @@ Not adopted. No study found tests narrator variety for adult learners.
 
 Learners can already ask for a voice in the story brief.
 
+## Past forms at A2 and N4
+
+Consensus follow-up on 2026-12-12. Access: parts of the full text for the first two sources, abstracts for the others. Every A2 and N4 guide names common past forms, so that stories can tell what has happened. The evidence is about textbooks, graded texts and learners' own language, not about how well A2 readers follow past narration.
+
+- **German:** beginner textbooks start with the present, then add the perfect and the simple past within A1–A2 (Tammenga-Helmantel & Maijala 2018, [DOI](https://doi.org/10.1515/iral-2015-0070)). In graded texts, the perfect of basic verbs marks the easier ones, about A2 (Löfflad et al. 2026, [record](https://consensus.app/papers/details/w:0b65b4cc-e4c0-4d6b-949c-8df4473c76c5/)). Producing these forms comes later: 59 Finnish students mastered the perfect in speech only from B1 (Lahti 2017, [record](https://consensus.app/papers/details/w:bdecf916-ae9c-4c1a-9702-864a67fe668b/)). Most of 32 A2 learner texts had no verb-final clause (Wisniewski 2020, [record](https://consensus.app/papers/details/w:cecbbdca-666b-494f-810a-b289f7f4230e/)), hence short subordinate clauses.
+- **Spanish:** three textbooks teach three past tenses at A1–A2 (Gómez-Pablos 2022, [record](https://consensus.app/papers/details/w:9709fe6c-dd08-448d-b427-bea08183bae2/)).
+- **Japanese:** past activities already appear in 37 N5 practice texts (Putri et al. 2025, [record](https://consensus.app/papers/details/w:f58c92ef-c48c-407b-ab3d-254d3ddccab0/)).
+- **Russian, English:** no source found on the level at which past forms suit readers; the guides follow the other languages.
+
 ## Applied design
 
 2026-10-10: Beginner/Intermediate/Advanced with per-language English descriptions (Japanese accounting for kana, kanji and readings; Russian Cyrillic; Spanish broadly understandable). Replaced 2026-10-13 by PED-004 standardized targets with app-authored guides in `data/learning-profiles.json`; the same limits apply.

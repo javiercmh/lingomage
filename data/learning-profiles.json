@@ -100,7 +100,7 @@
           "id": "A2",
           "label": "A2 (Elementary)",
           "description": "I can understand short everyday texts and find information in notices, menus and messages.",
-          "guide": "Use common everyday verbs and short main clauses. Keep subordinate clauses simple. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
+          "guide": "Use common everyday verbs, with common past forms for what has happened. Link short clauses in simple ways, and keep subordinate clauses short. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
         },
         {
           "id": "B1",
@@ -223,7 +223,7 @@
           "id": "A2",
           "label": "Basic (A2)",
           "description": "I can understand short everyday texts and find information in notices, menus and messages.",
-          "guide": "Use common verb forms and clear time markers. Avoid participial phrases and dense case chains. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
+          "guide": "Use common everyday verbs, with common past forms for what has happened, and clear time markers. Avoid participial phrases and dense case chains. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
         },
         {
           "id": "B1",
@@ -264,7 +264,7 @@
           "id": "N4",
           "label": "N4",
           "description": "I can follow short texts about familiar everyday situations, with support for unfamiliar kanji.",
-          "guide": "Use familiar kanji and simple verb links. Make omitted subjects easy to recover and avoid nested modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+          "guide": "Use familiar kanji, common past forms for what has happened and simple verb links. Make omitted subjects easy to recover and avoid nested modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
         },
         {
           "id": "N3",

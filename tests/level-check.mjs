@@ -91,8 +91,8 @@ assert.equal(needsPolish('B1'), false); assert.equal(needsPolish('B1', {summary:
 // A2 and N4 keep a draft that fits or is already easy; A1 and N5 are always edited.
 for (const level of ['A2', 'N4']) {
   const edited = (reads, above) => needsPolish(level, {summary: {reads, measures: {above}}});
-  assert.equal(edited('inside', 0.05), false); assert.equal(edited('easier', 0), false);
-  assert.equal(edited('inside', 0.06), true); assert.equal(edited('harder', 0.01), true); assert.equal(edited('unknown', 0), true);
+  assert.equal(edited('inside', 0.02), false); assert.equal(edited('easier', 0), false);
+  assert.equal(edited('inside', 0.03), true); assert.equal(edited('harder', 0.01), true); assert.equal(edited('unknown', 0), true);
   assert.equal(needsPolish(level), true, 'without a check it is edited');
 }
 assert.equal(needsPolish('N5', {summary: {reads: 'inside', measures: {above: 0}}}), true);

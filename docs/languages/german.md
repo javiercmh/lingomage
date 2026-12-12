@@ -4,7 +4,7 @@ Shared rules: [languages README](README.md).
 
 ## Current requirements
 
-- A1 favors direct questions and short present-tense statements. A2 allows simple subordinate clauses. See [beginner editing](../pedagogy/PED-004-level-guided-generation.md).
+- A1 favors direct questions and short present-tense statements. A2 uses common past forms and allows short subordinate clauses. See [beginner editing](../pedagogy/PED-004-level-guided-generation.md).
 - **C1 and C2** ([PED-004](../pedagogy/PED-004-level-guided-generation.md)): the same vocabulary range; C2 adds a distinct narrator and unstated meaning, and contrasts register through *du* and *Sie* (Belz & Kinginger 2003, `belzKinginger2003AddressForms`; Kuepper & Feryok 2020, `kuepperFeryok2020DuSie`), modal particles (Möllering 2001, `moellering2001ModalParticles`, provisional), reported-speech subjunctive and official or spoken syntax (product choices). Sources and limits: [register by language](../research/level-descriptors.md#register-by-language).
 - Correct noun capitalization, umlauts and ß; correct articles, case, agreement, word order and separable verbs.
 - Glossary notes link inflected story forms to their dictionary headword (the validator checks that declared forms occur in the text, not that they belong to the lemma).

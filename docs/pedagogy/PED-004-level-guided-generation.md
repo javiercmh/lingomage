@@ -23,13 +23,13 @@
   | Japanese N3/N2 | 500–900 characters | 1,800–2,800 characters |
   | Japanese N1/C2 | 900–1,400 characters | 2,800–4,500 characters |
 
-- **Story plan in English.** Before writing, the plan also lists the facts of the scene or chapter: names, characters, goal, problem, events and open thread. They are short English notes for every story language, never sentences, so the writer composes in the story's language instead of translating. People and events are limited by level. A missing story plan never stops a story. Planning in English is a practical choice, not a proven gain; compare it later with a plan in the story's language and keep whichever is better for each language.
+- **Story plan in English.** Before writing, the plan also lists the facts of the scene or chapter: names, characters, goal, problem, events and open thread. They are short English notes for every story language, never sentences, so the writer composes in the story's language instead of translating. People and events are limited by level. Below C2, speaking characters get names and every event needs a cause the reader can see. A missing story plan never stops a story. Planning in English is a practical choice, not a proven gain; compare it later with a plan in the story's language and keep whichever is better for each language.
 - **Level check on the device.** The finished draft is measured without AI: words above the level, sentence length, the hardest sentences and subordinate clauses, compared with texts that people gave that level ([level indicators](../research/level-indicators.md)). The editor receives the words and sentences found in this draft, never fixed example phrases. The edited story is measured again. Both measurements are saved with the version; nothing is rewritten a second time, and no learner sees a score.
 
   | Level | What the check does |
   | --- | --- |
   | A1, N5 | Always edited, with the findings |
-  | A2, N4 | Edited, with the findings, when the draft reads harder than its level or more than 5% of its words are above it; a draft that fits or is already easy is kept. Edited when the check is unavailable |
+  | A2, N4 | Edited, with the findings, when the draft reads harder than its level or more than 2% of its words are above it; a draft that fits or is already easy is kept. Edited when the check is unavailable |
   | B1, B2, N3, N2 | Edited only when the draft reads harder or easier than its level |
   | C1, N1 | Always polished; told when the draft reads too easy |
   | C2 | Always polished; the check never steers it |
@@ -57,7 +57,7 @@ Source records: [level-guided generation review](../research/level-guided-genera
 | `crossleyAllenMcNamara2012Simplification` ([DOI](https://doi.org/10.1177/1362168811423456)), `odo2025ModifiedInput` ([DOI](https://doi.org/10.18823/asiatefl.2025.22.2.4.253)) | Accessible syntax, cohesion and elaboration | Not generated text |
 | `glandorfMeurers2024GrammarControl` ([record](https://consensus.app/papers/towards-finegrained-pedagogical-control-over-english-glandorf-meurers/17f1501f56d65358904e9a22f594501a/)) | Explicit grammar guidance in generation | Does not validate our planning method |
 | `malikEtAl2024CALM` ([DOI](https://doi.org/10.48550/arxiv.2406.03030)) | Evaluating actual outputs | Not our languages or prompts |
-| `jinEtAl2026BeginnerFriendly` ([DOI](https://doi.org/10.18653/v1/2026.findings-eacl.47)), `weissMeurers2022SentenceReadability` ([DOI](https://doi.org/10.18653/v1/2022.bea-1.19)), `lauferRavenhorst2010LexicalThreshold` ([DOI](https://doi.org/10.64152/10125/66648)) | Counting words above the level and naming the hardest sentences | Small or different samples; none tests an editing step ([review](../research/level-indicators.md)) |
+| `jinEtAl2026BeginnerFriendly` ([DOI](https://doi.org/10.18653/v1/2026.findings-eacl.47)), `weissMeurers2022SentenceReadability` ([DOI](https://doi.org/10.18653/v1/2022.bea-1.19)), `lauferRavenhorstKalovski2010LexicalThreshold` ([DOI](https://doi.org/10.64152/10125/66648)) | Counting words above the level and naming the hardest sentences | Small or different samples; none tests an editing step ([review](../research/level-indicators.md)) |
 | `yanagisawaWebbUchihara2020Glossing` ([DOI](https://doi.org/10.1017/S0272263119000688)) | Contextual glosses | Format and L1 limits |
 | `uchiharaEtAl2019Repetition` ([DOI](https://doi.org/10.1111/lang.12343)), `sangersEtAl2025ExtensiveReading` ([DOI](https://doi.org/10.1007/s10648-025-10068-6)) | Optional focuses rather than a repetition schedule; modest reading effects | No encounter count established; neither tests generated stories |
 
@@ -102,3 +102,4 @@ Level choices confuse learners, the level check flags words or sentences that re
 - 2026-12-12: A1/N5 now prioritize a small set of scene terms and demonstrate simpler wording with a language-specific example. Both beginner bands favor dropping incidental details over inventing new ones (prompt 2026-12-12.2).
 - 2026-12-12: the plan adds story facts in English; a level check on the device gives the editor the hard words and sentences of each draft; B1–B2 and N3–N2 are edited when outside their range; the fixed example phrases of 2026-12-12.2 are removed, at the learner’s request (prompt 2026-12-12.3).
 - 2026-12-12: A2 and N4 drafts that fit or are already easy are no longer edited, because the edit could push them below the level (prompt 2026-12-12.5).
+- 2026-12-12: the A2/N4 limit is 2% of words above the level instead of 5%, after checking the coverage evidence; below C2 the plan gives speakers names and checks that events have a visible cause; the German and Russian A2 and Japanese N4 guides name common past forms, as the English and Spanish A2 guides already did; editors correct malformed words (prompt 2026-12-12.6).
