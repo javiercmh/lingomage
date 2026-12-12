@@ -55,4 +55,4 @@ At A2 and N4 a draft inside its range is edited only when more than 2% of its wo
 
 - Do learners find edited stories easier, and do they still enjoy them?
 - Is an English story plan as good as a plan in the story's language?
-- Which levelled Russian and Japanese reading texts could replace the assumed ranges?
+- Which levelled Russian and Japanese reading texts could replace the assumed ranges? For Russian, Laposhina ([dissertation](https://www.pushkin.institute/science/dissovet/dis_laposhina.pdf), table 9) reports the average share of words above the level's official list in 802 textbook texts: 12% at A1, 18% at A2, 17% at B1, 10% at B2 and 7% at C1, without names. These are averages, not ranges, and use other word lists than the app, so they were not adopted; the texts themselves would be needed. For Japanese, Reynolds & Ivie publish a [levelled corpus](https://github.com/reynoldsnlp/japanese_readability_corpus), not yet examined.

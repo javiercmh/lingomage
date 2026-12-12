@@ -94,19 +94,19 @@
           "id": "A1",
           "label": "A1 (Beginner)",
           "description": "I can understand familiar names, everyday words and very simple sentences.",
-          "guide": "Prefer present tense and direct statements or questions. Avoid embedded questions and long verb brackets. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
+          "guide": "Prefer present tense and direct statements or questions. Avoid embedded questions. Put the subject before the object when a reader could mix them up. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
         },
         {
           "id": "A2",
           "label": "A2 (Elementary)",
           "description": "I can understand short everyday texts and find information in notices, menus and messages.",
-          "guide": "Use common everyday verbs, with common past forms for what has happened. Link short clauses in simple ways, and keep subordinate clauses short. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
+          "guide": "Use common everyday verbs, with common past forms for what has happened. Link short clauses in simple ways, and keep subordinate clauses short. Put the subject before the object when a reader could mix them up. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
         },
         {
           "id": "B1",
           "label": "B1 (Intermediate)",
           "description": "I can follow connected stories about familiar situations, events and feelings.",
-          "guide": "Tell a connected story in clear time order, in frequent everyday words and common past forms. Say openly what people feel and think and why. Link cause and effect with common conjunctions and straightforward subordinate clauses. Avoid idioms and figurative wording whose meaning is not clear from the words. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
+          "guide": "Tell a connected story in clear time order, in frequent everyday words and common past forms. Say openly what people feel and think and why. Link cause and effect with common conjunctions and straightforward subordinate clauses. Avoid idioms and figurative wording whose meaning is not clear from the words. Prefer relative clauses to long participial phrases before a noun. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
         },
         {
           "id": "B2",
@@ -229,13 +229,13 @@
           "id": "B1",
           "label": "TORFL-I (B1)",
           "description": "I can follow connected stories about familiar situations, events and feelings.",
-          "guide": "Tell a connected story in clear time order, in frequent everyday words and common past forms. Say openly what people feel and think and why. Link cause and effect with common conjunctions and straightforward subordinate clauses. Avoid idioms and figurative wording whose meaning is not clear from the words. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
+          "guide": "Tell a connected story in clear time order, in frequent everyday words and common past forms. Say openly what people feel and think and why. Link cause and effect with common conjunctions and straightforward subordinate clauses. Avoid idioms and figurative wording whose meaning is not clear from the words. Prefer relative clauses to participial phrases; short passive participles and simple gerund phrases may appear now and then. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
         },
         {
           "id": "B2",
           "label": "TORFL-II (B2)",
           "description": "I can follow detailed stories and viewpoints, including some implied meaning.",
-          "guide": "Carry the story with a strong plot in straightforward prose: varied clauses, precise everyday vocabulary and common fixed expressions, without rare idioms or ornate description. Show viewpoints, and let some feelings be inferred from clear clues; keep references and narrative connections clear. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
+          "guide": "Carry the story with a strong plot in straightforward prose: varied clauses, precise everyday vocabulary and common fixed expressions, without rare idioms or ornate description. Show viewpoints, and let some feelings be inferred from clear clues; keep references and narrative connections clear. Participial and gerund phrases may appear where natural, without stacking them. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
         },
         {
           "id": "C1",
@@ -258,13 +258,13 @@
           "id": "N5",
           "label": "N5",
           "description": "I can understand simple everyday sentences in kana and basic kanji, with readings when needed.",
-          "guide": "Prefer basic particles, common kana and basic kanji. Keep one consistent polite or plain style. Avoid long noun modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+          "guide": "Prefer basic particles, common kana and basic kanji. Keep one consistent polite or plain style. Make omitted subjects easy to recover, also in dialogue, and avoid long noun modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
         },
         {
           "id": "N4",
           "label": "N4",
           "description": "I can follow short texts about familiar everyday situations, with support for unfamiliar kanji.",
-          "guide": "Use familiar kanji, common past forms for what has happened and simple verb links. Make omitted subjects easy to recover and avoid nested modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+          "guide": "Use familiar kanji, common past forms for what has happened and simple verb links. Make omitted subjects easy to recover, also in dialogue, and avoid nested modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
         },
         {
           "id": "N3",

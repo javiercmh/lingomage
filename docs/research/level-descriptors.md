@@ -37,7 +37,7 @@ What research adds:
 - **Idioms and plot count too.** Interviews with 83 Japanese learners found that idioms, figurative language, literary devices and plot structure make graded readers harder (Gillis-Furutaka 2015, [record](https://consensus.app/papers/details/w:728caac1-8557-4b43-a405-6fcb3dcdf529/)).
 - **Spanish:** 50 graded readers did not grow evenly more complex from level to level (López-Solà et al. 2025, [DOI](https://doi.org/10.1093/applin/amaf017)). **Russian:** word features predicted the level of 7,322 textbook fragments best (Glazkova et al. 2026, [DOI](https://doi.org/10.63317/27p9pbh4oods)); non-fiction only. **Japanese:** official JLPT reading texts move from practical topics at N5–N4 to abstract ones at N2–N1, with N3 in between ([record](https://consensus.app/papers/details/w:a807d780-64bb-4780-b4de-508f1964936a/)).
 
-Not shown: that these guides improve learning or comprehension, or which grammar belongs to which level in Russian, Spanish or Japanese, so the guides name none.
+Not shown: that these guides improve learning or comprehension, or which grammar belongs to which level in Japanese. Spanish has an official list, the Plan Curricular, read here only for past tenses and pronouns. Russian has an [official grammar list](#russian-a1-to-c1). What the guides assume beyond the sources is listed under [assumptions without evidence](#assumptions-without-evidence).
 
 ### Japanese: N3 to N1
 
@@ -50,6 +50,25 @@ The [JLPT level summary](https://www.jlpt.jp/e/about/levelsummary.html) ([Japane
 | N1 | Reading matter with depth, following the flow of the story and detailed expressive intent | B2 or C1 | Nuanced vocabulary, implied attitudes and motives |
 
 The CEFR level depends on the total score and comes from expert judgements of the reading and listening questions. Each JLPT level therefore spans two CEFR levels, so N3, N2 and N1 stories should not be harder than B1, B2 and C1 ones. The summary does not mention feelings or idioms; those parts of the N3–N1 guides come from the CEFR scale.
+
+### Russian: A1 to C1
+
+The Russian state standard for Russian as a foreign language lists reading demands, unknown words and grammar for each TORFL level. Read on 2026-12-12: a [copy for A1–C1](https://krsu.edu.kg/images/_main-site/testing-center-for-RF/Tests-and-Docs/TRKI/standards-all.pdf), whose grammar part for B2 is missing, and the [B2 standard of 1999](https://web.archive.org/web/2024/https://www.unibg.it/sites/default/files/b2_standart.pdf) (Internet Archive). Vocabulary is the size of the official word list.
+
+| Level | Reading texts | Unknown words | Vocabulary | Grammar that matters for stories |
+| --- | --- | --- | --- | --- |
+| A1 | Written or adapted stories, 250–300 words | 1–2% | 780 | Present, past and future; both aspects; *что*, *когда*, *потому что*; *который* to a limited extent |
+| A2 | Written or adapted texts, 600–700 words | 3–4% | 1,300 | Adds *если*, *чтобы* and *который* without that limit |
+| B1 | Authentic texts, slightly adapted at most, 800–1,000 words | up to 5–7% | 2,300 | Introduces participles and gerunds, with short passive participles and gerund phrases in the examples; adds *хотя* and *если бы* |
+| B2 | Narrative fiction; the author's attitude is stated openly | up to 10% | 10,000 | Participial and gerund phrases, and turning them into clauses and back |
+| C1 | Stories and extracts from novels; attitudes stated or implied; recognizing the narrator's position | up to 10% | 12,000 | All verb forms |
+
+- **Past forms** belong to A1 and A2 in the standard, which supports naming them in the A2 guide. A1 stories stay mainly in the present; that is a product choice.
+- **Participles:** absent from the A1 and A2 lists, introduced at B1, full phrases at B2. The B1 and B2 guides follow these steps.
+- **Open and implied meaning:** Uskova (2024, [article](https://bakhtiniada.ru/2500-3488/article/download/307304/281980)) sees the main difference between B2 and C1 in this too. She quotes the requirements of Order No. 255 of 2014 and judges that they differ considerably from the CEFR.
+- **C2:** a [testing-centre summary](https://old.bgpu.ru/testing/levels.pdf) names unadapted fiction and texts with subtext, in line with the C2 guide.
+
+Limits: these are exam requirements set by experts, not studies of readers. Whether Order No. 255 is still in force was not checked. The unknown-word limits count words a reader does not know in an exam text without notes, so they are not the app's share of words above a level.
 
 ## C1 and C2
 
@@ -99,12 +118,60 @@ Learners can already ask for a voice in the story brief.
 
 ## Past forms at A2 and N4
 
-Consensus follow-up on 2026-12-12. Access: parts of the full text for the first two sources, abstracts for the others. Every A2 and N4 guide names common past forms, so that stories can tell what has happened. The evidence is about textbooks, graded texts and learners' own language, not about how well A2 readers follow past narration.
+Consensus follow-up on 2026-12-12. Access: parts of the full text for the first two sources, abstracts for the others. Every A2 and N4 guide names common past forms, so that stories can tell what has happened. The evidence is about textbooks, exam lists, graded texts and learners' own language, not about how well A2 readers follow past narration.
 
-- **German:** beginner textbooks start with the present, then add the perfect and the simple past within A1–A2 (Tammenga-Helmantel & Maijala 2018, [DOI](https://doi.org/10.1515/iral-2015-0070)). In graded texts, the perfect of basic verbs marks the easier ones, about A2 (Löfflad et al. 2026, [record](https://consensus.app/papers/details/w:0b65b4cc-e4c0-4d6b-949c-8df4473c76c5/)). Producing these forms comes later: 59 Finnish students mastered the perfect in speech only from B1 (Lahti 2017, [record](https://consensus.app/papers/details/w:bdecf916-ae9c-4c1a-9702-864a67fe668b/)). Most of 32 A2 learner texts had no verb-final clause (Wisniewski 2020, [record](https://consensus.app/papers/details/w:cecbbdca-666b-494f-810a-b289f7f4230e/)), hence short subordinate clauses.
-- **Spanish:** three textbooks teach three past tenses at A1–A2 (Gómez-Pablos 2022, [record](https://consensus.app/papers/details/w:9709fe6c-dd08-448d-b427-bea08183bae2/)).
+- **German:** the [Goethe A1 exam description](https://goethe.de/pro/relaunch/prf/et/Pruefungsziele_Testbeschreibung_A1_SD1.pdf) already expects the perfect of fifteen common verbs and *war* and *hatte*. Beginner textbooks start with the present, then add the perfect and the simple past within A1–A2 (Tammenga-Helmantel & Maijala 2018, [DOI](https://doi.org/10.1515/iral-2015-0070)). In graded texts, the perfect of basic verbs marks the easier ones, about A2 (Löfflad et al. 2026, [record](https://consensus.app/papers/details/w:0b65b4cc-e4c0-4d6b-949c-8df4473c76c5/)). Producing these forms comes later: 59 Finnish students mastered the perfect in speech only from B1 (Lahti 2017, [record](https://consensus.app/papers/details/w:bdecf916-ae9c-4c1a-9702-864a67fe668b/)). Most of 32 A2 learner texts had no verb-final clause (Wisniewski 2020, [record](https://consensus.app/papers/details/w:cecbbdca-666b-494f-810a-b289f7f4230e/)), hence short subordinate clauses.
+- **Spanish:** the [Plan Curricular](https://cvc.cervantes.es/ensenanza/biblioteca_Ele/plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm) of the Instituto Cervantes places the imperfect, the simple past and the perfect at A2, none at A1. Three textbooks teach three past tenses at A1–A2 (Gómez-Pablos 2022, [record](https://consensus.app/papers/details/w:9709fe6c-dd08-448d-b427-bea08183bae2/)).
 - **Japanese:** past activities already appear in 37 N5 practice texts (Putri et al. 2025, [record](https://consensus.app/papers/details/w:f58c92ef-c48c-407b-ab3d-254d3ddccab0/)).
-- **Russian, English:** no source found on the level at which past forms suit readers; the guides follow the other languages.
+- **Russian:** the state standard lists the past tense from A1 ([Russian: A1 to C1](#russian-a1-to-c1)).
+- **English:** the [A2 Key handbook](https://www.cambridgeenglish.org/Images/504505-a2-key-handbook-2020.pdf) lists the past simple, past continuous and present perfect.
+- **Does the tense itself matter?** Native Dutch readers looked slightly longer at words in past-tense stories, with no difference in involvement or enjoyment (Eekhof et al. 2018, [DOI](https://doi.org/10.1525/collabra.121)). No study found compares the two tenses with language learners.
+
+## Constructions that hinder readers
+
+Consensus and web follow-up on 2026-12-12 on the constructions the guides avoid. Access: full text for Peyer & Kaiser and Laposhina; official lists read; abstracts for the others.
+
+| Construction | Finding | In the guide |
+| --- | --- | --- |
+| German object before subject | 506 French- and Italian-speaking students misread 33% of such sentences against 16% with the subject first (Peyer & Kaiser, [article](https://bulletin.vals-asla.ch/article/download/10529/9825/29005)) | A1 and A2 put the subject first where the two could be mixed up |
+| German long participial phrase before a noun | Same study: 21% misread against 14% with a relative clause | B1 prefers relative clauses |
+| German verb bracket (*hat … gelebt*) | Same study: no significant difference, 27% against 26%. The Goethe A1 list includes brackets and separable verbs | The A1 rule against long brackets was removed |
+| Spanish pronoun pairs (*se lo doy*) | The [Plan Curricular](https://cvc.cervantes.es/ensenanza/biblioteca_Ele/plan_curricular/niveles/02_gramatica_inventario_b1-b2.htm) introduces them at B1 | A2 avoids them |
+| English opaque phrasal verbs | Mixed: opaque verb phrases were harder for 62 learners (Smith 2021, [DOI](https://doi.org/10.1016/j.system.2021.102590)), but opacity did not matter for 128 students, only frequency did (Garnier & Schmitt 2016, [DOI](https://doi.org/10.1016/j.system.2016.04.004)). Both test producing the phrases, not reading | A1 rule kept |
+| Japanese noun modifiers | Learners with five first languages understood relative clauses poorly when meaning gave no clue (Kanno 2007, listening, [DOI](https://doi.org/10.1017/s0272263107070118)); verb forms inside them and indirect questions hindered 77 Thai learners (Saeng-urai 2023, [record](https://consensus.app/papers/details/w:f4e44f42-e13c-4ef2-a427-ac4785734644/)) | N5 and N4 rule kept |
+| Japanese omitted subjects | Elementary learners identified an omitted *I* or *you* less well than a third person (Kizu 2013, [DOI](https://doi.org/10.1007/978-94-007-6362-3_3)) | N5 and N4 keep them easy to recover, also in dialogue |
+| Russian genitive, participles, gerunds | Their share rises with level in 802 textbook texts (rank correlation 0.57, 0.57 and 0.47); the past tense rises only weakly (0.30) (Laposhina 2023, [dissertation](https://www.pushkin.institute/science/dissovet/dis_laposhina.pdf)) | A1 and A2 avoid case chains; A2 avoids participial phrases |
+
+Limits: the German readers were mostly at B1 to C1 (22% at A1–A2), read encyclopedia-style texts with the content words translated, and results are not given by level. Textbook counts show what authors choose, not what readers understand.
+
+**Participles in Russian prose:** in twelve contemporary novels and story collections, the same dissertation counts 4–10 participles and gerunds per passage of about 700 words in books its tool rates B1, and 5–12 in those rated B2. Occasional use at B1 and more at B2 therefore matches published prose. The tool was trained on texts of which only 15% were fiction.
+
+## Do simplified texts help?
+
+Same follow-up; abstracts unless stated. Results conflict, so a guide that makes text simpler may or may not make it better understood.
+
+- **Help:** 48 learners understood texts simplified to beginner level best (Crossley et al. 2014, [DOI](https://doi.org/10.64152/10125/66686)). 31 learners of Japanese understood simplified texts better than authentic ones (Tabata-Sandom 2016, [record](https://consensus.app/papers/details/w:02fa2b1d-d334-44b5-a25c-ae70747f4700/)). AI-adapted texts helped the weaker but not the stronger of 48 learners (Aldamen et al. 2026, [DOI](https://doi.org/10.3389/feduc.2026.1737903)). Plainer syntax helped weak and middle readers, not strong ones, among 257 students (Eslami 2014, [DOI](https://doi.org/10.4304/jltr.5.5.1185-1191)).
+- **No effect:** simplified words, syntax or both made no difference for 240 students, while a familiar topic did (Keshavarz et al. 2007, excerpts, [DOI](https://doi.org/10.64152/10125/66617)). Neither human nor AI simplification helped once topic familiarity counted (Odo 2025, excerpts, [DOI](https://doi.org/10.64152/10125/73627)).
+
+## Assumptions without evidence
+
+Rules in the level guides that no source here supports directly. They are product assumptions and open research questions. All were searched on 2026-12-12 in Consensus and on the web. When evidence turns up, move the row to the section it belongs to and cite the source.
+
+| ID | Assumption | Levels | What is known | What would settle it |
+| --- | --- | --- | --- | --- |
+| LA-1 | Following these guides makes stories easier to understand or helps learning | All | [Mixed](#do-simplified-texts-help) for simplified texts in general; nothing on these guides | The app's own test: comprehension of stories written with and without a guide |
+| LA-2 | A1 stories are easier mainly in the present tense | A1 | Spanish places past tenses at A2; German and Russian lists include some at A1. [No comparison with learners](#past-forms-at-a2-and-n4) | Beginners reading the same story in present and past |
+| LA-3 | Readers at A2 and N4 follow past narration well | A2, N4 | Official lists teach the forms by A2 in English, German, Spanish and Russian; comprehension untested | Comprehension of past narration by A2 readers |
+| LA-4 | Embedded questions (German, English), opaque phrasal verbs (English) and chains of case-dependent nouns (Russian) hinder beginners | A1–A2 | [Mixed or indirect](#constructions-that-hinder-readers); nothing on embedded questions in German or English | Reading studies of each construction with beginners |
+| LA-5 | Avoiding participial phrases helps | Russian A2 | The standard and textbooks leave them for later; German readers found similar phrases harder than relative clauses. No Russian reader study | Comprehension of participial phrases against relative clauses |
+| LA-6 | At B2 and N2 some feelings may be inferred from clear clues | B2, N2 | Likely: B1 learners of German inferred characters' feelings (Aini et al. 2021, [DOI](https://doi.org/10.52462/jlls.11)), and clues helped students of every ability (Hwang & Park 2023, probably in their first language, [DOI](https://doi.org/10.14333/kjte.2023.39.6.10)). The CEFR scale does not say it for B2 | Comprehension of implied feelings in fiction by B2 readers |
+| LA-7 | The CEFR scale for reading fiction fits all five languages equally, so B1 to C1 share nearly the same wording | B1–C1 | Partly contradicted: rarer words mark harder texts in both English and German, but grammar features differ by language (Weiss et al. 2021). Language-specific rules are therefore added where a source supports them | Levelled fiction compared between languages |
+| LA-8 | N3, N2 and N1 may follow the B1, B2 and C1 guides, including openly said feelings and idioms | N3–N1 | Supported for the levels: a higher pass counts as B1, B2 and C1, a lower one as the level below ([JLPT](#japanese-n3-to-n1)). Nothing on feelings or idioms | Japanese graded readers or fiction with both JLPT and CEFR levels |
+| LA-9 | Fuller phrases and exact words carry C1 better than longer sentences, outside English too | C1, N1 | Conflicting: in 700 graded Chinese texts, word combinations, sentence length and noun-phrase length all marked the level (Wu et al. 2025, [DOI](https://doi.org/10.1111/modl.12994)); in Russian textbooks sentence length rises with level too (0.59), after vocabulary. Neither compares B2 with C1 alone | B2 and C1 texts compared in German, Spanish, Russian and Japanese |
+| LA-10 | The listed means of register mark C2 | C2 | Nothing found that separates C1 from C2 readers; see [register by language](#register-by-language) | C1 and C2 texts compared in each language |
+| LA-11 | Participial and gerund phrases should be occasional at B1 and not stacked at B2 | Russian B1, B2 | [Counts in contemporary prose](#constructions-that-hinder-readers) fit; how many a reader can handle is unknown | Comprehension by number of phrases |
+
+Assumptions about measuring stories are in [level indicators](level-indicators.md): the word-frequency limits, the 2% limit at A2 and N4 and the borrowed ranges for Russian and Japanese. Those about planning, editing and length are in [PED-004](../pedagogy/PED-004-level-guided-generation.md).
 
 ## Applied design
 
