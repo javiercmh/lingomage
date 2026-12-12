@@ -47,6 +47,21 @@ export function createGenerationResults({
     if (['continue-choice-dialog', 'share-dialog', 'reader-delete-dialog', 'reader-removal-dialog', 'notes-rebuild-dialog', 'memory-rebuild-dialog'].some(id => $(id)?.open)) return false;
     return elementInView($('reader-chapter-status'), true);
   }
+  function scrollToChapterStart() {
+    const panel = readerPanel();
+    if (panel) panel.scrollTop = 0;
+    const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    $('reader-title')?.scrollIntoView?.({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+  }
+  // A rewrite replaces the text being read, so the old scroll offset means nothing: start the new version at its top.
+  function openRewriteResult(story, op) {
+    state.readerChapter = op.target.index;
+    state.readerPositions[`${story.id}:path-${op.id}`] = { chapterId: op.target.chapterId, scrollTop: 0 };
+    $('reader-edit-panel').hidden = true; state.readerEditDraft = null;
+    updateReader();
+    if ($('reader-dialog').open) scrollToChapterStart();
+    persistReaderPosition();
+  }
   function openContinueResult(story, op) {
     const resultPathId = continueResultPathId(op);
     const targetPath = story.paths?.find(item => item.id === resultPathId);
@@ -64,10 +79,7 @@ export function createGenerationResults({
     $('reader-edit-panel').hidden = true; state.readerEditDraft = null;
     if ($('reader-chapter-status')) $('reader-chapter-status').hidden = true;
     updateReader();
-    const panel = readerPanel();
-    if (panel) panel.scrollTop = 0;
-    const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    $('reader-title')?.scrollIntoView?.({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    scrollToChapterStart();
     return targetPath;
   }
   const warmupShown = opId => vocabWarmup?.wasShown?.(opId) === true;
@@ -137,7 +149,7 @@ export function createGenerationResults({
       return;
     }
     setReaderGeneration({ storyId: story.id, phase: 'working', message: notesProgressMessage(op) });
-    if (state.readerId === story.id) { state.readerChapter = op.target.index; $('reader-edit-panel').hidden = true; state.readerEditDraft = null; updateReader(); }
+    if (state.readerId === story.id) openRewriteResult(story, op);
     toast(t('New storyline created. Vocabulary notes are on their way.'));
   }
   function showOperationResult(op) {
@@ -210,8 +222,8 @@ export function createGenerationResults({
       renderReaderGeneration();
     }
     if (state.readerId === story.id) {
-      if (op.kind !== 'examples') state.readerChapter=op.target.index;
-      $('reader-edit-panel').hidden=true; state.readerEditDraft=null; updateReader();
+      if (op.kind === 'rewrite') openRewriteResult(story, op);
+      else { $('reader-edit-panel').hidden=true; state.readerEditDraft=null; updateReader(); }
     }
     toast(op.kind === 'examples' ? t('Examples saved') : t('New storyline created'));
   }

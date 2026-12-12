@@ -217,12 +217,33 @@ const assert = require('node:assert/strict');
     assert.deepEqual(onEarlier.context.toasts, [], 'no duplicate toast on stay-put replace ready bar');
   }
 
-  // 9. Rewrite and Create navigation unchanged.
+  // 9. Rewrite opens its new storyline at the top of the chapter; Create opens its story.
   {
     const t = build({ chapter: 2 }); t.generation({ storyId: 'story', phase: 'working', message: 'Rewriting' });
     t.context.showOperationResult({ id: 'op2', kind: 'rewrite', target: { storyId: 'story', pathId: 'original', chapterId: 'c1', index: 1, entries: [{}, {}] } });
     assert.equal(t.context.state.readerChapter, 1); assert.ok(t.calls.includes('updateReader'));
     assert.equal(t.status().pathId, 'path-op2'); assert.deepEqual(t.context.toasts, ['New storyline created']);
+    assert.equal(t.panel.scrollTop, 0, 'the rewritten chapter starts at its top');
+    assert.ok(t.calls.indexOf('scroll:reader-title') > t.calls.indexOf('updateReader'), 'scrolls after the new text is shown');
+    assert.deepEqual(t.context.state.readerPositions['story:path-op2'], { chapterId: 'c1', scrollTop: 0 });
+  }
+  // A rewrite readable before its notes finish scrolls once, when the text arrives; finished notes keep the reading place.
+  {
+    const t = build({ chapter: 1 });
+    const op = { id: 'op4', kind: 'rewrite', earlyApplied: true, parallel: { 'notes-1': { done: true }, 'notes-2': { done: false } }, target: { storyId: 'story', pathId: 'original', chapterId: 'c2', index: 1 } };
+    t.context.$('word-note-popover').hidden = true; t.context.$('selection-toolbar').hidden = true;
+    t.context.showEarlyResult(op, true);
+    assert.equal(t.panel.scrollTop, 0);
+    t.panel.scrollTop = 180; op.parallel['notes-2'].done = true;
+    t.context.showEarlyResult(op, false); t.context.showOperationResult(op);
+    assert.equal(t.panel.scrollTop, 180, 'notes never move the learner');
+    assert.equal(t.calls.filter(call => call === 'scroll:reader-title').length, 1);
+  }
+  // Saved examples keep the learner's place.
+  {
+    const t = build({ chapter: 1 });
+    t.context.showOperationResult({ id: 'op5', kind: 'examples', target: { storyId: 'story', chapterId: 'c2', versionId: 'v2', helpId: 'h' } });
+    assert.equal(t.panel.scrollTop, 240);
   }
   {
     const t = build(); t.generation({ storyId: null, phase: 'working', message: 'Writing your story…' });
@@ -230,5 +251,5 @@ const assert = require('node:assert/strict');
     t.context.showOperationResult({ id: 'op3', kind: 'create' });
     assert.ok(t.calls.includes('open:story-op3')); assert.equal(t.status(), null);
   }
-  console.log('PASS Continue smart arrival (teleports when watching card or on replaced chapter, stays put with persistent Read Ch. N when reading or blocked); Rewrite and Create unchanged');
+  console.log('PASS Continue smart arrival (teleports when watching card or on replaced chapter, stays put with persistent Read Ch. N when reading or blocked); Rewrite opens at the top; Create opens its story');
 })();
