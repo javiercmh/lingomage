@@ -2,8 +2,8 @@
 //   node scripts/story-benchmark.mjs status
 //   node scripts/story-benchmark.mjs score [--run <folder name>]
 //   node scripts/story-benchmark.mjs plot --out <file.html> [--run <folder name>]
-//   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es-CL] [--levels C1,N1] [--endpoint http://localhost:8889]
-// --language <code> and --levels C1,N1 limit generate to the cases a prompt change affects.
+//   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es-CL] [--levels C1,N1] [--scope chapter] [--endpoint http://localhost:8889]
+// --language <code>, --levels C1,N1 and --scope scene|chapter limit generate to the cases a prompt change affects.
 // Live through `dev_server.py --chatgpt`: generate sends two requests per missing story (language plan, prose) and a third where the level or its check asks for an edit,
 // readings sends one per Japanese story of that model without saved readings.
 // Each story is saved as soon as it validates; a rerun requests only missing ones. Failed attempts are kept in
@@ -53,7 +53,7 @@ function plot() {
 }
 
 async function generate() {
-  const only = option('--language'), levels = option('--levels')?.split(',');
+  const only = option('--language'), levels = option('--levels')?.split(','), scope = option('--scope');
   if (only && !currentPrompts().cases.some(item => item.language === only)) throw Error(`Unknown language: ${only}`);
   const {model, effort, ask} = await connect(), current = currentPrompts();
   const saved = loadRuns().findLast(run => matchesCurrent(run.prompts, current));
@@ -63,10 +63,10 @@ async function generate() {
   const prompts = {...(saved ? saved.prompts : {...current, createdAt: new Date().toISOString()}), cases: current.cases};
   write(path.join(dir, 'prompts.json'), prompts);
   const folder = path.join(dir, `${model}-${effort}`), file = item => path.join(folder, `${item.id}.json`);
-  await runAll(current.cases.filter(item => (!only || item.language === only) && (!levels || levels.includes(item.level)) && !fs.existsSync(file(item))), folder, async (item, trace) => {
+  await runAll(current.cases.filter(item => (!only || item.language === only) && (!levels || levels.includes(item.level)) && (!scope || item.input.scope === scope) && !fs.existsSync(file(item))), folder, async (item, trace) => {
     const started = Date.now();
     const {languagePlan, draft, findings, title, story, levelCheck} = await writeStory(ask, item, trace);
-    write(file(item), {id: item.id, language: item.language, level: item.level, model, effort, promptVersion: current.promptVersion, storyPromptHash: prompts.storyPromptHash, createdAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), languagePlan, ...(draft ? {draft} : {}), ...(findings ? {findings} : {}), title, story, levelCheck});
+    write(file(item), {id: item.id, language: item.language, level: item.level, scope: item.input.scope, model, effort, promptVersion: current.promptVersion, storyPromptHash: prompts.storyPromptHash, createdAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), languagePlan, ...(draft ? {draft} : {}), ...(findings ? {findings} : {}), title, story, levelCheck});
     return `saved (${story.length} characters)`;
   });
 }

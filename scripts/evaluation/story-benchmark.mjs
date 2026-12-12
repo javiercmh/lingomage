@@ -18,21 +18,25 @@ const TOPICS = {
   '': 'Two friends at a railway station discover their tickets are for different destinations.',
   '-parcel': 'A customer and a shopkeeper misunderstand which parcel belongs to whom.'
 };
+// A topic with several steps, so that chapters show whether people, objects and facts stay consistent between scenes.
+const CHAPTER_TOPIC = 'Two neighbours look for a missing cat in their street.', CHAPTER_LEVELS = ['A2', 'B1', 'N4', 'N3'];
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], JLPT = ['N5', 'N4', 'N3', 'N2', 'N1', 'C2'];
 export const rankOf = level => Math.max(CEFR.indexOf(level), JLPT.indexOf(level));
 
-// The requests the app sends for a new Scene with each topic and no other preferences (storyInput in js/app.js).
+// The requests the app sends for a new Scene with each topic, and for a new Chapter at some levels, with no other preferences (storyInput in js/app.js).
 export function benchmarkCases() {
   const profiles = read(path.join(ROOT, 'data/learning-profiles.json'));
   return Object.keys(LANGUAGES).flatMap(language => (language === 'ja' ? JLPT : CEFR).flatMap(level => {
     const {framework, levels} = profiles.standardizedLevels[language], guide = levels.find(item => item.id === level);
-    return Object.entries(TOPICS).map(([suffix, topic]) => ({
+    const stories = Object.entries(TOPICS).map(([suffix, topic]) => [suffix, topic, 'scene']);
+    if (CHAPTER_LEVELS.includes(level)) stories.push(['-chapter', CHAPTER_TOPIC, 'chapter']);
+    return stories.map(([suffix, topic, scope]) => ({
       id: `${language}-${level}${suffix}`, language, level,
       instructions: storyInstructions(LANGUAGES[language], level, guide.guide),
       plan: planInstructions('', 'en', level),
       // Recorded to tell whether a run is current; the request itself depends on the draft's level check (live-stories.mjs).
       polish: [null, {reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check'}, {reads: 'easier'}, ...(['A2', 'N4'].includes(level) ? [{reads: 'words'}] : [])].map(findings => polishInstructions(LANGUAGES[language], '', level, findings)),
-      input: {language: LANGUAGES[language], languageCode: language, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope: 'scene', scopeDescription: scopeGuide('scene', language, level), profileVersion: profiles.version, topic, practice: ''}
+      input: {language: LANGUAGES[language], languageCode: language, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope, scopeDescription: scopeGuide(scope, language, level), profileVersion: profiles.version, topic, practice: ''}
     }));
   }));
 }
@@ -79,10 +83,11 @@ export function scoreStories(stories) {
   });
 }
 // Pairs at different levels, within one language and one group, where the higher level measures as harder.
-// C1 (N1) against C2 is counted apart: C2 is not necessarily harder by these measures.
+// Chapters are left out, since their length would count as difficulty. C1 (N1) against C2 is counted apart: C2 is not necessarily harder by these measures.
 export function orderedPairs(scored, measure) {
   const main = {correct: 0, total: 0}, c1c2 = {correct: 0, total: 0};
-  for (const low of scored) for (const high of scored) {
+  const scenes = scored.filter(story => story.scope !== 'chapter');
+  for (const low of scenes) for (const high of scenes) {
     if (low.language !== high.language || rankOf(low.level) >= rankOf(high.level)) continue;
     const a = low.features[measure], b = high.features[measure];
     if (!Number.isFinite(a) || !Number.isFinite(b)) continue;

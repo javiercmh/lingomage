@@ -4,7 +4,7 @@ Generated stories kept with the exact prompts that produced them, so any test of
 
 ## Cases
 
-Sixty fixed cases: English, German, Russian and Spanish at A1 to C2, and Japanese at N5 to N1 and C2, each on two topics (railway tickets; `-parcel`: a mixed-up parcel). Each is a new Scene with no learner preferences, sent as the app sends it (language plan, then prose, then an edit where the level or its check asks for one, with the draft saved as `draft`, what the editor was told as `findings` and the measurements as `levelCheck`). Japanese readings are a separate step; notes are not generated. Cases stay fixed so that scores remain comparable; add cases rather than change them.
+Seventy fixed cases. Sixty are scenes: English, German, Russian and Spanish at A1 to C2, and Japanese at N5 to N1 and C2, each on two topics (railway tickets; `-parcel`: a mixed-up parcel). Each case is a new story with no learner preferences, sent as the app sends it (language plan, then prose, then an edit where the level or its check asks for one, with the draft saved as `draft`, what the editor was told as `findings` and the measurements as `levelCheck`). Japanese readings are a separate step; notes are not generated. Ten are chapters (`-chapter`, since 2026-12-13): one per language at A2 or N4 and at B1 or N3, about a missing cat, to show whether a longer story stays consistent and at its level. They are left out of the level comparison below. Cases stay fixed so that scores remain comparable; add cases rather than change them.
 
 ## Saved runs
 
