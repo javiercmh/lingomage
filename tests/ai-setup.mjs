@@ -74,7 +74,7 @@ for (const [supported, shown] of [[true, true], [false, false]]) {
   const fake = host({ supported });
   const { $ } = stubDom();
   const state = { providerId: '', model: 'm', models: [] };
-  createCreateFlow(deps({ $, state, runtime: {}, renderCheckpointRecovery() {}, renderReaderGeneration() {} }));
+  createCreateFlow(deps({ $, state, runtime: {}, createProgressRoot: () => ({ dataset: {} }), setReaderGeneration() {}, renderCheckpointRecovery() {}, renderReaderGeneration() {} }));
   await $('story-form').dispatch('submit');
   assert.equal($('form-ai-setup').hidden, !shown, `Create form: Set up AI ${shown ? 'shown' : 'hidden'}`);
   assert.match($('form-error').textContent, shown ? /^Connect an AI provider in App²/ : /^Open App² → Settings → AI/);

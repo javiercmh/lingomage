@@ -20,24 +20,36 @@ export function createCreateFlow({
   runContentOperation, runtime, setReaderGeneration, showOperationResult, showPendingRecovery,
   showStorageErrors, state, stopBackgroundContext, storyInput, toast
 }) {
+  let stopPreparing = null; // set while the card is shown but no saved operation exists yet
+  // Settles with the task, or rejects as soon as Cancel is tapped: the model list comes from the network.
+  function orCancelled(task) {
+    const cancelled = new Promise((resolve, reject) => { stopPreparing = () => reject(Object.assign(new Error('Generation cancelled.'), {code:'generation_cancelled'})); });
+    return Promise.race([task, cancelled]).finally(() => { stopPreparing = null; });
+  }
   async function generate(event) {
-    event.preventDefault(); $('form-error').textContent = ''; $('create-error-details').textContent=''; $('form-ai-setup').hidden = true;
+    event.preventDefault(); if (runtime.creatingStory) return;
+    $('form-error').textContent = ''; $('create-error-details').textContent=''; $('form-ai-setup').hidden = true;
     if (state.checkpointBlocked || runtime.pipeline?.records.length) { if (runtime.pipeline?.records.length) showPendingRecovery(); else showStorageErrors(); return; }
     if (state.pendingReaderResult) { $('form-error').textContent = t('Save the completed reader response before generating another story.'); return; }
     if (state.pendingGeneration) { $('form-error').textContent = t('Finish saving the completed story before generating another.'); return; }
-    if (runtime.backgroundRun) await stopBackgroundContext();
-    if (state.requestId || state.readerEditBusy || state.readerHelpBusy) { $('form-error').textContent = t('Finish the current AI request before generating another story.'); return; }
+    if (!runtime.backgroundRun && (state.requestId || state.readerEditBusy || state.readerHelpBusy)) { $('form-error').textContent = t('Finish the current AI request before generating another story.'); return; }
     if (!ai.available) { $('form-error').textContent = t('Open App² → Settings → AI and connect a provider, then return here.'); return; }
+    // The card answers the tap at once; providers and the model list are looked up behind it.
+    $('story-form').hidden = true; $('loading-card').hidden = false; { const root = createProgressRoot(); root.hidden = true; delete root.dataset.signature; }
+    runtime.creatingStory = true; setReaderGeneration({storyId:null,phase:'working',message:t('Writing your story…')});
+    $('generation-status').textContent = ai.developmentMock ? t('Using the offline development response.') : t('Weaving your ideas into a story.');
     try {
-      const {providers} = await ai.providers();
+      if (runtime.backgroundRun) await orCancelled(stopBackgroundContext());
+      if (state.requestId || state.readerEditBusy || state.readerHelpBusy) { $('form-error').textContent = t('Finish the current AI request before generating another story.'); setReaderGeneration(null); return; }
+      const {providers} = await orCancelled(ai.providers());
       const connected = providers?.filter(provider => provider.connected) || [];
       const provider = connected.find(item => item.id === state.providerId) || connected[0];
-      if (!provider) { await showAiSetup(); return; }
+      if (!provider) { setReaderGeneration(null); await showAiSetup(); return; }
       if (state.providerId && state.providerId !== provider.id) {
         state.model = ''; state.reasoning = ''; state.models = [];
       }
       state.providerId = provider.id;
-      const modelsResult = await ai.models(provider.id);
+      const modelsResult = await orCancelled(ai.models(provider.id));
       state.models = modelsResult.models || [];
       const model = state.models.find(item => item.id === state.model);
       if (!model) throw new Error(String(state.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model before generating.');
@@ -46,9 +58,6 @@ export function createCreateFlow({
       const languageCode = $('language').value, locale = selectedLocale(languageCode, state.languageLocales), difficulty = $('difficulty').value;
       const requestInput = storyInput();
       const requestProfile = JSON.parse(requestInput);
-      $('story-form').hidden = true; $('loading-card').hidden = false; { const root = createProgressRoot(); root.hidden = true; delete root.dataset.signature; }
-      runtime.creatingStory = true; setReaderGeneration({storyId:null,phase:'working',message:t('Writing your story…')});
-      $('generation-status').textContent = ai.developmentMock ? t('Using the offline development response.') : t('Weaving your ideas into a story.');
       const op = await runContentOperation({kind:'create', language:locale, input:requestProfile, profileVersion:PROFILE_DEFINITIONS.version, instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale), config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false,...explanationField(state, locale)}});
       showOperationResult(op);
     } catch (error) {
@@ -76,7 +85,7 @@ export function createCreateFlow({
   $('story-form').addEventListener('submit', generate);
   $('language').addEventListener('change', () => populateDifficulty());
   $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); });
-  $('cancel-generation').addEventListener('click', async () => { try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message); } });
+  $('cancel-generation').addEventListener('click', async () => { if (stopPreparing) { stopPreparing(); return; } try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message); } });
 
   function renderRecoveryPanel(container, pending, savedLabel) {
     container.textContent = ''; container.hidden = !pending;
