@@ -119,7 +119,7 @@ export function createShareDialog({
     const targets = shareTargets({save, share, isNative});
     $('share-title').textContent = snapshot.title || t('Untitled story');
     $('share-send-file').hidden = !targets.shareFile; $('share-download').hidden = !targets.download;
-    // The first available file action is the primary one (Share in App², Save backup otherwise): only its icon is accent-tinted.
+    // The first available file action is the primary one (Share in App², Save on device otherwise): only its icon is accent-tinted.
     const primary = targets.shareFile ? $('share-send-file') : $('share-download');
     for (const button of [$('share-send-file'), $('share-download')]) button.querySelector('.share-row-icon').classList.toggle('small-btn-strong', button === primary);
     $('share-chapter-send').hidden = $('share-story-send').hidden = !targets.shareText;

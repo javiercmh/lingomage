@@ -44,7 +44,13 @@ A saved follow-up edit replaces its question and answer and drops the later entr
 
 ## Story export
 
-A `.lingomage.json` file contains `{format:"lingomage-story", formatVersion:1, appVersion, exportedAt, story}`. The story is a deep clone of the saved record, including unknown fields, all paths and versions, explanations, memories and memory rebuild state. No settings, checkpoints, usage or learning signals are exported. Share → Save backup saves it (App² Save as, or a browser download) and Share story file sends it through the share sheet; it is never copied. Sharing never writes a store.
+A `.lingomage.json` file contains `{format:"lingomage-story", formatVersion:1, appVersion, exportedAt, story}`. The story is a deep clone of the saved record, including unknown fields, all paths and versions, memories and memory rebuild state, without what it records about the learner (`storyForExport` in `js/screens/story-share.js`):
+
+- **Reading data:** no `readerPositions`, `lastActivityAt` or `lastActivityKind`; `activePathId` points to the first path.
+- **Reading profile:** no `readingStartingPoint`, `readingSelfReport`, `languageExpectations`, `learnerKnowledge` or `learnerContext` on the story, its chapters and versions.
+- **Explanations, examples and follow-up questions:** each chapter's `help` is empty.
+
+Vocabulary notes, including those added with Define, the learner's topic, practice and chapter prompts, and `languagePlan` stay, so the story can be continued. A new saved field that describes the learner must be added to the function's lists. No settings, checkpoints, usage or learning signals are exported. Share story file sends the file through the share sheet and Save on device saves it (App² Save as, or a browser download); both hold the same story, and a story file is never copied. Sharing never writes a store.
 
 ## Story import
 

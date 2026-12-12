@@ -16,14 +16,14 @@ const story = {id:'S', language:'ja', title:'日本の話', createdAt:'2026-10-0
 const exported = storyExportFile(story, {appVersion:'1.3.1', now:'2026-11-10T00:00:00Z'}).content;
 const ids = ['S', 'S', 'NEW'];
 
-// Round trip: everything is kept except a new identity and the import stamp; the source is not mutated.
+// Round trip: everything but reading data is kept, with a new identity and the import stamp; the source is not mutated.
 {
   const before = JSON.stringify(story);
   const imported = importStoryFile(exported, {existingIds:['S'], newId:() => ids.shift(), now:'2026-11-11T08:00:00Z'});
   assert.equal(imported.id, 'NEW', 'an ID colliding with a saved story is replaced');
   assert.equal(imported.importedAt, '2026-11-11T08:00:00.000Z');
-  const {id, importedAt, ...rest} = imported, {id: oldId, ...original} = story;
-  assert.deepEqual(rest, original, 'all paths, versions, explanations, memories and unknown fields survive');
+  const {id, importedAt, ...rest} = imported, {id: oldId, readerPositions, ...original} = {...story, activePathId:'original', chapters:story.chapters.map(chapter => ({...chapter, help:[]}))};
+  assert.deepEqual(rest, original, 'all paths, versions, memories and unknown fields survive');
   assert.equal(JSON.stringify(story), before);
   assert.ok(validStories([story, imported]), 'imported copy can be saved next to the original');
   for (const key of ['format', 'formatVersion', 'appVersion', 'exportedAt']) assert.equal(imported[key], undefined, 'envelope fields are not stored');
@@ -33,7 +33,7 @@ const ids = ['S', 'S', 'NEW'];
   // A UTF-8 byte-order mark from another app is tolerated.
   assert.equal(importStoryFile(`\uFEFF${exported}`, {newId:() => 'B'}).id, 'B');
 }
-console.log('PASS story import round trip keeps the full record with a new identity and import stamp');
+console.log('PASS story import round trip keeps everything but reading data, with a new identity and import stamp');
 
 // Legacy single-text stories keep their derived version IDs after re-identification.
 {

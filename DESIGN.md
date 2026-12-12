@@ -114,7 +114,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 ### Library
 
 - **Header:** title with a story count (the filtered share when filtered) and a compact session-only sort select (recent activity, default; newest created), wrapping below on narrow screens.
-- **Import:** a 44px secondary button with a plus icon beside sort, always shown, opens a bottom sheet with two rows: a text file, and a story file from a friend or a backup. Each row says in one line what it takes and where its notes come from, then opens the file picker. Cancelling is silent; a rejected file toasts the reason and changes nothing; focus returns to the button.
+- **Import:** a 44px secondary button with a plus icon beside sort, always shown, opens a bottom sheet with two rows: a text file, and a story file from a friend or saved earlier. Each row says in one line what it takes and where its notes come from, then opens the file picker. Cancelling is silent; a rejected file toasts the reason and changes nothing; focus returns to the button.
   - **Story file:** success closes the sheet, adds the story as the hero and a toast names it.
   - **Text file:** one step per screen in the same sheet: details (file, title, language, reading level), then the chapters when there are several or the file is HTML. The language is suggested; the level must be chosen. A plain back arrow left of the heading, centred on the heading line, replaces × after the first screen; going back keeps what was entered. The page status bar is hidden in the sheet so it never covers the main button. Importing opens the reader.
   - **Chapters:** every chapter is listed with its length and a checkbox; text before the first heading starts unchecked. Tapping one lets the learner rename it, split it at a paragraph or join it with the one before. The split rule is named above the list; changing it offers only the rules the file supports, each with its chapter count and first titles, plus the learner's own line beginning with a live count. No regular expressions or tag names.
@@ -181,7 +181,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 #### Share sheet
 
 - Reader Story actions → Share and Library Actions → Share open one [sheet](#dialogs-sheets-popovers-and-menus) headed by the story title.
-- **Story file:** a Share row when App² can share and a Save backup row; only the first available row's icon is accent-tinted and focused. The group is never empty.
+- **Story file:** a Share row when App² can share and a Save on device row; only the first available row's icon is accent-tinted and focused. The group is never empty.
 - **Text:** rows for the whole story and, from the reader, the current chapter, each with quiet Copy and Share icon buttons naming the scope, then a switch for including vocabulary notes, remembered in settings. Readings are omitted.
 - **Feedback** follows the [feedback channel](#feedback-channel): Copy stays open with a check; a finished download closes with a toast; a launched share closes silently; cancellation is silent; a failure toasts what failed and never falls back to another delivery.
 

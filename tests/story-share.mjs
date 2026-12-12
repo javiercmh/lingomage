@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {chapterShareText, storyShareText, storyExportFile, slugify, shareTargets, downloadStoryFile, shareStoryFile, shareText, copyText} from '../js/screens/story-share.js';
+import {chapterShareText, storyShareText, storyExportFile, storyForExport, slugify, shareTargets, downloadStoryFile, shareStoryFile, shareText, copyText} from '../js/screens/story-share.js';
 import {createStoryModel, pathLabel} from '../js/core/story-model.js';
 import {bridge, loadFactory, deps, stubDom} from './support/factory-harness.mjs';
 const version = {id:'v',title:'買い物',story:'買います。',storySegments:[{text:'買',reading:'か'},{text:'います。'}],glossary:[{word:'買う',meaning:'buy'}]};
@@ -18,11 +18,28 @@ const before = JSON.stringify(story);
 assert.equal(storyShareText(story,model),'日本の話\n\nChapter 1: 別\n\n帰ります。');
 assert.match(storyShareText(story,model,{notes:true}),/Vocabulary\n買う — buy$/);
 const file = storyExportFile(story,{appVersion:'1',now:'2026-11-10T00:00:00Z'}), exported=JSON.parse(file.content);
-assert.deepEqual(exported,{format:'lingomage-story',formatVersion:1,appVersion:'1',exportedAt:'2026-11-10T00:00:00.000Z',story});
+assert.deepEqual(exported,{format:'lingomage-story',formatVersion:1,appVersion:'1',exportedAt:'2026-11-10T00:00:00.000Z',story:{...story,activePathId:'original',chapters:story.chapters.map(chapter=>({...chapter,help:[]}))}});
 assert.equal(file.name,'日本の話.lingomage.json');assert.equal(file.mimeType,'application/json');assert.equal(JSON.stringify(story),before);
 for(const key of ['settings','checkpoints','usage','learningSignals'])assert.equal(exported[key],undefined);
 assert.equal(slugify(' ../ A / B ! '),'a-b');assert.equal(slugify('!!!'),'story');
 const legacy={id:'L',title:'Old',story:'Body'};storyShareText(legacy,model);assert.equal(legacy.paths,undefined,'formatter does not initialize paths on caller');
+// No story file holds the learner's reading data, profile, explanations or questions.
+{
+  const learner={readingStartingPoint:'PRIVATE',readingSelfReport:'PRIVATE',languageExpectations:'PRIVATE',learnerKnowledge:'PRIVATE',learnerContext:{languageExpectations:'PRIVATE'}};
+  const clean={...structuredClone(story),difficulty:'N4',topic:'Trains',practice:'particles',createdAt:'2026-11-01T00:00:00Z',activePathId:'original'};
+  clean.chapters[0].prompt='Go home';clean.chapters[0].help=[];
+  clean.chapters[0].versions[0].glossary.push({word:'帰る',meaning:'go home',addedBy:'learner'});
+  const full=structuredClone(clean);
+  Object.assign(full,learner,{activePathId:'alt',readerPositions:{alt:{chapterId:'c',scrollTop:9}},lastActivityAt:'2026-11-02T00:00:00Z',lastActivityKind:'updated'});
+  for(const record of [full.chapters[0],...full.chapters[0].versions])Object.assign(record,learner);
+  full.chapters[0].help=[{id:'h',versionId:'v',text:'PRIVATE',profile:learner,followUps:[{followUp:'PRIVATE'}]}];
+  const saved=JSON.stringify(full);
+  assert.deepEqual(storyForExport(full),clean,'the story, storylines, memories, notes, prompts and unknown fields stay');
+  assert.deepEqual(JSON.parse(storyExportFile(full).content).story,clean);
+  assert.equal(JSON.stringify(full),saved,'the saved story is untouched');
+  assert.deepEqual(storyForExport({id:'L',title:'Old',story:'Body',activePathId:'x'}),{id:'L',title:'Old',story:'Body'},'legacy story without chapters');
+  console.log('PASS story files omit reading data, profile, explanations and questions');
+}
 // Each action does only what its label says; no action falls back to another delivery.
 {
   const log=[], clipboard={writeText:async text=>log.push(['copy',text])}, dl=async payload=>log.push(['download',payload]);
@@ -90,7 +107,8 @@ const legacy={id:'L',title:'Old',story:'Body'};storyShareText(legacy,model);asse
     value: { clipboard: { writeText: async text => { delivered.push(['copy', text]); } } },
     configurable: true, writable: true
   });
-  URL.createObjectURL = () => 'blob:story';
+  let downloaded = null;
+  URL.createObjectURL = blob => { downloaded = blob; return 'blob:story'; };
   URL.revokeObjectURL = () => {};
   globalThis.setTimeout = (fn, ms, ...args) => {
     if (ms === 1500) { pendingReset = fn; return 1; }
@@ -99,6 +117,7 @@ const legacy={id:'L',title:'Old',story:'Body'};storyShareText(legacy,model);asse
 
   try {
     const longer2 = structuredClone(longer);
+    longer2.readerPositions = { alt: { chapterId: 'c', scrollTop: 9 } };
     const state = { stories: [longer2], libraryLanguage: 'all', librarySort: 'recent', selectedStoryIds: new Set() };
     const workspaceStorage = { entries: new Map([['data/stories.json', { value: [longer2] }]]) };
     let libraryView;
@@ -137,7 +156,7 @@ const legacy={id:'L',title:'Old',story:'Body'};storyShareText(legacy,model);asse
     assert.equal(dom.$('share-download').hidden, false);
     assert.equal(dom.$('share-send-file').hidden, true);
     assert.equal(dom.$('share-story-send').hidden, true, 'browser: Copy only');
-    assert.ok(dom.$('share-download').querySelector('.share-row-icon').classList.contains('small-btn-strong'), 'without sharing, Save backup is the primary action');
+    assert.ok(dom.$('share-download').querySelector('.share-row-icon').classList.contains('small-btn-strong'), 'without sharing, Save on device is the primary action');
     assert.equal(dom.document.activeElement, dom.$('share-download'), 'focus starts on the primary file action');
     assert.equal(dom.$('share-story-sub').textContent, 'All chapters · Storyline 2');
     assert.equal(dom.$('share-notes').checked, false, 'notes start off without a saved preference');
@@ -157,13 +176,15 @@ const legacy={id:'L',title:'Old',story:'Body'};storyShareText(legacy,model);asse
     await dom.$('share-download').dispatch('click');
     assert.equal(downloads.at(-1).download, '日本の話.lingomage.json');
     assert.equal(toasts.at(-1), 'Story file downloaded');
+    assert.deepEqual(JSON.parse(await downloaded.text()).story, storyForExport(longer2), 'Save on device leaves out learner data');
     assert.equal(state.shareDialog, null, 'a finished download closes the sheet');
 
     // Reader share with Save as and AppShare: Share story file is primary; the chapter row names the chapter.
     bridge.save.available = true;
     bridge.share.available = true;
     bridge.share.text = async payload => { delivered.push(['shareText', payload.text]); return { cancelled: true }; };
-    bridge.share.file = async payload => { delivered.push(['shareFile', payload.name]); return { launched: true }; };
+    let sharedFile = null;
+    bridge.share.file = async payload => { sharedFile = payload; delivered.push(['shareFile', payload.name]); return { launched: true }; };
     state.readerChapter = 0;
     openShareDialog(longer2, { chapterIndex: 1, trigger });
     assert.ok(dom.$('share-send-file').querySelector('.share-row-icon').classList.contains('small-btn-strong'));
@@ -183,6 +204,7 @@ const legacy={id:'L',title:'Old',story:'Body'};storyShareText(legacy,model);asse
     assert.equal(toasts.length, before2, 'cancel is silent');
     await dom.$('share-send-file').dispatch('click');
     assert.deepEqual(delivered.at(-1), ['shareFile', '日本の話.lingomage.json']);
+    assert.deepEqual(JSON.parse(sharedFile.content).story, storyForExport(longer2), 'Share story file leaves out learner data');
     assert.equal(state.shareDialog, null, 'a launched share sheet closes it');
 
     globalThis.navigator.clipboard.writeText = async () => { throw Error('denied'); };
@@ -208,7 +230,7 @@ const legacy={id:'L',title:'Old',story:'Body'};storyShareText(legacy,model);asse
     const rebuilt = dom.$('library-list').children.find(child => child.dataset?.storyId === 'S').querySelector('.story-menu-toggle');
     assert.notEqual(rebuilt, trigger);
     assert.equal(dom.document.activeElement, rebuilt);
-    console.log('PASS story sharing canonical text, path selection, notes, complete saved export, delivery and Library focus');
+    console.log('PASS story sharing canonical text, path selection, notes, story-file export without learner data, delivery and Library focus');
   } finally {
     Object.assign(bridge.save, origSave);
     Object.assign(bridge.share, origShare);

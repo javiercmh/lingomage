@@ -17,9 +17,27 @@ export function storyShareText(story, model, options = {}) {
 export function slugify(title) {
   return String(title || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 100).replace(/-$/g, '') || 'story';
 }
+// What a saved story records about its learner rather than about the story. No story file holds these, nor the learner's
+// explanations, examples and follow-up questions (each chapter's `help`).
+// When a saved record gains a field like these, add it here.
+const LEARNER_FIELDS = ['readingStartingPoint', 'readingSelfReport', 'languageExpectations', 'learnerKnowledge', 'learnerContext'];
+const READING_FIELDS = ['readerPositions', 'lastActivityAt', 'lastActivityKind'];
+const omit = (record, keys) => { for (const key of keys) delete record[key]; };
+export function storyForExport(story) {
+  const copy = JSON.parse(JSON.stringify(story));
+  omit(copy, [...LEARNER_FIELDS, ...READING_FIELDS]);
+  // An imported story opens on its first storyline, not the one last opened here.
+  if (copy.paths?.length) copy.activePathId = copy.paths[0].id; else delete copy.activePathId;
+  for (const chapter of copy.chapters || []) {
+    omit(chapter, LEARNER_FIELDS);
+    for (const version of chapter.versions || []) omit(version, LEARNER_FIELDS);
+    if (chapter.help) chapter.help = [];
+  }
+  return copy;
+}
 export function storyExportFile(story, {appVersion, now = new Date()} = {}) {
   return {name: `${slugify(story.title)}.lingomage.json`, mimeType: 'application/json',
-    content: JSON.stringify({format:'lingomage-story', formatVersion:1, appVersion, exportedAt:new Date(now).toISOString(), story:JSON.parse(JSON.stringify(story))}, null, 2)};
+    content: JSON.stringify({format:'lingomage-story', formatVersion:1, appVersion, exportedAt:new Date(now).toISOString(), story:storyForExport(story)}, null, 2)};
 }
 // Each Share dialog action does exactly what its label says; nothing falls back to another delivery.
 // Download: App² Save as, or a browser download in previews (App² WebViews do not handle <a download>).
