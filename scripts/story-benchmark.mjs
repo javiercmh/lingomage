@@ -37,7 +37,9 @@ function score() {
     const scored = scoreStories(stories);
     console.log(`\n${group}`);
     console.table(Object.fromEntries(scored.sort((a, b) => run.prompts.cases.findIndex(c => c.id === a.id) - run.prompts.cases.findIndex(c => c.id === b.id)).map(story => [story.id, Object.fromEntries(Object.keys(MEASURES).map(m => [m, story.features[m] ?? '']))])));
-    console.log('Higher level measured as harder: ' + Object.keys(MEASURES).map(m => { const {correct, total} = orderedPairs(scored, m); return `${m} ${correct}/${total}`; }).join(', '));
+    const pairs = Object.keys(MEASURES).map(m => [m, orderedPairs(scored, m)]), list = pick => pairs.map(([m, counts]) => { const {correct, total} = pick(counts); return `${m} ${correct}/${total}`; }).join(', ');
+    console.log('Higher level measured as harder, without C1 against C2: ' + list(counts => counts));
+    console.log('C2 measured as harder than C1 (N1): ' + list(counts => counts.c1c2));
   }
 }
 

@@ -5,7 +5,7 @@
 import {frequencyTokens} from './word-frequency.js';
 import {UNKNOWN_LEVEL} from './word-levels.js';
 
-export const LEVEL_CHECK_VERSION = '2026-12-12.1';
+export const LEVEL_CHECK_VERSION = '2026-12-12.2';
 const RANKS = new Map([...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].entries(), ...['N5', 'N4', 'N3', 'N2', 'N1'].entries()].map(([rank, level]) => [level, rank]));
 export const levelRank = level => RANKS.get(level) ?? null;
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
@@ -20,18 +20,34 @@ const SUBORDINATORS = {
 };
 // German articles double as relative pronouns: they count only right after a comma.
 const AFTER_COMMA = new Set('der die das den dem deren dessen als bis seit as that que как что'.split(' '));
+// Even there they can be demonstratives that start a main clause (Ja, das ist mein Paket): the verb then comes
+// second, while a relative clause ends with it. A verb that closes its clause is still relative (der Mann, der schläft).
+const GERMAN_RELATIVES = new Set('der die das den dem deren dessen'.split(' '));
+const opensMainClause = (next, rest, words) => {
+  if (!next || next !== next.toLocaleLowerCase('de') || /^sein(e[mnrs]?)?$/.test(next)) return false;
+  const {lemma} = words.lookup(next);
+  return /(?:[^i]en|[lr]n|^sein|^tun)$/.test(lemma) && /^\s+\p{L}/u.test(rest);
+};
 
 const sentencesOf = (text, language) => [...new Intl.Segmenter(language, {granularity: 'sentence'}).segment(String(text || ''))].map(part => part.segment.trim()).filter(sentence => /[\p{L}\p{N}]/u.test(sentence));
 
 // Names say nothing about vocabulary. Known ones come from the story plan; elsewhere a word that is always written
 // with a capital, also inside a sentence, is a name (not in German, which capitalizes every noun, or Japanese).
-function nameTest(tokens, language, names) {
+// In Japanese it is an ungraded word that a title follows anywhere in the text (中村さん), unless its last character
+// marks a role or a trade (駅員さん).
+const JAPANESE_TITLES = new Set('さん さま 様 くん 君 ちゃん 氏'.split(' '));
+const JAPANESE_ROLE = /[員師者屋主手長家婦官客]$/u;
+function nameTest(tokens, language, names, words) {
   const listed = new Set(names.flatMap(name => String(name).toLocaleLowerCase(language).split(/[\s・]+/)).filter(Boolean));
   const inside = new Set(), lower = new Set();
   if (!['de', 'ja'].includes(baseOf(language))) for (const {text, first} of tokens) {
     const key = text.toLocaleLowerCase(language);
     if (text === key) lower.add(key); else if (!first && text !== text.toLocaleUpperCase(language)) inside.add(key);
   }
+  if (baseOf(language) === 'ja') tokens.forEach(({text, first}, index) => {
+    const name = tokens[index - 1]?.text;
+    if (!first && JAPANESE_TITLES.has(text) && name && !JAPANESE_ROLE.test(name) && /[\p{Script=Han}\p{Script=Katakana}]/u.test(name) && !words.lookup(name).listed) listed.add(name);
+  });
   return text => {
     const key = text.toLocaleLowerCase(language), stem = key.replace(/['’]?s$/, '');
     if (listed.has(key) || listed.has(stem)) return true;
@@ -61,16 +77,22 @@ export function analyzeText(text, language, level, {words, frequency}, {names = 
   })).filter(sentence => sentence.tokens.length);
   const all = sentences.flatMap(sentence => sentence.tokens);
   if (!all.length) return null;
-  const isName = nameTest(all, language, names), subordinators = new Set(SUBORDINATORS[base] || []);
+  const isName = nameTest(all, language, names, words), subordinators = new Set(SUBORDINATORS[base] || []);
   const topic = new Set(planned.flatMap(word => frequencyTokens(word, base, frequency)).map(token => words.lookup(token.text).lemma)), hard = new Map();
   let clauses = 0;
   for (const sentence of sentences) {
     sentence.hard = [];
-    for (const token of sentence.tokens) {
+    let end = 0;
+    for (const [index, token] of sentence.tokens.entries()) {
       const found = isName(token.text) ? {level: 0, lemma: token.text, zipf: null} : words.lookup(token.text);
       token.level = found.level; token.lemma = found.lemma;
       const key = token.text.toLocaleLowerCase(language);
-      if (subordinators.has(key) && (!AFTER_COMMA.has(key) || new RegExp(`[,;]\\s*${key}(?!\\p{L})`, 'iu').test(sentence.text))) clauses++;
+      const start = Math.max(end, sentence.text.indexOf(token.text, end));
+      end = start + token.text.length;
+      if (subordinators.has(key) && (!AFTER_COMMA.has(key) || /[,;]\s*$/.test(sentence.text.slice(0, start)))) {
+        const next = sentence.tokens[index + 1]?.text;
+        if (base !== 'de' || !GERMAN_RELATIVES.has(key) || !opensMainClause(next, sentence.text.slice(end).trimStart().slice(next?.length), words)) clauses++;
+      }
       if (found.level <= rank) continue;
       sentence.hard.push(token.text);
       if (topic.has(found.lemma) && hard.has(found.lemma)) token.repeated = true;

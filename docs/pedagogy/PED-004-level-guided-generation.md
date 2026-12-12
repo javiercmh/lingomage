@@ -28,7 +28,8 @@
 
   | Level | What the check does |
   | --- | --- |
-  | A1, A2, N5, N4 | Always edited, with the findings |
+  | A1, N5 | Always edited, with the findings |
+  | A2, N4 | Edited, with the findings, when the draft reads harder than its level or more than 5% of its words are above it; a draft that fits or is already easy is kept. Edited when the check is unavailable |
   | B1, B2, N3, N2 | Edited only when the draft reads harder or easier than its level |
   | C1, N1 | Always polished; told when the draft reads too easy |
   | C2 | Always polished; the check never steers it |
@@ -100,3 +101,4 @@ Level choices confuse learners, the level check flags words or sentences that re
 - 2026-12-12: separated beginner planning, writing and simplification, shortened beginner and B1 ranges and revised beginner chapter structure (prompt 2026-12-12.1).
 - 2026-12-12: A1/N5 now prioritize a small set of scene terms and demonstrate simpler wording with a language-specific example. Both beginner bands favor dropping incidental details over inventing new ones (prompt 2026-12-12.2).
 - 2026-12-12: the plan adds story facts in English; a level check on the device gives the editor the hard words and sentences of each draft; B1–B2 and N3–N2 are edited when outside their range; the fixed example phrases of 2026-12-12.2 are removed, at the learner’s request (prompt 2026-12-12.3).
+- 2026-12-12: A2 and N4 drafts that fit or are already easy are no longer edited, because the edit could push them below the level (prompt 2026-12-12.5).

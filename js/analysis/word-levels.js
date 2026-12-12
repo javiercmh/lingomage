@@ -25,13 +25,14 @@ export function parseWordLevels({levels, forms, frequency = null}, language) {
   const bands = FREQUENCY_LEVELS[base] || FREQUENCY_LEVELS.default;
   const zipf = word => frequency ? frequency.lookup(word) : null;
   const cache = new Map();
-  // {level, lemma, zipf}: level UNKNOWN_LEVEL when neither the lists nor frequency know the word.
+  // {level, lemma, zipf, listed}: level UNKNOWN_LEVEL when neither the lists nor frequency know the word; listed when a graded list has it.
   const lookup = word => {
     const key = fold(normalizeWord(word, language));
     if (cache.has(key)) return cache.get(key);
-    let level = UNKNOWN_LEVEL, lemma = key;
+    let level = UNKNOWN_LEVEL, lemma = key, listed = false;
     for (const candidate of [key, ...(lemmas.get(key) || [])]) {
       const found = graded.get(candidate);
+      if (found !== undefined) listed = true;
       if (found !== undefined && found < level) { level = found; lemma = candidate; }
     }
     const total = [...new Set([key, ...(families.get(lemma) || [])])].reduce((sum, form) => { const value = zipf(form); return value === null ? sum : sum + 10 ** value; }, 0);
@@ -41,7 +42,7 @@ export function parseWordLevels({levels, forms, frequency = null}, language) {
     // here's, doesn't: a contraction is as easy as the word before its apostrophe.
     const apostrophe = key.indexOf("'");
     if (level && apostrophe > 0) level = Math.min(level, lookup(key.slice(0, apostrophe).replace(/n$/, '')).level, lookup(key.slice(0, apostrophe)).level);
-    const result = {level, lemma, zipf: common || null};
+    const result = {level, lemma, zipf: common || null, listed};
     cache.set(key, result);
     return result;
   };

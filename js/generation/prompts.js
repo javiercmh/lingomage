@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-12.4';
+export const PROMPT_VERSION = '2026-12-12.5';
 
 // Regional locale guidance for any language (docs/languages/README.md).
 export const localeGuide = locale => `Write for the locale ${locale}. Where everyday words, spelling, forms of address or grammar differ between regions, use the ones usual in that locale; if the code names no region, use widely understood ones. Keep the language natural and not overly informal: no heavy slang, fillers or phonetic spelling, also in dialogue, unless the learner’s preferences or the story brief ask for it. The locale sets the language, not the place: do not set the story there unless the brief asks for it.`;
@@ -65,12 +65,17 @@ function englishHelp(action, locale) {
 }
 
 // Every editing mode shares a checkpoint and request kind (PED-004). Intermediate levels are edited only when the
-// device's level check (js/generation/level-analysis.js) finds the draft outside their range.
+// device's level check (js/generation/level-analysis.js) finds the draft outside their range. A2 and N4 are edited
+// when it reads harder or has too many words above the level; a draft that fits, or is already easy, stays as it is,
+// because another simplification pushed it below the level. Without a check they are edited.
 const ADVANCED_LEVELS = new Set(['C1', 'C2', 'N1']);
 export const POLISH_LEVELS = new Set([...ADVANCED_LEVELS, ...SIMPLIFY_LEVELS]);
+// Reading with support needs about 95% known words (docs/research/level-indicators.md).
+const MAX_ABOVE = 0.05;
+const fitsBeginner = summary => summary?.reads === 'easier' || summary?.reads === 'inside' && summary.measures?.above <= MAX_ABOVE;
 export const CALIBRATE_LEVELS = new Set(['B1', 'B2', 'N3', 'N2']);
 // Whether a finished draft gets the editing request; `check` is the level check's result, or null without one.
-export const needsPolish = (difficulty, check = null) => POLISH_LEVELS.has(difficulty) || CALIBRATE_LEVELS.has(difficulty) && ['harder', 'easier'].includes(check?.summary?.reads);
+export const needsPolish = (difficulty, check = null) => POLISH_LEVELS.has(difficulty) && !(SIMPLIFY_LEVELS.has(difficulty) && !introductory(difficulty) && fitsBeginner(check?.summary)) || CALIBRATE_LEVELS.has(difficulty) && ['harder', 'easier'].includes(check?.summary?.reads);
 // What the editor is told about the draft. Local measures hardly separate C2 from C1, so they never steer C2, and at
 // C1 and N1 they only report a text that reads too easy.
 export function polishFindings(difficulty, check = null) {

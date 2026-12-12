@@ -44,7 +44,9 @@ Limits: most are articles, notices and exam texts, not fiction with dialogue, so
 
 ## Use in the app
 
-The share of words above the level, sentence length, the longest sentences and subordinate clauses can mark a text as too hard. A text is too easy only when both its vocabulary and its sentences fall below the range, because plain sentences alone are a style. Vocabulary variety is measured but decides nothing. Names do not count, and a planned topic word counts once. C2 is measured but never steered.
+The share of words above the level, sentence length, the longest sentences and subordinate clauses can mark a text as too hard. A text is too easy only when both its vocabulary and its sentences fall below the range, because plain sentences alone are a style. Vocabulary variety is measured but decides nothing. Names do not count, and a planned topic word counts once. Japanese names missing from the plan are recognized by a title such as さん. A German *der/die/das* after a comma counts as a subordinate clause unless a verb follows directly and the clause goes on (*Ja, das ist mein Paket*); form alone cannot settle every case.
+
+At A2 and N4 a draft inside its range is edited only when more than 5% of its words are above the level. The limit follows the 95% coverage above, but is a product assumption: a level list is not what a learner knows. C2 is measured but never steered.
 
 ## Open questions
 

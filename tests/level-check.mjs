@@ -42,6 +42,20 @@ for (const [language, easy, hard] of [
   assert.deepEqual(ru.hardWords, []);
   assert.equal(analyzeText('Text.', 'de', 'unknown', lists.de), null); assert.equal(analyzeText('…', 'de', 'A1', lists.de), null);
 }
+// Japanese names the plan left out: an ungraded word with a title is a name everywhere, a trade is not.
+{
+  const hard = text => analyzeText(text, 'ja', 'N5', lists.ja).hardWords.map(item => item.word);
+  assert.ok(hard('中村は箱を見ます。').includes('中村'));
+  assert.ok(!hard('中村は箱を見ます。「中村さん、どうぞ」').includes('中村'));
+  assert.ok(hard('店主は箱を見ます。「店主さん、どうぞ」').includes('店主'));
+}
+// German der/die/das after a comma: a relative clause counts, a demonstrative that opens a main clause does not.
+{
+  const clauses = text => analyzeText(text, 'de', 'A1', lists.de).measures.clauses;
+  for (const text of ['Ja, das ist mein Paket.', 'Oh, das kann ich nicht lesen.', 'Nein, der kommt heute nicht.']) assert.equal(clauses(text), 0, text);
+  for (const text of ['Das ist der Mann, der heute kommt.', 'Dort ist das Kind, das schläft.', 'Ich sehe das Haus, das mein Vater kauft.']) assert.equal(clauses(text), 1, text);
+  assert.equal(clauses('Das Kind, das das Buch liest, lacht.'), 1, 'only the word after the comma counts');
+}
 // Findings quote this draft: the hardest sentence first, planned words marked.
 const ranges = JSON.parse(readFile('data/level-ranges.json'));
 {
@@ -74,6 +88,14 @@ assert.equal(compareWithRange(plain, 'it', 'A1', ranges), null);
 assert.deepEqual(['A1', 'N5', 'C2', 'x'].map(levelRank), [0, 0, 5, null]);
 // What each level does with the result.
 assert.equal(needsPolish('B1'), false); assert.equal(needsPolish('B1', {summary: {reads: 'unknown'}}), false); assert.equal(needsPolish('A1'), true);
+// A2 and N4 keep a draft that fits or is already easy; A1 and N5 are always edited.
+for (const level of ['A2', 'N4']) {
+  const edited = (reads, above) => needsPolish(level, {summary: {reads, measures: {above}}});
+  assert.equal(edited('inside', 0.05), false); assert.equal(edited('easier', 0), false);
+  assert.equal(edited('inside', 0.06), true); assert.equal(edited('harder', 0.01), true); assert.equal(edited('unknown', 0), true);
+  assert.equal(needsPolish(level), true, 'without a check it is edited');
+}
+assert.equal(needsPolish('N5', {summary: {reads: 'inside', measures: {above: 0}}}), true);
 assert.equal(polishFindings('C2', {findings: {reads: 'easier'}}), null);
 // The app's check: summary and findings from packaged files, and null instead of an error when a list is missing.
 {

@@ -9,7 +9,8 @@ assert.ok(matchesCurrent({...current, cases: cases.slice(0, 12)}, current), 'add
 assert.ok(!matchesCurrent({...current, plan: 'other'}, current) && !matchesCurrent({...current, cases: [{...cases[0], instructions: 'other'}]}, current), 'a changed prompt does not match');
 
 const story = (language, level, windowZipf) => ({language, level, features: {windowZipf}});
-assert.deepEqual(orderedPairs([story('de', 'A1', 5.7), story('de', 'B1', 5.5), story('de', 'C1', 5.6), story('ja', 'N1', 5), story('ru', 'A1', null), story('ru', 'C1', 5)], 'windowZipf'), {correct: 2, total: 3}, 'same language only; missing values left out; lower Zipf is harder');
+assert.deepEqual(orderedPairs([story('de', 'A1', 5.7), story('de', 'B1', 5.5), story('de', 'C1', 5.6), story('ja', 'N1', 5), story('ru', 'A1', null), story('ru', 'C1', 5)], 'windowZipf'), {correct: 2, total: 3, c1c2: {correct: 0, total: 0}}, 'same language only; missing values left out; lower Zipf is harder');
+assert.deepEqual(orderedPairs([story('de', 'B2', 5.7), story('de', 'C1', 5.5), story('de', 'C2', 5.6), story('ja', 'N1', 5.5), story('ja', 'C2', 5)], 'windowZipf'), {correct: 2, total: 2, c1c2: {correct: 1, total: 2}}, 'C1 or N1 against C2 is counted apart');
 
 // Saved stories stay complete and tied to the prompts stored beside them.
 for (const run of loadRuns()) {

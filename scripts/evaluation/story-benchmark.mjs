@@ -79,14 +79,16 @@ export function scoreStories(stories) {
   });
 }
 // Pairs at different levels, within one language and one group, where the higher level measures as harder.
+// C1 (N1) against C2 is counted apart: C2 is not necessarily harder by these measures.
 export function orderedPairs(scored, measure) {
-  let correct = 0, total = 0;
+  const main = {correct: 0, total: 0}, c1c2 = {correct: 0, total: 0};
   for (const low of scored) for (const high of scored) {
     if (low.language !== high.language || rankOf(low.level) >= rankOf(high.level)) continue;
     const a = low.features[measure], b = high.features[measure];
     if (!Number.isFinite(a) || !Number.isFinite(b)) continue;
-    total++;
-    if ((b - a) * MEASURES[measure] > 0) correct++;
+    const count = rankOf(low.level) === CEFR.indexOf('C1') ? c1c2 : main;
+    count.total++;
+    if ((b - a) * MEASURES[measure] > 0) count.correct++;
   }
-  return {correct, total};
+  return {...main, c1c2};
 }
