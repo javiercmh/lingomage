@@ -6,13 +6,14 @@ What LingoMage does now, its confirmed requirements and its defaults. Interactio
 
 | Area | Feature | Decision |
 | --- | --- | --- |
-| Create | Story from one optional idea-and-topics brief (any language mix), level and scope | [PED-002](../pedagogy/PED-002-contextual-reading-support.md), [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
+| Create | Story from an optional story idea and an optional learning goal (any language mix), level and scope | [PED-002](../pedagogy/PED-002-contextual-reading-support.md), [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
 | Story generation | Story practice based on the learner’s writing. Likely errors in target-language prompts guide which correct forms appear in the story. | [PED-004](../pedagogy/PED-004-level-guided-generation.md#decisions) |
 | Levels | One self-selected standardized reading level per language, per-story override | [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
 | Reader | Canonical text, furigana (Japanese), text size, vocabulary notes at first occurrence | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Help | Explain a selection, Define a word as a saved vocabulary note, More detail, edit and delete saved follow-up questions, examples, device Translate, Speak | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Listening | Chapter listening with a sentence player | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
-| Story growth | Continue, Rewrite as alternate paths, delete single chapters, a chapter and its successors, or paths, rebuild derived story memory from saved chapters | [PED-003](../pedagogy/PED-003-story-memory-and-paths.md) |
+| Reader | Chapter brief: the chapter's learning goal and request under the title, with a read-only sheet that opens Rewrite filled in | [PED-004](../pedagogy/PED-004-level-guided-generation.md#decisions) |
+| Story growth | Continue, Rewrite as alternate paths, each with its own learning goal and request, delete single chapters, a chapter and its successors, or paths, rebuild derived story memory from saved chapters | [PED-003](../pedagogy/PED-003-story-memory-and-paths.md) |
 | Library | Local stories, latest-activity hero, sort, language filter, rename, bulk delete | `DESIGN.md` (navigation only) |
 | Profile | Time in LingoMage, Most looked up with detail sheet, language list and levels | [PED-005](../pedagogy/PED-005-consultation-signals.md) |
 | Recovery | Checkpointed generation with explicit Resume, Retry, Discard | [runtime](../architecture/generation-pipeline.md#generation) |

@@ -8,6 +8,7 @@ import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
 import { storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
+import { chapterGoal } from '../core/story-model.js';
 import { MAX_NOTE_PARTS, noteTargetUnits } from '../generation/learning-validation.js';
 
 export function createStoryRebuild({
@@ -102,7 +103,7 @@ export function createStoryRebuild({
     if (!String(state.model || '').trim()) { fail(t('No AI model is selected. Open Settings and choose an AI model first.')); return; }
     if (Array.isArray(state.models) && !state.models.some(item => item.id === state.model)) { fail(t('The selected AI model is not available now. Open Settings and choose an available model.')); return; }
     const difficulty = version.difficulty || story.difficulty, key = languageKey(story.language), locale = resolveLocale(story.language);
-    const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', learnerProfile: version.learnerContext || { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) } };
+    const input = { topic: story.topic || '', goal: chapterGoal(story, version), practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', learnerProfile: version.learnerContext || { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) } };
     const config = { providerId: state.providerId, model: state.model, reasoning: storyEffort(state), light: lightModelChoice(state), notesParts: noteParts(), parallelLimit: parallelLimitFor(state.concurrentRequests), noteDensity: state.noteDensity, retryBroken: state.retryBrokenReplies !== false, ...explanationField(state, story.language) };
     const imported = version.asWritten === true, first = imported && Boolean(version.notesNeeded);
     // A long imported chapter gets more parts, so each stays as small as in a generated chapter.

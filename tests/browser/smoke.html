@@ -107,7 +107,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
   await until(()=>!field('word-note-popover').hidden,'Define did not open the shown note');
   assert(!doc().querySelector('.word-note-skeleton') && (await glossaryNotes()).length===before,'Define rewrote a note the word already shows');
   selection.removeAllRanges();pass('Define writes a note for the selected occurrence and reopens a shown note without a request');
-  for(const [button,mode] of [['continue-story','continue'],['rewrite-chapter','rewrite']]){
+  for(const [button,mode] of [['continue-story','continue'],['reader-menu-rewrite','rewrite']]){
    field(button).click();assert(field('reader-edit-panel').dataset.mode===mode,'Wrong edit mode');field('reader-edit-submit').click();
    await until(()=>field('reader-edit-panel').hidden && !field('reader-edit-submit').disabled,'Chapter edit did not finish');
    assert(field('reader-story').textContent.trim(),'Chapter edit cleared prose');pass(`${mode}: saves and refreshes the reader`);

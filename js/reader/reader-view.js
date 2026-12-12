@@ -19,7 +19,7 @@ export function createReaderView({
   releaseInvalidReaderResponse, renderCheckpointRecovery, renderGenerationRecovery, renderMemoryRebuild,
   renderPendingReaderResult, renderReaderGeneration, renderReaderListen, renderSavedHelp,
   savePendingReaderResult, selectionMenuRouter, setView, settingsFeedback, showEditPanel, showExplanationForHelp,
-  startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage, renderChapterNotes = () => {}, adoptBackEntry = () => false, closeTopLayer = () => false
+  startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage, renderChapterNotes = () => {}, renderChapterBrief = () => {}, adoptBackEntry = () => false, closeTopLayer = () => false
 }) {
   // Reader management preserves exact shared versions across surviving paths.
   let restoringPathPosition = false;
@@ -227,6 +227,7 @@ export function createReaderView({
     $('reader-title').classList.toggle('hide-furigana', isJa && !state.furigana);
     requestAnimationFrame(fitReaderTitle);
     renderChapterNavigation(story);
+    renderChapterBrief(story, chapter, version);
     closeWordNote();
     annotatedText($('reader-story'), version.story, version.storySegments, {
       language: locale,
@@ -267,7 +268,7 @@ export function createReaderView({
     state.readerChapter = Math.max(0, pathChapters(story).findIndex(chapter => chapter.id === position?.chapterId));
     $('reader-help-section').hidden = true; $('reader-edit-panel').hidden = true; $('reader-prompt').value = '';
     updateReader();
-    if (draft) { showEditPanel(draft.mode, draft.continueMode); $('reader-prompt').value = draft.prompt; if (draft.difficulty) { fillLevelOptions($('reader-level'),story.language,draft.difficulty); $('reader-level-description').textContent=readingDescription(story.language,draft.difficulty); } if (draft.scope) fillScopeOptions($('reader-scope'),draft.scope,$('reader-scope-description')); $('reader-edit-error').textContent = draft.error; }
+    if (draft) { showEditPanel(draft.mode, draft.continueMode, { goal: draft.goal || '', prompt: draft.prompt }); if (draft.difficulty) { fillLevelOptions($('reader-level'),story.language,draft.difficulty); $('reader-level-description').textContent=readingDescription(story.language,draft.difficulty); } if (draft.scope) fillScopeOptions($('reader-scope'),draft.scope,$('reader-scope-description')); $('reader-edit-error').textContent = draft.error; }
     const entry = { ...(history.state && typeof history.state === 'object' ? history.state : {}), lingomageReader: story.id, lingomageGuard: false };
     const adopted = adoptBackEntry();
     if (state.readerHistoryEntry || adopted) history.replaceState(entry, ''); else history.pushState(entry, '');
@@ -281,6 +282,7 @@ export function createReaderView({
     if (state.readerHistoryEntry && !state.switchingReader) { state.readerHistoryEntry = false; history.back(); }
     for (const id of ['reader-delete-dialog', 'reader-removal-dialog']) if ($(id).open) $(id).close();
     if ($('continue-choice-dialog')?.open) $('continue-choice-dialog').close();
+    if ($('reader-brief-dialog')?.open) $('reader-brief-dialog').close();
     closeReaderPanels(); closeReaderActions(); stopSpeech(); state.speechVersionKey = ''; closeWordNote(); rememberReaderPosition(); persistReaderPosition(); clearExplanationSelection(); setView('library');
   });
   window.addEventListener('popstate', () => {

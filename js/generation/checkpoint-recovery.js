@@ -31,7 +31,7 @@ export function createCheckpointRecovery({
     for (const id of ['topic','language','difficulty','reading-scope']) $(id).disabled = Boolean(op?.kind === 'create' || busy);
     setScopeDisabled($('reading-scope'), Boolean(op?.kind === 'create' || busy));
     const readerFrozen = !!(state.readerEditBusy || op && op.target?.storyId === state.readerId && ['continue','rewrite'].includes(op.kind));
-    for (const id of ['reader-prompt','reader-level','reader-edit-submit','continue-story','rewrite-chapter','reader-menu-continue','reader-menu-rewrite']) $(id).disabled=readerFrozen;
+    for (const id of ['reader-prompt','reader-level','reader-edit-submit','continue-story','reader-menu-continue','reader-menu-rewrite']) $(id).disabled=readerFrozen;
     const pathList=$('path-list');
     if (pathList) {
       if (pathList.dataset) pathList.dataset.disabled=readerFrozen ? 'true' : '';

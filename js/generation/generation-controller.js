@@ -44,9 +44,10 @@ function applyContentOperation(op, partial = null) {
   const mark=pending ? {notesPending:true} : {};
   if (op.kind === 'create') {
     if (state.stories.some(s=>s.operationId === op.id)) return;
-    const version={id:`version-${op.id}`,...result,...provenance,...mark};
+    // The learning goal is saved per version (chapter brief); the story keeps the one it was created with.
+    const version={id:`version-${op.id}`,...result,...provenance,...mark,goal:op.input.goal || ''};
     const {timing, ...storyProvenance}=provenance; // timing belongs to the version only
-    const story={id:`story-${op.id}`,language:op.language,difficulty:op.input.difficulty,readingStartingPoint:op.input.readingStartingPoint,learnerKnowledge:op.input.learnerKnowledge,languageExpectations:op.input.languageExpectations,readingSelfReport:op.input.readingSelfReport,profileVersion:op.profileVersion,...result,...storyProvenance,topic:op.input.topic,practice:op.input.practice,activeVersionId:version.id,chapters:[{id:`chapter-${op.id}`,activeVersionId:version.id,versions:[version],prompt:'',help:[]}]};
+    const story={id:`story-${op.id}`,language:op.language,difficulty:op.input.difficulty,readingStartingPoint:op.input.readingStartingPoint,learnerKnowledge:op.input.learnerKnowledge,languageExpectations:op.input.languageExpectations,readingSelfReport:op.input.readingSelfReport,profileVersion:op.profileVersion,...result,...storyProvenance,topic:op.input.topic,goal:op.input.goal || '',practice:op.input.practice,activeVersionId:version.id,chapters:[{id:`chapter-${op.id}`,activeVersionId:version.id,versions:[version],prompt:'',help:[]}]};
     // The initial save time ranks the story, also after a resumed or recovered request; createdAt stays the operation start.
     markStoryActivity(story,new Date(),'created'); // a failed save discards this object, so there is nothing to undo
     persistReaderStory(story); state.current=story; return;
@@ -79,7 +80,7 @@ function applyContentOperation(op, partial = null) {
     if (!path || JSON.stringify(path.entries) !== JSON.stringify(op.target.entries)) throw new Error('The destination path changed. Discard this operation.');
     const chapter=candidate.chapters.find(c=>c.id === op.target.chapterId);
     const prefix=continuePrefixEntries(op.target), continueMode=op.target.continueMode || 'append';
-    const version={id:`version-${op.id}`,...result,...provenance,...mark,prompt:op.input.prompt,sourceVersionId:op.target.sourceVersionId,contextLineage:op.kind === 'continue' ? prefix : op.target.entries.slice(0,op.target.index),memoryVersion:MEMORY_VERSION,learnerContext:op.input.learnerProfile};
+    const version={id:`version-${op.id}`,...result,...provenance,...mark,goal:op.input.goal || '',prompt:op.input.prompt,sourceVersionId:op.target.sourceVersionId,contextLineage:op.kind === 'continue' ? prefix : op.target.entries.slice(0,op.target.index),memoryVersion:MEMORY_VERSION,learnerContext:op.input.learnerProfile};
     if (op.kind === 'continue') {
       const next={id:`chapter-${op.id}`,activeVersionId:version.id,versions:[version],prompt:op.input.prompt,basedOnVersionId:op.target.sourceVersionId,learnerContext:op.input.learnerProfile,createdAt:op.createdAt,help:[]};
       candidate.chapters.push(next);

@@ -8,7 +8,7 @@ import { discardFailureMessage, failureInfo } from '../generation/generation-err
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
 import { storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
-import { pathLabel } from '../core/story-model.js';
+import { chapterGoal, pathLabel } from '../core/story-model.js';
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
 
 export function createContinueFlow({
@@ -27,13 +27,19 @@ export function createContinueFlow({
     if (continueMode === 'replace') return { text: localize(`Replaces ${range} after Chapter ${k} on this storyline once saved; other storylines stay intact.`), submit: localize(`Replace ${range}`), danger: true };
     return { text: localize(`Chapter ${N + 1} · after Chapter ${N} on this storyline`), submit: localize(`Write Chapter ${N + 1}`), danger: false };
   }
-  function showEditPanel(mode, continueMode = 'append') {
+  // prefill ({goal, prompt}) comes from the chapter brief; otherwise the goal carries over from the chapter the new
+  // text follows (Continue) or replaces (Rewrite), and Rewrite starts from that chapter's prompt.
+  function showEditPanel(mode, continueMode = 'append', prefill = null) {
     if (state.readerEditBusy) return;
     const story = readerStory(), chapters = pathChapters(story), version = activeVersion(), key = languageKey(story.language);
+    const appending = mode === 'continue' && (continueMode || 'append') === 'append';
+    const goalSource = appending ? activeVersion(chapters[chapters.length - 1]) : version;
     fillLevelOptions($('reader-level'), key, version.difficulty || story.difficulty);
     $('reader-level-description').textContent = t(readingDescription(key, $('reader-level').value)) || t('Choose a reading level for the new version.');
     fillScopeOptions($('reader-scope'), version.scope || story.scope, $('reader-scope-description'));
-    $('reader-edit-panel').hidden = false; $('reader-prompt').value = ''; $('reader-edit-error').textContent = '';
+    $('reader-edit-panel').hidden = false; $('reader-edit-error').textContent = '';
+    $('reader-goal').value = prefill ? prefill.goal : chapterGoal(story, goalSource);
+    $('reader-prompt').value = prefill ? prefill.prompt : mode === 'rewrite' ? String(version.prompt || '').trim() : '';
     $('reader-edit-panel').dataset.mode = mode;
     const resolvedMode = mode === 'continue' ? (continueMode || 'append') : '';
     $('reader-edit-panel').dataset.continueMode = resolvedMode;
@@ -57,12 +63,13 @@ export function createContinueFlow({
     $('reader-prompt').placeholder = t('Add ideas in any language, or leave blank.');
     $('reader-edit-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); $('reader-prompt').focus();
   }
-  let continueChoiceTrigger = null;
-  function openContinueChoice(trigger = null) {
+  let continueChoiceTrigger = null, continueChoicePrefill = null;
+  function openContinueChoice(trigger = null, prefill = null) {
     if (state.readerEditBusy) return;
     const story = readerStory(); if (!story) return;
     const path = selectedPath(story), k = state.readerChapter + 1, N = path.entries.length;
-    if (k >= N) { showEditPanel('continue', 'append'); return; }
+    if (k >= N) { showEditPanel('continue', 'append', prefill); return; }
+    continueChoicePrefill = prefill;
     const label = pathLabel(story, path), multi = story.paths.length > 1;
     const range = k + 1 === N ? localize(`Chapter ${N}`) : localize(`Chapters ${k + 1}–${N}`);
     continueChoiceTrigger = trigger;
@@ -77,9 +84,10 @@ export function createContinueFlow({
     $('continue-choice-branch').focus();
   }
   function pickContinueChoice(continueMode) {
-    continueChoiceTrigger = null;
+    const prefill = continueChoicePrefill;
+    continueChoiceTrigger = null; continueChoicePrefill = null;
     $('continue-choice-dialog').close();
-    showEditPanel('continue', continueMode);
+    showEditPanel('continue', continueMode, prefill);
   }
   $('continue-choice-branch').addEventListener('click', () => pickContinueChoice('branch'));
   $('continue-choice-append').addEventListener('click', () => pickContinueChoice('append'));
@@ -90,7 +98,8 @@ export function createContinueFlow({
     const trigger = continueChoiceTrigger; continueChoiceTrigger = null;
     trigger?.focus?.({ preventScroll: true });
   });
-  $('reader-edit-change-target').addEventListener('click', () => openContinueChoice($('reader-edit-change-target')));
+  // Changing the target keeps what the learner already typed.
+  $('reader-edit-change-target').addEventListener('click', () => openContinueChoice($('reader-edit-change-target'), { goal: $('reader-goal').value, prompt: $('reader-prompt').value }));
   function startContinueFlow(trigger) {
     if (state.readerEditBusy) return;
     const chapters = pathChapters(readerStory());
@@ -98,14 +107,13 @@ export function createContinueFlow({
     else showEditPanel('continue', 'append');
   }
   $('continue-story').addEventListener('click', () => startContinueFlow($('continue-story')));
-  $('rewrite-chapter').addEventListener('click', () => showEditPanel('rewrite'));
   $('reader-menu-continue').addEventListener('click', () => { closeReaderActions(); startContinueFlow($('reader-actions-toggle')); });
   $('reader-menu-rewrite').addEventListener('click', () => { closeReaderActions(); showEditPanel('rewrite'); });
   $('reader-edit-cancel').addEventListener('click', () => { if (!state.readerEditBusy) { $('reader-edit-panel').hidden = true; state.readerEditDraft = null; } });
   $('reader-edit-submit').addEventListener('click', async () => {
     if (state.readerEditBusy) return;
     if (state.checkpointBlocked || runtime.pipeline?.records.length) { if (runtime.pipeline?.records.length) showPendingRecovery(); else showStorageErrors(); return; }
-    const prompt = $('reader-prompt').value.trim();
+    const prompt = $('reader-prompt').value.trim(), goal = $('reader-goal').value.trim();
     const story = readerStory(), chapters = pathChapters(story), chapter = chapters[state.readerChapter], version = activeVersion(chapter), mode = $('reader-edit-panel').dataset.mode;
     const continueMode = mode === 'continue' ? ($('reader-edit-panel').dataset.continueMode || 'append') : '';
     const path = selectedPath(story), entries = path.entries.map(entry => ({ ...entry })), rewriteIndex = state.readerChapter;
@@ -117,7 +125,7 @@ export function createContinueFlow({
     if (ai.available === false || (Array.isArray(state.models) && !state.models.length && $('ai-setup')?.hidden === false)) { $('reader-edit-error').textContent=t('Open App² → Settings → AI and connect a provider, then return here.'); return; }
     if (!String(model || '').trim()) { $('reader-edit-error').textContent=t('No AI model is selected. Open Settings and choose an AI model before generating.'); return; }
     if (Array.isArray(state.models) && !state.models.some(item => item.id === model)) { $('reader-edit-error').textContent=t('The selected AI model is not available now. Open Settings and choose an available model.'); return; }
-    const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', scope, scopeDescription: scopeGuide(scope, locale, difficulty), learnerProfile: { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) }, prompt };
+    const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', scope, scopeDescription: scopeGuide(scope, locale, difficulty), learnerProfile: { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) }, goal, prompt };
     const instructions = chapterInstructions(LANGUAGES[key] || languageName(story.language), difficulty, guideFor(key, difficulty), mode, locale);
     const memoryEntries = mode === 'continue' ? (continueMode === 'append' ? entries : entries.slice(0, rewriteIndex + 1)) : entries.slice(0, rewriteIndex);
     const target = {
@@ -147,7 +155,7 @@ export function createContinueFlow({
     }
     setReaderGeneration({ storyId: story.id, phase: 'working', message: hasStoryContext(provisional) ? progressSummary(provisional).text : mode === 'continue' ? t('Preparing next chapter…') : t('Preparing rewrite…') });
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => renderReaderGeneration());
-    $('reader-edit-cancel').disabled = true; $('reader-prompt').disabled = true; $('reader-level').disabled = true; setScopeDisabled($('reader-scope'), true);
+    $('reader-edit-cancel').disabled = true; $('reader-prompt').disabled = true; $('reader-goal').disabled = true; $('reader-level').disabled = true; setScopeDisabled($('reader-scope'), true);
     const button = $('reader-edit-submit'); button.disabled = true; button.textContent = t('Working…'); $('reader-edit-error').textContent = '';
     try {
       await settleBackgroundContext(story.id, memoryEntries);
@@ -174,12 +182,12 @@ export function createContinueFlow({
       if ((error.code === 'generation_cancelled' || request.cancelledByUser) && !runtime.pipeline?.records.length) toast(t('Generation cancelled'));
       else if (error.code !== 'generation_cancelled' && !request.cancelledByUser) notifyStopped(mode);
       const message = error.code === 'generation_cancelled' || request.cancelledByUser ? '' : runtime.pipeline?.records.length ? '' : localize(`${failureInfo(error, 'context').message} Submit again to retry.`);
-      state.readerEditDraft = { storyId: story.id, pathId: path.id, chapterId: chapter.id, mode, continueMode, prompt, difficulty, scope, error: message };
+      state.readerEditDraft = { storyId: story.id, pathId: path.id, chapterId: chapter.id, mode, continueMode, goal, prompt, difficulty, scope, error: message };
       if (state.readerId === story.id) {
         state.readerChapter = chapters.indexOf(chapter); updateReader();
-        if (typeof showEditPanel === 'function') showEditPanel(mode, continueMode || 'append');
+        if (typeof showEditPanel === 'function') showEditPanel(mode, continueMode || 'append', { goal, prompt });
         else { $('reader-edit-panel').hidden = false; $('reader-edit-panel').dataset.mode = mode; $('reader-edit-panel').dataset.continueMode = continueMode; }
-        $('reader-prompt').value = prompt;
+        $('reader-prompt').value = prompt; $('reader-goal').value = goal;
         if ($('reader-level')) $('reader-level').value = difficulty;
         $('reader-edit-error').textContent = localize(message); renderPendingReaderResult();
       }
@@ -191,7 +199,7 @@ export function createContinueFlow({
         idlePathList.querySelectorAll?.('button').forEach(item => { item.disabled = false; });
       }
       loading.remove(); state.activeChapterRequest = null; renderChapterRequest();
-      state.readerEditBusy = false; $('reader-edit-cancel').disabled = false; $('reader-prompt').disabled = false;
+      state.readerEditBusy = false; $('reader-edit-cancel').disabled = false; $('reader-prompt').disabled = false; $('reader-goal').disabled = false;
       $('reader-level').disabled = false; setScopeDisabled($('reader-scope'), false); button.disabled = false;
       if (typeof showEditPanel !== 'function' || $('reader-edit-panel').hidden) { button.classList?.remove?.('is-danger'); button.textContent = mode === 'continue' ? t('Continue') : t('Rewrite'); }
       renderCheckpointRecovery();

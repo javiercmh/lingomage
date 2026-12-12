@@ -109,3 +109,16 @@ export function continueChapterNumber(op) {
 export function continueResultPathId(op) {
   return op?.target?.continueMode === 'branch' ? `path-${op.id}` : op?.target?.pathId;
 }
+
+// Chapter brief (Reader → goal and prompt chips). A version saves its own learning goal since prompt 2026-12-12.1;
+// older versions use the story's goal (none before then). The direction is the version's prompt; a first chapter
+// without one shows the story idea it was created from.
+export function chapterGoal(story, version) {
+  return typeof version?.goal === 'string' ? version.goal.trim() : String(story?.goal || '').trim();
+}
+export function chapterDirection(story, version, index) {
+  const prompt = String(version?.prompt || '').trim();
+  if (prompt) return { kind: 'prompt', text: prompt };
+  const idea = index === 0 ? String(story?.topic || '').trim() : '';
+  return idea ? { kind: 'idea', text: idea } : { kind: 'none', text: '' };
+}

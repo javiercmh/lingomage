@@ -30,6 +30,7 @@ import { createLibrarySelection } from './screens/library-selection.js';
 import { createStoryRebuild } from './reader/story-rebuild.js';
 import { createReaderControls } from './reader/reader-controls.js';
 import { createContinueFlow } from './reader/continue-flow.js';
+import { createChapterBrief } from './reader/chapter-brief.js';
 import { createModelSettings } from './generation/model-settings.js';
 import { createModelSheet } from './generation/model-sheet.js';
 import { createReaderSelection } from './reader/reader-selection.js';
@@ -190,7 +191,7 @@ function storyInput() {
   const level = levelDefinition(language, difficulty);
   if (!level) throw new Error('Choose a reading level before generating.');
   const scope = $('reading-scope').value;
-  return JSON.stringify({ language: LANGUAGES[language], languageCode: locale, difficulty, framework: LEVELS[language].framework, levelDescription: level.guide, readingStartingPoint: state.standardizedLevels[language] || difficulty, readingSelfReport: level.description, languageExpectations: state.languageExpectations[language] || '', scope, scopeDescription: scopeGuide(scope, locale, difficulty), profileVersion: PROFILE_DEFINITIONS.version, topic: $('topic').value.trim(), practice: '' });
+  return JSON.stringify({ language: LANGUAGES[language], languageCode: locale, difficulty, framework: LEVELS[language].framework, levelDescription: level.guide, readingStartingPoint: state.standardizedLevels[language] || difficulty, readingSelfReport: level.description, languageExpectations: state.languageExpectations[language] || '', scope, scopeDescription: scopeGuide(scope, locale, difficulty), profileVersion: PROFILE_DEFINITIONS.version, topic: $('topic').value.trim(), goal: $('goal').value.trim(), practice: '' });
 }
 function updateCreateRegionNote() {
   const note = $('language-region-note');
@@ -324,6 +325,7 @@ const {
   clearExplanationSelection: (...args) => clearExplanationSelection(...args), closeStoryMenu,
   confirmStoryDeletion, fillLevelOptions, fillScopeOptions, fitReaderTitle: (...args) => fitReaderTitle(...args),
   pendingDeletionBlocked, persistReaderStory, persistStories, renderChapterNotes: (...args) => renderChapterNotes(...args),
+  renderChapterBrief: (...args) => renderChapterBrief(...args),
   adoptBackEntry: () => backNavigation.adopt(), closeTopLayer: () => closeReaderLayer(),
   readerAi: (...args) => readerAi(...args),
   readingDescription, recordNoteLookup,
@@ -471,6 +473,7 @@ const {
   setReaderGeneration, setScopeDisabled, settleBackgroundContext, showOperationResult, showPendingRecovery,
   showStorageErrors, state, storyContextReady, toast, updateReader
 });
+const { renderChapterBrief } = createChapterBrief({ $, pathChapters, readerStory, showEditPanel, state });
 const modelSheet = createModelSheet({ $, state, trySaveSettings });
 const {
   refreshModels

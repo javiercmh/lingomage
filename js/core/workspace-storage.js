@@ -9,6 +9,7 @@ const fault = (message, code) => Object.assign(new Error(message), {code});
 function version(value) {
   return object(value) && id(value.id) && typeof value.story === 'string'
     && (absent(value.title) || typeof value.title === 'string')
+    && (absent(value.goal) || typeof value.goal === 'string')
     && (absent(value.glossary) || list(value.glossary, note => object(note) && typeof note.word === 'string' && typeof note.meaning === 'string' && (absent(note.forms) || list(note.forms, form => typeof form === 'string'))));
 }
 
@@ -49,7 +50,7 @@ function migrateGlossaryAliases(stories) {
 export function validStories(value) {
   if (!list(value, story => {
     if (!object(story) || !id(story.id) || !id(story.language)) return false;
-    if (['title','story','topic','practice'].some(key => !absent(story[key]) && typeof story[key] !== 'string')) return false;
+    if (['title','story','topic','goal','practice'].some(key => !absent(story[key]) && typeof story[key] !== 'string')) return false;
     if (!absent(story.words) && !list(story.words, word => typeof word === 'string')) return false;
     if (!absent(story.chapters) && !Array.isArray(story.chapters)) return false;
     if (story.chapters?.length) {

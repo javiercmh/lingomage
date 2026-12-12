@@ -38,6 +38,8 @@ Russian glossary entries store an unstressed `word` and optional zero-based `str
 
 A saved follow-up edit replaces its question and answer and drops the later entries in the same explanation's ordered history, including examples. The story write updates legacy latest-detail fields in the same operation and rolls back the whole edit if the write fails. Deleting one follow-up preserves other entries and updates or clears the legacy latest-detail fields in the same write.
 
+`goal` (optional string) is the learning goal, apart from the story idea in `topic`. A story keeps the goal it was created with; since prompt `2026-12-12.1` every generated version saves its own `goal` (possibly empty), and its request stays in `prompt`. A version without `goal` uses the story's, and older stories have none. Validation accepts only a string.
+
 `lastActivityAt` (optional ISO string on a story) orders the Library and drives "Updated". It is stamped in the same save as new content: on first save of a new story with `lastActivityKind: "created"`, and on saving a continue, rewrite, examples, explanation or detail result (`updated`). It is also stamped (`updated`) on an imported story. It rolls back with the content if the save fails, is never lowered, and is not stamped by opening, scrolling, reader positions, pre-request saves, path switching, removals, deletion, failed or cancelled requests, checkpoint stages or story-memory rebuilds; re-applying an operation does not restamp. Stories without it derive activity from the latest valid `createdAt` among story, chapters, versions, explanations and follow-ups (ignoring invalid values and those over a day in the future). Presentation only: prompts, provenance and `PROMPT_VERSION` are unaffected; nothing is backfilled.
 
 `customTitle: true` on a story means the learner renamed it. Otherwise removing chapters or storylines sets a story's `title` to its first chapter's, except for imported text (`source: "text"`). Renaming does not stamp `lastActivityAt`.
@@ -50,7 +52,7 @@ A `.lingomage.json` file contains `{format:"lingomage-story", formatVersion:1, a
 - **Reading profile:** no `readingStartingPoint`, `readingSelfReport`, `languageExpectations`, `learnerKnowledge` or `learnerContext` on the story, its chapters and versions.
 - **Explanations, examples and follow-up questions:** each chapter's `help` is empty.
 
-Vocabulary notes, including those added with Define, the learner's topic, practice and chapter prompts, and `languagePlan` stay, so the story can be continued. A new saved field that describes the learner must be added to the function's lists. No settings, checkpoints, usage or learning signals are exported. Share story file sends the file through the share sheet and Save on device saves it (App² Save as, or a browser download); both hold the same story, and a story file is never copied. Sharing never writes a store.
+Vocabulary notes, including those added with Define, the learner's topic, practice, learning goals and chapter prompts, and `languagePlan` stay, so the story can be continued. A new saved field that describes the learner must be added to the function's lists. No settings, checkpoints, usage or learning signals are exported. Share story file sends the file through the share sheet and Save on device saves it (App² Save as, or a browser download); both hold the same story, and a story file is never copied. Sharing never writes a store.
 
 ## Story import
 

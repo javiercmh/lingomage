@@ -169,7 +169,8 @@ globalThis.getComputedStyle ??= () => ({ fontSize: '16px', getPropertyValue: () 
     selectionMenuRouter: { reset() {} },
     usage: { setReader() {}, checkpoint() {} },
     settingsFeedback: { sync() {} },
-    showEditPanel: mode => { restoredMode = mode; },
+    // The real panel fills its fields from the prefill (tests/continue-flow.mjs); the stub records it the same way.
+    showEditPanel: (mode, continueMode, prefill) => { restoredMode = mode; if (prefill) { dom.$('reader-prompt').value = prefill.prompt; dom.$('reader-goal').value = prefill.goal; } },
     closeStoryMenu() {},
     clearExplanationSelection() {}
   }));
@@ -184,11 +185,12 @@ globalThis.getComputedStyle ??= () => ({ fontSize: '16px', getPropertyValue: () 
   assert.equal(panel.scrollTop, 321);
   console.log('PASS actual scroll panel and chapter restored on reopen');
 
-  state.readerEditDraft = { storyId: 'S', chapterId: story3.chapters[0].id, mode: 'rewrite', prompt: 'Keep a clue', error: 'Provider failed' };
+  state.readerEditDraft = { storyId: 'S', chapterId: story3.chapters[0].id, mode: 'rewrite', goal: 'Past tenses', prompt: 'Keep a clue', error: 'Provider failed' };
   view.openReader(story3);
   assert.equal(state.readerChapter, 0);
   assert.equal(restoredMode, 'rewrite');
   assert.equal(dom.$('reader-prompt').value, 'Keep a clue');
+  assert.equal(dom.$('reader-goal').value, 'Past tenses');
   assert.equal(dom.$('reader-edit-error').textContent, 'Provider failed');
   console.log('PASS reopening a failed chapter request restores its original chapter and prompt');
 
