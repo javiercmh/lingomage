@@ -37,7 +37,7 @@ function harness({ notesParts = 1, durations = {}, broken = {}, records = [] } =
   const pipeline = createPipeline({ records, persist: () => {}, ai, parallel: true, now: () => clock, apply: async op => { applied = JSON.parse(JSON.stringify(op)); } });
   return { pipeline, ai, get applied() { return applied; }, setClock: value => { clock = value; } };
 }
-const createSpec = (config = {}) => ({ kind: 'create', language: 'de', planned: true, input: { difficulty: 'A2', scope: 'scene' }, instructions: 'Write.', config: { providerId: 'p', model: 'main', reasoning: 'low', notesParts: 1, retryBroken: true, ...config } });
+const createSpec = (config = {}) => ({ kind: 'create', language: 'de', planned: true, input: { difficulty: 'B1', scope: 'scene' }, instructions: 'Write.', config: { providerId: 'p', model: 'main', reasoning: 'low', notesParts: 1, retryBroken: true, ...config } });
 
 { // Each request is stamped; the saved timing holds every step, with the model and effort it used.
   const h = harness({ durations: { 'language-plan': 5000, create: 30000, notes: 20000 } });

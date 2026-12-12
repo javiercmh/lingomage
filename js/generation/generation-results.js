@@ -3,10 +3,11 @@
 // The code is the former app.js section, moved verbatim; app.js calls createGenerationResults where it used to be.
 import { localize, t } from '../core/i18n.js';
 import { MAX_BROKEN_RESENDS, createPipeline } from './generation-pipeline.js';
-import { ai } from '../bridge.js';
+import { ai, readFile } from '../bridge.js';
 import { continueChapterNumber, continuePrefixEntries, continueResultPathId, pathLabel } from '../core/story-model.js';
 import { createGenerationController } from './generation-controller.js';
 import { failureInfo } from './generation-errors.js';
+import { createLevelAnalysis } from './level-analysis.js';
 import { savedFollowUps } from '../reader/help-context.js';
 
 export function createGenerationResults({
@@ -228,7 +229,7 @@ export function createGenerationResults({
     const entry=workspaceStorage.load('data/generation-checkpoints.json');
     if (entry.status === 'invalid') { state.checkpointBlocked=true; showStorageErrors(); return; }
     const records=entry.value;
-    runtime.pipeline=createPipeline({records,persist:value=>workspaceStorage.save('data/generation-checkpoints.json',value),apply:applyContentOperation,applyPartial:(op,content,{first})=>{applyContentOperation(op,{content}); showEarlyResult(op,first);},discarded:op=>{clearNotesPending(op); const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target?.storyId); if(story) refreshReaderInPlace(story.id);},parallel:true,onResend:announceResend,changed:()=>{if(runtime.pipeline && !runtime.pipeline.busy) state.requestId=null; renderCheckpointRecovery();},ai:{
+    runtime.pipeline=createPipeline({records,persist:value=>workspaceStorage.save('data/generation-checkpoints.json',value),apply:applyContentOperation,applyPartial:(op,content,{first})=>{applyContentOperation(op,{content}); showEarlyResult(op,first);},discarded:op=>{clearNotesPending(op); const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target?.storyId); if(story) refreshReaderInPlace(story.id);},parallel:true,levelCheck:createLevelAnalysis({readFile}),onResend:announceResend,changed:()=>{if(runtime.pipeline && !runtime.pipeline.busy) state.requestId=null; renderCheckpointRecovery();},ai:{
       start:async args=>{workspaceStorage.assertWritable(); if (!String(args?.model || '').trim()) throw new Error('No AI model is selected. Open Settings and choose an AI model before generating.'); state.requestId='starting'; try {const id=await aiSession.start(args); state.requestId=id; return id;} catch(error){state.requestId=null;throw error;}},
       wait:async id=>{state.requestId=id; try {const text=await ai.wait(id); return text;} finally {if(state.requestId===id) state.requestId=null;}},
       acknowledge:id=>ai.acknowledge(id), cancel:id=>ai.cancel(id)

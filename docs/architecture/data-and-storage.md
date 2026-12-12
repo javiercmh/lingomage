@@ -13,7 +13,9 @@ Every JSON file the app reads or writes, what it holds, and how unreadable or fa
 | `data/learning-signals.json` | user, optional | Lookup history, probable reading, reading time and lookups per paragraph, seed `{"version":1,"languages":{}}` |
 | `data/learning-profiles.json` | managed | Level definitions, generation guides, scopes |
 | `data/language-safeguards.json` | managed | Safeguard register |
-| `data/word-frequency/<language>.txt` | repository only, not packaged | `wordfreq` small lists (CC BY-SA 4.0), one 0.01-Zipf bucket per line; read by `js/analysis/word-frequency.js` for reading analysis |
+| `data/word-frequency/<language>.txt` | packaged, read-only | `wordfreq` small lists (CC BY-SA 4.0), one 0.01-Zipf bucket per line; read by `js/analysis/word-frequency.js` for the level check and reading analysis |
+| `data/word-levels/<language>.txt`, `data/word-forms/<language>.txt` | packaged, read-only | Graded word lists and inflected forms, each folder under its own licences (README in the folder); read by `js/analysis/word-levels.js` for the level check |
+| `data/level-ranges.json` | packaged, read-only | Usual range of each level measure per language and level, from texts levelled by people ([level indicators](../research/level-indicators.md#ranges)) |
 
 User files are seeded only when absent, preserved by updates and never packaged with local content. Saved records stay readable across versions; no general migration exists (one temporary glossary-alias migration, `term`/`text` → `word`, lives in `js/core/workspace-storage.js` until the next major release).
 
@@ -27,6 +29,8 @@ User files are seeded only when absent, preserved by updates and never packaged 
 - The development server writes to a temporary file in the same directory, flushes, then replaces. Native write atomicity needs an Android check.
 
 ## Library activity
+
+A version may carry `levelCheck: {version, draft, final}`, the [level check](generation-pipeline.md#generation)'s numbers before and after the edit (`final` only when there was one). Older versions have none, and nothing reads it yet.
 
 A version saved before its notes finished carries `notesPending: true` until the operation completes or is discarded; its glossary holds the notes saved so far (possibly none). A version whose notes were rebuilt (reader ⋮ → Rebuild vocabulary notes) has its generated glossary entries replaced in place, keeping entries with `addedBy: 'learner'`; its text, segments, help and generation provenance do not change, and `notesRebuild` records the last rebuild (`operationId`, `promptVersion`, `safeguardVersion`, `noteDensity`, `providerId`, `model`, `createdAt`, `savedAt`, optional `timing`). This is the one exception to immutable versions, a product decision of 2026-11-26. Chapter versions generated since prompt `2026-11-26.4` record `noteDensity`, the Vocabulary notes setting their notes were requested with; older versions have none. Glossary entries the learner added with Define carry `addedBy: 'learner'` (kept when notes still arriving are saved, and preferred over a generated note whose first occurrence is the same range), `at: {start, end}` (the canonical range of the occurrence the note was written for; the note attaches only there, and an anchor that no longer spans one of its forms hides the note) plus `createdAt`, `providerId`, `model` and `promptVersion`; generated notes have no `addedBy` or `at` and attach at their forms' first occurrences. Readers that ignore these keys still display the note.
 

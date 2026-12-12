@@ -3,18 +3,19 @@
 // stories of the same language, so 0 is an average benchmark story, +1 one standard deviation harder. Compare
 // within a language only. Equal weights are an assumption, not fitted to readers.
 // The norms are frozen so scores stay comparable: de/es/ja/ru use 20 stories per language (A1–C1 / N5–N1) from
-// benchmark run 2026-12-06.2; en uses 10 stories (A1–C1, gpt-6.2-sol low) from run 2026-12-07.2
+// benchmark run 2026-12-06.2; en uses 10 stories (A1–C1, gpt-6.2-sol low) from run 2026-12-07.2, recomputed on
+// 2026-12-12 because contractions with ’ had counted as rare words
 // (docs/evaluation/generation-tests/story-benchmark). Values are [mean, standard deviation].
 export const DIFFICULTY_NORMS = {
   de: {windowContentZipf: [4.829, 0.150], wordsPerSentence: [7.464, 1.508]},
-  en: {windowContentZipf: [4.781, 0.078], wordsPerSentence: [7.853, 1.373]},
+  en: {windowContentZipf: [4.917, 0.092], wordsPerSentence: [7.853, 1.373]},
   es: {windowContentZipf: [4.741, 0.160], wordsPerSentence: [9.207, 1.949]},
   ja: {windowContentZipf: [4.783, 0.123], wordsPerSentence: [12.286, 2.152]},
   ru: {windowContentZipf: [4.459, 0.147], wordsPerSentence: [7.985, 1.815]}
 };
 
 const round = value => Math.round(value * 1000) / 1000;
-// null when a part is missing: no frequency list, or a text shorter than one 80-word stretch.
+// null when a part is missing: no frequency list, or a text shorter than MIN_WINDOW_TOKENS.
 export function overallDifficulty(features, language) {
   const norms = DIFFICULTY_NORMS[String(language || '').slice(0, 2)];
   if (!norms || !Number.isFinite(features.windowContentZipf) || !Number.isFinite(features.wordsPerSentence)) return null;

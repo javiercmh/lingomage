@@ -31,7 +31,7 @@ function harness({ retryBroken = true, notesParts = 1, broken = {}, unmatched = 
     acknowledge: async () => {}, cancel: async () => {}
   };
   const pipeline = createPipeline({ records: [], persist: () => {}, ai, parallel: true, apply: async () => {}, onResend: (op, key, count) => announced.push(`${key} ${count}`) });
-  const op = pipeline.create({ kind: 'create', language: 'de', planned: true, input: { difficulty: 'A2' }, instructions: 'Write.', config: { providerId: 'p', model: 'main', notesParts, ...(retryBroken === 'absent' ? {} : { retryBroken }) } });
+  const op = pipeline.create({ kind: 'create', language: 'de', planned: true, input: { difficulty: 'B1' }, instructions: 'Write.', config: { providerId: 'p', model: 'main', notesParts, ...(retryBroken === 'absent' ? {} : { retryBroken }) } });
   return { pipeline, op, starts, announced };
 }
 

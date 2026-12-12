@@ -53,6 +53,18 @@ node scripts/reading-analysis/analyze.mjs --data .dev-data/data --unit chapter -
 
 `--unit` is `paragraph`, `chapter` or `language`. Word frequency comes from `data/word-frequency/` (`wordfreq` data, CC BY-SA 4.0; regenerate with `scripts/word-frequency/build.py`). See [reading time and difficulty](docs/research/reading-time-difficulty.md#analysis-script).
 
+The level check's word lists are regenerated with `scripts/word-levels/build.py` and its ranges with `node scripts/word-levels/ranges.mjs`. The lists have their own licences: see [Licence](#licence).
+
 Code lives in `js/`: `app.js` starts and wires the app, `bridge.js` talks to App², and the modules are grouped in `analysis/`, `core/`, `generation/`, `i18n/`, `reader/`, `screens/` and `tracking/` ([architecture overview](docs/architecture/overview.md#modules)).
 
 Contributors and coding agents start with [AGENTS.md](AGENTS.md). See also the [pedagogical decisions](docs/pedagogy/README.md).
+
+## Licence
+
+LingoMage's own code and content are under the [MIT licence](LICENSE). The word lists packaged under `data/` come from other projects and keep their own licences, which the MIT licence does not replace:
+
+- [`data/word-levels/`](data/word-levels/README.md): CC BY-NC-SA 4.0 (German, English, Spanish, Russian; **non-commercial use only**) and CC BY-SA 4.0 (Japanese).
+- [`data/word-forms/`](data/word-forms/README.md): ODbL 1.0 and CC BY-SA 4.0.
+- [`data/word-frequency/`](data/word-frequency/README.md): CC BY-SA 4.0.
+
+The app as a whole is therefore for non-commercial use while it includes the `word-levels` files. To use the code commercially, remove or replace them.

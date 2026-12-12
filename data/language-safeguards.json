@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-11.1",
+  "version": "2026-12-12.1",
   "basis": "Current App\u00b2 requirements; legacy code contributes selected techniques only. Structural and prompt checks do not certify linguistic quality or learning effectiveness.",
   "requirements": [
     {

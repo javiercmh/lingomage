@@ -100,11 +100,11 @@ assert.deepEqual(mergeSettings({ explanationLanguages: { fr: 'en', de: 'en', ja:
 assert.deepEqual(settingsChanges(before, after).map(change => change.path.join('.')), ['explanationLanguages.de', 'explanationLanguages.ja']);
 configureLanguage('en');
 
-// English requests keep their wording; other languages never ask for English, except the writer's own plan guidance.
+// English requests keep their wording; other languages never ask for English, except the writer's own plan guidance and story facts.
 for (const build of [x => notesInstructions(undefined, 'de', x), x => defineInstructions('de', x), x => planInstructions('de', x), x => helpInstructions('initial', 'de', x), x => helpInstructions('detail', 'de', x), x => helpInstructions('examples', 'de', x)]) {
   assert.equal(build('en'), build(undefined)); assert.match(build('en'), /English/);
   const spanish = build('es');
-  assert.match(spanish, /natural Spanish/); assert.doesNotMatch(spanish.replaceAll('a short English string', ''), /English/);
+  assert.match(spanish, /natural Spanish/); assert.doesNotMatch(spanish.replaceAll('a short English string', '').replace(/ story holds the facts of this part for the writer, always in English.*$/s, ''), /English/);
 }
 assert.match(notesInstructions(undefined, 'de', 'de'), /monolingual/); assert.doesNotMatch(notesInstructions(undefined, 'de', 'es'), /monolingual/);
 assert.match(notesInstructions(undefined, 'en-GB', 'en'), /monolingual/); assert.match(notesInstructions(undefined, 'en', undefined), /monolingual/);

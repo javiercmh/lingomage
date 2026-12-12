@@ -34,7 +34,7 @@ function harness({ progressive = true, language = 'de', text = prose, records = 
     apply: async op => { calls.push({ type: 'final', notes: op.result.glossary.length }); },
     ...(applyPartial ? { applyPartial: async (op, content, { first }) => { calls.push({ type: 'partial', first, notes: content.glossary.length, segments: Boolean(content.storySegments) }); } } : {}),
     discarded: op => calls.push({ type: 'discarded', id: op.id }) });
-  const op = records[0] || pipeline.create({ kind: 'create', language, planned: true, input: { difficulty: 'A2' }, instructions: 'Write.', config: { providerId: 'p', model: 'main', notesParts: MAX_NOTE_PARTS, progressive } });
+  const op = records[0] || pipeline.create({ kind: 'create', language, planned: true, input: { difficulty: 'B1' }, instructions: 'Write.', config: { providerId: 'p', model: 'main', notesParts: MAX_NOTE_PARTS, progressive } });
   return { pipeline, op, calls, started, inputs: kinds };
 }
 

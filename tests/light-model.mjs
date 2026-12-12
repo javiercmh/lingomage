@@ -87,6 +87,7 @@ const models = [{ id: 'main', reasoningLevels: ['low', 'high'] }, { id: 'fast', 
   const byKind = Object.fromEntries(started.map(args => [JSON.parse(args.input).kind, args]));
   assert.equal(byKind['language-plan'].model, 'main');
   assert.equal(byKind.create.model, 'main'); assert.equal(byKind.create.reasoningEffort, 'high');
+  assert.equal(byKind.polish.model, 'main'); assert.equal(byKind.polish.reasoningEffort, 'high');
   assert.ok(byKind.notes, 'the notes stage started'); assert.equal(byKind.notes.model, 'fast'); assert.equal(byKind.notes.reasoningEffort, 'low');
 }
 

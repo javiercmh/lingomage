@@ -1,0 +1,92 @@
+// Word levels, the level check and its ranges (PED-004, docs/research/level-indicators.md), with the packaged lists.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {parseWordLevels, UNKNOWN_LEVEL} from '../js/analysis/word-levels.js';
+import {analyzeText, compareWithRange, levelFindings, levelRank, LEVEL_CHECK_VERSION} from '../js/analysis/level-check.js';
+import {createLevelAnalysis} from '../js/generation/level-analysis.js';
+import {parseFrequencyList} from '../js/analysis/word-frequency.js';
+import {polishFindings, needsPolish} from '../js/generation/prompts.js';
+
+const readFile = name => fs.readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+const LANGUAGES = ['de', 'en', 'es', 'ja', 'ru'];
+const lists = Object.fromEntries(LANGUAGES.map(language => {
+  const frequency = parseFrequencyList(readFile(`data/word-frequency/${language}.txt`), language);
+  return [language, {frequency, words: parseWordLevels({levels: readFile(`data/word-levels/${language}.txt`), forms: readFile(`data/word-forms/${language}.txt`), frequency}, language)}];
+}));
+
+// Lists without frequency: forms reach their dictionary word, and the easiest reading wins.
+{
+  const words = parseWordLevels({levels: 'fahren sein\nziel\nerleichtern', forms: 'f|ahren ahre uhr\n|sein ist war\nerleichter|n t te'}, 'de');
+  assert.equal(words.lookup('Fahre').level, 0); assert.equal(words.lookup('fuhr').lemma, 'fahren'); assert.equal(words.lookup('ist').level, 0);
+  assert.equal(words.lookup('Erleichterte').level, 2); assert.equal(words.lookup('Zwieback').level, UNKNOWN_LEVEL);
+  assert.throws(() => parseWordLevels({levels: '', forms: ''}, 'de'), /Empty word-level list/);
+}
+// Packaged lists: everyday words in inflected forms sit low, and the words that made beginner stories hard do not.
+for (const [language, easy, hard] of [
+  ['de', ['fahre', 'ging', 'Fahrkarten', 'Straße'], ['Karton', 'erleichtert']],
+  ['en', ['went', 'children', 'I’m', 'don’t', 'here’s'], ['parcel', 'shopkeeper', 'counter']],
+  ['es', ['dijeron', 'tengo', 'cuántos'], ['etiqueta', 'mostrador']],
+  ['ru', ['пошёл', 'моего', 'друзья', 'сказала'], ['перепутал', 'прилавке']],
+  ['ja', ['食べ', '買い', '友達', 'は'], ['受け取り', '行き先']]
+]) {
+  for (const word of easy) assert.ok(lists[language].words.lookup(word).level === 0, `${word} is a first-level word`);
+  for (const word of hard) assert.ok(lists[language].words.lookup(word).level > 0, `${word} is above the first level`);
+}
+// Names never count as vocabulary: from the plan in every language, by their capitals where nouns have none.
+{
+  const de = analyzeText('Özdemir wartet. Özdemirs Karton ist da.', 'de', 'A1', lists.de, {names: ['Özdemir']});
+  assert.deepEqual(de.hardWords.map(item => item.word), ['Karton']);
+  const en = analyzeText('Then Maya looks at the parcel. Maya smiles.', 'en', 'A1', lists.en);
+  assert.deepEqual(en.hardWords.map(item => item.word), ['parcel']);
+  const ru = analyzeText('Вот билет Бориславы.', 'ru', 'A1', lists.ru, {names: ['Борислава']});
+  assert.deepEqual(ru.hardWords, []);
+  assert.equal(analyzeText('Text.', 'de', 'unknown', lists.de), null); assert.equal(analyzeText('…', 'de', 'A1', lists.de), null);
+}
+// Findings quote this draft: the hardest sentence first, planned words marked.
+const ranges = JSON.parse(readFile('data/level-ranges.json'));
+{
+  const text = 'Ana mira su boleto. El dependiente examina la etiqueta descolorida del paquete sobre el mostrador. Luis está aquí.';
+  const analysis = analyzeText(text, 'es', 'A1', lists.es, {names: ['Ana', 'Luis'], planned: ['etiquetas']}), comparison = compareWithRange(analysis.measures, 'es-CL', 'A1', ranges);
+  assert.equal(comparison.reads, 'harder'); assert.ok(comparison.measures.includes('above'));
+  const findings = levelFindings(analysis, comparison);
+  assert.match(findings.hardestSentences[0].text, /mostrador/);
+  assert.equal(findings.wordsAboveLevel.find(item => item.word === 'etiqueta').planned, true);
+  for (const item of findings.wordsAboveLevel) assert.ok(text.includes(item.word), 'every finding is quoted from the draft');
+}
+{ // A planned topic word is meant to be repeated, so only its first use counts as difficult.
+  const text = 'Das ist ein Karton. Der Karton ist rot.', above = planned => analyzeText(text, 'de', 'A1', lists.de, {planned}).measures.above;
+  assert.equal(above([]), 0.25); assert.equal(above(['Karton']), 0.125);
+}
+// Ranges exist for every offered level and grow with it; a text is too easy only when words and sentences agree.
+assert.equal(ranges.version, LEVEL_CHECK_VERSION, 'rebuild data/level-ranges.json after changing the check');
+for (const language of LANGUAGES) {
+  assert.equal(ranges.languages[language].length, 6);
+  ranges.languages[language].forEach((range, rank, all) => {
+    for (const key of ['above', 'atLevel', 'sentenceWords', 'longSentence']) assert.ok(range[key][0] <= range[key][1], `${language} ${rank} ${key}`);
+    if (rank) assert.ok(range.sentenceWords[1] >= all[rank - 1].sentenceWords[1]);
+  });
+}
+const plain = {above: 0, atLevel: 0, sentenceWords: 4, longSentence: 6, clauses: 0, variety: 0.6};
+assert.equal(compareWithRange(plain, 'de', 'B2', ranges).reads, 'easier');
+assert.equal(compareWithRange({...plain, sentenceWords: 12}, 'de', 'B2', ranges).reads, 'inside', 'one plain measure is a style');
+assert.equal(compareWithRange(plain, 'de', 'A1', ranges).reads, 'inside', 'the first level cannot be too easy');
+assert.equal(compareWithRange(plain, 'it', 'A1', ranges), null);
+assert.deepEqual(['A1', 'N5', 'C2', 'x'].map(levelRank), [0, 0, 5, null]);
+// What each level does with the result.
+assert.equal(needsPolish('B1'), false); assert.equal(needsPolish('B1', {summary: {reads: 'unknown'}}), false); assert.equal(needsPolish('A1'), true);
+assert.equal(polishFindings('C2', {findings: {reads: 'easier'}}), null);
+// The app's check: summary and findings from packaged files, and null instead of an error when a list is missing.
+{
+  const op = {language: 'de', input: {difficulty: 'A1'}, plan: {vocabulary: [{word: 'Karton'}], story: {names: ['Mia']}}}, prose = {title: 'Der Karton', story: 'Mia sieht einen Karton. Der Karton ist rot.'};
+  const result = createLevelAnalysis({readFile})(op, prose);
+  assert.ok(result.summary.measures.words > 8); assert.equal(result.findings.wordsAboveLevel[0].planned, true); assert.equal(result.findings.wordsAboveLevel[0].times, 3);
+  assert.ok(!JSON.stringify(result.summary).includes('Karton'), 'the saved summary holds numbers only');
+  assert.equal(createLevelAnalysis({readFile: () => ''})(op, prose), null);
+  assert.equal(createLevelAnalysis({readFile() { throw Error('missing'); }})(op, prose), null);
+}
+// Packaged with their licences and refreshed by updates.
+const manifest = JSON.parse(readFile('manifest.json'));
+for (const name of ['data/level-ranges.json', ...['word-frequency', 'word-levels', 'word-forms'].flatMap(folder => [`data/${folder}/README.md`, ...LANGUAGES.map(language => `data/${folder}/${language}.txt`)])]) {
+  assert.ok(manifest.files.includes(name) && manifest.app2Update.managedFiles.includes(name), name);
+}
+console.log('PASS level check: word levels, names, findings, ranges, per-level use and missing lists');

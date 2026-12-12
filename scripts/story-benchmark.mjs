@@ -4,7 +4,7 @@
 //   node scripts/story-benchmark.mjs plot --out <file.html> [--run <folder name>]
 //   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es-CL] [--levels C1,N1] [--endpoint http://localhost:8889]
 // --language <code> and --levels C1,N1 limit generate to the cases a prompt change affects.
-// Live through `dev_server.py --chatgpt`: generate sends two requests per missing story (language plan, prose; a third, polish, at C1/N1),
+// Live through `dev_server.py --chatgpt`: generate sends two requests per missing story (language plan, prose) and a third where the level or its check asks for an edit,
 // readings sends one per Japanese story of that model without saved readings.
 // Each story is saved as soon as it validates; a rerun requests only missing ones. Failed attempts are kept in
 // failures.jsonl beside the stories, because how often a model's reply is unusable is part of the result.
@@ -63,8 +63,8 @@ async function generate() {
   const folder = path.join(dir, `${model}-${effort}`), file = item => path.join(folder, `${item.id}.json`);
   await runAll(current.cases.filter(item => (!only || item.language === only) && (!levels || levels.includes(item.level)) && !fs.existsSync(file(item))), folder, async (item, trace) => {
     const started = Date.now();
-    const {languagePlan, draft, title, story} = await writeStory(ask, current.plan, item, trace);
-    write(file(item), {id: item.id, language: item.language, level: item.level, model, effort, promptVersion: current.promptVersion, storyPromptHash: prompts.storyPromptHash, createdAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), languagePlan, ...(draft ? {draft} : {}), title, story});
+    const {languagePlan, draft, findings, title, story, levelCheck} = await writeStory(ask, item, trace);
+    write(file(item), {id: item.id, language: item.language, level: item.level, model, effort, promptVersion: current.promptVersion, storyPromptHash: prompts.storyPromptHash, createdAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), languagePlan, ...(draft ? {draft} : {}), ...(findings ? {findings} : {}), title, story, levelCheck});
     return `saved (${story.length} characters)`;
   });
 }

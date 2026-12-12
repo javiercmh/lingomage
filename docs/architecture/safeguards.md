@@ -2,6 +2,8 @@
 
 The current App² product is the specification. The former Kotlin application supplies selected implementation techniques and test cases, not a curriculum to reinstate. Its last retained source is [commit f8fef125](https://github.com/javiercmh/lingomage/tree/f8fef1255e608240301a13202168d4f6c41a1fea/android). Git preserves it; no copied native source is needed in the subapp.
 
+Register version 2026-12-12.1 keeps all active IDs. Beginner editing allows a reduction of up to 60% of draft length to remove incidental detail. The ratio checks for extreme loss or expansion only. It cannot verify meaning or level.
+
 The LANG-008 prompt-contract test checks scene vocabulary guidance in planning and in Create, Continue and Rewrite. Whether an output uses natural terms and gives accessible clues requires qualified language review.
 
 ## Adopted, adapted and rejected decisions

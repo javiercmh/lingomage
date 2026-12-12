@@ -24,9 +24,12 @@ const story = (language='de', length='short') => {
 // Scope guidance (PED-004): structure first plus a soft length range by level band; nothing validates length.
 {
   const scene = prompts.scopeGuide('scene', 'de', 'A1'), chapter = prompts.scopeGuide('chapter', 'de', 'A1');
-  assert.ok(scene.startsWith('Scene: one place') && scene.includes('120–200 words') && scene.includes('soft guide, not a quota'));
-  assert.ok(chapter.startsWith('Chapter: three to five connected scenes') && chapter.includes('400–700 words'));
-  assert.ok(prompts.scopeGuide('chapter', 'ja', 'N5').includes('900–1,600 characters'), 'Japanese counts characters');
+  assert.ok(scene.startsWith('Scene: one place') && scene.includes('50–90 words') && scene.includes('soft guide, not a quota'));
+  assert.ok(chapter.startsWith('Chapter: three short connected scenes') && chapter.includes('150–250 words'));
+  assert.ok(prompts.scopeGuide('chapter', 'ja', 'N5').includes('300–550 characters'), 'Japanese counts characters');
+  assert.match(prompts.scopeGuide('scene','de','A2'), /100–160 words/);
+  assert.match(prompts.scopeGuide('scene','ja','N4'), /200–350 characters/);
+  assert.match(prompts.scopeGuide('scene','en','B1'), /200–320 words/);
   assert.ok(prompts.scopeGuide('scene', 'ru', 'C1').includes('400–600 words') && prompts.scopeGuide('chapter', 'es-CL', 'B2').includes('800–1,200 words'));
   assert.equal(prompts.scopeGuide('longer', 'de', 'A1'), chapter, 'saved Longer passage reads as Chapter');
   assert.deepEqual(['A1','N4','B1','N2','C2','N1'].map(prompts.levelBand), ['beginner','beginner','intermediate','intermediate','advanced','advanced']);
@@ -122,14 +125,20 @@ for (const prompt of [
   prompts.storyInstructions('Spanish', 'A1', 'Use connected simple clauses.'),
   ...['continue', 'rewrite'].map(mode => prompts.chapterInstructions('Spanish', 'A1', 'Use connected simple clauses.', mode)),
 ]) {
-  for (const text of ['familiar words and constructions for the surrounding narration', 'everyday terms and expressions', 'At beginner levels', 'matters to understanding what happens', 'nearby clue in simpler language', 'At higher levels']) {
+  assert.doesNotMatch(prompt, /even when they are less frequent|Priority focuses/);
+  for (const text of ['one idea per short sentence', 'Reuse key words', 'show its meaning immediately', 'Reading difficulty takes priority']) {
     assert.ok(prompt.includes(text), text);
   }
+}
+for (const level of ['A1','A2','N5','N4']) {
+  const plan = prompts.planInstructions('', 'en', level);
+  assert.match(plan, /Leave harder focuses out/);
+  assert.doesNotMatch(plan, /Priority focuses|about three natural sentences/);
 }
 tested('LANG-008');
 // Language gaps (PED-004): mistakes in the learner's idea steer the plan and are never corrected or repeated.
 for (const text of ['First fill gaps from the learner’s own writing: prompt when it is not empty, otherwise topic', 'One slip is enough', 'leave gaps empty when the writing is correct or in another language', 'always in the correct form', 'guidance must begin with “Priority focuses:”', 'Never mention a mistake, a correction or the learner’s wording in any other field']) assert.ok(PLAN_INSTRUCTIONS.includes(text), text);
-for (const prompt of [prompts.storyInstructions('German', 'A2', 'Guide.'), ...['continue', 'rewrite'].map(mode => prompts.chapterInstructions('German', 'C2', 'Guide.', mode))]) {
+for (const prompt of [prompts.storyInstructions('German', 'B1', 'Guide.'), ...['continue', 'rewrite'].map(mode => prompts.chapterInstructions('German', 'C2', 'Guide.', mode))]) {
   assert.ok(prompt.includes('never copy their language mistakes or allude to them'));
   assert.ok(prompt.includes('The exception is guidance that begins with “Priority focuses:”'));
 }

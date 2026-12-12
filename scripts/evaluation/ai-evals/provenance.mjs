@@ -2,7 +2,7 @@
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import {PROMPT_VERSION, storyInstructions, chapterInstructions, PLAN_INSTRUCTIONS, NOTES_INSTRUCTIONS, READING_INSTRUCTIONS} from '../../../js/generation/prompts.js';
+import {PROMPT_VERSION, storyInstructions, chapterInstructions, planInstructions, NOTES_INSTRUCTIONS, READING_INSTRUCTIONS} from '../../../js/generation/prompts.js';
 import {SAFEGUARD_VERSION} from '../../../js/generation/learning-validation.js';
 import {RUBRIC_HASH_SOURCE, RUBRIC_VERSION} from './rubric.mjs';
 import {ROOT} from './store.mjs';
@@ -16,7 +16,7 @@ export function canonicalJson(value) {
 export const hashOf = value => sha256(canonicalJson(value));
 
 // Production code that determines generation or validation, plus the evaluator itself.
-const PRODUCTION_CODE = ['js/generation/prompts.js', 'js/generation/generation-pipeline.js', 'js/generation/learning-validation.js', 'js/generation/story-generation.js', 'js/generation/generation-errors.js', 'js/reader/reader-text.js'];
+const PRODUCTION_CODE = ['js/generation/prompts.js', 'js/generation/generation-pipeline.js', 'js/generation/learning-validation.js', 'js/generation/story-generation.js', 'js/generation/level-analysis.js', 'js/analysis/level-check.js', 'js/analysis/word-levels.js', 'js/analysis/word-frequency.js', 'data/level-ranges.json', 'js/generation/generation-errors.js', 'js/reader/reader-text.js'];
 
 // The writer prompts are imported from the shipped js/generation/prompts.js, never copied.
 export function loadWriterPrompts() {
@@ -38,7 +38,7 @@ export function computeProvenance(root = ROOT) {
     versions: {prompt: writer.promptVersion, safeguard: SAFEGUARD_VERSION, safeguardRegister: safeguardRegisterVersion, profile: profileVersion, rubric: RUBRIC_VERSION},
     hashes: {
       code: hashOf(files),
-      prompt: hashOf({promptVersion: writer.promptVersion, writer: writer.source, plan: PLAN_INSTRUCTIONS, notes: NOTES_INSTRUCTIONS, readings: READING_INSTRUCTIONS}),
+      prompt: hashOf({promptVersion: writer.promptVersion, writer: writer.source, plan: planInstructions(), notes: NOTES_INSTRUCTIONS, readings: READING_INSTRUCTIONS}),
       profile: sha256(profiles),
       safeguard: hashOf({version: SAFEGUARD_VERSION, register: sha256(safeguards)}),
       rubric: hashOf(RUBRIC_HASH_SOURCE)

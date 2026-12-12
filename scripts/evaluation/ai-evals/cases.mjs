@@ -1,3 +1,4 @@
+import { CALIBRATE_LEVELS, POLISH_LEVELS, scopeGuide } from '../../../js/generation/prompts.js';
 // The six core learning-quality cases: loading, validation, production-shaped inputs and request bounds.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,9 +35,9 @@ export function loadCases(file = CASES_FILE, profiles) {
 
 export function requiredCaseIds() { return [...REQUIRED_IDS]; }
 
-// Stage ceilings under the current pipeline: plan, prose, notes, plus readings for Japanese. Judge adds one request.
+// Stage ceilings under the current pipeline: plan, prose, level-dependent editing, notes, plus readings for Japanese. Judge adds one request.
 export function requestBound(item) {
-  const generation = item.language === 'ja' ? 4 : 3;
+  const generation = (item.language === 'ja' ? 4 : 3) + Number(POLISH_LEVELS.has(item.difficulty) || CALIBRATE_LEVELS.has(item.difficulty));
   return {generation, judge: 1, total: generation + 1};
 }
 
@@ -48,7 +49,7 @@ export function buildGenerationInput(item, profiles) {
     language: LANGUAGE_NAMES[item.language], languageCode: item.language, difficulty: item.difficulty,
     framework: profiles.standardizedLevels[item.language].framework, levelDescription: level.guide,
     readingStartingPoint: item.difficulty, readingSelfReport: level.description,
-    languageExpectations: item.languageExpectations, scope: item.scope, scopeDescription: profiles.scopes[item.scope].description,
+    languageExpectations: item.languageExpectations, scope: item.scope, scopeDescription: scopeGuide(item.scope, item.language, item.difficulty),
     profileVersion: profiles.version, topic, practice: ''
   };
   if (item.kind === 'create') return input;

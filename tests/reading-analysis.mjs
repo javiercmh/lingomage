@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {textFeatures, syllables, morae, spokenText, scriptRuns, segmentsIn} from '../js/analysis/text-features.js';
-import {parseFrequencyList, normalizeWord, segmentJapanese, frequencyTokens, frequencyMeasures, windowZipf, WINDOW_TOKENS, ZIPF_FLOOR} from '../js/analysis/word-frequency.js';
+import {parseFrequencyList, normalizeWord, segmentJapanese, frequencyTokens, frequencyMeasures, windowZipf, MIN_WINDOW_TOKENS, WINDOW_TOKENS, ZIPF_FLOOR} from '../js/analysis/word-frequency.js';
 import {overallDifficulty, DIFFICULTY_NORMS} from '../js/analysis/difficulty.js';
 import {paragraphRows, chapterRows, languageRows, toCsv, loadFrequency} from '../scripts/reading-analysis/analyze.mjs';
 
@@ -75,7 +75,9 @@ import {paragraphRows, chapterRows, languageRows, toCsv, loadFrequency} from '..
   assert.deepEqual(frequencyMeasures(tokens), {frequencyTokens: 5, meanZipf: round((8 + 7 + 7 + 4.5 + ZIPF_FLOOR) / 5), windowZipf: null, windowContentZipf: null, rareShare: 0.2, unlistedShare: 0.2});
   assert.deepEqual(frequencyMeasures([]), {frequencyTokens: 0, meanZipf: null, windowZipf: null, windowContentZipf: null, rareShare: null, unlistedShare: null});
   const stretch = Array.from({length: WINDOW_TOKENS}, (_, i) => i % 2 ? {text: 'Fahrkarte', zipf: 3.5} : {text: 'die', zipf: 7.5});
-  assert.equal(windowZipf(stretch.slice(1)), null, 'shorter than one stretch');
+  assert.equal(windowZipf(stretch.slice(0, MIN_WINDOW_TOKENS - 1)), null, 'too short to measure');
+  assert.equal(windowZipf(stretch.slice(0, MIN_WINDOW_TOKENS)), 5.5, 'a short beginner scene is one stretch');
+  assert.equal(normalizeWord('I’m', 'en'), "i'm", 'the typographic apostrophe matches the list');
   assert.equal(windowZipf([...stretch.slice(2), {text: 'Die', zipf: 7.5}, {text: 'x', zipf: null}]), round((7.5 + 3.5 + ZIPF_FLOOR) / 3), 'each word once, case ignored, unlisted at the floor');
   assert.equal(windowZipf(stretch, 6), 3.5, 'very common words left out');
   assert.equal(windowZipf([...stretch, ...stretch]), windowZipf(stretch), 'length alone does not change it');

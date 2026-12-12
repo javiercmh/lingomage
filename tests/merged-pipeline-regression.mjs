@@ -26,7 +26,7 @@ function harness({phase,language='ja',kind='create'}={}) {
   };
   const pipeline=createPipeline({records:[],persist(records){durable=structuredClone(records);},ai,apply(op){events.push('apply');assert.equal(op.result.story,prose.story);if(language==='ja')assert.equal(op.result.storySegments.map(p=>p.text).join(''),prose.story);}});
   runtime.pipeline=pipeline;
-  const op=pipeline.create({planned:true,kind,language,input:{difficulty:'N5',scope:'scene',topic:'Captured'},config:{providerId:'mock',model:'mock'},instructions:'Story instructions',promptVersion:'fixture'});
+  const op=pipeline.create({planned:true,kind,language,input:{difficulty:'N3',scope:'scene',topic:'Captured'},config:{providerId:'mock',model:'mock'},instructions:'Story instructions',promptVersion:'fixture'});
   return {pipeline,op,events,titles,get durable(){return durable;}};
 }
 const complete=harness();await complete.pipeline.run(complete.op);

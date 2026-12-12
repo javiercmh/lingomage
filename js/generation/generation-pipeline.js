@@ -3,7 +3,7 @@ import { timingEntry } from './generation-timing.js';
 import { aiNotification } from '../core/ai-notification.js';
 import { decodePlan } from './story-generation.js';
 import { baseLanguage, resolveLocale } from '../core/locales.js';
-import { planInput, planInstructions, POLISH_LEVELS, notesInstructions, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
+import { planInput, planInstructions, needsPolish, notesInstructions, polishFindings, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
 import { parseContent, validateContentSize, validatePolish, validateProse, validateNotes, validateStory, validateExamples, readingPlan, attachReadings, attachReadingMap, validateReadings, readingSpansFor, notesParts, noteMinUnits, noteTargetUnits, mergeNoteParts, numberedText, SAFEGUARD_VERSION } from './learning-validation.js';
 
 // A saved operation can hold several requests: the main one and, for Japanese notes plus readings,
@@ -53,7 +53,8 @@ const readingRanges = op => readingNames(op).filter(name => name !== 'readings')
 // numbered across the chapter, so replies name occurrences ([id, ..., form]) rather than spellings.
 function notesInput(op, canonical, part = null, focus = null) {
   const start = part ? part.start : 0, end = part ? part.end : canonical.story.length;
-  return {...op.input, kind:'notes', languagePlan:op.plan, chapter:{title:canonical.title, story:numberedText(canonical.story, op.language, start, end)}, ...(focus ? {focus} : {})};
+  const {story, ...languagePlan} = op.plan || {}; // the plan's story facts are the writer's only
+  return {...op.input, kind:'notes', languagePlan:op.plan ? languagePlan : op.plan, chapter:{title:canonical.title, story:numberedText(canonical.story, op.language, start, end)}, ...(focus ? {focus} : {})};
 }
 const PROGRESSIVE_KINDS = new Set(['create','continue','rewrite']);
 // Notes for a chapter the learner imported (kind "notes", op.asWritten) also arrive part by part, and its first
@@ -61,8 +62,9 @@ const PROGRESSIVE_KINDS = new Set(['create','continue','rewrite']);
 const wantsProgressive = op => op.config.progressive === true && (PROGRESSIVE_KINDS.has(op.kind) || op.kind === 'notes' && op.asWritten === true);
 const wantsReadings = op => baseLanguage(op.language) === 'ja' && (op.kind !== 'notes' || op.withReadings === true);
 const canonicalProse = op => validateProse(op.prose, op.language, {asWritten:op.asWritten === true});
-// Advanced stories get one more request after prose that makes their language richer (PED-004).
-const wantsPolish = op => PROGRESSIVE_KINDS.has(op.kind) && POLISH_LEVELS.has(op.input?.difficulty);
+// The editor simplifies beginner drafts, enriches advanced ones and corrects an intermediate one outside its range (PED-004).
+// op.levelCheck: the device's measures of the draft and, after the edit, of the final text (saved with the story);
+// op.levelFindings: what the editor is told, kept so that Resume sends the same request.
 export function enrichmentParts(op) {
   const parts = {}, split = notesParts(op.prose.story, Number(op.config.notesParts) || 1, noteMinUnits(op.language), noteTargetUnits(op.language), {lead:wantsProgressive(op)});
   const readings = wantsReadings(op);
@@ -95,7 +97,7 @@ export function stageModel(op, stage) {
 // the chapter with the notes finished so far and op.earlyApplied is checkpointed; each later notes part calls it
 // again with more notes; the final apply(op) completes the same version. A chapter whose notes are one request
 // opens only at the final apply. A discarded operation that already showed its chapter calls discarded(op).
-export function createPipeline({ records, persist, ai, apply, applyPartial = null, discarded = () => {}, changed = () => {}, onResend = () => {}, parallel = false, now = () => Date.now() }) {
+export function createPipeline({ records, persist, ai, apply, applyPartial = null, discarded = () => {}, changed = () => {}, onResend = () => {}, levelCheck = () => null, parallel = false, now = () => Date.now() }) {
   let busy = false;
   // Requests started by this page. A saved request from an earlier page completes when this page notices,
   // so its timing is approximate (see js/generation/generation-timing.js).
@@ -298,8 +300,8 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
             op.result=attachReadings(validate(op),readingPlan(op.prose,op.kind),{readings:[]},op.kind); op.stage='ready'; save(); break;
           }
           const locale = resolveLocale(op.input?.languageCode || op.language);
-          const input = stage === 'plan' ? planInput(op.input, op.kind, op.id) : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, op.plan, op.prose) : stage === 'notes' ? notesInput(op, canonicalProse(op)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
-          const instructions = stage === 'plan' ? planInstructions(locale, op.config.explanationLanguage, op.input?.difficulty) : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language, locale, op.input.difficulty) : stage === 'notes' ? notesInstructions(op.config.noteDensity, locale, op.config.explanationLanguage, op.input?.difficulty) : READING_INSTRUCTIONS;
+          const input = stage === 'plan' ? planInput(op.input, op.kind, op.id) : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, op.plan, op.prose, op.levelFindings) : stage === 'notes' ? notesInput(op, canonicalProse(op)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
+          const instructions = stage === 'plan' ? planInstructions(locale, op.config.explanationLanguage, op.input?.difficulty) : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language, locale, op.input.difficulty, op.levelFindings) : stage === 'notes' ? notesInstructions(op.config.noteDensity, locale, op.config.explanationLanguage, op.input?.difficulty) : READING_INSTRUCTIONS;
           if (!op.request) {
             mark('start');
             const startedAt = now();
@@ -325,7 +327,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           let content;
           mark('validation');
           try {
-            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language,{requireHighlight:true}) : validateProse(response,op.language)) : stage === 'polish' ? validatePolish(response,op.prose,op.language) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{asWritten:op.asWritten === true, explanationLanguage:op.config.explanationLanguage, anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
+            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language,{requireHighlight:true}) : validateProse(response,op.language)) : stage === 'polish' ? validatePolish(response,op.prose,op.language,op.input.difficulty) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{asWritten:op.asWritten === true, explanationLanguage:op.config.explanationLanguage, anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
             validateContentSize(content);
           } catch (error) {
             if (op.discardRequested) throw error;
@@ -340,8 +342,13 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           if (stage === 'plan') { op.plan=content; op.stage='prose'; }
           else if (stage === 'prose' || stage === 'polish') {
             op.prose=content;
-            if (stage === 'prose' && wantsPolish(op)) op.stage='polish';
-            else if (op.kind !== 'examples') {
+            const check = PROGRESSIVE_KINDS.has(op.kind) ? levelCheck(op, content) : null;
+            if (check) op.levelCheck={...(stage === 'polish' ? op.levelCheck : {}), [stage === 'polish' ? 'final' : 'draft']:check.summary};
+            if (stage === 'prose' && PROGRESSIVE_KINDS.has(op.kind) && needsPolish(op.input?.difficulty, check)) {
+              op.stage='polish';
+              const findings = polishFindings(op.input.difficulty, check);
+              if (findings) op.levelFindings=findings;
+            } else if (op.kind !== 'examples') {
               const parts = parallel ? enrichmentParts(op) : null;
               if (parts && Object.keys(parts).length > 1) { op.stage='enrich'; op.parallel=parts; }
               else op.stage='notes';

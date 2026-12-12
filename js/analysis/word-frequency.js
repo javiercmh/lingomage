@@ -3,8 +3,8 @@
 // at -i centibels, so Zipf = 9 - i / 100; the small lists stop at Zipf 3 (once per million words).
 //
 // Words are normalized the way wordfreq stores them: NFC (NFKC for Japanese), case-folded, with
-// digits counted as one shape ('2026' looks up '0000'). JavaScript has no full case folding; the
-// one fold that matters for these languages is German ß → ss.
+// digits counted as one shape ('2026' looks up '0000') and the typographic apostrophe as the plain one
+// (I’m → i'm). JavaScript has no full case folding; the one fold that matters for these languages is German ß → ss.
 //
 // Japanese has no spaces and Intl.Segmenter cuts inflected verbs into pieces that match unrelated
 // entries (食べました → 食 べ ま した). `segment` instead picks the most probable split under the list
@@ -13,12 +13,14 @@
 export const ZIPF_FLOOR = 3;
 export const RARE_ZIPF = 4;
 export const WINDOW_TOKENS = 80;
+// A beginner scene can be shorter than one stretch; from this length on the whole text counts as one.
+export const MIN_WINDOW_TOKENS = 40;
 export const COMMON_ZIPF = 6;
 
 const LETTER = /[\p{L}\p{N}]/u;
 export function normalizeWord(word, language) {
   const form = String(language || '').split('-')[0].toLowerCase() === 'ja' ? 'NFKC' : 'NFC';
-  return String(word || '').normalize(form).toLocaleLowerCase(language).replace(/ß/g, 'ss').replace(/\p{Nd}/gu, '0');
+  return String(word || '').normalize(form).toLocaleLowerCase(language).replace(/ß/g, 'ss').replace(/’/g, "'").replace(/\p{Nd}/gu, '0');
 }
 
 export function parseFrequencyList(text, language) {
@@ -95,17 +97,18 @@ export function frequencyTokens(text, language, list) {
 const round = (value, places = 3) => Number.isFinite(value) ? Math.round(value * 10 ** places) / 10 ** places : null;
 // Mean Zipf of the different words in each stretch of WINDOW_TOKENS tokens, averaged over every stretch.
 // Counting a word once per stretch stops a repeated topic word from making an easy text look rare, and the
-// fixed stretch makes texts of different lengths comparable. null when the text is shorter than one stretch. `below` leaves out words at or above that Zipf: very common words fill much of any
+// fixed stretch makes texts of different lengths comparable. A shorter text is one stretch of its own, and null
+// below MIN_WINDOW_TOKENS. `below` leaves out words at or above that Zipf: very common words fill much of any
 // text and hide differences between higher levels.
 export function windowZipf(tokens, below = Infinity) {
-  const stretches = tokens.length - WINDOW_TOKENS + 1;
-  if (stretches < 1) return null;
+  if (tokens.length < MIN_WINDOW_TOKENS) return null;
+  const size = Math.min(WINDOW_TOKENS, tokens.length), stretches = tokens.length - size + 1;
   const words = tokens.map(token => token.text.toLowerCase()), values = tokens.map(token => token.zipf ?? ZIPF_FLOOR);
   let total = 0;
   for (let start = 0; start < stretches; start++) {
     const seen = new Set();
     let sum = 0, count = 0;
-    for (let i = start; i < start + WINDOW_TOKENS; i++) if (!seen.has(words[i])) {
+    for (let i = start; i < start + size; i++) if (!seen.has(words[i])) {
       seen.add(words[i]);
       if (values[i] < below) { sum += values[i]; count++; }
     }

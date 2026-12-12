@@ -11,7 +11,7 @@ function harness({failReadings=false,cancelAt=''}={}) {
     async start(args){const kind=JSON.parse(args.input).kind,id=kind+(++n);kinds.set(id,kind);events.push('start '+kind);if(cancelAt===kind)await pipeline.cancel();return id;},
     async wait(id){const kind=kinds.get(id);inFlight++;peak=Math.max(peak,inFlight);await new Promise(r=>setTimeout(r,kind==='notes'?15:5));inFlight--;
       if(failReadings&&kind==='readings')throw Object.assign(new Error('Service failed'),{code:'service'});
-      return JSON.stringify(kind==='language-plan'?plan:kind==='create'?{title:prose.title,story:prose.story}:kind==='notes'?{glossary:prose.glossary}:{readings:readingPlan(prose).spans.map(s=>({id:s.id,reading:'まち'}))});},
+      return JSON.stringify(kind==='language-plan'?plan:kind==='create'?{title:prose.title,story:'今日は町へ行きます。歩きます。'}:kind==='polish'?{title:prose.title,story:prose.story}:kind==='notes'?{glossary:prose.glossary}:{readings:readingPlan(prose).spans.map(s=>({id:s.id,reading:'まち'}))});},
     async acknowledge(id){events.push('ack '+kinds.get(id));},async cancel(id){events.push('cancel '+kinds.get(id));}
   };
   pipeline=createPipeline({records:[],persist(r){durable=structuredClone(r);},ai,parallel:true,apply(op){events.push('apply');assert.equal(op.result.story,prose.story);assert.equal(op.result.glossary.length,1);assert.equal(op.result.storySegments.map(p=>p.text).join(''),prose.story);}});
@@ -20,7 +20,7 @@ function harness({failReadings=false,cancelAt=''}={}) {
 }
 let h=harness();await h.pipeline.run(h.op);
 assert.equal(h.peak,2,'notes and readings are in flight together');
-assert.equal(h.events.filter(e=>e.startsWith('start')).length,4);
+assert.equal(h.events.filter(e=>e.startsWith('start')).length,5);
 assert.ok(h.events.indexOf('start notes')<h.events.indexOf('ack readings')&&h.events.indexOf('start readings')<h.events.indexOf('ack notes'));
 assert.equal(h.events.at(-1),'apply');assert.equal(h.pipeline.records.length,0);
 // A failed part keeps the finished one; resume runs only the failed part.
@@ -31,7 +31,7 @@ assert.deepEqual(progressSteps(h.op).map(s=>[s.key,s.state]).slice(2),[['reading
 const before=h.events.filter(e=>e.startsWith('start')).length;
 h.pipeline.records[0].parallel.readings.request=null;
 const ok=createPipeline({records:h.pipeline.records,persist(){},parallel:true,ai:{start:async()=>'r',wait:async()=>JSON.stringify({readings:readingPlan(prose).spans.map(s=>({id:s.id,reading:'まち'}))}),acknowledge:async()=>{},cancel:async()=>{}},apply(op){assert.equal(op.result.glossary.length,1);}});
-await ok.run(h.op);assert.equal(ok.records.length,0);assert.equal(before,4);
+await ok.run(h.op);assert.equal(ok.records.length,0);assert.equal(before,5);
 // Cancel stops both requests and discards the record.
 h=harness({cancelAt:'readings'});await assert.rejects(h.pipeline.run(h.op),/cancelled/);
 assert.ok(!h.events.includes('apply'));assert.equal(h.op.stage,'enrich');assert.deepEqual(h.durable,[]);assert.equal(h.pipeline.records.length,0);

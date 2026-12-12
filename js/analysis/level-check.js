@@ -1,0 +1,120 @@
+// Local level check of a story draft: which words sit above the chosen level, which sentences are hardest, and
+// whether the text lies inside the range of texts that people gave that level (data/level-ranges.json). Pure: the
+// caller passes the lists. It orients one edit and never blocks a story; it does not certify a CEFR or JLPT level.
+// Evidence, sources and limits: docs/research/level-indicators.md.
+import {frequencyTokens} from './word-frequency.js';
+import {UNKNOWN_LEVEL} from './word-levels.js';
+
+export const LEVEL_CHECK_VERSION = '2026-12-12.1';
+const RANKS = new Map([...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].entries(), ...['N5', 'N4', 'N3', 'N2', 'N1'].entries()].map(([rank, level]) => [level, rank]));
+export const levelRank = level => RANKS.get(level) ?? null;
+const baseOf = language => String(language || '').split('-')[0].toLowerCase();
+
+// Words that open a subordinate clause: a rough count, because form alone cannot tell every use apart (that, que).
+const SUBORDINATORS = {
+  de: 'dass weil wenn ob obwohl als während nachdem bevor damit sodass falls sobald solange indem seit bis nachdem der die das den dem deren dessen'.split(' '),
+  en: 'that because if when while although though since until unless before after whether which who whom whose where why as'.split(' '),
+  es: 'que porque si cuando mientras aunque como donde quien quienes cuyo cuya pues'.split(' '),
+  ru: 'что чтобы потому если когда пока хотя как где который которая которое которые которого которой которых которому которым которую котором которыми'.split(' '),
+  ja: 'ので のに から けれど けど なら たら ば ながら と'.split(' ')
+};
+// German articles double as relative pronouns: they count only right after a comma.
+const AFTER_COMMA = new Set('der die das den dem deren dessen als bis seit as that que как что'.split(' '));
+
+const sentencesOf = (text, language) => [...new Intl.Segmenter(language, {granularity: 'sentence'}).segment(String(text || ''))].map(part => part.segment.trim()).filter(sentence => /[\p{L}\p{N}]/u.test(sentence));
+
+// Names say nothing about vocabulary. Known ones come from the story plan; elsewhere a word that is always written
+// with a capital, also inside a sentence, is a name (not in German, which capitalizes every noun, or Japanese).
+function nameTest(tokens, language, names) {
+  const listed = new Set(names.flatMap(name => String(name).toLocaleLowerCase(language).split(/[\s・]+/)).filter(Boolean));
+  const inside = new Set(), lower = new Set();
+  if (!['de', 'ja'].includes(baseOf(language))) for (const {text, first} of tokens) {
+    const key = text.toLocaleLowerCase(language);
+    if (text === key) lower.add(key); else if (!first && text !== text.toLocaleUpperCase(language)) inside.add(key);
+  }
+  return text => {
+    const key = text.toLocaleLowerCase(language), stem = key.replace(/['’]?s$/, '');
+    if (listed.has(key) || listed.has(stem)) return true;
+    // Russian names change their endings: Анна, Анны, Анне.
+    if (baseOf(language) === 'ru' && [...listed].some(name => name.length > 2 && key.startsWith(name.slice(0, -1)) && key.length <= name.length + 2)) return true;
+    return inside.has(key) && !lower.has(key);
+  };
+}
+
+const round = (value, places = 3) => Number.isFinite(value) ? Math.round(value * 10 ** places) / 10 ** places : null;
+const percentile = (values, share) => { const sorted = [...values].sort((a, b) => a - b); return sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(share * sorted.length))] : null; };
+const VARIETY_WINDOW = 50;
+function variety(words) {
+  const size = Math.min(VARIETY_WINDOW, words.length);
+  let total = 0, count = 0;
+  for (let start = 0; start + size <= words.length; start++) { total += new Set(words.slice(start, start + size)).size / size; count++; }
+  return count ? round(total / count) : null;
+}
+
+// names: people and places; planned: the plan's topic words, which are meant to be repeated and so count once.
+// lists: {words: parseWordLevels(…), frequency: parseFrequencyList(…)}. Returns null for an unknown level or a text without words.
+export function analyzeText(text, language, level, {words, frequency}, {names = [], planned = []} = {}) {
+  const rank = levelRank(level);
+  if (rank === null || !words || !frequency) return null;
+  const base = baseOf(language), sentences = sentencesOf(text, language).map(sentence => ({
+    text: sentence, tokens: frequencyTokens(sentence, base, frequency).map((token, index) => ({text: token.text, first: index === 0}))
+  })).filter(sentence => sentence.tokens.length);
+  const all = sentences.flatMap(sentence => sentence.tokens);
+  if (!all.length) return null;
+  const isName = nameTest(all, language, names), subordinators = new Set(SUBORDINATORS[base] || []);
+  const topic = new Set(planned.flatMap(word => frequencyTokens(word, base, frequency)).map(token => words.lookup(token.text).lemma)), hard = new Map();
+  let clauses = 0;
+  for (const sentence of sentences) {
+    sentence.hard = [];
+    for (const token of sentence.tokens) {
+      const found = isName(token.text) ? {level: 0, lemma: token.text, zipf: null} : words.lookup(token.text);
+      token.level = found.level; token.lemma = found.lemma;
+      const key = token.text.toLocaleLowerCase(language);
+      if (subordinators.has(key) && (!AFTER_COMMA.has(key) || new RegExp(`[,;]\\s*${key}(?!\\p{L})`, 'iu').test(sentence.text))) clauses++;
+      if (found.level <= rank) continue;
+      sentence.hard.push(token.text);
+      if (topic.has(found.lemma) && hard.has(found.lemma)) token.repeated = true;
+      const entry = hard.get(found.lemma) || {word: token.text, level: found.level, zipf: found.zipf ?? 0, times: 0, ...(topic.has(found.lemma) ? {planned: true} : {})};
+      entry.times++; hard.set(found.lemma, entry);
+    }
+  }
+  const lengths = sentences.map(sentence => sentence.tokens.length);
+  return {
+    measures: {
+      words: all.length,
+      // Share of running words above the level (the token miss rate of Jin et al.), and of words at the level or above.
+      above: round(all.filter(token => token.level > rank && !token.repeated).length / all.length),
+      atLevel: round(all.filter(token => token.level >= rank).length / all.length),
+      sentenceWords: round(all.length / sentences.length, 2),
+      longSentence: percentile(lengths, 0.9),
+      clauses: round(clauses / sentences.length),
+      variety: variety(all.map(token => token.lemma))
+    },
+    hardWords: [...hard.values()].sort((a, b) => b.level - a.level || a.zipf - b.zipf),
+    sentences: sentences.map(sentence => ({text: sentence.text, words: sentence.tokens.length, hard: sentence.hard}))
+  };
+}
+
+// ranges: data/level-ranges.json. 'harder', 'easier' or 'inside', with the measures that decided it.
+export function compareWithRange(measures, language, level, ranges) {
+  const range = ranges?.languages?.[baseOf(language)]?.[levelRank(level)];
+  if (!range) return null;
+  const over = ['above', 'sentenceWords', 'longSentence', 'clauses'].filter(key => range[key]?.[1] !== undefined && measures[key] > range[key][1]);
+  // One short or plain measure is a style; a text is too easy only when words and sentences agree.
+  const under = levelRank(level) ? ['atLevel', 'sentenceWords'].filter(key => range[key]?.[0] !== undefined && measures[key] < range[key][0]) : [];
+  return {reads: over.length ? 'harder' : under.length === 2 ? 'easier' : 'inside', measures: over.length ? over : under.length === 2 ? under : [], range};
+}
+
+const MAX_WORDS = 15, MAX_SENTENCES = 4;
+// What the editor receives: nothing here is fixed text, every item is quoted from this draft.
+export function levelFindings(analysis, comparison) {
+  const {measures, hardWords, sentences} = analysis;
+  const limit = comparison?.range?.sentenceWords?.[1] || measures.sentenceWords || 1;
+  const hardest = sentences.map(sentence => ({...sentence, score: sentence.hard.length + Math.max(0, sentence.words / limit - 1) * 2}))
+    .filter(sentence => sentence.score > 0).sort((a, b) => b.score - a.score).slice(0, MAX_SENTENCES);
+  return {
+    reads: comparison?.reads || 'unknown',
+    wordsAboveLevel: hardWords.slice(0, MAX_WORDS).map(({word, level, times, planned}) => ({word, times, ...(level === UNKNOWN_LEVEL ? {rare: true} : {}), ...(planned ? {planned: true} : {})})),
+    hardestSentences: hardest.map(({text, words, hard}) => ({text, words, ...(hard.length ? {wordsAboveLevel: [...new Set(hard)]} : {})}))
+  };
+}

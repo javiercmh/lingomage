@@ -1,0 +1,22 @@
+# Word levels
+
+Line *i* (counted from 0) of each file holds the words of level *i*: A1 to C2 for German and Russian, A1 to C1 for English and Spanish, N5 to N1 for Japanese. Words are separated by spaces and normalized as in `js/analysis/word-frequency.js`. Built by `scripts/word-levels/build.py`; used by `js/analysis/word-levels.js`. These are orientation lists, not official level inventories.
+
+## Sources and licences
+
+This folder is licensed differently from the rest of LingoMage. The German, English, Spanish and Russian files are for **non-commercial use only**.
+
+| File | Source | Licence of the file |
+| --- | --- | --- |
+| `de.txt` | [DAFlex](https://cental.uclouvain.be/cefrlex/), CEFRLex project, UCLouvain | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| `en.txt` | [EFLLex](https://cental.uclouvain.be/cefrlex/), Dürlich and François (2018) | CC BY-NC-SA 4.0 |
+| `es.txt` | [ELELex](https://cental.uclouvain.be/cefrlex/), François and De Cock (2018) | CC BY-NC-SA 4.0 |
+| `ru.txt` | [KELLY Russian list](https://ssharoff.github.io/kelly/), Kilgarriff et al. (2014), published under CC BY-NC-SA 2.0 | CC BY-NC-SA 4.0 |
+| `ja.txt` | Jonathan Waller's [JLPT Resources](http://www.tanos.co.uk/jlpt/) (CC BY), through [JLPT_Vocabulary](https://github.com/Bluskyo/JLPT_Vocabulary) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+## Changes made here
+
+- German, English and Spanish: the sources give a word's frequency in textbooks of each level. A word gets the first level where it occurs at least 10 times per million words and at least 15% as often as at its most frequent level; other words are left out. Parts of speech are merged.
+- Russian: the list's own levels; a word with several levels keeps the lowest; ё is written е.
+- Japanese: the list's own levels, for the word and for readings longer than two characters. Particles, auxiliaries and endings are added at N5. The official JLPT publishes no vocabulary lists.
+- All but Japanese: a short list of numbers, pronouns and question words is added at A1 (`BASICS` in the build script).

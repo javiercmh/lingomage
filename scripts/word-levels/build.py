@@ -1,0 +1,197 @@
+"""Builds data/word-levels/ and data/word-forms/ from openly licensed learner word lists (development only).
+
+    python3 -m venv /tmp/wl && /tmp/wl/bin/pip install wordfreq==3.1.1 xlrd==2.0.2 mecab-python3==1.0.12 ipadic==1.0.0
+    /tmp/wl/bin/python scripts/word-levels/build.py [download folder]
+
+The two folders stay separate because their sources have different licences; the app joins them while it runs
+(js/analysis/word-levels.js). Sources, licences and file formats: the README in each folder.
+"""
+import collections
+import json
+import math
+import os
+import pathlib
+import sys
+import tempfile
+import unicodedata
+import urllib.request
+
+import ipadic
+import MeCab
+import xlrd
+from wordfreq import get_frequency_dict
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+CEFRLEX = 'https://cental.uclouvain.be/cefrlex/static/resources/'
+SOURCES = {
+    'de.tsv': CEFRLEX + 'de/DAFlex.tsv',
+    'en.tsv': CEFRLEX + 'en/EFLLex.tsv',
+    'es.tsv': CEFRLEX + 'es/ELELex.tsv',
+    'ru.xls': 'https://ssharoff.github.io/kelly/ru_m3.xls',
+    'ja.json': 'https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/main/data/vocab/results/JLPT_vocab_ALL.json',
+    **{f'forms-{language}.txt': f'https://raw.githubusercontent.com/michmech/lemmatization-lists/master/lemmatization-{language}.txt' for language in ['de', 'en', 'es']},
+    **{f'ru-{name}.csv': f'https://raw.githubusercontent.com/Badestrand/russian-dictionary/master/{name}.csv' for name in ['nouns', 'verbs', 'adjectives']},
+}
+# A CEFRLex word gets the first level where textbooks use it often enough: a word seen once in an A1 book is not
+# an A1 word. Both cut-offs are LingoMage's own (docs/research/level-indicators.md).
+MIN_PER_MILLION, MIN_SHARE = 10, 0.15
+# Forms rarer than this (Zipf) are left out to keep the files small.
+MIN_FORM_ZIPF = 2.5
+# An ungraded word keeps its forms when together they reach this Zipf value, the last frequency band in word-levels.js.
+MIN_LEMMA_ZIPF = 3.3
+# Numbers, pronouns and question words that the source lists tag apart, miss or hold in one form only. Added by
+# LingoMage at the first level, because every beginner course opens with them.
+BASICS = {
+    'de': (
+        'null eins ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf zwanzig hundert ich du '
+        'er sie es wir ihr mich dich mir dir ihm ihn ihnen uns euch mein dein sein unser euer wer was wo '
+        'wann wie warum woher wohin ja nein'
+    ),
+    'en': (
+        "zero one two three four five six seven eight nine ten eleven twelve twenty hundred i you he she "
+        "it we they me him her us them my your his its our their mine yours hers ours theirs who what "
+        "where when how why let's yes no okay"
+    ),
+    'es': (
+        'cero uno una un dos tres cuatro cinco seis siete ocho nueve diez once doce veinte cien yo tú él '
+        'ella ello nosotros nosotras ellos ellas usted ustedes me te se nos le les mí ti conmigo contigo '
+        'mi mis tu tus su sus mío mía míos mías tuyo tuya tuyos tuyas suyo suya suyos suyas nuestro '
+        'nuestra nuestros nuestras qué quién quiénes cuándo cuánto cuánta cuántos cuántas dónde cómo '
+        'cuál cuáles sí no'
+    ),
+    'ru': (
+        'ноль один одна одно одного одной одному одним одном одну два две двух двум двумя три трех '
+        'четыре пять шесть семь восемь девять десять двадцать сто я меня мне мной ты тебя тебе тобой он '
+        'его ему им нем она ее ей нее ней оно мы нас нам нами вы вас вам вами они их ими них ним ними '
+        'мой моя мое мои моего моей моему моим моих мою твой твоя твое твои твоего твоей твоих твою наш '
+        'наша наше наши нашего нашей наших нашу ваш ваша ваше ваши вашего вашей вашему ваших вашу свой '
+        'своя свое свои своего своей своему своих свою своим кто кого кому что чего чему чем где когда '
+        'как почему куда откуда чей чья чье чьи да нет'
+    ),
+}
+
+
+def normalize(word, language):
+    """The same key as normalizeWord in js/analysis/word-frequency.js."""
+    word = unicodedata.normalize('NFKC' if language == 'ja' else 'NFC', word.strip()).lower()
+    return word.replace('ß', 'ss').replace('’', "'")
+
+
+def single(word):
+    return word and not any(c.isspace() for c in word) and '|' not in word and any(c.isalpha() for c in word)
+
+
+def cefrlex(path, language):
+    rows = [[cell.strip('"') for cell in line.rstrip('\r\n').split('\t')] for line in path.read_text(encoding='utf-8').splitlines()]
+    count = sum(name.startswith('level_freq@') for name in rows[0])
+    totals = collections.defaultdict(lambda: [0.0] * count)
+    for row in rows[1:]:
+        if single(row[0]):
+            for level in range(count):
+                totals[normalize(row[0], language)][level] += float(row[2 + level])
+    levels = {}
+    for word, values in totals.items():
+        level = next((i for i, value in enumerate(values) if value >= MIN_PER_MILLION and value >= MIN_SHARE * max(values)), None)
+        if level is not None:
+            levels[word] = level
+    return levels
+
+
+def kelly(path):
+    sheet, names, levels = xlrd.open_workbook(str(path)).sheet_by_index(0), ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], {}
+    for index in range(1, sheet.nrows):
+        lemma, level = [str(value).strip() for value in sheet.row_values(index)[:2]]
+        word, level = normalize(lemma, 'ru').replace('ё', 'е'), level.upper()
+        if single(word) and level in names:
+            levels[word] = min(names.index(level), levels.get(word, 9))
+    return levels
+
+
+def japanese(path, tokens):
+    """JLPT levels plus dictionary forms of the frequency list's own units (食べ → 食べる)."""
+    levels = {}
+    for word, entries in json.loads(path.read_text(encoding='utf-8')).items():
+        for entry in entries:
+            for form in (word, entry['reading']):
+                key = normalize(form, 'ja')
+                # A short reading is too often another word: はし is a bridge and chopsticks.
+                if single(key) and (form == word or len(key) > 2):
+                    levels[key] = min(5 - entry['level'], levels.get(key, 9))
+    tagger, forms = MeCab.Tagger(ipadic.MECAB_ARGS), {}
+    for token in tokens:
+        nodes = [line.split('\t') for line in tagger.parse(token).splitlines() if '\t' in line]
+        if len(nodes) != 1:
+            continue
+        features = nodes[0][1].split(',')
+        # Particles, auxiliaries and endings are grammar, not words to look up.
+        if features[0] in ('助詞', '助動詞') or (features[0] == '動詞' and features[1] in ('接尾', '非自立')):
+            levels.setdefault(token, 0)
+        base = normalize(features[6], 'ja') if len(features) > 6 else '*'
+        if base != '*' and base != token:
+            forms.setdefault(base, set()).add(token)
+    return levels, forms
+
+
+def lemma_forms(path, language, known):
+    forms = {}
+    for line in path.read_text(encoding='utf-8-sig').splitlines():
+        lemma, _, form = line.partition('\t')
+        lemma, form = normalize(lemma, language), normalize(form, language)
+        if single(lemma) and single(form) and form != lemma and form in known:
+            forms.setdefault(lemma, set()).add(form)
+    return forms
+
+
+def russian_forms(folder, known):
+    """OpenRussian's tables. The graded list names one verb of an aspect pair, so each verb also gets its partner's forms."""
+    forms, partners = {}, {}
+    clean = lambda cell: {word for word in (normalize(part.replace("'", ''), 'ru').replace('ё', 'е') for part in cell.split(',')) if single(word)}
+    for name, first in [('nouns', 10), ('verbs', 6), ('adjectives', 6)]:
+        for line in (folder / f'ru-{name}.csv').read_text(encoding='utf-8').splitlines()[1:]:
+            cells = line.split('\t')
+            for lemma in clean(cells[0]):
+                forms.setdefault(lemma, set()).update(form for cell in cells[first:] for form in clean(cell) if form in known)
+                if name == 'verbs':
+                    partners.setdefault(lemma, set()).update(clean(cells[5]))
+    single_forms = {lemma: set(found) for lemma, found in forms.items()}
+    for lemma, found in partners.items():
+        for partner in found:
+            forms[lemma] |= single_forms.get(partner, set()) | ({partner} & known)
+    return {lemma: found - {lemma} for lemma, found in forms.items()}
+
+
+def write(folder, language, lines):
+    file = ROOT / 'data' / folder / f'{language}.txt'
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    print(f'{file.relative_to(ROOT)}: {file.stat().st_size // 1024} KB')
+
+
+def main():
+    folder = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp())
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, url in SOURCES.items():
+        if not (folder / name).exists():
+            print('downloading', url)
+            urllib.request.urlretrieve(url, folder / name)
+    for language in ['de', 'en', 'es', 'ru', 'ja']:
+        frequency = get_frequency_dict(language, 'small' if language == 'ja' else 'best')
+        known = {normalize(word, language).replace('ё', 'е') if language == 'ru' else normalize(word, language) for word, value in frequency.items() if value >= 10 ** (MIN_FORM_ZIPF - 9)}
+        if language == 'ja':
+            levels, forms = japanese(folder / 'ja.json', sorted(known))
+        else:
+            levels = kelly(folder / 'ru.xls') if language == 'ru' else cefrlex(folder / f'{language}.tsv', language)
+            forms = russian_forms(folder, known) if language == 'ru' else lemma_forms(folder / f'forms-{language}.txt', language, known)
+        levels.update({normalize(word, language): 0 for word in BASICS.get(language, '').split()})
+        write('word-levels', language, [' '.join(sorted(word for word, value in levels.items() if value == level)) for level in range(max(levels.values()) + 1)])
+        lines = []
+        for lemma in sorted(forms):
+            together = sum(frequency.get(form, 0) for form in {lemma, *forms[lemma]})
+            if forms[lemma] and (lemma in levels or together and math.log10(together) + 9 >= MIN_LEMMA_ZIPF):
+                stem = os.path.commonprefix([lemma, *forms[lemma]])
+                lines.append(f'{stem}|' + ' '.join([lemma[len(stem):], *sorted(form[len(stem):] for form in forms[lemma])]))
+        write('word-forms', language, lines)
+
+
+if __name__ == '__main__':
+    main()

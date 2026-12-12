@@ -2,13 +2,14 @@ import { MEMORY_VERSION } from './story-memory.js';
 import { markStoryActivity } from '../screens/library-activity.js';
 import { summarizeTimings } from './generation-timing.js';
 import { stageModel } from './generation-pipeline.js';
+import { LEVEL_CHECK_VERSION } from '../analysis/level-check.js';
 import { continuePrefixEntries, pruneStoryContent } from '../core/story-model.js';
 // Final application remains idempotent by operation ID and rolls back failed saves.
 export function createGenerationController({state, normalizeChapters, ensureStoryPaths, persistReaderStory, savedFollowUps}) {
   // What each step took (js/generation/generation-timing.js); absent when nothing was measured, as in older records.
   const timingField = op => { const timing = summarizeTimings(op); return timing ? {timing} : {}; };
   function operationProvenance(op) {
-  return {operationId:op.id, promptVersion:op.promptVersion, safeguardVersion:op.safeguardVersion, difficulty:op.input.difficulty,framework:op.input.framework,scope:op.input.scope,languagePlan:op.plan,profileVersion:op.profileVersion,learnerContext:op.input.learnerProfile || {readingStartingPoint:op.input.readingStartingPoint,readingSelfReport:op.input.readingSelfReport,languageExpectations:op.input.languageExpectations}, providerId:op.config.providerId, model:op.config.model, ...(op.config.noteDensity ? {noteDensity:op.config.noteDensity} : {}), ...(op.config.explanationLanguage ? {explanationLanguage:op.config.explanationLanguage} : {}), ...(String(op.config.light?.model || '').trim() ? {lightModel:op.config.light.model} : {}), createdAt:op.createdAt, ...timingField(op)};
+  return {operationId:op.id, promptVersion:op.promptVersion, safeguardVersion:op.safeguardVersion, difficulty:op.input.difficulty,framework:op.input.framework,scope:op.input.scope,languagePlan:op.plan,...(op.levelCheck ? {levelCheck:{version:LEVEL_CHECK_VERSION,...op.levelCheck}} : {}),profileVersion:op.profileVersion,learnerContext:op.input.learnerProfile || {readingStartingPoint:op.input.readingStartingPoint,readingSelfReport:op.input.readingSelfReport,languageExpectations:op.input.languageExpectations}, providerId:op.config.providerId, model:op.config.model, ...(op.config.noteDensity ? {noteDensity:op.config.noteDensity} : {}), ...(op.config.explanationLanguage ? {explanationLanguage:op.config.explanationLanguage} : {}), ...(String(op.config.light?.model || '').trim() ? {lightModel:op.config.light.model} : {}), createdAt:op.createdAt, ...timingField(op)};
 }
 // Reading while notes are written: a version shown early carries notesPending until its final apply. A later call
 // for the same operation updates that version's notes (and readings) instead of creating another one.
@@ -46,7 +47,7 @@ function applyContentOperation(op, partial = null) {
     if (state.stories.some(s=>s.operationId === op.id)) return;
     // The learning goal is saved per version (chapter brief); the story keeps the one it was created with.
     const version={id:`version-${op.id}`,...result,...provenance,...mark,goal:op.input.goal || ''};
-    const {timing, ...storyProvenance}=provenance; // timing belongs to the version only
+    const {timing, levelCheck, ...storyProvenance}=provenance; // timing and the level check belong to the version only
     const story={id:`story-${op.id}`,language:op.language,difficulty:op.input.difficulty,readingStartingPoint:op.input.readingStartingPoint,learnerKnowledge:op.input.learnerKnowledge,languageExpectations:op.input.languageExpectations,readingSelfReport:op.input.readingSelfReport,profileVersion:op.profileVersion,...result,...storyProvenance,topic:op.input.topic,goal:op.input.goal || '',practice:op.input.practice,activeVersionId:version.id,chapters:[{id:`chapter-${op.id}`,activeVersionId:version.id,versions:[version],prompt:'',help:[]}]};
     // The initial save time ranks the story, also after a resumed or recovered request; createdAt stays the operation start.
     markStoryActivity(story,new Date(),'created'); // a failed save discards this object, so there is nothing to undo

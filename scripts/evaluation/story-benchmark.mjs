@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {PROMPT_VERSION, PLAN_INSTRUCTIONS, READING_INSTRUCTIONS, LITERARY_LEVELS, POLISH_LEVELS, planInstructions, polishInstructions, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
+import {PROMPT_VERSION, READING_INSTRUCTIONS, CALIBRATE_LEVELS, planInstructions, polishInstructions, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
 import {textFeatures} from '../../js/analysis/text-features.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
 
@@ -29,8 +29,9 @@ export function benchmarkCases() {
     return Object.entries(TOPICS).map(([suffix, topic]) => ({
       id: `${language}-${level}${suffix}`, language, level,
       instructions: storyInstructions(LANGUAGES[language], level, guide.guide),
-      ...(LITERARY_LEVELS.has(level) ? {plan: planInstructions('', 'en', level)} : {}),
-      ...(POLISH_LEVELS.has(level) ? {polish: polishInstructions(LANGUAGES[language], '', level)} : {}),
+      plan: planInstructions('', 'en', level),
+      // Recorded to tell whether a run is current; the request itself depends on the draft's level check (live-stories.mjs).
+      polish: [null, {reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check'}, {reads: 'easier'}].map(findings => polishInstructions(LANGUAGES[language], '', level, findings)),
       input: {language: LANGUAGES[language], languageCode: language, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope: 'scene', scopeDescription: scopeGuide('scene', language, level), profileVersion: profiles.version, topic, practice: ''}
     }));
   }));
@@ -38,7 +39,7 @@ export function benchmarkCases() {
 
 // Everything that shapes a benchmark story. The hash names a run; matchesCurrent tells whether it is current.
 export function currentPrompts() {
-  const prompts = {plan: PLAN_INSTRUCTIONS, cases: benchmarkCases()};
+  const prompts = {plan: planInstructions(), cases: benchmarkCases()};
   return {promptVersion: PROMPT_VERSION, storyPromptHash: crypto.createHash('sha256').update(JSON.stringify(prompts)).digest('hex').slice(0, 16), ...prompts};
 }
 

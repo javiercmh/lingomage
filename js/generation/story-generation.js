@@ -6,6 +6,14 @@ function canonicalScript(text, language) {
   return Array.from(text).every(char => !/\p{L}/u.test(char) || allowed.test(char));
 }
 
+// The plan's story facts (PED-004). They only help the writer, so a missing or misshapen part is dropped, never an error.
+function decodeStory(value) {
+  const note = item => (typeof item === 'string' ? item : item && typeof item === 'object' ? Object.values(item).filter(part => typeof part === 'string').join(': ') : '').trim().slice(0, 400);
+  const notes = (items, maximum) => (Array.isArray(items) ? items : []).map(note).filter(Boolean).slice(0, maximum);
+  const story = { names: notes(value?.names, 20), characters: notes(value?.characters, 8), goal: note(value?.goal), problem: note(value?.problem), events: notes(value?.events, 12), openThread: note(value?.openThread) };
+  return story.events.length ? story : null;
+}
+
 export function decodePlan(text, language) {
   const base = baseLanguage(language);
   let plan;
@@ -22,5 +30,6 @@ export function decodePlan(text, language) {
     if (base === 'ja' && reading && reading.length <= 600 && /\p{Script=Han}/u.test(item.word) && /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(reading)) entry.reading = reading;
     return entry;
   });
-  return { vocabulary, grammar: plan.grammar.map(item => ({ focus: item.focus, explanation: item.explanation })), guidance: plan.guidance };
+  const story = decodeStory(plan.story);
+  return { vocabulary, grammar: plan.grammar.map(item => ({ focus: item.focus, explanation: item.explanation })), guidance: plan.guidance, ...(story ? { story } : {}) };
 }

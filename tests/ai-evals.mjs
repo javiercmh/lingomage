@@ -82,7 +82,7 @@ function createFake(behavior = {}) {
   return bridge;
 }
 
-const baseOptions = (output, ids, extra = {}) => ({cases: ids.join(','), generatorModel: 'gen-model-x', generatorEffort: 'low', judgeModel: 'judge-model-y', judgeEffort: 'high', maxRequests: '26', maxJudgeInputUnits: '100000', output, endpoint: 'http://localhost:8889', live: true, ...extra});
+const baseOptions = (output, ids, extra = {}) => ({cases: ids.join(','), generatorModel: 'gen-model-x', generatorEffort: 'low', judgeModel: 'judge-model-y', judgeEffort: 'high', maxRequests: '32', maxJudgeInputUnits: '100000', output, endpoint: 'http://localhost:8889', live: true, ...extra});
 const quick = ['de-a1-parcel-create', 'ja-n5-station-create'];
 const run = (options, bridge, extra = {}) => runLive(options, {bridge, sleep: async () => {}, ...extra});
 const readJson = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
@@ -97,22 +97,22 @@ const readJson = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name),
   out.length = 0;
   const output = freshDir();
   const all = requiredCaseIds().join(',');
-  const args = ['--cases', all, '--generator-model', 'gen-model-x', '--generator-effort', 'low', '--judge-model', 'judge-model-y', '--judge-effort', 'high', '--max-requests', '26', '--max-judge-input-units', '100000', '--output', output];
+  const args = ['--cases', all, '--generator-model', 'gen-model-x', '--generator-effort', 'low', '--judge-model', 'judge-model-y', '--judge-effort', 'high', '--max-requests', '32', '--max-judge-input-units', '100000', '--output', output];
   assert.equal(await main(args, io), 0);
   const text = out.join('\n');
-  assert.match(text, /20 generation \+ 6 judge = 26/);
+  assert.match(text, /26 generation \+ 6 judge = 32/);
   assert.match(text, /Add --live to run it; nothing has been run/);
   assert.equal(fs.existsSync(output), false, 'the plan must not create the output directory');
   out.length = 0;
   assert.equal(await main(['--cases', quick.join(','), ...args.slice(2)], io), 0);
-  assert.match(out.join('\n'), /3 generation \+ 1 judge = 4/);
+  assert.match(out.join('\n'), /5 generation \+ 1 judge = 6/);
   assert.match(out.join('\n'), /4 generation \+ 1 judge = 5/);
-  assert.match(out.join('\n'), /Upper bound without recovery: 7 generation \+ 2 judge = 9/);
+  assert.match(out.join('\n'), /Upper bound without recovery: 9 generation \+ 2 judge = 11/);
   assert.equal(await main(['--cases', 'de-a1-parcel-create'], io), 2, 'missing settings are a usage error');
   assert.equal(await main(['--live'], io), 2, '--live alone is refused before any contact');
   assert.equal(await main([...args.slice(0, 2), '--bogus'], io), 2);
   assert.equal(await main([...args.slice(0, -2), '--output', '../escape'], io), 2);
-  assert.equal(await main(args.map(arg => arg === '26' ? '1000' : arg), io), 2, 'budget above the cap is refused');
+  assert.equal(await main(args.map(arg => arg === '32' ? '1000' : arg), io), 2, 'budget above the cap is refused');
   assert.equal(fetchCalls, 0, 'no network call from help or plan');
   pass('default CLI is an offline help/plan with no fetch and no files');
 }
@@ -121,7 +121,7 @@ const readJson = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name),
 {
   assert.deepEqual(cases.map(item => item.id), requiredCaseIds());
   assert.deepEqual(cases.map(item => [item.language, item.difficulty, item.kind]), [['de', 'A1', 'create'], ['ja', 'N5', 'create'], ['ru', 'B1', 'create'], ['es-CL', 'B1', 'create'], ['de', 'B1', 'continue'], ['ja', 'N3', 'rewrite']]);
-  assert.equal(cases.reduce((sum, item) => sum + requestBound(item).generation, 0), 20);
+  assert.equal(cases.reduce((sum, item) => sum + requestBound(item).generation, 0), 26);
   assert.equal(cases.reduce((sum, item) => sum + requestBound(item).judge, 0), 6);
   const inputs = Object.fromEntries(cases.map(item => [item.id, buildGenerationInput(item, provenance.profiles)]));
   assert.match(inputs['es-cl-b1-ticket-create'].languageExpectations, /Chilean/);
@@ -129,6 +129,7 @@ const readJson = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name),
   assert.equal(inputs['de-b1-parcel-continue'].recentProse, cases[4].source.story);
   assert.deepEqual(inputs['ja-n3-umbrella-rewrite'].currentChapter, {title: cases[5].source.title, story: cases[5].source.story});
   assert.ok(inputs['ja-n3-umbrella-rewrite'].prompt.includes('misunderstanding'));
+  assert.match(inputs['de-a1-parcel-create'].scopeDescription, /50–90 words/);
   assert.equal(inputs['de-a1-parcel-create'].levelDescription, provenance.profiles.standardizedLevels.de.levels[0].guide);
   // Prompts come from the shipped functions, not from copies.
   for (const item of cases) assert.equal(buildInstructions(item, inputs[item.id], provenance.writer), item.kind === 'create' ? provenance.writer.storyInstructions(inputs[item.id].language, inputs[item.id].difficulty, inputs[item.id].levelDescription) : provenance.writer.chapterInstructions(inputs[item.id].language, inputs[item.id].difficulty, inputs[item.id].levelDescription, item.kind));
@@ -234,17 +235,17 @@ const readJson = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name),
     assert.ok(saved.response?.raw, 'raw output is durable before acknowledgement');
     if (saved.stage !== 'judge') {
       const op = readJson(output, `cases/${saved.caseId}.json`).records[0];
-      const kept = {'language-plan': op?.plan, create: op?.prose, notes: op?.prose?.glossary, readings: op?.result}[saved.stage];
+      const kept = {'language-plan': op?.plan, create: op?.prose, polish: op?.prose, notes: op?.prose?.glossary, readings: op?.result}[saved.stage];
       assert.ok(kept, `validated ${saved.stage} output is in the checkpoint before acknowledgement`);
     }
   };
   const lines = [];
-  const report = await run(baseOptions(output, quick, {maxRequests: '9'}), fake, {stdout: line => lines.push(line)});
+  const report = await run(baseOptions(output, quick, {maxRequests: '11'}), fake, {stdout: line => lines.push(line)});
   assert.equal(report.status, 'no issues flagged');
-  assert.equal(fake.calls.start, 9);
-  assert.equal(fake.calls.generator, 7);
+  assert.equal(fake.calls.start, 11);
+  assert.equal(fake.calls.generator, 9);
   assert.equal(fake.calls.judge, 2);
-  assert.equal(fake.calls.ack, 9);
+  assert.equal(fake.calls.ack, 11);
   assert.equal(report.budget.remaining, 0);
   assert.match(lines.join('\n'), /not a pass/);
   assert.match(report.settings.sameFamilyBias, /same-family/);
@@ -253,7 +254,7 @@ const readJson = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name),
   assert.ok(fake.starts.filter(entry => entry.judging).every(entry => !entry.data.input.includes('gen-model-x')), 'judge never sees generator identity');
   for (const entry of fake.starts) assert.ok(entry.data.providerId === 'chatgpt' && ['gen-model-x', 'judge-model-y'].includes(entry.data.model));
   const attemptFiles = fs.readdirSync(path.join(output, 'attempts'));
-  assert.equal(attemptFiles.length, 9);
+  assert.equal(attemptFiles.length, 11);
   const first = readJson(output, 'attempts/' + attemptFiles.sort()[0]);
   assert.ok(first.request.instructions && first.request.input && first.requestHash && first.response.raw);
   const caseFile = readJson(output, 'cases/de-a1-parcel-create.json');
@@ -262,10 +263,10 @@ const readJson = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name),
   assert.ok(readJson(output, 'run.json').compat.hashes.code);
   assert.ok(!fs.existsSync(path.join(output, 'run.lock')), 'the lock is released');
   // A finished run resumed with identical settings reuses everything: zero inference.
-  const again = await run(baseOptions(output, quick, {resume: true, maxRequests: '9'}), fake);
-  assert.equal(fake.calls.start, 9);
+  const again = await run(baseOptions(output, quick, {resume: true, maxRequests: '11'}), fake);
+  assert.equal(fake.calls.start, 11);
   assert.equal(again.status, 'no issues flagged');
-  pass('scripted run: budget 9 for Japanese+German quick check, durable ordering, hidden generator, zero-inference reuse');
+  pass('scripted run: budget 11 for Japanese+German quick check, durable ordering, hidden generator, zero-inference reuse');
 }
 
 // flagged case plus a failed stage: the run stays incomplete, stage and judge errors stay separate
@@ -319,21 +320,21 @@ pass('invalid judge replies are incomplete, preserved, never silently retried; e
 {
   const output = freshDir();
   const fake = createFake();
-  const first = await run(baseOptions(output, quick, {maxRequests: '5'}), fake);
+  const first = await run(baseOptions(output, quick, {maxRequests: '6'}), fake);
   assert.equal(first.status, 'incomplete');
-  assert.equal(fake.calls.start, 5, 'never exceeds the budget');
+  assert.equal(fake.calls.start, 6, 'never exceeds the budget');
   assert.equal(first.budget.remaining, 0);
   assert.match(first.cases[1].reason, /budget/);
   assert.equal(first.cases[1].stage.state, 'incomplete');
   assert.equal(first.cases[1].stage.failure, undefined, 'a budget stop is not a stage failure');
-  const sameBudget = await run(baseOptions(output, quick, {maxRequests: '5', resume: true}), fake);
-  assert.equal(fake.calls.start, 5, 'resume shares the durable budget');
+  const sameBudget = await run(baseOptions(output, quick, {maxRequests: '6', resume: true}), fake);
+  assert.equal(fake.calls.start, 6, 'resume shares the durable budget');
   assert.equal(sameBudget.status, 'incomplete');
   await assert.rejects(run(baseOptions(output, quick, {maxRequests: '4', resume: true}), fake), /cannot be reduced/);
   const generatorBefore = fake.starts.filter(entry => !entry.judging && JSON.parse(entry.data.input).languageCode === 'de').length;
-  const done = await run(baseOptions(output, quick, {maxRequests: '9', resume: true}), fake);
+  const done = await run(baseOptions(output, quick, {maxRequests: '11', resume: true}), fake);
   assert.equal(done.status, 'no issues flagged');
-  assert.equal(fake.calls.start, 9);
+  assert.equal(fake.calls.start, 11);
   assert.equal(fake.starts.filter(entry => !entry.judging && JSON.parse(entry.data.input).languageCode === 'de').length, generatorBefore, 'completed stages are never regenerated');
   assert.equal(done.budget.history.length, 2, 'the budget increase is recorded');
   pass('durable shared budget across stop and explicit resume; completed stages reused');
@@ -365,7 +366,7 @@ pass('invalid judge replies are incomplete, preserved, never silently retried; e
   const shared = createFake();
   const outcomes = await Promise.allSettled([run(baseOptions(output, ['de-a1-parcel-create']), shared), run(baseOptions(output, ['de-a1-parcel-create']), shared)]);
   assert.deepEqual(outcomes.map(outcome => outcome.status).sort(), ['fulfilled', 'rejected']);
-  assert.equal(shared.calls.start, 4, 'the concurrent run adds no inference');
+  assert.equal(shared.calls.start, 5, 'the concurrent run adds no inference');
   pass('stale and concurrent output directories are refused');
 }
 {
@@ -385,13 +386,13 @@ pass('invalid judge replies are incomplete, preserved, never silently retried; e
   const fake = createFake({generate: input => input.kind === 'notes' && broken ? 'not json' : undefined});
   const first = await run(baseOptions(output, ['de-a1-parcel-create'], {maxRequests: '8'}), fake);
   assert.equal(first.cases[0].stage.state, 'failed');
-  assert.equal(fake.calls.start, 3);
+  assert.equal(fake.calls.start, 4);
   await run(baseOptions(output, ['de-a1-parcel-create'], {maxRequests: '8', resume: true}), fake);
-  assert.equal(fake.calls.start, 3, 'resume without --retry never replaces a failed stage');
+  assert.equal(fake.calls.start, 4, 'resume without --retry never replaces a failed stage');
   broken = false;
   const retried = await run(baseOptions(output, ['de-a1-parcel-create'], {maxRequests: '8', resume: true, retry: true}), fake);
   assert.equal(retried.status, 'no issues flagged');
-  assert.equal(fake.calls.start, 5, 'one notes retry plus one judge; plan and prose are reused');
+  assert.equal(fake.calls.start, 6, 'one notes retry plus one judge; plan and prose are reused');
   assert.equal(retried.cases[0].stage.failureHistory.length, 1, 'the earlier failure is retained');
   assert.equal(fake.starts.filter(entry => !entry.judging && JSON.parse(entry.data.input).kind === 'language-plan').length, 1);
   pass('failed stage retained; explicit --retry is budgeted and reuses completed stages');
@@ -474,10 +475,10 @@ pass('invalid judge replies are incomplete, preserved, never silently retried; e
   }};
   const report = await run(baseOptions(output, ['de-a1-parcel-create']), fake, {fs: failing});
   assert.ok(report.halted);
-  assert.equal(fake.calls.start, 3);
+  assert.equal(fake.calls.start, 4);
   assert.ok(readJson(output, 'cases/de-a1-parcel-create.json').result, 'the result was saved before the failure');
   const resumed = await run(baseOptions(output, ['de-a1-parcel-create'], {resume: true, retry: true}), fake, {fs: failing});
-  assert.equal(fake.calls.generator, 3, 'completed generation is not repeated');
+  assert.equal(fake.calls.generator, 4, 'completed generation is not repeated');
   assert.equal(resumed.status, 'no issues flagged');
   pass('final application is idempotent; no extra inference after a write failure');
 }

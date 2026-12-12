@@ -4,6 +4,7 @@ Shared rules: [languages README](README.md). (The storage key remains `es-CL` fo
 
 ## Current requirements
 
+- A1 repeats nouns when possession is unclear. A2 allows past narration while limiting pronoun chains. See [beginner editing](../pedagogy/PED-004-level-guided-generation.md).
 - **C1 and C2** ([PED-004](../pedagogy/PED-004-level-guided-generation.md)): the same vocabulary range; C2 adds a distinct narrator and unstated meaning, and contrasts register through forms of address (Sampedro Mella 2022, `sampedroMella2022Alternancia`, on switching between *tú* and *usted*), diminutives, mood and tense, and spoken against formal phrasing (product choices). Sources and limits: [register by language](../research/level-descriptors.md#register-by-language).
 - Regional variety is chosen via the shared [locale selector](README.md#locale-selector), defaulting to `es-CL` (Chile), with Argentina (`es-AR`), Chile (`es-CL`), Colombia (`es-CO`), Latin America (`es-419`), Mexico (`es-MX`) and Spain (`es-ES`) available. `localeGuide(locale)` asks for regional words, spelling, forms of address and grammar without heavy slang, fillers or phonetic spelling, and without setting the story there unless requested. Free-text language preferences and story briefs keep priority.
 - Correct accents, punctuation, agreement and conjugation.

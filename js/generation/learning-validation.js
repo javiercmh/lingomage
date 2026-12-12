@@ -1,7 +1,8 @@
+import { SIMPLIFY_LEVELS } from './prompts.js';
 import { glossaryRanges, resolveGlossaryForms, stripRussianStress, withRussianStress } from '../reader/reader-text.js';
 const baseLanguage = code => String(code || '').trim().split('-')[0].toLowerCase();
 
-export const SAFEGUARD_VERSION = '2026-12-11.1';
+export const SAFEGUARD_VERSION = '2026-12-12.1';
 // A generous transport/storage bound, independent of note count and reading level.
 export const MAX_CONTENT_UNITS = 1000000;
 export function validateContentSize(value) {
@@ -67,9 +68,11 @@ export function validateProse(value, language, { asWritten = false } = {}) {
   return {title:value.title, story:value.story};
 }
 // The polish pass (PED-004) rewords finished prose; a reply far from its length lost or added story.
-export function validatePolish(value, prose, language) {
+export function validatePolish(value, prose, language, difficulty = '') {
   const polished = validateProse(value, language), ratio = polished.story.length / prose.story.length;
-  if (ratio < 0.7 || ratio > 1.5) invalid('The revised chapter must keep about the same length.');
+  // Beginner editors can cut incidental detail while retaining the main event.
+  const minimum = SIMPLIFY_LEVELS.has(difficulty) ? 0.4 : 0.7;
+  if (ratio < minimum || ratio > 1.5) invalid('The revised chapter must keep about the same length.');
   return polished;
 }
 // Zero-based positions, in the unmarked text, of vowels followed by a combining acute.

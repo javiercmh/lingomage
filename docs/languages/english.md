@@ -4,6 +4,7 @@ Shared rules: [languages README](README.md).
 
 ## Current requirements
 
+- A1 favors direct questions and simple present forms. A2 adds simple past narration. See [beginner editing](../pedagogy/PED-004-level-guided-generation.md).
 - **C1 and C2** ([PED-004](../pedagogy/PED-004-level-guided-generation.md)): the same vocabulary range; C2 adds a distinct narrator and unstated meaning, and contrasts register through understatement, hedging, politeness that cools or warms, and plain against formal words (Ellis et al. 2020, `ellisEtAl2020Irony`, provisional, on irony). Sources and limits: [register by language](../research/level-descriptors.md#register-by-language).
 - Regional variety is chosen via the shared [locale selector](README.md#locale-selector), defaulting to `en-US` (United States), with Australia (`en-AU`), Canada (`en-CA`), India (`en-IN`), Ireland (`en-IE`), United Kingdom (`en-GB`) and United States (`en-US`) available. `localeGuide(locale)` asks for regional words, spelling, forms of address and grammar without heavy slang, fillers or phonetic spelling, and without setting the story there unless requested. Free-text language preferences and story briefs keep priority.
 - Natural word order, articles, tense/aspect, phrasal verbs and spelling consistent with the chosen locale (product assumption).

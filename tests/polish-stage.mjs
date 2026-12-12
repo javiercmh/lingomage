@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
 import {NARRATIVE_VOICES, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, polishInstructions, storyInstructions} from '../js/generation/prompts.js';
+import {decodePlan} from '../js/generation/story-generation.js';
 import {validatePolish} from '../js/generation/learning-validation.js';
 import {progressSteps} from '../js/generation/generation-progress.js';
 import {summarizeTimings} from '../js/generation/generation-timing.js';
@@ -11,12 +12,12 @@ import {validCheckpoints} from '../js/core/workspace-storage.js';
 const draft = {title: 'Der Zug', story: 'Anna wartet am Bahnhof. Der Zug kommt nicht.'};
 const polished = {title: 'Der Zug', story: 'Anna tritt am Bahnhof auf der Stelle. Vom Zug keine Spur.'};
 const plan = {vocabulary: [], grammar: [], guidance: ''};
-async function run({difficulty = 'C1', kind = 'create', reply = polished, retryBroken = false} = {}) {
+async function run({difficulty = 'C1', kind = 'create', reply = polished, retryBroken = false, levelCheck} = {}) {
   const inputs = []; let durable = [], time = 0, result = null;
   const replies = {'language-plan': plan, [kind]: draft, polish: reply, notes: {glossary: [{word: 'Zug', meaning: 'train', at: [1, 'Zug']}]}};
   const records = [];
   const pipeline = createPipeline({
-    records, now: () => time += 1000, persist(value) { durable = structuredClone(value); },
+    records, levelCheck, now: () => time += 1000, persist(value) { durable = structuredClone(value); },
     ai: {
       async start({input, instructions, title}) { inputs.push({...JSON.parse(input), instructions, notification: title}); return inputs.at(-1).kind; },
       async wait(id) { if (id === 'notes') throw Object.assign(Error('stop here'), {code: 'permission'}); return JSON.stringify(replies[id]); },
@@ -24,7 +25,7 @@ async function run({difficulty = 'C1', kind = 'create', reply = polished, retryB
     },
     apply(op) { result = op.result; }
   });
-  const op = pipeline.create({planned: kind !== 'examples', kind, language: 'de', ...(kind === 'create' ? {} : {target: {}}), input: {language: 'German', languageCode: 'de', difficulty, languageExpectations: 'Austrian German', topic: 'A train'}, config: {providerId: 'p', model: 'main', light: {model: 'light', reasoning: ''}, retryBroken}, instructions: 'Story'});
+  const op = pipeline.create({planned: kind !== 'examples', kind, language: 'de', ...(kind === 'create' ? {} : {target: {}}), input: {language: 'German', languageCode: 'de', difficulty, levelDescription:'Level guide', scopeDescription:'Scene guide', languageExpectations: 'Austrian German', topic: 'A train'}, config: {providerId: 'p', model: 'main', light: {model: 'light', reasoning: ''}, retryBroken}, instructions: 'Story'});
   let error; try { await pipeline.run(op); } catch (e) { error = e; }
   return {op, inputs, error, durable, result, kinds: inputs.map(item => item.kind)};
 }
@@ -43,7 +44,52 @@ for (const kind of ['create', 'continue', 'rewrite']) for (const difficulty of [
   assert.ok(inputs[3].chapter.story.includes('Spur'), 'notes explain the polished text');
   assert.equal(op.prose.story, polished.story); assert.equal(durable[0].prose.story, polished.story);
 }
-for (const difficulty of ['A1', 'B2', 'N2', '']) assert.deepEqual((await run({difficulty})).kinds, ['language-plan', 'create', 'notes']);
+for (const kind of ['create', 'continue', 'rewrite']) for (const difficulty of ['A1','A2','N5','N4']) {
+  const reply = {title:'Der Zug', story:'Anna wartet auf den Zug.'};
+  const {inputs, kinds, durable} = await run({difficulty, kind, reply});
+  assert.deepEqual(kinds, ['language-plan', kind, 'polish', 'notes']);
+  assert.equal(inputs[2].levelDescription, 'Level guide');
+  assert.equal(inputs[2].scopeDescription, 'Scene guide');
+  assert.match(inputs[2].instructions, /shorten or rearrange/);
+  assert.match(inputs[2].instructions, /Do not invent actions/);
+  if (['A1','N5'].includes(difficulty)) {
+    assert.match(inputs[2].instructions, /actively try a simpler version/);
+    assert.match(inputs[0].instructions, /one or two essential topic words/);
+  }
+  assert.equal(inputs[2].findings, undefined, 'without a level check the editor gets no findings');
+  assert.doesNotMatch(inputs[2].instructions, /findings/);
+  assert.doesNotMatch(inputs[2].instructions, /richer|denser construction/);
+  assert.equal(durable[0].prose.story, reply.story);
+  assert.ok(inputs[3].chapter.story.includes('auf'));
+}
+assert.equal((await run({difficulty:'A1', reply:{title:'Zug',story:'Kurz.'}})).durable[0].prose.story, draft.story);
+for (const difficulty of ['B1', 'B2', 'N3', 'N2', '']) assert.deepEqual((await run({difficulty})).kinds, ['language-plan', 'create', 'notes']);
+{ // The level check (PED-004): its findings reach the editor, and both measurements are kept.
+  const summary = reads => ({reads, outside: [], measures: {words: 9}});
+  const found = reads => ({summary: summary(reads), findings: {reads, wordsAboveLevel: [{word: 'Bahnhof', times: 1}], hardestSentences: [{text: 'Anna wartet am Bahnhof.', words: 4}]}});
+  const check = reads => (op, prose) => prose.story === draft.story ? found(reads) : found('inside');
+  for (const difficulty of ['B1', 'B2', 'N3', 'N2']) {
+    assert.deepEqual((await run({difficulty, levelCheck: check('inside')})).kinds, ['language-plan', 'create', 'notes'], 'a draft inside its range is left alone');
+    const harder = await run({difficulty, levelCheck: check('harder')});
+    assert.deepEqual(harder.kinds, ['language-plan', 'create', 'polish', 'notes']);
+    assert.equal(harder.inputs[2].findings.wordsAboveLevel[0].word, 'Bahnhof');
+    assert.match(harder.inputs[2].instructions, /reads harder than texts/);
+    assert.equal(harder.op.levelCheck.draft.reads, 'harder'); assert.equal(harder.op.levelCheck.final.reads, 'inside');
+    assert.ok(validCheckpoints(harder.durable));
+    const easier = await run({difficulty, levelCheck: check('easier')});
+    assert.deepEqual(easier.inputs[2].findings, {reads: 'easier'});
+    assert.match(easier.inputs[2].instructions, /reads easier than texts/);
+  }
+  const a1 = await run({difficulty: 'A1', levelCheck: check('inside')});
+  assert.equal(a1.inputs[2].findings.hardestSentences.length, 1, 'A1 is always edited with its findings');
+  assert.match(a1.inputs[2].instructions, /findings comes from an automatic check/);
+  assert.equal((await run({difficulty: 'C1', levelCheck: check('harder')})).inputs[2].findings, undefined);
+  assert.deepEqual((await run({difficulty: 'C1', levelCheck: check('easier')})).inputs[2].findings, {reads: 'easier'});
+  for (const reads of ['harder', 'easier']) {
+    const c2 = await run({difficulty: 'C2', levelCheck: check(reads)});
+    assert.equal(c2.inputs[2].findings, undefined); assert.equal(c2.inputs[2].instructions, polishInstructions('German', 'de-DE', 'C2'), 'measures never steer C2');
+  }
+}
 assert.deepEqual((await run({kind: 'examples'})).kinds, ['examples'], 'examples are never polished');
 
 { // A reply that lost the story stops at the polish stage; the finished draft stays saved and Resume asks only for the polish.
@@ -74,7 +120,7 @@ for (const level of ['C1', 'C2', 'N1']) {
   assert.match(prompt, /without simplifying the surrounding narration/);
   assert.doesNotMatch(prompt, /give a nearby clue in simpler language/);
 }
-for (const level of ['A1', 'B2', 'N2']) {
+for (const level of ['B2', 'N2']) {
   const prompt = storyInstructions('English', level, 'Guide.', 'en-US');
   assert.match(prompt, /give a nearby clue in simpler language/);
 }
@@ -88,8 +134,8 @@ for (const level of ['A1', 'B2', 'N2']) {
   assert.doesNotMatch(c2.polish, /less common verb|no archaic/);
   assert.match(c2.notes, /never reveal what the story leaves unstated/);
   for (const level of ['B2', 'C1', 'N1', '']) {
-    assert.equal(planInstructions('en-US', 'en', level), planInstructions('en-US'));
-    assert.equal(polishInstructions('English', 'en-US', level), polishInstructions('English', 'en-US'));
+    assert.equal(planInstructions('en-US', 'en', level).split(' story holds ')[0], planInstructions('en-US').split(' story holds ')[0], 'only the story limits differ');
+    if (level !== 'B2') assert.equal(polishInstructions('English', 'en-US', level), polishInstructions('English', 'en-US'));
     assert.equal(notesInstructions('standard', 'en-US', 'en', level), notesInstructions('standard', 'en-US'));
     assert.match(storyInstructions('English', level, 'Guide.', 'en-US'), /Prefer clear references.*at most one mistake or misunderstanding/);
   }
@@ -102,4 +148,13 @@ for (const locale of ['es-CL', 'de-AT', 'es-419', 'ru']) {
   assert.ok(guide.startsWith(`Write for the locale ${locale}.`));
   for (const text of ['usual in that locale', 'not overly informal', 'unless the learner’s preferences or the story brief ask for it', 'do not set the story there']) assert.ok(guide.includes(text));
 }
-console.log('PASS polish stage: advanced levels only, saved draft, one visible writing step, length check and locale prompt');
+{ // The story plan is English facts for every language and explanation language, and reaches the writer only.
+  for (const explanation of ['en', 'de', 'ja']) assert.match(planInstructions('ja-JP', explanation, 'N5'), /story holds the facts of this part for the writer, always in English/);
+  assert.match(storyInstructions('Japanese', 'N5', 'Guide.'), /never translate the notes/);
+  const reply = {...plan, story: {names: ['Anna', 3], characters: [{name: 'Anna', role: 'traveller'}], goal: 'catch the train', problem: 'no train', events: ['waits', 'asks'], openThread: 'where is it'}};
+  const decoded = decodePlan(JSON.stringify(reply), 'de');
+  assert.deepEqual(decoded.story, {names: ['Anna'], characters: ['Anna: traveller'], goal: 'catch the train', problem: 'no train', events: ['waits', 'asks'], openThread: 'where is it'});
+  for (const story of [undefined, null, 'text', {events: 'one'}, []]) assert.equal(decodePlan(JSON.stringify({...plan, story}), 'de').story, undefined, 'a missing or misshapen story plan never fails the plan');
+}
+for (const language of ['German', 'English', 'Spanish', 'Russian', 'Japanese']) assert.equal(polishInstructions(language, '', 'A1').replaceAll(language, 'X').replace('Use kanji and kana without romaji or readings. ', ''), polishInstructions('Italian', '', 'A1').replaceAll('Italian', 'X'), 'no language-specific example phrases');
+console.log('PASS polish stage: every level, level-check findings, English story plan, saved draft, one visible writing step, length check and locale prompt');

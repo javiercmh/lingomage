@@ -1,0 +1,53 @@
+# Level indicators
+
+- **Question:** Which measures can tell LingoMage, on the device, that a story is too hard or too easy for its level, and which parts to change?
+- **Reviewed:** 2026-12-12. Scoped review via Consensus, not systematic.
+- **Access:** Consensus. Full text read for the first two sources, `weissMeurers2022SentenceReadability` and `zhangLu2025LinguisticComplexity`; abstracts and search records only for the rest.
+- **Informs:** [PED-004](../pedagogy/PED-004-level-guided-generation.md).
+
+## Sources
+
+| Stable key | Finding | Application and limit |
+| --- | --- | --- |
+| `jeongEtAl2026RightAtMyLevel` | Language models miss easy levels: the best prompted model kept only 45.1% of content words within A1 in English, and less in other languages. [DOI](https://doi.org/10.18653/v1/2026.acl-long.1086) | Asking for a level is not enough. Simplified encyclopedia text, not stories. |
+| `jinEtAl2026BeginnerFriendly` | The share of words above the learner's level followed perceived difficulty (ρ = .78) where a readability formula did not (−.17). [DOI](https://doi.org/10.18653/v1/2026.findings-eacl.47) | Main measure here. Six learners of Japanese, in conversation; a detailed prompt still left many words not understood. |
+| `lauferRavenhorst2010LexicalThreshold` | Comprehension with support needs about 95% known words, independent reading about 98%. [DOI](https://doi.org/10.64152/10125/66648) | A 75-word A1 story can hold two to four unknown words. Academic reading in English; a level list is not a learner's knowledge. |
+| `weissMeurers2022SentenceReadability` | The hardest sentences say more about a German text's difficulty than its average. [DOI](https://doi.org/10.18653/v1/2022.bea-1.19) | Name sentences to rework instead of asking for an easier text. |
+| `zhangLu2025LinguisticComplexity` | Over English texts with CEFR levels, vocabulary measures followed the level best, then sentence and clause measures; experts disagreed on over a third of texts. [DOI](https://doi.org/10.1017/s0272263125101125) | Words first, sentences second. No measure replaces reading the story. |
+| `hanckeEtAl2012GermanReadability` | Word-formation and inflection features help classify German texts. [Record](https://consensus.app/papers/details/w:a85e7f37-6b8c-4d24-83a5-c213a3c3c050/) | Not measured here yet. Texts for children and adults, not learners. |
+| `reynoldsIvie2023JapaneseReadability` | Vocabulary variety, kanji variety and sentence length carried most information. [DOI](https://doi.org/10.4995/eurocall2023.2023.16989) | 34 documents only. |
+| `wuEtAl2026NoOneFitsAll` | Working through English helps low-resource languages and little elsewhere. [DOI](https://doi.org/10.18653/v1/2026.findings-acl.1864) | No expected gain from English for these five languages; the English story plan is a practical choice. Benchmarks, not fiction. |
+| `drackertEtAl2025GermanInputTexts` | German exam texts by ChatGPT showed literal English wording and heavy noun style. [DOI](https://doi.org/10.1017/s0267190525000066) | The plan holds notes, never sentences to translate. |
+
+No study found tests whether giving such findings to a model improves its edit. That part is a hypothesis.
+
+## Word levels
+
+`js/analysis/word-levels.js` gives each word the easiest of three readings: its own entry in the graded list, the entry of its dictionary form, and a level from how frequent all its forms are together. Frequency is needed because textbook lists miss everyday words by chance (Spanish *boleto*). The graded lists and their licences are described in [word levels](../../data/word-levels/README.md) and [word forms](../../data/word-forms/README.md).
+
+The frequency limits (Zipf 5.3, 4.9, 4.4, 3.8 and 3.3 for the first five levels) are product assumptions. With them, the share of words above A1 rises clearly from A2 to B2 in German and English texts levelled by people and only slightly in Spanish. English A1 texts do not score below A2 ones, and English C2 texts do not score above C1 ones.
+
+Known weaknesses: one form can belong to two words, and the easier one wins; a new compound counts as unknown; an easy word in a rare meaning passes; fixed expressions are not recognized.
+
+## Ranges
+
+`data/level-ranges.json` holds the 10th to 90th percentile of each measure in texts that people gave a level, so the app's own stories never define what a level is. Built by `scripts/word-levels/ranges.mjs`, which downloads the texts; they are not stored here.
+
+| Language | Reading texts (`imperialEtAl2025UniversalCEFR`) |
+| --- | --- |
+| German | 509 from the European Language Grid |
+| English | European Language Grid and Cambridge exams, about 900 after removing duplicates |
+| Spanish | Kwiziq and HablaCultura, about 700; no C2 |
+| Russian, Japanese | None suitable, so the mean of the other three is used and marked `assumed` |
+
+Limits: most are articles, notices and exam texts, not fiction with dialogue, so their sentences are longer. Names count as hard words in the German texts but not in stories, which makes the German vocabulary limit generous. The open Russian set (`readme_ru`) rates social-media and news sentences for readers in general and was not used. Learner essays were left out.
+
+## Use in the app
+
+The share of words above the level, sentence length, the longest sentences and subordinate clauses can mark a text as too hard. A text is too easy only when both its vocabulary and its sentences fall below the range, because plain sentences alone are a style. Vocabulary variety is measured but decides nothing. Names do not count, and a planned topic word counts once. C2 is measured but never steered.
+
+## Open questions
+
+- Do learners find edited stories easier, and do they still enjoy them?
+- Is an English story plan as good as a plan in the story's language?
+- Which levelled Russian and Japanese reading texts could replace the assumed ranges?

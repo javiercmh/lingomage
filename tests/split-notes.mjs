@@ -86,7 +86,7 @@ function harness({ notesParts: parts = 3, parallelLimit, startRefusals = {}, wai
   };
   let applied = null;
   const pipeline = createPipeline({ records, persist: () => {}, ai, parallel: true, apply: async op => { applied = op.result; } });
-  const op = records[0] || pipeline.create({ kind: 'create', language: 'de', planned: true, input: { difficulty: 'A2' }, instructions: 'Write.', config: { providerId: 'p', model: 'main', notesParts: parts, ...(parallelLimit ? { parallelLimit } : {}) } });
+  const op = records[0] || pipeline.create({ kind: 'create', language: 'de', planned: true, input: { difficulty: 'B1' }, instructions: 'Write.', config: { providerId: 'p', model: 'main', notesParts: parts, ...(parallelLimit ? { parallelLimit } : {}) } });
   return { pipeline, op, started, events, get peak() { return peak; }, get applied() { return applied; } };
 }
 

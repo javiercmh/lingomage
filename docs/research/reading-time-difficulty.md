@@ -99,7 +99,7 @@ Checked on 2026-12-06 for German, Spanish, Russian and Japanese, from each proje
 
 LingoMage is non-commercial (decision of 2026-12-06), so non-commercial licences are acceptable. `wordfreq` is the choice while it is good enough, because one source covers all four languages.
 
-`wordfreq`'s small lists hold every word above Zipf 3 (once per million words). The data is in buckets of 0.01 Zipf; bucket i (counted from 0) is −i centibels, so the Zipf value is 9 − i / 100 (`wordfreq`'s `cB_to_zipf`). `scripts/word-frequency/build.py` writes each list to `data/word-frequency/<language>.txt`, one bucket per line. These files are committed but not packaged: they ship only once an in-app feature uses them.
+`wordfreq`'s small lists hold every word above Zipf 3 (once per million words). The data is in buckets of 0.01 Zipf; bucket i (counted from 0) is −i centibels, so the Zipf value is 9 − i / 100 (`wordfreq`'s `cB_to_zipf`). `scripts/word-frequency/build.py` writes each list to `data/word-frequency/<language>.txt`, one bucket per line. They are packaged with the app since the [level check](level-indicators.md) uses them (2026-12-12).
 
 | Language | Words | gzip | JSON |
 |---|---|---|---|
@@ -130,7 +130,7 @@ Checked on 2026-12-06 with 93 generated stories (German, Spanish, Russian A1/B1/
 | `rareShare` | 102 of 139 | 66 of 91 |
 | `meanZipf` | 97 of 139 | 64 of 91 |
 
-`windowZipf` is the mean Zipf of the different words in each 80-word stretch, averaged over all stretches; lower is harder. `meanZipf` and `rareShare` count every repetition, so an easy story that repeats a few topic words or names looks rare. (One story of 77 words was scored as a single stretch here; the code leaves it empty.)
+`windowZipf` is the mean Zipf of the different words in each 80-word stretch, averaged over all stretches; lower is harder. `meanZipf` and `rareShare` count every repetition, so an easy story that repeats a few topic words or names looks rare. A story of 40 to 79 words is scored as one stretch, and a shorter one gets no score.
 
 ### The two scores
 
