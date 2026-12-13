@@ -51,7 +51,7 @@ for (const kind of ['create', 'continue', 'rewrite']) for (const difficulty of [
   assert.equal(inputs[2].levelDescription, 'Level guide');
   assert.equal(inputs[2].scopeDescription, 'Scene guide');
   assert.match(inputs[2].instructions, /shorten or rearrange/);
-  assert.match(inputs[2].instructions, /Do not invent actions/);
+  assert.match(inputs[2].instructions, /Add no line of speech, action, object, feeling or explanation/);
   if (['A1','N5'].includes(difficulty)) {
     assert.match(inputs[2].instructions, /actively try a simpler version/);
     assert.match(inputs[0].instructions, /one or two essential topic words/);
