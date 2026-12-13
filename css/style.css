@@ -1004,6 +1004,11 @@ select.field.target-explanation { padding-right: 40px; }
   #story-question-open:not([hidden]), #story-question-open:not([hidden]) + #continue-story { flex: 1 1 0; min-width: 0; padding-inline: 8px; }
 }
 .story-question { margin: 14px 0 8px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.story-question:focus { outline: none; }
+.story-question-progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.story-question-progress[hidden] { display: none; }
+.story-question-error { margin: 12px 0 0; overflow-wrap: anywhere; }
+.story-question .story-question-more { min-height: 44px; margin-top: 14px; }
 .story-question h3 { margin: 0 0 4px; font-size: 16px; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
 .story-question h3:focus { outline: none; }
 .story-question-words { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }

@@ -474,7 +474,11 @@ const {
   setReaderGeneration, setScopeDisabled, settleBackgroundContext, showOperationResult, showPendingRecovery,
   showStorageErrors, state, storyContextReady, toast, updateReader
 });
-const { renderStoryQuestion } = createStoryQuestion({ $ });
+const { renderStoryQuestion } = createStoryQuestion({
+  $, activeChapter, activeVersion, LANGUAGES, normalizeChapters, persistReaderStory, readerAi, readerStory,
+  releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult, renderReaderGeneration, runtime,
+  savePendingReaderResult, state, stopBackgroundContext, toast
+});
 const { renderChapterBrief } = createChapterBrief({ $, pathChapters, readerStory, showEditPanel, state });
 const modelSheet = createModelSheet({ $, state, trySaveSettings });
 const {

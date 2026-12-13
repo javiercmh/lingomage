@@ -18,6 +18,7 @@ const PROSE = {
 const OTHER = {
   explain: t('Explaining your selection'),
   define: t('Writing a vocabulary note'),
+  question: t('Writing a question'),
   summary: t('Preparing story context'),
   'memory-compact': t('Condensing story memory')
 };
