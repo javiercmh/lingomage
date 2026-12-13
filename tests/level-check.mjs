@@ -32,6 +32,9 @@ for (const [language, easy, hard] of [
   for (const word of easy) assert.ok(lists[language].words.lookup(word).level === 0, `${word} is a first-level word`);
   for (const word of hard) assert.ok(lists[language].words.lookup(word).level > 0, `${word} is above the first level`);
 }
+// Spanish pronouns written onto a verb do not make it harder; words that only look like it keep their own level.
+for (const word of ['buscarla', 'dándole', 'ayúdame', 'dímelo', 'hazlo', 'vete']) assert.equal(lists.es.words.lookup(word).level, 0, word);
+for (const word of ['suerte', 'velas', 'ídolo', 'corrales', 'escaparate', 'caminante']) assert.ok(lists.es.words.lookup(word).level > 0, word);
 // Names never count as vocabulary: from the plan in every language, by their capitals where nouns have none.
 {
   const de = analyzeText('Özdemir wartet. Özdemirs Karton ist da.', 'de', 'A1', lists.de, {names: ['Özdemir']});
@@ -84,19 +87,30 @@ const plain = {above: 0, atLevel: 0, sentenceWords: 4, longSentence: 6, clauses:
 assert.equal(compareWithRange(plain, 'de', 'B2', ranges).reads, 'easier');
 assert.equal(compareWithRange({...plain, sentenceWords: 12}, 'de', 'B2', ranges).reads, 'inside', 'one plain measure is a style');
 assert.equal(compareWithRange(plain, 'de', 'A1', ranges).reads, 'inside', 'the first level cannot be too easy');
+// Short lines of speech do not make a story too easy; short narration does. A story told in dialogue is not judged by length.
+assert.equal(compareWithRange({...plain, narrationWords: 12}, 'de', 'B2', ranges).reads, 'inside');
+assert.equal(compareWithRange({...plain, sentenceWords: 12, narrationWords: 4}, 'de', 'B2', ranges).reads, 'easier');
+assert.equal(compareWithRange({...plain, narrationWords: null}, 'de', 'B2', ranges).reads, 'inside');
+for (const [language, text, length] of [
+  ['de', 'Er kommt heute sehr spät. „Ja!“, sagt sie. Sie liest ein Buch. Er geht wieder weg. „Nein.“ Es regnet hier oft.', 4.25],
+  ['es', 'Ana llega a casa.\n—Hola —dice Ana. Está cansada.\nLuis lee un libro.\nEl perro duerme aquí.\nLa puerta está abierta.', 4],
+  ['en', 'He walks very slowly home. “Yes,” she says. “Come in!” She reads a book. They eat some bread. It rains here often.', 4.25],
+  ['en', 'He comes. “Yes,” she says.', null]
+]) assert.equal(analyzeText(text, language, 'A2', lists[language]).measures.narrationWords, length, text);
 assert.equal(compareWithRange(plain, 'it', 'A1', ranges), null);
 assert.deepEqual(['A1', 'N5', 'C2', 'x'].map(levelRank), [0, 0, 5, null]);
 // What each level does with the result.
 assert.equal(needsPolish('B1'), false); assert.equal(needsPolish('B1', {summary: {reads: 'unknown'}}), false); assert.equal(needsPolish('A1'), true);
-// A2 and N4 keep a draft that fits or is already easy; A1 and N5 are always edited.
+// A2 and N4 keep a draft that fits; A1 and N5 are always edited.
 for (const level of ['A2', 'N4']) {
   const edited = (reads, above) => needsPolish(level, {summary: {reads, measures: {above}}});
-  assert.equal(edited('inside', 0.02), false); assert.equal(edited('easier', 0), false);
-  assert.equal(edited('inside', 0.03), true); assert.equal(edited('harder', 0.01), true); assert.equal(edited('unknown', 0), true);
+  assert.equal(edited('inside', 0.02), false); assert.equal(edited('easier', 0), true);
+  assert.equal(edited('inside', 0.03), false); assert.equal(edited('harder', 0.01), true); assert.equal(edited('unknown', 0), true);
   assert.equal(needsPolish(level), true, 'without a check it is edited');
 }
 assert.equal(needsPolish('N5', {summary: {reads: 'inside', measures: {above: 0}}}), true);
 assert.equal(polishFindings('C2', {findings: {reads: 'easier'}}), null);
+assert.deepEqual(polishFindings('A2', {findings: {reads: 'easier'}}), {reads: 'easier'});
 // The app's check: summary and findings from packaged files, and null instead of an error when a list is missing.
 {
   const op = {language: 'de', input: {difficulty: 'A1'}, plan: {vocabulary: [{word: 'Karton'}], story: {names: ['Mia']}}}, prose = {title: 'Der Karton', story: 'Mia sieht einen Karton. Der Karton ist rot.'};

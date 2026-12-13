@@ -171,7 +171,7 @@ Rules in the level guides that no source here supports directly. They are produc
 | LA-10 | The listed means of register mark C2 | C2 | Nothing found that separates C1 from C2 readers; see [register by language](#register-by-language) | C1 and C2 texts compared in each language |
 | LA-11 | Participial and gerund phrases should be occasional at B1 and not stacked at B2 | Russian B1, B2 | [Counts in contemporary prose](#constructions-that-hinder-readers) fit; how many a reader can handle is unknown | Comprehension by number of phrases |
 
-Assumptions about measuring stories are in [level indicators](level-indicators.md): the word-frequency limits, the 2% limit at A2 and N4 and the borrowed ranges for Russian and Japanese. Those about planning, editing and length are in [PED-004](../pedagogy/PED-004-level-guided-generation.md).
+Assumptions about measuring stories are in [level indicators](level-indicators.md): the word-frequency limits, judging short sentences by narration only and the borrowed ranges for Russian and Japanese. Those about planning, editing and length are in [PED-004](../pedagogy/PED-004-level-guided-generation.md).
 
 ## Applied design
 

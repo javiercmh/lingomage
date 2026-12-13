@@ -84,9 +84,10 @@ for (const difficulty of ['B1', 'B2', 'N3', 'N2', '']) assert.deepEqual((await r
   assert.equal(a1.inputs[2].findings.hardestSentences.length, 1, 'A1 is always edited with its findings');
   assert.match(a1.inputs[2].instructions, /findings comes from an automatic check/);
   for (const difficulty of ['A2', 'N4']) {
-    const words = await run({difficulty, levelCheck: (op, prose) => { const result = check('inside')(op, prose); result.summary.measures.above = .05; return result; }});
-    assert.deepEqual(words.inputs[2].findings, {reads: 'words', wordsAboveLevel: [{word: 'Bahnhof', times: 1}]}, 'a draft that fits loses only its hard words');
-    assert.match(words.inputs[2].instructions, /leave every other sentence/); assert.doesNotMatch(words.inputs[2].instructions, /shorten or rearrange/);
+    assert.deepEqual((await run({difficulty, levelCheck: check('inside')})).kinds, ['language-plan', 'create', 'notes'], 'a draft that fits is left alone');
+    const easier = await run({difficulty, levelCheck: check('easier')});
+    assert.deepEqual(easier.inputs[2].findings, {reads: 'easier'});
+    assert.match(easier.inputs[2].instructions, /join choppy sentences/); assert.doesNotMatch(easier.inputs[2].instructions, /shorten or rearrange/);
     assert.match((await run({difficulty, levelCheck: check('harder')})).inputs[2].instructions, /shorten or rearrange/);
   }
   assert.equal((await run({difficulty: 'C1', levelCheck: check('harder')})).inputs[2].findings, undefined);

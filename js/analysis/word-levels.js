@@ -9,6 +9,12 @@ import {normalizeWord} from './word-frequency.js';
 const FREQUENCY_LEVELS = {default: [5.3, 4.9, 4.4, 3.8, 3.3], ja: [5.3, 4.9, 4.4, 3.8, 3.3]};
 export const UNKNOWN_LEVEL = 9;
 
+// Spanish pronouns written onto a verb (buscarla, dándole, dímelo, hazlo): no harder than the verb alone. Only shapes
+// that other words rarely share: infinitives, gerunds, commands with a written accent, and the short irregular ones.
+const PRONOUNS = '(?:(?:me|te|se|nos|os)(?:l[aeo]s?)?|l[aeo]s?)$';
+const VERB_WITH_PRONOUNS = [`^(.*(?:[aeiáéí]r|ndo))${PRONOUNS}`, `^(?=.*[áéíóú])(.+?(?<!do))${PRONOUNS}`, `^(da|di|haz|pon|ten|ve(?=te$)|ven)(?:me|te|nos|l[aeo]s?)$`].map(shape => new RegExp(shape));
+const withoutAccents = word => word.normalize('NFD').replace(/\u0301/g, '').normalize('NFC');
+
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
 export function parseWordLevels({levels, forms, frequency = null}, language) {
   const base = baseOf(language), fold = word => base === 'ru' ? word.replace(/ё/g, 'е') : word;
@@ -24,6 +30,13 @@ export function parseWordLevels({levels, forms, frequency = null}, language) {
   }
   const bands = FREQUENCY_LEVELS[base] || FREQUENCY_LEVELS.default;
   const zipf = word => frequency ? frequency.lookup(word) : null;
+  const isVerb = lemma => (families.get(lemma) || []).some(form => form.endsWith('ndo'));
+  // The verb under attached pronouns, or undefined. A graded word is left as it is (suerte is not suer + te).
+  const spanishVerb = key => {
+    if (base !== 'es' || graded.has(key)) return undefined;
+    return VERB_WITH_PRONOUNS.map(shape => key.match(shape)?.[1]).filter(Boolean).flatMap(stem => [stem, withoutAccents(stem)])
+      .find(form => (lemmas.get(form) || []).some(isVerb));
+  };
   const cache = new Map();
   // {level, lemma, zipf, listed}: level UNKNOWN_LEVEL when neither the lists nor frequency know the word; listed when a graded list has it.
   const lookup = word => {
@@ -42,7 +55,8 @@ export function parseWordLevels({levels, forms, frequency = null}, language) {
     // here's, doesn't: a contraction is as easy as the word before its apostrophe.
     const apostrophe = key.indexOf("'");
     if (level && apostrophe > 0) level = Math.min(level, lookup(key.slice(0, apostrophe).replace(/n$/, '')).level, lookup(key.slice(0, apostrophe)).level);
-    const result = {level, lemma, zipf: common || null, listed};
+    const verb = level && spanishVerb(key), found = verb && lookup(verb);
+    const result = found && found.level <= level ? found : {level, lemma, zipf: common || null, listed};
     cache.set(key, result);
     return result;
   };

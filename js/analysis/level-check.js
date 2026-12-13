@@ -5,7 +5,7 @@
 import {frequencyTokens} from './word-frequency.js';
 import {UNKNOWN_LEVEL} from './word-levels.js';
 
-export const LEVEL_CHECK_VERSION = '2026-12-12.2';
+export const LEVEL_CHECK_VERSION = '2026-12-13.1';
 const RANKS = new Map([...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].entries(), ...['N5', 'N4', 'N3', 'N2', 'N1'].entries()].map(([rank, level]) => [level, rank]));
 export const levelRank = level => RANKS.get(level) ?? null;
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
@@ -29,7 +29,13 @@ const opensMainClause = (next, rest, words) => {
   return /(?:[^i]en|[lr]n|^sein|^tun)$/.test(lemma) && /^\s+\p{L}/u.test(rest);
 };
 
-const sentencesOf = (text, language) => [...new Intl.Segmenter(language, {granularity: 'sentence'}).segment(String(text || ''))].map(part => part.segment.trim()).filter(sentence => /[\p{L}\p{N}]/u.test(sentence));
+// Speech: quoted text, and whole lines that open with a dash (Spanish, Russian). A sentence that touches it is dialogue.
+const SPEECH = /[„“"«「『][^„“”"«»「」『』]*[”“"»」』]|^[ \t]*[—–-].*$/gmu;
+function sentencesOf(text, language) {
+  const source = String(text || ''), speech = [...source.matchAll(SPEECH)].map(match => [match.index, match.index + match[0].length]);
+  return [...new Intl.Segmenter(language, {granularity: 'sentence'}).segment(source)].filter(part => /[\p{L}\p{N}]/u.test(part.segment))
+    .map(({segment, index}) => ({text: segment.trim(), dialogue: speech.some(([start, end]) => index < end && start < index + segment.trimEnd().length)}));
+}
 
 // Names say nothing about vocabulary. Known ones come from the story plan; elsewhere a word that is always written
 // with a capital, also inside a sentence, is a name (not in German, which capitalizes every noun, or Japanese).
@@ -59,7 +65,7 @@ function nameTest(tokens, language, names, words) {
 
 const round = (value, places = 3) => Number.isFinite(value) ? Math.round(value * 10 ** places) / 10 ** places : null;
 const percentile = (values, share) => { const sorted = [...values].sort((a, b) => a - b); return sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(share * sorted.length))] : null; };
-const VARIETY_WINDOW = 50;
+const VARIETY_WINDOW = 50, MIN_NARRATION = 4;
 function variety(words) {
   const size = Math.min(VARIETY_WINDOW, words.length);
   let total = 0, count = 0;
@@ -72,8 +78,8 @@ function variety(words) {
 export function analyzeText(text, language, level, {words, frequency}, {names = [], planned = []} = {}) {
   const rank = levelRank(level);
   if (rank === null || !words || !frequency) return null;
-  const base = baseOf(language), sentences = sentencesOf(text, language).map(sentence => ({
-    text: sentence, tokens: frequencyTokens(sentence, base, frequency).map((token, index) => ({text: token.text, first: index === 0}))
+  const base = baseOf(language), sentences = sentencesOf(text, language).map(({text: sentence, dialogue}) => ({
+    text: sentence, dialogue, tokens: frequencyTokens(sentence, base, frequency).map((token, index) => ({text: token.text, first: index === 0}))
   })).filter(sentence => sentence.tokens.length);
   const all = sentences.flatMap(sentence => sentence.tokens);
   if (!all.length) return null;
@@ -101,6 +107,7 @@ export function analyzeText(text, language, level, {words, frequency}, {names = 
     }
   }
   const lengths = sentences.map(sentence => sentence.tokens.length);
+  const narration = sentences.filter(sentence => !sentence.dialogue).map(sentence => sentence.tokens.length);
   return {
     measures: {
       words: all.length,
@@ -108,6 +115,8 @@ export function analyzeText(text, language, level, {words, frequency}, {names = 
       above: round(all.filter(token => token.level > rank && !token.repeated).length / all.length),
       atLevel: round(all.filter(token => token.level >= rank).length / all.length),
       sentenceWords: round(all.length / sentences.length, 2),
+      // Null when the story is told almost only in dialogue: its sentence length then says nothing about the level.
+      narrationWords: narration.length >= MIN_NARRATION ? round(narration.reduce((sum, length) => sum + length, 0) / narration.length, 2) : null,
       longSentence: percentile(lengths, 0.9),
       clauses: round(clauses / sentences.length),
       variety: variety(all.map(token => token.lemma))
@@ -122,8 +131,10 @@ export function compareWithRange(measures, language, level, ranges) {
   const range = ranges?.languages?.[baseOf(language)]?.[levelRank(level)];
   if (!range) return null;
   const over = ['above', 'sentenceWords', 'longSentence', 'clauses'].filter(key => range[key]?.[1] !== undefined && measures[key] > range[key][1]);
-  // One short or plain measure is a style; a text is too easy only when words and sentences agree.
-  const under = levelRank(level) ? ['atLevel', 'sentenceWords'].filter(key => range[key]?.[0] !== undefined && measures[key] < range[key][0]) : [];
+  // One short or plain measure is a style; a text is too easy only when words and sentences agree. Only narration counts
+  // for short sentences: the texts behind the ranges hold little dialogue, and lines of speech are short at every level.
+  const length = measures.narrationWords === undefined ? measures.sentenceWords : measures.narrationWords;
+  const under = levelRank(level) ? Object.entries({atLevel: measures.atLevel, sentenceWords: length}).filter(([key, value]) => range[key] && value !== null && value < range[key][0]).map(([key]) => key) : [];
   return {reads: over.length ? 'harder' : under.length === 2 ? 'easier' : 'inside', measures: over.length ? over : under.length === 2 ? under : [], range};
 }
 

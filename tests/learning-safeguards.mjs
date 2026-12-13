@@ -116,7 +116,7 @@ assert.ok(prompts.notesInstructions('fewer').includes('Note only words and expre
 assert.ok(!prompts.notesInstructions('fewer').includes('closed-class items'));
 for (const text of ['about 49 of every 50 running words','At the lowest level of a scale (A1, N5), treat only the closed-class items below as known','At higher levels, also skip core vocabulary of lower levels']) assert.ok(prompts.notesInstructions('standard').includes(text), text);
 assert.ok(prompts.notesInstructions('more').includes('Note every content word (noun, verb, adjective, adverb) and every fixed expression'));
-for (const density of ['standard','more']) for (const text of ['Do not note these closed-class items on their own','Japanese case and topic particles','possessive determiners','Russian У меня есть']) assert.ok(prompts.notesInstructions(density).includes(text), `${density}: ${text}`);
+for (const density of ['standard','more']) for (const text of ['Do not note these closed-class items on their own','Japanese case and topic particles','possessive determiners','grammatical constructions whose meaning is not clear from their words']) assert.ok(prompts.notesInstructions(density).includes(text), `${density}: ${text}`);
 assert.ok(prompts.storyInstructions('Russian','A1','test').includes('canonical title and story'));
 for (const text of ['everyday terms and expressions', 'Use guidance to flag', 'nearby clue in simpler language', 'especially at beginner levels', 'fewer or none are allowed']) {
   assert.ok(PLAN_INSTRUCTIONS.includes(text), text);
