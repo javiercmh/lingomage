@@ -5,7 +5,7 @@
 import {frequencyTokens} from './word-frequency.js';
 import {UNKNOWN_LEVEL} from './word-levels.js';
 
-export const LEVEL_CHECK_VERSION = '2026-12-13.5';
+export const LEVEL_CHECK_VERSION = '2026-12-13.6';
 const RANKS = new Map([...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].entries(), ...['N5', 'N4', 'N3', 'N2', 'N1'].entries()].map(([rank, level]) => [level, rank]));
 export const levelRank = level => RANKS.get(level) ?? null;
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
@@ -147,7 +147,8 @@ export function levelFindings(analysis, comparison) {
   return {
     reads: comparison?.reads || 'unknown',
     // Only when the narration is longer than its level: what it averages and what it should not exceed, in words.
-    ...(comparison?.measures.includes('sentenceWords') && comparison.reads === 'harder' ? {sentenceLength: {average: Math.round(measures.sentenceWords), atMost: Math.round(limit)}} : {}),
+    // At A2 and N4 that is the middle published text, since the upper limit itself is the end of the level.
+    ...(comparison?.measures.includes('sentenceWords') && comparison.reads === 'harder' ? {sentenceLength: {average: Math.round(measures.sentenceWords), atMost: Math.round(comparison.range.sentenceAim ?? limit)}} : {}),
     wordsAboveLevel: hardWords.slice(0, MAX_WORDS).map(({word, level, times, planned}) => ({word, times, ...(level === UNKNOWN_LEVEL ? {rare: true} : {}), ...(planned ? {planned: true} : {})})),
     hardestSentences: hardest.map(({text, words, hard}) => ({text, words, ...(hard.length ? {wordsAboveLevel: [...new Set(hard)]} : {})}))
   };

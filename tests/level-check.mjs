@@ -116,23 +116,29 @@ assert.deepEqual(compareWithRange(japanese, 'ja', 'N5', ranges).measures, ['sent
 assert.equal(compareWithRange({...plain, sentenceWords: 7}, 'de', 'A1', ranges).reads, 'harder'); assert.equal(compareWithRange({...plain, sentenceWords: 7}, 'de', 'A2', ranges).reads, 'inside');
 {
   const findings = {wordsAboveLevel: [], hardestSentences: [], sentenceLength: {average: 10, atMost: 6}};
-  assert.deepEqual(polishFindings('N5', {findings}).sentenceLength, {average: 10, atMost: 6}); assert.equal(polishFindings('N4', {findings}), null, 'only the first level is shortened by length');
+  assert.deepEqual(polishFindings('N5', {findings}).sentenceLength, {average: 10, atMost: 6}); assert.deepEqual(polishFindings('N4', {findings}).sentenceLength, {average: 10, atMost: 6}); assert.equal(polishFindings('N3', {findings}), null, 'only beginner levels are shortened by length');
   assert.match(polishInstructions('Japanese', '', 'N5', findings), /Shorten most of them/);
+  assert.match(polishInstructions('Japanese', '', 'N4', findings), /joined by an everyday link may stay/); assert.doesNotMatch(polishInstructions('Japanese', '', 'N4', findings), /one action each/);
   assert.doesNotMatch(polishInstructions('Japanese', '', 'N5', {wordsAboveLevel: [], hardestSentences: []}), /Shorten most of them/);
+}
+{ // Narration far over the N4 limit is brought to the middle of the level, not just under its upper end.
+  const measures = {...japanese, sentenceWords: 15}, comparison = compareWithRange(measures, 'ja', 'N4', ranges);
+  assert.deepEqual(levelFindings({measures, hardWords: [], sentences: []}, comparison).sentenceLength, {average: 15, atMost: Math.round(ranges.languages.ja[1].sentenceAim)});
+  for (const levels of Object.values(ranges.languages)) assert.ok(levels[1].sentenceAim > levels[1].sentenceWords[0] && levels[1].sentenceAim < levels[1].sentenceWords[1]);
 }
 assert.deepEqual(['A1', 'N5', 'C2', 'x'].map(levelRank), [0, 0, 5, null]);
 // What each level does with the result.
 assert.equal(needsPolish('B1'), false); assert.equal(needsPolish('B1', {summary: {reads: 'unknown'}}), false); assert.equal(needsPolish('A1'), true);
-// A2 and N4 keep a draft that fits; A1 and N5 are always edited.
+// A2 and N4 keep a draft that fits or reads easier; A1 and N5 are always edited.
 for (const level of ['A2', 'N4']) {
   const edited = (reads, above) => needsPolish(level, {summary: {reads, measures: {above}}});
-  assert.equal(edited('inside', 0.02), false); assert.equal(edited('easier', 0), true);
+  assert.equal(edited('inside', 0.02), false); assert.equal(edited('easier', 0), false, 'an easy draft is kept');
   assert.equal(edited('inside', 0.03), false); assert.equal(edited('harder', 0.01), true); assert.equal(edited('unknown', 0), true);
   assert.equal(needsPolish(level), true, 'without a check it is edited');
 }
 assert.equal(needsPolish('N5', {summary: {reads: 'inside', measures: {above: 0}}}), true);
 assert.equal(polishFindings('C2', {findings: {reads: 'easier'}}), null);
-assert.deepEqual(polishFindings('A2', {findings: {reads: 'easier'}}), {reads: 'easier'});
+assert.deepEqual(polishFindings('B1', {findings: {reads: 'easier'}}), {reads: 'easier'});
 // The app's check: summary and findings from packaged files, and null instead of an error when a list is missing.
 {
   const op = {language: 'de', input: {difficulty: 'A1'}, plan: {vocabulary: [{word: 'Karton'}], story: {names: ['Mia']}}}, prose = {title: 'Der Karton', story: 'Mia sieht einen Karton. Der Karton ist rot.'};

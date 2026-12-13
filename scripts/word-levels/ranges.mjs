@@ -57,10 +57,12 @@ for (const levels of Object.values(measured)) {
 // Japanese links clauses with particles that also do other work, so its count is not comparable.
 for (const item of measured.ja) delete item.clauses;
 const languages = Object.fromEntries(Object.entries(measured).map(([language, levels]) => [language, levels.map(item => Object.fromEntries(Object.entries(item).map(([key, value]) => [key, KEYS[key] ? value.map(number => round(number, KEYS[key])) : value])))]));
+// What an A2 or N4 draft with long sentences is shortened to: the middle of the level's published texts (PED-004).
+for (const [language, levels] of Object.entries(languages)) levels[1].sentenceAim = round(quantile(found[language][1].map(item => item.sentenceWords).filter(Number.isFinite), 0.5), 1);
 const lines = Object.entries(languages).map(([language, levels]) => `    "${language}": [\n${levels.map(item => `      ${JSON.stringify(item)}`).join(',\n')}\n    ]`);
 fs.writeFileSync(path.join(DATA, 'level-ranges.json'), `{
   "version": ${JSON.stringify(LEVEL_CHECK_VERSION)},
-  "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; assumed marks values borrowed from other languages or levels (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
+  "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; sentenceAim is the median sentence length of A2 or N4; assumed marks values borrowed from other languages or levels (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
   "languages": {\n${lines.join(',\n')}\n  }
 }\n`);
 for (const [language, levels] of Object.entries(languages)) levels.forEach((item, rank) => console.log(language, LEVELS[rank], JSON.stringify(item)));
