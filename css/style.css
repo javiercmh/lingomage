@@ -184,6 +184,8 @@ html:lang(ja) { word-break: auto-phrase; }
 .warmup-ready .warmup-close { flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); }
 .warmup-ready-host { padding: 14px 16px; border: 1px solid rgba(122,167,255,.22); border-radius: 16px; background: linear-gradient(125deg, rgba(79,131,241,.13), var(--card) 60%); }
 .warmup-ready-host .vocab-warmup { margin: 0; }
+/* The ready card takes the progress card's place on Create; the form returns once it is read or closed. */
+#warmup-ready-create:not([hidden]) ~ #story-form { display: none; }
 .gen-steps-toggle { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 13px; text-align: left; }
 .gen-steps-chevron { display: flex; flex: none; transition: transform .16s ease-out; }
 .gen-steps-chevron .reader-chevron { width: 18px; height: 18px; }

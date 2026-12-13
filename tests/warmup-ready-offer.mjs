@@ -125,4 +125,12 @@ globalThis.document = harnessDocument;
   warmup.paint(root2, { ...op, id: 'op2', earlyApplied: true });
   assert.equal(root2.hidden, true, 'closed: the warm-up ends');
 }
+// 6. Create: the ready card replaces the progress card, so the form stays hidden until the card is read or closed
+// (its host hides then). The rule needs the host before the form among the same siblings.
+{
+  const { readFile } = await import('node:fs/promises');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8'), css = await readFile(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.match(css, /#warmup-ready-create:not\(\[hidden\]\) ~ #story-form \{ display: none; \}/);
+  assert.match(html, /<div id="warmup-ready-create"[^>]* hidden><\/div>\s*<form id="story-form"/);
+}
 console.log('PASS warm-up ready offer: offered on the card, kept after the run, no automatic opening, Read and Close');
