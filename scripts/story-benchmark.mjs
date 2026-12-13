@@ -1,8 +1,10 @@
 // Story benchmark (development only). See docs/evaluation/generation-tests/story-benchmark/README.md.
 //   node scripts/story-benchmark.mjs status
 //   node scripts/story-benchmark.mjs score [--run <folder name>]
+//   node scripts/story-benchmark.mjs style [--run <folder name>]
 //   node scripts/story-benchmark.mjs plot --out <file.html> [--run <folder name>]
 //   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es-CL] [--levels C1,N1] [--scope chapter] [--endpoint http://localhost:8889]
+// style reads the newest saved version of every case, or one run: sentences, connections, speech and what repeats between stories.
 // --language <code>, --levels C1,N1 and --scope scene|chapter limit generate to the cases a prompt change affects.
 // Live through `dev_server.py --chatgpt`: generate sends two requests per missing story (language plan, prose) and a third where the level or its check asks for an edit,
 // readings sends one per Japanese story of that model without saved readings.
@@ -10,7 +12,7 @@
 // failures.jsonl beside the stories, because how often a model's reply is unusable is part of the result.
 import fs from 'node:fs';
 import path from 'node:path';
-import {RUNS, MEASURES, currentPrompts, matchesCurrent, readingPrompt, loadRuns, latestRun, scoreStories, orderedPairs} from './evaluation/story-benchmark.mjs';
+import {RUNS, MEASURES, currentPrompts, matchesCurrent, readingPrompt, loadRuns, latestRun, scoreStories, orderedPairs, newestStories, loadReference, styleTable, repetitionOf} from './evaluation/story-benchmark.mjs';
 import {plotPage} from './evaluation/story-plots.mjs';
 import {connect as connectTo, runAll, write, writeStory} from './evaluation/live-stories.mjs';
 import {parseContent, readingPlan, attachReadings} from '../js/generation/learning-validation.js';
@@ -40,6 +42,19 @@ function score() {
     const pairs = Object.keys(MEASURES).map(m => [m, orderedPairs(scored, m)]), list = pick => pairs.map(([m, counts]) => { const {correct, total} = pick(counts); return `${m} ${correct}/${total}`; }).join(', ');
     console.log('Higher level measured as harder, without C1 against C2: ' + list(counts => counts));
     console.log('C2 measured as harder than C1 (N1): ' + list(counts => counts.c1c2));
+  }
+}
+
+function style() {
+  const name = option('--run'), run = name && loadRuns().find(item => path.basename(item.dir) === name);
+  if (name && !run) throw Error(`No saved run ${name}.`);
+  for (const [group, stories] of groups(run ? run.stories : newestStories())) {
+    console.log(`\n${group}: ${stories.length} stories, prompts ${[...new Set(stories.map(story => story.promptVersion))].sort().join(', ')}. Medians; chapters left out.`);
+    console.table(styleTable(stories, loadReference()));
+    for (const [language, found] of Object.entries(repetitionOf(stories))) {
+      const show = items => items.slice(0, 8).map(item => `${item.text} ${item.stories}`).join(', ') || 'none';
+      console.log(`${language}, ${found.stories} stories. Names in several: ${show(found.names)}. Phrases in three or more, across topics: ${show(found.phrases)}.`);
+    }
   }
 }
 
@@ -84,6 +99,6 @@ async function readings() {
   });
 }
 
-const commands = {status, score, plot, generate, readings};
-if (!commands[command]) throw Error('Expected status, score, plot, generate or readings.');
+const commands = {status, score, style, plot, generate, readings};
+if (!commands[command]) throw Error('Expected status, score, style, plot, generate or readings.');
 await commands[command]();

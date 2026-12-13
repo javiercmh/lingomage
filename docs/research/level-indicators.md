@@ -1,7 +1,7 @@
 # Level indicators
 
 - **Question:** Which measures can tell LingoMage, on the device, that a story is too hard or too easy for its level, and which parts to change?
-- **Reviewed:** 2026-12-12. Scoped review via Consensus, not systematic.
+- **Reviewed:** 2026-12-12; Japanese ranges 2026-12-13. Scoped review via Consensus, not systematic.
 - **Access:** Consensus. Full text read for the first two sources, `weissMeurers2022SentenceReadability` and `zhangLu2025LinguisticComplexity`; abstracts and search records only for the rest.
 - **Informs:** [PED-004](../pedagogy/PED-004-level-guided-generation.md).
 
@@ -41,7 +41,12 @@ Known weaknesses: one form can belong to two words, and the easier one wins; a n
 | German | 509 from the European Language Grid |
 | English | European Language Grid and Cambridge exams, about 900 after removing duplicates |
 | Spanish | Kwiziq and HablaCultura, about 700; no C2 |
-| Russian, Japanese | None suitable, so the mean of the other three is used and marked `assumed` |
+| Japanese | 103 free graded readers: 50 at N5, 34 at N4 and 19 at N3, from [NPO Tadoku](https://tadoku.org/japanese/free-books/) and the Japan Foundation’s [KC Yomuyomu](https://www.jpf.go.jp/j/kansai/clip/yomyom/). Sentence lengths only |
+| Russian | None suitable, so the mean of the first three is used and marked `assumed` |
+
+**Japanese.** The first version borrowed sentence lengths from the other languages times 1.6, a guess about shorter Japanese words. The readers show that this was far too long: the middle 80% of N4 books average 6.4 to 11.6 words per sentence, where the borrowed range began at 11.7. Good N4 stories were therefore sent back as too easy. Tadoku's own [level table](https://tadoku.org/japanese/levels/) names N5, N4 and N3 for its levels 1 to 3 (level 0 shares level 1's words and grammar); the KC books are marked A1 and A2 and are taken as N5 and N4. Official JLPT questions of 2012 point the same way: 15.3 characters per sentence at N5, 19.6 at N4, 25.5 at N3, 27.3 at N2 and 27.9 at N1 (`nakamachiEtAl2022JLPTSentences`, [paper](https://anlp.jp/proceedings/annual_meeting/2022/pdf_dir/E4-4.pdf), table 2).
+
+Still assumptions for Japanese: N2 has seven books, too few to measure, so it scales the borrowed values by what N3 shows, which agrees with those seven (12.6 to 17.7 words); N1 and C2 scale the lower end the same way and keep a wide upper end, because fiction for adults has longer sentences than any graded reader. The vocabulary measures stay borrowed at every level: these books explain rare words with pictures and their names count as hard words, so their own limit would let hard stories through. About a quarter of the 149 books hold their text as images or in an unreadable font and were left out, and the folk tales, travel and daily-life texts are not matched to the app's topics.
 
 Limits: most are articles, notices and exam texts, not fiction with dialogue, so their sentences are longer. Names count as hard words in the German texts but not in stories, which makes the German vocabulary limit generous. The open Russian set (`readme_ru`) rates social-media and news sentences for readers in general and was not used. Learner essays were left out.
 
@@ -55,4 +60,5 @@ At A2 and N4 a draft inside its range is kept, whatever its share of hard words.
 
 - Do learners find edited stories easier, and do they still enjoy them?
 - Is an English story plan as good as a plan in the story's language?
-- Which levelled Russian and Japanese reading texts could replace the assumed ranges? For Russian, Laposhina ([dissertation](https://www.pushkin.institute/science/dissovet/dis_laposhina.pdf), table 9) reports the average share of words above the level's official list in 802 textbook texts: 12% at A1, 18% at A2, 17% at B1, 10% at B2 and 7% at C1, without names. These are averages, not ranges, and use other word lists than the app, so they were not adopted; the texts themselves would be needed. For Japanese, Reynolds & Ivie publish a [levelled corpus](https://github.com/reynoldsnlp/japanese_readability_corpus), not yet examined.
+- Which levelled Russian reading texts could replace the assumed ranges? Laposhina ([dissertation](https://www.pushkin.institute/science/dissovet/dis_laposhina.pdf), table 9) reports the average share of words above the level's official list in 802 textbook texts: 12% at A1, 18% at A2, 17% at B1, 10% at B2 and 7% at C1, without names. These are averages, not ranges, and use other word lists than the app, so they were not adopted; the texts themselves would be needed.
+- Which levelled Japanese texts could replace the assumed vocabulary limits, and the sentence lengths at N2 and above? The [corpus](https://github.com/reynoldsnlp/japanese_readability_corpus) of Reynolds & Ivie was no longer available on 2026-12-13.

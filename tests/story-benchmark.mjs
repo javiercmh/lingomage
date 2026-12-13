@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import {styleMeasures, median, repetition, peopleOf} from '../scripts/evaluation/story-style.mjs';
+import {parseFrequencyList} from '../js/analysis/word-frequency.js';
+import {parseWordLevels} from '../js/analysis/word-levels.js';
 import {benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf} from '../scripts/evaluation/story-benchmark.mjs';
 
 const cases = benchmarkCases();
@@ -16,6 +19,30 @@ assert.deepEqual(orderedPairs([story('de', 'A1', 5.7), story('de', 'B1', 5.5), s
 assert.deepEqual(orderedPairs([story('de', 'B2', 5.7), story('de', 'C1', 5.5), story('de', 'C2', 5.6), story('ja', 'N1', 5.5), story('ja', 'C2', 5)], 'windowZipf'), {correct: 2, total: 2, c1c2: {correct: 1, total: 2}}, 'C1 or N1 against C2 is counted apart');
 
 assert.equal(orderedPairs([story('de', 'A2', 5), {...story('de', 'B1', 4), scope: 'chapter'}], 'windowZipf').total, 0, 'chapters are not compared with scenes');
+
+// Style measures: speech apart from narration, neighbouring sentences that share a content word, what repeats between stories.
+{
+  const frequency = parseFrequencyList(`the a and but because ${'\n'.repeat(400)}box door girl dog`, 'en'), lists = {frequency, words: parseWordLevels({levels: 'the a and', forms: '', frequency}, 'en')};
+  const narrated = 'The girl sees a box. The box falls. A dog barks because the door opens.';
+  const plain = styleMeasures(narrated, 'en', lists), spoken = styleMeasures(`${narrated} “But I saw the dog!”`, 'en', lists);
+  assert.equal(plain.speechShare, 0); assert.ok(spoken.speechShare > 20);
+  assert.equal(spoken.narrationWords, plain.narrationWords, 'speech does not count as narration');
+  assert.equal(plain.linkedSentences, 50, 'box links the first two sentences; the does not link the last');
+  assert.ok(plain.cause > 0 && plain.contrast === 0 && spoken.contrast > 0);
+  assert.equal(plain.sentenceVariation, null, 'too few narrated sentences to judge');
+  assert.equal(styleMeasures('The dog barks. '.repeat(8), 'en', lists).sentenceVariation, 0);
+  assert.equal(styleMeasures('…', 'en', lists), null);
+  const german = {...lists, frequency};
+  assert.ok(styleMeasures('Er ging. »Komm doch mit!« Sie blieb.', 'de', german).speechShare < 50, 'German »…« holds the speech');
+  assert.deepEqual([median([3, 1, 2]), median([1, 2, null]), median([])], [2, 1.5, null]);
+  const tale = (id, name, text) => ({id, language: 'en', story: text, languagePlan: {story: {names: [name], characters: [`${name}: a friend`, 'Zoe: never appears']}}});
+  const tales = [tale('en-A1', 'Ben', 'Ben looks at the old box.'), tale('en-A2', 'Ben', 'Ben looks at the old box.'), tale('en-A1-parcel', 'Mia', 'Mia looks at the old box.')];
+  assert.deepEqual(peopleOf(tales[0]), ['Ben'], 'only people who appear in the text');
+  const topic = item => item.id.includes('parcel') ? 'parcel' : '', found = repetition(tales, 'en', lists, topic);
+  assert.deepEqual(found.names, [{text: 'Ben', stories: 2, topics: 1}]);
+  assert.deepEqual(found.phrases.map(item => item.text), ['at the old box', 'looks at the old'], 'names are left out of phrases');
+  assert.deepEqual(repetition(tales, 'en', lists, () => '').phrases, [], 'one topic explains its own phrases');
+}
 
 // Saved stories stay complete and tied to the prompts stored beside them.
 for (const run of loadRuns()) {

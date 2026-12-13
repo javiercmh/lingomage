@@ -53,7 +53,7 @@ node scripts/reading-analysis/analyze.mjs --data .dev-data/data --unit chapter -
 
 `--unit` is `paragraph`, `chapter` or `language`. Word frequency comes from `data/word-frequency/` (`wordfreq` data, CC BY-SA 4.0; regenerate with `scripts/word-frequency/build.py`). See [reading time and difficulty](docs/research/reading-time-difficulty.md#analysis-script).
 
-The level check's word lists are regenerated with `scripts/word-levels/build.py` and its ranges with `node scripts/word-levels/ranges.mjs`. The lists have their own licences: see [Licence](#licence).
+The level check's word lists are regenerated with `scripts/word-levels/build.py` and its ranges with `scripts/word-levels/japanese-readers.py` and then `node scripts/word-levels/ranges.mjs`, both on `.reference-texts/levelled`. That folder keeps downloaded published texts on your computer; it is ignored by Git. The lists have their own licences: see [Licence](#licence).
 
 Code lives in `js/`: `app.js` starts and wires the app, `bridge.js` talks to App², and the modules are grouped in `analysis/`, `core/`, `generation/`, `i18n/`, `reader/`, `screens/` and `tracking/` ([architecture overview](docs/architecture/overview.md#modules)).
 

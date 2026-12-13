@@ -4,9 +4,11 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {PROMPT_VERSION, READING_INSTRUCTIONS, CALIBRATE_LEVELS, planInstructions, polishInstructions, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
+import {PROMPT_VERSION, READING_INSTRUCTIONS, CALIBRATE_LEVELS, levelBand, planInstructions, polishInstructions, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
 import {textFeatures} from '../../js/analysis/text-features.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
+import {parseWordLevels} from '../../js/analysis/word-levels.js';
+import {STYLE_MEASURES, styleMeasures, median, repetition} from './story-style.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const RUNS = path.join(ROOT, 'docs/evaluation/generation-tests/story-benchmark/runs');
@@ -97,3 +99,29 @@ export function orderedPairs(scored, measure) {
   }
   return {...main, c1c2};
 }
+
+// The newest saved version of each case per model and effort: after a prompt change only some cases are generated again.
+export function newestStories(dir = RUNS) {
+  const newest = new Map();
+  for (const run of loadRuns(dir)) for (const story of run.stories) newest.set(`${story.model} ${story.effort} ${story.id}`, story);
+  return [...newest.values()];
+}
+const REFERENCE = path.join(RUNS, '../reference');
+export const loadReference = () => fs.readdirSync(REFERENCE).filter(name => name.endsWith('.json') && name !== 'judgements.json').map(name => read(path.join(REFERENCE, name)));
+const loaded = new Map();
+function listsOf(language) {
+  const base = language.slice(0, 2), text = folder => fs.readFileSync(path.join(ROOT, `data/${folder}/${base}.txt`), 'utf8');
+  if (!loaded.has(base)) { const frequency = parseFrequencyList(text('word-frequency'), base); loaded.set(base, {frequency, words: parseWordLevels({levels: text('word-levels'), forms: text('word-forms'), frequency}, base)}); }
+  return loaded.get(base);
+}
+// Median of each measure by language and level band, with the published excerpts as their own row.
+export function styleTable(stories, reference = []) {
+  const rows = [...stories.filter(story => story.scope !== 'chapter').map(story => ({...story, group: levelBand(story.level)})), ...reference.map(story => ({...story, group: 'published'}))];
+  const order = ['beginner', 'intermediate', 'advanced', 'published'];
+  return Object.fromEntries(Object.keys(LANGUAGES).flatMap(language => order.flatMap(group => {
+    const found = rows.filter(row => row.language.slice(0, 2) === language.slice(0, 2) && row.group === group).map(row => styleMeasures(row.story, row.language, listsOf(row.language)));
+    return found.length ? [[`${language.slice(0, 2)} ${group}`, {stories: found.length, ...Object.fromEntries(STYLE_MEASURES.map(key => [key, median(found.map(item => item[key]))]))}]] : [];
+  })));
+}
+const topicOf = story => story.id.replace(/^.*-(?:[A-C][12]|N[1-5])/, '');
+export const repetitionOf = stories => Object.fromEntries(Object.keys(LANGUAGES).filter(language => stories.some(story => story.language === language)).map(language => [language, repetition(stories.filter(story => story.language === language), language, listsOf(language), topicOf)]));

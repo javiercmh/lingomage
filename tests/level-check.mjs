@@ -98,6 +98,10 @@ for (const [language, text, length] of [
   ['en', 'He comes. “Yes,” she says.', null]
 ]) assert.equal(analyzeText(text, language, 'A2', lists[language]).measures.narrationWords, length, text);
 assert.equal(compareWithRange(plain, 'it', 'A1', ranges), null);
+// Japanese sentence lengths come from graded readers: nine words a sentence is usual at N4 and long at N5.
+const japanese = {above: 0.03, atLevel: 0.05, sentenceWords: 9, narrationWords: 9, longSentence: 13, variety: 0.6};
+assert.equal(compareWithRange(japanese, 'ja', 'N4', ranges).reads, 'inside');
+assert.deepEqual(compareWithRange(japanese, 'ja', 'N5', ranges).measures, ['sentenceWords']);
 assert.deepEqual(['A1', 'N5', 'C2', 'x'].map(levelRank), [0, 0, 5, null]);
 // What each level does with the result.
 assert.equal(needsPolish('B1'), false); assert.equal(needsPolish('B1', {summary: {reads: 'unknown'}}), false); assert.equal(needsPolish('A1'), true);

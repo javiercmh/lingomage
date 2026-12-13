@@ -45,3 +45,6 @@ docs/evaluation/generation-tests/story-benchmark/runs/*
 !docs/evaluation/generation-tests/story-benchmark/runs/2026-12-07.8/
 docs/evaluation/generation-tests/story-benchmark/experiments/*
 !docs/evaluation/generation-tests/story-benchmark/experiments/c2-voice-2026-12-07/
+
+# Published texts downloaded for comparison: kept on this computer, never committed
+.reference-texts/

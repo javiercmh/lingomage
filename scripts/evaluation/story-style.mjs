@@ -1,0 +1,80 @@
+// Descriptive measures of a set of stories: how sentences vary and connect, how much is speech, and what repeats from
+// story to story. Development only and pure: the caller passes the lists. None of them is a quality score, and none has
+// a target: they are read against earlier runs and published fiction. Evidence and limits: docs/research/story-measures.md.
+import {frequencyTokens, COMMON_ZIPF} from '../../js/analysis/word-frequency.js';
+import {sentencesOf, speechSpans} from '../../js/analysis/level-check.js';
+
+const list = text => new Set(text.split(' '));
+// Connecting words by what they signal. A rough count by form: the most ambiguous ones (English since and as, Spanish
+// como, German da, Russian а, Japanese が and て) are left out, while others, such as Japanese から, keep a second meaning.
+const CONNECTIVES = {
+  de: {cause: list('weil denn deshalb deswegen darum daher also sodass'), contrast: list('aber doch jedoch obwohl trotzdem sondern dennoch allerdings'), addition: list('und auch außerdem')},
+  en: {cause: list('because so therefore thus'), contrast: list('but although though however yet instead unless'), addition: list('and also besides moreover')},
+  es: {cause: list('porque pues entonces'), contrast: list('pero aunque sino embargo'), addition: list('y e también además tampoco')},
+  ru: {cause: list('потому поэтому чтобы ведь'), contrast: list('но однако хотя зато'), addition: list('и также тоже')},
+  ja: {cause: list('ので だから から ため'), contrast: list('けど けれど けれども しかし でも のに ところが'), addition: list('そして それから また も')}
+};
+// Subject forms and others that cannot be read as an article. Spanish, Russian and Japanese often leave the subject
+// out, so shares compare within one language only.
+const PRONOUNS = {
+  de: list('ich du er es wir mich dich mir dir ihm ihn uns euch'), en: list('i you he she it we they me him them us'),
+  es: list('yo tú él ella usted nosotros nosotras ellos ellas ustedes mí ti me te nos'),
+  ru: list('я ты он она оно мы вы они меня тебя его её ее нас вас их мне тебе ему ей нам вам им мной тобой'), ja: list('私 わたし 僕 ぼく 俺 おれ 彼 彼女 あなた 君 きみ 私たち 彼ら')
+};
+export const MIN_NARRATED = 8;
+const round = (value, places = 1) => Number.isFinite(value) ? Math.round(value * 10 ** places) / 10 ** places : null;
+const baseOf = language => String(language || '').split('-')[0].toLowerCase();
+const sum = values => values.reduce((total, value) => total + value, 0);
+
+export function styleMeasures(text, language, {words, frequency}) {
+  // Books in German often quote as »…«, which the speech rule reads the other way round.
+  const base = baseOf(language), source = base === 'de' ? String(text || '').replace(/»([^«»]*)«/g, '„$1“') : String(text || '');
+  const tokensOf = part => frequencyTokens(part, base, frequency).map(token => token.text.toLocaleLowerCase(language));
+  const sentences = sentencesOf(source, language).map(({text: sentence, dialogue}) => ({dialogue, tokens: tokensOf(sentence)})).filter(sentence => sentence.tokens.length);
+  const all = sentences.flatMap(sentence => sentence.tokens);
+  if (!all.length) return null;
+  const narrated = sentences.filter(sentence => !sentence.dialogue).map(sentence => sentence.tokens.length), mean = sum(narrated) / narrated.length;
+  const content = sentences.map(({tokens}) => new Set(tokens.map(words.lookup).filter(({zipf}) => zipf === null || zipf < COMMON_ZIPF).map(({lemma}) => lemma)));
+  const linked = content.filter((found, index) => index && [...found].some(lemma => content[index - 1].has(lemma))).length;
+  const per100 = wanted => round(all.filter(token => wanted?.has(token)).length / all.length * 100);
+  return {
+    words: all.length,
+    narrationWords: narrated.length ? round(mean) : null,
+    // Standard deviation over mean, of narrated sentences: 0 means that all are equally long.
+    sentenceVariation: narrated.length >= MIN_NARRATED ? round(Math.sqrt(sum(narrated.map(length => (length - mean) ** 2)) / (narrated.length - 1)) / mean, 2) : null,
+    speechShare: round(Math.min(1, sum(speechSpans(source).map(([start, end]) => tokensOf(source.slice(start, end)).length)) / all.length) * 100),
+    linkedSentences: sentences.length > 1 ? round(linked / (sentences.length - 1) * 100) : null,
+    cause: per100(CONNECTIVES[base]?.cause), contrast: per100(CONNECTIVES[base]?.contrast), addition: per100(CONNECTIVES[base]?.addition),
+    pronouns: per100(PRONOUNS[base])
+  };
+}
+export const STYLE_MEASURES = ['narrationWords', 'sentenceVariation', 'speechShare', 'linkedSentences', 'cause', 'contrast', 'addition', 'pronouns'];
+
+export function median(values) {
+  const sorted = values.filter(Number.isFinite).sort((a, b) => a - b), last = sorted.length - 1;
+  return sorted.length ? round((sorted[Math.floor(last / 2)] + sorted[Math.ceil(last / 2)]) / 2, 2) : null;
+}
+
+// Who is in a story, by its plan: the part before the colon of each character (ゆい: friend with a ticket).
+export const peopleOf = story => [...new Set((story.languagePlan?.story?.characters || []).map(item => String(item).split(/[:：(（,]/)[0].trim()).filter(name => name && story.story.includes(name)))];
+
+// What comes back in the stories of one language. A name counts once per story. A phrase is PHRASE words in a row within
+// one sentence, without names, found in at least three stories that do not all share a topic, so the topic cannot explain it.
+const PHRASE = {default: 4, ja: 6};
+export function repetition(stories, language, {frequency}, topicOf = story => story.id) {
+  const base = baseOf(language), size = PHRASE[base] || PHRASE.default, names = new Map(), phrases = new Map();
+  const count = (map, key, story) => map.set(key, (map.get(key) || new Set()).add(story));
+  for (const story of stories) {
+    const people = new Set((story.languagePlan?.story?.names || []).concat(peopleOf(story)).flatMap(name => frequencyTokens(name, base, frequency).map(token => token.text.toLocaleLowerCase(language))));
+    for (const name of peopleOf(story)) count(names, name, story);
+    for (const {text} of sentencesOf(story.story, language)) {
+      const tokens = frequencyTokens(text, base, frequency).map(token => token.text.toLocaleLowerCase(language));
+      for (let start = 0; start + size <= tokens.length; start++) {
+        const part = tokens.slice(start, start + size);
+        if (!part.some(token => people.has(token))) count(phrases, part.join(base === 'ja' ? '' : ' '), story);
+      }
+    }
+  }
+  const ranked = map => [...map].map(([text, found]) => ({text, stories: found.size, topics: new Set([...found].map(topicOf)).size})).sort((a, b) => b.stories - a.stories || a.text.localeCompare(b.text));
+  return {stories: stories.length, names: ranked(names).filter(item => item.stories > 1), phrases: ranked(phrases).filter(item => item.stories >= 3 && item.topics > 1)};
+}

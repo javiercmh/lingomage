@@ -72,7 +72,7 @@ not systematic, unless a review says otherwise.
 | Topic | Review | Decision it informs |
 | --- | --- | --- |
 | Learner self-report and levels | [Reading self-assessment](self-assessment.md), [level descriptors](level-descriptors.md) | [PED-001](../pedagogy/PED-001-learner-self-report.md) |
-| Generation at a target level | [Level-guided generation](level-guided-generation.md), [level indicators](level-indicators.md) | [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
+| Generation at a target level | [Level-guided generation](level-guided-generation.md), [level indicators](level-indicators.md), [story measures](story-measures.md) | [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
 | Reading support, glossing, extensive reading and repeated encounters | [Reading and glossing](reading-and-glossing.md), [lexical-unit terminology](lexical-units.md) | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Beyond-definition reading explanations: syntax, reference, connectives, multiword units, aspect and implied meaning per language | [L2 reading explanations](l2-reading-explanations.md) (provisional, Consensus records only) | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) Explain and Define (no change yet) |
 | Story memory: rolling summaries, compaction, event importance and graph structure | [Story memory](story-memory.md) | [PED-003](../pedagogy/PED-003-story-memory-and-paths.md) |
