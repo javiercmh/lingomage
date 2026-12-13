@@ -162,6 +162,9 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   dom.$('reader-goal').value = '';
   await dom.$('reader-edit-submit').dispatch('click');
   assert.equal(story.chapters[0].versions.at(-1).goal, '', 'a cleared goal is saved as empty, not inherited');
+  const order = ['id="reader-edit-dialog"', 'id="reader-prompt"', 'id="reader-goal"', 'id="reader-edit-options"', 'id="reader-level"', 'id="reader-scope-group"', 'id="reader-edit-submit"'].map(part => html.indexOf(part));
+  assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), 'the sheet asks for the request first and folds level and scope into one row');
+  assert.ok(html.indexOf('id="reader-edit-dialog"') < html.indexOf('id="continue-choice-dialog"'), 'Back closes the last open dialog in the page, and the choice can open above the request sheet');
   console.log('PASS Continue and Rewrite carry the goal over, send it as input.goal and save it on the new version');
 }
 

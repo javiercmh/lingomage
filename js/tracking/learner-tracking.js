@@ -11,8 +11,8 @@ import { speech } from '../bridge.js';
 import { baseLanguage, languageKey, resolveLocale } from '../core/locales.js';
 
 // Reading time pauses while something covers or replaces the story: a vocabulary note (or Define) popover,
-// another dialog over the reader, the story actions menu, the chapter or text-size panel, or the Continue form.
-export const COVERING_ELEMENTS = ['word-note-popover', 'reader-actions-menu', 'reader-navigation-panel', 'reader-preferences-panel', 'reader-edit-panel'];
+// another dialog over the reader (the Continue sheet included), the story actions menu, or the chapter or text-size panel.
+export const COVERING_ELEMENTS = ['word-note-popover', 'reader-actions-menu', 'reader-navigation-panel', 'reader-preferences-panel'];
 export function readerCovered($, document) {
   return COVERING_ELEMENTS.some(id => !$(id).hidden) || Boolean(document.querySelector?.('dialog[open]:not(#reader-dialog)'));
 }

@@ -44,7 +44,7 @@ export function createReaderRequests({
     if (shared) state.requestId = id;
     let running = true;
     config.onTaskStarted?.();
-    const panel = requestPanel || (['continue','rewrite'].includes(kind) ? $('reader-edit-panel') : $('reader-help'));
+    const panel = requestPanel || (['continue','rewrite'].includes(kind) ? $('reader-chapter-status') : $('reader-help'));
     const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'small-btn reader-ai-cancel'; cancel.textContent = t('Cancel request');
     let cancelled = false;
     cancel.addEventListener('click', async () => { if (shared ? state.requestId !== id : !running) return; cancel.disabled = true; cancelled = true; if (config.signal) config.signal.cancelledByUser=true; try { await ai.cancel(id); } catch (error) { cancelled = false; cancel.disabled = false; toast(localize(`Could not cancel: ${error.message}`)); } });

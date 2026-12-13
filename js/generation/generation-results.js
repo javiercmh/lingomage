@@ -44,7 +44,7 @@ export function createGenerationResults({
     if (selectedPath(story)?.id !== op.target?.pathId) return false;
     if ($('word-note-popover')?.hidden === false || $('selection-toolbar')?.hidden === false) return false;
     if (state.player || state.explanationSelectionMode) return false;
-    if (['continue-choice-dialog', 'share-dialog', 'reader-delete-dialog', 'reader-removal-dialog', 'notes-rebuild-dialog', 'memory-rebuild-dialog'].some(id => $(id)?.open)) return false;
+    if (['continue-choice-dialog', 'reader-edit-dialog', 'share-dialog', 'reader-delete-dialog', 'reader-removal-dialog', 'notes-rebuild-dialog', 'memory-rebuild-dialog'].some(id => $(id)?.open)) return false;
     return elementInView($('reader-chapter-status'), true);
   }
   function scrollToChapterStart() {
@@ -57,7 +57,7 @@ export function createGenerationResults({
   function openRewriteResult(story, op) {
     state.readerChapter = op.target.index;
     state.readerPositions[`${story.id}:path-${op.id}`] = { chapterId: op.target.chapterId, scrollTop: 0 };
-    $('reader-edit-panel').hidden = true; state.readerEditDraft = null;
+    state.readerEditDraft = null;
     updateReader();
     if ($('reader-dialog').open) scrollToChapterStart();
     persistReaderPosition();
@@ -76,7 +76,7 @@ export function createGenerationResults({
     state.readerChapter = index;
     if (state.readerPositions) state.readerPositions[`${story.id}:${targetPath.id}`] = { chapterId: `chapter-${op.id}`, scrollTop: 0 };
     persistReaderPosition?.();
-    $('reader-edit-panel').hidden = true; state.readerEditDraft = null;
+    state.readerEditDraft = null;
     if ($('reader-chapter-status')) $('reader-chapter-status').hidden = true;
     updateReader();
     scrollToChapterStart();
@@ -134,7 +134,7 @@ export function createGenerationResults({
       }
       if (state.readerId === story.id && $('reader-dialog').open && selectedPath(story).id === op.target.pathId) {
         const scrollTop = readerPanel().scrollTop, focused = document.activeElement;
-        $('reader-edit-panel').hidden = true; state.readerEditDraft = null;
+        state.readerEditDraft = null;
         renderChapterNavigation(story); renderReaderActions(); updateReaderNavigation();
         readerPanel().scrollTop = scrollTop; if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
       }
@@ -211,7 +211,7 @@ export function createGenerationResults({
       if (offer) { offerChapter(op, story, ready.message); keepWarmup(op, 'warmup-ready-reader'); }
       if (state.readerId === story.id && $('reader-dialog').open && selectedPath(story).id === op.target.pathId) {
         const scrollTop = readerPanel().scrollTop, focused = document.activeElement;
-        $('reader-edit-panel').hidden = true; state.readerEditDraft = null;
+        state.readerEditDraft = null;
         renderChapterNavigation(story); renderReaderActions(); updateReaderNavigation();
         readerPanel().scrollTop = scrollTop; if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
       }
@@ -223,7 +223,7 @@ export function createGenerationResults({
     }
     if (state.readerId === story.id) {
       if (op.kind === 'rewrite') openRewriteResult(story, op);
-      else { $('reader-edit-panel').hidden=true; state.readerEditDraft=null; updateReader(); }
+      else updateReader(); // examples: a Continue request being written stays open
     }
     toast(op.kind === 'examples' ? t('Examples saved') : t('New storyline created'));
   }

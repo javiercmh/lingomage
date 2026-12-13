@@ -160,7 +160,7 @@ globalThis.getComputedStyle ??= () => ({ fontSize: '16px', getPropertyValue: () 
   const story3 = { id: 'S', language: 'de', chapters: [chapter('one'), chapter('two'), chapter('three')], activePathId: 'original' };
   const panel = { scrollTop: 321, addEventListener() {}, classList: { toggle() {} }, getBoundingClientRect: () => ({ top: 0, bottom: 800, left: 0, right: 360, width: 360, height: 800 }) };
   const state = { stories: [story3], readerId: 'S', readerChapter: 2, readerPositions: {} };
-  let restoredMode;
+  let restoredMode, shown = false;
   const view = createReaderView(deps({
     $: dom.$,
     state,
@@ -169,13 +169,12 @@ globalThis.getComputedStyle ??= () => ({ fontSize: '16px', getPropertyValue: () 
     selectionMenuRouter: { reset() {} },
     usage: { setReader() {}, checkpoint() {} },
     settingsFeedback: { sync() {} },
-    // The real panel fills its fields from the prefill (tests/continue-flow.mjs); the stub records it the same way.
-    showEditPanel: (mode, continueMode, prefill) => { restoredMode = mode; if (prefill) { dom.$('reader-prompt').value = prefill.prompt; dom.$('reader-goal').value = prefill.goal; } },
+    restoreEditDraft: () => { restoredMode = state.readerEditDraft.mode; assert.equal(shown, true, 'the sheet opens above the reader'); },
     closeStoryMenu() {},
     clearExplanationSelection() {}
   }));
   dom.$('reader-dialog').querySelector = () => panel;
-  dom.$('reader-dialog').showModal = () => {};
+  dom.$('reader-dialog').showModal = () => { shown = true; };
   dom.$('reader-dialog').open = true;
 
   view.rememberReaderPosition();
@@ -189,9 +188,9 @@ globalThis.getComputedStyle ??= () => ({ fontSize: '16px', getPropertyValue: () 
   view.openReader(story3);
   assert.equal(state.readerChapter, 0);
   assert.equal(restoredMode, 'rewrite');
-  assert.equal(dom.$('reader-prompt').value, 'Keep a clue');
-  assert.equal(dom.$('reader-goal').value, 'Past tenses');
-  assert.equal(dom.$('reader-edit-error').textContent, 'Provider failed');
+  restoredMode = undefined; state.readerEditDraft.dismissed = true;
+  view.openReader(story3);
+  assert.equal(restoredMode, undefined, 'a request the learner closed does not open by itself');
   console.log('PASS reopening a failed chapter request restores its original chapter and prompt');
 
   const emptyChapters = { id: 'E', language: 'de', title: 'T', story: 'Text.', chapters: [] };

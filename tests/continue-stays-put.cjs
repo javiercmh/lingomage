@@ -66,7 +66,7 @@ const assert = require('node:assert/strict');
     Object.assign(context, createGenerationResults(deps({ ...context, runtime })));
     const generation = value => { runtime.readerGeneration = JSON.parse(JSON.stringify(value)); };
     const status = () => JSON.parse(JSON.stringify(runtime.readerGeneration));
-    return { context, calls, panel, focused, edit: getEl('reader-edit-panel'), loading, generation, status, story };
+    return { context, calls, panel, focused, edit: getEl('reader-edit-dialog'), loading, generation, status, story };
   }
 
   const continueOp = (extra = {}) => ({ id: 'op1', kind: 'continue', target: { storyId: 'story', pathId: 'original', entries: [{ chapterId: 'c1', versionId: 'v1' }, { chapterId: 'c2', versionId: 'v2' }], ...extra.target }, ...extra, target: { storyId: 'story', pathId: 'original', entries: [{ chapterId: 'c1', versionId: 'v1' }, { chapterId: 'c2', versionId: 'v2' }], ...(extra.target || {}) } });

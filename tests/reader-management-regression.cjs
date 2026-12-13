@@ -339,7 +339,7 @@ const assert = require('node:assert/strict');
 
     $('reader-level').value = 'A1';
     $('reader-scope').value = 'scene';
-    $('reader-edit-panel').dataset = { mode: 'continue' };
+    $('reader-edit-dialog').dataset = { mode: 'continue' };
     $('reader-prompt').value = '';
     const submit = () => $('reader-edit-submit').dispatch('click');
 
@@ -360,7 +360,7 @@ const assert = require('node:assert/strict');
     assert.equal(requested.recentProse, 'Start');
     assert.equal(story.paths[1].entries[1].versionId, 'bx');
 
-    $('reader-edit-panel').dataset.mode = 'rewrite';
+    $('reader-edit-dialog').dataset.mode = 'rewrite';
     c.state.readerChapter = 1;
     await submit();
     assert.equal(c.selectedPath(story).name, 'Alternate 4');

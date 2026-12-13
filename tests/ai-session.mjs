@@ -300,7 +300,7 @@ for (const [kind, language, stages] of [
       }));
       dom.$('reader-level').value = 'A1';
       dom.$('reader-scope').value = 'scene';
-      dom.$('reader-edit-panel').dataset = { mode: 'continue', continueMode: 'append' };
+      dom.$('reader-edit-dialog').dataset = { mode: 'continue', continueMode: 'append' };
       dom.$('reader-prompt').value = '';
       await dom.$('reader-edit-submit').dispatch('click');
       assert.deepEqual(order, ['releaseSavedInference', 'session.run:enter', 'prepareStoryMemory', 'runContentOperation', 'session.run:exit'], 'Cleanup happens before the session and summary preparation runs inside it');

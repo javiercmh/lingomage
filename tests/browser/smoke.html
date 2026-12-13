@@ -108,8 +108,8 @@ document.querySelector('#run').addEventListener('click',async event=>{
   assert(!doc().querySelector('.word-note-skeleton') && (await glossaryNotes()).length===before,'Define rewrote a note the word already shows');
   selection.removeAllRanges();pass('Define writes a note for the selected occurrence and reopens a shown note without a request');
   for(const [button,mode] of [['continue-story','continue'],['reader-menu-rewrite','rewrite']]){
-   field(button).click();assert(field('reader-edit-panel').dataset.mode===mode,'Wrong edit mode');field('reader-edit-submit').click();
-   await until(()=>field('reader-edit-panel').hidden && !field('reader-edit-submit').disabled,'Chapter edit did not finish');
+   field(button).click();assert(field('reader-edit-dialog').dataset.mode===mode,'Wrong edit mode');field('reader-edit-submit').click();
+   await until(()=>!field('reader-edit-dialog').open && !field('reader-edit-submit').disabled,'Chapter edit did not finish');
    assert(field('reader-story').textContent.trim(),'Chapter edit cleared prose');pass(`${mode}: saves and refreshes the reader`);
   }
   await closeReader();tab('create');change('language','de');change('difficulty','A1');field('generate').click();await until(()=>!field('loading-card').hidden,'Request did not start');field('cancel-generation').click();

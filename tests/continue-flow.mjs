@@ -116,7 +116,7 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   dom.$('reader-level').value = 'A1';
   dom.$('reader-scope').value = 'scene';
   dom.$('reader-prompt').value = 'Next';
-  dom.$('reader-edit-panel').dataset.mode = 'continue';
+  dom.$('reader-edit-dialog').dataset.mode = 'continue';
   const submit = () => dom.$('reader-edit-submit').dispatch('click');
 
   await submit();
@@ -147,7 +147,7 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   dom.$('reader-prompt').value = 'Next';
   const later = JSON.stringify(story3.chapters.slice(1));
   state.readerChapter = 0;
-  dom.$('reader-edit-panel').dataset.mode = 'rewrite';
+  dom.$('reader-edit-dialog').dataset.mode = 'rewrite';
   await submit();
   assert.equal(story3.chapters[0].versions.length, 2);
   assert.equal(story3.chapters[0].versions[1].sourceVersionId, 'onev');
@@ -178,7 +178,7 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   assert.equal(JSON.stringify(story3.paths[0].entries), untouchedOriginal);
 
   state.readerChapter = 0;
-  dom.$('reader-edit-panel').dataset.mode = 'continue';
+  dom.$('reader-edit-dialog').dataset.mode = 'continue';
   await submit();
   assert.equal(model.selectedPath(story3).entries.length, 3);
   assert.equal(requested.recentProse, 'Text four');
@@ -186,10 +186,11 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   console.log('PASS middle rewrite excludes its old events; continuation from earlier reading appends only to selected path');
 
   state.readerChapter = 0;
-  dom.$('reader-edit-panel').dataset.mode = 'rewrite';
+  dom.$('reader-edit-dialog').dataset.mode = 'rewrite';
   dom.$('reader-prompt').value = 'Next';
   console.log('PASS blank and whitespace continuation/rewrite prompts generate with explicit defaults and preserve empty provenance');
 
+  dom.$('reader-dialog').open = true;
   readerAiImpl = async () => { throw Error('provider failed'); };
   await submit();
   assert.equal(dom.$('reader-prompt').value, 'Next');
@@ -197,6 +198,7 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   assert.equal(state.activeChapterRequest, null);
   assert.equal(state.readerEditDraft.chapterId, story3.chapters[0].id);
   assert.ok(dom.$('reader-edit-error').textContent.includes('Submit again to retry'));
+  assert.equal(dom.$('reader-edit-dialog').open, true, 'a failure without saved progress opens the sheet again');
   console.log('PASS failed chapter request clears loading and retains an anchored prompt for explicit retry');
 
   readerAiImpl = async () => {
@@ -211,4 +213,42 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   assert.equal(state.readerEditDraft.error, contextError);
   assert.equal(dom.$('reader-prompt').value, 'Next');
   console.log('PASS story-context failures before a checkpoint show bounded, redacted host reasons with explicit retry');
+
+  // Dismissing keeps a changed request for the same chapter; nothing opens by itself afterwards.
+  const sheet = dom.$('reader-edit-dialog');
+  await dom.$('reader-edit-close').dispatch('click');
+  assert.equal(sheet.open, false);
+  assert.equal(state.readerEditDraft.dismissed, true);
+  state.readerEditDraft = null;
+  await dom.$('reader-menu-rewrite').dispatch('click');
+  await dom.$('reader-edit-close').dispatch('click');
+  assert.equal(state.readerEditDraft, null, 'an unchanged request leaves nothing behind');
+  for (const dismiss of [() => dom.$('reader-edit-close').dispatch('click'), () => sheet.dispatch('click'), async () => { await sheet.dispatch('cancel'); sheet.close(); }]) {
+    state.readerEditDraft = null;
+    await dom.$('reader-menu-rewrite').dispatch('click');
+    dom.$('reader-prompt').value = 'A storm arrives';
+    await dismiss();
+    assert.equal(sheet.open, false);
+    dom.$('reader-prompt').value = '';
+    await dom.$('reader-menu-rewrite').dispatch('click');
+    assert.equal(dom.$('reader-prompt').value, 'A storm arrives', 'the closed request comes back');
+    assert.equal(dom.$('reader-edit-error').textContent, '');
+    await dom.$('reader-edit-close').dispatch('click');
+  }
+  console.log('PASS closing the request sheet by ×, backdrop or Back keeps what was typed for the same chapter');
+
+  state.readerEditDraft = null;
+  readerAiImpl = async () => { dom.document.querySelector = () => ({}); throw Error('provider failed'); };
+  await dom.$('reader-menu-rewrite').dispatch('click');
+  dom.$('reader-prompt').value = 'Next';
+  await submit();
+  assert.equal(sheet.open, false, 'a failure never covers another open dialog');
+  assert.equal(state.readerEditDraft.dismissed, false, 'the status bar or reopening the story shows it');
+  dom.document.querySelector = () => null;
+  dom.$('reader-dialog').open = false;
+  readerAiImpl = async () => { throw Error('provider failed'); };
+  state.readerEditDraft = null;
+  await submit();
+  assert.equal(sheet.open, false, 'a failure after leaving the reader opens nothing over another screen');
+  console.log('PASS a failed request reopens its sheet only over an uncovered reader');
 }

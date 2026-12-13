@@ -41,9 +41,9 @@ async function seedHeld(){await write('data/stories.json',[twoPathStory,otherSto
 async function openStory(title){doc().querySelector('[data-view="library"]').click();await until(()=>[...doc().querySelectorAll('.story-open')].some(b=>b.textContent.includes(title)),`Story ${title} missing`);[...doc().querySelectorAll('.story-open')].find(b=>b.textContent.includes(title)).click();await until(()=>field('reader-dialog').open,'Reader did not open');}
 async function closeReader(){frame.contentWindow.history.back();await until(()=>!field('reader-dialog').open,'Reader did not close');}
 const panel=()=>doc().querySelector('.reader-panel');
-async function openContinueAppend(){field('continue-story').click();await until(()=>field('continue-choice-dialog').open||!field('reader-edit-panel').hidden,'Continue flow did not open');if(field('continue-choice-dialog').open){field('continue-choice-append').click();await until(()=>!field('reader-edit-panel').hidden,'Continue edit panel did not open');}}
+async function openContinueAppend(){field('continue-story').click();await until(()=>field('continue-choice-dialog').open||field('reader-edit-dialog').open,'Continue flow did not open');if(field('continue-choice-dialog').open){field('continue-choice-append').click();await until(()=>field('reader-edit-dialog').open,'Continue edit panel did not open');}}
 async function startHeld(mode, scrollMid = true){await seedHeld();await openStory('Der Markt');
- if(mode==='continue')await openContinueAppend();else{field('reader-menu-rewrite').click();await until(()=>!field('reader-edit-panel').hidden,'Edit panel did not open');}
+ if(mode==='continue')await openContinueAppend();else{field('reader-menu-rewrite').click();await until(()=>field('reader-edit-dialog').open,'Edit panel did not open');}
  if(scrollMid){panel().scrollTop=260;await delay(150);} // mid-prose: pill appears when card is scrolled out of view
  field('reader-edit-submit').click();
  if(scrollMid)await until(()=>!field('reader-generation-bar').hidden,'Generation status did not appear');else await until(()=>!field('reader-chapter-status').hidden,'Chapter status card did not appear');}

@@ -6,7 +6,7 @@ import { localize, t } from '../core/i18n.js';
 
 export function createGenerationBar({
   $, activeChapter, activeVersion, releaseWarmup = () => {}, maybeStartBackgroundContext, notesProgressMessage, openReader,
-  persistReaderPosition, persistReaderStory, readerPanel, readerStory, releaseInvalidReaderResponse,
+  persistReaderPosition, persistReaderStory, readerPanel, readerStory, releaseInvalidReaderResponse, restoreEditDraft,
   rememberReaderPosition, revealRecovery, runtime, savePendingReaderResult, selectedPath, setView, state, toast,
   updateReader
 }) {
@@ -247,7 +247,9 @@ export function createGenerationBar({
       if (!story) { await closeReader(); setView('create'); if (op) revealRecovery(op); return; } // a modal reader would leave the Create page inert
       await ensureReaderOpen(story);
       if (op?.target?.storyId === story.id) { revealRecovery(op); return; }
-      revealCard(story.memoryRebuild ? $('reader-memory-recovery') : document.querySelector('.help-request-recovery') || $('reader-edit-panel')); return;
+      const recovery = story.memoryRebuild ? $('reader-memory-recovery') : document.querySelector('.help-request-recovery');
+      if (recovery) revealCard(recovery); else restoreEditDraft();
+      return;
     }
     const focusTarget = await openTargetChapter(status);
     if (!focusTarget) return;

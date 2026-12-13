@@ -33,7 +33,7 @@ export function createReaderControls({
     }
     updateReaderNavigation(); renderReaderGeneration();
   });
-  $('chapter-select').addEventListener('change', () => { closeReaderPanels(true); if (!state.readerEditBusy) { $('reader-edit-panel').hidden = true; state.readerEditDraft = null; } state.readerChapter = Number($('chapter-select').value); state.readerVersion = 0; clearExplanationSelection(); updateReader(); });
+  $('chapter-select').addEventListener('change', () => { closeReaderPanels(true); state.readerChapter = Number($('chapter-select').value); state.readerVersion = 0; clearExplanationSelection(); updateReader(); });
   $('path-list').addEventListener('click', event => {
     const button = event.target?.closest?.('.storyline-option');
     const nextId = button?.dataset?.pathId;
@@ -46,7 +46,7 @@ export function createReaderControls({
     const position = state.readerPositions[`${story.id}:${selectedPath(story).id}`];
     state.readerChapter = Math.max(0, pathChapters(story).findIndex(chapter => chapter.id === position?.chapterId));
     const keepNavigation = !$('reader-navigation-panel').hidden;
-    $('reader-edit-panel').hidden = true; state.readerEditDraft = null; updateReader(keepNavigation);
+    updateReader(keepNavigation);
     setRestoringPathPosition(true); restoreReaderPosition(position);
     requestAnimationFrame(() => {
       setRestoringPathPosition(false);
@@ -63,8 +63,8 @@ export function createReaderControls({
     const next = options[(current + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length];
     next.focus();
   });
-  $('chapter-prev').addEventListener('click', () => { if (state.readerChapter > 0) { state.readerChapter--; clearExplanationSelection(); if (!state.readerEditBusy) { $('reader-edit-panel').hidden = true; state.readerEditDraft = null; } } updateReader(); });
-  $('chapter-next').addEventListener('click', () => { if (state.readerChapter < pathChapters(readerStory()).length - 1) { state.readerChapter++; clearExplanationSelection(); if (!state.readerEditBusy) { $('reader-edit-panel').hidden = true; state.readerEditDraft = null; } } updateReader(); });
+  $('chapter-prev').addEventListener('click', () => { if (state.readerChapter > 0) { state.readerChapter--; clearExplanationSelection(); } updateReader(); });
+  $('chapter-next').addEventListener('click', () => { if (state.readerChapter < pathChapters(readerStory()).length - 1) { state.readerChapter++; clearExplanationSelection(); } updateReader(); });
   readerPanels.initialize();
   $('furigana-toggle').addEventListener('change', () => { state.furigana = $('furigana-toggle').checked; keepReaderLocation(() => { $('reader-story').classList.toggle('hide-furigana', !state.furigana); $('reader-title').classList.toggle('hide-furigana', !state.furigana); requestAnimationFrame(fitReaderTitle); }); document.querySelectorAll('#reader-help .story-text').forEach(node => node.classList.toggle('hide-furigana', !state.furigana)); trySaveSettings(); });
   return {};

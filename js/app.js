@@ -323,7 +323,7 @@ const {
   $, LANGUAGES: LANGUAGE_LABELS, PROFILE_DEFINITIONS, SPEECH_LANGUAGES,
   activateStoryText: (...args) => activateStoryText(...args),
   clearExplanationSelection: (...args) => clearExplanationSelection(...args), closeStoryMenu,
-  confirmStoryDeletion, fillLevelOptions, fillScopeOptions, fitReaderTitle: (...args) => fitReaderTitle(...args),
+  confirmStoryDeletion, fitReaderTitle: (...args) => fitReaderTitle(...args),
   pendingDeletionBlocked, persistReaderStory, persistStories, renderChapterNotes: (...args) => renderChapterNotes(...args),
   renderChapterBrief: (...args) => renderChapterBrief(...args),
   adoptBackEntry: () => backNavigation.adopt(), closeTopLayer: () => closeReaderLayer(),
@@ -338,7 +338,7 @@ const {
   renderReaderListen: (...args) => renderReaderListen(...args),
   renderSavedHelp: (...args) => renderSavedHelp(...args),
   savePendingReaderResult: (...args) => savePendingReaderResult(...args),
-  selectionMenuRouter, setView, settingsFeedback, showEditPanel: (...args) => showEditPanel(...args),
+  selectionMenuRouter, setView, settingsFeedback, restoreEditDraft: (...args) => restoreEditDraft(...args),
   showExplanationForHelp: (...args) => showExplanationForHelp(...args), startExposure, state, stopExposure,
   stopSpeech: (...args) => stopSpeech(...args), toast, trySaveSettings, usage
 });
@@ -354,7 +354,7 @@ const {
   notesProgressMessage: (...args) => notesProgressMessage(...args),
   openReader, persistReaderPosition, persistReaderStory, readerPanel, readerStory,
   releaseInvalidReaderResponse: (...args) => releaseInvalidReaderResponse(...args),
-  rememberReaderPosition, revealRecovery: (...args) => revealRecovery(...args), runtime,
+  rememberReaderPosition, restoreEditDraft: (...args) => restoreEditDraft(...args), revealRecovery: (...args) => revealRecovery(...args), runtime,
   savePendingReaderResult: (...args) => savePendingReaderResult(...args),
   selectedPath, setView, state, toast, updateReader
 });
@@ -462,7 +462,7 @@ createReaderControls({
   updateReader, updateReaderNavigation
 });
 const {
-  showEditPanel
+  restoreEditDraft, showEditPanel
 } = createContinueFlow({
   $, activeVersion, aiSession, closeReaderActions, createChapterLoading, elementInView, estimateFor,
   fillLevelOptions, fillScopeOptions, guideFor, LANGUAGES, levelDefinition, LEVELS, normalizeChapters,

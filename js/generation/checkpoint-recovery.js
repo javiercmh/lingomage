@@ -54,7 +54,7 @@ export function createCheckpointRecovery({
       const instruction=document.createElement('span'); instruction.className='helper';
       copy.append(heading,task,instruction);
       const button=document.createElement('button'); button.type='button'; button.className='small-btn'; button.textContent=t('Review unfinished generation');
-      button.addEventListener('click',()=>showPendingRecovery()); notice.append(copy,button); $('reader-edit-panel').before(notice);
+      button.addEventListener('click',()=>showPendingRecovery()); notice.append(copy,button); $('reader-continue-row').after(notice);
     }
     // Create and the owning reader already provide full recovery controls on the same screen.
     notice.hidden=!op || runtime.pipeline.busy || op.target?.storyId === state.readerId;
@@ -67,7 +67,6 @@ export function createCheckpointRecovery({
     if (op && runtime.pipeline.busy && op.kind === 'create' && !runtime.creatingStory && $('loading-card').hidden) { resumedCreateCard = true; $('story-form').hidden = true; $('loading-card').hidden = false; }
     if (resumedCreateCard && !runtime.pipeline.busy) { resumedCreateCard = false; $('loading-card').hidden = true; $('story-form').hidden = false; }
     if (op && runtime.pipeline.busy && ['continue','rewrite'].includes(op.kind)) {
-      if (op.target?.storyId === state.readerId && $('reader-edit-panel')) $('reader-edit-panel').hidden = true;
       if (!state.activeChapterRequest) {
         const copy = typeof chapterLoadingCopy === 'function' ? chapterLoadingCopy(op.kind, op.target) : null;
         state.activeChapterRequest = { storyId: op.target.storyId, loading: createChapterLoading(op.kind, copy), resumed: true, opened: false };
@@ -122,7 +121,7 @@ export function createCheckpointRecovery({
     }
     for (const id of ['checkpoint-recovery-create','checkpoint-recovery-profile','checkpoint-recovery-reader']) {
       const box = $(id);
-      if (id === 'checkpoint-recovery-reader') { const anchor = op?.kind === 'examples' ? $('reader-help-section') : $('reader-edit-panel'); if (anchor.nextElementSibling !== box) anchor.after?.(box); }
+      if (id === 'checkpoint-recovery-reader') { const anchor = op?.kind === 'examples' ? $('reader-help-section') : $('reader-continue-row'); if (anchor.nextElementSibling !== box) anchor.after?.(box); }
       const hidden = !op || id === 'checkpoint-recovery-reader' && (op.target?.storyId !== state.readerId || runtime.pipeline.busy && state.activeChapterRequest?.storyId === op.target?.storyId) || id === 'checkpoint-recovery-create' && runtime.pipeline.busy && !$('loading-card').hidden;
       const messageText = !op ? '' : runtime.pipeline.busy ? stageMessage : op.discardRequested ? recoverySummary(op) : op.promptVersion !== PROMPT_VERSION || op.safeguardVersion !== SAFEGUARD_VERSION ? t('This saved request belongs to an older app definition. Discard it to start with the current requirements.') : recoverySummary(op);
       const resumeText = !op ? '' : op.discardRequested ? t('Try again') : op.stage === 'applied' || pendingRequests(op).some(request => request.completed) ? t('Finish request') : op.stage === 'ready' ? t('Save response') : op.error ? t('Retry') : t('Resume');

@@ -16,11 +16,11 @@ import { indexGlossaryTriggers } from './reader-activation.js';
 
 export function createReaderView({
   $, LANGUAGES, PROFILE_DEFINITIONS, SPEECH_LANGUAGES, activateStoryText, clearExplanationSelection,
-  closeStoryMenu, confirmStoryDeletion, fillLevelOptions, fillScopeOptions, fitReaderTitle,
+  closeStoryMenu, confirmStoryDeletion, fitReaderTitle,
   pendingDeletionBlocked, persistReaderStory, persistStories, readerAi, readingDescription, recordNoteLookup,
   releaseInvalidReaderResponse, renderCheckpointRecovery, renderGenerationRecovery, renderMemoryRebuild,
   renderPendingReaderResult, renderReaderGeneration, renderReaderListen, renderSavedHelp,
-  savePendingReaderResult, selectionMenuRouter, setView, settingsFeedback, showEditPanel, showExplanationForHelp,
+  savePendingReaderResult, selectionMenuRouter, setView, settingsFeedback, restoreEditDraft, showExplanationForHelp,
   startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage, renderChapterNotes = () => {}, renderChapterBrief = () => {}, adoptBackEntry = () => false, closeTopLayer = () => false
 }) {
   // Reader management preserves exact shared versions across surviving paths.
@@ -58,7 +58,6 @@ export function createReaderView({
   function openBookmark(mark, chapterIndex) {
     closeReaderPanels(true);
     if (chapterIndex !== state.readerChapter) {
-      if (!state.readerEditBusy) { $('reader-edit-panel').hidden = true; state.readerEditDraft = null; }
       state.readerChapter = chapterIndex; clearExplanationSelection(); updateReader();
     }
     scrollToTextOffset(mark.textOffset, JUMP_GAP);
@@ -167,7 +166,7 @@ export function createReaderView({
       if (!remaining || !remaining.entries.some(entry => entry.chapterId === state.readerPositions[key].chapterId)) delete state.readerPositions[key];
     }
     if (state.readerEditDraft?.storyId === story.id) state.readerEditDraft = null;
-    clearExplanationSelection(); closeWordNote(); $('reader-edit-panel').hidden = true;
+    clearExplanationSelection(); closeWordNote();
     // The chapter that took the deleted one's place, else the one before.
     state.readerChapter = target.kind === 'path' ? 0 : target.kind === 'chapter' ? Math.min(target.index, candidate.paths.find(item => item.id === path.id).entries.length - 1) : target.index - 1;
     $('reader-removal-dialog').close(); state.readerRemoval = null;
@@ -288,18 +287,18 @@ export function createReaderView({
     // An empty legacy chapters array must be replaced too, or synthesized paths would point at chapters that are not saved.
     state.readerId = story.id; if (!story.chapters?.length) story.chapters = normalizeChapters(story);
     clearExplanationSelection();
-    const draft = state.readerEditDraft?.storyId === story.id ? state.readerEditDraft : null;
+    const draft = state.readerEditDraft?.storyId === story.id && !state.readerEditDraft.dismissed ? state.readerEditDraft : null;
     if (draft?.pathId && story.paths?.some(path => path.id === draft.pathId)) story.activePathId = draft.pathId;
     const position = draft ? { chapterId: draft.chapterId } : state.readerPositions[`${story.id}:${selectedPath(story).id}`];
     state.readerChapter = Math.max(0, pathChapters(story).findIndex(chapter => chapter.id === position?.chapterId));
-    $('reader-help-section').hidden = true; $('reader-edit-panel').hidden = true; $('reader-prompt').value = '';
+    $('reader-help-section').hidden = true;
     updateReader();
-    if (draft) { showEditPanel(draft.mode, draft.continueMode, { goal: draft.goal || '', prompt: draft.prompt }); if (draft.difficulty) { fillLevelOptions($('reader-level'),story.language,draft.difficulty); $('reader-level-description').textContent=readingDescription(story.language,draft.difficulty); } if (draft.scope) fillScopeOptions($('reader-scope'),draft.scope,$('reader-scope-description')); $('reader-edit-error').textContent = draft.error; }
     const entry = { ...(history.state && typeof history.state === 'object' ? history.state : {}), lingomageReader: story.id, lingomageGuard: false };
     const adopted = adoptBackEntry();
     if (state.readerHistoryEntry || adopted) history.replaceState(entry, ''); else history.pushState(entry, '');
     state.readerHistoryEntry = true;
     selectionMenuRouter.reset(); $('reader-dialog').showModal(); usage.setReader({ storyId: story.id, language: languageKey(story.language) }); setReaderViewport({ width: window.innerWidth, height: window.innerHeight }); restoreReaderPosition(position); rememberReaderPosition(); rememberReaderLocation(); updateReaderNavigation(); placeBookmarks(); renderGenerationRecovery(); if (typeof renderReaderGeneration === 'function') { renderReaderGeneration(); if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => renderReaderGeneration()); } settingsFeedback.sync();
+    if (draft) restoreEditDraft(); // above the reader, so only once the reader is open
   }
   $('reader-dialog').addEventListener('close', () => {
     usage.setReader(null); stopExposure();
@@ -308,6 +307,7 @@ export function createReaderView({
     if (state.readerHistoryEntry && !state.switchingReader) { state.readerHistoryEntry = false; history.back(); }
     for (const id of ['reader-delete-dialog', 'reader-removal-dialog']) if ($(id).open) $(id).close();
     if ($('continue-choice-dialog')?.open) $('continue-choice-dialog').close();
+    if ($('reader-edit-dialog')?.open) $('reader-edit-dialog').close();
     if ($('reader-brief-dialog')?.open) $('reader-brief-dialog').close();
     closeReaderPanels(); closeReaderActions(); stopSpeech(); state.speechVersionKey = ''; closeWordNote(); rememberReaderPosition(); persistReaderPosition(); clearExplanationSelection(); setView('library');
   });
