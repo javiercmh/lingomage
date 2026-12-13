@@ -110,3 +110,22 @@ function setup() {
   $('reader-dialog').dispatch('close');
   console.log('PASS reader scrollbar: drag, bookmark stops, keys, short text');
 }
+
+{
+  // Lines of 20 characters and 20px. As in the browser, a paragraph gap's second line break reports a box
+  // one line below the paragraph it precedes (the gap's negative margin).
+  const createReaderPosition = await loadFactory('js/reader/reader-position.js', 'createReaderPosition');
+  const { $, document } = stubDom(), line = 'x'.repeat(20), story = `${line}\n\n${line}${line}\n\n${line}`;
+  const tops = [...story].map((c, i) => i < 20 ? 0 : i === 20 ? 0 : i === 21 ? 50 : i < 42 ? 30 : i < 62 ? 50 : i === 62 ? 50 : i === 63 ? 100 : 80);
+  const root = $('reader-story'), node = { nodeValue: story }; root.textContent = story;
+  globalThis.NodeFilter = { SHOW_TEXT: 4, FILTER_ACCEPT: 1, FILTER_REJECT: 2 };
+  document.createTreeWalker = () => { let done = false; return { nextNode: () => done ? null : (done = true, node) }; };
+  document.createRange = () => ({ setStart(_, at) { this.at = at; }, setEnd() {}, getBoundingClientRect() { return { top: tops[this.at], bottom: tops[this.at] + 20, height: 20 }; } });
+  globalThis.document = document;
+  const { textOffsetAt, textOffsetRect } = createReaderPosition(deps({ $, activeVersion: () => ({ story }) }));
+  for (let y = 0; y <= 80; y++) assert(textOffsetRect(textOffsetAt(y)).top + 2.5 >= y, `the line found at ${y} is not covered`);
+  assert.equal(textOffsetRect(textOffsetAt(10)).top, 30, 'a half covered line is skipped');
+  assert.equal(textOffsetRect(textOffsetAt(40)).top, 50, 'a paragraph gap never leads back to a covered line');
+  assert.equal(textOffsetAt(95), null, 'no whole line left');
+  console.log('PASS reader position: first uncovered line across paragraph gaps');
+}

@@ -1,6 +1,9 @@
 // Reading location and scroll-position restore across rotation, reflow, and reader reopen.
 import { canonicalRange } from './reader-player.js';
 
+// A line counts as visible from `y` down when no glyph is cut: its box starts a little above its tallest letters.
+export const lineClears = (top, height, y) => top + height / 8 >= y;
+
 export function createReaderPosition({
   $, activeChapter, activeVersion, persistStories, readerStory, selectedPath, state
 }) {
@@ -11,9 +14,11 @@ export function createReaderPosition({
     const box = readerPanel().getBoundingClientRect();
     return { x: (box.left + box.right) / 2, y: (Math.max(0, box.top) + Math.min(window.innerHeight, box.bottom)) / 2 };
   }
-  // Line breaks and other unrendered characters have no box; measure the next visible one.
-  function storyCharRect(root, offset, length) {
-    for (let index = offset; index < Math.min(length, offset + 16); index++) {
+  // Unrendered characters have no box, and the line breaks of a paragraph gap report one below the line
+  // that follows them; measure the next visible character.
+  function storyCharRect(root, offset, text) {
+    for (let index = offset; index < Math.min(text.length, offset + 16); index++) {
+      if (text[index] === '\n') continue;
       const rect = canonicalRange(root, index, index + 1)?.getBoundingClientRect();
       if (rect?.height > 0) return rect;
     }
@@ -24,14 +29,14 @@ export function createReaderPosition({
     const box = readerPanel().getBoundingClientRect();
     return { top: Math.max(0, box.top, $('reader-navigation-bar').getBoundingClientRect().bottom || 0), bottom: Math.min(window.innerHeight, box.bottom) };
   }
-  function textOffsetRect(offset) { return storyCharRect($('reader-story'), offset, (activeVersion().story || '').length); }
-  // First character of the first line whose centre is below `y`; null when the text ends above it.
+  function textOffsetRect(offset) { return storyCharRect($('reader-story'), offset, activeVersion().story || ''); }
+  // First character of the first line fully below `y`; null when there is none.
   function textOffsetAt(y) {
-    const text = activeVersion().story || '', root = $('reader-story');
+    const text = activeVersion().story || '', root = $('reader-story'); if (!root.textContent) return null;
     let low = 0, high = text.length;
     while (low < high) {
-      const index = Math.floor((low + high) / 2), rect = storyCharRect(root, index, text.length);
-      if (!rect || (rect.top + rect.bottom) / 2 <= y) low = index + 1; else high = index;
+      const index = Math.floor((low + high) / 2), rect = storyCharRect(root, index, text);
+      if (!rect || !lineClears(rect.top, rect.height, y)) low = index + 1; else high = index;
     }
     return low < text.length ? low : null;
   }
@@ -49,20 +54,20 @@ export function createReaderPosition({
     // First character whose line reaches the middle of the view.
     let low = 0, high = text.length;
     while (low < high) {
-      const index = Math.floor((low + high) / 2), rect = storyCharRect(root, index, text.length);
+      const index = Math.floor((low + high) / 2), rect = storyCharRect(root, index, text);
       if (!rect || rect.bottom <= middle.y) low = index + 1; else high = index;
     }
-    const line = low < text.length && storyCharRect(root, low, text.length);
+    const line = low < text.length && storyCharRect(root, low, text);
     // With the title above or the explanations below the middle, keep the pixel offset alone.
     if (!line || line.top - middle.y > line.height * 2) return {};
     // Then the character on that line nearest the horizontal middle.
     const sameLine = rect => rect && Math.abs(rect.top - line.top) < line.height / 2;
     let left = low, right = Math.min(text.length, low + 400);
     while (left < right) {
-      const index = Math.floor((left + right) / 2), rect = storyCharRect(root, index, text.length);
+      const index = Math.floor((left + right) / 2), rect = storyCharRect(root, index, text);
       if (!sameLine(rect) || rect.right > middle.x) right = index; else left = index + 1;
     }
-    const offset = left < text.length && sameLine(storyCharRect(root, left, text.length)) ? left : Math.max(low, left - 1);
+    const offset = left < text.length && sameLine(storyCharRect(root, left, text)) ? left : Math.max(low, left - 1);
     return { textOffset: offset, versionId: activeVersion().id };
   }
   // The offset a restore produced: its own scroll events must not pick a new anchor from the recentred view.
@@ -73,7 +78,7 @@ export function createReaderPosition({
     if (!Number.isInteger(position?.textOffset) || position.textOffset < 0) return;
     const version = activeVersion(), text = version.story || '';
     if (position.textOffset >= text.length || position.versionId !== version.id) return;
-    const rect = storyCharRect($('reader-story'), position.textOffset, text.length);
+    const rect = storyCharRect($('reader-story'), position.textOffset, text);
     if (rect) panel.scrollTop += (rect.top + rect.bottom) / 2 - readerViewMiddle().y;
     restoredScrollTop = panel.scrollTop;
   }

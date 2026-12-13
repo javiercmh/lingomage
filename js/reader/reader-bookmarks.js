@@ -3,6 +3,7 @@
 import { t } from '../core/i18n.js';
 import { resolveLocale } from '../core/locales.js';
 import { speechUnits } from './reader-player.js';
+import { lineClears } from './reader-position.js';
 
 const SNIPPET = 90;
 const sameMark = (a, b) => a.chapterId === b.chapterId && a.versionId === b.versionId && a.textOffset === b.textOffset;
@@ -39,9 +40,9 @@ export function createReaderBookmarks({
   // can be marked while the first is still visible.
   function markInReach() {
     const { top, bottom } = readableArea(), origin = storyTop(), middle = (top + bottom) / 2;
-    return placed.find(({ y, height }) => origin + y + height / 2 >= top && origin + y < middle)?.mark || null;
+    return placed.find(({ y, height }) => lineClears(origin + y, height, top) && origin + y < middle)?.mark || null;
   }
-  // The first sentence starting in the upper half of the view, else the first visible line.
+  // The first sentence starting in the upper half of the view, else the first line the navigation row leaves uncovered.
   function passageInView() {
     const text = activeVersion().story || '', { top, bottom } = readableArea(), middle = (top + bottom) / 2;
     const line = textOffsetAt(top);
@@ -55,7 +56,7 @@ export function createReaderBookmarks({
     const pressed = Boolean(markInReach());
     button.setAttribute('aria-pressed', String(pressed));
     // Below the story (explanations) there is no passage to mark.
-    button.disabled = !pressed && $('reader-story').getBoundingClientRect().bottom <= top;
+    button.disabled = !pressed && textOffsetAt(top) === null;
   }
   function renderList() {
     const story = readerStory(), list = $('bookmark-list'), items = listed(story);
