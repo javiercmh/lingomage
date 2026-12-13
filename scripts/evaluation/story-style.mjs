@@ -22,6 +22,7 @@ const PRONOUNS = {
   ru: list('я ты он она оно мы вы они меня тебя его её ее нас вас их мне тебе ему ей нам вам им мной тобой'), ja: list('私 わたし 僕 ぼく 俺 おれ 彼 彼女 あなた 君 きみ 私たち 彼ら')
 };
 export const MIN_NARRATED = 8;
+const FEWEST = 4;
 const round = (value, places = 1) => Number.isFinite(value) ? Math.round(value * 10 ** places) / 10 ** places : null;
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
 const sum = values => values.reduce((total, value) => total + value, 0);
@@ -34,12 +35,16 @@ export function styleMeasures(text, language, {words, frequency}) {
   const all = sentences.flatMap(sentence => sentence.tokens);
   if (!all.length) return null;
   const narrated = sentences.filter(sentence => !sentence.dialogue).map(sentence => sentence.tokens.length), mean = sum(narrated) / narrated.length;
+  const spoken = sentences.filter(sentence => sentence.dialogue).map(sentence => sentence.tokens.length);
   const content = sentences.map(({tokens}) => new Set(tokens.map(words.lookup).filter(({zipf}) => zipf === null || zipf < COMMON_ZIPF).map(({lemma}) => lemma)));
   const linked = content.filter((found, index) => index && [...found].some(lemma => content[index - 1].has(lemma))).length;
   const per100 = wanted => round(all.filter(token => wanted?.has(token)).length / all.length * 100);
   return {
     words: all.length,
-    narrationWords: narrated.length ? round(mean) : null,
+    // Narration and speech apart: lines of speech are shorter, so a joint mean would mostly tell how much speech there is.
+    narrationWords: narrated.length >= FEWEST ? round(mean) : null,
+    narrationLong: narrated.length >= FEWEST ? narrated.sort((a, b) => a - b)[Math.ceil(0.9 * narrated.length) - 1] : null,
+    speechWords: spoken.length >= FEWEST ? round(sum(spoken) / spoken.length) : null,
     // Standard deviation over mean, of narrated sentences: 0 means that all are equally long.
     sentenceVariation: narrated.length >= MIN_NARRATED ? round(Math.sqrt(sum(narrated.map(length => (length - mean) ** 2)) / (narrated.length - 1)) / mean, 2) : null,
     speechShare: round(Math.min(1, sum(speechSpans(source).map(([start, end]) => tokensOf(source.slice(start, end)).length)) / all.length) * 100),
@@ -48,7 +53,7 @@ export function styleMeasures(text, language, {words, frequency}) {
     pronouns: per100(PRONOUNS[base])
   };
 }
-export const STYLE_MEASURES = ['narrationWords', 'sentenceVariation', 'speechShare', 'linkedSentences', 'cause', 'contrast', 'addition', 'pronouns'];
+export const STYLE_MEASURES = ['narrationWords', 'narrationLong', 'speechWords', 'sentenceVariation', 'speechShare', 'linkedSentences', 'cause', 'contrast', 'addition', 'pronouns'];
 
 export function median(values) {
   const sorted = values.filter(Number.isFinite).sort((a, b) => a - b), last = sorted.length - 1;

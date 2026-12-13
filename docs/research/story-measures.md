@@ -32,9 +32,38 @@ So LingoMage reports repetition between stories and has no creativity score. Non
 
 ## What the benchmark reports
 
-Medians by language and level band, with the ten published excerpts in `reference/` beside them: words per narrated sentence; variation of narrated sentence length (standard deviation over mean, from eight narrated sentences on); share of words in speech; share of neighbouring sentences with a content word in common; connecting words of cause, contrast and addition and personal pronouns per 100 words; and names and phrases that return in several stories.
+Medians by language and level band, with the ten published excerpts in `reference/` beside them: words per narrated sentence and its longest tenth; words per sentence of speech; variation of narrated sentence length (standard deviation over mean, from eight narrated sentences on); share of words in speech; share of neighbouring sentences with a content word in common; connecting words of cause, contrast and addition and personal pronouns per 100 words; and names and phrases that return in several stories.
 
 Product assumptions: the word lists in `scripts/evaluation/story-style.mjs`, the length of a phrase, and the limit of three stories on more than one topic. Words are counted by form, so some are counted in another meaning. Compare within one language only. Two excerpts per language, mostly older than 1950, are an orientation and not a target.
+
+## Graded readers
+
+Stories that publishers wrote or adapted for learners show what a level looks like in fiction. The texts stay on the developer's computer.
+
+| Language | Texts | Source and its own levels |
+| --- | --- | --- |
+| German | 184 sample chapters | [Spaß am Lesen Verlag](https://einfachebuecher.de/), novels in Einfache Sprache: A1 52, A2/B1 86, B1 46. Written for adults who find reading hard as well as for learners. Non-fiction, bilingual and unreadable files left out |
+| Spanish | 40 stories or chapters | [Serie de lecturas graduadas](https://cdn.cepe.unam.mx/website/publish/pdf/publicaciones/LecGrad1.pdf), CEPE-UNAM, eight books: A1 2, A2 2, B1 4, B2 20, C1 12. The B2 books are closer to diaries and reflections than to stories |
+| Spanish | 28 passages | [Lecturas paso a paso](https://cvc.cervantes.es/aula/lecturas/), Centro Virtual Cervantes: inicial 11, intermedio 10, avanzado 7; essays and reports left out |
+| Russian | 28 stories, tales and parts | [Reading room](https://rus4chld.pushkininstitute.ru/#/readingroom/a1) of the Pushkin Institute, for children who grow up with Russian abroad: A1 10, A2 4, B1 5, B2 9 (mostly Pushkin) |
+| Russian | 514 bundles of about 300 words | [RuAdapt](https://github.com/Digital-Pushkin-Lab/RuAdapt), adapted by Zlatoust: A2 19, B1 495. Paragraphs are shuffled, so connections between sentences mean nothing and the spread between books is understated. B2 is a single play and was left out |
+| English | 48 stories or parts | [American Stories](https://learningenglish.voanews.com/z/1581), VOA Learning English: classics retold, one undivided level |
+| Japanese | 103 books | NPO Tadoku and KC Yomuyomu, as for the [level ranges](level-indicators.md#ranges): N5 43 (very short books left out), N4 34, N3 19, N2 7 |
+
+Sources were searched in each language. Not used: Yomujp (fiction mostly N6 to N4, older texts for members only), Hueber's shop (refuses automated downloads), Russian university readers (exercises and adapted press), and story sites without named authors.
+
+**Counting.** Sentence lengths here are of narrated sentences only, for readers and for LingoMage's stories; speech has its own column. A joint mean mostly shows how much dialogue a text holds: in Spanish beginner stories speech averages 3 to 7 words a sentence and narration 6 to 11. A sentence that contains any quoted words counts as speech, also a quoted name. The level check in the app does not do this yet: it compares all sentences, speech included, with its upper limit, and only narration with its lower one.
+
+Findings, checked on 2026-12-13 with level check 2026-12-13.2. Mapping publishers' levels to CEFR is ours.
+
+- **The German ranges fit published fiction.** 38 of 52 A1 samples fit A1, 70 of 86 A2/B1 samples fit A2 and 40 of 46 B1 samples fit B1. Nearly all the others have too many words above the level; none has sentences that are too long.
+- **The two Spanish publishers differ in style, not in counting.** Medians of words per narrated sentence: Cervantes 8.6 at inicial and 12.4 at intermedio; UNAM 20.3 at A1 (two texts), 22.2 at A2 (two), 19 at B1 (four) and 25.4 at C1. Pages were read against the numbers: UNAM’s authors, teachers rather than fiction writers, join clauses with commas (*No importa en qué país estás, a veces estás aquí o allá, pero…*). Its A1 and A2 books are too few and too unlike stories to say what those levels need.
+- **Russian readers hold harder words than the app allows.** None of the 10 A1 stories, 1 of 4 at A2 and 6 of 19 RuAdapt bundles at A2 fit; from B1 on most do (4 of 5, 401 of 495, and 7 of 9 at B2). Folk tales and classics hold old words, so the limit was not raised.
+- **The English set reads as B1**: 44 of 48 fit that range, 30 fit A2 and 29 fit B2.
+- **LingoMage's Russian narration stops growing at B1**: 10.9 words per narrated sentence at B1 and 10.2 at B2. Pushkin Institute stories cut to the same length have 9.6 and 14.8. Two LingoMage stories per level.
+- **Sentence lengths are more even in LingoMage's Spanish and Russian stories.** Variation is 0.28 in Spanish beginner stories against 0.52 in inicial passages cut to the same length, and 0.35 against 0.62 in Russian at B1. German and English show no clear difference. One to four stories per group.
+
+Level names belong to each publisher and are not comparable between languages or publishers.
 
 ## Not adopted
 

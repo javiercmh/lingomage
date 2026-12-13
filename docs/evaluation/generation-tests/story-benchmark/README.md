@@ -22,12 +22,16 @@ Never edit or regenerate a saved story. Git tracks only the newest complete run,
 
 `reference/` holds ten public-domain excerpts, two per language and about as long as a C2 story, each with author, title, year and source: Joyce, Mansfield, Kafka, Mann, Quiroga, Arlt, Chekhov, Ilf and Petrov, and two by Dazai. They are scenes chosen to stand alone, mostly from the middle or end of a work. `reference/judgements.json` scores them together with one run's C1/N1 and C2 stories. Copyrighted texts stay out. Larger downloads for comparison, such as graded readers, belong in `.reference-texts/` at the root, which Git ignores: some licences do not allow changed copies, and the files are large.
 
+`reference/readers.json` holds only numbers measured on such graded readers (10th percentile, median, 90th percentile), by language and the source's own level; groups under five texts are left out. `scripts/evaluation/published-readers.py` collects the texts and names the sources. What they show and their limits: [story measures](../../../research/story-measures.md#graded-readers).
+
 ## Use
 
 ```sh
 node scripts/story-benchmark.mjs status   # which runs match the current story prompts
 node scripts/story-benchmark.mjs score    # text measures for the newest run (--run <folder> for another)
 node scripts/story-benchmark.mjs style    # sentences, connections, speech and repetition, beside published fiction
+python3 scripts/evaluation/published-readers.py .reference-texts   # collect graded readers (Japanese: see its first lines)
+node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json   # measure them again
 node scripts/story-benchmark.mjs plot --out plots.html   # charts of the newest judged run, by language and level
 
 # Live, using ChatGPT plan allowance: two or three requests per missing story, one per Japanese story for readings
@@ -40,6 +44,6 @@ Test scripts import `latestRun()` from `scripts/evaluation/story-benchmark.mjs` 
 
 ## Reading the scores
 
-`style` reads the newest saved version of every case (or `--run`) and prints medians per language and level band, with the published excerpts as their own row, then names and phrases that return in several stories. It describes; it does not rate. Measures, evidence and limits: [story measures](../../../research/story-measures.md).
+`style` reads the newest saved version of every case (or `--run`) and prints medians per language and level band, with the published excerpts and the graded readers as their own rows, then names and phrases that return in several stories. It describes; it does not rate. Measures, evidence and limits: [story measures](../../../research/story-measures.md).
 
 `score` counts, within each language, the pairs of stories at different levels where the higher level measures as harder. C1 (N1) against C2 is counted on its own line, because C2 is not necessarily harder by these measures; totals recorded before 2026-12-12 that cover C2 include those pairs. The measures and their limits are in [reading time and difficulty](../../../research/reading-time-difficulty.md#which-measures-follow-the-level). Two stories per cell show large differences only, and levels are what the model was asked for. Scores say nothing about whether a story is correct, natural or enjoyable. Results are summarized in [results.md](../results.md).

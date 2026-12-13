@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {styleMeasures, median, repetition, peopleOf} from '../scripts/evaluation/story-style.mjs';
 import {parseFrequencyList} from '../js/analysis/word-frequency.js';
 import {parseWordLevels} from '../js/analysis/word-levels.js';
-import {benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf} from '../scripts/evaluation/story-benchmark.mjs';
+import {benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf, spread, styleTable, loadReference, loadReaders} from '../scripts/evaluation/story-benchmark.mjs';
 
 const cases = benchmarkCases();
 assert.equal(cases.filter(item => item.input.scope === 'scene').length, 60, 'four CEFR languages (A1–C2) plus Japanese (N5–N1 and C2), two topics each');
@@ -53,4 +53,9 @@ for (const run of loadRuns()) {
   }
   assert.ok(scoreStories(run.stories).every(item => item.features.wordsPerSentence > 0));
 }
+// Graded readers: numbers only, and never mistaken for a published excerpt.
+assert.deepEqual(spread([3, 1, null, 2, undefined]), [1.2, 2, 2.8]); assert.equal(spread([null]), null);
+assert.ok(loadReference().every(item => item.story));
+assert.ok(Object.entries(loadReaders()).every(([name, row]) => /^(de|en|es|ru|ja) [a-z-]+ [\w-]+$/.test(name) && Object.values(row).every(value => value === null || typeof value === 'number' || value.every(Number.isFinite))), 'no text is kept');
+assert.deepEqual(Object.keys(styleTable([], [], {'es cervantes inicial': {texts: 2, narrationWords: [1, 2, 3]}})), ['es readers cervantes inicial']);
 console.log('PASS story benchmark: fixed cases, prompt hash, level ordering and saved runs');
