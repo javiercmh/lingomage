@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13.4",
+  "version": "2026-12-13.5",
   "basis": "Self-selected reading levels. Descriptions are adapted orientation aids; generation guides are app-authored and unvalidated.",
   "languages": {
     "de": {
@@ -258,7 +258,7 @@
           "id": "N5",
           "label": "N5",
           "description": "I can understand simple everyday sentences in kana and basic kanji, with readings when needed.",
-          "guide": "Prefer basic particles, common kana and basic kanji. Tell the story in non-past forms. Give most sentences only one or two short phrases before the verb. Keep one consistent polite or plain style. Make omitted subjects easy to recover, also in dialogue, and avoid long noun modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+          "guide": "Prefer basic particles, common kana and basic kanji. Tell the story in non-past forms. Let most sentences say only who acts, one thing or place, and the verb; give a second detail a sentence of its own, or leave it out. While the same person goes on acting, leave the subject out where it stays clear. Keep one consistent polite or plain style. Make omitted subjects easy to recover, also in dialogue, and avoid long noun modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
         },
         {
           "id": "N4",
