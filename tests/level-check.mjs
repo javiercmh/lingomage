@@ -105,6 +105,9 @@ for (const [language, text, length] of [
 assert.equal(compareWithRange(plain, 'it', 'A1', ranges), null);
 // Russian sentences are measured from A1 to B1, vocabulary at every level; only the rest is borrowed.
 assert.deepEqual(ranges.languages.ru.map(item => item.assumed.includes('sentenceWords')), [false, false, false, true, true, true]); assert.ok(ranges.languages.ru.every(item => !item.assumed.includes('above')));
+// Spanish is measured at every level. Its A1 limits hold back a draft with short sentences but too many hard words.
+assert.ok(ranges.languages.es.every(item => item.texts >= 15 && !item.assumed));
+assert.deepEqual(compareWithRange({...plain, above: 0.06}, 'es', 'A1', ranges).measures, ['above']);
 // Japanese sentence lengths come from graded readers: nine words a sentence is usual at N4 and long at N5.
 const japanese = {above: 0.03, atLevel: 0.05, sentenceWords: 9, longSentence: 13, variety: 0.6};
 assert.equal(compareWithRange(japanese, 'ja', 'N4', ranges).reads, 'inside');

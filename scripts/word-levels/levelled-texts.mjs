@@ -13,6 +13,10 @@ const SETS = {de: ['elg_cefr_de/elg-cefr-de'], en: ['elg_cefr_en/elg-cefr-en', '
 // Textbook fragments of 15 to 30 words for non-commercial research, pinned; levels are 1 (A1) to 6 (C2).
 const RUSSIAN = 'https://raw.githubusercontent.com/Digital-Pushkin-Lab/RU-CEFR-Short/d3db59bbf168d24e33f8d5405e335db8b994aa43/ru_cefr_short.csv', BUNDLE = 5;
 
+// Reading passages of Instituto Cervantes exams (CC BY-NC-SA 4.0). Longer texts only: the shorter ones are notices,
+// headlines and answers to match. Versions for schools are left out, because their levels overlap.
+const CERVANTES = 'https://zenodo.org/api/records/15790139/files/ic-uned-rc-es-without-images-without-keys.json/content', PASSAGE_WORDS = 80;
+
 export function loadLists(language) {
   const read = folder => fs.readFileSync(path.join(DATA, folder, `${language}.txt`), 'utf8'), frequency = parseFrequencyList(read('word-frequency'), language);
   return {frequency, words: parseWordLevels({levels: read('word-levels'), forms: read('word-forms'), frequency}, language)};
@@ -32,7 +36,7 @@ async function local(file, url) {
   return fs.readFileSync(file, 'utf8');
 }
 
-// [{language, source, rank, text, names?}], rank 0 for A1 or N5.
+// [{language, source, rank, text, names?, group?}], rank 0 for A1 or N5. Texts of one group come from the same exam.
 export async function levelledTexts(folder) {
   const texts = [], japanese = path.join(folder, 'ja.json');
   if (!fs.existsSync(japanese)) throw Error(`Missing ${japanese}: run scripts/word-levels/japanese-readers.py first.`);
@@ -46,6 +50,15 @@ export async function levelledTexts(folder) {
         if (rank < 0 || seen.has(key)) continue;
         seen.add(key); texts.push({language, source: data, rank, text});
       }
+    }
+  }
+  const passages = new Set();
+  for (const {level, examId, exercises} of JSON.parse(await local(path.join(folder, 'ic-uned-rc-es.json'), CERVANTES)).exams) {
+    const rank = CEFR.indexOf(level);
+    if (rank >= 0) for (const {type, exercise} of exercises) for (const passage of type === 'multiple-choice' ? [exercise.text] : type === 'matching' ? (exercise.set1 || []).map(item => item.text) : []) {
+      const text = paragraphsOf(String(passage || ''), 'cervantes'), key = text.replace(/[^\p{L}]+/gu, '').slice(0, 150);
+      if (text.split(/\s+/).length < PASSAGE_WORDS || passages.has(key)) continue;
+      passages.add(key); texts.push({language: 'es', source: 'cervantes-exams', rank, text, group: examId});
     }
   }
   // Russian fragments are too short to measure alone, so five neighbours of a level make one text of about 120 words;

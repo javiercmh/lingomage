@@ -10,13 +10,13 @@ import {CEFR, JLPT, levelledTexts, loadLists} from '../word-levels/levelled-text
 const [folder, output] = process.argv.slice(2);
 if (!output) throw Error('Usage: level-measures.mjs <levelled folder> <output.json>');
 const lists = {}, rows = [];
-for (const {language, source, rank, text, names} of await levelledTexts(folder)) {
+for (const {language, source, rank, text, names, group} of await levelledTexts(folder)) {
   const levels = language === 'ja' ? JLPT : CEFR;
   // Hard words are counted against every level, so that a text's own label never leaks into its measures.
   const measures = levels.map(level => analyzeText(text, language, level, lists[language] ??= loadLists(language), {names})?.measures);
   if (!measures[0] || measures[0].words < 40 || measures[0].sentenceWords === null) continue;
   const {sentenceWords, longSentence, clauses, variety} = measures[0];
-  rows.push({language, source, rank, sentenceWords, longSentence, clauses, variety, above: measures.map(item => item.above), narration: sentencesOf(text, language).filter(item => !item.dialogue).map(item => item.text)});
+  rows.push({language, source, rank, ...(group ? {group} : {}), sentenceWords, longSentence, clauses, variety, above: measures.map(item => item.above), narration: sentencesOf(text, language).filter(item => !item.dialogue).map(item => item.text)});
 }
 fs.mkdirSync(path.dirname(output), {recursive: true});
 fs.writeFileSync(output, JSON.stringify(rows));

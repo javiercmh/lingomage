@@ -1,7 +1,7 @@
 # Level indicators
 
 - **Question:** Which measures can tell LingoMage, on the device, that a story is too hard or too easy for its level, and which parts to change?
-- **Reviewed:** 2026-12-12; Japanese ranges 2026-12-13. Scoped review via Consensus, not systematic.
+- **Reviewed:** 2026-12-12; Japanese ranges, Spanish exams and further measures 2026-12-13. Scoped review via Consensus, not systematic.
 - **Access:** Consensus. Full text read for the first two sources, `weissMeurers2022SentenceReadability` and `zhangLu2025LinguisticComplexity`; abstracts and search records only for the rest.
 - **Informs:** [PED-004](../pedagogy/PED-004-level-guided-generation.md).
 
@@ -17,6 +17,9 @@
 | `schmittJiangGrabe2011PercentageKnown`, `webbEtAl2025CoverageRevisited` | Comprehension rises gradually with coverage (n = 661); 94 advanced learners reading a story did not differ significantly between 90%, 95% and 98%. [DOI](https://doi.org/10.1111/j.1540-4781.2011.01146.x), [DOI](https://doi.org/10.64152/10125/67517) | No percentage is a cliff, and none is established for every level. |
 | `weissMeurers2022SentenceReadability` | The hardest sentences say more about a German text's difficulty than its average. [DOI](https://doi.org/10.18653/v1/2022.bea-1.19) | Name sentences to rework instead of asking for an easier text. |
 | `zhangLu2025LinguisticComplexity` | Over English texts with CEFR levels, vocabulary measures followed the level best, then sentence and clause measures; experts disagreed on over a third of texts. [DOI](https://doi.org/10.1017/s0272263125101125) | Words first, sentences second. No measure replaces reading the story. |
+| `uchidaEtAl2024SentenceProfile`, `lopezSolaEtAl2025LibraryOfBabel` | Sentence length did not separate B2 from C1 or C1 from C2 in English sentences; complexity did not rise evenly across levels in 50 Spanish graded readers. [DOI](https://doi.org/10.1075/itl.22018.uch), [DOI](https://doi.org/10.1093/applin/amaf017) | Abstracts only. Expect weak steps at the upper levels, whatever is measured. |
+| `paquot2019Phraseological`, `wuEtAl2025ChinesePhraseology` | How strongly words belong together separated B2 to C2 in learners' writing where grammar and vocabulary did not; variety of word combinations was among the best predictors of level in 700 Chinese texts. [DOI](https://doi.org/10.1177/0267658317694221), [DOI](https://doi.org/10.1111/modl.12994) | Abstracts only. The best untested candidate for C1 and C2; needs a collocation list per language. |
+| `plakansBilki2016Cohesion` | Most cohesion measures barely differed between 27 English textbooks of three levels. [DOI](https://doi.org/10.64152/10125/66716) | Abstract only. Agrees with our test: repeated words between sentences do not show the level. |
 | `hanckeEtAl2012GermanReadability` | Word-formation and inflection features help classify German texts. [Record](https://consensus.app/papers/details/w:a85e7f37-6b8c-4d24-83a5-c213a3c3c050/) | Not measured here yet. Texts for children and adults, not learners. |
 | `reynoldsIvie2023JapaneseReadability` | Vocabulary variety, kanji variety and sentence length carried most information. [DOI](https://doi.org/10.4995/eurocall2023.2023.16989) | 34 documents only. |
 | `wuEtAl2026NoOneFitsAll` | Working through English helps low-resource languages and little elsewhere. [DOI](https://doi.org/10.18653/v1/2026.findings-acl.1864) | No expected gain from English for these five languages; the English story plan is a practical choice. Benchmarks, not fiction. |
@@ -40,7 +43,7 @@ Known weaknesses: one form can belong to two words, and the easier one wins; a n
 | --- | --- |
 | German | 509 from the European Language Grid |
 | English | European Language Grid and Cambridge exams, about 900 after removing duplicates |
-| Spanish | Kwiziq and HablaCultura, about 700; no C2 |
+| Spanish | Kwiziq and HablaCultura, about 700, no C2; and 759 reading passages of at least 80 words from Instituto Cervantes exams (`penasEtAl2026SpanishExams`, [data](https://zenodo.org/records/15790139), for non-commercial use): 39 at A1, 195 at A2, 123 at B1, 219 at B2, 55 at C1 and 128 at C2 |
 | Japanese | 103 free graded readers: 50 at N5, 34 at N4 and 19 at N3, from [NPO Tadoku](https://tadoku.org/japanese/free-books/) and the Japan Foundation’s [KC Yomuyomu](https://www.jpf.go.jp/j/kansai/clip/yomyom/). Sentence lengths only |
 | Russian | 7,322 fragments of 15 to 30 words from textbooks and online sources, without dialogue, joined five at a time: [RU-CEFR-Short](https://github.com/Digital-Pushkin-Lab/RU-CEFR-Short) (`glazkovaEtAl2026RussianCefr`), for non-commercial research. Sentences from A1 to B1, vocabulary at every level |
 
@@ -48,9 +51,11 @@ Known weaknesses: one form can belong to two words, and the easier one wins; a n
 
 Still assumptions for Japanese: N2 has seven books, too few to measure, so it scales the borrowed values by what N3 shows, which agrees with those seven (12.7 to 17.1 words); N1 and C2 scale the lower end the same way and keep a wide upper end, because fiction for adults has longer sentences than any graded reader. The vocabulary measures stay borrowed at every level: these books explain rare words with pictures and their names count as hard words, so their own limit would let hard stories through. About a quarter of the 149 books hold their text as images or in an unreadable font and were left out, and the folk tales, travel and daily-life texts are not matched to the app's topics.
 
+**Spanish.** Until level check 2026-12-13.5 the Spanish ranges came from two websites whose levels differ little from B1 on, with 21 texts at A1 and none at C2. The exams are set by the body that certifies the levels. With them, the A1 limit for words above the level falls from 9.4% to 4.4%, because the website texts were harder, and the sentence limit from 12.3 to 10 words. Limits: the exam texts are articles, notices and letters, not stories, and their sentences from B2 on are long (up to 33 words on average at B2), so those upper limits are generous. The C1 passages come from seven exams. The values that Japanese and Russian borrow still use the websites only, so that these articles do not stretch them.
+
 **Russian.** Until level check 2026-12-13.4 every Russian value was borrowed from the other languages. The borrowed sentence limits were too long: A2 ended at 15.4 words per sentence and B1 at 19.6, where the fragments end at 12.4 and 14.1. Limits of this source: it is nonfiction; only fragments typical of their level were kept, and joining five evens them out, so the ranges are somewhat too narrow; no sentence can exceed 30 words, so sentence limits from B2 on stay borrowed. Names are recognized by a capital inside a sentence.
 
-Limits: most are articles, notices and exam texts, not fiction with dialogue, so their sentences are longer. Names count as hard words in the German texts but not in stories, which makes the German vocabulary limit generous. The open Russian set (`readme_ru`) rates social-media and news sentences for readers in general and was not used. Learner essays were left out. Published stories for learners mostly fit the German and Spanish ranges ([story measures](story-measures.md#graded-readers)). The two Spanish publishers differ widely in sentence length.
+Limits: most are articles, notices and exam texts, not fiction with dialogue, so their sentences are longer. Names count as hard words in the German texts but not in stories, which makes the German vocabulary limit generous. The open Russian set (`readme_ru`) rates social-media and news sentences for readers in general and was not used. Learner essays were left out. Published stories for learners mostly fit the German and Spanish ranges ([story measures](story-measures.md#graded-readers)). The Spanish sources differ widely in sentence length.
 
 ## How well the measures tell levels apart
 
@@ -58,13 +63,28 @@ Chance that a text of the higher level scores higher than one of the level below
 
 | Levels | Sentence length | Hard words | Subordinate clauses | Regression, shared / own weights |
 | --- | --- | --- | --- | --- |
-| A1/A2 | es 0.65, de 0.87, en 0.66, ru 0.84, ja 0.82 | es 0.67, de 0.70, en 0.58, ru 0.77, ja 0.57 | es 0.77, de 0.80, en 0.84, ru 0.70, ja 0.80 | es 0.71 / 0.67, de 0.87 / 0.89, en 0.76 / 0.82, ru 0.83 / 0.89, ja 0.89 / 0.89 |
-| A2/B1 | es 0.63, de 0.69, en 0.75, ru 0.72, ja 0.79 | es 0.63, de 0.62, en 0.75, ru 0.89, ja 0.51 | es 0.67, de 0.68, en 0.71, ru 0.45, ja 0.83 | es 0.75 / 0.70, de 0.77 / 0.77, en 0.78 / 0.82, ru 0.94 / 0.94, ja 0.81 / 0.81 |
-| B1/B2 | es 0.59, de 0.76, en 0.74, ru 0.61 | es 0.55, de 0.78, en 0.80, ru 0.84 | es 0.56, de 0.59, en 0.69, ru 0.45 | es 0.55 / 0.55, de 0.85 / 0.87, en 0.85 / 0.85, ru 0.85 / 0.87 |
-| B2/C1 | es 0.47, de 0.64, en 0.52, ru 0.61 | es 0.49, de 0.42, en 0.78, ru 0.60 | es 0.55, de 0.61, en 0.45, ru 0.56 | es 0.53 / 0.52, de 0.59 / 0.63, en 0.76 / 0.82, ru 0.71 / 0.73 |
-| C1/C2 | de 0.46, en 0.68, ru 0.48 | de 0.76, en 0.53, ru 0.64 | de 0.42, en 0.68, ru 0.50 | de 0.65 / 0.75, en 0.64 / 0.73, ru 0.63 / 0.58 |
+| A1/A2 | es 0.75, de 0.87, en 0.66, ru 0.84, ja 0.82 | es 0.67, de 0.70, en 0.58, ru 0.77, ja 0.57 | es 0.69, de 0.80, en 0.84, ru 0.70, ja 0.80 | es 0.80 / 0.84, de 0.86 / 0.89, en 0.76 / 0.82, ru 0.83 / 0.89, ja 0.88 / 0.90 |
+| A2/B1 | es 0.69, de 0.69, en 0.75, ru 0.72, ja 0.79 | es 0.81, de 0.62, en 0.75, ru 0.89, ja 0.51 | es 0.59, de 0.68, en 0.71, ru 0.45, ja 0.83 | es 0.87 / 0.87, de 0.76 / 0.76, en 0.78 / 0.82, ru 0.94 / 0.94, ja 0.79 / 0.79 |
+| B1/B2 | es 0.68, de 0.76, en 0.74, ru 0.61 | es 0.54, de 0.78, en 0.80, ru 0.84 | es 0.69, de 0.59, en 0.69, ru 0.45 | es 0.64 / 0.70, de 0.85 / 0.87, en 0.85 / 0.85, ru 0.85 / 0.87 |
+| B2/C1 | es 0.42, de 0.64, en 0.52, ru 0.61 | es 0.56, de 0.42, en 0.78, ru 0.60 | es 0.39, de 0.61, en 0.45, ru 0.56 | es 0.50 / 0.68, de 0.59 / 0.62, en 0.75 / 0.82, ru 0.71 / 0.73 |
+| C1/C2 | es 0.68, de 0.46, en 0.68, ru 0.48 | es 0.65, de 0.76, en 0.53, ru 0.64 | es 0.64, de 0.42, en 0.68, ru 0.50 | es 0.74 / 0.72, de 0.65 / 0.75, en 0.64 / 0.73, ru 0.63 / 0.58 |
 
-Read as JLPT N5/N4 and N4/N3 for Japanese. Clauses help mainly at the first step, vocabulary above it. In Spanish every measure is near guessing from B1 on, so the check should not decide there. Own weights help in German and English and hurt in Spanish, which has few beginner texts. Some weights make no sense (shorter sentences count towards C1 in English), a sign that the model also learns the kind of text. Samples are small at the ends (21 Spanish A1, 25 English A1, 19 Japanese N3, 30 Russian C2 texts), the Russian values are flattered by the selection described above, and publishers differ within a level. The app does not use a regression.
+Read as JLPT N5/N4 and N4/N3 for Japanese. Clauses help mainly at the first step, vocabulary above it. In Spanish the source matters as much as the measure: with own weights the exams alone give 0.94, 0.92, 0.79, 0.87 and 0.76 for the five steps, the websites alone 0.67, 0.70, 0.56 and 0.50. The 0.87 rests on seven C1 exams with legal and administrative texts, so it may show the subject rather than the level. Some weights make no sense (shorter sentences count towards C1 in English), a sign that the model also learns the kind of text. Samples are small at the ends (25 English A1, 19 Japanese N3, 30 Russian C2 texts), the Russian values are flattered by the selection described above, and publishers differ within a level.
+
+### Further measures tried
+
+Tried once on 2026-12-13, on texts cut to about 200 words, with a parser, general word frequencies and a small language model; the code was not kept.
+
+- **Helped:** variety of verb forms at A1/A2 (over twelve verbs: Spanish exams 0.90, Russian 0.77, English 0.69, German 0.61); how common the content words are and how long words are, at A2/B1 in Spanish and Russian and at B1/B2 in German; how predictable the wording is to a language model, at B1/B2 in Russian (0.82) and C1/C2 in German (0.78) and, weakly, Spanish (0.65).
+- **Did not help:** words repeated between sentences, the share of subjunctives and the share of content words. Japanese gained nothing, on few texts.
+
+### Why the app does not use a regression
+
+A model with one score per text was built from the app's own measures plus word length and word frequency, trained on A1 to B2, and compared with the separate limits on 2026-12-13. On published texts it had not seen it was better at A2: with equal false alarms it caught 84% of Spanish B1 texts instead of 75%, 96% instead of 85% in Russian, 64% instead of 59% in German and 67% instead of 64% in English. At B1 only Russian gained.
+
+On the app's stories it failed. Of 24 A1 stories from prompts 2026-12-06.2 to 2026-12-07.8, the period whose A1 stories the learner reported as far too hard, it called none too hard. One score lets short sentences make up for hard words. Separate limits cannot be traded against each other, and each names what the editor should change. With the Spanish exams in the ranges they mark 17 of the 24, against 11 before: 7 of the 8 Spanish ones instead of 1. All 8 final Spanish A1 stories of prompts 2026-12-12.3 to 2026-12-13.5 still fit.
+
+The A1 limits together also reject 83% to 90% of published A1 texts, because each is a median and one is enough. That is strict on purpose, since A1 is written for people who start from zero. Looser rules were tried, such as requiring two measures over their limit or limits that half of the published texts pass; each let more of those 24 through. A1 drafts are edited either way.
 
 ## Use in the app
 

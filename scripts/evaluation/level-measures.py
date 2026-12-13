@@ -107,8 +107,12 @@ def report(language, rows):
         random, fold = np.random.RandomState(seed), np.zeros(len(rank), int)
         for value in levels:
             index = np.where(rank == value)[0]
-            random.shuffle(index)
-            fold[index] = np.arange(len(index)) % FOLDS
+            # Passages of one exam stay together, so that a text is never judged by a model that saw its neighbours.
+            groups = [rows[i].get('group', str(i)) for i in index]
+            order = np.unique(groups)
+            random.shuffle(order)
+            part_of = {name: i % FOLDS for i, name in enumerate(order)}
+            fold[index] = [part_of[name] for name in groups]
         for part in range(FOLDS):
             train = fold != part
             z = (x - x[train].mean(0)) / (x[train].std(0) + 1e-9)

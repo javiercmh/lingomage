@@ -12,19 +12,24 @@ const quantile = (values, share) => { const sorted = [...values].sort((a, b) => 
 const round = (value, places) => Math.round(value * 10 ** places) / 10 ** places;
 const KEYS = {above: 3, atLevel: 3, sentenceWords: 1, longSentence: 1, clauses: 2, variety: 3}, LIMITS = ['above', 'sentenceWords', 'longSentence', 'clauses'];
 
-const found = {}, lists = {};
-for (const {language, rank, text, names} of await levelledTexts(folder)) {
+const found = {}, lists = {}, web = LEVELS.map(() => []);
+for (const {language, source, rank, text, names} of await levelledTexts(folder)) {
   const result = analyzeText(text, language, (language === 'ja' ? JLPT : LEVELS)[rank], lists[language] ??= loadLists(language), {names});
-  if (result?.measures.words >= MIN_WORDS) (found[language] ??= LEVELS.map(() => []))[rank].push(result.measures);
+  if (!(result?.measures.words >= MIN_WORDS)) continue;
+  (found[language] ??= LEVELS.map(() => []))[rank].push(result.measures);
+  if (language === 'es' && source !== 'cervantes-exams') web[rank].push(result.measures);
 }
 const {ja: readers, ru: bundles, ...samples} = found;
 // A1 and N5 are for people who start from zero, so a draft may be as hard as the middle text of that level, not as its
 // hardest ones, which suit the end of the level (PED-004).
 const quantiles = (list, rank) => Object.fromEntries(Object.keys(KEYS).map(key => { const values = list.map(item => item[key]).filter(Number.isFinite); return [key, [quantile(values, 0.1), quantile(values, rank === 0 && LIMITS.includes(key) ? 0.5 : 0.9)]]; }));
-const measured = Object.fromEntries(Object.entries(samples).map(([language, levels]) => [language, levels.map((list, rank) => list.length >= 15 ? {texts: list.length, ...quantiles(list, rank)} : null)]));
-// The mean of the three languages above stands in where a language has no measurement of its own.
+const rangesOf = levels => levels.map((list, rank) => list.length >= 15 ? {texts: list.length, ...quantiles(list, rank)} : null);
+const measured = Object.fromEntries(Object.entries(samples).map(([language, levels]) => [language, rangesOf(levels)]));
+// The mean of the three languages above stands in where a language has no measurement of its own. Spanish lends its
+// website texts only: the sentences of its exam articles are far longer than those of the other sources.
+const lenders = [measured.de, measured.en, rangesOf(web)];
 const mean = rank => {
-  const found = Object.values(measured).slice(0, 3).map(levels => levels[rank]).filter(Boolean);
+  const found = lenders.map(levels => levels[rank]).filter(Boolean);
   return Object.fromEntries(Object.keys(KEYS).map(key => [key, [0, 1].map(end => found.reduce((sum, item) => sum + item[key][end], 0) / found.length)]));
 };
 // Russian sentences are measured from A1 to B1 only: fragments end at 30 words, which would cut the long sentences of
