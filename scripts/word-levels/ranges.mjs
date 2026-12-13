@@ -16,6 +16,8 @@ const found = {}, lists = {}, web = LEVELS.map(() => []);
 for (const {language, source, rank, text, names} of await levelledTexts(folder)) {
   const result = analyzeText(text, language, (language === 'ja' ? JLPT : LEVELS)[rank], lists[language] ??= loadLists(language), {names});
   if (!(result?.measures.words >= MIN_WORDS)) continue;
+  // Ranges come from whole sentences of narration only.
+  if (result.measures.aroundSpeech) result.measures.sentenceWords = result.measures.longSentence = null;
   (found[language] ??= LEVELS.map(() => []))[rank].push(result.measures);
   if (language === 'es' && source !== 'cervantes-exams') web[rank].push(result.measures);
 }

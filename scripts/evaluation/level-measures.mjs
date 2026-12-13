@@ -14,7 +14,7 @@ for (const {language, source, rank, text, names, group} of await levelledTexts(f
   const levels = language === 'ja' ? JLPT : CEFR;
   // Hard words are counted against every level, so that a text's own label never leaks into its measures.
   const measures = levels.map(level => analyzeText(text, language, level, lists[language] ??= loadLists(language), {names})?.measures);
-  if (!measures[0] || measures[0].words < 40 || measures[0].sentenceWords === null) continue;
+  if (!measures[0] || measures[0].words < 40 || measures[0].sentenceWords === null || measures[0].aroundSpeech) continue;
   const {sentenceWords, longSentence, clauses, variety} = measures[0];
   rows.push({language, source, rank, ...(group ? {group} : {}), sentenceWords, longSentence, clauses, variety, above: measures.map(item => item.above), narration: sentencesOf(text, language).filter(item => !item.dialogue).map(item => item.text)});
 }

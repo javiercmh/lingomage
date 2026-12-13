@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13.1",
+  "version": "2026-12-13.2",
   "basis": "Self-selected reading levels. Descriptions are adapted orientation aids; generation guides are app-authored and unvalidated.",
   "languages": {
     "de": {
@@ -264,7 +264,7 @@
           "id": "N4",
           "label": "N4",
           "description": "I can follow short texts about familiar everyday situations, with support for unfamiliar kanji.",
-          "guide": "Use familiar kanji, common past forms for what has happened and simple verb links. Make omitted subjects easy to recover, also in dialogue, and avoid nested modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+          "guide": "Use familiar kanji, common past forms for what has happened and simple verb links. Keep sentences short: link at most two actions in one, then start a new sentence, and give most sentences only two or three short phrases before the last verb. Put a line of speech in a sentence of its own when the sentence around it would grow long. Make omitted subjects easy to recover, also in dialogue, and avoid nested modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
         },
         {
           "id": "N3",

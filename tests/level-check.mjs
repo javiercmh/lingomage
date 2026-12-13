@@ -32,8 +32,11 @@ for (const [language, easy, hard] of [
   for (const word of easy) assert.ok(lists[language].words.lookup(word).level === 0, `${word} is a first-level word`);
   for (const word of hard) assert.ok(lists[language].words.lookup(word).level > 0, `${word} is above the first level`);
 }
-// Spanish pronouns written onto a verb do not make it harder; words that only look like it keep their own level.
-for (const word of ['buscarla', 'dándole', 'ayúdame', 'dímelo', 'hazlo', 'vete']) assert.equal(lists.es.words.lookup(word).level, 0, word);
+// Spanish object pronouns written onto a verb are A2 at least; one that can be reflexive leaves the verb's level, and
+// words that only look like it keep their own.
+for (const word of ['buscarla', 'dándole', 'dímelo', 'hazlo', 'dale', 'hacerlo']) assert.equal(lists.es.words.lookup(word).level, 1, word);
+assert.equal(lists.es.words.lookup('etiquetarlo').level, lists.es.words.lookup('etiquetar').level, 'never easier than the verb'); assert.equal(lists.es.words.lookup('hola').level, 0);
+for (const word of ['ayúdame', 'vete', 'levantarse']) assert.equal(lists.es.words.lookup(word).level, 0, word);
 for (const word of ['suerte', 'velas', 'ídolo', 'corrales', 'escaparate', 'caminante']) assert.ok(lists.es.words.lookup(word).level > 0, word);
 // Names never count as vocabulary: from the plan in every language, by their capitals where nouns have none.
 {
@@ -101,6 +104,12 @@ for (const [language, text, length] of [
   const of = (text, options) => analyzeText(text, 'de', 'A1', lists.de, options).measures, sentence = ({sentenceWords, longSentence, clauses}) => ({sentenceWords, longSentence, clauses});
   assert.deepEqual(sentence(of(long)), sentence(of(story)), 'long speech leaves the sentence measures alone');
   assert.deepEqual(sentence(of(story, {title: 'Ja'})), sentence(of(story)), 'so does the title'); assert.equal(of(story, {title: 'Ja'}).words, of(story).words + 1);
+}
+{ // Where every sentence holds a quote, what is told around the quotes is measured: it can be too hard, never too easy.
+  const long = '田中さんは「はい」と言って、テーブルの上から大きい箱を取って、店の前で待っている山田さんに渡しました。', told = analyzeText(long.repeat(4), 'ja', 'N4', lists.ja).measures;
+  assert.ok(told.aroundSpeech && told.sentenceWords > 15 && told.clauses === null); assert.equal(compareWithRange(told, 'ja', 'N4', ranges).reads, 'harder');
+  const tags = analyzeText('„Ja“, sagt Anna. „Nein“, sagt Ben. „Gut“, sagt Anna. „Bis dann“, sagt Ben.', 'de', 'B1', lists.de, {names: ['Anna', 'Ben']}).measures;
+  assert.equal(tags.sentenceWords, 2); assert.equal(compareWithRange({...tags, atLevel: 0}, 'de', 'B1', ranges).reads, 'inside');
 }
 assert.equal(compareWithRange(plain, 'it', 'A1', ranges), null);
 // Russian sentences are measured from A1 to B1, vocabulary at every level; only the rest is borrowed.

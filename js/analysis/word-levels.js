@@ -9,10 +9,12 @@ import {normalizeWord} from './word-frequency.js';
 const FREQUENCY_LEVELS = {default: [5.3, 4.9, 4.4, 3.8, 3.3], ja: [5.3, 4.9, 4.4, 3.8, 3.3]};
 export const UNKNOWN_LEVEL = 9;
 
-// Spanish pronouns written onto a verb (buscarla, dándole, dímelo, hazlo): no harder than the verb alone. Only shapes
+// Spanish pronouns written onto a verb (buscarla, dándole, dímelo, hazlo): the level of the verb, but at least A2 for an
+// object pronoun, as in the Instituto Cervantes curriculum; a lone me, te, se or nos can be reflexive, which is A1. Only shapes
 // that other words rarely share: infinitives, gerunds, commands with a written accent, and the short irregular ones.
 const PRONOUNS = '(?:(?:me|te|se|nos|os)(?:l[aeo]s?)?|l[aeo]s?)$';
 const VERB_WITH_PRONOUNS = [`^(.*(?:[aeiáéí]r|ndo))${PRONOUNS}`, `^(?=.*[áéíóú])(.+?(?<!do))${PRONOUNS}`, `^(da|di|haz|pon|ten|ve(?=te$)|ven)(?:me|te|nos|l[aeo]s?)$`].map(shape => new RegExp(shape));
+const OBJECT_PRONOUN = /l(?:[ao]s?|es?)$/, OBJECT_LEVEL = 1;
 const withoutAccents = word => word.normalize('NFD').replace(/\u0301/g, '').normalize('NFC');
 
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
@@ -55,8 +57,9 @@ export function parseWordLevels({levels, forms, frequency = null}, language) {
     // here's, doesn't: a contraction is as easy as the word before its apostrophe.
     const apostrophe = key.indexOf("'");
     if (level && apostrophe > 0) level = Math.min(level, lookup(key.slice(0, apostrophe).replace(/n$/, '')).level, lookup(key.slice(0, apostrophe)).level);
-    const verb = level && spanishVerb(key), found = verb && lookup(verb);
-    const result = found && found.level <= level ? found : {level, lemma, zipf: common || null, listed};
+    const verb = spanishVerb(key), alone = verb && lookup(verb);
+    const found = alone && OBJECT_PRONOUN.test(key) ? {...alone, level: Math.max(alone.level, OBJECT_LEVEL)} : alone;
+    const result = found && (found.level <= level || found.level === OBJECT_LEVEL) ? found : {level, lemma, zipf: common || null, listed};
     cache.set(key, result);
     return result;
   };

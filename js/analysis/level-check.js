@@ -5,7 +5,7 @@
 import {frequencyTokens} from './word-frequency.js';
 import {UNKNOWN_LEVEL} from './word-levels.js';
 
-export const LEVEL_CHECK_VERSION = '2026-12-13.6';
+export const LEVEL_CHECK_VERSION = '2026-12-13.7';
 const RANKS = new Map([...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].entries(), ...['N5', 'N4', 'N3', 'N2', 'N1'].entries()].map(([rank, level]) => [level, rank]));
 export const levelRank = level => RANKS.get(level) ?? null;
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
@@ -35,7 +35,13 @@ export const speechSpans = text => [...String(text || '').matchAll(SPEECH)].map(
 export function sentencesOf(text, language) {
   const source = String(text || ''), speech = speechSpans(source);
   return [...new Intl.Segmenter(language, {granularity: 'sentence'}).segment(source)].filter(part => /[\p{L}\p{N}]/u.test(part.segment))
-    .map(({segment, index}) => ({text: segment.trim(), dialogue: speech.some(([start, end]) => index < end && start < index + segment.trimEnd().length)}));
+    .map(({segment, index}) => {
+      const end = index + segment.trimEnd().length, inside = speech.filter(span => index < span[1] && span[0] < end);
+      // around: what the sentence tells outside its quotes.
+      let around = '', at = index;
+      for (const [from, to] of inside) { around += `${source.slice(at, Math.max(at, from))} `; at = Math.max(at, to); }
+      return {text: segment.trim(), dialogue: inside.length > 0, ...(inside.length ? {around: around + source.slice(Math.min(at, end), end)} : {})};
+    });
 }
 
 // Names say nothing about vocabulary. Known ones come from the story plan; elsewhere a word that is always written
@@ -80,8 +86,8 @@ export function analyzeText(story, language, level, {words, frequency}, {title =
   const rank = levelRank(level);
   if (rank === null || !words || !frequency) return null;
   const base = baseOf(language), parts = [...sentencesOf(title, language).map(part => ({...part, narrated: false})), ...sentencesOf(story, language).map(part => ({...part, narrated: !part.dialogue}))];
-  const sentences = parts.map(({text: sentence, narrated}) => ({
-    text: sentence, narrated, tokens: frequencyTokens(sentence, base, frequency).map((token, index) => ({text: token.text, first: index === 0}))
+  const sentences = parts.map(({text: sentence, narrated, around = ''}) => ({
+    text: sentence, narrated, around: frequencyTokens(around, base, frequency).length, tokens: frequencyTokens(sentence, base, frequency).map((token, index) => ({text: token.text, first: index === 0}))
   })).filter(sentence => sentence.tokens.length);
   const all = sentences.flatMap(sentence => sentence.tokens);
   if (!all.length) return null;
@@ -108,19 +114,22 @@ export function analyzeText(story, language, level, {words, frequency}, {title =
     }
   }
   // Sentences are judged by the narration alone: lines of speech are short at every level, so they would hide long
-  // narration or make a story look too easy. Null when a story is told almost only in speech.
-  const narration = sentences.filter(sentence => sentence.narrated), lengths = narration.map(sentence => sentence.tokens.length);
-  const narrated = value => narration.length >= MIN_NARRATION ? value() : null, mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+  // narration or make a story look too easy. Where nearly every sentence holds a quote, what is told around the quotes
+  // counts too (aroundSpeech). Null when a story is told almost only in speech.
+  const narration = sentences.filter(sentence => sentence.narrated), enough = narration.length >= MIN_NARRATION;
+  const lengths = [...narration.map(sentence => sentence.tokens.length), ...(enough ? [] : sentences.map(sentence => sentence.around).filter(Boolean))];
+  const aroundSpeech = !enough && lengths.length >= MIN_NARRATION, mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
   return {
     measures: {
       words: all.length,
       // Share of running words above the level (the token miss rate of Jin et al.), and of words at the level or above.
       above: round(all.filter(token => token.level > rank && !token.repeated).length / all.length),
       atLevel: round(all.filter(token => token.level >= rank).length / all.length),
-      sentenceWords: narrated(() => round(mean(lengths), 2)),
-      longSentence: narrated(() => percentile(lengths, 0.9)),
-      clauses: narrated(() => round(mean(narration.map(sentence => sentence.clauses)))),
-      variety: variety(all.map(token => token.lemma))
+      sentenceWords: enough || aroundSpeech ? round(mean(lengths), 2) : null,
+      longSentence: enough || aroundSpeech ? percentile(lengths, 0.9) : null,
+      clauses: enough ? round(mean(narration.map(sentence => sentence.clauses))) : null,
+      variety: variety(all.map(token => token.lemma)),
+      ...(aroundSpeech ? {aroundSpeech} : {})
     },
     hardWords: [...hard.values()].sort((a, b) => b.level - a.level || a.zipf - b.zipf),
     sentences: sentences.map(sentence => ({text: sentence.text, words: sentence.tokens.length, hard: sentence.hard}))
@@ -132,8 +141,9 @@ export function compareWithRange(measures, language, level, ranges) {
   const range = ranges?.languages?.[baseOf(language)]?.[levelRank(level)];
   if (!range) return null;
   const over = ['above', 'sentenceWords', 'longSentence', 'clauses'].filter(key => range[key]?.[1] !== undefined && measures[key] > range[key][1]);
-  // One short or plain measure is a style; a text is too easy only when words and sentences agree.
-  const under = levelRank(level) ? ['atLevel', 'sentenceWords'].filter(key => range[key] && measures[key] !== null && measures[key] < range[key][0]) : [];
+  // One short or plain measure is a style; a text is too easy only when words and sentences agree. What stands around
+  // quotes is often just who speaks, so its length can show a text as too hard but never as too easy.
+  const under = levelRank(level) && !measures.aroundSpeech ? ['atLevel', 'sentenceWords'].filter(key => range[key] && measures[key] !== null && measures[key] < range[key][0]) : [];
   return {reads: over.length ? 'harder' : under.length === 2 ? 'easier' : 'inside', measures: over.length ? over : under.length === 2 ? under : [], range};
 }
 
