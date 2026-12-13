@@ -22,6 +22,11 @@ const quantile = (values, share) => { const sorted = [...values].sort((a, b) => 
 const round = (value, places) => Math.round(value * 10 ** places) / 10 ** places;
 const KEYS = {above: 3, atLevel: 3, sentenceWords: 1, longSentence: 1, clauses: 2, variety: 3};
 
+// Line breaks matter: speech can open with a dash at the start of a line, and a heading is no part of the next sentence.
+// A line that goes on in lower case continues the one before. Kwiziq breaks its lines by sense, so there only a blank
+// line ends a paragraph.
+const paragraphsOf = (text, set) => text.trim().split(/\n\s*\n/).map(part => set.startsWith('kwiqiz') ? part.replace(/\s+/g, ' ') : part.replace(/[^\S\n]+/g, ' ').replace(/\s*\n\s*(?=[\p{Ll},;])/gu, ' ')).join('\n');
+
 const samples = {};
 const japanese = path.join(folder, 'ja.json'), JLPT = ['N5', 'N4', 'N3', 'N2', 'N1'];
 if (!fs.existsSync(japanese)) throw Error(`Missing ${japanese}: run scripts/word-levels/japanese-readers.py first.`);
@@ -41,15 +46,15 @@ for (const [language, sets] of Object.entries(SETS)) {
       fs.mkdirSync(folder, {recursive: true}); fs.writeFileSync(file, await reply.text());
     }
     for (const item of JSON.parse(fs.readFileSync(file, 'utf8'))) {
-      const rank = LEVELS.indexOf(String(item.cefr_level || '').slice(0, 2)), text = String(item.text).replace(/\s+/g, ' ').trim();
-      if (rank < 0 || seen.has(text)) continue;
-      seen.add(text);
+      const rank = LEVELS.indexOf(String(item.cefr_level || '').slice(0, 2)), text = paragraphsOf(String(item.text), set), key = text.replace(/\s+/g, ' ');
+      if (rank < 0 || seen.has(key)) continue;
+      seen.add(key);
       const result = analyzeText(text, language, LEVELS[rank], lists);
       if (result?.measures.words >= MIN_WORDS) samples[language][rank].push(result.measures);
     }
   }
 }
-const quantiles = list => Object.fromEntries(Object.keys(KEYS).map(key => { const values = list.map(item => item[key]); return [key, [quantile(values, 0.1), quantile(values, 0.9)]]; }));
+const quantiles = list => Object.fromEntries(Object.keys(KEYS).map(key => { const values = list.map(item => item[key]).filter(Number.isFinite); return [key, [quantile(values, 0.1), quantile(values, 0.9)]]; }));
 const measured = Object.fromEntries(Object.entries(samples).map(([language, levels]) => [language, levels.map(list => list.length >= 15 ? {texts: list.length, ...quantiles(list)} : null)]));
 // Russian has no levelled reading texts with a usable licence: it takes the mean of the three measured languages.
 const mean = rank => {

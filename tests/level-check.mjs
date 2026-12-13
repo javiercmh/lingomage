@@ -54,7 +54,8 @@ for (const word of ['suerte', 'velas', 'ídolo', 'corrales', 'escaparate', 'cami
 }
 // German der/die/das after a comma: a relative clause counts, a demonstrative that opens a main clause does not.
 {
-  const clauses = text => analyzeText(text, 'de', 'A1', lists.de).measures.clauses;
+  // Three plain sentences more, because fewer than four are not judged.
+  const clauses = text => analyzeText(`${text} Es ist spät. Sie isst Brot. Er geht.`, 'de', 'A1', lists.de).measures.clauses * 4;
   for (const text of ['Ja, das ist mein Paket.', 'Oh, das kann ich nicht lesen.', 'Nein, der kommt heute nicht.']) assert.equal(clauses(text), 0, text);
   for (const text of ['Das ist der Mann, der heute kommt.', 'Dort ist das Kind, das schläft.', 'Ich sehe das Haus, das mein Vater kauft.']) assert.equal(clauses(text), 1, text);
   assert.equal(clauses('Das Kind, das das Buch liest, lacht.'), 1, 'only the word after the comma counts');
@@ -87,19 +88,23 @@ const plain = {above: 0, atLevel: 0, sentenceWords: 4, longSentence: 6, clauses:
 assert.equal(compareWithRange(plain, 'de', 'B2', ranges).reads, 'easier');
 assert.equal(compareWithRange({...plain, sentenceWords: 12}, 'de', 'B2', ranges).reads, 'inside', 'one plain measure is a style');
 assert.equal(compareWithRange(plain, 'de', 'A1', ranges).reads, 'inside', 'the first level cannot be too easy');
-// Short lines of speech do not make a story too easy; short narration does. A story told in dialogue is not judged by length.
-assert.equal(compareWithRange({...plain, narrationWords: 12}, 'de', 'B2', ranges).reads, 'inside');
-assert.equal(compareWithRange({...plain, sentenceWords: 12, narrationWords: 4}, 'de', 'B2', ranges).reads, 'easier');
-assert.equal(compareWithRange({...plain, narrationWords: null}, 'de', 'B2', ranges).reads, 'inside');
+// Only narration is measured as sentences: not speech, not the title. A story told in speech is not judged by length.
+assert.equal(compareWithRange({...plain, sentenceWords: null, longSentence: null, clauses: null}, 'de', 'B2', ranges).reads, 'inside');
 for (const [language, text, length] of [
   ['de', 'Er kommt heute sehr spät. „Ja!“, sagt sie. Sie liest ein Buch. Er geht wieder weg. „Nein.“ Es regnet hier oft.', 4.25],
   ['es', 'Ana llega a casa.\n—Hola —dice Ana. Está cansada.\nLuis lee un libro.\nEl perro duerme aquí.\nLa puerta está abierta.', 4],
   ['en', 'He walks very slowly home. “Yes,” she says. “Come in!” She reads a book. They eat some bread. It rains here often.', 4.25],
   ['en', 'He comes. “Yes,” she says.', null]
-]) assert.equal(analyzeText(text, language, 'A2', lists[language]).measures.narrationWords, length, text);
+]) assert.equal(analyzeText(text, language, 'A2', lists[language]).measures.sentenceWords, length, text);
+{
+  const story = 'Anna kommt nach Hause. Sie ist heute müde. „Hallo“, sagt der Vater. Er kocht eine Suppe. Dann essen sie zusammen.', long = `${story} „Ich glaube, dass du müde bist, weil du heute so lange in der Schule warst“, sagt er.`;
+  const of = (text, options) => analyzeText(text, 'de', 'A1', lists.de, options).measures, sentence = ({sentenceWords, longSentence, clauses}) => ({sentenceWords, longSentence, clauses});
+  assert.deepEqual(sentence(of(long)), sentence(of(story)), 'long speech leaves the sentence measures alone');
+  assert.deepEqual(sentence(of(story, {title: 'Ja'})), sentence(of(story)), 'so does the title'); assert.equal(of(story, {title: 'Ja'}).words, of(story).words + 1);
+}
 assert.equal(compareWithRange(plain, 'it', 'A1', ranges), null);
 // Japanese sentence lengths come from graded readers: nine words a sentence is usual at N4 and long at N5.
-const japanese = {above: 0.03, atLevel: 0.05, sentenceWords: 9, narrationWords: 9, longSentence: 13, variety: 0.6};
+const japanese = {above: 0.03, atLevel: 0.05, sentenceWords: 9, longSentence: 13, variety: 0.6};
 assert.equal(compareWithRange(japanese, 'ja', 'N4', ranges).reads, 'inside');
 assert.deepEqual(compareWithRange(japanese, 'ja', 'N5', ranges).measures, ['sentenceWords']);
 assert.deepEqual(['A1', 'N5', 'C2', 'x'].map(levelRank), [0, 0, 5, null]);

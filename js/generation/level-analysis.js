@@ -19,7 +19,7 @@ export function createLevelAnalysis({ readFile }) {
     try {
       const language = baseLanguage(op.language), level = op.input?.difficulty;
       ranges ||= JSON.parse(readFile('data/level-ranges.json'));
-      const analysis = analyzeText(`${prose.title}\n${prose.story}`, language, level, listsFor(language), { names: op.plan?.story?.names || [], planned: (op.plan?.vocabulary || []).map(item => item.word) });
+      const analysis = analyzeText(prose.story, language, level, listsFor(language), { title: prose.title, names: op.plan?.story?.names || [], planned: (op.plan?.vocabulary || []).map(item => item.word) });
       if (!analysis) return null;
       const comparison = compareWithRange(analysis.measures, language, level, ranges);
       return {

@@ -5,7 +5,7 @@
 import {frequencyTokens} from './word-frequency.js';
 import {UNKNOWN_LEVEL} from './word-levels.js';
 
-export const LEVEL_CHECK_VERSION = '2026-12-13.2';
+export const LEVEL_CHECK_VERSION = '2026-12-13.3';
 const RANKS = new Map([...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].entries(), ...['N5', 'N4', 'N3', 'N2', 'N1'].entries()].map(([rank, level]) => [level, rank]));
 export const levelRank = level => RANKS.get(level) ?? null;
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
@@ -74,21 +74,21 @@ function variety(words) {
   return count ? round(total / count) : null;
 }
 
-// names: people and places; planned: the plan's topic words, which are meant to be repeated and so count once.
+// title: the story's title, measured for its words but not as a sentence. names: people and places; planned: the plan's topic words, which are meant to be repeated and so count once.
 // lists: {words: parseWordLevels(…), frequency: parseFrequencyList(…)}. Returns null for an unknown level or a text without words.
-export function analyzeText(text, language, level, {words, frequency}, {names = [], planned = []} = {}) {
+export function analyzeText(story, language, level, {words, frequency}, {title = '', names = [], planned = []} = {}) {
   const rank = levelRank(level);
   if (rank === null || !words || !frequency) return null;
-  const base = baseOf(language), sentences = sentencesOf(text, language).map(({text: sentence, dialogue}) => ({
-    text: sentence, dialogue, tokens: frequencyTokens(sentence, base, frequency).map((token, index) => ({text: token.text, first: index === 0}))
+  const base = baseOf(language), parts = [...sentencesOf(title, language).map(part => ({...part, narrated: false})), ...sentencesOf(story, language).map(part => ({...part, narrated: !part.dialogue}))];
+  const sentences = parts.map(({text: sentence, narrated}) => ({
+    text: sentence, narrated, tokens: frequencyTokens(sentence, base, frequency).map((token, index) => ({text: token.text, first: index === 0}))
   })).filter(sentence => sentence.tokens.length);
   const all = sentences.flatMap(sentence => sentence.tokens);
   if (!all.length) return null;
   const isName = nameTest(all, language, names, words), subordinators = new Set(SUBORDINATORS[base] || []);
   const topic = new Set(planned.flatMap(word => frequencyTokens(word, base, frequency)).map(token => words.lookup(token.text).lemma)), hard = new Map();
-  let clauses = 0;
   for (const sentence of sentences) {
-    sentence.hard = [];
+    sentence.hard = []; sentence.clauses = 0;
     let end = 0;
     for (const [index, token] of sentence.tokens.entries()) {
       const found = isName(token.text) ? {level: 0, lemma: token.text, zipf: null} : words.lookup(token.text);
@@ -98,7 +98,7 @@ export function analyzeText(text, language, level, {words, frequency}, {names = 
       end = start + token.text.length;
       if (subordinators.has(key) && (!AFTER_COMMA.has(key) || /[,;]\s*$/.test(sentence.text.slice(0, start)))) {
         const next = sentence.tokens[index + 1]?.text;
-        if (base !== 'de' || !GERMAN_RELATIVES.has(key) || !opensMainClause(next, sentence.text.slice(end).trimStart().slice(next?.length), words)) clauses++;
+        if (base !== 'de' || !GERMAN_RELATIVES.has(key) || !opensMainClause(next, sentence.text.slice(end).trimStart().slice(next?.length), words)) sentence.clauses++;
       }
       if (found.level <= rank) continue;
       sentence.hard.push(token.text);
@@ -107,19 +107,19 @@ export function analyzeText(text, language, level, {words, frequency}, {names = 
       entry.times++; hard.set(found.lemma, entry);
     }
   }
-  const lengths = sentences.map(sentence => sentence.tokens.length);
-  const narration = sentences.filter(sentence => !sentence.dialogue).map(sentence => sentence.tokens.length);
+  // Sentences are judged by the narration alone: lines of speech are short at every level, so they would hide long
+  // narration or make a story look too easy. Null when a story is told almost only in speech.
+  const narration = sentences.filter(sentence => sentence.narrated), lengths = narration.map(sentence => sentence.tokens.length);
+  const narrated = value => narration.length >= MIN_NARRATION ? value() : null, mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
   return {
     measures: {
       words: all.length,
       // Share of running words above the level (the token miss rate of Jin et al.), and of words at the level or above.
       above: round(all.filter(token => token.level > rank && !token.repeated).length / all.length),
       atLevel: round(all.filter(token => token.level >= rank).length / all.length),
-      sentenceWords: round(all.length / sentences.length, 2),
-      // Null when the story is told almost only in dialogue: its sentence length then says nothing about the level.
-      narrationWords: narration.length >= MIN_NARRATION ? round(narration.reduce((sum, length) => sum + length, 0) / narration.length, 2) : null,
-      longSentence: percentile(lengths, 0.9),
-      clauses: round(clauses / sentences.length),
+      sentenceWords: narrated(() => round(mean(lengths), 2)),
+      longSentence: narrated(() => percentile(lengths, 0.9)),
+      clauses: narrated(() => round(mean(narration.map(sentence => sentence.clauses)))),
       variety: variety(all.map(token => token.lemma))
     },
     hardWords: [...hard.values()].sort((a, b) => b.level - a.level || a.zipf - b.zipf),
@@ -132,10 +132,8 @@ export function compareWithRange(measures, language, level, ranges) {
   const range = ranges?.languages?.[baseOf(language)]?.[levelRank(level)];
   if (!range) return null;
   const over = ['above', 'sentenceWords', 'longSentence', 'clauses'].filter(key => range[key]?.[1] !== undefined && measures[key] > range[key][1]);
-  // One short or plain measure is a style; a text is too easy only when words and sentences agree. Only narration counts
-  // for short sentences: the texts behind the ranges hold little dialogue, and lines of speech are short at every level.
-  const length = measures.narrationWords === undefined ? measures.sentenceWords : measures.narrationWords;
-  const under = levelRank(level) ? Object.entries({atLevel: measures.atLevel, sentenceWords: length}).filter(([key, value]) => range[key] && value !== null && value < range[key][0]).map(([key]) => key) : [];
+  // One short or plain measure is a style; a text is too easy only when words and sentences agree.
+  const under = levelRank(level) ? ['atLevel', 'sentenceWords'].filter(key => range[key] && measures[key] !== null && measures[key] < range[key][0]) : [];
   return {reads: over.length ? 'harder' : under.length === 2 ? 'easier' : 'inside', measures: over.length ? over : under.length === 2 ? under : [], range};
 }
 

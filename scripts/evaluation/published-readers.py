@@ -40,6 +40,8 @@ VOA_STORIES = r'/a/[^"]*(?:american-stor|part-(?:one|two|three|four)|poe|hawthor
 MOST_STORIES, RU_WORDS = 60, 300
 # Essays and reports among the passages, and VOA pages about the writers.
 NOT_STORIES = {'es-intermedio-01', 'es-avanzado-02', 'es-avanzado-04', 'es-avanzado-07', 'es-avanzado-09', 'es-avanzado-11'}
+# One UNAM story writes its dialogue like a play; a short finished line ends a speech there.
+SPEAKER = re.compile(r'(?:Yo|Mi amiga|Policía): ')
 ABOUT_WRITERS = re.compile(r'one-of-americas-best|museum|eyewitness')
 
 
@@ -144,12 +146,13 @@ def spanish(folder):
 
 def unam(folder):
     for number, level in enumerate(UNAM_LEVELS, 1):
-        story, part, reading = [], 0, False
+        story, part, reading, speech = [], 0, False, False
         lines = list(pdf_lines(fetched(folder / 'es' / f'unam{number}.pdf', UNAM.format(number))))
         for sheet, size, bold, text in [*lines, (0, 14, True, 'Glosario')]:
             if bold and size >= 14:
                 text = text.strip()
-                if re.match(r'Lee\b|[IVX]+$', text) and sheet > 12:
+                # The third A1 story follows an introduction instead of the usual heading.
+                if re.match(r'Lee\b|[IVX]+$|Ahora, leeremos una historia', text) and sheet > 12:
                     story, reading = [], True
                 elif re.match(r'Antes|Desp|Dep|Clave|Glosario|Actividades', text):
                     if reading and story:
@@ -157,7 +160,9 @@ def unam(folder):
                         yield {'id': f'es-unam-{number}-{part:02}', 'language': 'es', 'source': 'unam', 'level': level, 'text': re.sub(r'^Disfruta el cuento.*?necesario\. (?:Incompatibles A Pablo )?', '', paragraphs(story))}
                     reading = False
             elif reading and size in (11, 13):
-                story.append(text)
+                speaker, after_speech = SPEAKER.match(text), bool(story) and speech and len(story[-1]) < 45 and story[-1][-1] in '.?!'
+                speech = bool(speaker) or speech and not after_speech and text[0] != '\t'
+                story.append('— ' + text[speaker.end():] if speaker else '\t' + text.strip() if after_speech else text)
 
 
 def english(folder):
