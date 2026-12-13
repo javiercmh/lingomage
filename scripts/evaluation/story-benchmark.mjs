@@ -37,7 +37,7 @@ export function benchmarkCases() {
       instructions: storyInstructions(LANGUAGES[language], level, guide.guide),
       plan: planInstructions('', 'en', level),
       // Recorded to tell whether a run is current; the request itself depends on the draft's level check (live-stories.mjs).
-      polish: [null, {reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check'}, {reads: 'easier'}].map(findings => polishInstructions(LANGUAGES[language], '', level, findings)),
+      polish: [null, {reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check'}, {reads: 'easier'}, ...(rankOf(level) === 0 ? [{reads: 'check', sentenceLength: {average: 2, atMost: 1}}] : [])].map(findings => polishInstructions(LANGUAGES[language], '', level, findings)),
       input: {language: LANGUAGES[language], languageCode: language, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope, scopeDescription: scopeGuide(scope, language, level), profileVersion: profiles.version, topic, practice: ''}
     }));
   }));

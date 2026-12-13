@@ -1,0 +1,63 @@
+// The texts that people gave a level, read the same way for the ranges (ranges.mjs) and for comparing measures
+// (scripts/evaluation/level-measures.mjs). They are downloaded into a local folder and never committed.
+// Japanese needs <folder>/ja.json, which japanese-readers.py collects first.
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
+import {parseWordLevels} from '../../js/analysis/word-levels.js';
+
+export const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data');
+export const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], JLPT = ['N5', 'N4', 'N3', 'N2', 'N1'];
+const SETS = {de: ['elg_cefr_de/elg-cefr-de'], en: ['elg_cefr_en/elg-cefr-en', 'cambridge_exams_en/cambridge_exams'], es: ['kwiqiz_es/kwiziq-es', 'hablacultura_es/hablacultura']};
+// Textbook fragments of 15 to 30 words for non-commercial research, pinned; levels are 1 (A1) to 6 (C2).
+const RUSSIAN = 'https://raw.githubusercontent.com/Digital-Pushkin-Lab/RU-CEFR-Short/d3db59bbf168d24e33f8d5405e335db8b994aa43/ru_cefr_short.csv', BUNDLE = 5;
+
+export function loadLists(language) {
+  const read = folder => fs.readFileSync(path.join(DATA, folder, `${language}.txt`), 'utf8'), frequency = parseFrequencyList(read('word-frequency'), language);
+  return {frequency, words: parseWordLevels({levels: read('word-levels'), forms: read('word-forms'), frequency}, language)};
+}
+
+// Line breaks matter: speech can open with a dash at the start of a line, and a heading is no part of the next sentence.
+// A line that goes on in lower case continues the one before. Kwiziq breaks its lines by sense, so there only a blank
+// line ends a paragraph.
+const paragraphsOf = (text, set) => text.trim().split(/\n\s*\n/).map(part => set.startsWith('kwiqiz') ? part.replace(/\s+/g, ' ') : part.replace(/[^\S\n]+/g, ' ').replace(/\s*\n\s*(?=[\p{Ll},;])/gu, ' ')).join('\n');
+
+async function local(file, url) {
+  if (!fs.existsSync(file)) {
+    const reply = await fetch(url);
+    if (!reply.ok) throw Error(`${url}: ${reply.status}`);
+    fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file, await reply.text());
+  }
+  return fs.readFileSync(file, 'utf8');
+}
+
+// [{language, source, rank, text, names?}], rank 0 for A1 or N5.
+export async function levelledTexts(folder) {
+  const texts = [], japanese = path.join(folder, 'ja.json');
+  if (!fs.existsSync(japanese)) throw Error(`Missing ${japanese}: run scripts/word-levels/japanese-readers.py first.`);
+  for (const {level, text} of JSON.parse(fs.readFileSync(japanese, 'utf8'))) texts.push({language: 'ja', source: 'readers', rank: JLPT.indexOf(level), text});
+  for (const [language, sets] of Object.entries(SETS)) {
+    const seen = new Set();
+    for (const set of sets) {
+      const [name, data] = set.split('/');
+      for (const item of JSON.parse(await local(path.join(folder, `${data}.json`), `https://huggingface.co/datasets/UniversalCEFR/${name}/resolve/main/${data}.json`))) {
+        const rank = CEFR.indexOf(String(item.cefr_level || '').slice(0, 2)), text = paragraphsOf(String(item.text), set), key = text.replace(/\s+/g, ' ');
+        if (rank < 0 || seen.has(key)) continue;
+        seen.add(key); texts.push({language, source: data, rank, text});
+      }
+    }
+  }
+  // Russian fragments are too short to measure alone, so five neighbours of a level make one text of about 120 words;
+  // the file is already in random order. They come without a list of names: a capital inside a sentence marks one.
+  const fragments = CEFR.map(() => new Set());
+  for (const [, quoted, plain, level] of (await local(path.join(folder, 'ru-cefr-short.csv'), RUSSIAN)).matchAll(/^(?:"((?:[^"]|"")*)"|([^",\n]*)),([1-6])\r?$/gm)) fragments[level - 1].add((quoted?.replaceAll('""', '"') ?? plain).trim());
+  fragments.forEach((set, rank) => {
+    const list = [...set];
+    for (let start = 0; start + BUNDLE <= list.length; start += BUNDLE) {
+      const text = list.slice(start, start + BUNDLE).join('\n');
+      texts.push({language: 'ru', source: 'ru-cefr-short', rank, text, names: [...text.matchAll(/(?<=[\p{Ll}\d,;:] [«"]?)\p{Lu}[\p{L}-]+/gu)].map(match => match[0])});
+    }
+  });
+  return texts;
+}

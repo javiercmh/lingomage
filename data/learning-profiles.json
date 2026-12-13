@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12.1",
+  "version": "2026-12-13.1",
   "basis": "Self-selected reading levels. Descriptions are adapted orientation aids; generation guides are app-authored and unvalidated.",
   "languages": {
     "de": {
@@ -94,7 +94,7 @@
           "id": "A1",
           "label": "A1 (Beginner)",
           "description": "I can understand familiar names, everyday words and very simple sentences.",
-          "guide": "Prefer present tense and direct statements or questions. Avoid embedded questions. Put the subject before the object when a reader could mix them up. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
+          "guide": "Use the present tense and direct statements or questions. Avoid embedded questions. Put the subject before the object when a reader could mix them up. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
         },
         {
           "id": "A2",
@@ -135,7 +135,7 @@
           "id": "A1",
           "label": "A1 (Beginner)",
           "description": "I can understand familiar names, everyday words and very simple sentences.",
-          "guide": "Prefer simple present forms and direct questions. Avoid opaque phrasal verbs and embedded questions. Use natural English word order, articles, tense and spelling."
+          "guide": "Use present forms and direct questions. Avoid opaque phrasal verbs and embedded questions. Use natural English word order, articles, tense and spelling."
         },
         {
           "id": "A2",
@@ -176,7 +176,7 @@
           "id": "A1",
           "label": "A1 (Beginner)",
           "description": "I can understand familiar names, everyday words and very simple sentences.",
-          "guide": "Prefer present tense and direct questions. Repeat the noun instead of relying on an unclear possessive or object pronoun. Use correct agreement, tense and aspect."
+          "guide": "Use the present tense and direct questions. Repeat a noun or name only where a possessive or object pronoun would be unclear; a clear possessive is more natural. Prefer one plain verb to a verb with a noun that only together mean something. Use correct agreement, tense and aspect."
         },
         {
           "id": "A2",
@@ -217,7 +217,7 @@
           "id": "A1",
           "label": "Elementary (A1)",
           "description": "I can understand familiar names, everyday words and very simple sentences.",
-          "guide": "Prefer short present-tense clauses. Avoid chains of case-dependent nouns and multiple actions in a sentence. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
+          "guide": "Use short present-tense clauses. Avoid chains of case-dependent nouns and multiple actions in a sentence. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
         },
         {
           "id": "A2",
@@ -258,7 +258,7 @@
           "id": "N5",
           "label": "N5",
           "description": "I can understand simple everyday sentences in kana and basic kanji, with readings when needed.",
-          "guide": "Prefer basic particles, common kana and basic kanji. Keep one consistent polite or plain style. Make omitted subjects easy to recover, also in dialogue, and avoid long noun modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+          "guide": "Prefer basic particles, common kana and basic kanji. Tell the story in non-past forms. Give most sentences only one or two short phrases before the verb. Keep one consistent polite or plain style. Make omitted subjects easy to recover, also in dialogue, and avoid long noun modifiers. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
         },
         {
           "id": "N4",

@@ -5,7 +5,7 @@ import {parseWordLevels, UNKNOWN_LEVEL} from '../js/analysis/word-levels.js';
 import {analyzeText, compareWithRange, levelFindings, levelRank, LEVEL_CHECK_VERSION} from '../js/analysis/level-check.js';
 import {createLevelAnalysis} from '../js/generation/level-analysis.js';
 import {parseFrequencyList} from '../js/analysis/word-frequency.js';
-import {polishFindings, needsPolish} from '../js/generation/prompts.js';
+import {polishFindings, polishInstructions, needsPolish} from '../js/generation/prompts.js';
 
 const readFile = name => fs.readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
 const LANGUAGES = ['de', 'en', 'es', 'ja', 'ru'];
@@ -103,10 +103,20 @@ for (const [language, text, length] of [
   assert.deepEqual(sentence(of(story, {title: 'Ja'})), sentence(of(story)), 'so does the title'); assert.equal(of(story, {title: 'Ja'}).words, of(story).words + 1);
 }
 assert.equal(compareWithRange(plain, 'it', 'A1', ranges), null);
+// Russian sentences are measured from A1 to B1, vocabulary at every level; only the rest is borrowed.
+assert.deepEqual(ranges.languages.ru.map(item => item.assumed.includes('sentenceWords')), [false, false, false, true, true, true]); assert.ok(ranges.languages.ru.every(item => !item.assumed.includes('above')));
 // Japanese sentence lengths come from graded readers: nine words a sentence is usual at N4 and long at N5.
 const japanese = {above: 0.03, atLevel: 0.05, sentenceWords: 9, longSentence: 13, variety: 0.6};
 assert.equal(compareWithRange(japanese, 'ja', 'N4', ranges).reads, 'inside');
-assert.deepEqual(compareWithRange(japanese, 'ja', 'N5', ranges).measures, ['sentenceWords']);
+assert.deepEqual(compareWithRange(japanese, 'ja', 'N5', ranges).measures, ['sentenceWords', 'longSentence']);
+// A1 and N5 start from zero: their limit is the middle published text, far below that of the next level.
+assert.equal(compareWithRange({...plain, sentenceWords: 7}, 'de', 'A1', ranges).reads, 'harder'); assert.equal(compareWithRange({...plain, sentenceWords: 7}, 'de', 'A2', ranges).reads, 'inside');
+{
+  const findings = {wordsAboveLevel: [], hardestSentences: [], sentenceLength: {average: 10, atMost: 6}};
+  assert.deepEqual(polishFindings('N5', {findings}).sentenceLength, {average: 10, atMost: 6}); assert.equal(polishFindings('N4', {findings}), null, 'only the first level is shortened by length');
+  assert.match(polishInstructions('Japanese', '', 'N5', findings), /Shorten most of them/);
+  assert.doesNotMatch(polishInstructions('Japanese', '', 'N5', {wordsAboveLevel: [], hardestSentences: []}), /Shorten most of them/);
+}
 assert.deepEqual(['A1', 'N5', 'C2', 'x'].map(levelRank), [0, 0, 5, null]);
 // What each level does with the result.
 assert.equal(needsPolish('B1'), false); assert.equal(needsPolish('B1', {summary: {reads: 'unknown'}}), false); assert.equal(needsPolish('A1'), true);
