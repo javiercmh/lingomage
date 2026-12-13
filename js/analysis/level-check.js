@@ -5,7 +5,7 @@
 import {frequencyTokens} from './word-frequency.js';
 import {UNKNOWN_LEVEL} from './word-levels.js';
 
-export const LEVEL_CHECK_VERSION = '2026-12-13.8';
+export const LEVEL_CHECK_VERSION = '2026-12-13.9';
 const RANKS = new Map([...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].entries(), ...['N5', 'N4', 'N3', 'N2', 'N1'].entries()].map(([rank, level]) => [level, rank]));
 export const levelRank = level => RANKS.get(level) ?? null;
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
@@ -70,6 +70,20 @@ function nameTest(tokens, language, names, words) {
   };
 }
 
+// Japanese readers print labels, exclamations and speech without quotation marks (にんじん, おなかすいたね). Only a sentence
+// that closes with 。 after a verb, an adjective or です/だ is narration there; nearly all narration of the app's stories is.
+const JAPANESE_STATEMENT = /[うくすつぬぶむぐるただいん][。．]$/u;
+// The word list cuts a name in hiragana wherever it looks like other words (ゆい|とけ|ん for ゆいとけん). Names from the plan
+// stay whole where a particle, a title or punctuation follows, so that はな is not cut out of はなします.
+const NAME_FOLLOWED = '(?=[はがをにへともでのや、。！？!?」』\\s]|さん|くん|ちゃん|さま|から|まで|より|です|だ|$)', NAME_PRECEDED = '(?<![ぁ-ゖ])|(?<=[はがをにへともでのや])';
+function tokenizer(language, names, frequency) {
+  const plain = text => frequencyTokens(text, language, frequency);
+  const kana = language === 'ja' ? names.flatMap(name => String(name).split(/[\s・]+/)).filter(name => /^[ぁ-ゖー]{2,}$/u.test(name)).sort((a, b) => b.length - a.length) : [];
+  if (!kana.length) return plain;
+  const pattern = new RegExp(`(?:${NAME_PRECEDED})(${kana.join('|')})${NAME_FOLLOWED}`, 'u');
+  return text => text.split(pattern).flatMap((part, index) => index % 2 ? [{text: part, zipf: null}] : plain(part));
+}
+
 const round = (value, places = 3) => Number.isFinite(value) ? Math.round(value * 10 ** places) / 10 ** places : null;
 const percentile = (values, share) => { const sorted = [...values].sort((a, b) => a - b); return sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(share * sorted.length))] : null; };
 const VARIETY_WINDOW = 50, MIN_NARRATION = 4;
@@ -85,9 +99,10 @@ function variety(words) {
 export function analyzeText(story, language, level, {words, frequency}, {title = '', names = [], planned = []} = {}) {
   const rank = levelRank(level);
   if (rank === null || !words || !frequency) return null;
-  const base = baseOf(language), parts = [...sentencesOf(title, language).map(part => ({...part, narrated: false})), ...sentencesOf(story, language).map(part => ({...part, narrated: !part.dialogue}))];
+  const base = baseOf(language), parts = [...sentencesOf(title, language).map(part => ({...part, narrated: false})), ...sentencesOf(story, language).map(part => ({...part, narrated: !part.dialogue && (base !== 'ja' || JAPANESE_STATEMENT.test(part.text))}))];
+  const tokensOf = tokenizer(base, names, frequency);
   const sentences = parts.map(({text: sentence, narrated, around = ''}) => ({
-    text: sentence, narrated, around: frequencyTokens(around, base, frequency).length, tokens: frequencyTokens(sentence, base, frequency).map((token, index) => ({text: token.text, first: index === 0}))
+    text: sentence, narrated, around: tokensOf(around).length, tokens: tokensOf(sentence).map((token, index) => ({text: token.text, first: index === 0}))
   })).filter(sentence => sentence.tokens.length);
   const all = sentences.flatMap(sentence => sentence.tokens);
   if (!all.length) return null;
@@ -158,7 +173,8 @@ export function levelFindings(analysis, comparison) {
     reads: comparison?.reads || 'unknown',
     // Only when the narration is longer than its level: what it averages and what it should not exceed, in words.
     // From A2 to B1 and at N4 and N3 that is the middle published text: edits towards the upper limit stay above it.
-    ...(comparison?.measures.includes('sentenceWords') && comparison.reads === 'harder' ? {sentenceLength: {average: Math.round(measures.sentenceWords), atMost: Math.round(comparison.range.sentenceAim ?? limit)}} : {}),
+    // A limit is rounded down, or the target itself would lie above it.
+    ...(comparison?.measures.includes('sentenceWords') && comparison.reads === 'harder' ? {sentenceLength: {average: Math.round(measures.sentenceWords), atMost: comparison.range.sentenceAim ? Math.round(comparison.range.sentenceAim) : Math.floor(limit)}} : {}),
     wordsAboveLevel: hardWords.slice(0, MAX_WORDS).map(({word, level, times, planned}) => ({word, times, ...(level === UNKNOWN_LEVEL ? {rare: true} : {}), ...(planned ? {planned: true} : {})})),
     hardestSentences: hardest.map(({text, words, hard}) => ({text, words, ...(hard.length ? {wordsAboveLevel: [...new Set(hard)]} : {})}))
   };

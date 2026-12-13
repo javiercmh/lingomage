@@ -119,11 +119,20 @@ assert.ok(ranges.languages.es.every(item => item.texts >= 15 && !item.assumed));
 assert.deepEqual(compareWithRange({...plain, above: 0.06}, 'es', 'A1', ranges).measures, ['above']);
 // Japanese sentence lengths come from graded readers: nine words a sentence is usual at N4 and long at N5.
 const japanese = {above: 0.03, atLevel: 0.05, sentenceWords: 9, longSentence: 13, variety: 0.6};
+{
+  // Labels, exclamations and speech without quotation marks are no narration; a name in hiragana counts as one word.
+  const told = 'ゆいとけんは駅にいます。ゆいは切符を見ます。けんも切符を見ます。はなは駅で話します。', measure = (text, names) => analyzeText(text, 'ja', 'N5', lists.ja, {names}).measures;
+  assert.equal(measure(told, ['ゆい', 'けん', 'はな']).sentenceWords, 6.5);
+  assert.equal(measure(`にんじん\nおなかすいたね\n${told}\nおいしいよ。`, ['ゆい', 'けん', 'はな']).sentenceWords, 6.5);
+  assert.equal(measure('母は友達とはなします。'.repeat(4), ['はな']).words, measure('母は友達とはなします。'.repeat(4), []).words, 'a name is not cut out of a verb');
+}
 assert.equal(compareWithRange(japanese, 'ja', 'N4', ranges).reads, 'inside');
 assert.deepEqual(compareWithRange(japanese, 'ja', 'N5', ranges).measures, ['sentenceWords', 'longSentence']);
 // A1 and N5 start from zero: their limit is the middle published text, far below that of the next level.
 assert.equal(compareWithRange({...plain, sentenceWords: 7}, 'de', 'A1', ranges).reads, 'harder'); assert.equal(compareWithRange({...plain, sentenceWords: 7}, 'de', 'A2', ranges).reads, 'inside');
 {
+  const n5 = {...japanese, sentenceWords: 9}, limit = ranges.languages.ja[0].sentenceWords[1];
+  assert.equal(levelFindings({measures: n5, hardWords: [], sentences: []}, compareWithRange(n5, 'ja', 'N5', ranges)).sentenceLength.atMost, Math.floor(limit), 'the target never lies above the limit');
   const findings = {wordsAboveLevel: [], hardestSentences: [], sentenceLength: {average: 10, atMost: 6}};
   assert.deepEqual(polishFindings('N5', {findings}).sentenceLength, {average: 10, atMost: 6}); assert.deepEqual(polishFindings('N4', {findings}).sentenceLength, {average: 10, atMost: 6}); for (const level of ['N3', 'B1']) assert.deepEqual(polishFindings(level, {findings}).sentenceLength, {average: 10, atMost: 6}); assert.equal(polishFindings('N2', {findings}), null, 'higher levels are not shortened by length');
   assert.match(polishInstructions('Japanese', '', 'N3', {reads: 'harder', ...findings}), /Bring the average close to that/); assert.doesNotMatch(polishInstructions('Japanese', '', 'N3', {reads: 'harder', wordsAboveLevel: [], hardestSentences: []}), /Bring the average close/);

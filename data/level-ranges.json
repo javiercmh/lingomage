@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13.8",
+  "version": "2026-12-13.9",
   "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; sentenceAim is the median sentence length of A2, B1, N4 or N3; assumed marks values borrowed from other languages or levels (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
   "languages": {
     "de": [
@@ -35,12 +35,12 @@
       {"texts":30,"assumed":["sentenceWords","longSentence","clauses","variety"],"above":[0.061,0.135],"atLevel":[0.061,0.135],"sentenceWords":[12.2,23.5],"longSentence":[22.5,41.3],"clauses":[0.11,0.7],"variety":[0.788,0.854]}
     ],
     "ja": [
-      {"texts":50,"assumed":["above","atLevel","variety"],"above":[0.03,0.079],"atLevel":[1,1],"sentenceWords":[3.4,5.8],"longSentence":[6,9],"variety":[0.677,0.799]},
-      {"texts":34,"assumed":["above","atLevel","variety"],"above":[0.029,0.116],"atLevel":[0.057,0.174],"sentenceWords":[5.8,12.3],"longSentence":[10,21.8],"variety":[0.718,0.821],"sentenceAim":8.8},
-      {"texts":19,"assumed":["above","atLevel","variety"],"above":[0.023,0.102],"atLevel":[0.042,0.143],"sentenceWords":[9.9,13.8],"longSentence":[16.6,22.6],"variety":[0.716,0.835],"sentenceAim":11.8},
-      {"assumed":true,"above":[0.024,0.1],"atLevel":[0.044,0.146],"sentenceWords":[13.5,15.8],"longSentence":[22.5,26.6],"variety":[0.743,0.839]},
-      {"assumed":true,"above":[0.016,0.075],"atLevel":[0.026,0.102],"sentenceWords":[13.8,36.9],"longSentence":[23.3,66.1],"variety":[0.759,0.843]},
-      {"assumed":true,"above":[0.032,0.098],"atLevel":[0.034,0.1],"sentenceWords":[14.2,37.6],"longSentence":[26.7,66.1],"variety":[0.788,0.854]}
+      {"texts":50,"assumed":["above","atLevel","variety"],"above":[0.03,0.079],"atLevel":[1,1],"sentenceWords":[4,6.5],"longSentence":[7,10],"variety":[0.677,0.799]},
+      {"texts":34,"assumed":["above","atLevel","variety"],"above":[0.029,0.116],"atLevel":[0.057,0.174],"sentenceWords":[6.9,12.5],"longSentence":[10,22],"variety":[0.718,0.821],"sentenceAim":10.4},
+      {"texts":19,"assumed":["above","atLevel","variety"],"above":[0.023,0.102],"atLevel":[0.042,0.143],"sentenceWords":[11.3,15.3],"longSentence":[17.7,22.9],"variety":[0.716,0.835],"sentenceAim":12.6},
+      {"assumed":true,"above":[0.024,0.1],"atLevel":[0.044,0.146],"sentenceWords":[15.4,17.5],"longSentence":[24,27],"variety":[0.743,0.839]},
+      {"assumed":true,"above":[0.016,0.075],"atLevel":[0.026,0.102],"sentenceWords":[15.7,36.9],"longSentence":[24.9,66.1],"variety":[0.759,0.843]},
+      {"assumed":true,"above":[0.032,0.098],"atLevel":[0.034,0.1],"sentenceWords":[16.2,37.6],"longSentence":[28.4,66.1],"variety":[0.788,0.854]}
     ]
   }
 }
