@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13.2",
+  "version": "2026-12-13.3",
   "basis": "Self-selected reading levels. Descriptions are adapted orientation aids; generation guides are app-authored and unvalidated.",
   "languages": {
     "de": {
@@ -270,7 +270,7 @@
           "id": "N3",
           "label": "N3",
           "description": "I can follow everyday stories and understand their main points and relationships between events.",
-          "guide": "Concrete, connected everyday narrative in clear time order, with common compound sentences. Say openly what people feel and think and why. Avoid idioms whose meaning is not clear from the words. When a less familiar expression is needed, make it clear nearby in easier words. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+          "guide": "Concrete, connected everyday narrative in clear time order, with common compound sentences. Join two or at most three actions in a sentence, then start a new one, and keep modifiers before a noun short. Put a line of speech in a sentence of its own when the sentence around it would grow long. Say openly what people feel and think and why. Avoid idioms whose meaning is not clear from the words. When a less familiar expression is needed, make it clear nearby in easier words. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
         },
         {
           "id": "N2",

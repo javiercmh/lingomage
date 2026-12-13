@@ -125,7 +125,8 @@ assert.deepEqual(compareWithRange(japanese, 'ja', 'N5', ranges).measures, ['sent
 assert.equal(compareWithRange({...plain, sentenceWords: 7}, 'de', 'A1', ranges).reads, 'harder'); assert.equal(compareWithRange({...plain, sentenceWords: 7}, 'de', 'A2', ranges).reads, 'inside');
 {
   const findings = {wordsAboveLevel: [], hardestSentences: [], sentenceLength: {average: 10, atMost: 6}};
-  assert.deepEqual(polishFindings('N5', {findings}).sentenceLength, {average: 10, atMost: 6}); assert.deepEqual(polishFindings('N4', {findings}).sentenceLength, {average: 10, atMost: 6}); assert.equal(polishFindings('N3', {findings}), null, 'only beginner levels are shortened by length');
+  assert.deepEqual(polishFindings('N5', {findings}).sentenceLength, {average: 10, atMost: 6}); assert.deepEqual(polishFindings('N4', {findings}).sentenceLength, {average: 10, atMost: 6}); for (const level of ['N3', 'B1']) assert.deepEqual(polishFindings(level, {findings}).sentenceLength, {average: 10, atMost: 6}); assert.equal(polishFindings('N2', {findings}), null, 'higher levels are not shortened by length');
+  assert.match(polishInstructions('Japanese', '', 'N3', {reads: 'harder', ...findings}), /Bring the average close to that/); assert.doesNotMatch(polishInstructions('Japanese', '', 'N3', {reads: 'harder', wordsAboveLevel: [], hardestSentences: []}), /Bring the average close/);
   assert.match(polishInstructions('Japanese', '', 'N5', findings), /Shorten most of them/);
   assert.match(polishInstructions('Japanese', '', 'N4', findings), /joined by an everyday link may stay/); assert.doesNotMatch(polishInstructions('Japanese', '', 'N4', findings), /one action each/);
   assert.doesNotMatch(polishInstructions('Japanese', '', 'N5', {wordsAboveLevel: [], hardestSentences: []}), /Shorten most of them/);
