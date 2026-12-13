@@ -1,12 +1,12 @@
 // Chapter brief: the goal and request chips under the reader title, the read-only brief sheet and its actions, the
-// learning goal field in Create, Continue and Rewrite, and the goal saved per chapter version and sent to the AI.
+// learning goal older chapters keep, and practice wishes in the idea or request.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { bridge, loadFactory, deps, stubDom } from './support/factory-harness.mjs';
 import { chapterDirection, chapterGoal, createStoryModel } from '../js/core/story-model.js';
 import { createStoryMemory } from '../js/generation/story-memory.js';
 import { createGenerationController } from '../js/generation/generation-controller.js';
-import { chapterInstructions, PLAN_INSTRUCTIONS, polishInput, storyInstructions } from '../js/generation/prompts.js';
+import { chapterInstructions, PLAN_INSTRUCTIONS, polishInstructions, storyInstructions } from '../js/generation/prompts.js';
 import { validStories } from '../js/core/workspace-storage.js';
 
 const root = new URL('../', import.meta.url);
@@ -76,7 +76,7 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   assert.equal(dom.$('reader-brief-direction-full').textContent, 'Marta finds the writer');
   await dom.$('reader-brief-rewrite').dispatch('click');
   assert.equal(dom.$('reader-brief-dialog').open, false);
-  assert.deepEqual(edits.at(-1), ['rewrite', 'append', { goal: 'Dative', prompt: 'Marta finds the writer' }]);
+  assert.deepEqual(edits.at(-1), ['rewrite', 'append', { prompt: 'Marta finds the writer\nDative' }]);
 
   brief.renderChapterBrief(story, chapters[0], { goal: 'Past tenses', prompt: '' });
   await dom.$('reader-brief-goal').dispatch('click');
@@ -84,11 +84,11 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   assert.ok(!html.includes('reader-brief-continue') && !html.includes('id="rewrite-chapter"'), 'Rewrite lives in the brief sheet and the story menu; Continue is the one button below the story');
   assert.ok(rule('.reader-primary-actions').includes('justify-content: flex-end') && rule('.reader-primary-actions button').includes('width: auto'), 'Continue sits on the right below the story, sized to its label');
   await dom.$('reader-brief-rewrite').dispatch('click');
-  assert.deepEqual(edits.at(-1), ['rewrite', 'append', { goal: 'Past tenses', prompt: '' }], 'the story idea is not copied into the prompt');
+  assert.deepEqual(edits.at(-1), ['rewrite', 'append', { prompt: 'Past tenses' }], 'the story idea is not copied into the prompt');
   console.log('PASS brief sheet shows the full goal and direction; Rewrite with these prefills the edit panel');
 }
 
-// 4. Continue and Rewrite: the goal field carries over, is sent as input.goal and saved on the new version.
+// 4. Continue and Rewrite have no goal; Rewrite of an older chapter moves its goal into the request.
 {
   const dom = stubDom();
   const origCreate = dom.document.createElement.bind(dom.document);
@@ -133,42 +133,37 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   }));
 
   await dom.$('reader-menu-rewrite').dispatch('click');
-  assert.equal(dom.$('reader-goal').value, 'Dative', 'Rewrite starts from this chapter’s goal');
-  assert.equal(dom.$('reader-prompt').value, 'Add humour', 'Rewrite starts from this chapter’s prompt');
+  assert.equal(dom.$('reader-prompt').value, 'Add humour\nDative', 'Rewrite starts from this chapter’s request and its old goal');
 
   state.readerChapter = 0;
   await dom.$('continue-story').dispatch('click');
   assert.equal(dom.$('continue-choice-dialog').open, true, 'continuing from an earlier chapter asks where first');
   await dom.$('continue-choice-append').dispatch('click');
-  assert.equal(dom.$('reader-goal').value, 'Dative', 'appending carries the last chapter’s goal over');
-  assert.equal(dom.$('reader-prompt').value, '');
+  assert.equal(dom.$('reader-prompt').value, '', 'an old goal is not carried over to a new chapter');
 
   state.readerChapter = 1;
   await dom.$('continue-story').dispatch('click');
-  assert.equal(dom.$('reader-goal').value, 'Dative', 'continuing from the last chapter carries its goal over');
   dom.$('reader-prompt').value = 'A twist';
-  dom.$('reader-goal').value = '  Subjunctive II ';
   await dom.$('reader-edit-submit').dispatch('click');
-  assert.equal(requested.goal, 'Subjunctive II');
+  assert.ok(!('goal' in requested));
   assert.equal(requested.topic, 'A bookshop mystery');
   const added = story.chapters.at(-1).versions[0];
-  assert.equal(added.goal, 'Subjunctive II');
+  assert.equal(added.goal, '', 'an empty goal, so the story’s old one is not inherited');
   assert.equal(added.prompt, 'A twist');
   assert.equal(story.goal, 'Past tenses', 'the story keeps the goal it was created with');
 
   state.readerChapter = 0;
   flow.showEditPanel('rewrite');
-  assert.equal(dom.$('reader-goal').value, 'Past tenses', 'an older version without its own goal uses the story’s');
-  dom.$('reader-goal').value = '';
+  assert.equal(dom.$('reader-prompt').value, 'Past tenses', 'an older version without its own goal uses the story’s');
   await dom.$('reader-edit-submit').dispatch('click');
-  assert.equal(story.chapters[0].versions.at(-1).goal, '', 'a cleared goal is saved as empty, not inherited');
-  const order = ['id="reader-edit-dialog"', 'id="reader-prompt"', 'id="reader-goal"', 'id="reader-edit-options"', 'id="reader-level"', 'id="reader-scope-group"', 'id="reader-edit-submit"'].map(part => html.indexOf(part));
+  assert.equal(story.chapters[0].versions.at(-1).goal, '', 'the old goal now lives in the request');
+  const order = ['id="reader-edit-dialog"', 'id="reader-prompt"', 'id="reader-edit-options"', 'id="reader-level"', 'id="reader-scope-group"', 'id="reader-edit-submit"'].map(part => html.indexOf(part));
   assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), 'the sheet asks for the request first and folds level and scope into one row');
   assert.ok(html.indexOf('id="reader-edit-dialog"') < html.indexOf('id="continue-choice-dialog"'), 'Back closes the last open dialog in the page, and the choice can open above the request sheet');
-  console.log('PASS Continue and Rewrite carry the goal over, send it as input.goal and save it on the new version');
+  console.log('PASS Continue and Rewrite send no goal; Rewrite moves an old one into the request');
 }
 
-// 5. Create saves the goal on the story and its first version; storage accepts only string goals.
+// 5. A request started before the goal was removed still saves it; storage accepts only string goals.
 {
   const state = { stories: [] };
   const model = createStoryModel({ state, readerStory: () => null });
@@ -181,18 +176,18 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   assert.equal(validStories([created]), true);
   assert.equal(validStories([{ ...created, goal: 5 }]), false);
   assert.equal(validStories([{ ...created, chapters: [{ ...created.chapters[0], versions: [{ ...created.chapters[0].versions[0], goal: [] }] }] }]), false);
-  assert.ok(html.includes('id="goal"') && html.includes('id="reader-goal"'), 'Create and the edit panel both have a learning goal field');
-  console.log('PASS Create saves the goal on the story and first version; storage rejects non-string goals');
+  assert.ok(!html.includes('id="goal"') && !html.includes('id="reader-goal"'), 'no goal field');
+  console.log('PASS a request started with a goal still saves it; storage rejects non-string goals');
 }
 
-// 6. Prompt contract: the goal is learner content kept apart from the story idea; the plan puts it first.
+// 6. Prompt contract: a practice wish in the idea or request is not optional. A live A2 story for a Perfekt wish had no
+// Perfekt, because beginner levels treat planned focuses as optional.
 {
-  const writer = storyInstructions('German', 'B1', 'Guide');
-  assert.ok(writer.includes('Treat the supplied topic, goal, practice text'));
-  assert.ok(writer.includes('goal, when not empty, is the learner’s learning goal for this chapter, kept apart from the story idea'));
-  assert.ok(writer.includes('without naming it, turning the story into a lesson'));
-  assert.ok(chapterInstructions('German', 'B1', 'Guide', 'continue').includes('goal, when not empty'));
-  assert.ok(PLAN_INSTRUCTIONS.includes('above all goal, when not empty: plan its words and grammar first'));
-  assert.equal(polishInput({ goal: 'Dative' }, null, { title: 'T', story: 'S' }).goal, 'Dative');
-  console.log('PASS prompts treat goal as learner content apart from the story idea; the plan and polish receive it');
+  for (const level of ['A1', 'B1', 'C2']) {
+    assert.ok(storyInstructions('German', level, 'Guide').includes('asks in topic or prompt to practise is, unlike other focuses, not optional'), level);
+    assert.ok(chapterInstructions('German', level, 'Guide', 'continue').includes('without naming it, turning the story into a lesson'), level);
+  }
+  assert.ok(PLAN_INSTRUCTIONS.includes('After anything the learner explicitly asks to practise, planned first'));
+  assert.ok(polishInstructions('German', 'de-DE', 'A1').includes('past forms included'));
+  console.log('PASS a practice wish in the idea or request reaches the story at every level');
 }

@@ -45,7 +45,7 @@ function applyContentOperation(op, partial = null) {
   const mark=pending ? {notesPending:true} : {};
   if (op.kind === 'create') {
     if (state.stories.some(s=>s.operationId === op.id)) return;
-    // The learning goal is saved per version (chapter brief); the story keeps the one it was created with.
+    // Only a request started before prompt 2026-12-13.16 still has a goal. The empty one keeps a story's old goal off new chapters.
     const version={id:`version-${op.id}`,...result,...provenance,...mark,goal:op.input.goal || ''};
     const {timing, levelCheck, ...storyProvenance}=provenance; // timing and the level check belong to the version only
     const story={id:`story-${op.id}`,language:op.language,difficulty:op.input.difficulty,readingStartingPoint:op.input.readingStartingPoint,learnerKnowledge:op.input.learnerKnowledge,languageExpectations:op.input.languageExpectations,readingSelfReport:op.input.readingSelfReport,profileVersion:op.profileVersion,...result,...storyProvenance,topic:op.input.topic,goal:op.input.goal || '',practice:op.input.practice,activeVersionId:version.id,chapters:[{id:`chapter-${op.id}`,activeVersionId:version.id,versions:[version],prompt:'',help:[]}]};

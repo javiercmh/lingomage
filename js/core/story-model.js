@@ -111,11 +111,15 @@ export function continueResultPathId(op) {
   return op?.target?.continueMode === 'branch' ? `path-${op.id}` : op?.target?.pathId;
 }
 
-// Chapter brief (Reader → goal and prompt chips). A version saves its own learning goal since prompt 2026-12-12.1;
-// older versions use the story's goal (none before then). The direction is the version's prompt; a first chapter
+// Chapter brief (Reader → goal and prompt chips). Chapters had a learning goal of their own only from prompt
+// 2026-12-12.1 until 2026-12-13.16 (PED-007); a version without `goal` uses the story's. The direction is the version's prompt; a first chapter
 // without one shows the story idea it was created from.
 export function chapterGoal(story, version) {
   return typeof version?.goal === 'string' ? version.goal.trim() : String(story?.goal || '').trim();
+}
+// What Rewrite starts from. A goal saved back then joins the request, where the learner can read and change it.
+export function chapterRequest(story, version) {
+  return [String(version?.prompt || '').trim(), chapterGoal(story, version)].filter(Boolean).join('\n');
 }
 export function chapterDirection(story, version, index) {
   const prompt = String(version?.prompt || '').trim();

@@ -1,8 +1,8 @@
-// Reader → chapter brief: two chips under the title show the chapter's learning goal and the request it was written
-// from (the first chapter's story idea when it had none). Either chip opens a read-only sheet with the full text and
-// Rewrite with these, which opens the edit panel filled in. Editing happens only in that panel.
+// Reader → chapter brief: chips under the title show the request the chapter was written from (the first chapter's
+// story idea when it had none) and the learning goal of an older chapter. Either chip opens a read-only sheet with the
+// full text and Rewrite with these, which opens the edit panel filled in. Editing happens only in that panel.
 import { localize, t } from '../core/i18n.js';
-import { chapterDirection, chapterGoal } from '../core/story-model.js';
+import { chapterDirection, chapterGoal, chapterRequest } from '../core/story-model.js';
 
 export function createChapterBrief({ $, pathChapters, readerStory, showEditPanel, state }) {
   let shown = null, trigger = null;
@@ -10,7 +10,7 @@ export function createChapterBrief({ $, pathChapters, readerStory, showEditPanel
   function renderChapterBrief(story, chapter, version) {
     const index = pathChapters(story).indexOf(chapter);
     const goal = chapterGoal(story, version), direction = chapterDirection(story, version, index);
-    shown = { goal, direction, version, index };
+    shown = { goal, direction, request: chapterRequest(story, version), version, index };
     $('reader-brief-goal').hidden = !goal;
     $('reader-brief-goal-text').textContent = goal;
     $('reader-brief-direction').hidden = !direction.text;
@@ -41,7 +41,7 @@ export function createChapterBrief({ $, pathChapters, readerStory, showEditPanel
   }
   // The story idea is already sent with every chapter, so only a chapter's own request is carried into the panel.
   function rewriteWithBrief() {
-    const values = { goal: shown.goal, prompt: shown.direction.kind === 'prompt' ? shown.direction.text : '' };
+    const values = { prompt: shown.request };
     trigger = null; $('reader-brief-dialog').close();
     showEditPanel('rewrite', 'append', values);
   }

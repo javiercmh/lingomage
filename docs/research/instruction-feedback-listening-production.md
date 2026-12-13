@@ -4,7 +4,7 @@ Review date: 2026-10-19. Scoped, not systematic. Discovery used Consensus search
 
 **Questions.** What does published evidence say about explicit instruction, corrective feedback, story-linked listening and learner production (speaking, writing, dialogue with an AI)? What would transfer to a reading-first app whose AI output is unvalidated?
 
-**Status.** Contextual explanations exist ([PED-002](../pedagogy/PED-002-contextual-reading-support.md)); chapter listening uses native speech. There is no instruction sequence, learner production task or feedback feature. These are [Horizon 3](../product/future-directions.md#horizon-3-explore-story-linked-listening-writing-and-feedback) candidates.
+**Status.** Contextual explanations exist ([PED-002](../pedagogy/PED-002-contextual-reading-support.md)); chapter listening uses native speech. The optional question after a chapter is the only production task ([PED-007](../pedagogy/PED-007-story-question.md)); there is no instruction sequence or feedback feature. These are [Horizon 3](../product/future-directions.md#horizon-3-explore-story-linked-listening-writing-and-feedback) candidates.
 
 ## Explicit instruction
 
@@ -37,10 +37,22 @@ Net: dialogue-based practice has a reasonable body of controlled studies, but mo
 
 Outcome and transfer evidence for repeated-task speaking and its limits, and the d/g comparison caution for the TBLT figures, are in [outcomes and measurement](measuring-learning.md).
 
+## Tasks around reading
+
+Added 2026-12-13 for [PED-007](../pedagogy/PED-007-story-question.md). Consensus search; metadata checked in Crossref; all abstract + metadata.
+
+- `huangEtAl2012InvolvementLoad` ([DOI](https://doi.org/10.1111/j.1540-4781.2012.01394.x); MLJ 96(4)): meta-analysis of 12 studies. Learners who completed an output task learned more new words than those who only read; tasks with more involvement led to more learning.
+- `kangEtAl2023WordFocused` ([DOI](https://doi.org/10.1177/13621688231206905); LTR 30(5), online 2023): word-focused activities with reading helped vocabulary learning also without a teacher, and announcing a test made no difference.
+- `leeHuang2008InputEnhancement` ([DOI](https://doi.org/10.1017/s0272263108080479); SSLA 30(3)): highlighting grammar in a text had a small effect on learning it (d = 0.22) and a small negative effect on understanding the text (d = −0.26).
+- `rassaeiJabbarpoor2025TextualEnhancement` ([DOI](https://doi.org/10.1515/iral-2025-0118); IRAL 64(3), online 2025): a later meta-analysis of text enhancement reports a larger effect (g = 0.54). It does not settle the cost to comprehension.
+- `moellerEtAl2012GoalSetting` ([DOI](https://doi.org/10.1111/j.1540-4781.2011.01231.x); MLJ 96(2), online 2011): 1,273 high-school learners of Spanish; goal setting and achievement were related over time. Correlational, within a taught programme.
+
+Net: doing something with the new language after reading is better supported than showing it more clearly or naming a goal. The tasks studied were mostly set exercises on chosen words. Free answers to a question about the story, and AI-written stories, were not tested.
+
 ## What this does not support
 
 No source compares a combined approach with single methods across skills. A single small vocabulary study found bundled retrieval with spacing beat restudy (`karatasEtAl2025MultidomainVocabulary`), which is not evidence that mixing input, instruction, production and feedback is superior overall. LLM-generated feedback or scoring reliability was not reviewed here; the shared conversation did not cite any, and AI scoring would still not demonstrate learning.
 
 ## Decision link
 
-Informs [Horizon 3](../product/future-directions.md#horizon-3-explore-story-linked-listening-writing-and-feedback) and the evaluation gates. No PED behavior changes. Revisit when a production or feedback feature is proposed, or when generative-AI dialogue studies with delayed outcomes in these languages appear.
+Informs [Horizon 3](../product/future-directions.md#horizon-3-explore-story-linked-listening-writing-and-feedback) and the evaluation gates. The section on tasks around reading supports [PED-007](../pedagogy/PED-007-story-question.md). Revisit when a production or feedback feature is proposed, or when generative-AI dialogue studies with delayed outcomes in these languages appear.

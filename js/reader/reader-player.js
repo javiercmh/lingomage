@@ -4,7 +4,7 @@ import { prepareSpeechOptions } from './reader-speech.js';
 const MAX_UNIT = 2000;
 export const SPEECH_RATES = [0.75, 1, 1.25, 1.5];
 
-function sentenceRanges(text, locale) {
+export function sentenceRanges(text, locale) {
   const ranges = [];
   if (typeof Intl !== 'undefined' && Intl.Segmenter) {
     for (const { index, segment } of new Intl.Segmenter(locale, { granularity: 'sentence' }).segment(text)) ranges.push([index, index + segment.length]);

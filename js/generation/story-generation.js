@@ -31,5 +31,7 @@ export function decodePlan(text, language) {
     return entry;
   });
   const story = decodeStory(plan.story);
-  return { vocabulary, grammar: plan.grammar.map(item => ({ focus: item.focus, explanation: item.explanation })), guidance: plan.guidance, ...(story ? { story } : {}) };
+  // PED-007: optional like the story facts, so an unusable question is dropped.
+  const question = typeof plan.question === 'string' && plan.question.length <= 300 ? plan.question.trim() : '';
+  return { vocabulary, grammar: plan.grammar.map(item => ({ focus: item.focus, explanation: item.explanation })), guidance: plan.guidance, ...(story ? { story } : {}), ...(question ? { question } : {}) };
 }

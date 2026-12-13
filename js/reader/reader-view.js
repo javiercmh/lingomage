@@ -21,7 +21,7 @@ export function createReaderView({
   releaseInvalidReaderResponse, renderCheckpointRecovery, renderGenerationRecovery, renderMemoryRebuild,
   renderPendingReaderResult, renderReaderGeneration, renderReaderListen, renderSavedHelp,
   savePendingReaderResult, selectionMenuRouter, setView, settingsFeedback, restoreEditDraft, showExplanationForHelp,
-  startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage, renderChapterNotes = () => {}, renderChapterBrief = () => {}, adoptBackEntry = () => false, closeTopLayer = () => false
+  startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage, renderChapterNotes = () => {}, renderChapterBrief = () => {}, renderStoryQuestion = () => {}, adoptBackEntry = () => false, closeTopLayer = () => false
 }) {
   // Reader management preserves exact shared versions across surviving paths.
   let restoringPathPosition = false;
@@ -260,6 +260,7 @@ export function createReaderView({
     });
     markParagraphGaps($('reader-story'));
     indexGlossaryTriggers($('reader-story'), version.story, version.glossary || []);
+    renderStoryQuestion(version, locale);
     setReaderTextSize(state.readerFontSize);
     $('reader-story').classList.toggle('hide-furigana', isJa && !state.furigana);
     $('furigana-control').hidden = !isJa; $('furigana-toggle').checked = state.furigana;
