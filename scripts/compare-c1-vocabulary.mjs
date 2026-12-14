@@ -5,7 +5,7 @@
 // Eight benchmark cases (C1/N1, two topics) per variant; B2/N2 stories come from the saved benchmark run.
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, currentPrompts, loadRuns, scoreStories} from './evaluation/story-benchmark.mjs';
+import {ROOT, currentPrompts, loadRuns, scoreStories, topicOf} from './evaluation/story-benchmark.mjs';
 import {connect, runAll, write, writeStory} from './evaluation/live-stories.mjs';
 
 const OUT = path.join(ROOT, 'docs/evaluation/generation-tests/story-benchmark/experiments/c1-vocabulary-2026-12-06');
@@ -33,7 +33,7 @@ const VARIANTS = {
 };
 
 async function generate() {
-  const current = currentPrompts(), cases = current.cases.filter(item => ['C1', 'N1'].includes(item.level));
+  const current = currentPrompts(), cases = current.cases.filter(item => ['C1', 'N1'].includes(item.level) && ['tickets', 'parcel'].includes(topicOf(item)));
   const items = Object.entries(VARIANTS).filter(([variant]) => !option('--variant') || variant === option('--variant')).flatMap(([variant, change]) => cases.map(item => ({...item, id: `${variant}/${item.id}`, case: item.id, variant, ...change({plan: current.plan, instructions: item.instructions}, item)})));
   const {model, effort, ask} = await connect({model: option('--model'), effort: option('--effort'), endpoint: option('--endpoint', 'http://localhost:8889')});
   const file = item => path.join(OUT, item.variant, `${item.case}.json`);

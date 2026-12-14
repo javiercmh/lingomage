@@ -1,6 +1,6 @@
 # Generation test results
 
-Stories from older benchmark runs and experiments named here are [no longer tracked](story-benchmark/README.md#saved-runs).
+Stories from older benchmark runs and experiments named here are [no longer tracked](story-benchmark/README.md#saved-files).
 
 The production workflow is language plan → canonical prose → contextual English notes → Japanese readings, when applicable → saved chapter. Completed stages are checkpointed before releasing requests. An explicit notes retry reuses the completed prose. Example requests retain their separate workflow.
 
@@ -225,7 +225,7 @@ Limits: several prompt versions are mixed in the earlier set; one reading per ju
 
 ## C2 beside published fiction (2026-12-07)
 
-Question: how close are the C2 stories to good fiction? Gemini 4 Neon and a fresh Claude Opus 5.5 session scored [ten published excerpts](story-benchmark/README.md#published-fiction) shuffled with the 20 C1/N1 and C2 stories of run 2026-12-07.8, without titles or authors ([scores](story-benchmark/reference/judgements.json)).
+Question: how close are the C2 stories to good fiction? Gemini 4 Neon and a fresh Claude Opus 5.5 session scored [ten published excerpts](story-benchmark/README.md#published-texts) shuffled with the 20 C1/N1 and C2 stories of run 2026-12-07.8, without titles or authors ([scores](story-benchmark/reference/judgements.json)).
 
 | Mean: Gemini / Claude | C1/N1 | C2 | Published fiction |
 | --- | --- | --- | --- |

@@ -25,7 +25,7 @@ Product assumptions:
 
 ## Implementation
 
-- `js/generation/vocab-warmup.js` (cards, visibility, furigana segments, flip-card view); painted with the stage checklist by `js/generation/generation-status-ui.js`, so the Create card and the chapter status card share it. Rules in [`DESIGN.md`](../../DESIGN.md#generation-status-and-recovery).
+- `js/generation/vocab-warmup.js` (cards, visibility, furigana segments, flip-card view); painted with the stage checklist by `js/generation/generation-status-ui.js`, so the Create card and the chapter status card share it. Rules in [`DESIGN.md`](../../DESIGN.md#generation-status).
 - The plan prompt (`PLAN_INSTRUCTIONS` in `js/generation/prompts.js`) asks for short glosses and one-sentence explanations (since prompt 2026-12-05.2 without telling the model about the warm-up: it needs the format, not the reason), and asks for a whole-headword hiragana `reading` for Japanese headwords with kanji (prompt 2026-12-05.1). `decodePlan` in `js/generation/story-generation.js` keeps a reading only for Japanese headwords containing kanji when it is kana-only; furigana placement reuses the reader's alignment (`japaneseSegments`), so okurigana stays unannotated.
 - No new request or stage; lookups go to `data/learning-signals.json` through the existing tracker (`signals.record`, kind `note`). Saved versions keep the plan as before, now possibly with readings.
 - The plan still asks for grammar focuses, which guide the writer.

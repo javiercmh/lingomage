@@ -4,17 +4,19 @@
 //   node scripts/story-benchmark.mjs style [--run <folder name>]
 //   node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json
 //   node scripts/story-benchmark.mjs plot --out <file.html> [--run <folder name>]
-//   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es-CL] [--levels C1,N1] [--scope chapter] [--endpoint http://localhost:8889]
+//   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es-CL] [--levels C1,N1] [--scope chapter] [--set validation] [--topics letter,tree] [--copies 2] [--endpoint http://localhost:8889]
 // style reads the newest saved version of every case, or one run: sentences, connections, speech and what repeats between stories.
 // readers measures downloaded graded readers (scripts/evaluation/published-readers.py) again; style shows their medians.
 // --language <code>, --levels C1,N1 and --scope scene|chapter limit generate to the cases a prompt change affects.
+// --set validation (default), test, stress or all: what generate writes and what score and style read. --topics picks some of them.
+// --copies 2 writes each case twice.
 // Live through `dev_server.py --chatgpt`: generate sends two requests per missing story (language plan, prose) and a third where the level or its check asks for an edit,
 // readings sends one per Japanese story of that model without saved readings.
 // Each story is saved as soon as it validates; a rerun requests only missing ones. Failed attempts are kept in
 // failures.jsonl beside the stories, because how often a model's reply is unusable is part of the result.
 import fs from 'node:fs';
 import path from 'node:path';
-import {RUNS, MEASURES, currentPrompts, matchesCurrent, readingPrompt, loadRuns, latestRun, scoreStories, orderedPairs, newestStories, loadReference, styleTable, repetitionOf, loadReaders, measureReaders} from './evaluation/story-benchmark.mjs';
+import {RUNS, MEASURES, currentPrompts, matchesCurrent, readingPrompt, loadRuns, latestRun, SETS, setOf, topicOf, fileOf, scoreStories, orderedPairs, newestStories, loadReference, styleTable, repetitionOf, loadReaders, measureReaders} from './evaluation/story-benchmark.mjs';
 import {plotPage} from './evaluation/story-plots.mjs';
 import {connect as connectTo, runAll, write, writeStory} from './evaluation/live-stories.mjs';
 import {parseContent, readingPlan, attachReadings} from '../js/generation/learning-validation.js';
@@ -22,13 +24,16 @@ import {parseContent, readingPlan, attachReadings} from '../js/generation/learni
 const [command, ...args] = process.argv.slice(2);
 const option = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args[i + 1]; };
 const connect = () => connectTo({model: option('--model'), effort: option('--effort'), endpoint: option('--endpoint', 'http://localhost:8889')});
+const set = option('--set', 'validation'), topics = option('--topics')?.split(',');
+if (set !== 'all' && !SETS.includes(set)) throw Error(`Unknown set: ${set}`);
+const inSet = item => (set === 'all' || setOf(item) === set) && (!topics || topics.includes(topicOf(item)));
 const groups = stories => Map.groupBy(stories, story => `${story.model} ${story.effort}`);
 
 function status() {
   const current = currentPrompts();
   for (const run of loadRuns()) {
     console.log(`${path.basename(run.dir)}: ${matchesCurrent(run.prompts, current) ? 'matches the current story prompts' : 'older story prompts'}`);
-    for (const [name, stories] of groups(run.stories)) console.log(`  ${name}: ${stories.length} of ${run.prompts.cases.length} stories`);
+    for (const [name, stories] of groups(run.stories)) console.log(`  ${name}: ${SETS.map(name => [name, stories.filter(story => setOf(story) === name).length]).filter(([, count]) => count).map(([name, count]) => `${count} ${name}`).join(', ')}`);
   }
   if (!loadRuns().some(run => matchesCurrent(run.prompts, current))) console.log(`No stories yet for the current story prompts (${current.promptVersion}).`);
 }
@@ -36,11 +41,11 @@ function status() {
 function score() {
   const name = option('--run'), run = name ? loadRuns().find(item => path.basename(item.dir) === name) : latestRun();
   if (!run) throw Error('No saved run.');
-  console.log(`Run ${path.basename(run.dir)}`);
-  for (const [group, stories] of groups(run.stories)) {
+  console.log(`Run ${path.basename(run.dir)}, set ${set}`);
+  for (const [group, stories] of groups(run.stories.filter(inSet))) {
     const scored = scoreStories(stories);
     console.log(`\n${group}`);
-    console.table(Object.fromEntries(scored.sort((a, b) => run.prompts.cases.findIndex(c => c.id === a.id) - run.prompts.cases.findIndex(c => c.id === b.id)).map(story => [story.id, Object.fromEntries(Object.keys(MEASURES).map(m => [m, story.features[m] ?? '']))])));
+    console.table(Object.fromEntries(scored.sort((a, b) => run.prompts.cases.findIndex(c => c.id === a.id) - run.prompts.cases.findIndex(c => c.id === b.id)).map(story => [story.id + (story.copy > 1 ? ` (${story.copy})` : ''), Object.fromEntries(Object.keys(MEASURES).map(m => [m, story.features[m] ?? '']))])));
     const pairs = Object.keys(MEASURES).map(m => [m, orderedPairs(scored, m)]), list = pick => pairs.map(([m, counts]) => { const {correct, total} = pick(counts); return `${m} ${correct}/${total}`; }).join(', ');
     console.log('Higher level measured as harder, without C1 against C2: ' + list(counts => counts));
     console.log('C2 measured as harder than C1 (N1): ' + list(counts => counts.c1c2));
@@ -50,8 +55,8 @@ function score() {
 function style() {
   const name = option('--run'), run = name && loadRuns().find(item => path.basename(item.dir) === name);
   if (name && !run) throw Error(`No saved run ${name}.`);
-  for (const [group, stories] of groups(run ? run.stories : newestStories())) {
-    console.log(`\n${group}: ${stories.length} stories, prompts ${[...new Set(stories.map(story => story.promptVersion))].sort().join(', ')}. Medians; chapters left out.`);
+  for (const [group, stories] of groups((run ? run.stories : newestStories()).filter(inSet))) {
+    console.log(`\n${group}: ${stories.length} stories of set ${set}, prompts ${[...new Set(stories.map(story => story.promptVersion))].sort().join(', ')}. Medians; chapters left out.`);
     console.table(styleTable(stories, loadReference(), loadReaders()));
     for (const [language, found] of Object.entries(repetitionOf(stories))) {
       const show = items => items.slice(0, 8).map(item => `${item.text} ${item.stories}`).join(', ') || 'none';
@@ -77,18 +82,23 @@ function plot() {
 async function generate() {
   const only = option('--language'), levels = option('--levels')?.split(','), scope = option('--scope');
   if (only && !currentPrompts().cases.some(item => item.language === only)) throw Error(`Unknown language: ${only}`);
+  const copies = Number(option('--copies', 1));
+  if (!Number.isInteger(copies) || copies < 1) throw Error('--copies needs a whole number.');
   const {model, effort, ask} = await connect(), current = currentPrompts();
   const saved = loadRuns().findLast(run => matchesCurrent(run.prompts, current));
   const dir = saved?.dir || path.join(RUNS, current.promptVersion);
   if (!saved && fs.existsSync(dir)) throw Error(`${current.promptVersion} already has stories from different prompts; raise PROMPT_VERSION.`);
-  // Cases added since the run started join it; the run keeps its hash.
-  const prompts = {...(saved ? saved.prompts : {...current, createdAt: new Date().toISOString()}), cases: current.cases};
+  const wanted = current.cases.filter(item => inSet(item) && (!only || item.language === only) && (!levels || levels.includes(item.level)) && (!scope || item.input.scope === scope));
+  // Only the cases a run writes are saved with it; later ones join it, and the run keeps its hash.
+  const kept = new Set([...(saved?.prompts.cases || []), ...wanted].map(item => item.id));
+  const prompts = {...(saved ? saved.prompts : {...current, createdAt: new Date().toISOString()}), cases: current.cases.filter(item => kept.has(item.id))};
   write(path.join(dir, 'prompts.json'), prompts);
-  const folder = path.join(dir, `${model}-${effort}`), file = item => path.join(folder, `${item.id}.json`);
-  await runAll(current.cases.filter(item => (!only || item.language === only) && (!levels || levels.includes(item.level)) && (!scope || item.input.scope === scope) && !fs.existsSync(file(item))), folder, async (item, trace) => {
+  const folder = path.join(dir, `${model}-${effort}`), file = item => path.join(folder, fileOf(item.id, item.copy));
+  const stories = wanted.flatMap(item => Array.from({length: copies}, (_, i) => ({...item, ...(i ? {copy: i + 1} : {})})));
+  await runAll(stories.filter(item => !fs.existsSync(file(item))), folder, async (item, trace) => {
     const started = Date.now();
     const {languagePlan, draft, findings, title, story, levelCheck} = await writeStory(ask, item, trace);
-    write(file(item), {id: item.id, language: item.language, level: item.level, scope: item.input.scope, model, effort, promptVersion: current.promptVersion, storyPromptHash: prompts.storyPromptHash, createdAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), languagePlan, ...(draft ? {draft} : {}), ...(findings ? {findings} : {}), title, story, levelCheck});
+    write(file(item), {id: item.id, ...(item.copy ? {copy: item.copy} : {}), language: item.language, level: item.level, scope: item.input.scope, model, effort, promptVersion: current.promptVersion, storyPromptHash: prompts.storyPromptHash, createdAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), languagePlan, ...(draft ? {draft} : {}), ...(findings ? {findings} : {}), title, story, levelCheck});
     return `saved (${story.length} characters)`;
   });
 }
@@ -96,7 +106,7 @@ async function generate() {
 async function readings() {
   const {model, effort, ask} = await connect(), run = latestRun();
   if (!run) throw Error('No saved run.');
-  const folder = path.join(run.dir, `${model}-${effort}`), file = item => path.join(folder, 'readings', `${item.id}.json`);
+  const folder = path.join(run.dir, `${model}-${effort}`), file = item => path.join(folder, 'readings', fileOf(item.id, item.copy));
   const stories = run.stories.filter(item => item.language === 'ja' && item.model === model && item.effort === effort && !fs.existsSync(file(item)));
   await runAll(stories, folder, async (item, trace) => {
     const content = {title: item.title, story: item.story}, plan = readingPlan(content);

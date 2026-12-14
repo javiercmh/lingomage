@@ -2,10 +2,14 @@ import assert from 'node:assert/strict';
 import {styleMeasures, median, repetition, peopleOf} from '../scripts/evaluation/story-style.mjs';
 import {parseFrequencyList} from '../js/analysis/word-frequency.js';
 import {parseWordLevels} from '../js/analysis/word-levels.js';
-import {benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf, spread, styleTable, loadReference, loadReaders} from '../scripts/evaluation/story-benchmark.mjs';
+import {SETS, setOf, topicOf, fileOf, benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf, spread, styleTable, loadReference, loadReaders} from '../scripts/evaluation/story-benchmark.mjs';
 
 const cases = benchmarkCases();
-assert.equal(cases.filter(item => item.input.scope === 'scene').length, 60, 'four CEFR languages (A1–C2) plus Japanese (N5–N1 and C2), two topics each');
+const scenes = cases.filter(item => item.input.scope === 'scene');
+assert.deepEqual(SETS.map(set => scenes.filter(item => setOf(item) === set).length), [90, 30, 300], 'five languages at six levels, with three validation topics, one stress and ten test topics');
+assert.equal(new Set(cases.map(item => item.id)).size, cases.length);
+assert.deepEqual(['de-A1', 'es-CL-B1-letter', 'ja-N5-bus', 'ja-N4-chapter', 'ru-C2-parcel'].map(id => [setOf({id}), topicOf({id})]), [['validation', 'tickets'], ['validation', 'letter'], ['test', 'bus'], ['validation', 'chapter'], ['stress', 'parcel']]);
+assert.deepEqual([fileOf('de-A1'), fileOf('de-A1', 2)], ['de-A1.json', 'de-A1.2.json'], 'a second copy never replaces the first');
 const chapters = cases.filter(item => item.input.scope === 'chapter');
 assert.equal(chapters.length, 10, 'one chapter per language at A2 or N4 and at B1 or N3');
 assert.ok(chapters.every(item => item.id.endsWith('-chapter') && item.input.scopeDescription.startsWith('Chapter:')));

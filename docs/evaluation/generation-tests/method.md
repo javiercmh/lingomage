@@ -2,6 +2,8 @@
 
 This development-only evaluation uses public fictional briefs through the explicit `dev_server.py --chatgpt` path and the existing local Codex login. It uses ChatGPT plan allowance. It neither configures production App² models nor reads learner stories/settings/checkpoints. Evaluation outputs and stage checkpoints stay in this directory, outside packaged app files.
 
+Story prompts are now tuned and tested with the [story benchmark](story-benchmark/README.md); this file covers the earlier comparisons and the notes tests.
+
 How live model and prompt comparisons were run and reviewed: test matrix, provenance, commands, rubric and the qualified review sheet. Results are in [results.md](results.md); opt-in learning-quality AI evals in [ai-evals.md](ai-evals.md); the pending notes-prompt experiment in [notes-prompt-experiment](notes-prompt-experiment/README.md).
 
 ## Evidence and archived raw runs

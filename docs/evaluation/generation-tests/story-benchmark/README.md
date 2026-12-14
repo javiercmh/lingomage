@@ -1,49 +1,61 @@
 # Story benchmark
 
-Generated stories kept with the exact prompts that produced them, so any test of story text can use the newest ones and compare models or prompt versions. All content is fictional; no learner data.
+Generated stories kept with the exact prompts that produced them, to tune story prompts and to compare models and prompt versions. All content is fictional; no learner data. Results are in [results.md](../results.md).
 
-## Cases
+## Topics
 
-Seventy fixed cases. Sixty are scenes: English, German, Russian and Spanish at A1 to C2, and Japanese at N5 to N1 and C2, each on two topics (railway tickets; `-parcel`: a mixed-up parcel). Each case is a new story with no learner preferences, sent as the app sends it (language plan, then prose, then an edit where the level or its check asks for one, with the draft saved as `draft`, what the editor was told as `findings` and the measurements as `levelCheck`). Japanese readings are a separate step; notes are not generated. Ten are chapters (`-chapter`, since 2026-12-13): one per language at A2 or N4 and at B1 or N3, about a missing cat, to show whether a longer story stays consistent and at its level. They are left out of the level comparison below. Cases stay fixed so that scores remain comparable; add cases rather than change them.
+| Set | Topics | Use |
+| --- | --- | --- |
+| Validation | Railway tickets (two people, a small problem), `-letter` (one person, mostly narration), `-tree` (a shared activity where nothing goes wrong), `-chapter` (a missing cat) | Tune prompts. Read these stories closely. |
+| Test | Ten everyday topics, `-breakfast` to `-work` | Judge a finished change. |
+| Stress | `-parcel` (a mixed-up parcel) | Watch only; never part of an average. |
 
-## Saved runs
+Every topic is a scene in English, German, Russian and Spanish at A1 to C2 and in Japanese at N5 to N1 and C2. Only `-chapter` is a chapter, at A2 or N4 and B1 or N3, to show whether a longer story stays consistent. The topics are in `scripts/evaluation/story-benchmark.mjs`. Never change one, or scores stop being comparable; add topics instead.
 
-`runs/<prompt version>/` holds:
+Why two sets: prompts tuned and judged on the same topics may suit only those. Until 2026-12-14 tickets and parcel did both jobs, and both are a mix-up between two people. Earlier results rest on them.
 
-- `prompts.json`: the plan prompt, and each case's writer prompt and input, with a hash that names the run;
-- `<model>-<effort>/<case>.json`: language plan, title, story, model, effort, time and the same hash;
-- `<model>-<effort>/readings/<case>.json`: Japanese title and story with kana readings, and the readings prompt;
-- `judgements.json`, for a judged run: each judge's scores and note per story, and the instructions they followed;
-- `<model>-<effort>/failures.jsonl`: attempts whose reply was unusable, if any.
+**Parcel stories read longer than they are hard at N5.** They keep saying which of two similar boxes is meant, which adds words but hardly any difficulty. On 2026-12-14, three new ones averaged 8.2 words per narrated sentence, and 23 on other topics 7.2.
 
-Never edit or regenerate a saved story. Git tracks only the newest complete run, the one `.gitignore` names; older runs and experiment stories stay local (those from before 2026-12-07.8 are also in Git history up to commit `c584064`). `PROMPT_VERSION` also changes for notes or help prompts, so a run counts as current while its plan prompt and its cases' prompts and inputs are unchanged. Cases added later join the current run.
+## Changing a prompt
 
-## Published fiction
+1. Write the validation topics twice (`--copies 2`), only for the languages and levels the change affects. The same prompts can give very different stories: two N5 breakfast stories averaged 7.6 and 10 words per sentence.
+2. Read them, adjust the prompt and repeat.
+3. Once it is finished, write the test topics for those levels. Judge them as a group, never by one story.
+4. If a test story leads to another prompt change, move its topic to validation and add a new test topic.
+5. Before a release, test three topics at every level, others than last time.
 
-`reference/` holds ten public-domain excerpts, two per language and about as long as a C2 story, each with author, title, year and source: Joyce, Mansfield, Kafka, Mann, Quiroga, Arlt, Chekhov, Ilf and Petrov, and two by Dazai. They are scenes chosen to stand alone, mostly from the middle or end of a work. `reference/judgements.json` scores them together with one run's C1/N1 and C2 stories. Copyrighted texts stay out. Larger downloads for comparison, such as graded readers, belong in `.reference-texts/` at the root, which Git ignores: some licences do not allow changed copies, and the files are large.
+Live runs use ChatGPT plan allowance: ask first, and say how many stories. Each needs two or three requests.
 
-`reference/readers.json` holds only numbers measured on such graded readers (10th percentile, median, 90th percentile), by language and the source's own level; groups under five texts are left out. `scripts/evaluation/published-readers.py` collects the texts and names the sources. What they show and their limits: [story measures](../../../research/story-measures.md#graded-readers).
-
-## Use
+## Commands
 
 ```sh
-node scripts/story-benchmark.mjs status   # which runs match the current story prompts
-node scripts/story-benchmark.mjs score    # text measures for the newest run (--run <folder> for another)
-node scripts/story-benchmark.mjs style    # sentences, connections, speech and repetition, beside published fiction
-python3 scripts/evaluation/published-readers.py .reference-texts   # collect graded readers (Japanese: see its first lines)
-node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json   # measure them again
-node scripts/story-benchmark.mjs plot --out plots.html   # charts of the newest judged run, by language and level
+node scripts/story-benchmark.mjs status             # runs and whether they match the current prompts
+node scripts/story-benchmark.mjs score              # text measures of the newest run
+node scripts/story-benchmark.mjs style              # sentences, connections, speech and repetition
+node scripts/story-benchmark.mjs plot --out p.html  # charts of the newest judged run
 
-# Live, using ChatGPT plan allowance: two or three requests per missing story, one per Japanese story for readings
-python3 dev_server.py 8889 --chatgpt
-node scripts/story-benchmark.mjs generate --model gpt-6.2-sol --effort low
-node scripts/story-benchmark.mjs readings --model gpt-6.2-sol --effort low
+python3 dev_server.py 8889 --chatgpt                # for the two live commands below
+node scripts/story-benchmark.mjs generate --model gpt-6.2-sol --effort low --language ja --levels N5 --copies 2
+node scripts/story-benchmark.mjs readings --model gpt-6.2-sol --effort low   # furigana, one request per Japanese story
 ```
 
-Test scripts import `latestRun()` from `scripts/evaluation/story-benchmark.mjs` to get the newest stories. After a story or plan prompt changes, `status` reports that no run matches; generate a new one when the user agrees to the requests, name it in `.gitignore` in place of the old one, stop tracking the old one (`git rm -r --cached`) and commit.
+`generate`, `score` and `style` use the validation set. Choose another with `--set test`, `stress` or `all`, and single topics with `--topics breakfast,dog`. Comparisons with runs before 2026-12-14 need `--set all`. `--run <folder>` reads another run. `generate` writes only missing stories.
 
-## Reading the scores
+- `score` counts, within each language, the pairs of levels where the higher one measures as harder. C1 (N1) against C2 has its own line, because C2 is not necessarily harder by these measures; totals recorded before 2026-12-12 include those pairs. Measures and limits: [reading time and difficulty](../../../research/reading-time-difficulty.md#which-measures-follow-the-level).
+- `style` prints medians per language and level band beside published fiction and graded readers. It describes; it does not rate. Measures and limits: [story measures](../../../research/story-measures.md).
+- Neither says whether a story is correct, natural or enjoyable, and levels are what the model was asked for.
 
-`style` reads the newest saved version of every case (or `--run`) and prints medians per language and level band, with the published excerpts and the graded readers as their own rows, then names and phrases that return in several stories. It describes; it does not rate. Measures, evidence and limits: [story measures](../../../research/story-measures.md).
+## Saved files
 
-`score` counts, within each language, the pairs of stories at different levels where the higher level measures as harder. C1 (N1) against C2 is counted on its own line, because C2 is not necessarily harder by these measures; totals recorded before 2026-12-12 that cover C2 include those pairs. The measures and their limits are in [reading time and difficulty](../../../research/reading-time-difficulty.md#which-measures-follow-the-level). Two stories per cell show large differences only, and levels are what the model was asked for. Scores say nothing about whether a story is correct, natural or enjoyable. Results are summarized in [results.md](../results.md).
+`runs/<prompt version>/` holds `prompts.json` (the plan prompt, the prompt and input of each case it wrote, and a hash that names the run), `judgements.json` if the run was judged, and one folder per model and effort:
+
+- `<case>.json`, `<case>.2.json` …: plan, draft, what the editor was told, story and level check;
+- `readings/`: Japanese stories with kana readings;
+- `failures.jsonl`: unusable replies.
+
+Never edit or regenerate a saved story. A run is current while its plan prompt and its cases' prompts and inputs are unchanged, even if `PROMPT_VERSION` changes for notes or help; cases added later join it. Git tracks one complete run, named in `.gitignore`. To replace it, name the new one there, untrack the old one (`git rm -r --cached`) and commit. Other runs and experiments stay local. Git history holds 2026-12-07.8, the last judged run, up to `256570e`, and earlier ones up to `c584064`.
+
+## Published texts
+
+- `reference/` holds ten public-domain excerpts of fiction, two per language and about as long as a C2 story, each with its source. `reference/judgements.json` scores them beside one run's C1/N1 and C2 stories. Copyrighted texts stay out.
+- `reference/readers.json` holds only numbers measured on [graded readers](../../../research/story-measures.md#graded-readers). To measure them again, `python3 scripts/evaluation/published-readers.py .reference-texts` collects the texts (Japanese: see its first lines), then `node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json`. Git ignores `.reference-texts/`: some licences forbid changed copies.

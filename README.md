@@ -45,19 +45,9 @@ Then open [localhost:8888](http://localhost:8888). Your test stories and setting
 python3 scripts/check.py
 ```
 
-To turn saved stories and reading data into CSV for analysis (development only; reads a folder with `stories.json` and `learning-signals.json`, such as `.dev-data/data`):
-
-```sh
-node scripts/reading-analysis/analyze.mjs --data .dev-data/data --unit chapter --out chapters.csv
-```
-
-`--unit` is `paragraph`, `chapter` or `language`. Word frequency comes from `data/word-frequency/` (`wordfreq` data, CC BY-SA 4.0; regenerate with `scripts/word-frequency/build.py`). See [reading time and difficulty](docs/research/reading-time-difficulty.md#analysis-script).
-
-The level check's word lists are regenerated with `scripts/word-levels/build.py` and its ranges with `scripts/word-levels/japanese-readers.py` and then `node scripts/word-levels/ranges.mjs`, both on `.reference-texts/levelled`. That folder keeps downloaded published texts on your computer; it is ignored by Git. The lists have their own licences: see [Licence](#licence).
-
 Code lives in `js/`: `app.js` starts and wires the app, `bridge.js` talks to App², and the modules are grouped in `analysis/`, `core/`, `generation/`, `i18n/`, `reader/`, `screens/` and `tracking/` ([architecture overview](docs/architecture/overview.md#modules)).
 
-Contributors and coding agents start with [AGENTS.md](AGENTS.md). See also the [pedagogical decisions](docs/pedagogy/README.md).
+Contributors and coding agents start with [AGENTS.md](AGENTS.md). See also the [pedagogical decisions](docs/pedagogy/README.md) and the [development tools](docs/architecture/overview.md#development-tools) for reading data, word lists and story tests.
 
 ## Licence
 

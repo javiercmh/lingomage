@@ -16,21 +16,47 @@ const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 // Fixed: changing a case makes scores incomparable with earlier runs. Add cases instead.
 const LANGUAGES = {de: 'German', en: 'English', ja: 'Japanese', ru: 'Russian', 'es-CL': 'Spanish'};
-const TOPICS = {
-  '': 'Two friends at a railway station discover their tickets are for different destinations.',
-  '-parcel': 'A customer and a shopkeeper misunderstand which parcel belongs to whom.'
+// Prompts are tuned on the validation topics and judged on the test topics (story-benchmark/README.md). The stress topic
+// is watched but never averaged.
+const TOPIC_SETS = {
+  validation: {
+    '': 'Two friends at a railway station discover their tickets are for different destinations.',
+    '-letter': 'A woman comes home and finds a letter under her door.',
+    '-tree': 'A boy plants a tree with his grandmother.'
+  },
+  stress: {'-parcel': 'A customer and a shopkeeper misunderstand which parcel belongs to whom.'},
+  test: {
+    '-breakfast': 'A mother and her son make breakfast together.',
+    '-dog': 'A girl meets her neighbour’s dog in the park.',
+    '-rain': 'It starts to rain and two friends have only one umbrella.',
+    '-cafe': 'A man orders something new in a café.',
+    '-school': 'A new student looks for her classroom.',
+    '-birthday': 'Two brothers buy a present for their grandmother.',
+    '-phone': 'A woman cannot find her phone at home.',
+    '-fishing': 'A grandfather and his grandchild go fishing.',
+    '-bus': 'A tourist asks which bus goes to the museum.',
+    '-work': 'Two colleagues have lunch on the first day of work.'
+  }
 };
+export const SETS = Object.keys(TOPIC_SETS);
 // A topic with several steps, so that chapters show whether people, objects and facts stay consistent between scenes.
 const CHAPTER_TOPIC = 'Two neighbours look for a missing cat in their street.', CHAPTER_LEVELS = ['A2', 'B1', 'N4', 'N3'];
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], JLPT = ['N5', 'N4', 'N3', 'N2', 'N1', 'C2'];
 export const rankOf = level => Math.max(CEFR.indexOf(level), JLPT.indexOf(level));
+
+const suffixOf = id => id.replace(/^.*-(?:[A-C][12]|N[1-5])/, '');
+export const topicOf = item => suffixOf(item.id).slice(1) || 'tickets';
+// A case's set follows from its id, so that a saved case stays equal to the current one. Chapters are for tuning.
+export const setOf = item => SETS.find(set => suffixOf(item.id) in TOPIC_SETS[set]) || 'validation';
+// A case can be written several times: <case>.json, <case>.2.json …
+export const fileOf = (id, copy = 1) => `${id}${copy > 1 ? `.${copy}` : ''}.json`;
 
 // The requests the app sends for a new Scene with each topic, and for a new Chapter at some levels, with no other preferences (storyInput in js/app.js).
 export function benchmarkCases() {
   const profiles = read(path.join(ROOT, 'data/learning-profiles.json'));
   return Object.keys(LANGUAGES).flatMap(language => (language === 'ja' ? JLPT : CEFR).flatMap(level => {
     const {framework, levels} = profiles.standardizedLevels[language], guide = levels.find(item => item.id === level);
-    const stories = Object.entries(TOPICS).map(([suffix, topic]) => [suffix, topic, 'scene']);
+    const stories = Object.values(TOPIC_SETS).flatMap(Object.entries).map(([suffix, topic]) => [suffix, topic, 'scene']);
     if (CHAPTER_LEVELS.includes(level)) stories.push(['-chapter', CHAPTER_TOPIC, 'chapter']);
     return stories.map(([suffix, topic, scope]) => ({
       id: `${language}-${level}${suffix}`, language, level,
@@ -100,10 +126,10 @@ export function orderedPairs(scored, measure) {
   return {...main, c1c2};
 }
 
-// The newest saved version of each case per model and effort: after a prompt change only some cases are generated again.
+// The newest saved version of each case and copy per model and effort: after a prompt change only some cases are generated again.
 export function newestStories(dir = RUNS) {
   const newest = new Map();
-  for (const run of loadRuns(dir)) for (const story of run.stories) newest.set(`${story.model} ${story.effort} ${story.id}`, story);
+  for (const run of loadRuns(dir)) for (const story of run.stories) newest.set(`${story.model} ${story.effort} ${story.id} ${story.copy || 1}`, story);
   return [...newest.values()];
 }
 const REFERENCE = path.join(RUNS, '../reference');
@@ -123,7 +149,6 @@ export function styleTable(stories, reference = [], readers = {}) {
     return found.length ? [[`${language.slice(0, 2)} ${group}`, {stories: found.length, ...Object.fromEntries(STYLE_MEASURES.map(key => [key, median(found.map(item => item[key]))]))}]] : [];
   }), ...Object.entries(readers).filter(([name]) => name.startsWith(language.slice(0, 2) + ' ')).map(([name, row]) => [`${name.slice(0, 2)} readers ${name.slice(3)}`, {stories: row.texts, ...Object.fromEntries(STYLE_MEASURES.map(key => [key, row[key]?.[1] ?? null]))}])]));
 }
-const topicOf = story => story.id.replace(/^.*-(?:[A-C][12]|N[1-5])/, '');
 export const repetitionOf = stories => Object.fromEntries(Object.keys(LANGUAGES).filter(language => stories.some(story => story.language === language)).map(language => [language, repetition(stories.filter(story => story.language === language), language, listsOf(language), topicOf)]));
 
 // Graded readers by other people, measured like the stories. The texts stay in .reference-texts/, so only numbers are kept:

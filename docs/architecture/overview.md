@@ -39,7 +39,15 @@ What the app is made of: platform, modules, version constants and tests. Archite
 ## Testing
 
 - `python3 scripts/check.py` (Node 26+, Python 3.12+) runs every Node and Python test. It runs the first `node` on PATH and prints its version.
-- `scripts/reading-analysis/` (development only, never in the manifest) turns saved stories and learning signals into CSV for reading-time analysis; it imports `js/tracking/reading-exposure.js` for paragraph boundaries, so paragraph indices match the tracker, and `js/analysis/` for text features and word frequency. `scripts/word-frequency/build.py` regenerates `data/word-frequency/` from `wordfreq`, and `scripts/word-levels/` regenerates the graded lists (`build.py`) and the level ranges (`ranges.mjs`); `scripts/evaluation/level-measures.*` compares how well measures tell levels apart on the same texts. `tests/reading-analysis.mjs` covers it.
 - Node version: CI runs Node 26 (the current LTS), and 26 is the supported version. Node only runs tests and development scripts; the app itself runs in the App² WebView. Tests `require()` ES modules, and `tests/support/factory-harness.mjs` uses `module.registerHooks`, so Node 22.15 is the oldest that could still work, but it is not tested. With Homebrew, the `node` formula owns `node` on PATH, so a plain `check.py` run uses it; an older keg-only Node kept for other projects is not on PATH and needs no LingoMage run.
 - `python3 scripts/browser_smoke.py` prints a runner URL; Run smoke checks needs its disposable-workspace marker and offline mock. It covers the four language flows, notes, reopening, continuation and rewrite, cancel/reload/resume, malformed and blank stores with Retry loading, unreadable settings and injected settings write failures. `tests/browser/inspect.html` gives screenshot fixtures for recovery and write-failure states. `tests/app-startup.mjs` boots `js/app.js` against a stub DOM. `tests/support/factory-harness.mjs` runs a single module factory (see [Tests and module source](#tests-and-module-source)).
 - Mock fixtures establish interface and contract behavior only. Host (Android) behavior is tested in App², not here; live-model evidence is in the [generation test results](../evaluation/generation-tests/results.md).
+
+## Development tools
+
+None of these is packaged.
+
+- **Reading data as CSV:** `node scripts/reading-analysis/analyze.mjs --data .dev-data/data --unit chapter --out chapters.csv` reads a folder with `stories.json` and `learning-signals.json`; `--unit` is `paragraph`, `chapter` or `language`. It uses the app's own modules for paragraph boundaries and text features, so its numbers match the tracker. Covered by `tests/reading-analysis.mjs`. See [reading time and difficulty](../research/reading-time-difficulty.md#analysis-script).
+- **Word lists:** `scripts/word-frequency/build.py` regenerates `data/word-frequency/` from `wordfreq`, and `scripts/word-levels/build.py` the graded lists.
+- **Level ranges:** `scripts/word-levels/japanese-readers.py`, then `node scripts/word-levels/ranges.mjs`, both on `.reference-texts/levelled`. Git ignores that folder, which keeps downloaded published texts on your computer. `scripts/evaluation/level-measures.*` compares how well measures tell levels apart on the same texts.
+- **Story tests:** the [story benchmark](../evaluation/generation-tests/story-benchmark/README.md).
