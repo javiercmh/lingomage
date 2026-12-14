@@ -18,11 +18,11 @@ The learner was unhappy with the learning goal of [PED-004](PED-004-level-guided
 
 Product assumptions:
 
-- The question is in the explanation language, so that understanding it is never the difficulty.
+- The question is in the target language at the story's level, with a Listen button and an optional translation toggle in the explanation language so understanding the question never blocks answering.
 - It comes after reading only. Showing it before was built and then dropped at the learner's request.
 - The learner's answer is neither corrected, saved nor sent to the AI, because feedback accuracy has not been reviewed and a wrong correction would do harm.
 - The words are those the sample answer uses, so they always fit the question. Noted words of the chapter are preferred, in the meaning noted there, and show that note's meaning instead of a new one. The learner meets one definition per word, and looking it up from either place counts for the same word.
-- The sample answer is one possible answer at the story's level, not a correction of the learner's.
+- The sample answer is one possible answer that sticks to the story level's grammar and vocabulary, not a correction of the learner's.
 
 ## Evidence and limits
 
@@ -36,7 +36,7 @@ Known limits: opening the card for the first time needs an AI request and a shor
 
 ## Implementation
 
-- Request: `questionInstructions` in `js/generation/prompts.js`, sent by `js/reader/story-question.js` with the chapter's title, level, numbered sentences and noted words, and the questions already asked. The reply also names the few sentences that answer the question and holds the sample answer with its words; for Japanese also readings. It uses the model for light tasks. An unusable or repeated question, or one without such a sentence or a sample that uses its words, is refused, and only the learner can retry.
+- Request: `questionInstructions` in `js/generation/prompts.js`, sent by `js/reader/story-question.js` with the chapter's title, level, level guide, numbered sentences and noted words, and the questions already asked. The reply holds the target-language question, its translation in the explanation language, the few sentences that answer it, and the sample answer with its words; for Japanese also readings for both the question and the sample. It uses the model for light tasks. An unusable or repeated question, or one without a needed translation, an answering sentence or a sample that uses its words, is refused, and only the learner can retry.
 - Saved as `questions` on the chapter version ([data and storage](../architecture/data-and-storage.md)). It works for older and imported chapters too. A question that came with a plan (prompt 2026-12-13.16) stays the first one.
 - Practice wishes in the idea or the request are not optional for the writer, unlike the plan's own focuses. In a live A2 test of a wish for the German Perfekt, the plan chose it and the story had no Perfekt, because beginner prompts treat every focus as optional.
 - Layout rules: [`DESIGN.md`](../../DESIGN.md#reader). Tests: `tests/story-question.mjs`, `tests/chapter-brief.mjs`.
@@ -54,3 +54,4 @@ Revisit if questions give the answer away or cannot be answered from the story, 
 - 2026-12-13: learning goal removed, question after every chapter, at the learner's request (prompt 2026-12-13.16).
 - 2026-12-13: questions are written on request from the finished chapter, and there can be several (prompt 2026-12-13.17). The learner did not want a question to influence the story.
 - 2026-12-13: words with meanings, a hint from the sentences that answer the question, and a sample answer replace the comparison with the story (prompt 2026-12-13.18).
+- 2026-12-14: questions moved to the target language with a Listen button and a translation toggle, and both question and sample answer follow the level's grammar and vocabulary guide (prompt 2026-12-14.1).

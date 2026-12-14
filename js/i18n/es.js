@@ -829,4 +829,6 @@ export default {
   'Sample answer': 'Respuesta de ejemplo',
   'One possible answer': 'Una respuesta posible',
   'Back to the question': 'Volver a la pregunta',
+  'Show translation': 'Mostrar traducción',
+  'Hide translation': 'Ocultar traducción',
 };

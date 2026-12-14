@@ -829,4 +829,6 @@ export default {
   'Sample answer': '解答例',
   'One possible answer': '答えの一例',
   'Back to the question': '質問に戻る',
+  'Show translation': '訳を見る',
+  'Hide translation': '訳を隠す',
 };

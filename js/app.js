@@ -485,7 +485,7 @@ const {
   showStorageErrors, state, storyContextReady, toast, updateReader
 });
 const { renderStoryQuestion } = createStoryQuestion({
-  $, activeChapter, activeVersion, createInlineListenButton, LANGUAGES, normalizeChapters, persistReaderStory, readerAi, readerPanel, readerStory,
+  $, activeChapter, activeVersion, createInlineListenButton, guideFor, LANGUAGES, normalizeChapters, persistReaderStory, readerAi, readerPanel, readerStory,
   releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult, renderReaderGeneration, runtime,
   savePendingReaderResult, showWordNote, state, stopBackgroundContext, toast
 });

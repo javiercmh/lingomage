@@ -829,4 +829,6 @@ export default {
   'Sample answer': 'Пример ответа',
   'One possible answer': 'Один из возможных ответов',
   'Back to the question': 'Вернуться к вопросу',
+  'Show translation': 'Показать перевод',
+  'Hide translation': 'Скрыть перевод',
 };
