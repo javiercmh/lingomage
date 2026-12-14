@@ -147,21 +147,27 @@ const SCOPE_STRUCTURE = {
   chapter: 'Chapter: three to five connected scenes, each with its own place, time or step in the action, linked by short transitions, building one development and ending with a natural reason to continue. Clearly longer than a single scene.'
 };
 const SCOPE_RANGES = {
-  introductory: { scene: ['50–90 words', '100–200 characters'], chapter: ['150–250 words', '300–550 characters'] },
-  beginner: { scene: ['100–160 words', '200–350 characters'], chapter: ['300–500 words', '650–1,100 characters'] },
-  B1: { scene: ['200–320 words'], chapter: ['600–1,000 words'] },
-  intermediate: { scene: ['250–400 words', '500–900 characters'], chapter: ['800–1,200 words', '1,800–2,800 characters'] },
-  advanced: { scene: ['400–600 words', '900–1,400 characters'], chapter: ['1,200–2,000 words', '2,800–4,500 characters'] }
+  introductory: { scene: { words: [50, 90], characters: [100, 200] }, chapter: { words: [150, 250], characters: [300, 550] } },
+  beginner: { scene: { words: [100, 160], characters: [200, 350] }, chapter: { words: [300, 500], characters: [650, 1100] } },
+  B1: { scene: { words: [200, 320] }, chapter: { words: [600, 1000] } },
+  intermediate: { scene: { words: [250, 400], characters: [500, 900] }, chapter: { words: [800, 1200], characters: [1800, 2800] } },
+  advanced: { scene: { words: [400, 600], characters: [900, 1400] }, chapter: { words: [1200, 2000], characters: [2800, 4500] } }
 };
 export const levelBand = difficulty => /^(A1|A2|N5|N4)$/.test(difficulty) ? 'beginner' : /^(B1|B2|N3|N2)$/.test(difficulty) ? 'intermediate' : 'advanced';
-export function scopeGuide(scope, languageCode, difficulty) {
-  const key = scope === 'chapter' || scope === 'longer' ? 'chapter' : 'scene';
+const scopeKey = scope => scope === 'chapter' || scope === 'longer' ? 'chapter' : 'scene';
+// Also shown to the learner under Reading scope (scope-helper.js), so both name the same length. scenes is the most a part has.
+export function scopeLength(scope, languageCode, difficulty) {
+  const key = scopeKey(scope);
   const band = introductory(difficulty) ? 'introductory' : difficulty === 'B1' ? 'B1' : levelBand(difficulty);
-  const [words, characters] = SCOPE_RANGES[band][key];
-  const structure = key === 'chapter' && SIMPLIFY_LEVELS.has(difficulty)
+  const ranges = SCOPE_RANGES[band][key], unit = baseLanguage(languageCode) === 'ja' && ranges.characters ? 'characters' : 'words';
+  return { range: ranges[unit], unit, scenes: key === 'scene' ? 1 : SIMPLIFY_LEVELS.has(difficulty) ? 3 : 5 };
+}
+export function scopeGuide(scope, languageCode, difficulty) {
+  const key = scopeKey(scope), { range, unit, scenes } = scopeLength(scope, languageCode, difficulty);
+  const structure = scenes === 3
     ? 'Chapter: three short connected scenes in one simple development, with the same small cast and a natural reason to continue.'
     : SCOPE_STRUCTURE[key];
-  return `${structure} Aim for roughly ${baseLanguage(languageCode) === 'ja' && characters ? characters : words}; this is a soft guide, not a quota.`;
+  return `${structure} Aim for roughly ${range.map(number => number.toLocaleString('en-US')).join('–')} ${unit}; this is a soft guide, not a quota.`;
 }
 
 // Vocabulary notes after prose.

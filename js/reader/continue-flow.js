@@ -76,7 +76,7 @@ export function createContinueFlow({
     if (!prefill && kept && Object.keys(editTarget).every(field => kept[field] === editTarget[field])) prefill = { ...kept, error: '' };
     fillLevelOptions($('reader-level'), key, prefill?.difficulty || version.difficulty || story.difficulty);
     $('reader-level-description').textContent = t(readingDescription(key, $('reader-level').value)) || t('Choose a reading level for the new version.');
-    fillScopeOptions($('reader-scope'), prefill?.scope || version.scope || story.scope, $('reader-scope-description'));
+    fillScopeOptions($('reader-scope'), prefill?.scope || version.scope || story.scope);
     $('reader-edit-error').textContent = localize(prefill?.error || '') || blockedReason();
     $('reader-prompt').value = prefill ? prefill.prompt : mode === 'rewrite' ? chapterRequest(story, version) : '';
     dialog.dataset.mode = mode;

@@ -15,7 +15,7 @@ import { selectedLocale } from '../core/locales.js';
 import { bindAiSetupButton, canOpenAiSetup } from '../core/ai-setup.js';
 
 export function createCreateFlow({
-  $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, guideFor, noteParts, notifyStopped, openReader, persistReaderStory,
+  $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeScope, guideFor, noteParts, notifyStopped, openReader, persistReaderStory,
   populateDifficulty, readingDescription, renderCheckpointRecovery, renderReaderGeneration, revealRecovery,
   runContentOperation, runtime, setReaderGeneration, showOperationResult, showPendingRecovery,
   showStorageErrors, state, stopBackgroundContext, storyInput, toast
@@ -84,7 +84,7 @@ export function createCreateFlow({
   bindAiSetupButton($('form-ai-setup'), message => { $('form-error').textContent = message; });
   $('story-form').addEventListener('submit', generate);
   $('language').addEventListener('change', () => populateDifficulty());
-  $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); });
+  $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); describeScope($('reading-scope')); });
   $('cancel-generation').addEventListener('click', async () => { if (stopPreparing) { stopPreparing(); return; } try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message); } });
 
   function renderRecoveryPanel(container, pending, savedLabel) {

@@ -252,7 +252,7 @@ export function createGenerationResults({
       $('language').value=pendingCreate.language;
       fillLevelOptions($('difficulty'),pendingCreate.language,pendingCreate.input.difficulty);
       $('difficulty-description').textContent=t(readingDescription(pendingCreate.language,pendingCreate.input.difficulty));
-      setScope($('reading-scope'),pendingCreate.input.scope,$('scope-description'));
+      setScope($('reading-scope'),pendingCreate.input.scope);
     }
     renderCheckpointRecovery();
   }

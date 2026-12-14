@@ -17,6 +17,18 @@ for (const name of Object.keys(base)) {
   assert.equal(app.el('storage-recovery').hidden, true, `${name} missing starts normally`);
 }
 
+// The line under Reading scope names the length for the language and level, and follows a change to any of the three.
+app = await bootApp({files: {...base, 'data/settings.json': '{"targetLanguages":{"de":"enabled","ja":"enabled"},"standardizedLevels":{"de":"A1","ja":"N5"}}'}});
+{
+  const helper = () => app.el('scope-description').textContent;
+  const choose = (id, value) => { app.el(id).value = value; app.dispatch(id, 'change'); };
+  choose('language', 'de'); assert.match(helper(), /50–90 words/);
+  app.click(app.buttonWithText(app.el('reading-scope-group'), 'Chapter')); assert.match(helper(), /150–250 words/);
+  choose('difficulty', 'C1'); assert.match(helper(), /1,200–2,000 words/);
+  choose('language', 'ja'); assert.match(helper(), /300–550 characters/);
+  choose('difficulty', ''); assert.doesNotMatch(helper(), /words|characters/);
+}
+
 // Malformed and blank stores block work, name the file, preserve the bytes, and Retry loading reloads once nothing is in flight.
 for (const name of Object.keys(base)) {
   for (const bad of ['{broken', '']) {

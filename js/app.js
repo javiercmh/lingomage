@@ -6,6 +6,7 @@ import { createSelectionMenuRouter } from './core/selection-menu.js';
 import { SPEECH_RATES } from './reader/reader-player.js';
 import { parseContent, validateStory } from './generation/learning-validation.js';
 import { NOTE_DENSITIES, DEFAULT_NOTE_DENSITY, scopeGuide } from './generation/prompts.js';
+import { scopeHelper } from './generation/scope-helper.js';
 import { createWorkspaceStorage, optionalStore } from './core/workspace-storage.js';
 import { createAiSession } from './core/ai-session.js';
 import { createDisplayLanguage } from './core/display-language.js';
@@ -65,28 +66,37 @@ function fillLevelOptions(select, language, selected) {
 }
 const LEGACY_SCOPES = { longer: 'chapter' };
 function normalizeScope(value) { return SCOPES[value] ? value : SCOPES[LEGACY_SCOPES[value]] ? LEGACY_SCOPES[value] : 'scene'; }
-function setScope(input, value, describe) {
+// Each Reading scope control: its helper line, and the language and level that decide the length named there.
+const SCOPE_CONTROLS = {
+  'reading-scope': { helper: 'scope-description', level: 'difficulty', language: () => $('language').value },
+  'reader-scope': { helper: 'reader-scope-description', level: 'reader-level', language: () => readerStory()?.language }
+};
+function describeScope(input) {
+  const { helper, level, language } = SCOPE_CONTROLS[input.id], scope = normalizeScope(input.value);
+  $(helper).textContent = scopeHelper({ description: SCOPES[scope].description, scope, language: languageKey(language()), difficulty: $(level).value });
+}
+function setScope(input, value) {
   const scope = normalizeScope(value); input.value = scope;
   document.querySelectorAll(`#${input.id}-group [role="radio"]`).forEach(button => { const on = button.dataset.value === scope; button.setAttribute('aria-checked', String(on)); button.tabIndex = on ? 0 : -1; });
-  if (describe) describe.textContent = t(SCOPES[scope].description);
+  describeScope(input);
 }
 function setScopeDisabled(input, disabled) { input.disabled = disabled; document.querySelectorAll(`#${input.id}-group [role="radio"]`).forEach(button => { button.disabled = disabled; }); }
-function fillScopeOptions(input, selected = 'scene', describe) {
+function fillScopeOptions(input, selected = 'scene') {
   const group = $(`${input.id}-group`);
   if (group) {
     group.textContent = '';
     Object.entries(SCOPES).forEach(([value, scope]) => {
       const button = document.createElement('button'); button.type = 'button'; button.setAttribute('role', 'radio'); button.dataset.value = value; button.className = 'segment'; button.textContent = t(scope.label);
-      button.addEventListener('click', () => { if (!button.disabled) setScope(input, value, describe); });
+      button.addEventListener('click', () => { if (!button.disabled) setScope(input, value); });
       button.addEventListener('keydown', event => {
         const keys = Object.keys(SCOPES), step = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 0;
         if (!step) return; event.preventDefault();
-        const next = keys[(keys.indexOf(input.value) + step + keys.length) % keys.length]; setScope(input, next, describe); group.querySelector(`[data-value="${next}"]`).focus();
+        const next = keys[(keys.indexOf(input.value) + step + keys.length) % keys.length]; setScope(input, next); group.querySelector(`[data-value="${next}"]`).focus();
       });
       group.append(button);
     });
   }
-  setScope(input, selected, describe);
+  setScope(input, selected);
 }
 
 // PREFERRED_MODEL preselects the story model on first use only.
@@ -207,7 +217,7 @@ function populateDifficulty(selected = '') {
   const language = $('language').value, select = $('difficulty');
   fillLevelOptions(select, language, selected || state.standardizedLevels[language]);
   $('difficulty-description').textContent = t(readingDescription(language, select.value) || 'Select the description closest to what you can comfortably read.');
-  updateCreateRegionNote();
+  describeScope($('reading-scope')); updateCreateRegionNote();
 }
 function populateTargetPicker(preferred = '') {
   const select = $('language'), previous = preferred || select.value;
@@ -396,7 +406,7 @@ const {
 const {
   finishGeneratedRequest, renderGenerationRecovery
 } = createCreateFlow({
-  $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, guideFor, noteParts, notifyStopped, openReader,
+  $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeScope, guideFor, noteParts, notifyStopped, openReader,
   persistReaderStory, populateDifficulty, readingDescription, renderCheckpointRecovery, renderReaderGeneration,
   revealRecovery, runContentOperation, runtime, setReaderGeneration, showOperationResult, showPendingRecovery,
   showStorageErrors, state, stopBackgroundContext, storyInput, toast
@@ -491,7 +501,7 @@ const displayLanguage = createDisplayLanguage({
   $, state, syncLanguageSettings, trySaveSettings, reload: () => window.location.reload(),
   blockedReason: () => unsavedWorkReason({state, pipeline: runtime.pipeline, persistence: settingsPersistence})
 });
-$('reader-level').addEventListener('change', () => { $('reader-level-description').textContent = t(readingDescription(readerStory().language, $('reader-level').value)); });
+$('reader-level').addEventListener('change', () => { $('reader-level-description').textContent = t(readingDescription(readerStory().language, $('reader-level').value)); describeScope($('reader-scope')); });
 $('reader-share').addEventListener('click', () => {
   const story = readerStory(); if (!story) return;
   closeReaderActions(); openShareDialog(story, {chapterIndex:state.readerChapter, trigger:$('reader-actions-toggle')});
@@ -519,7 +529,7 @@ state.languageOrder = [...new Set([...(Array.isArray(settings.languageOrder) ? s
 const admitted = (field, map) => Object.entries(map || {}).filter(([code, value]) => SETTINGS_ADMIT[field](code, value));
 state.targetLanguages = Object.fromEntries(admitted('targetLanguages', settings.targetLanguages));
 state.standardizedLevels = Object.fromEntries(admitted('standardizedLevels', settings.standardizedLevels));
-fillScopeOptions($('reading-scope'), 'scene', $('scope-description'));
+fillScopeOptions($('reading-scope'));
 state.learnerProfiles = Object.fromEntries(admitted('learnerProfiles', settings.learnerProfiles).map(([code,value]) => [code,value.slice(0,600)]));
 state.languageExpectations = Object.fromEntries(admitted('languageExpectations', settings.languageExpectations).map(([code,value]) => [code,value.slice(0,600)]));
 state.languageLocales = Object.fromEntries(admitted('languageLocales', settings.languageLocales));

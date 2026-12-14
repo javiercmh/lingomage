@@ -106,7 +106,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 
 - **Order:** an optional multiline Story idea field, then Reading scope, then Language (with a quiet helper noting the active region from Profile when that language offers multiple regions) and Reading level, then Generate. The learning-preferences setup notice sits beside the language fields and links to My languages.
 - **Story idea:** one short note between the first label and its textarea says both may be written in the App language, the learning language or a mix. Say it once; never imply writing correction.
-- **Reading scope:** a segmented radiogroup, Scene (default) and Chapter, 44px tall, with a one-line helper that follows the selection and describes the shape of each (one focused event with a natural stop; several linked scenes, about three times as long). Independent of reading level; no word counts.
+- **Reading scope:** a segmented radiogroup, Scene (default) and Chapter, 44px tall, with a one-line helper that follows the selection and describes the shape of each (one focused event; several linked scenes). Once a level is chosen, the helper also names the approximate length for that language and level, and follows changes to either; without one it describes the shape alone. The length is always worded as approximate, because it is a soft target.
 - **Reading level:** the same per-language options as My languages (PED-004).
 - **Progress:** Create's own progress card is the only indicator on the tab, also when resumed from recovery. See [Generation status](#generation-status).
 - Checkpoint recovery is one panel directly above Generate, keeping the brief, language, level and scope after reload without a duplicate form error.

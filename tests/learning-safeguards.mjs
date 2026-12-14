@@ -4,6 +4,7 @@ import { bindGeneration } from './support/controllers.mjs';
 import { failureInfo, recoverySummary, operationLabel, discardFailureMessage } from '../js/generation/generation-errors.js';
 import { progressSummary } from '../js/generation/generation-progress.js';
 import { pendingRequests } from '../js/generation/generation-pipeline.js';
+import { scopeHelper } from '../js/generation/scope-helper.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -32,6 +33,15 @@ const story = (language='de', length='short') => {
   assert.match(prompts.scopeGuide('scene','en','B1'), /200–320 words/);
   assert.ok(prompts.scopeGuide('scene', 'ru', 'C1').includes('400–600 words') && prompts.scopeGuide('chapter', 'es-CL', 'B2').includes('800–1,200 words'));
   assert.equal(prompts.scopeGuide('longer', 'de', 'A1'), chapter, 'saved Longer passage reads as Chapter');
+  // The learner sees the length the prompt asks for.
+  for (const [language, level] of [['de','A1'],['de','A2'],['es','B1'],['en','B2'],['ru','C2'],['ja','N5'],['ja','N4'],['ja','N3'],['ja','N1']]) for (const scope of ['scene','chapter']) {
+    const shown = scopeHelper({description: 'General', scope, language, difficulty: level});
+    const length = /roughly ([\d,]+–[\d,]+ (?:words|characters));/.exec(prompts.scopeGuide(scope, language, level))[1];
+    assert.ok(shown.endsWith(`, about ${length}.`), `${language} ${level} ${scope}: ${shown}`);
+  }
+  assert.match(scopeHelper({description: 'General', scope: 'chapter', language: 'de', difficulty: 'A2'}), /^3 linked/);
+  assert.match(scopeHelper({description: 'General', scope: 'chapter', language: 'de', difficulty: 'B1'}), /^3–5 linked/);
+  assert.equal(scopeHelper({description: 'General', scope: 'chapter', language: 'de', difficulty: ''}), 'General', 'no level, no length');
   assert.deepEqual(['A1','N4','B1','N2','C2','N1'].map(prompts.levelBand), ['beginner','beginner','intermediate','intermediate','advanced','advanced']);
 }
 // PED-004 retires numerical length quotas as validation; technical bounds still apply.
