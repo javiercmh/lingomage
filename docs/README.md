@@ -15,7 +15,7 @@ The full catalog, with what each file contains and when to read it, is in [`AGEN
 | [product/](product/features.md) | Current features and future directions |
 | [evaluation/](evaluation/learning-evaluation-plan.md) | Learning evaluation plan, generation tests |
 
-For a paper: decisions and rationale in `pedagogy/`, evidence in `research/`, methods and results of model and prompt tests in `evaluation/generation-tests/`, planned learning evaluation in `evaluation/learning-evaluation-plan.md`, system description in `architecture/`.
+For a paper: decisions and rationale in `pedagogy/`, evidence in `research/`, methods and results of model and prompt tests in `evaluation/generation-tests/`, planned learning evaluation in `evaluation/learning-evaluation-plan.md`, system description in `architecture/`. Manuscripts, studies and their data are [kept elsewhere](../AGENTS.md#this-repository-or-the-research-one).
 
 ## Policy
 

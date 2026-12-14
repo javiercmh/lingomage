@@ -37,6 +37,18 @@ Every doc, what it contains, and when to read or update it. Update the matching 
 | [`docs/evaluation/generation-tests/`](docs/evaluation/generation-tests/method.md) | Live model and prompt comparisons: `method.md`, `results.md`, `ai-evals.md` (opt-in learning-quality evals), `notes-prompt-experiment/` (pending), [`story-benchmark/`](docs/evaluation/generation-tests/story-benchmark/README.md) (saved stories per prompt version) | Running or interpreting model, prompt or AI-eval tests |
 | [`docs/README.md`](docs/README.md) | Documentation policy | Writing or reorganizing docs |
 
+## This repository or the research one
+
+Research lives in a separate private repository, `../lingomage-research`. Before writing a document, saving a run or planning an evaluation, ask: **does someone changing LingoMage need this to understand, follow or justify a decision?** Yes: here. No: there. One task often needs both, so split it without being asked:
+
+| Here | Research repository |
+| --- | --- |
+| Prompts, decisions and reasons (PEDs), evidence that supports them | Paper ideas, manuscripts, presentations |
+| Benchmark code, topics, criteria and how to use them | Saved runs behind a prompt decision, with the LingoMage commit, and their findings |
+| The learning evaluation plan and evaluation gates | Study protocols, rating pages, labels, analyses |
+
+Say in the plan or report what goes where. Commit each repository separately, each under its own rules. Downloaded texts still under copyright go in neither. Without access to the research repository, name what belongs there instead of adding it here.
+
 ## Product and content
 
 - The interface and AI-written explanations are available in English, German, Spanish, Japanese and Russian. Write interface text in English, wrap it in `t()`/`tn()`, and add it to every `js/i18n/` catalog ([display languages](docs/architecture/display-languages.md)). Targets: English, German, Japanese, Russian, Spanish; learners request regional varieties in language preferences.

@@ -203,7 +203,7 @@ Limits: .6, .7 and Japanese were scored with labels visible; one judge and one r
 
 ## All levels with a second judge (2026-12-07)
 
-Question: does prompt 2026-12-07.8 make C2 language at least as hard as C1 and the plots below C2 easier to follow? Before: 60 stories from earlier runs (2026-12-06.2 to 2026-12-07.7). After: all 60 regenerated with .8, GPT-6.2 Sol low, five languages, six levels, two topics. Gemini 4 Neon and a fresh Claude Opus 5.5 session each scored all 120 from 1 to 5 from the same files, in random order with level and version hidden ([scores after](story-benchmark/runs/2026-12-07.8/judgements.json); the scores before are kept only as the means below). Measured difficulty is `overallDifficulty`.
+Question: does prompt 2026-12-07.8 make C2 language at least as hard as C1 and the plots below C2 easier to follow? Before: 60 stories from earlier runs (2026-12-06.2 to 2026-12-07.7). After: all 60 regenerated with .8, GPT-6.2 Sol low, five languages, six levels, two topics. Gemini 4 Neon and a fresh Claude Opus 5.5 session each scored all 120 from 1 to 5 from the same files, in random order with level and version hidden ([scores after](https://github.com/javiercmh/lingomage/blob/256570e/docs/evaluation/generation-tests/story-benchmark/runs/2026-12-07.8/judgements.json); the scores before are kept only as the means below). Measured difficulty is `overallDifficulty`.
 
 | Mean of ten, before → after | B2/N2 | C1/N1 | C2 |
 | --- | --- | --- | --- |

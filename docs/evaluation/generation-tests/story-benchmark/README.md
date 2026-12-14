@@ -74,7 +74,7 @@ node scripts/story-benchmark.mjs readings --model gpt-6.2-sol --effort low   # f
 - `readings/`: Japanese stories with kana readings;
 - `failures.jsonl`: unusable replies.
 
-Never edit or regenerate a saved story. A run is current while its plan prompt and its cases' prompts and inputs are unchanged, even if `PROMPT_VERSION` changes for notes or help; cases added later join it. Git tracks one complete run, named in `.gitignore`. To replace it, name the new one there, untrack the old one (`git rm -r --cached`) and commit. Other runs and experiments stay local. Git history holds 2026-12-07.8, the last judged run, up to `256570e`, and earlier ones up to `c584064`.
+Never edit or regenerate a saved story. A run is current while its plan prompt and its cases' prompts and inputs are unchanged, even if `PROMPT_VERSION` changes for notes or help; cases added later join it. Git tracks one complete run, named in `.gitignore`. To replace it, name the new one there, untrack the old one (`git rm -r --cached`) and commit. Runs behind a later prompt decision go to the [research repository](../../../../AGENTS.md#this-repository-or-the-research-one); other runs and experiments stay local. Git history holds 2026-12-07.8, the last judged run, up to `256570e`, and earlier ones up to `c584064`.
 
 ## Published texts
 
