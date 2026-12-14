@@ -22,23 +22,23 @@ const TOPIC_SETS = {
   validation: {
     '': 'Two friends at a railway station discover their tickets are for different destinations.',
     '-letter': 'A woman comes home and finds a letter under her door.',
-    '-room': 'A girl shows her grandfather her new room.'
+    '-room': 'A girl shows her grandfather her new room.',
+    '-breakfast': 'A mother and her son make breakfast together.',
+    '-dog': 'A girl meets her neighbour’s dog in the park.',
+    '-cafe': 'A man orders something new in a café.',
+    '-work': 'Two colleagues have lunch on the first day of work.'
   },
   stress: {
     '-parcel': 'A customer and a shopkeeper misunderstand which parcel belongs to whom.',
     '-tree': 'A boy plants a tree with his grandmother.'
   },
   test: {
-    '-breakfast': 'A mother and her son make breakfast together.',
-    '-dog': 'A girl meets her neighbour’s dog in the park.',
     '-rain': 'It starts to rain and two friends have only one umbrella.',
-    '-cafe': 'A man orders something new in a café.',
     '-school': 'A new student looks for her classroom.',
     '-birthday': 'Two brothers buy a present for their grandmother.',
     '-phone': 'A woman cannot find her phone at home.',
     '-fishing': 'A grandfather and his grandchild go fishing.',
-    '-bus': 'A tourist asks which bus goes to the museum.',
-    '-work': 'Two colleagues have lunch on the first day of work.'
+    '-bus': 'A tourist asks which bus goes to the museum.'
   }
 };
 export const SETS = Object.keys(TOPIC_SETS);

@@ -6,13 +6,13 @@ Generated stories kept with the exact prompts that produced them, to tune story 
 
 | Set | Topics | Use |
 | --- | --- | --- |
-| Validation | Railway tickets (two people, a small problem), `-letter` (one person, mostly narration), `-room` (a girl shows her grandfather her new room: everyday words, no problem in the topic), `-chapter` (a missing cat) | Tune prompts. Read these stories closely. |
-| Test | Ten everyday topics, `-breakfast` to `-work` | Judge a finished change. |
+| Validation | Railway tickets (two people, a small problem), `-letter` (one person, mostly narration), `-room` (a girl shows her grandfather her new room: everyday words, no problem in the topic), `-breakfast`, `-dog`, `-cafe` and `-work` (everyday scenes without a problem), `-chapter` (a missing cat) | Tune prompts. Read these stories closely. |
+| Test | Six everyday topics: `-rain`, `-school`, `-birthday`, `-phone`, `-fishing`, `-bus` | Judge a finished change. |
 | Stress | `-parcel` (a mixed-up parcel: long noun phrases), `-tree` (planting a tree: words of one subject) | Watch only; never part of an average. |
 
 Every topic is a scene in English, German, Russian and Spanish at A1 to C2 and in Japanese at N5 to N1 and C2. Only `-chapter` is a chapter, at A2 or N4 and B1 or N3, to show whether a longer story stays consistent. The topics are in `scripts/evaluation/story-benchmark.mjs`. Never change one, or scores stop being comparable; add topics instead.
 
-Why two sets: prompts tuned and judged on the same topics may suit only those. Until 2026-12-14 tickets and parcel did both jobs, and both are a mix-up between two people. Earlier results rest on them.
+Why two sets: prompts tuned and judged on the same topics may suit only those. Until 2026-12-14 tickets and parcel did both jobs, and both are a mix-up between two people. Earlier results rest on them. Breakfast, dog, café and work were test topics until their stories led to the ending rule of prompt 2026-12-14.3.
 
 **Parcel stories read longer than they are hard at N5.** They keep saying which of two similar boxes is meant, which adds words but hardly any difficulty. On 2026-12-14, three new ones averaged 8.2 words per narrated sentence, and 23 on other topics 7.2.
 
@@ -20,10 +20,10 @@ Why two sets: prompts tuned and judged on the same topics may suit only those. U
 
 ## Changing a prompt
 
-1. Write the validation topics twice (`--copies 2`), only for the languages and levels the change affects. The same prompts can give very different stories: two N5 breakfast stories averaged 7.6 and 10 words per sentence.
+1. Choose the validation topics that show the problem (`--topics`) and write them twice (`--copies 2`), only for the languages and levels the change affects. The same prompts can give very different stories: two N5 breakfast stories averaged 7.6 and 10 words per sentence.
 2. Read them, adjust the prompt and repeat.
 3. Once it is finished, write the test topics for those levels. Judge them as a group, never by one story.
-4. If a test story leads to another prompt change, move its topic to validation and add a new test topic.
+4. If a test story leads to another prompt change, move its topic to validation. Keep at least six test topics; add new ones if needed.
 5. Before a release, test three topics at every level, others than last time.
 
 Live runs use ChatGPT plan allowance: ask first, and say how many stories. Each needs two or three requests.
