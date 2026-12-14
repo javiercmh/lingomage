@@ -1,0 +1,98 @@
+{
+  "id": "es-CL-C1",
+  "language": "es-CL",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:36:44.982Z",
+  "seconds": 57,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "andén",
+        "meaning": "train platform"
+      },
+      {
+        "word": "dar por sentado",
+        "meaning": "to take for granted"
+      },
+      {
+        "word": "hacerse cargo de",
+        "meaning": "to take responsibility for"
+      },
+      {
+        "word": "por separado",
+        "meaning": "individually"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Concession with «por más que» + subjunctive",
+        "explanation": "Use the subjunctive when what follows «por más que» does not change the outcome."
+      }
+    ],
+    "guidance": "Let the matching departure times and the different destinations carry the reveal. Ground «andén» in the number shown beside each train on the station display, and let the friends’ practical choices hint at any tension.",
+    "story": {
+      "names": [
+        "Paula",
+        "Matías",
+        "Rancagua",
+        "San Fernando"
+      ],
+      "characters": [
+        "Paula, friend who picked the lunch spot",
+        "Matías, friend who booked his own ticket"
+      ],
+      "goal": "Paula’s plan to catch the same train as Matías for lunch in Rancagua",
+      "problem": "Tickets with the same departure time but different destinations and train numbers",
+      "events": [
+        "Paula’s request to compare train numbers after spotting two departures at the same time",
+        "Side-by-side check of each friend’s ticket on their own phone",
+        "Paula’s Rancagua ticket and Matías’s San Fernando ticket matched to separate rows on the display",
+        "Matías’s recollection of booking from an earlier message that named San Fernando as the lunch spot",
+        "Paula’s check of their chat: her change of plans sent after his booking confirmation",
+        "Matías’s check for a stop in Rancagua on his train’s route; no stop listed",
+        "Paula’s offer to wait while Matías checks the next departure to Rancagua",
+        "Both friends stepping out of the boarding line before Paula’s train is called"
+      ],
+      "openThread": "Whether Matías can change his ticket in time for them to travel together"
+    }
+  },
+  "draft": {
+    "title": "La misma hora",
+    "story": "La fila ya doblaba junto a la pantalla de salidas cuando Paula alcanzó a Matías. Él le hizo un gesto para que se pusiera a su lado. Llevaba la bufanda todavía húmeda y dos cafés en un portavasos de cartón.\n\n—Antes de que sigamos avanzando, ¿qué número de tren tienes?\n\n—El de las once veinte.\n\n—La hora la sé. Mira.\n\nEn la pantalla había dos trenes a las once veinte. Junto al número de cada uno, en la última columna, figuraba el andén: el dos para Rancagua, el cuatro para San Fernando. Paula abrió su pasaje. Matías le pasó los cafés y buscó el suyo en el correo. Pusieron los teléfonos uno al lado del otro. El de Paula correspondía a la primera línea de la pantalla; el de Matías, a la segunda.\n\n—¿San Fernando? —dijo Paula.\n\nMatías volvió a mirar su teléfono, como si hasta entonces solo hubiera leído la hora.\n\n—El que me mandaste el jueves. El restaurante de San Fernando.\n\n—Pero al final reservé en Rancagua.\n\nLa fila avanzó un par de pasos. Paula se movió con ella, con los cafés en una mano, y abrió la conversación. Encontró primero la foto del restaurante de San Fernando, con sus mesas bajo un parrón. Debajo venía el mensaje de Matías: «Listo, pasaje comprado». El cambio de planes se lo había mandado a la mañana siguiente, entre una foto del menú nuevo y un audio en el que le preguntaba si prefería almorzar a la una o a las dos. Matías había contestado: «A la una, si alcanzamos».\n\nPaula le mostró la pantalla. Él leyó en silencio y le quitó el portavasos de la mano antes de que se le venciera el cartón.\n\n—Pensé que habías cambiado la hora, no la ciudad.\n\n—Y yo di por sentado que todavía no comprabas el pasaje —dijo Paula, con el pulgar justo encima del «Listo».\n\nMatías abrió el itinerario de su tren. Deslizó el dedo hasta el final y volvió a subir, esta vez más despacio. Por más que ampliara la lista, Rancagua no aparecía entre las paradas.\n\n—Te puedes ir en el tuyo —dijo—. Yo veo si hay otro y te alcanzo allá.\n\nPaula miró hacia el andén dos. Al otro lado de los torniquetes, una funcionaria se acomodaba el micrófono de la radio en el cuello de la chaqueta. La fila se apretó un poco más.\n\n—Veamos primero a qué hora sale el siguiente. Si no es muy tarde, te espero y llamo al restaurante.\n\nMatías le tendió uno de los cafés. Era el suyo: en la tapa había escrito una P con el plumón del mesón. Paula tomó el vaso y se hizo a un lado para dejar pasar al hombre que venía detrás con una maleta. Matías salió de la fila con ella, justo antes de que por los parlantes llamaran a embarcar a los pasajeros con destino a Rancagua.\n\nJunto a un pilar, donde ya no tenían que moverse al ritmo de los demás, Matías encontró el botón para cambiar el pasaje. Lo tocó con el nudillo. Mientras la aplicación cargaba las salidas disponibles, Paula abrió la reserva del restaurante y dejó el dedo sobre el número de teléfono."
+  },
+  "title": "La misma hora",
+  "story": "La fila ya hacía un recodo al pie de la pantalla de salidas cuando Paula alcanzó a Matías. Él le hizo una seña para que se metiera a su lado. Traía la bufanda todavía húmeda y dos cafés en un portavasos de cartón.\n\n—Antes de que nos toque pasar, dime qué número de tren tienes.\n\n—El de las once veinte.\n\n—La hora ya me la sé. Fíjate.\n\nEn la pantalla, las once veinte se repetían en dos filas. Cada tren tenía su número y, en la última columna, su andén: el dos para Rancagua, el cuatro para San Fernando. Paula abrió su pasaje; Matías le pasó los cafés y desenterró el suyo del correo. Pusieron los teléfonos uno al lado del otro. El número del pasaje de Paula calzaba con el de la primera fila de la pantalla; el de Matías, con el de la segunda.\n\n—¿San Fernando? —dijo Paula.\n\nMatías bajó otra vez la vista al teléfono, como si hasta ese momento no hubiera pasado de la hora.\n\n—Por el restaurante que me mandaste el jueves. El de San Fernando.\n\n—Pero al final reservé en Rancagua.\n\nLa fila avanzó a tirones. Paula dio un par de pasos con los demás y, haciendo equilibrio con los cafés en una mano, abrió el chat. Lo primero que encontró fue la foto del restaurante de San Fernando, con las mesas a la sombra de un parrón. Justo debajo estaba el mensaje de Matías: «Listo, pasaje comprado». El cambio de planes se lo había mandado recién a la mañana siguiente, entre una foto del menú nuevo y un audio en que le preguntaba si prefería almorzar a la una o a las dos. Matías había contestado: «A la una, si alcanzamos».\n\nPaula le mostró la pantalla. Él leyó sin decir nada y le alivianó la mano justo cuando el cartón empezaba a ceder.\n\n—Entendí que habías cambiado la hora, no la ciudad.\n\n—Y yo di por sentado que todavía no comprabas el pasaje —dijo Paula, con el pulgar detenido justo encima del «Listo».\n\nMatías abrió el itinerario de su tren. Bajó de un tirón hasta el final y volvió a recorrer la lista, esta vez sin apuro. Por más que ampliara la letra, Rancagua no figuraba entre las paradas.\n\n—Anda no más en el tuyo —dijo—. Yo me hago cargo de mi pasaje. Si hay otro tren, te alcanzo allá.\n\nPaula miró hacia el andén dos. Al otro lado de los torniquetes, una funcionaria se ajustaba el micrófono de la radio en el cuello de la chaqueta. La gente de atrás empezó a estrechar la fila.\n\n—Veamos primero a qué hora sale el siguiente. Si no es muy tarde, te espero y llamo al restaurante.\n\nMatías le tendió uno de los cafés. Era el suyo: le había marcado una P en la tapa con el plumón del mesón. Paula tomó el vaso y se corrió para dejar pasar al hombre de la maleta que venía detrás. Matías se salió de la fila con ella, justo antes de que por los parlantes llamaran a embarcar a los pasajeros con destino a Rancagua.\n\nJunto a un pilar, fuera ya del trajín de la fila, Matías dio con el botón para cambiar el pasaje y lo tocó con el nudillo. Mientras la aplicación cargaba las salidas disponibles, Paula abrió la reserva del restaurante y dejó el dedo suspendido sobre el número de teléfono.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 535,
+        "above": 0.026,
+        "atLevel": 0.036,
+        "sentenceWords": 14.14,
+        "longSentence": 23,
+        "clauses": 0.207,
+        "variety": 0.76
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 570,
+        "above": 0.028,
+        "atLevel": 0.039,
+        "sentenceWords": 16.04,
+        "longSentence": 25,
+        "clauses": 0.222,
+        "variety": 0.754
+      }
+    }
+  }
+}

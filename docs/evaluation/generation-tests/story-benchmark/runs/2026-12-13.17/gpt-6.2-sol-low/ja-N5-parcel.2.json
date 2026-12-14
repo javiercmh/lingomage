@@ -1,0 +1,153 @@
+{
+  "id": "ja-N5-parcel",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:41:30.393Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "名前",
+        "meaning": "name",
+        "reading": "なまえ"
+      },
+      {
+        "word": "見る",
+        "meaning": "look at",
+        "reading": "みる"
+      },
+      {
+        "word": "同じ",
+        "meaning": "the same",
+        "reading": "おなじ"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "の for ownership",
+        "explanation": "Put の after a person's name to show that something belongs to them."
+      }
+    ],
+    "guidance": "Have both people look at the labels, and reuse 荷物 and 名前 as they check whose parcel is whose.",
+    "story": {
+      "names": [
+        "ゆき",
+        "はな"
+      ],
+      "characters": [
+        "ゆき: customer picking up her parcel",
+        "はな: shopkeeper with a parcel of her own"
+      ],
+      "goal": "ゆき's pickup of her own parcel",
+      "problem": "Two identical parcels on the shop counter, name labels facing down",
+      "events": [
+        "はな offers the nearer parcel, assuming it is ゆき's",
+        "ゆき turns the offered parcel over before taking it and sees はな's name",
+        "はな checks the other label and hands ゆき her parcel, keeping her own"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "二つの荷物",
+    "story": "店の台に荷物が二つあります。二つとも同じ箱です。\n\n店のはなさんは、手前の箱をゆきさんに出します。\n「はい、ゆきさんの荷物です」\n\nゆきさんは箱をうら返します。下に名前があります。\n「あ、はなさんの名前です」\n\nはなさんも、もう一つの箱の名前を見ます。\n「すみません。こちらがゆきさんの荷物です」\n\nはなさんはその箱をゆきさんにわたします。自分の箱は台に置きます。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 9,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "うら",
+        "times": 1
+      },
+      {
+        "word": "手前",
+        "times": 1
+      },
+      {
+        "word": "すみません",
+        "times": 1
+      },
+      {
+        "word": "台",
+        "times": 2
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "店のはなさんは、手前の箱をゆきさんに出します。",
+        "words": 14,
+        "wordsAboveLevel": [
+          "手前"
+        ]
+      },
+      {
+        "text": "店の台に荷物が二つあります。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "台"
+        ]
+      },
+      {
+        "text": "はなさんも、もう一つの箱の名前を見ます。",
+        "words": 12
+      },
+      {
+        "text": "ゆきさんは箱をうら返します。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "うら"
+        ]
+      }
+    ]
+  },
+  "title": "二つの荷物",
+  "story": "店の机に荷物が二つあります。同じ箱です。\n\nはなさんは箱を一つ、ゆきさんの前に出します。\n「はい、ゆきさんの荷物です」\n\nゆきさんは箱をうら返します。名前を見ます。\n「あ、はなさんの名前です」\n\nはなさんはもう一つの箱を見ます。その箱にも名前があります。\n「すみません。こっちがゆきさんの荷物です」\n\nはなさんはその箱をゆきさんにわたします。はなさんの箱は机に置きます。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 97,
+        "above": 0.052,
+        "atLevel": 1,
+        "sentenceWords": 9.25,
+        "longSentence": 14,
+        "clauses": 0.125,
+        "variety": 0.521
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 98,
+        "above": 0.02,
+        "atLevel": 1,
+        "sentenceWords": 8.33,
+        "longSentence": 13,
+        "clauses": 0,
+        "variety": 0.487
+      }
+    }
+  }
+}

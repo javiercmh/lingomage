@@ -1,0 +1,162 @@
+{
+  "id": "ja-N5-phone",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:40:17.941Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "スマホ",
+        "meaning": "phone"
+      },
+      {
+        "word": "どこ",
+        "meaning": "where"
+      },
+      {
+        "word": "見る",
+        "meaning": "look",
+        "reading": "みる"
+      },
+      {
+        "word": "下",
+        "meaning": "underneath",
+        "reading": "した"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～の下",
+        "explanation": "Use の下 after an object to say what something is under."
+      }
+    ],
+    "guidance": "Have ミカ ask where her phone is, then reuse スマホ, 見る, and 下 as she checks two spots.",
+    "story": {
+      "names": [
+        "ミカ"
+      ],
+      "characters": [
+        "ミカ, a woman at home"
+      ],
+      "goal": "Find her phone",
+      "problem": "Her phone is out of sight",
+      "events": [
+        "ミカ looks for her phone in the living room",
+        "A look under the table; no phone",
+        "A look under the sofa; her phone within reach"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "スマホはどこ？",
+    "story": "ミカは家でスマホをさがします。\n「スマホはどこですか」\nテーブルの下を見ます。スマホはありません。\n次に、ソファの下を見ます。黒いものがあります。\n「あ、スマホです」\nミカはソファの下に手を入れます。指がスマホにとどきます。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 7,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "どき",
+        "times": 1
+      },
+      {
+        "word": "ソファ",
+        "times": 2
+      },
+      {
+        "word": "次に",
+        "times": 1
+      },
+      {
+        "word": "スマホ",
+        "times": 6,
+        "planned": true
+      },
+      {
+        "word": "さがし",
+        "times": 1
+      },
+      {
+        "word": "指",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "指がスマホにとどきます。",
+        "words": 7,
+        "wordsAboveLevel": [
+          "指",
+          "スマホ",
+          "どき"
+        ]
+      },
+      {
+        "text": "ミカは家でスマホをさがします。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "スマホ",
+          "さがし"
+        ]
+      },
+      {
+        "text": "次に、ソファの下を見ます。",
+        "words": 7,
+        "wordsAboveLevel": [
+          "次に",
+          "ソファ"
+        ]
+      },
+      {
+        "text": "ミカはソファの下に手を入れます。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "ソファ"
+        ]
+      }
+    ]
+  },
+  "title": "スマホはどこ？",
+  "story": "ミカは家にいます。\n「スマホはどこですか」\n\nテーブルの下を見ます。スマホはありません。\nソファの下を見ます。黒いものがあります。\n「あ、スマホです」\n\nミカはソファの下に手を入れます。手がスマホにとどきます。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 59,
+        "above": 0.119,
+        "atLevel": 1,
+        "sentenceWords": 6.86,
+        "longSentence": 10,
+        "clauses": 0.143,
+        "variety": 0.548
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 56,
+        "above": 0.071,
+        "atLevel": 1,
+        "sentenceWords": 6.43,
+        "longSentence": 10,
+        "clauses": 0.143,
+        "variety": 0.511
+      }
+    }
+  }
+}

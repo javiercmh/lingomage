@@ -1,0 +1,142 @@
+{
+  "id": "es-CL-A1-parcel",
+  "language": "es-CL",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:35:25.597Z",
+  "seconds": 17,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "paquete",
+        "meaning": "parcel"
+      },
+      {
+        "word": "nombre",
+        "meaning": "name"
+      },
+      {
+        "word": "mirar",
+        "meaning": "look at"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "¿Es tu…?",
+        "explanation": "Use ¿Es tu…? to ask if something belongs to the person you are speaking to."
+      }
+    ],
+    "guidance": "Point to each parcel as you read, and reuse paquete, nombre and mirar when checking who owns it.",
+    "story": {
+      "names": [
+        "Ana",
+        "Luis"
+      ],
+      "characters": [
+        "Ana, a customer",
+        "Luis, the shopkeeper"
+      ],
+      "goal": "Ana’s own parcel",
+      "problem": "Two identical parcels, one for Ana and one for Luis, with names underneath",
+      "events": [
+        "Luis’s parcel offered to Ana without a look underneath",
+        "Ana’s check before leaving; Luis’s name underneath the parcel in her hands",
+        "Luis’s check of Ana’s name on the other parcel; swap so each has their own"
+      ],
+      "openThread": "What is inside Ana’s parcel"
+    }
+  },
+  "draft": {
+    "title": "Dos paquetes iguales",
+    "story": "Ana entra en la tienda. Hay dos paquetes iguales sobre la mesa. Luis le da uno.\n\n—Este es tu paquete, Ana.\n\nAna mira el paquete por debajo. Allí dice «Luis».\n\n—Luis, ¿es tu paquete? Aquí está tu nombre.\n\nLuis mira el otro por debajo.\n\n—Y aquí dice «Ana».\n\nLuis le da el otro paquete. Ana le devuelve el suyo. Ahora cada uno tiene su paquete.\n\nAna mira el suyo.\n\n—¿Qué hay adentro?"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "adentro",
+        "times": 1
+      },
+      {
+        "word": "debajo",
+        "times": 2
+      },
+      {
+        "word": "paquetes",
+        "times": 7,
+        "planned": true
+      },
+      {
+        "word": "devuelve",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "Ana mira el paquete por debajo.",
+        "words": 6,
+        "wordsAboveLevel": [
+          "paquete",
+          "debajo"
+        ]
+      },
+      {
+        "text": "Dos paquetes iguales",
+        "words": 3,
+        "wordsAboveLevel": [
+          "paquetes"
+        ]
+      },
+      {
+        "text": "Hay dos paquetes iguales sobre la mesa.",
+        "words": 7,
+        "wordsAboveLevel": [
+          "paquetes"
+        ]
+      },
+      {
+        "text": "—Este es tu paquete, Ana.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "paquete"
+        ]
+      }
+    ]
+  },
+  "title": "¿Es tu paquete?",
+  "story": "Ana entra en la tienda. En la mesa hay dos paquetes iguales. Luis le da uno.\n\n—Ana, este es tu paquete.\n\nAna mira la parte de abajo del paquete. Dice «Luis».\n\n—Luis, ¿es tu paquete? Aquí está tu nombre.\n\nLuis mira la parte de abajo del otro paquete.\n\n—Y aquí está tu nombre, Ana.\n\nLuis le da a Ana el otro paquete. Ana le da a Luis el paquete con su nombre.\n\nAna mira su paquete.\n\n—¿Qué hay dentro?",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above"
+      ],
+      "measures": {
+        "words": 75,
+        "above": 0.067,
+        "atLevel": 1,
+        "sentenceWords": 5.44,
+        "longSentence": 7,
+        "clauses": 0,
+        "variety": 0.517
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 82,
+        "above": 0.012,
+        "atLevel": 1,
+        "sentenceWords": 6.88,
+        "longSentence": 10,
+        "clauses": 0,
+        "variety": 0.476
+      }
+    }
+  }
+}

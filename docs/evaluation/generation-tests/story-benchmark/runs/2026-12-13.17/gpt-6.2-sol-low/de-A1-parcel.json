@@ -1,0 +1,131 @@
+{
+  "id": "de-A1-parcel",
+  "language": "de",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:43:08.819Z",
+  "seconds": 18,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Paket",
+        "meaning": "parcel"
+      },
+      {
+        "word": "der Name",
+        "meaning": "name on the parcel"
+      },
+      {
+        "word": "lesen",
+        "meaning": "to read"
+      },
+      {
+        "word": "mein",
+        "meaning": "my"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "mein / dein",
+        "explanation": "Use mein Paket for your own parcel and dein Paket for the other person's parcel."
+      }
+    ],
+    "guidance": "Show each person reading a name on a parcel. Reuse Paket, Name, lesen and mein as they sort out whose is whose.",
+    "story": {
+      "names": [
+        "Mia",
+        "Ben"
+      ],
+      "characters": [
+        "Mia: customer picking up her parcel",
+        "Ben: shopkeeper with a parcel of his own"
+      ],
+      "goal": "Mia’s own parcel",
+      "problem": "Two identical parcels on the counter, both labels facing down",
+      "events": [
+        "Mia asks for her parcel; Ben offers the nearer one",
+        "Mia turns it over before taking it and reads Ben’s name; Ben takes his own parcel",
+        "Ben turns over the other parcel and reads Mia’s name; Mia takes her own parcel"
+      ],
+      "openThread": "What is inside Mia’s parcel"
+    }
+  },
+  "draft": {
+    "title": "Mein Paket, dein Paket",
+    "story": "Mia kommt in Bens Laden. Auf dem Tisch liegen zwei Pakete. Beide sehen gleich aus. Die Namen stehen unten.\n\n„Wo ist mein Paket?“, fragt Mia.\n\nBen schiebt ihr das Paket vor ihm zu. „Hier ist dein Paket.“\n\nMia dreht das Paket um und liest den Namen. „Hier steht Ben. Das ist dein Paket!“\n\n„Stimmt, das ist mein Paket“, sagt Ben. Er nimmt es. Dann dreht er das andere Paket um und liest: „Mia.“\n\nMia nimmt ihr Paket. „Was ist da drin?“"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "drin",
+        "times": 1
+      },
+      {
+        "word": "dreht",
+        "times": 2
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "Dann dreht er das andere Paket um und liest: „Mia.“",
+        "words": 10,
+        "wordsAboveLevel": [
+          "dreht"
+        ]
+      },
+      {
+        "text": "Mia dreht das Paket um und liest den Namen.",
+        "words": 9,
+        "wordsAboveLevel": [
+          "dreht"
+        ]
+      },
+      {
+        "text": "„Was ist da drin?“",
+        "words": 4,
+        "wordsAboveLevel": [
+          "drin"
+        ]
+      },
+      {
+        "text": "Ben schiebt ihr das Paket vor ihm zu.",
+        "words": 8
+      }
+    ]
+  },
+  "title": "Mein Paket, dein Paket",
+  "story": "Mia kommt in Bens Laden. Zwei Pakete liegen auf dem Tisch. Sie sehen gleich aus. Die Namen stehen unten.\n\n„Wo ist mein Paket?“, fragt Mia.\n\nBen schiebt das Paket vor sich zu Mia. „Hier ist dein Paket.“\n\nMia dreht das Paket um. Jetzt ist der Name oben. Mia liest den Namen. „Hier steht Ben. Das ist dein Paket!“\n\n„Ja, das ist mein Paket“, sagt Ben. Ben nimmt sein Paket. Dann dreht Ben das andere Paket um. Ben liest den Namen: „Mia.“\n\nMia nimmt ihr Paket. „Was ist in meinem Paket?“",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 85,
+        "above": 0.035,
+        "atLevel": 1,
+        "sentenceWords": 5.38,
+        "longSentence": 9,
+        "clauses": 0,
+        "variety": 0.616
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 94,
+        "above": 0.021,
+        "atLevel": 1,
+        "sentenceWords": 5.09,
+        "longSentence": 7,
+        "clauses": 0,
+        "variety": 0.548
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "ja-N5-fishing",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:40:18.952Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "魚",
+        "meaning": "fish",
+        "reading": "さかな"
+      },
+      {
+        "word": "水",
+        "meaning": "water",
+        "reading": "みず"
+      },
+      {
+        "word": "見る",
+        "meaning": "look at",
+        "reading": "みる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "を with 見ます",
+        "explanation": "Use を after the thing someone looks at."
+      }
+    ],
+    "guidance": "Follow where each person looks, and reuse 水 and 魚 with 見ます.",
+    "story": {
+      "names": [
+        "ユイ",
+        "ケン"
+      ],
+      "characters": [
+        "ユイ: grandchild with a fishing rod",
+        "ケン: ユイ’s grandfather"
+      ],
+      "goal": "ユイ’s wish to catch a fish",
+      "problem": "No fish by ユイ’s line",
+      "events": [
+        "ユイ’s line in the pond; both watching the water",
+        "ケン spotting a fish near the bank and showing ユイ",
+        "ユイ seeing the fish and moving her line closer"
+      ],
+      "openThread": "Whether the fish bites"
+    }
+  },
+  "draft": {
+    "title": "池の魚",
+    "story": "ユイとおじいさんのケンは池のそばにいます。ユイはつりざおを持っています。糸は水の中です。\n\nユイは水を見ます。糸のそばに魚はいません。ケンも水を見ます。\n「ユイさん、ここに魚がいますよ」\n\nケンは足もとの水をゆびでさします。ユイは小さな魚を見ます。糸を魚のそばに入れます。魚が糸のほうに来ます。ユイはじっと魚を見ます。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 8,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "ざ",
+        "times": 1
+      },
+      {
+        "word": "つり",
+        "times": 1
+      },
+      {
+        "word": "び",
+        "times": 1
+      },
+      {
+        "word": "じっと",
+        "times": 1
+      },
+      {
+        "word": "ゆ",
+        "times": 1
+      },
+      {
+        "word": "糸",
+        "times": 4
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "ケンは足もとの水をゆびでさします。",
+        "words": 14,
+        "wordsAboveLevel": [
+          "ゆ",
+          "び"
+        ]
+      },
+      {
+        "text": "ユイはつりざおを持っています。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "つり",
+          "ざ"
+        ]
+      },
+      {
+        "text": "ユイとおじいさんのケンは池のそばにいます。",
+        "words": 12
+      },
+      {
+        "text": "糸のそばに魚はいません。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "糸"
+        ]
+      }
+    ]
+  },
+  "title": "池の魚",
+  "story": "ユイは池のそばにいます。おじいさんのケンもいます。ユイはつりざおを持っています。つりざおの糸は水の中です。\n\nユイは水を見ます。糸のそばに魚はいません。ケンも水を見ます。\n「ユイさん、ここに魚がいますよ」\n\nケンは足の近くの水を指さします。ユイは小さい魚を見ます。糸を魚のそばに入れます。魚が糸のほうに来ます。ユイは魚を見ます。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 104,
+        "above": 0.087,
+        "atLevel": 1,
+        "sentenceWords": 8.36,
+        "longSentence": 12,
+        "clauses": 0.182,
+        "variety": 0.582
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 105,
+        "above": 0.086,
+        "atLevel": 1,
+        "sentenceWords": 7.75,
+        "longSentence": 10,
+        "clauses": 0,
+        "variety": 0.535
+      }
+    }
+  }
+}

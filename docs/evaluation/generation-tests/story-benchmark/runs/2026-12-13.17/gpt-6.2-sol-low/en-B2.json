@@ -1,0 +1,102 @@
+{
+  "id": "en-B2",
+  "language": "en",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:46:34.846Z",
+  "seconds": 31,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "destination",
+        "meaning": "the place a ticket lets you travel to"
+      },
+      {
+        "word": "departure board",
+        "meaning": "the screen showing which trains are leaving"
+      },
+      {
+        "word": "miss the train",
+        "meaning": "arrive too late to catch the train"
+      },
+      {
+        "word": "double-check",
+        "meaning": "check again to make sure"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for an earlier assumption",
+        "explanation": "Use had plus a past participle to show what someone believed before discovering the problem."
+      }
+    ],
+    "guidance": "Let the friends' reactions show how differently they see the delay. Make the departure board clear by having one friend look up at it to check when the next train leaves.",
+    "story": {
+      "names": [
+        "Maya",
+        "Ben",
+        "Ashford",
+        "Ashfield"
+      ],
+      "characters": [
+        "Maya: eager to get going",
+        "Ben: booked his own ticket and embarrassed by the mix-up"
+      ],
+      "goal": "Maya's plan to travel to Ashford with Ben",
+      "problem": "Maya's ticket to Ashford and Ben's ticket to Ashfield, with the Ashford train about to leave",
+      "events": [
+        "Maya checking the departure board for their platform",
+        "Ben checking his own ticket after hearing Maya say Ashford",
+        "Side-by-side comparison revealing the two destinations",
+        "Ben recalling his quick tap on the similarly named booking result",
+        "Ben offering to catch up later rather than make Maya wait",
+        "Maya spotting a later Ashford train and choosing to wait with Ben"
+      ],
+      "openThread": "Whether Ben can exchange his Ashfield ticket"
+    }
+  },
+  "draft": {
+    "title": "The Next Train to Ashford",
+    "story": "Maya looked up at the departure board. The next line to change was theirs: Ashford, 10:42, platform six.\n\n“Six,” she said, pulling up the handle of her suitcase. “Come on. We’ve got four minutes.”\n\n“Did you say Ashford?”\n\nBen stopped beside the painted line that led to the platforms. He took out his phone and opened his ticket. Maya held hers next to it. The two destinations looked almost identical until she read them aloud.\n\n“Ashford. Ashfield.”\n\nBen rubbed the back of his neck. “I’d assumed the first result was the right one. I saw ‘Ash’ and tapped it. I didn’t even double-check.”\n\nMaya tightened her grip on the suitcase handle. She had counted on getting to Ashford early enough to have lunch by the river. She’d even picked a café with tables outside.\n\n“You go,” Ben said. He moved his bag out of her way. “I’ll sort this out and catch up. No point in both of us missing the train.”\n\nMaya took a step towards the platforms. Then she looked up at the board again. There was another train to Ashford at 11:15. By the time Ben got there on his own, she’d probably have spent half of lunch checking her phone anyway.\n\n“We’ll take the next one,” she said, lowering the handle of her suitcase.\n\n“You don’t have to do that.”\n\n“I know. But I’m not ordering chips by the river just to have you text me asking for a photo of them.”\n\nBen smiled, though he still held his phone with both hands. Across the hall, the ticket office had just one person waiting. Maya nodded towards it as the train to Ashford was called for the last time.\n\n“Come on,” she said. “Let’s see if they’ll let you change it.”"
+  },
+  "findings": {
+    "reads": "easier"
+  },
+  "title": "The Next Train to Ashford",
+  "story": "Maya looked up at the departure board just as their train’s platform number appeared: Ashford, 10:42, platform six.\n\n“Six,” she said, pulling up the handle of her suitcase. “Come on. We’ve got four minutes.”\n\n“Did you say Ashford?”\n\nBen stopped beside the painted line that led to the platforms and pulled out his phone to open his ticket. When Maya held hers beside it, the two destinations looked almost identical. It wasn’t until she read them aloud that she heard the difference.\n\n“Ashford. Ashfield.”\n\nBen rubbed the back of his neck. “I’d assumed the first result was the right one. I saw ‘Ash’ and tapped it. I didn’t even double-check.”\n\nMaya tightened her grip on the suitcase handle. She’d been counting on getting to Ashford early enough for lunch by the river, and she’d already picked a café with tables outside.\n\n“You go,” Ben said, shifting his bag out of her way. “I’ll sort this out and catch up. No point in both of us missing the train.”\n\nMaya took a step towards the platforms, then looked up at the departure board to see when the next train to Ashford left. It was at 11:15. If she went ahead, she’d probably spend half of lunch checking her phone to see how Ben was getting on.\n\n“We’ll take the next one,” she said, lowering the handle of her suitcase.\n\n“You don’t have to do that.”\n\n“I know. But I’m not ordering chips by the river just so you can text me asking for a photo of them.”\n\nBen smiled, though he was still holding his phone with both hands. There was only one person in line at the ticket office across the hall, and Maya nodded towards it as the final call for the 10:42 to Ashford came over the speakers.\n\n“Come on,” she said. “Let’s see if they’ll let you change it.”",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 299,
+        "above": 0.003,
+        "atLevel": 0.023,
+        "sentenceWords": 9.94,
+        "longSentence": 15,
+        "clauses": 0.111,
+        "variety": 0.86
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 315,
+        "above": 0.003,
+        "atLevel": 0.025,
+        "sentenceWords": 15.67,
+        "longSentence": 23,
+        "clauses": 0.417,
+        "variety": 0.856
+      }
+    }
+  }
+}

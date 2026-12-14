@@ -1,0 +1,130 @@
+{
+  "id": "ja-N5-dog",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:38:25.291Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "公園",
+        "meaning": "park",
+        "reading": "こうえん"
+      },
+      {
+        "word": "犬",
+        "meaning": "dog",
+        "reading": "いぬ"
+      },
+      {
+        "word": "見る",
+        "meaning": "look at",
+        "reading": "みる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "を",
+        "explanation": "Use を after the person or thing someone looks at."
+      }
+    ],
+    "guidance": "Keep the meeting in the park and use 見る when Hana looks at the dog and when the dog looks at Hana.",
+    "story": {
+      "names": [
+        "はな",
+        "ゆき",
+        "ポチ"
+      ],
+      "characters": [
+        "Hana, a girl at the park",
+        "Yuki, Hana’s neighbor and Pochi’s owner"
+      ],
+      "goal": "To meet the dog beside Yuki",
+      "problem": "Hana doesn’t know the dog’s name",
+      "events": [
+        "Hana sees Yuki and the dog in the park",
+        "Hana asks the dog’s name; Yuki tells her",
+        "Hana calls Pochi by name; Pochi looks at Hana"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "公園のポチ",
+    "story": "はなは公園でとなりの家のゆきさんを見ます。ゆきさんのそばに犬がいます。\n「ゆきさん、この犬の名前は何ですか」\n「ポチです」\nはなは犬を見ます。\n「ポチ！」\nポチははなを見ます。それから、はなのそばに来ます。\n「ゆきさん、ポチにさわってもいいですか」"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 8,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "さわっ",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "はなは公園でとなりの家のゆきさんを見ます。",
+        "words": 14
+      },
+      {
+        "text": "「ゆきさん、ポチにさわってもいいですか」",
+        "words": 10,
+        "wordsAboveLevel": [
+          "さわっ"
+        ]
+      },
+      {
+        "text": "「ゆきさん、この犬の名前は何ですか」",
+        "words": 10
+      },
+      {
+        "text": "ゆきさんのそばに犬がいます。",
+        "words": 9
+      }
+    ]
+  },
+  "title": "公園のポチ",
+  "story": "はなは公園にいます。ゆきさんを見ます。ゆきさんの家はとなりです。ゆきさんのそばに犬がいます。\n「この犬の名前は何ですか」\n「ポチです」\nはなは犬を見ます。\n「ポチ！」\nポチははなを見ます。はなのそばに来ます。\n「ゆきさん、ポチにさわってもいいですか」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 68,
+        "above": 0.015,
+        "atLevel": 1,
+        "sentenceWords": 8.4,
+        "longSentence": 14,
+        "clauses": 0.2,
+        "variety": 0.473
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 70,
+        "above": 0.014,
+        "atLevel": 1,
+        "sentenceWords": 6.57,
+        "longSentence": 9,
+        "clauses": 0.143,
+        "variety": 0.47
+      }
+    }
+  }
+}

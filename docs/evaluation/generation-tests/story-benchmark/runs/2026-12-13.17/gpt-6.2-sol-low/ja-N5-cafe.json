@@ -1,0 +1,151 @@
+{
+  "id": "ja-N5-cafe",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:39:14.559Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "お茶",
+        "meaning": "tea",
+        "reading": "おちゃ"
+      },
+      {
+        "word": "冷たい",
+        "meaning": "cold",
+        "reading": "つめたい"
+      },
+      {
+        "word": "新しい",
+        "meaning": "new",
+        "reading": "あたらしい"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Noun + をください",
+        "explanation": "Use をください after the name of a drink to order it politely."
+      }
+    ],
+    "guidance": "Have ケン point to the menu, then reuse 新しい, 冷たい, and お茶 when he orders.",
+    "story": {
+      "names": [
+        "ケン",
+        "ユイ"
+      ],
+      "characters": [
+        "ケン: café customer",
+        "ユイ: café server"
+      ],
+      "goal": "A drink new to ケン",
+      "problem": "An unfamiliar tea on the menu",
+      "events": [
+        "ケン’s question about the new tea, with a point at the menu",
+        "ユイ’s confirmation that the new tea is cold",
+        "ケン’s order for the new cold tea"
+      ],
+      "openThread": "ケン’s first taste of the tea"
+    }
+  },
+  "draft": {
+    "title": "新しいお茶",
+    "story": "ケンはカフェでメニューを見ます。お茶の写真があります。店のユイさんが来ます。\n\nケンは写真を指でさします。\n「これは新しいお茶ですか？」\n「はい。冷たいお茶です」\n「じゃあ、その新しい冷たいお茶をください」\n\nユイさんがお茶を持ってきます。ケンはコップを手に取ります。どんな味でしょうか。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 8,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "メニュー",
+        "times": 1
+      },
+      {
+        "word": "カフェ",
+        "times": 1
+      },
+      {
+        "word": "指",
+        "times": 1
+      },
+      {
+        "word": "味",
+        "times": 1
+      },
+      {
+        "word": "どんな",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "ケンはカフェでメニューを見ます。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "カフェ",
+          "メニュー"
+        ]
+      },
+      {
+        "text": "どんな味でしょうか。",
+        "words": 5,
+        "wordsAboveLevel": [
+          "どんな",
+          "味"
+        ]
+      },
+      {
+        "text": "ケンは写真を指でさします。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "指"
+        ]
+      },
+      {
+        "text": "ユイさんがお茶を持ってきます。",
+        "words": 9
+      }
+    ]
+  },
+  "title": "新しいお茶",
+  "story": "ケンは店でメニューを見ます。メニューにお茶の写真があります。店のユイさんが来ます。\n\nケンは写真をさします。\n「これは新しいお茶ですか？」\n「はい。冷たいお茶です」\n「その新しい冷たいお茶をください」\n\nユイさんがお茶を持ってきます。ケンはコップを手に取ります。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 71,
+        "above": 0.07,
+        "atLevel": 1,
+        "sentenceWords": 7.83,
+        "longSentence": 9,
+        "clauses": 0,
+        "variety": 0.613
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 65,
+        "above": 0.031,
+        "atLevel": 1,
+        "sentenceWords": 7.83,
+        "longSentence": 9,
+        "clauses": 0,
+        "variety": 0.568
+      }
+    }
+  }
+}

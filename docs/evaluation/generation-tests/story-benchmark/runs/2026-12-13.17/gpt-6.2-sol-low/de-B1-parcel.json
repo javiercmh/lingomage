@@ -1,0 +1,81 @@
+{
+  "id": "de-B1-parcel",
+  "language": "de",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:43:27.916Z",
+  "seconds": 19,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Paket abholen",
+        "meaning": "to pick up the parcel"
+      },
+      {
+        "word": "jemandem gehören",
+        "meaning": "to belong to someone"
+      },
+      {
+        "word": "der Absender",
+        "meaning": "the sender"
+      },
+      {
+        "word": "der Empfänger",
+        "meaning": "the recipient"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Verb-final order in weil clauses",
+        "explanation": "Use weil to give a reason and put the finite verb at the end of the clause."
+      },
+      {
+        "focus": "Dative with gehören",
+        "explanation": "Use the dative for the person something belongs to."
+      }
+    ],
+    "guidance": "Keep the two parcels easy to tell apart by where they sit. If Absender and Empfänger appear, have the shopkeeper point to each name and explain who sent the parcel and who should get it.",
+    "story": {
+      "names": [
+        "Lea",
+        "Samir"
+      ],
+      "characters": [
+        "Lea: customer collecting a parcel",
+        "Samir: shopkeeper who also receives parcels at his shop"
+      ],
+      "goal": "Lea picking up the parcel sent to her",
+      "problem": "Lea's name on two parcels, but only one addressed to her",
+      "events": [
+        "Lea asking for a parcel under her name",
+        "Samir turning over the parcel on the counter and noticing Lea's name on its label",
+        "Lea hesitating at the unfamiliar box; Samir reading the full label before handing it over",
+        "Lea's name in the sender field on a return parcel addressed to Samir's shop",
+        "Samir checking the pickup shelf and finding a second parcel with Lea named as recipient",
+        "Lea taking her parcel; Samir keeping the return on the counter"
+      ],
+      "openThread": ""
+    }
+  },
+  "title": "Zwei Pakete für Lea?",
+  "story": "Lea ging in Samirs Laden, um ein Paket abzuholen. Sie zeigte ihm die Nachricht auf ihrem Handy. „Es müsste auf meinen Namen da sein. Lea Weber.“\n\nAuf der Theke lag ein kleiner brauner Karton. Samir drehte ihn um und sah Leas Namen auf dem Etikett. „Das hier gehört Ihnen“, sagte er und schob ihr das Paket hin.\n\nLea nahm es noch nicht. „Komisch. Meine Schwester hat mir ein Buch geschickt. Dafür ist der Karton doch viel zu klein.“\n\nSamir zog das Paket wieder zu sich und las das ganze Etikett. Dann zeigte er mit dem Finger auf Leas Namen. „Hier steht ‚Absender‘. Das sind Sie, weil Sie das Paket abgeschickt haben.“ Er zeigte auf die Adresse darunter. „Und hier steht ‚Empfänger‘. Da steht der Name von meinem Laden. Das Paket soll also zu mir.“\n\n„Ach, das ist die Lampe!“, sagte Lea. „Die habe ich Ihnen zurückgeschickt, weil sie nicht funktioniert.“\n\nSamir ließ den braunen Karton auf der Theke stehen und sah im Regal hinter sich nach. Dort lag ein flaches weißes Paket. Er nahm es heraus und las auch hier beide Namen. „Diesmal steht Ihr Name beim Empfänger. Und die Absenderin heißt Nora Weber.“\n\n„Das ist meine Schwester“, sagte Lea und nahm das weiße Paket. Es war schwerer, als sie erwartet hatte. Nora hatte ihr nicht verraten, welches Buch sie ausgesucht hatte. Jetzt war Lea so neugierig, dass sie das Paket am liebsten gleich im Laden geöffnet hätte.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 242,
+        "above": 0.054,
+        "atLevel": 0.066,
+        "sentenceWords": 9.5,
+        "longSentence": 16,
+        "clauses": 0.143,
+        "variety": 0.816
+      }
+    }
+  }
+}

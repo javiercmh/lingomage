@@ -1,0 +1,139 @@
+{
+  "id": "ja-N5-parcel",
+  "copy": 3,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:41:31.394Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "箱",
+        "meaning": "parcel box",
+        "reading": "はこ"
+      },
+      {
+        "word": "名前",
+        "meaning": "name",
+        "reading": "なまえ"
+      },
+      {
+        "word": "見る",
+        "meaning": "look at",
+        "reading": "みる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Noun + の",
+        "explanation": "Put の after a person’s name to show that something belongs to them."
+      }
+    ],
+    "guidance": "Have both people look at the names and use 箱 again when they identify their own parcels.",
+    "story": {
+      "names": [
+        "ミカ",
+        "ケン"
+      ],
+      "characters": [
+        "ミカ: customer",
+        "ケン: shopkeeper"
+      ],
+      "goal": "ミカ’s pickup of her parcel",
+      "problem": "Two identical boxes on the counter, with names underneath",
+      "events": [
+        "ミカ’s request for her box; ケン’s offer of the nearer box without checking",
+        "ミカ’s check underneath before leaving; ケン’s name on the box in her hands",
+        "ミカ’s return of ケン’s box; ケン’s check of the other name and handoff of ミカ’s box"
+      ],
+      "openThread": "Contents of ミカ’s parcel"
+    }
+  },
+  "draft": {
+    "title": "どちらの箱？",
+    "story": "店の台に、同じ白い箱が二つあります。\n「ミカです。私の箱をください」\n店のケンは手前の箱をわたします。\n「はい、どうぞ」\nミカは箱の下を見ます。\n「あ、ケンと書いてあります。ケンさんの箱ですね」\nミカは箱を台に置きます。ケンはもう一つの箱の下を見ます。\n「あ、こっちがミカさんの箱です」\nケンはその箱をわたします。ミカは箱を手に取ります。中には何が入っていますか。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 9,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "手前",
+        "times": 1
+      },
+      {
+        "word": "台",
+        "times": 2
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "店の台に、同じ白い箱が二つあります。",
+        "words": 11,
+        "wordsAboveLevel": [
+          "台"
+        ]
+      },
+      {
+        "text": "店のケンは手前の箱をわたします。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "手前"
+        ]
+      },
+      {
+        "text": "ミカは箱を台に置きます。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "台"
+        ]
+      },
+      {
+        "text": "ケンはもう一つの箱の下を見ます。",
+        "words": 11
+      }
+    ]
+  },
+  "title": "だれの箱？",
+  "story": "店に同じ白い箱が二つあります。\n「ミカです。私の箱をください」\nケンは箱を一つわたします。\n「はい、どうぞ」\nミカは箱の下を見ます。\n「あ、名前はケンです。ケンさんの箱ですね」\nミカは箱をテーブルに置きます。ケンはもう一つの箱を見ます。下に名前があります。\n「あ、これはミカさんの箱です」\nケンは箱をわたします。ミカは箱を手に取ります。中には何が入っていますか。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 106,
+        "above": 0.028,
+        "atLevel": 1,
+        "sentenceWords": 9,
+        "longSentence": 11,
+        "clauses": 0,
+        "variety": 0.539
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 103,
+        "above": 0,
+        "atLevel": 1,
+        "sentenceWords": 7.63,
+        "longSentence": 9,
+        "clauses": 0,
+        "variety": 0.501
+      }
+    }
+  }
+}

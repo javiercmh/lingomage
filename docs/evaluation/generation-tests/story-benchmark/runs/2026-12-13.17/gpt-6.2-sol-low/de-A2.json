@@ -1,0 +1,80 @@
+{
+  "id": "de-A2",
+  "language": "de",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:43:05.767Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Bahnhof",
+        "meaning": "train station"
+      },
+      {
+        "word": "die Fahrkarte",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "das Gleis",
+        "meaning": "track"
+      },
+      {
+        "word": "das Ziel",
+        "meaning": "destination"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "nach + city name",
+        "explanation": "Use nach before a city name to say where someone is going."
+      }
+    ],
+    "guidance": "Have the friends check their own tickets side by side, and reuse Fahrkarte and Gleis.",
+    "story": {
+      "names": [
+        "Mia",
+        "Ben",
+        "Bonn",
+        "Köln"
+      ],
+      "characters": [
+        "Mia: friend organizing the trip to Bonn",
+        "Ben: friend who bought his own ticket"
+      ],
+      "goal": "Mia’s plan to take the train to Bonn with Ben",
+      "problem": "Mia’s ticket to Bonn and Ben’s ticket to Köln",
+      "events": [
+        "Meeting at the station, each with a separate ticket",
+        "Ben asking for the track and taking out his ticket",
+        "Mia holding her own ticket beside Ben’s and spotting the different city names",
+        "Ben remembering his ticket purchase for an earlier plan to visit Köln; both heading to the ticket machine for a Bonn ticket"
+      ],
+      "openThread": "Time to buy Ben’s new ticket before departure"
+    }
+  },
+  "title": "Zwei Fahrkarten, zwei Städte",
+  "story": "Mia wartete am Bahnhof auf Ben. Heute wollten sie zusammen nach Bonn fahren. Als Ben kam, fragte er: „Von welchem Gleis fährt unser Zug?“\n\n„Von Gleis drei“, sagte Mia und holte ihre Fahrkarte aus der Tasche. Ben holte seine Fahrkarte auch heraus. Mia hielt ihre direkt neben seine. Auf ihrer stand „Bonn“, auf seiner stand „Köln“.\n\n„Ben, deine Fahrkarte ist für die Fahrt nach Köln!“\n\nBen sah noch einmal auf seine Fahrkarte. „Ach ja, ich wollte erst nach Köln. Dafür habe ich die Fahrkarte schon letzte Woche gekauft.“\n\n„Dann brauchst du noch eine Fahrkarte nach Bonn“, sagte Mia. Sie sah auf die Uhr. „Wir haben noch fünf Minuten.“\n\nDie beiden gingen schnell zum Automaten. Dort kann man Fahrkarten kaufen. Aber vor dem Automaten warteten schon zwei Leute. Ben sah zur Treppe, die zu Gleis drei führte. „Meinst du, wir schaffen das noch?“",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 146,
+        "above": 0.021,
+        "atLevel": 0.027,
+        "sentenceWords": 6.5,
+        "longSentence": 9,
+        "clauses": 0.1,
+        "variety": 0.719
+      }
+    }
+  }
+}

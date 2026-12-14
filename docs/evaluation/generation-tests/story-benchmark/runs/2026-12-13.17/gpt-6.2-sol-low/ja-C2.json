@@ -1,0 +1,98 @@
+{
+  "id": "ja-C2",
+  "language": "ja",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:33:28.775Z",
+  "seconds": 50,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "見せ合う",
+        "meaning": "show each other",
+        "reading": "みせあう"
+      },
+      {
+        "word": "てっきり",
+        "meaning": "I was sure"
+      },
+      {
+        "word": "どうぞ",
+        "meaning": "go ahead"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～ものだと思っていた",
+        "explanation": "Use this to look back on an assumption the speaker had taken for granted."
+      }
+    ],
+    "guidance": "Use a tender first-person voice looking back years later, certain about small gestures but less sure who spoke first. Let 綾 speak with easy familiarity and the narrator answer in kind until a sudden polite farewell makes the departure harder to interrupt. Leave unstated that the narrator wants 綾 to ask them to stay: the narrator lets the call to board go unanswered, holds the ticket halfway out, and looks at 綾 rather than toward the gate.",
+    "story": {
+      "names": [
+        "綾",
+        "金沢",
+        "富山"
+      ],
+      "characters": [
+        "Unnamed narrator, longstanding friend of 綾",
+        "綾, travelling companion"
+      ],
+      "goal": "Board together as expected",
+      "problem": "Tickets to different destinations",
+      "events": [
+        "Shared wait by the station gate",
+        "Tickets held side by side",
+        "Discovery of 金沢 on one ticket and 富山 on the other",
+        "Boarding call for the narrator’s train",
+        "Narrator’s ticket held halfway out",
+        "Polite farewell and 綾’s step aside",
+        "Narrator through the gate alone"
+      ],
+      "openThread": "Whether either friend ever brings up the farewell"
+    }
+  },
+  "draft": {
+    "title": "改札の手前",
+    "story": "あの日、先に切符を出したのがどちらだったかは、もう思い出せない。けれど、改札脇の柱にもたれていた綾が、切符を受け取るときだけ背中を柱から離したことは覚えている。人のものを片手で受け取らないのは、学生のころからの癖だった。\n\n「中でコーヒー買えるかな」\n「さっき買えばよかったのに」\n「あんたが、まだ早いって言ったんでしょ」\n\nまだ早いと言ったのは、たしかに私だった。改札の外にはベンチもなく、二人とも立ったままなのに、電光掲示板の時刻が変わるたび、私はあと何分ここにいられるかを数え直していた。\n\n席が隣かどうか、切符を見せ合ったのは、それからだった。綾が二枚を重ね、座席番号が並ぶように上の一枚をずらした。私もそこをのぞき込んだのだけれど、先に目に入ったのは、座席番号よりずっと大きな字だった。上に金沢、下に富山とあった。\n\n「あれ、金沢まで行くの」\n「うん。富山で降りるの？」\n「だって、泊まるとこ、富山で取ったよ」\n\n綾は「いつ」と言いかけて、切符をもう一度見た。行き先も違えば、列車の時刻も違った。宿は駅の近くがいいね、と話したとき、私たちはとうとう何駅かを言わなかったらしい。てっきり、同じ町の話をしているものだと思っていた。\n\n私の乗る列車の乗車案内が流れた。綾が二枚のうち下の一枚を抜いて返してくれたので、私は受け取った切符を、今度は自分から綾のほうへ半分ほど差し出しかけた。綾はもう間違えないようにとでもいうように、自分の切符を上着のポケットにしまった。\n\n放送は乗り場の番号を繰り返した。私はそちらを見なかった。綾の肩にかかった鞄のひもがねじれていて、いつもなら断りもせず直すところを、そのときは、綾が自分で気づくまで待っていた。\n\n「じゃあ、どうぞお気をつけて」\n\n綾はそう言って、改札へ向かう人にするように、横へ一歩よけた。思わず「そっちも」と返した声が、私にだけ聞こえるくらい小さかったので、もう一度言おうと思えば言えた。切符を入れると、向こう側から同じ切符が出てきた。取り忘れないように手を伸ばし、そのまま一人で通った。\n\nあの切符をどこへやったかは覚えていない。綾とは今でも、ときどき駅で待ち合わせる。このあいだは改札の内と外で互いを待っていて、電話口で同時に「どこにいるの」と言った。私は笑いながら、あの日もさ、と言いかけた。綾はまだ笑っていた。"
+  },
+  "title": "改札の手前",
+  "story": "あの日、どちらが先に切符を出したのか、今となっては思い出せない。ただ、改札脇の柱にもたれていた綾が、私の切符を受け取るときだけ、柱から背を起こしたのは覚えている。人のものを片手で受け取らないのは、学生のころからの癖だった。\n\n「中でコーヒー買えるかな」\n「さっき買っとけばよかったね」\n「あんたがまだ早いって言ったんでしょ」\n\nまだ早いと言ったのは、たしかに私だ。改札の外には腰を下ろすところもなく、二人して立ちっぱなしだったのに、電光掲示板の時刻が変わるたび、私はあと何分ここにいられるかを数え直した。\n\n隣の席が取れたかどうか、切符を見せ合ったのはそれからだった。綾は二枚を重ね、座席番号が並ぶように上の一枚をずらした。私も手元をのぞき込んだが、番号を拾うより先に、大きな活字が目に飛び込んできた。上が金沢、下が富山だった。\n\n「あれ、金沢まで行くの？」\n「うん。あんた、富山で降りるの？」\n「だって、宿、富山で取ったよ」\n\n綾は「いつ」と言いかけて、手元に目を落とした。行き先ばかりか、列車の時刻まで違っていた。宿は駅の近くがいいね、と話したとき、私たちはとうとう駅の名前を口にしなかったらしい。てっきり、同じ町の話をしているものだと思っていた。\n\n私が乗るはずの列車の乗車案内が流れた。綾は重ねた切符の下から一枚抜いて、私に返した。受け取った切符を、今度は私のほうから綾に差し出しかけた。綾は上の一枚を上着のポケットにしまい、私の手は二人のあいだで止まった。\n\n放送が乗り場の番号を繰り返した。私は改札ではなく、綾を見ていた。肩にかかった鞄のひもがひとねじりしていて、いつもなら断りもなく直すところを、そのときは綾が自分で気づくまで待っていた。\n\n「じゃあ、どうぞお気をつけて」\n\n綾は改札へ向かう人に道を譲るように、横へ一歩よけた。「そっちも」と返した声は、私の耳にしか届かなかったかもしれない。改札機に切符を入れると、向こうの口から同じ切符が頭を出した。それをつまみ取って、一人で通った。\n\nあの切符をどこへやったかは覚えていない。綾とは今でも、ときどき駅で待ち合わせる。このあいだは改札の内と外で互いを待っていて、電話口で「どこにいるの」が重なった。私は笑いながら「あの日もさ」と言いかけた。綾はまだ笑っていた。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 560,
+        "above": 0.002,
+        "atLevel": 0.002,
+        "sentenceWords": 17.96,
+        "longSentence": 36,
+        "clauses": 0.76,
+        "variety": 0.742
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 561,
+        "above": 0.002,
+        "atLevel": 0.002,
+        "sentenceWords": 17.67,
+        "longSentence": 32,
+        "clauses": 0.5,
+        "variety": 0.737
+      }
+    }
+  }
+}

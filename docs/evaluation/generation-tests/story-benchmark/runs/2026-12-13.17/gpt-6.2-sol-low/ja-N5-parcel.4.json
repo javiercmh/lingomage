@@ -1,0 +1,151 @@
+{
+  "id": "ja-N5-parcel",
+  "copy": 4,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:41:53.520Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "箱",
+        "meaning": "parcel box",
+        "reading": "はこ"
+      },
+      {
+        "word": "名前",
+        "meaning": "name on a box",
+        "reading": "なまえ"
+      },
+      {
+        "word": "見る",
+        "meaning": "look at",
+        "reading": "みる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "の",
+        "explanation": "Put の between a person's name and an object to show who owns it."
+      }
+    ],
+    "guidance": "Show each person looking at the names on the boxes, and reuse 箱, 名前, and 見る as they check who owns each box.",
+    "story": {
+      "names": [
+        "ゆい",
+        "はな"
+      ],
+      "characters": [
+        "ゆい: customer picking up her parcel",
+        "はな: shopkeeper with a parcel of her own"
+      ],
+      "goal": "Yui's pickup of her own parcel",
+      "problem": "Two identical boxes side by side, with names facing the shopkeeper",
+      "events": [
+        "Hana's offer of Yui's box; Yui's pickup of the nearer box, Hana's",
+        "Hana's turn of the box in Yui's hands; both looking at Hana's name",
+        "Yui's return of Hana's box to the counter; Hana's turn of the other box for Yui to check her name and take it"
+      ],
+      "openThread": "Contents of Yui's unopened box"
+    }
+  },
+  "draft": {
+    "title": "どちらの箱？",
+    "story": "店の台に、同じ白い箱が二つあります。名前は、店の人のはなさんの方にあります。\n「ゆいさんの箱はこれです」\nゆいさんは手前の箱を取ります。はなさんはその箱を回して、名前を見ます。ゆいさんも見ます。\n「あ、はなさんの箱ですね」\nゆいさんは箱を台に置きます。はなさんはもう一つの箱を回します。ゆいさんは名前を見ます。\n「はい、私の箱です。中は何かな」\nゆいさんは白い箱を両手で持ちます。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 10,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "両手",
+        "times": 1
+      },
+      {
+        "word": "手前",
+        "times": 1
+      },
+      {
+        "word": "回し",
+        "times": 2
+      },
+      {
+        "word": "台",
+        "times": 2
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "はなさんはその箱を回して、名前を見ます。",
+        "words": 12,
+        "wordsAboveLevel": [
+          "回し"
+        ]
+      },
+      {
+        "text": "店の台に、同じ白い箱が二つあります。",
+        "words": 11,
+        "wordsAboveLevel": [
+          "台"
+        ]
+      },
+      {
+        "text": "はなさんはもう一つの箱を回します。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "回し"
+        ]
+      },
+      {
+        "text": "ゆいさんは白い箱を両手で持ちます。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "両手"
+        ]
+      }
+    ]
+  },
+  "title": "だれの箱？",
+  "story": "店の台に白い箱が二つあります。二つとも同じです。名前は店の人、はなさんの方にあります。\n「ゆいさんの箱はこれです」\nゆいさんは近い方の箱を取ります。はなさんはその箱を回します。二人は名前を見ます。\n「あ、はなさんの箱ですね」\nゆいさんは箱を台に置きます。はなさんはもう一つの箱を回します。ゆいさんは名前を見ます。\n「はい、私の箱です。中は何でしょう」\nゆいさんは自分の箱を持ちます。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 113,
+        "above": 0.053,
+        "atLevel": 1,
+        "sentenceWords": 9.56,
+        "longSentence": 13,
+        "clauses": 0,
+        "variety": 0.491
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 115,
+        "above": 0.035,
+        "atLevel": 1,
+        "sentenceWords": 8.7,
+        "longSentence": 12,
+        "clauses": 0.1,
+        "variety": 0.499
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "en-B1",
+  "language": "en",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:46:10.728Z",
+  "seconds": 65,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "destination",
+        "meaning": "the place a ticket takes you to"
+      },
+      {
+        "word": "book",
+        "meaning": "buy a ticket in advance"
+      },
+      {
+        "word": "ticket counter",
+        "meaning": "the place at the station where staff sell tickets"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Reason clauses with because",
+        "explanation": "Use because to explain why someone did something or felt a certain way."
+      },
+      {
+        "focus": "Past simple for actions in sequence",
+        "explanation": "Use the past simple for completed actions that move the scene forward."
+      }
+    ],
+    "guidance": "Make destination clear by having each friend point to the town printed on their own ticket. Keep the booking mix-up brief and the order of discoveries clear.",
+    "story": {
+      "names": [
+        "Maya",
+        "Leo",
+        "Ashford",
+        "Ashwell"
+      ],
+      "characters": [
+        "Maya: friend visiting her sister in Ashford",
+        "Leo: friend joining Maya for the visit"
+      ],
+      "goal": "Maya and Leo on the same train to Ashford",
+      "problem": "Maya’s ticket to Ashford; Leo’s ticket to Ashwell",
+      "events": [
+        "Maya and Leo at the station departures board, checking which platform to use",
+        "Maya spotting Ashford; Leo consulting his own phone ticket and pointing to Ashwell on the board",
+        "Side-by-side check of the town names on their own tickets",
+        "Leo remembering his quick selection of a similar town name while booking separately",
+        "Maya pointing out the ticket counter; both joining the line to ask about changing Leo’s ticket"
+      ],
+      "openThread": "Whether Leo can change his ticket before the Ashford train leaves"
+    }
+  },
+  "title": "Two Tickets, Two Towns",
+  "story": "Maya and Leo stood under the departures board at the railway station. Maya’s sister was waiting for them in Ashford, and Maya had promised to text her as soon as they got on the train.\n\n“There it is,” Maya said. “Ashford, platform four.”\n\nLeo checked the ticket on his phone. Then he pointed to a different line on the board. “Wait. Isn’t that ours? The one to Ashwell?”\n\nMaya opened her ticket and held her phone next to his. She pointed to Ashford on her screen, and Leo put his finger under Ashwell on his. The two names looked even more alike side by side, but the tickets were for different destinations.\n\n“Oh, no,” Leo said. “I remember seeing both names when I booked my ticket. I was in a hurry, so I just picked the first one that looked right.”\n\nHe looked up at the board again. “Your train leaves in twelve minutes.”\n\n“Our train, I hope,” Maya said. She pointed to the ticket counter across the hall. “Let’s ask if they can change yours.”\n\nThey joined the line behind a woman with a red suitcase. Leo kept his ticket open on his phone. “You can go without me if we run out of time,” he said.\n\nMaya shook her head. “My sister’s making lunch for three. Let’s see what they say first.”\n\nThe woman with the red suitcase stepped up to the counter. Maya checked the board once more. The train to Ashford was still on time.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 253,
+        "above": 0.012,
+        "atLevel": 0.028,
+        "sentenceWords": 10.67,
+        "longSentence": 17,
+        "clauses": 0,
+        "variety": 0.803
+      }
+    }
+  }
+}

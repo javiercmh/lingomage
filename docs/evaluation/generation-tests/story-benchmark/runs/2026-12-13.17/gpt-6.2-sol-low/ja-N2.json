@@ -1,0 +1,165 @@
+{
+  "id": "ja-N2",
+  "language": "ja",
+  "level": "N2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:32:44.474Z",
+  "seconds": 44,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "乗車券",
+        "meaning": "train ticket",
+        "reading": "じょうしゃけん"
+      },
+      {
+        "word": "改札口",
+        "meaning": "ticket gate",
+        "reading": "かいさつぐち"
+      },
+      {
+        "word": "見比べる",
+        "meaning": "compare side by side",
+        "reading": "みくらべる"
+      },
+      {
+        "word": "思い込む",
+        "meaning": "assume something is true",
+        "reading": "おもいこむ"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜はずだ",
+        "explanation": "Use this to show what a character expects based on what they know."
+      },
+      {
+        "focus": "〜と思っていた",
+        "explanation": "Use this to reveal an earlier belief that the discovery calls into question."
+      }
+    ],
+    "guidance": "Make the ticket gate clear by showing passengers scanning their tickets. Let the friends’ different assumptions emerge as they compare the printed destinations with their chat.",
+    "story": {
+      "names": [
+        "美咲",
+        "直人",
+        "東京駅",
+        "熱海",
+        "伊東"
+      ],
+      "characters": [
+        "美咲: friend who booked for the final stop",
+        "直人: friend who booked for the lunch stop"
+      ],
+      "goal": "美咲: start the day trip with 直人",
+      "problem": "Different destinations on their separately bought tickets",
+      "events": [
+        "Meeting outside the gates at 東京駅",
+        "直人’s question about getting off for lunch at 熱海",
+        "Side-by-side check: 美咲’s ticket to 伊東, 直人’s to 熱海",
+        "Trip chat showing both stops but no agreement on how far to book",
+        "Agreement to keep the lunch stop and ask station staff about both tickets"
+      ],
+      "openThread": "Whether either ticket needs changing"
+    }
+  },
+  "draft": {
+    "title": "改札の手前で",
+    "story": "東京駅の改札口で、美咲は柱にもたれて直人を待っていた。目の前では、切符を改札機に通した人たちが、反対側に出てきた切符を取って先へ進んでいく。そろそろ連絡しようかとスマホを取り出したところで、青いリュックを背負った直人が人の流れから抜け出してきた。\n\n「間に合った。ねえ、熱海で降りたら、先に昼ごはんでいいよね？」\n「うん。そのあと伊東まで行くけど……切符、どこまで買った？」\n「熱海まで。美咲もじゃないの？」\n\n二人は改札の列から離れ、柱のそばで乗車券を並べて見比べた。美咲の切符には「伊東」、直人の切符には「熱海」と印刷されている。途中で昼を食べるにしても、切符は最後に行く駅まで買うものだと、美咲は思い込んでいた。\n\n「伊東まで買うって、メッセージに書いたはずだけど」\n\n美咲は二人のやり取りをさかのぼった。自分が送ったのは「熱海でお昼、そのあと伊東ね」の一行。その下に、直人の「了解。切符は各自で買おう」があった。美咲はもう一度その二行を読み、黙って画面を直人のほうに向けた。\n\n「熱海から先は、昼を食べてから買えばいいと思ってた。店も調べてきたんだけど」\n\n直人がリュックの外ポケットから、小さな紙を出した。店の名前の横に「駅から徒歩五分」と書いてある。美咲はその紙をのぞき込んだ。\n\n「じゃあ、お昼は予定どおり熱海で。切符は二枚とも見てもらおう。私のは途中で改札を出ても使えるのか、聞かないと」\n「僕のも、今のうちに買い直したほうがいいかもしれないしね」\n\n改札口の端にいる駅員が、案内を終えてこちらを向いた。美咲は二枚の切符を手に、直人と並んで窓口の前に立った。"
+  },
+  "findings": {
+    "reads": "harder",
+    "wordsAboveLevel": [
+      {
+        "word": "きたん",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "見比べ",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "駅員",
+        "times": 1
+      },
+      {
+        "word": "一行",
+        "times": 1
+      },
+      {
+        "word": "抜け出し",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "そろそろ連絡しようかとスマホを取り出したところで、青いリュックを背負った直人が人の流れから抜け出してきた。",
+        "words": 26,
+        "wordsAboveLevel": [
+          "抜け出し"
+        ]
+      },
+      {
+        "text": "目の前では、切符を改札機に通した人たちが、反対側に出てきた切符を取って先へ進んでいく。",
+        "words": 31
+      },
+      {
+        "text": "二人は改札の列から離れ、柱のそばで乗車券を並べて見比べた。",
+        "words": 19,
+        "wordsAboveLevel": [
+          "見比べ"
+        ]
+      },
+      {
+        "text": "自分が送ったのは「熱海でお昼、そのあと伊東ね」の一行。",
+        "words": 15,
+        "wordsAboveLevel": [
+          "一行"
+        ]
+      }
+    ]
+  },
+  "title": "改札口の手前で",
+  "story": "東京駅の改札口で、美咲は柱にもたれて直人を待っていた。目の前で、人々が切符を機械に通していた。反対側に切符が出てくると、それを取って先へ進んでいく。そろそろ連絡しようかと、美咲はスマホを取り出した。そのとき、青いリュックを背負った直人が、人の流れから離れてこちらに来た。\n\n「間に合った。ねえ、熱海で降りたら、先に昼ごはんでいいよね？」\n「うん。そのあと伊東まで行くけど……切符、どこまで買った？」\n「熱海まで。美咲もじゃないの？」\n\n二人は乗車券を見比べるため、改札口の列を離れた。柱のそばで二枚の切符を並べ、行き先を見比べた。美咲の切符には「伊東」、直人の切符には「熱海」と印刷されている。途中で昼を食べるにしても、切符は最後に行く駅まで買うものだと、美咲は思い込んでいた。\n\n「伊東まで買うって、メッセージに書いたはずだけど」\n\n美咲は二人の前のメッセージを確認した。美咲が送ったメッセージには「熱海でお昼、そのあと伊東ね」とだけ書いてあった。その下に、直人の「了解。切符は自分で買おう」という返事があった。美咲は二つのメッセージをもう一度読み、黙って画面を直人のほうに向けた。\n\n「熱海から先の切符は、昼を食べてから買えばいいと思っていたんだ。店も調べてきたんだけど」\n\n直人がリュックの外ポケットから、小さな紙を出した。店の名前の横に「駅から歩いて五分」と書いてある。美咲はその紙をのぞき込んだ。\n\n「じゃあ、お昼は予定どおり熱海で。切符は二枚とも見てもらおう。私のは途中で改札口を出ても使えるのか、聞かないと」\n「僕のも、今のうちに買い直したほうがいいかもしれないしね」\n\n改札口の端にいる駅員が、案内を終えてこちらを向いた。美咲は二枚の切符を手に、直人と並んで窓口の前に立った。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 392,
+        "above": 0.013,
+        "atLevel": 0.064,
+        "sentenceWords": 18.73,
+        "longSentence": 26,
+        "clauses": 0.545,
+        "variety": 0.756
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 423,
+        "above": 0.009,
+        "atLevel": 0.05,
+        "sentenceWords": 16,
+        "longSentence": 20,
+        "clauses": 0.429,
+        "variety": 0.747
+      }
+    }
+  }
+}

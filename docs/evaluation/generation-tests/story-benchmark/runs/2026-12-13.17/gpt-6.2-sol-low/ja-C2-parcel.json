@@ -1,0 +1,101 @@
+{
+  "id": "ja-C2-parcel",
+  "language": "ja",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:33:30.770Z",
+  "seconds": 46,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "お預かりする",
+        "meaning": "to hold for a customer",
+        "reading": "おあずかりする"
+      },
+      {
+        "word": "お連れさま",
+        "meaning": "the person with you",
+        "reading": "おつれさま"
+      },
+      {
+        "word": "取り違える",
+        "meaning": "to mix up two parcels",
+        "reading": "とりちがえる"
+      },
+      {
+        "word": "念のため",
+        "meaning": "just to be sure",
+        "reading": "ねんのため"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Humble お〜する",
+        "explanation": "A speaker uses this form for their own action to show respect to the person it concerns."
+      },
+      {
+        "focus": "〜ものだと思っていた",
+        "explanation": "This form presents a prior assumption that the speaker has reason to reconsider."
+      }
+    ],
+    "guidance": "Let the customer narrate tenderly from many years later, certain of small gestures but less sure of their own words. Start with the shopkeeper’s polished service speech and the customer’s easy plain style; when the shopkeeper assumes the second parcel is for the customer’s companion, let the customer turn formally polite, closing off the personal question without rebuking anyone. Leave unstated that the companion has died: have the customer reach for the companion’s old collection slip, stop at the date on it, and smooth it before putting it back beside a small memorial card.",
+    "story": {
+      "names": [],
+      "characters": [
+        "Customer: first-person narrator, a longtime regular",
+        "Shopkeeper: remembers the customer’s usual companion"
+      ],
+      "goal": "Collect a parcel and leave without a personal conversation",
+      "problem": "Two nearly identical parcels; different assumptions about who owns the second",
+      "events": [
+        "Two wrapped parcels on the shop counter",
+        "Customer’s reach for the nearer parcel",
+        "Shopkeeper’s redirection to the other parcel",
+        "Mistaken attribution of the nearer parcel to the absent companion",
+        "Customer’s pause over the old slip and return of it beside the memorial card",
+        "Formal request to check the current collection number",
+        "Matching number on the nearer parcel; other parcel set back for its owner",
+        "Customer’s receipt of the single parcel"
+      ],
+      "openThread": "Whether the shopkeeper understands the companion’s absence"
+    }
+  },
+  "draft": {
+    "title": "手前の包み",
+    "story": "「お待たせいたしました。お預かりしていたお品でございます」\n\n店主が台の上に並べた二つの包みは、どちらも薄茶の紙に白いひもが掛かっていた。手前のは、紙の角が一つだけ丸く浮いている。ずいぶん昔のことなのに、そんなところまで覚えている。私が何と言って手を出したかは、あやしい。たぶん、いつものように「悪いね」ぐらいだったろう。\n\n「あ、お客様のお品はこちらでございます」\n\n店主は奥の包みに手を添えた。私の指はもう、手前の包みのひもに触れていた。\n\n「そちらはお連れさまの分かと。いつも別々にお出しになって、お帰りには二つともお持ちになるでしょう」\n\nその「でしょう」だけ、店先で会うときの声だった。二人で行くと、狭いからと私だけが先に店に入り、もう一人は戸口の外で待った。店主は私の肩越しに、ちょっと首を伸ばした。\n\n私は財布を開いた。透明な仕切りに入った古い引換票に親指を掛け、半分ほど引き出したところで、日付が目に入った。十一月六日。下の方が折れていたので、爪の腹でそっと伸ばした。仕切りの奥には、名前と二つの日付だけを刷った小さなカードが入っている。引換票をその脇へ戻し、今朝もらった方を小銭入れの裏から抜いた。こっちは紙がまだ硬く、台に置いても端が反り返った。\n\n「恐れ入りますが、念のため、こちらの番号をお確かめいただけますか」\n\n恐れ入ります、まで言ったかどうか。ただ、店主が戸口から目を戻し、それまで包みに添えていた手を引いて、引換票を両手で取ったのは覚えている。\n\n「二十七番ですね」\n\n手前の包みを返すと、底の札に二十七とあった。奥のは七十二だった。店主は二枚の札を見比べ、七十二番を背後の棚へ戻した。\n\n「失礼いたしました。こちらが二十七番のお品でございます」\n\nひもの下へ手を差し入れて持ち上げると、店主は浮いていた紙の角を指で押さえてくれた。指が離れると、角はまた少し起きた。私は包みを抱え直した。\n\n「では、これで失礼します」\n\n店主は私より先に戸口へ回って、戸を引いた。私が敷居をまたいでも、いつものようには閉めなかった。振り向くと、戸を引いた手はそのままで、空いた方の手で前掛けの端を直していた。"
+  },
+  "title": "手前の包み",
+  "story": "「お待たせいたしました。お預かりしておりましたお品でございます」\n\n店主が台に並べた二つの包みは、どちらも薄茶の紙でくるんで、白いひもを掛けてあった。手前のは、折り込んだ紙の角が一つだけ丸く浮いていた。ずいぶん昔のことだが、その角の丸みまで覚えている。手を伸ばしながら何と言ったかはあやしい。いつもの調子で「悪いね」とでも言ったのだろう。\n\n「あ、お客様のお品はこちらでございます」\n\n店主が奥の包みに手を添えたとき、私の指はもう手前のひもに掛かっていた。\n\n「そちらはお連れさまの分かと。いつも別々にお出しになって、お帰りには二つともお持ちになるでしょう」\n\nその「でしょう」だけ、店先で立ち話をするときの声だった。二人で行くと、狭いからと言って私だけが先に入り、もう一人は戸口の外で待つのが常だった。店主は私の肩越しに、ちょっと首を伸ばした。\n\n財布を開け、透明な仕切りから古い引換票を親指で半分ほどずらしたところで、日付が目に入った。十一月六日。下の方の折れを指の腹でそっとならした。仕切りの奥には、名前と二つの日付だけを刷った小さなカードがある。引換票はその脇へ差し戻し、今朝もらった方を小銭入れの裏から抜いた。こっちはまだ紙に張りがあって、台に置いても端が反り返った。\n\n「恐れ入りますが、念のため、こちらの番号をお確かめいただけますか」\n\n恐れ入ります、とまで言ったかどうか。ただ、店主が戸口から目を戻し、奥の包みから手を離して、引換票を両手で受け取ったのは覚えている。\n\n「二十七番ですね」\n\n店主が手前の包みを返すと、底の札に二十七とあった。奥のは七十二だった。二枚の札を見比べて、「手前がお連れさまのものだと思っておりました。取り違えました」と言い、七十二番を背後の棚へ戻した。\n\n「失礼いたしました。こちらが二十七番のお品でございます」\n\nひもの下に指を差し入れて持ち上げると、店主が浮いた紙の角を押さえてくれた。その指が離れると、角はまた少し起きた。私は包みを抱え直した。\n\n「では、これで失礼します」\n\n店主は私より先に戸口へ回って戸を引いた。私が敷居をまたいでも、いつものようには閉めなかった。振り向くと、片手を戸に掛けたまま、もう片方の手で前掛けの端を直していた。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 549,
+        "above": 0.004,
+        "atLevel": 0.004,
+        "sentenceWords": 16.92,
+        "longSentence": 26,
+        "clauses": 0.542,
+        "variety": 0.72
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 568,
+        "above": 0.005,
+        "atLevel": 0.005,
+        "sentenceWords": 18.1,
+        "longSentence": 26,
+        "clauses": 0.762,
+        "variety": 0.738
+      }
+    }
+  }
+}

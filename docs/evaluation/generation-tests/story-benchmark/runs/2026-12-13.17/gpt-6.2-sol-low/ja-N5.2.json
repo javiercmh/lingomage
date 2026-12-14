@@ -1,0 +1,145 @@
+{
+  "id": "ja-N5",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:41:30.389Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "駅",
+        "meaning": "train station",
+        "reading": "えき"
+      },
+      {
+        "word": "切符",
+        "meaning": "train ticket",
+        "reading": "きっぷ"
+      },
+      {
+        "word": "見る",
+        "meaning": "look at",
+        "reading": "みる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "の",
+        "explanation": "Put の after a person's name to show whose ticket it is."
+      }
+    ],
+    "guidance": "Have each friend look at their own ticket, then place the tickets side by side; reuse 切符 and 見る.",
+    "story": {
+      "names": [
+        "ゆい",
+        "けん",
+        "東京",
+        "上野"
+      ],
+      "characters": [
+        "ゆい: friend with the Tokyo ticket",
+        "けん: friend with the Ueno ticket"
+      ],
+      "goal": "Yui's train ride with Ken",
+      "problem": "Different destinations on their tickets",
+      "events": [
+        "At the station, Yui and Ken each check their own ticket before boarding",
+        "Yui shows her Tokyo ticket; Ken shows his Ueno ticket",
+        "Side-by-side check; both see the different station names and keep their own tickets"
+      ],
+      "openThread": "Which station they go to together"
+    }
+  },
+  "draft": {
+    "title": "二人の切符",
+    "story": "ゆいとけんは駅にいます。二人で電車に乗ります。\nゆいは自分の切符を見ます。けんも自分の切符を見ます。\nゆいは切符を見せます。「私の切符は東京までです」\nけんも切符を見せます。「ぼくの切符は上野までです」\nゆいは二枚の切符を並べます。二人で駅の名前を見ます。東京と上野です。\n二人は自分の切符を手に取ります。けんが聞きます。\n「ゆいさん、どっちの駅に行きますか」"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 8,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "乗り",
+        "times": 1
+      },
+      {
+        "word": "ぼく",
+        "times": 1
+      },
+      {
+        "word": "枚",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "ゆいは二枚の切符を並べます。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "枚"
+        ]
+      },
+      {
+        "text": "二人は自分の切符を手に取ります。",
+        "words": 11
+      },
+      {
+        "text": "二人で電車に乗ります。",
+        "words": 7,
+        "wordsAboveLevel": [
+          "乗り"
+        ]
+      },
+      {
+        "text": "ぼくの切符は上野までです」",
+        "words": 7,
+        "wordsAboveLevel": [
+          "ぼく"
+        ]
+      }
+    ]
+  },
+  "title": "二人の切符",
+  "story": "ゆいとけんは駅にいます。これから二人で電車に乗ります。\nゆいはゆいの切符を見ます。けんもけんの切符を見ます。\nゆいは切符を見せます。「私の切符は東京までです」\nけんも切符を見せます。「私の切符は上野までです」\nゆいは切符を二つ並べます。二人は駅の名前を見ます。東京と上野です。\n二人は自分の切符を取ります。けんが聞きます。\n「ゆいさん、どっちの駅に行きますか」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 107,
+        "above": 0.028,
+        "atLevel": 1,
+        "sentenceWords": 7.56,
+        "longSentence": 11,
+        "clauses": 0.222,
+        "variety": 0.494
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 104,
+        "above": 0.019,
+        "atLevel": 1,
+        "sentenceWords": 7.22,
+        "longSentence": 9,
+        "clauses": 0.222,
+        "variety": 0.458
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "ja-N1-parcel",
+  "language": "ja",
+  "level": "N1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:33:14.665Z",
+  "seconds": 50,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "取り置き",
+        "meaning": "item held for pickup",
+        "reading": "とりおき"
+      },
+      {
+        "word": "控え",
+        "meaning": "customer’s claim slip",
+        "reading": "ひかえ"
+      },
+      {
+        "word": "包み",
+        "meaning": "wrapped parcel",
+        "reading": "つつみ"
+      },
+      {
+        "word": "見比べる",
+        "meaning": "compare side by side",
+        "reading": "みくらべる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜ものとばかり思っていた",
+        "explanation": "Use this to look back on an assumption the speaker had taken for granted."
+      }
+    ],
+    "guidance": "Let the claim slip and the matching number make 控え clear. Keep the two parcels distinct by their positions, and let the shopkeeper’s change of tone show embarrassment without naming it.",
+    "story": {
+      "names": [
+        "美咲",
+        "佐伯"
+      ],
+      "characters": [
+        "美咲: customer collecting a reserved gift",
+        "佐伯: shopkeeper handling pickups"
+      ],
+      "goal": "美咲’s pickup of her reserved gift",
+      "problem": "Different assumptions about two similar parcels",
+      "events": [
+        "美咲’s arrival at the counter with her claim slip",
+        "Two identical paper parcels on the counter; one reserved for 美咲, one for another customer",
+        "美咲’s reach toward the nearer parcel after 佐伯’s general gesture toward the counter",
+        "佐伯’s hand on the nearer parcel, intended to turn its tag toward 美咲 for checking",
+        "美咲’s withdrawal of her hand, taking his gesture as a sign the parcel is not hers",
+        "佐伯’s comparison of the nearer parcel’s tag with 美咲’s slip",
+        "Confirmation of the matching number and handover of the nearer parcel; other parcel left on the counter"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "手前の包み",
+    "story": "美咲がレジの前に立つと、店主の佐伯は帳面に挟んだ鉛筆を抜きかけ、そのまま手を止めた。美咲の差し出した細長い紙に目を落とす。\n「取り置きをお願いした者です。贈り物にするので、包んでおいていただいたんですが」\n「ああ、はい。こちらに」\n　佐伯が手のひらで示したカウンターの右端には、同じ大きさの包みが二つ、手前と奥に置いてあった。灰青色の包装紙に白い紐が掛かっている。手前の包みは角がきっちり出ていて、奥のは紐の片方が少し長い。中身を選ぶのにあれほど時間をかけたのに、包まれてしまうと、自分が選んだものだけに目が行くというわけでもなかった。\n　それでも、佐伯がわずかに手前へ手を振ったように見えて、美咲は近いほうに指を伸ばした。指先が紙に触れる寸前、佐伯の手が包みの上に載った。\n　美咲は手を引いた。うっかり人の品に手を出したときの、あの引っ込め方になった。\n「すみません、奥のほうですね」\n「いえ、お待ちください」\n　佐伯は同じ包みを押さえたまま、もう片方の手で紐をつまんだ。紐の下に裏返しになっていた荷札が、ようやく表を向く。佐伯は控えを引き寄せ、荷札と見比べた。それから二枚の紙が美咲にも見えるように、控えの向きを変えた。\n「二十七番。こちらで合っています。奥は、別のお客様の分です」\n　控えの隅に押された数字と、荷札に書かれた数字が並んだ。同じ二十七でも、荷札の七には短い横棒が入っていた。\n「てっきり、そっちじゃないって止められたものとばかり思っていました」\n「札をお見せしようとしたんです」\n　そこで佐伯は自分の手を見た。まだ包みの真上に載せていた。\n「……これじゃ、渡す気がないみたいですね」\n　さっきまでのよく通る声とは打って変わって、カウンターの幅ほどしか届かない声だった。佐伯は手をどけるだけでは足りないと思ったのか、今度は包みの下に両手を添え、美咲の正面まで滑らせた。\n　美咲は控えを財布にしまい、包みを受け取った。紙越しに箱の角が掌に当たる。奥の包みは残ったままで、長いほうの紐がカウンターに垂れていた。\n「お渡しは今日ですか」\n　佐伯はそう尋ねてから、荷札を指した。外しておきましょうか、と言い添える。美咲は札の端を指で起こした。今日のつもりで取りに来た。けれど、渡す相手にはまだ、来てほしいとさえ言っていなかった。"
+  },
+  "title": "手前の包み",
+  "story": "美咲がレジの前に立つと、店主の佐伯は帳面に挟んだ鉛筆を抜きかけた手を止め、差し出された細長い紙に目を落とした。\n「取り置きをお願いしていた者です。贈り物なので、包んでおいていただいたんですが」\n「ああ、はい。こちらに」\n　佐伯が手のひらで示したカウンターの右端には、灰青色の紙に白い紐を掛けた包みが、手前と奥に一つずつ並んでいた。大きさまで同じで、手前のほうがいくらか角が立ち、奥のは結び目から出た紐の片方が少し長い。あれほど迷って選んだ品なのに、いざ包装紙にくるまれてしまうと、どうにも見当がつかなかった。\n　それでも佐伯の手がわずかに手前へ流れたように見えて、美咲は近いほうへ指を伸ばした。指先が包装紙に触れるか触れないかのところで、佐伯の手が包みの上に載った。\n　美咲はとっさに指を引っ込めた。人のものにうっかり手を出したときの、あの引っ込め方だった。\n「失礼しました。奥のほうですね」\n「いえ、少々お待ちください」\n　佐伯は手前の包みを押さえたまま、もう片方の手で紐をつまみ上げた。紐の下で裏返っていた荷札が、ようやく表を向く。佐伯は控えを引き寄せて荷札と見比べ、それから控えを半回転させて、美咲にも両方の数字が読めるようにした。\n「二十七番。こちらで間違いありません。奥は、別のお客様の分です」\n　控えの隅に押された数字と、荷札に手書きされた数字が並んだ。同じ二十七でも、荷札の七には短い横棒が一本入っていた。\n「私のはそっちじゃないって、止められたものとばかり思っていました」\n「札をお見せするつもりだったんです」\n　そう言って佐伯は自分の手に目をやった。まだ包みの真上に載せたままだった。\n「……これじゃ、渡す気がないみたいですね」\n　さっきまでのよく通る声とは打って変わって、カウンター越しの美咲にやっと届く声だった。佐伯はただ手をどけるだけでは足りないと思ったのか、今度は包みの底に両手を添え、美咲の正面までそっと滑らせた。\n　美咲は控えを財布に収めてから、包みを受け取った。包装紙越しに箱の角が掌に当たった。奥の包みは元の場所に残り、長いほうの紐がカウンターの縁から垂れていた。\n「今日、お渡しになるんですか」\n　佐伯はそう尋ねてから荷札を指し、外しておきましょうか、と言い添えた。美咲は札の端を指で起こした。今日渡すつもりで取りに来たのだ。けれどその相手にはまだ、来てほしいとさえ言っていなかった。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 555,
+        "above": 0.005,
+        "atLevel": 0.032,
+        "sentenceWords": 16.36,
+        "longSentence": 26,
+        "clauses": 0.393,
+        "variety": 0.731
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 587,
+        "above": 0.005,
+        "atLevel": 0.029,
+        "sentenceWords": 20.13,
+        "longSentence": 33,
+        "clauses": 0.583,
+        "variety": 0.752
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "en-B2-parcel",
+  "language": "en",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:46:30.822Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "pick up",
+        "meaning": "collect a parcel"
+      },
+      {
+        "word": "drop off",
+        "meaning": "leave a parcel to be sent"
+      },
+      {
+        "word": "shipping label",
+        "meaning": "sticker showing where a parcel is going"
+      },
+      {
+        "word": "mix-up",
+        "meaning": "confusion about which parcel is which"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Embedded questions with statement word order",
+        "explanation": "In an embedded question, the subject comes before the verb, as in ‘which parcel she came for’."
+      }
+    ],
+    "guidance": "Keep pickup and drop-off distinct through the characters’ actions. Make the shipping label easy to recognise by having the customer point to the printed address.",
+    "story": {
+      "names": [
+        "Nina",
+        "Sam"
+      ],
+      "characters": [
+        "Nina: customer collecting an order",
+        "Sam: shopkeeper who also handles parcel drop-offs"
+      ],
+      "goal": "Nina’s pickup before the shop closes",
+      "problem": "A previous customer’s drop-off mistaken for Nina’s order",
+      "events": [
+        "Sam’s previous customer’s drop-off still on the counter",
+        "Nina’s arrival for a pickup; Sam reaching for the counter parcel",
+        "Sam’s handover before checking Nina’s pickup confirmation",
+        "Nina’s check of the shipping label; an unfamiliar recipient and address",
+        "Sam’s check of Nina’s confirmation; matching order on the pickup shelf",
+        "Drop-off back with Sam; correct order handed to Nina"
+      ],
+      "openThread": ""
+    }
+  },
+  "title": "The Parcel on the Counter",
+  "story": "Sam had one hand on the light switch when the bell above the shop door rang. The last customer had just dropped off a parcel, and Sam had left it on the counter to scan before closing.\n\n“Am I too late to pick up an order?” asked a woman in a yellow raincoat.\n\n“You’ve got two minutes,” Sam said, stepping back behind the counter. “What’s the name?”\n\n“Nina Patel. It said it was ready this afternoon.”\n\nNina was still looking for the confirmation on her phone when Sam slid the brown box towards her. It was the only parcel on the counter. In his rush to close, he took it for the one he’d meant to set out for the last pickup.\n\n“Here you go.”\n\nNina tucked her phone into her pocket and lifted the box. It was heavier than she’d expected. Before she put it into her bag, she turned it over and pointed to the shipping label.\n\n“Do you know where this is going? It says Helen Brooks, 16 Mill Road. That’s not my name or my address.”\n\nSam looked down at the label. “Mill Road. Of course.” He held out both hands for the box. “Someone dropped this off a minute ago. It’s waiting to go out, not to be picked up.”\n\nNina set it back on the counter and got her phone out again. This time Sam waited while she found the message. He checked what the order number was, then ran a finger along the boxes on the pickup shelf. The smallest one was tucked behind a padded envelope.\n\n“Can you check whose name is on this one?” he asked, turning the label towards her.\n\n“Nina Patel.” She slipped the little box into her bag. “I was starting to wonder how a pair of earrings could weigh that much.”\n\nSam laughed and moved the drop-off beside his scanner. As Nina reached for the door, she heard it beep.\n\n“Right, Helen,” he said behind her. “Now let’s get you on your way.”",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 341,
+        "above": 0.018,
+        "atLevel": 0.038,
+        "sentenceWords": 11.68,
+        "longSentence": 20,
+        "clauses": 0.263,
+        "variety": 0.811
+      }
+    }
+  }
+}

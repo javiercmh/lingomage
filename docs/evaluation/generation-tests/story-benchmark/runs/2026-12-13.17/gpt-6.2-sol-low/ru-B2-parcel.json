@@ -1,0 +1,81 @@
+{
+  "id": "ru-B2-parcel",
+  "language": "ru",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:34:30.162Z",
+  "seconds": 34,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "посылка",
+        "meaning": "parcel"
+      },
+      {
+        "word": "пункт выдачи",
+        "meaning": "pickup point"
+      },
+      {
+        "word": "наклейка",
+        "meaning": "label stuck to a parcel"
+      },
+      {
+        "word": "перепутать",
+        "meaning": "mix up one thing with another"
+      },
+      {
+        "word": "сверить с",
+        "meaning": "check against"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Indirect questions with ли",
+        "explanation": "Use ли to report a yes-or-no question, placing it after the word being questioned."
+      }
+    ],
+    "guidance": "Keep the boxes distinct by destination: one for pickup, one for return. Make пункт выдачи clear through the pickup process, and show what сверить с means by having both characters look at the same pickup code.",
+    "story": {
+      "names": [
+        "Анна",
+        "Павел"
+      ],
+      "characters": [
+        "Анна — customer collecting an order and bringing back a return",
+        "Павел — shopkeeper handling pickups and returns"
+      ],
+      "goal": "Anna’s return dropped off and new order collected",
+      "problem": "Two similar boxes on the counter, each person pointing to a different one",
+      "events": [
+        "Anna’s return box on the counter, its old address label facing down",
+        "Pavel’s placement of Anna’s incoming parcel beside it",
+        "Anna’s question about a label, with a gesture Pavel takes to mean the incoming parcel",
+        "Pavel’s slide of the incoming parcel toward Anna while she pushes her return toward him",
+        "Anna’s check of the pickup code on her phone against the visible label, clearing up which box is which",
+        "Pavel’s acceptance of the return and Anna’s departure with her new order"
+      ],
+      "openThread": "None; both transactions complete."
+    }
+  },
+  "title": "Две коробки",
+  "story": "В магазине Павла пункт выдачи устроили прямо у кассы. Анна поставила на прилавок коробку, которую принесла на возврат. Старая наклейка с её адресом оказалась снизу. Анна хотела спросить, нужно ли её снимать, но сначала показала Павлу номер нового заказа.\n\nОн достал с полки посылку и поставил её рядом с коробкой Анны. Обе были одинакового размера, только на одной сверху белела наклейка.\n\n— Скажите, а наклейку оставить? — спросила Анна, кивнув на коробки.\n\nПавел решил, что она спрашивает про ту наклейку, которую они оба видят.\n\n— Да, пусть остаётся, — сказал он и подвинул к Анне посылку с полки.\n\nАнна тем временем подтолкнула к нему свою коробку. На узком прилавке коробки упёрлись друг в друга. Анна придержала свою ладонью.\n\n— Подождите, эту я возвращаю.\n\n— А я вам другую отдаю, — ответил Павел. Он уже взялся за посылку, но, заметив, что Анна так и не убрала руку со своей коробки, остановился.\n\n— Давайте сверим код выдачи, — предложила она и открыла заказ на телефоне.\n\nАнна положила телефон рядом с белой наклейкой, чтобы Павлу тоже было видно. Последние четыре цифры кода на экране совпали с цифрами на наклейке.\n\n— Значит, вот эта мне, — сказала Анна и придвинула к себе посылку. — А я спрашивала про старую наклейку. Она снизу.\n\nОна перевернула принесённую коробку. Павел увидел адрес и усмехнулся:\n\n— А я-то думал, зачем вам с новой посылки что-то отклеивать? Старую тоже оставьте. Я закрою её новой.\n\nАнна показала код возврата. Павел отсканировал его, наклеил новую этикетку поверх старой и убрал коробку под прилавок. Дождавшись уведомления о том, что возврат принят, Анна убрала телефон в карман и вышла из магазина с новой посылкой.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 262,
+        "above": 0.084,
+        "atLevel": 0.103,
+        "sentenceWords": 9.47,
+        "longSentence": 14,
+        "clauses": 0.294,
+        "variety": 0.848
+      }
+    }
+  }
+}

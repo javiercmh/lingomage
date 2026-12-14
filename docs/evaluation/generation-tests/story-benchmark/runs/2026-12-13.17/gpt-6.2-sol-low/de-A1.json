@@ -1,0 +1,118 @@
+{
+  "id": "de-A1",
+  "language": "de",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:43:11.808Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "Fahrkarte",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "Zug",
+        "meaning": "train"
+      },
+      {
+        "word": "nach",
+        "meaning": "to (a city)"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "nach + city",
+        "explanation": "Use nach before a city name to say where a train or person is going."
+      }
+    ],
+    "guidance": "Have the friends hold their tickets side by side. Reuse Fahrkarte, Zug and nach as they compare them.",
+    "story": {
+      "names": [
+        "Mia",
+        "Ben",
+        "Bonn",
+        "Köln"
+      ],
+      "characters": [
+        "Mia: friend with a ticket to Bonn",
+        "Ben: friend with a ticket to Köln"
+      ],
+      "goal": "Mia: take the train to Bonn with Ben",
+      "problem": "Different destinations on the two tickets",
+      "events": [
+        "Mia takes out her Bonn ticket to look for the train",
+        "Ben holds his own ticket beside Mia’s to check for the same train",
+        "Both read the city names: Bonn on Mia’s ticket, Köln on Ben’s"
+      ],
+      "openThread": "Whether Ben can get a ticket to Bonn"
+    }
+  },
+  "draft": {
+    "title": "Zwei Fahrkarten",
+    "story": "Mia und Ben stehen am Bahnhof. Mia holt ihre Fahrkarte aus der Tasche. „Wo ist unser Zug nach Bonn?“\n\nBen hält seine Fahrkarte neben Mias Fahrkarte. Mia liest „Bonn“. Ben liest „Köln“.\n\n„Meine Fahrkarte ist für den Zug nach Köln“, sagt Ben.\n\n„Aber wir wollen doch zusammen nach Bonn“, sagt Mia.\n\nBen zeigt auf den Schalter. „Kann ich da noch eine Fahrkarte nach Bonn kaufen?“"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 6,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [],
+    "hardestSentences": [
+      {
+        "text": "„Meine Fahrkarte ist für den Zug nach Köln“, sagt Ben.",
+        "words": 10
+      },
+      {
+        "text": "„Aber wir wollen doch zusammen nach Bonn“, sagt Mia.",
+        "words": 9
+      },
+      {
+        "text": "„Kann ich da noch eine Fahrkarte nach Bonn kaufen?“",
+        "words": 9
+      },
+      {
+        "text": "Mia holt ihre Fahrkarte aus der Tasche.",
+        "words": 7
+      }
+    ]
+  },
+  "title": "Zwei Fahrkarten",
+  "story": "Mia und Ben stehen am Bahnhof. Mia holt ihre Fahrkarte heraus. „Wo ist unser Zug nach Bonn?“\n\nBen hält seine Fahrkarte neben Mias Fahrkarte. Mia liest „Bonn“. Ben liest „Köln“.\n\n„Mein Zug fährt nach Köln“, sagt Ben.\n\n„Wir wollen zusammen nach Bonn“, sagt Mia.\n\nBen fragt: „Kann ich noch eine Fahrkarte nach Bonn kaufen?“",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 67,
+        "above": 0,
+        "atLevel": 1,
+        "sentenceWords": 6.25,
+        "longSentence": 7,
+        "clauses": 0,
+        "variety": 0.608
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 56,
+        "above": 0.018,
+        "atLevel": 1,
+        "sentenceWords": 3.5,
+        "longSentence": 7,
+        "clauses": null,
+        "variety": 0.606,
+        "aroundSpeech": true
+      }
+    }
+  }
+}

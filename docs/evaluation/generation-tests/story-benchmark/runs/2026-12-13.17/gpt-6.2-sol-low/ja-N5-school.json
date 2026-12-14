@@ -1,0 +1,143 @@
+{
+  "id": "ja-N5-school",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:39:36.695Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "教室",
+        "meaning": "classroom",
+        "reading": "きょうしつ"
+      },
+      {
+        "word": "どこ",
+        "meaning": "where"
+      },
+      {
+        "word": "ここ",
+        "meaning": "here"
+      },
+      {
+        "word": "見る",
+        "meaning": "to look at",
+        "reading": "みる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～はどこですか",
+        "explanation": "Use this pattern to ask where a place or thing is."
+      }
+    ],
+    "guidance": "Have ミカ check a door, then ask where her classroom is. Reuse 教室 and どこ in her search, 見る at both doors, and ここ when she checks each room.",
+    "story": {
+      "names": [
+        "ミカ",
+        "ユイ"
+      ],
+      "characters": [
+        "ミカ: new student",
+        "ユイ: student in the same class"
+      ],
+      "goal": "Find her classroom",
+      "problem": "Two classroom doors with different numbers",
+      "events": [
+        "Hallway: ミカ checks the first door; wrong number",
+        "ミカ asks ユイ where her classroom is; ユイ points to the next door",
+        "ミカ checks the second door; matching number; both go in"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "教室はどこですか",
+    "story": "ミカは今日、この学校に来ます。ろうかでドアを見ます。\n「ここは２年１組です。私の教室は２年２組です」\n\nユイが来ます。ミカは聞きます。\n「すみません。２年２組の教室はどこですか」\n「となりです。私も２年２組です」\n\nミカはとなりのドアを見ます。\n「あ、ここですね」\n二人は教室に入ります。\n「ミカさんのつくえはどこですかね」とユイが言います。"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "ろう",
+        "times": 1
+      },
+      {
+        "word": "すみません",
+        "times": 1
+      },
+      {
+        "word": "かね",
+        "times": 1
+      },
+      {
+        "word": "組",
+        "times": 4
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "「ミカさんのつくえはどこですかね」とユイが言います。",
+        "words": 14,
+        "wordsAboveLevel": [
+          "かね"
+        ]
+      },
+      {
+        "text": "２年２組の教室はどこですか」",
+        "words": 8,
+        "wordsAboveLevel": [
+          "組"
+        ]
+      },
+      {
+        "text": "ろうかでドアを見ます。",
+        "words": 7,
+        "wordsAboveLevel": [
+          "ろう"
+        ]
+      },
+      {
+        "text": "私の教室は２年２組です」",
+        "words": 7,
+        "wordsAboveLevel": [
+          "組"
+        ]
+      }
+    ]
+  },
+  "title": "教室はどこですか",
+  "story": "ミカは教室のドアを見ます。\n「ここは２年１組です。私は２年２組です」\n\nユイが来ます。ミカは聞きます。\n「２年２組の教室はどこですか」\n「となりです。私も２年２組です」\n\nミカはとなりのドアを見ます。\n「あ、ここですね」\n二人は教室に入ります。ユイが言います。\n「ミカさんのつくえはどこですか」",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 91,
+        "above": 0.077,
+        "atLevel": 1,
+        "sentenceWords": 6.5,
+        "longSentence": 9,
+        "clauses": 0.167,
+        "variety": 0.558
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 80,
+        "above": 0.05,
+        "atLevel": 1,
+        "sentenceWords": 6,
+        "longSentence": 9,
+        "clauses": 0.167,
+        "variety": 0.53
+      }
+    }
+  }
+}

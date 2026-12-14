@@ -1,0 +1,176 @@
+{
+  "id": "ja-N4-parcel",
+  "language": "ja",
+  "level": "N4",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:48:01.331Z",
+  "seconds": 34,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "箱",
+        "meaning": "box",
+        "reading": "はこ"
+      },
+      {
+        "word": "名前",
+        "meaning": "name",
+        "reading": "なまえ"
+      },
+      {
+        "word": "渡す",
+        "meaning": "hand over",
+        "reading": "わたす"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～の",
+        "explanation": "Use a name followed by の to mean that person's parcel once it's clear what you're talking about."
+      }
+    ],
+    "guidance": "After reading, say whose each parcel is using 荷物 and 名前.",
+    "story": {
+      "names": [
+        "ゆき",
+        "たなか"
+      ],
+      "characters": [
+        "Yuki: customer picking up her parcel",
+        "Tanaka: shopkeeper with a parcel of his own"
+      ],
+      "goal": "Yuki's pickup of her parcel",
+      "problem": "Two identical boxes on the counter, with both name labels facing away from them",
+      "events": [
+        "Yuki's request for her parcel at the counter",
+        "Tanaka's handover of the box in the usual pickup spot, where he had just set his own parcel",
+        "Yuki's turn of the box to check the label and discovery of Tanaka's name",
+        "Yuki's return of Tanaka's box; Tanaka's label check and handover of Yuki's box"
+      ],
+      "openThread": "None; both parcels with their owners"
+    }
+  },
+  "draft": {
+    "title": "どちらの荷物？",
+    "story": "ゆきは店に入って、カウンターの前に立った。カウンターには同じ箱が二つあった。どちらも名前の書いてある面が奥を向いていた。\n「すみません。私の荷物を取りに来ました」\n店の田中さんは、いつもお客さんの荷物を置く場所から箱を取った。そこには、さっき自分の箱を置いたばかりだった。\n「はい、ゆきさんのです」\nゆきは箱を受け取って、くるっと回した。名前を見て、箱を田中さんに返した。\n「これは田中さんのですよ」\n「あ、本当だ。すみません」\n田中さんはもう一つの箱を回して、名前を見た。今度は「ゆき」と書いてあった。\n「こっちがゆきさんのですね」\n田中さんは笑って、その箱をゆきに渡した。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 13,
+      "atMost": 10
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "カウンター",
+        "times": 2
+      },
+      {
+        "word": "くるっ",
+        "times": 1
+      },
+      {
+        "word": "お客",
+        "times": 1
+      },
+      {
+        "word": "渡し",
+        "times": 1
+      },
+      {
+        "word": "回し",
+        "times": 2
+      },
+      {
+        "word": "奥",
+        "times": 1
+      },
+      {
+        "word": "向い",
+        "times": 1
+      },
+      {
+        "word": "受け取っ",
+        "times": 1
+      },
+      {
+        "word": "すみません",
+        "times": 2
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "ゆきは箱を受け取って、くるっと回した。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "受け取っ",
+          "くるっ",
+          "回し"
+        ]
+      },
+      {
+        "text": "どちらも名前の書いてある面が奥を向いていた。",
+        "words": 15,
+        "wordsAboveLevel": [
+          "奥",
+          "向い"
+        ]
+      },
+      {
+        "text": "店の田中さんは、いつもお客さんの荷物を置く場所から箱を取った。",
+        "words": 18,
+        "wordsAboveLevel": [
+          "お客"
+        ]
+      },
+      {
+        "text": "田中さんはもう一つの箱を回して、名前を見た。",
+        "words": 14,
+        "wordsAboveLevel": [
+          "回し"
+        ]
+      }
+    ]
+  },
+  "title": "どちらの荷物？",
+  "story": "ゆきは店に入って、台の前に立った。台の上には同じ箱が二つあった。名前は二つとも箱の後ろに書いてあった。\n「すみません。私の荷物を取りに来ました」\n田中さんは、いつも荷物を置く場所から箱を取った。そこには、さっき自分の箱を置いたばかりだった。\n「はい、ゆきさんのです」\n田中さんは箱をゆきに渡した。ゆきが箱を回すと、後ろの名前が見えた。ゆきは箱を田中さんに返した。\n「これは田中さんのですよ」\n「あ、本当だ。すみません」\n田中さんはもう一つの箱を回して、後ろの名前を見た。今度は「ゆき」と書いてあった。\n「こっちがゆきさんのですね」\n田中さんは笑って、その箱をゆきに渡した。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 158,
+        "above": 0.076,
+        "atLevel": 0.108,
+        "sentenceWords": 12.67,
+        "longSentence": 18,
+        "clauses": 0.222,
+        "variety": 0.616
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 164,
+        "above": 0.037,
+        "atLevel": 0.073,
+        "sentenceWords": 12,
+        "longSentence": 16,
+        "clauses": 0.3,
+        "variety": 0.58
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "ja-N5-fishing",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:40:18.947Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "魚",
+        "meaning": "fish",
+        "reading": "さかな"
+      },
+      {
+        "word": "水",
+        "meaning": "water",
+        "reading": "みず"
+      },
+      {
+        "word": "見る",
+        "meaning": "to look at",
+        "reading": "みる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "を with 見ます",
+        "explanation": "Use を after the thing someone looks at."
+      }
+    ],
+    "guidance": "Follow where each person looks, then use 水 and 魚 with 見ます to say what they look at.",
+    "story": {
+      "names": [
+        "ケン",
+        "ユイ"
+      ],
+      "characters": [
+        "ケン: grandfather holding the fishing rod",
+        "ユイ: grandchild watching the water"
+      ],
+      "goal": "Yui’s first look at a fish by the line",
+      "problem": "No fish in sight near the line",
+      "events": [
+        "Ken lowers his line; both watch the water",
+        "Yui spots a fish beside the line and points",
+        "Ken looks where Yui points; both watch the fish swim away"
+      ],
+      "openThread": "Whether they catch a fish"
+    }
+  },
+  "draft": {
+    "title": "おじいちゃんと魚",
+    "story": "ユイとおじいちゃんは川で魚をつります。おじいちゃんは糸を水に入れます。二人で水を見ます。魚はいません。\n\n「あ、魚です！」\n\nユイは糸のそばを指さします。おじいちゃんもそこを見ます。小さな魚がいます。二人で魚を見ます。魚は向こうへ泳いでいきます。\n\n「ここで待ちますか」とユイが聞きます。\n「はい。このまま待ちましょう」"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 7,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "指さし",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "つり",
+        "times": 1
+      },
+      {
+        "word": "おじいちゃん",
+        "times": 4
+      },
+      {
+        "word": "待ち",
+        "times": 2
+      },
+      {
+        "word": "糸",
+        "times": 2
+      },
+      {
+        "word": "いき",
+        "times": 1
+      },
+      {
+        "word": "まま",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "ユイとおじいちゃんは川で魚をつります。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "おじいちゃん",
+          "つり"
+        ]
+      },
+      {
+        "text": "おじいちゃんは糸を水に入れます。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "おじいちゃん",
+          "糸"
+        ]
+      },
+      {
+        "text": "ユイは糸のそばを指さします。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "糸",
+          "指さし"
+        ]
+      },
+      {
+        "text": "「ここで待ちますか」とユイが聞きます。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "待ち"
+        ]
+      }
+    ]
+  },
+  "title": "川の魚",
+  "story": "ケンはユイのおじいちゃんです。二人は川で魚をつります。ケンは糸を水に入れます。二人で水を見ます。魚はいません。\n\n「あ、魚です！」\n\nユイは糸のそばを指さします。ケンもそこを見ます。小さな魚がいます。二人で魚を見ます。魚は向こうへ泳ぎます。\n\n「ここで待ちますか」とユイが聞きます。\n「はい。ここで待ちましょう」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 85,
+        "above": 0.141,
+        "atLevel": 1,
+        "sentenceWords": 7,
+        "longSentence": 10,
+        "clauses": 0.111,
+        "variety": 0.605
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 88,
+        "above": 0.091,
+        "atLevel": 1,
+        "sentenceWords": 6.6,
+        "longSentence": 9,
+        "clauses": 0,
+        "variety": 0.588
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "en-C2-parcel",
+  "language": "en",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:47:37.202Z",
+  "seconds": 62,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "lay claim to",
+        "meaning": "assert ownership, with mock solemnity"
+      },
+      {
+        "word": "by all means",
+        "meaning": "certainly, with deliberate courtesy"
+      },
+      {
+        "word": "one and the same",
+        "meaning": "exactly the same thing"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Tentative past in requests",
+        "explanation": "A past form such as “I wondered if” can make a request sound less pressing without placing it in the past."
+      }
+    ],
+    "guidance": "Use a warmly mock-heroic third-person voice that treats the counter as a court of arbitration. Let the shopkeeper speak in measured service language and the customer in brisk everyday English until the customer makes a formally courteous request that lets them restart the transaction on equal terms. Leave unstated that the shopkeeper wants to spare the customer embarrassment: have the shopkeeper turn the revealing label toward the customer alone, take responsibility for the crowded counter, and resume the wrapping without waiting for an admission.",
+    "story": {
+      "names": [],
+      "characters": [
+        "Customer with a parcel to have gift-wrapped",
+        "Shopkeeper minding a parcel awaiting collection"
+      ],
+      "goal": "Get the right parcel gift-wrapped",
+      "problem": "Two near-identical parcels; opposite assumptions about which one the customer brought",
+      "events": [
+        "Customer’s parcel set beside the collection parcel",
+        "Shopkeeper’s reach for the customer’s parcel",
+        "Customer’s confident claim to the other parcel",
+        "Discovery of the customer’s handwritten label underneath",
+        "Private turn of the label toward the customer",
+        "Shopkeeper’s offer to clear the counter",
+        "Customer’s newly formal wrapping request",
+        "Wrapping begun on the correct parcel"
+      ],
+      "openThread": "Whether either will ever acknowledge the mix-up"
+    }
+  },
+  "draft": {
+    "title": "The Claims of the Counter",
+    "story": "The counter at Bell’s Stationery could accommodate a till, a roll of blue wrapping paper and one parcel without anyone having to make a decision. A second parcel called for judgement. Mr Bell had just received one from a woman in a raincoat and set it beside another, which he was keeping for collection. Both were the size of a hardback dictionary, both were done up in brown paper, and neither, from above, had much to say for itself.\n\n‘Blue, please,’ said the woman. ‘No ribbon. It’s got to go in a suitcase.’\n\nMr Bell drew the parcel she had handed him towards the roll.\n\n‘Not that one. Mine’s there.’ She put two fingers on the parcel nearest the till. ‘I’d know that dreadful corner anywhere.’\n\nThere was indeed a corner on which no competent packer would have staked his reputation. Unfortunately the other parcel, seen from Mr Bell’s side, could lay claim to a corner every bit as dreadful. He had watched the woman bring hers in under her arm, but observation, which had served him well for forty years in the shop, now found itself up against two fingers laid flat on the evidence.\n\n‘We can certainly check,’ he said.\n\n‘Well, I wrote her name on mine. Hannah. It’s underneath because that was the only bit where the ink would take.’\n\nTwo people were waiting behind her, one with a birthday card and one with nothing yet, though he had taken an interest in the proceedings that suggested he might stay. Mr Bell lifted the parcel by the roll and tipped it just far enough for the woman to see the white label on its underside. In green ink, with the last stroke of the H retraced where the pen had skipped, was the name HANNAH. From the queue it was possible to see only Mr Bell’s hand.\n\nThe woman took her fingers off the other parcel. She opened her mouth, but Mr Bell had already set the labelled one down again.\n\n‘I do apologise for the state of this counter,’ he said. ‘May I make us a little room?’\n\nHe put the parcel awaiting collection on the shelf below the till, where it could no longer be called upon to give evidence, and drew out a length of blue paper. The woman moved her wet umbrella from the counter to the floor. When she spoke again, she gave him the same unhurried attention he had given her.\n\n‘I wondered if you might keep the name showing, Mr Bell. I haven’t brought a card.’\n\n‘By all means.’ He eased up the edge of the label with a thumbnail. ‘Shall we have it in the middle, or down in the corner?’\n\n‘The middle, I think.’\n\nHe laid the label sticky side up beside the till and turned the parcel over onto the blue paper. As he brought the first fold across, she put a finger on it to hold it flat for him. She kept her finger there while he reached for the tape, though there was nothing now to stop her saying what she had been about to say."
+  },
+  "title": "The Claims of the Counter",
+  "story": "The counter at Bell’s Stationery could accommodate a till, a roll of blue wrapping paper and one parcel as a matter of course. A second parcel called for judgement. Mr Bell had just taken one from a woman in a raincoat and set it beside another he was keeping for collection. Both were the size of a hardback dictionary, both were done up in brown paper, and neither, from above, had much to say for itself.\n\n‘Blue, please,’ said the woman. ‘No ribbon. It’s got to go in a suitcase.’\n\nMr Bell drew the parcel she had handed him towards the roll.\n\n‘Not that one. Mine’s here.’ She planted two fingers on the parcel nearest the till. ‘I’d know that dreadful corner anywhere.’\n\nThere was indeed a corner on which no competent packer would have staked his reputation. From Mr Bell’s side of the counter, however, the parcel by the roll could lay claim to a corner every bit as dreadful. He had watched her bring it in under her arm, but the parcel she’d brought in and the parcel she now had her fingers on were, by her account, one and the same. In forty years behind the till he had learnt what weight people gave a thing once they’d put a finger on it.\n\n‘We can certainly check,’ he said.\n\n‘Well, I wrote her name on mine. Hannah. It’s underneath. Only place the ink would take.’\n\nTwo people were waiting behind her, one with a birthday card and one with nothing yet, though he had edged closer to the counter all the same. Mr Bell lifted the parcel by the roll and tipped it towards the woman, just far enough to bring the white label into view. HANNAH, in green ink, with the last stroke of the H gone over twice where the pen had skipped. From the queue there was nothing to see but the back of Mr Bell’s hand.\n\nThe woman lifted her fingers from the other parcel. She opened her mouth, but Mr Bell had already set the labelled one down.\n\n‘I do apologise for crowding the counter,’ he said. ‘May I make us a little room?’\n\nHe retired the parcel awaiting collection to the shelf below the till, where it could no longer be called upon to give evidence, and drew out a length of blue paper. The woman took her wet umbrella off the counter and stood it by her shoe.\n\n‘I wondered if you might keep the name showing, Mr Bell. I haven’t brought a card.’\n\n‘By all means.’ He worked a thumbnail under the edge of the label. ‘Shall we have it in the middle, or down in the corner?’\n\n‘The middle, I think.’\n\nHe laid the label sticky side up beside the till and turned the parcel over onto the blue paper. When he brought the first fold across, she put a finger on it to hold it flat and kept it there while he reached for the tape.",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 526,
+        "above": 0.013,
+        "atLevel": 0.013,
+        "sentenceWords": 13.36,
+        "longSentence": 27,
+        "clauses": 0.308,
+        "variety": 0.818
+      }
+    },
+    "final": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 504,
+        "above": 0.008,
+        "atLevel": 0.008,
+        "sentenceWords": 12.79,
+        "longSentence": 27,
+        "clauses": 0.179,
+        "variety": 0.805
+      }
+    }
+  }
+}

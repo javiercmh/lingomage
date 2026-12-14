@@ -1,0 +1,77 @@
+{
+  "id": "ja-N4-chapter",
+  "language": "ja",
+  "level": "N4",
+  "scope": "chapter",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:48:06.359Z",
+  "seconds": 29,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "探す",
+        "meaning": "look for",
+        "reading": "さがす"
+      },
+      {
+        "word": "近く",
+        "meaning": "nearby",
+        "reading": "ちかく"
+      },
+      {
+        "word": "名前を呼ぶ",
+        "meaning": "call out a name",
+        "reading": "なまえをよぶ"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Verb て-form + another action",
+        "explanation": "Use the て-form to link two actions in the order they happen."
+      }
+    ],
+    "guidance": "Follow the search from one house to the next, reusing 探す and 名前を呼ぶ.",
+    "story": {
+      "names": [
+        "ゆき",
+        "けん",
+        "ミケ"
+      ],
+      "characters": [
+        "Yuki, Mike’s owner",
+        "Ken, Yuki’s next-door neighbor",
+        "Mike, Yuki’s missing cat"
+      ],
+      "goal": "Find Mike and bring her home",
+      "problem": "Mike out of sight after slipping outside",
+      "events": [
+        "At Yuki’s door, Mike slips out as Yuki opens it",
+        "Yuki checks outside; Ken offers to help",
+        "Down the street, both check under parked cars",
+        "At the last house, Yuki calls Mike’s name",
+        "A faint meow from behind the house"
+      ],
+      "openThread": "Whether the cat behind the house is Mike"
+    }
+  },
+  "title": "ミケはどこ？",
+  "story": "夕方、ゆきは外に出ようと思って、家のドアを開けた。その時、ねこのミケがゆきの足の間を通って、外へ走って行った。\n「ミケ、待って！」\nゆきも外に出た。でも、もうミケの姿は見えなかった。庭を見てから、家の前の道でミケの名前を呼んだ。\nそこへ、となりの家のけんが出てきた。\n「ゆきさん、どうしたの？」\n「ミケが外に出ちゃったの。どこに行ったか分からなくて」\n「じゃあ、いっしょに探そう。まだ近くにいるかもしれないよ」\n\n二人は道をゆっくり歩いて、一軒ずつ家の前を見た。青い車のそばで、けんが止まった。\n「ミケは車の下にいるかもしれないね」\nけんはしゃがんで、車の下を見た。ゆきも反対側からのぞいた。でも、車の下には何もいなかった。次の家の前にも車があった。二人はその車の下も見てみた。\n「ミケ、おうちに帰ろう」\nゆきはもう一度ミケの名前を呼んだ。でも、聞こえたのは遠くを走る車の音だけだった。\n\n道のいちばん奥に、小さな白い家があった。家の横には細い道があった。ゆきはその道の入り口で止まって、ミケの名前を呼んだ。\n少し待つと、家の裏から小さな声が聞こえた。\n「ニャー」\n「今の、ミケかな？」\nゆきが小さな声で聞いた。けんは家の裏の方を見た。でも、入り口からは何も見えなかった。\n「もう一回、呼んでみて」\nゆきは細い道に一歩入って、今度は少し大きな声でミケを呼んだ。二人はそのまま耳をすませた。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 353,
+        "above": 0.028,
+        "atLevel": 0.059,
+        "sentenceWords": 11.75,
+        "longSentence": 17,
+        "clauses": 0.292,
+        "variety": 0.7
+      }
+    }
+  }
+}

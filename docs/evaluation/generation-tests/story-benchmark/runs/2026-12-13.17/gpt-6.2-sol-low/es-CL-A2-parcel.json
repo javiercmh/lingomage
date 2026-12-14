@@ -1,0 +1,75 @@
+{
+  "id": "es-CL-A2-parcel",
+  "language": "es-CL",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:35:35.620Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "paquete",
+        "meaning": "parcel"
+      },
+      {
+        "word": "igual",
+        "meaning": "the same"
+      },
+      {
+        "word": "nombre",
+        "meaning": "name"
+      },
+      {
+        "word": "mío",
+        "meaning": "mine"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Possessives: mi and mío",
+        "explanation": "Use mi before paquete and mío on its own to say the parcel is yours."
+      }
+    ],
+    "guidance": "Follow each parcel across the counter and reuse paquete, nombre and mío to say which one belongs to whom.",
+    "story": {
+      "names": [
+        "Camila",
+        "Pablo"
+      ],
+      "characters": [
+        "Camila: customer picking up her parcel",
+        "Pablo: shopkeeper with a parcel of his own"
+      ],
+      "goal": "Camila’s pickup of her parcel",
+      "problem": "Two identical parcels with the names facing down",
+      "events": [
+        "Camila’s arrival at the counter for her parcel",
+        "Pablo’s handoff of his own parcel, mistaken for Camila’s because both look the same",
+        "Camila’s turn of the parcel to check the name; discovery of Pablo’s name",
+        "Return of Pablo’s parcel; check of Camila’s name on the other parcel before pickup"
+      ],
+      "openThread": ""
+    }
+  },
+  "title": "Dos paquetes iguales",
+  "story": "Camila llegó al mesón de la tienda.\n\n—Hola, Pablo. ¿Llegó mi paquete?\n\n—Sí, llegó esta mañana.\n\nHabía dos paquetes iguales en el mesón, con los nombres hacia abajo. Pablo le pasó a Camila el paquete que estaba más cerca.\n\nCamila dio vuelta el paquete y leyó el nombre.\n\n—Este no es mío. Aquí dice «Pablo».\n\n—Ah, entonces ese es mi paquete —dijo Pablo.\n\nCamila le devolvió el paquete y Pablo lo dejó a su lado. Luego dio vuelta el otro y lo puso frente a Camila. Esta vez, el nombre quedó a la vista.\n\n—Sí, este es mío —dijo Camila al leer su nombre.\n\nCamila tomó su paquete, pero antes de irse miró el de Pablo otra vez. Los dos tenían una estrella azul en una esquina.\n\n—Pablo, ¿tú también compraste algo en la librería?\n\nPablo miró la estrella y sonrió.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 144,
+        "above": 0.014,
+        "atLevel": 0.076,
+        "sentenceWords": 9.9,
+        "longSentence": 14,
+        "clauses": 0,
+        "variety": 0.683
+      }
+    }
+  }
+}

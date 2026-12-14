@@ -1,0 +1,81 @@
+{
+  "id": "de-A2-chapter",
+  "language": "de",
+  "level": "A2",
+  "scope": "chapter",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:43:25.897Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "suchen",
+        "meaning": "to look for"
+      },
+      {
+        "word": "rufen",
+        "meaning": "to call out"
+      },
+      {
+        "word": "der Garten",
+        "meaning": "garden"
+      },
+      {
+        "word": "leise",
+        "meaning": "quietly"
+      },
+      {
+        "word": "die Tür",
+        "meaning": "door"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Perfekt with haben",
+        "explanation": "Use haben and put the past participle at the end of a main clause to say what someone did."
+      }
+    ],
+    "guidance": "Follow where the neighbours look and what they hear; reuse suchen, rufen and leise.",
+    "story": {
+      "names": [
+        "Mia",
+        "Ben",
+        "Momo"
+      ],
+      "characters": [
+        "Mia: Momo’s owner",
+        "Ben: Mia’s next-door neighbour",
+        "Momo: Mia’s cat"
+      ],
+      "goal": "Mia’s search for Momo before dark",
+      "problem": "No sign of Momo in his usual spots",
+      "events": [
+        "Momo absent at dinner; Mia asking Ben for help",
+        "Search under parked cars on their street, Momo’s usual hiding places",
+        "Ben’s offer to check his garden, another favourite spot",
+        "Mia’s call by Ben’s shed; a quiet meow behind its closed door"
+      ],
+      "openThread": "Opening Ben’s shed to see if the cat inside is Momo"
+    }
+  },
+  "title": "Wo ist Momo?",
+  "story": "Am Abend stellte Mia einen kleinen Teller mit Futter auf den Küchenboden. Sonst kam ihr Kater Momo sofort in die Küche, aber heute blieb der Teller voll. Mia suchte unter dem Bett und hinter dem Sofa. Dann ging sie zur Haustür und rief: „Momo, komm essen!“ Draußen war es noch hell, aber nicht mehr lange.\n\nMia klingelte bei Ben. Er wohnte direkt neben ihr. „Hast du Momo gesehen?“, fragte sie. „Ich habe schon in der ganzen Wohnung gesucht.“\n\n„Heute noch nicht“, sagte Ben. „Aber ich kann dir helfen.“ Er zog seine Schuhe an und kam mit.\n\nAuf der Straße standen viele Autos. Momo saß oft unter dem blauen Auto vor Mias Haus. Mia sah darunter, aber da war nur ein altes Blatt. Ben suchte unter den anderen Autos auf der Straße. Beim letzten Auto hörte Mia etwas und blieb stehen. Doch es war nur ein Blatt, das über die Straße flog.\n\n„Hier ist er nicht“, sagte Ben. „Aber gestern habe ich ihn in meinem Garten gesehen. Da sitzt er gern unter dem Tisch.“\n\n„Dann suchen wir dort“, sagte Mia. „Jetzt wird es schon dunkel.“\n\nBen öffnete die Gartentür. Mia ging zuerst zum Tisch und sah darunter. Der Platz war leer. Dann ging sie zu dem kleinen Holzhaus hinten im Garten. Dort hatte Ben sein Fahrrad und seine Gartensachen. Die Tür war zu.\n\n„Momo?“, rief Mia. Sie wartete einen Moment. Hinter der Tür hörte sie ein leises „Miau“.\n\n„Ben, komm mal her“, sagte sie leise. „Ich glaube, hier ist eine Katze.“\n\nBen kam zu ihr. Jetzt hörte er das leise „Miau“ auch. „Den Schlüssel habe ich in der Küche“, sagte er. „Ich hole ihn schnell.“\n\nMia blieb vor der Tür sitzen. „Ich bin noch da“, sagte sie leise. Gleich würde Ben zurückkommen. Dann konnten sie nachsehen, ob es wirklich Momo war.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 303,
+        "above": 0.04,
+        "atLevel": 0.059,
+        "sentenceWords": 7.58,
+        "longSentence": 11,
+        "clauses": 0.083,
+        "variety": 0.818
+      }
+    }
+  }
+}

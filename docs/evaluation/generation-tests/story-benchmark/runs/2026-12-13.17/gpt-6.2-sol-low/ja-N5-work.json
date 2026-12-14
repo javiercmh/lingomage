@@ -1,0 +1,154 @@
+{
+  "id": "ja-N5-work",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:40:38.075Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "お弁当",
+        "meaning": "packed lunch",
+        "reading": "おべんとう"
+      },
+      {
+        "word": "ここ",
+        "meaning": "here"
+      },
+      {
+        "word": "食べる",
+        "meaning": "to eat",
+        "reading": "たべる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Place + で",
+        "explanation": "Use で after a place to show where an action happens."
+      }
+    ],
+    "guidance": "Choose a place to eat and say what you eat there, using ここ, お弁当, and 食べる.",
+    "story": {
+      "names": [
+        "田中",
+        "山田"
+      ],
+      "characters": [
+        "田中: new colleague on the first day",
+        "山田: colleague with a packed lunch"
+      ],
+      "goal": "A place for 田中 to eat lunch",
+      "problem": "An empty chair beside 山田, but 田中 unsure whether it is free",
+      "events": [
+        "田中 at the table with a packed lunch, asking about the empty seat",
+        "山田 offering the seat and inviting 田中 to eat there",
+        "Both opening their own packed lunches and eating together"
+      ],
+      "openThread": "Getting to know each other"
+    }
+  },
+  "draft": {
+    "title": "ここでお昼",
+    "story": "今日は田中さんの仕事の初日です。お昼です。田中さんはお弁当を持って、山田さんのテーブルに来ます。山田さんのとなりにだれもいません。\n「ここ、いいですか」\n「はい。ここでいっしょに食べましょう」\n田中さんはとなりにすわります。二人はお弁当を開けます。田中さんはごはんを食べます。山田さんは小さなトマトを食べます。\n田中さんは山田さんのお弁当を見ます。\n「山田さんはトマトが好きですか」"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 9,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "初日",
+        "times": 1
+      },
+      {
+        "word": "トマト",
+        "times": 2
+      },
+      {
+        "word": "わり",
+        "times": 1
+      },
+      {
+        "word": "お昼",
+        "times": 2
+      },
+      {
+        "word": "弁当",
+        "times": 3,
+        "planned": true
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "田中さんはお弁当を持って、山田さんのテーブルに来ます。",
+        "words": 15,
+        "wordsAboveLevel": [
+          "弁当"
+        ]
+      },
+      {
+        "text": "田中さんは山田さんのお弁当を見ます。",
+        "words": 11,
+        "wordsAboveLevel": [
+          "弁当"
+        ]
+      },
+      {
+        "text": "今日は田中さんの仕事の初日です。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "初日"
+        ]
+      },
+      {
+        "text": "田中さんはとなりにすわります。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "わり"
+        ]
+      }
+    ]
+  },
+  "title": "ここでお弁当",
+  "story": "田中さんは今日からここで働きます。お弁当を持っています。山田さんのテーブルに来ます。山田さんのとなりにだれもいません。\n「ここ、いいですか」\n「はい。ここでいっしょに食べましょう」\n田中さんはすわります。二人はお弁当を開けます。田中さんはごはんを食べます。山田さんはトマトを食べます。\n田中さんは山田さんのお弁当を見ます。\n「山田さんはトマトが好きですか」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 104,
+        "above": 0.067,
+        "atLevel": 1,
+        "sentenceWords": 9,
+        "longSentence": 15,
+        "clauses": 0.222,
+        "variety": 0.654
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 98,
+        "above": 0.051,
+        "atLevel": 1,
+        "sentenceWords": 8.22,
+        "longSentence": 12,
+        "clauses": 0.222,
+        "variety": 0.657
+      }
+    }
+  }
+}

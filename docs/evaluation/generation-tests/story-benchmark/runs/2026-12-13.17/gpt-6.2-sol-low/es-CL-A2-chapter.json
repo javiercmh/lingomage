@@ -1,0 +1,78 @@
+{
+  "id": "es-CL-A2-chapter",
+  "language": "es-CL",
+  "level": "A2",
+  "scope": "chapter",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:35:42.622Z",
+  "seconds": 19,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "vecino",
+        "meaning": "neighbour"
+      },
+      {
+        "word": "buscar",
+        "meaning": "to look for"
+      },
+      {
+        "word": "calle",
+        "meaning": "street"
+      },
+      {
+        "word": "patio",
+        "meaning": "yard"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "porque",
+        "explanation": "Use porque to give a simple reason for an action."
+      }
+    ],
+    "guidance": "Follow the search from the front door to the yard, and reuse buscar, gato and calle.",
+    "story": {
+      "names": [
+        "Ana",
+        "Diego",
+        "Luna"
+      ],
+      "characters": [
+        "Ana: Luna’s owner",
+        "Diego: Ana’s next-door neighbour",
+        "Luna: Ana’s missing cat"
+      ],
+      "goal": "Find Luna and bring her home",
+      "problem": "Luna out of sight after slipping through Ana’s front door",
+      "events": [
+        "Ana checks in front of her house and asks Diego to help",
+        "Diego remembers seeing a cat run toward the end of the street",
+        "Both walk to the last house, where Ana calls Luna",
+        "A meow from behind the yard gate; Ana spots Luna between the bars",
+        "Ana rings the doorbell for help opening the gate"
+      ],
+      "openThread": "Who will open the gate so Ana can take Luna home?"
+    }
+  },
+  "title": "¿Dónde está Luna?",
+  "story": "Ana abrió la puerta de su casa para recoger una bolsa. En ese momento, Luna, su gata, salió a la calle. Ana dejó la bolsa en el suelo y salió detrás de Luna, pero ya no la vio.\n\nPrimero miró debajo del auto y después llamó a Luna desde la puerta. Esperó un poco, pero la gata no volvió. Entonces vio a su vecino Diego, que estaba regando las plantas.\n\n—Diego, ¿me ayudas a buscar a Luna? Salió de la casa y no sé dónde está.\n\n—Hace un rato vi correr a una gata hacia el final de la calle —dijo Diego—. Era gris, como Luna.\n\nDiego dejó de regar y salió a la calle con Ana.\n\nCaminaron despacio porque querían mirar bien debajo de los autos. Cerca del final de la calle, Diego vio algo gris junto a una puerta, pero era solo una bolsa.\n\nCuando llegaron a la última casa, Ana se paró frente al portón. Era de metal y tenía barras. Entre las barras se podía ver el patio.\n\n—¡Luna! —llamó Ana.\n\nAl principio no oyó nada. Llamó otra vez y entonces se oyó un «miau» al otro lado del portón.\n\nAna se acercó y miró entre las barras. Luna estaba en el patio, debajo de una silla. Cuando vio a Ana, se levantó y caminó hasta el portón. Ana puso una mano entre las barras y Luna acercó la cabeza.\n\n—Hola, Luna. Ya te encontré —dijo Ana.\n\nLa gata no podía pasar entre las barras, y el portón estaba cerrado. Diego vio un timbre al lado del portón y se lo mostró a Ana.\n\n—Voy a tocar —dijo Ana—. A lo mejor hay alguien en casa.\n\nAna tocó el timbre y esperó con la mano junto al portón. Luna se sentó al otro lado. Después de unos segundos, Diego oyó pasos dentro de la casa.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 312,
+        "above": 0.051,
+        "atLevel": 0.083,
+        "sentenceWords": 10.77,
+        "longSentence": 14,
+        "clauses": 0.182,
+        "variety": 0.719
+      }
+    }
+  }
+}

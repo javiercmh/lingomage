@@ -1,0 +1,164 @@
+{
+  "id": "ja-N5-birthday",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:39:35.691Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "花",
+        "meaning": "flower",
+        "reading": "はな"
+      },
+      {
+        "word": "おばあちゃん",
+        "meaning": "grandma"
+      },
+      {
+        "word": "赤い",
+        "meaning": "red",
+        "reading": "あかい"
+      },
+      {
+        "word": "買う",
+        "meaning": "buy",
+        "reading": "かう"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "を",
+        "explanation": "Put を after the thing someone buys."
+      }
+    ],
+    "guidance": "Show each brother pointing to a flower. Reuse 花 and おばあちゃん as they choose, then reuse 赤い and 買う when they buy the flowers.",
+    "story": {
+      "names": [
+        "けん",
+        "ゆう"
+      ],
+      "characters": [
+        "けん, older brother",
+        "ゆう, younger brother"
+      ],
+      "goal": "Flowers for their grandma",
+      "problem": "Different flower colors for the same gift",
+      "events": [
+        "At the flower shop, けん points to a red flower for Grandma",
+        "ゆう points to a white flower for Grandma",
+        "Both brothers choose and buy one flower of each color as one gift"
+      ],
+      "openThread": "Grandma’s reaction to the flowers"
+    }
+  },
+  "draft": {
+    "title": "おばあちゃんの花",
+    "story": "花屋にけんと弟のゆうがいます。\nけんは赤い花を指さします。「おばあちゃんにこの花を買いましょう」\nゆうは白い花を指さします。「ぼくは白い花がいいです」\nけんは白い花も見ます。「じゃあ、赤い花と白い花を一本ずつ買いましょう」\n二人は花を買います。お店の人は二本の花をいっしょに包みます。\nゆうは花を持ちます。「おばあちゃん、どっちの花が好きですかね」"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 8,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "指さし",
+        "times": 2,
+        "rare": true
+      },
+      {
+        "word": "花屋",
+        "times": 1
+      },
+      {
+        "word": "ばあちゃん",
+        "times": 3,
+        "planned": true
+      },
+      {
+        "word": "包み",
+        "times": 1
+      },
+      {
+        "word": "かね",
+        "times": 1
+      },
+      {
+        "word": "ぼく",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "お店の人は二本の花をいっしょに包みます。",
+        "words": 14,
+        "wordsAboveLevel": [
+          "包み"
+        ]
+      },
+      {
+        "text": "おばあちゃん、どっちの花が好きですかね」",
+        "words": 9,
+        "wordsAboveLevel": [
+          "ばあちゃん",
+          "かね"
+        ]
+      },
+      {
+        "text": "花屋にけんと弟のゆうがいます。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "花屋"
+        ]
+      },
+      {
+        "text": "じゃあ、赤い花と白い花を一本ずつ買いましょう」",
+        "words": 13
+      }
+    ]
+  },
+  "title": "おばあちゃんの花",
+  "story": "けんと弟のゆうは花屋にいます。\nけんは赤い花を指さします。「おばあちゃんにこの花を買いましょう」\nゆうは白い花を指さします。「白い花がいいです」\nけんは白い花も見ます。「赤い花を一本買いましょう。白い花も一本買いましょう」\n二人は花を買います。お店の人は二本の花をいっしょに包みます。\nゆうは花を持ちます。「おばあちゃんはどっちの花が好きですか」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 100,
+        "above": 0.07,
+        "atLevel": 1,
+        "sentenceWords": 8.29,
+        "longSentence": 14,
+        "clauses": null,
+        "variety": 0.569,
+        "aroundSpeech": true
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 102,
+        "above": 0.049,
+        "atLevel": 1,
+        "sentenceWords": 8.29,
+        "longSentence": 14,
+        "clauses": null,
+        "variety": 0.497,
+        "aroundSpeech": true
+      }
+    }
+  }
+}

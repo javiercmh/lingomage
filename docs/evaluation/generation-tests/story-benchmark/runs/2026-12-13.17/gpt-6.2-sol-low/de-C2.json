@@ -1,0 +1,98 @@
+{
+  "id": "de-C2",
+  "language": "de",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:44:51.355Z",
+  "seconds": 48,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "ausgestellt auf",
+        "meaning": "issued for"
+      },
+      {
+        "word": "nun mal",
+        "meaning": "just the way it is"
+      },
+      {
+        "word": "es dabei belassen",
+        "meaning": "leave it at that"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Konjunktiv I in der indirekten Rede",
+        "explanation": "Use Konjunktiv I to relay what someone said without adopting it as the narrator’s own claim."
+      },
+      {
+        "focus": "Satzklammer im gesprochenen Deutsch",
+        "explanation": "A speaker can place a detail after the closing verb to add it as an afterthought."
+      }
+    ],
+    "guidance": "Use the attentive, sympathetic ‘we’ of regulars waiting on the same platform. Mara speaks in familiar shorthand; Jonas keeps the du but switches to ticket-office phrasing when she suggests changing his ticket, turning a shared decision into a personal one. Leave unstated that Jonas booked the other destination deliberately: he points to the destination before Mara finishes unfolding his ticket, stops her from pressing the change button, and already has the onward connection saved on his phone.",
+    "story": {
+      "names": [
+        "Mara",
+        "Jonas",
+        "Köln",
+        "Bonn"
+      ],
+      "characters": [
+        "Mara — friend expecting a shared trip",
+        "Jonas — friend holding the other ticket",
+        "Platform regulars — collective narrators"
+      ],
+      "goal": "Mara’s plan to travel to Köln with Jonas",
+      "problem": "Jonas’s ticket to Bonn",
+      "events": [
+        "Mara’s platform check for Köln",
+        "Side-by-side ticket comparison",
+        "Jonas’s finger on Bonn before the ticket fully unfolds",
+        "Mara’s offer to change his booking",
+        "Jonas’s interruption before the change tap",
+        "Saved onward connection on Jonas’s phone",
+        "Mara’s solo boarding"
+      ],
+      "openThread": "Jonas’s reason for choosing Bonn"
+    }
+  },
+  "draft": {
+    "title": "Bis Köln",
+    "story": "Wir stehen morgens meistens unter der Uhr, nicht weil sie richtig geht, sondern weil das Dach dort weit genug vorsteht. Mara und Jonas stellten sich sonst zu uns. An diesem Morgen blieb Mara gleich oben an der Treppe stehen und sah zur Anzeigetafel, während Jonas sich mit zwei Kaffeebechern an den Leuten vorbeischob, die auf der letzten Stufe erst einmal die Lage sondieren mussten.\n\n„Fünf stimmt“, sagte sie, als er bei ihr war. „Köln, acht Uhr zwölf. Gib mal deins, dann gucken wir nach den Plätzen.“\n\nEr stellte die Becher auf die Fensterbank des Wartehäuschens und zog einen gefalteten Ausdruck aus der Jacke. Mara hatte ihre Fahrkarte schon auf dem Handy geöffnet und legte den Ausdruck daneben. Sie hatte das Blatt noch nicht ganz auseinandergezogen, da setzte Jonas den Zeigefinger auf die Zeile mit dem Zielbahnhof. Unter seiner Fingerspitze stand Bonn Hbf.\n\n„Du sitzt doch bei mir“, sagte sie.\n\n„Bis Köln ist es derselbe Zug.“\n\nSie schob sein Blatt ein Stück nach links, bis die beiden Abfahrtszeiten auf gleicher Höhe standen. „Wagen sechs hab ich genommen, extra. Da ist der Ausgang in Köln gleich gegenüber.“\n\nJonas hob einen der Becher an und fragte, ob sie den mit Milch habe. Sie nahm ihm den anderen ab, ohne auf den Deckel zu sehen.\n\n„Warte. Die Buchung hab ich ja noch, von gestern.“ Sie wischte über den Bildschirm. „Ich stell das eben um. Dann steigen wir zusammen aus, und gut.“\n\nJonas legte zwei Finger an den Rand ihres Handys. Er fasste es kaum an; sie zog den Daumen trotzdem zurück.\n\n„Bitte nimm keine Änderung an meiner Buchung vor.“\n\nWir kannten Jonas als einen, der Mara den Rest ihrer Sätze überließ, auch wenn er ihn längst wusste. Jetzt wartete er, bis sie ganz zu ihm aufsah.\n\n„Deine Buchung“, sagte sie. „Klar.“\n\nEr nahm die Hand weg. Hinter uns bat die Lautsprecherstimme darum, Reisende erst aussteigen zu lassen; wir rückten schon einmal unter der Uhr zusammen. Jonas holte sein Handy heraus, und Mara, die sich bereits nach der Treppe umgedreht hatte, sah noch einmal hin. Auf dem Display stand unter »Gespeicherte Verbindungen« eine Fahrt ab Bonn, mit einem Umstieg in Beuel. Jonas zog die Ansicht ein Stück hoch, bis auch die Abfahrt in Bonn zu sehen war.\n\n„Elf Minuten“, sagte Mara.\n\n„Reicht, wenn wir pünktlich sind.“\n\nSie setzte den Becher an, trank aber nicht. Als der Zug einrollte, faltete sie seinen Ausdruck an der alten Kante zusammen und reichte ihn ihm. Ihren Becher nahm sie mit zur Tür von Wagen sechs. Jonas ging neben ihr her, bis die erste Reisende mit ihrem Koffer zwischen ihnen durchmusste. Danach stand er noch da, wo er ihr Platz gemacht hatte.\n\nMara stieg ein und wandte sich auf der obersten Stufe um. „Soll ich dir in Köln Bescheid sagen?“\n\nDer Mann hinter ihr hob seinen Koffer schon an. Sie trat zur Seite, weiter in den Wagen hinein, und Jonas setzte seinen Becher auf der Fensterbank ab, neben dem hellen Ring, den ihrer hinterlassen hatte."
+  },
+  "title": "Bis Köln",
+  "story": "Wir halten uns morgens meist unter der Uhr. Nach ihr richten wir uns nicht, aber das Dach steht dort weit genug vor. Mara und Jonas stellten sich sonst zu uns. An diesem Morgen blieb Mara gleich oben an der Treppe stehen und suchte die Tafel ab, während Jonas mit zwei Kaffeebechern an denen vorbeibalancierte, die auf der letzten Stufe erst einmal die Lage sondieren mussten.\n\n„Fünf stimmt“, sagte sie, als er bei ihr war. „Köln, acht Uhr zwölf. Gib mal deins, dann gucken wir nach den Plätzen.“\n\nEr stellte die Becher aufs Fensterbrett des Wartehäuschens und zog einen gefalteten Ausdruck aus der Jacke. Mara hatte ihre Fahrkarte schon auf dem Handy aufgerufen und hielt den Ausdruck daneben. Sie war mit dem Auffalten noch nicht fertig, da hatte Jonas den Zeigefinger schon auf der Zeile mit dem Zielbahnhof. Unter seiner Fingerspitze stand Bonn Hbf.\n\n„Du sitzt doch bei mir“, sagte sie.\n\n„Bis Köln ist es derselbe Zug.“\n\nSie rückte sein Blatt nach links, bis die beiden Abfahrtszeiten auf einer Höhe standen. „Wagen sechs hab ich genommen, extra. Da ist der Ausgang in Köln gleich gegenüber.“\n\nJonas hob einen der Becher an und fragte, ob sie den mit Milch wolle. Sie nahm ihm den anderen ab, ohne auf den Deckel zu sehen.\n\n„Warte. Die Buchung hab ich ja noch, von gestern.“ Sie wischte über den Bildschirm. „Ich stell das eben um. Dann steigen wir zusammen aus, und gut.“\n\nNoch ehe ihr Daumen auf die Schaltfläche kam, legte Jonas zwei Finger an den Rand des Handys. Er berührte es kaum; sie zog den Daumen trotzdem zurück.\n\n„Bitte nimm keine Änderung an meiner Buchung vor.“\n\nSonst ließ Jonas sie ausreden, selbst wenn sie ihm zum dritten Mal sagte, wann ein Zug gehe. Jetzt wartete er, bis sie vom Display aufsah. „Meine Fahrkarte ist nun mal auf Bonn ausgestellt. Ich möchte es dabei belassen.“\n\n„Deine Buchung“, sagte sie. „Klar.“\n\nEr nahm die Hand weg. Aus dem Lautsprecher kam die Bitte, erst aussteigen zu lassen; wir rückten unter der Uhr schon mal zusammen. Jonas holte sein Handy heraus, und Mara, die sich schon zur Treppe gewandt hatte, sah noch einmal hin. Unter »Gespeicherte Verbindungen« stand eine Fahrt ab Bonn mit Umstieg in Beuel. Jonas schob die Anzeige ein Stück nach oben, bis auch die Abfahrtszeit in Bonn zu sehen war.\n\n„Elf Minuten“, sagte Mara.\n\n„Für den Umstieg reicht das, sofern wir pünktlich sind.“\n\nSie setzte den Becher an, trank aber nicht. Als der Zug einrollte, legte sie den Ausdruck wieder in den alten Falz und gab ihn Jonas zurück. Mit ihrem Becher ging sie zur Tür von Wagen sechs. Jonas ging neben ihr her, bis eine Frau mit ihrem Koffer zwischen ihnen durchmusste. Er blieb stehen, wo er der Frau Platz gemacht hatte.\n\nMara stieg ein und wandte sich auf der obersten Stufe um. „Soll ich dir in Köln Bescheid sagen?“\n\nDer Mann hinter ihr hob schon seinen Koffer an. Sie trat zur Seite, weiter in den Wagen hinein, und Jonas stellte seinen Becher wieder aufs Fensterbrett, neben den hellen Ring, den ihrer hinterlassen hatte.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 497,
+        "above": 0.038,
+        "atLevel": 0.038,
+        "sentenceWords": 14.14,
+        "longSentence": 20,
+        "clauses": 0.464,
+        "variety": 0.858
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 511,
+        "above": 0.035,
+        "atLevel": 0.035,
+        "sentenceWords": 13.55,
+        "longSentence": 20,
+        "clauses": 0.345,
+        "variety": 0.853
+      }
+    }
+  }
+}

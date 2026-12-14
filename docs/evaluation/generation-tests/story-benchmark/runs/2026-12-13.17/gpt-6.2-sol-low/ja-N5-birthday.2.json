@@ -1,0 +1,187 @@
+{
+  "id": "ja-N5-birthday",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:39:37.702Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "おばあさん",
+        "meaning": "grandmother"
+      },
+      {
+        "word": "プレゼント",
+        "meaning": "gift"
+      },
+      {
+        "word": "カップ",
+        "meaning": "cup"
+      },
+      {
+        "word": "買う",
+        "meaning": "to buy",
+        "reading": "かう"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Noun + を + verb",
+        "explanation": "Use を after the thing someone looks at or buys."
+      }
+    ],
+    "guidance": "Have both brothers look at the same cups and reuse カップ and プレゼント when they choose what to buy.",
+    "story": {
+      "names": [
+        "はる",
+        "ゆう"
+      ],
+      "characters": [
+        "はる: older brother",
+        "ゆう: younger brother"
+      ],
+      "goal": "A gift for their grandmother",
+      "problem": "Different favorite cups on the shop shelf",
+      "events": [
+        "Brothers looking at cups for Grandma’s gift",
+        "Haru’s red pick, Yuu’s blue pick; Yuu’s reminder of Grandma’s favorite color, blue",
+        "Both choosing the blue cup; Haru paying and taking the gift"
+      ],
+      "openThread": "Grandma’s reaction to the gift"
+    }
+  },
+  "draft": {
+    "title": "おばあちゃんのプレゼント",
+    "story": "はると弟のゆうは、店でカップを見ます。おばあちゃんのプレゼントを買います。\n\nはるは赤いカップを手に取ります。\n「この赤いカップはどう？」\nゆうは青いカップを指さします。\n「おばあちゃんは青が好きだよ」\nはるは赤いカップを棚にもどします。\n「じゃあ、青いカップにしよう」\n\nはるはレジでお金をはらいます。店の人からプレゼントの袋を受け取ります。\nゆうは袋を見ます。\n「おばあちゃん、よろこぶかな？」"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 9,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "指さし",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "よろ",
+        "times": 1
+      },
+      {
+        "word": "受け取り",
+        "times": 1
+      },
+      {
+        "word": "らい",
+        "times": 1
+      },
+      {
+        "word": "ばあちゃん",
+        "times": 4
+      },
+      {
+        "word": "ぶ",
+        "times": 1
+      },
+      {
+        "word": "袋",
+        "times": 2
+      },
+      {
+        "word": "レジ",
+        "times": 1
+      },
+      {
+        "word": "棚",
+        "times": 1
+      },
+      {
+        "word": "プレゼント",
+        "times": 3,
+        "planned": true
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "店の人からプレゼントの袋を受け取ります。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "プレゼント",
+          "袋",
+          "受け取り"
+        ]
+      },
+      {
+        "text": "「おばあちゃん、よろこぶかな？」",
+        "words": 7,
+        "wordsAboveLevel": [
+          "ばあちゃん",
+          "よろ",
+          "ぶ"
+        ]
+      },
+      {
+        "text": "はるはレジでお金をはらいます。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "レジ",
+          "らい"
+        ]
+      },
+      {
+        "text": "おばあちゃんのプレゼントを買います。",
+        "words": 7,
+        "wordsAboveLevel": [
+          "ばあちゃん",
+          "プレゼント"
+        ]
+      }
+    ]
+  },
+  "title": "おばあさんのプレゼント",
+  "story": "はると弟のゆうは店でカップを見る。おばあさんのプレゼントを買う。\n\nはるは赤いカップを手に取る。\n「このカップはどう？」\nゆうは青いカップを指さす。\n「おばあさんは青が好きだよ」\nはるは赤いカップをもどす。\n「じゃあ、青いカップを買おう」\n\nはるはお金をはらう。店の人からプレゼントのふくろをもらう。\nゆうはふくろを見る。\n「おばあさん、うれしいかな？」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 100,
+        "above": 0.14,
+        "atLevel": 1,
+        "sentenceWords": 8.75,
+        "longSentence": 12,
+        "clauses": 0.25,
+        "variety": 0.625
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 85,
+        "above": 0.094,
+        "atLevel": 1,
+        "sentenceWords": 7.63,
+        "longSentence": 11,
+        "clauses": 0.25,
+        "variety": 0.616
+      }
+    }
+  }
+}

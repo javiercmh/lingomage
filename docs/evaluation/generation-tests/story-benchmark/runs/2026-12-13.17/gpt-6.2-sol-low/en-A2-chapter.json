@@ -1,0 +1,78 @@
+{
+  "id": "en-A2-chapter",
+  "language": "en",
+  "level": "A2",
+  "scope": "chapter",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:46:03.687Z",
+  "seconds": 66,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "look for",
+        "meaning": "try to find"
+      },
+      {
+        "word": "call",
+        "meaning": "say a name out loud"
+      },
+      {
+        "word": "gate",
+        "meaning": "a door in a fence"
+      },
+      {
+        "word": "hear",
+        "meaning": "notice a sound"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Simple past for story actions",
+        "explanation": "Use the simple past to tell what the neighbours did in order."
+      }
+    ],
+    "guidance": "After reading, retell one part using 'looked for', 'called', or 'heard'.",
+    "story": {
+      "names": [
+        "Mia",
+        "Ben",
+        "Pip"
+      ],
+      "characters": [
+        "Mia: Pip’s owner",
+        "Ben: Mia’s neighbour",
+        "Pip: Mia’s cat"
+      ],
+      "goal": "Mia’s search for Pip before dark",
+      "problem": "No sign of Pip on their street",
+      "events": [
+        "Mia at her front door, calling Pip at dinner time",
+        "No answer; Ben from next door joining the search",
+        "Both checking under parked cars along their street",
+        "Ben stopping at his garden gate after a soft meow",
+        "Mia calling Pip again to check; another meow from inside Ben’s garden"
+      ],
+      "openThread": "Whether the cat in Ben’s garden is Pip"
+    }
+  },
+  "title": "Where Is Pip?",
+  "story": "At dinner time, Mia put a bowl of food by the front door. She opened the door and called, “Pip! Dinner!” Pip usually ran to the door when she called, but this time he didn’t come. Mia waited a little longer, then went outside.\n\nBen, her neighbour, was coming home with a bag of apples. “Have you seen Pip?” Mia asked.\n\n“Not since this morning,” Ben said. “He was asleep in the sun by my front door.”\n\nMia looked up at the sky. “It’s going to get dark soon. I want to find him before then.”\n\n“I’ll help,” said Ben. He put his apples down by his door and came back to Mia.\n\nThey started with the cars on their side of the street. Mia looked under a small white car, and Ben checked under the car behind it. There was nothing under the white car. Under the other car, Ben saw something move, but it was only a dry leaf.\n\nAt the end of the street, Mia called Pip again. They stood still and listened. A bus went past on the next street, but after that, everything was quiet.\n\n“Let’s go back on the other side,” Ben said. “We haven’t looked under those cars yet.”\n\nThey checked the cars on the way back, but they didn’t see Pip. Just as they reached Ben’s house, Ben stopped at his garden gate.\n\n“Wait,” he said. “Did you hear that?”\n\nMia shook her head. She could only hear the leaves moving in the wind.\n\n“I think I heard a cat,” said Ben. He put his hand on the gate, but Mia asked him to wait. She went close to the gate and called, “Pip?”\n\nThis time, she heard it too: a soft meow from inside Ben’s garden. Mia looked through the gate, but a big bush was in the way.\n\n“Is that your Pip?” Ben asked.\n\n“I don’t know,” Mia said. She kept her eyes on the bush as Ben opened the gate.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 334,
+        "above": 0.015,
+        "atLevel": 0.027,
+        "sentenceWords": 10.3,
+        "longSentence": 15,
+        "clauses": 0.087,
+        "variety": 0.795
+      }
+    }
+  }
+}

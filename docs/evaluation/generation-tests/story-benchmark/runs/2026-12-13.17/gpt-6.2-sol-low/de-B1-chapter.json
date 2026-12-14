@@ -1,0 +1,86 @@
+{
+  "id": "de-B1-chapter",
+  "language": "de",
+  "level": "B1",
+  "scope": "chapter",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:43:42.966Z",
+  "seconds": 31,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "die Katze vermissen",
+        "meaning": "to miss the cat and wonder where it is"
+      },
+      {
+        "word": "nach der Katze suchen",
+        "meaning": "to look for the cat"
+      },
+      {
+        "word": "unter dem Auto nachsehen",
+        "meaning": "to check under the car"
+      },
+      {
+        "word": "der Hinterhof",
+        "meaning": "the yard behind the building"
+      },
+      {
+        "word": "miauen",
+        "meaning": "to meow"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Verb-final order in weil clauses",
+        "explanation": "Put the finite verb at the end of a weil clause that gives a reason."
+      },
+      {
+        "focus": "Dative after two-way prepositions for location",
+        "explanation": "Use the dative after prepositions such as unter and vor when saying where someone or something is."
+      }
+    ],
+    "guidance": "Use Perfekt naturally in dialogue about the cat's last sighting. Make Hinterhof clear by having the neighbours walk through a passage to the yard behind the building.",
+    "story": {
+      "names": [
+        "Mara",
+        "Jonas",
+        "Mimi"
+      ],
+      "characters": [
+        "Mara: Mimi's owner",
+        "Jonas: Mara's next-door neighbour",
+        "Mimi: cat usually home by dinner"
+      ],
+      "goal": "Mara's search for Mimi before dark",
+      "problem": "No sign of Mimi in her usual spots",
+      "events": [
+        "Mimi's untouched dinner; Mara asking Jonas for help at his door",
+        "Jonas's afternoon sighting of Mimi by the passage across the street",
+        "Both neighbours checking under parked cars along the way",
+        "Search of the yard beyond the passage; faint meow near a closed shed",
+        "Second meow after Mara calls; Jonas spotting the shed owner's flat number on the door"
+      ],
+      "openThread": "Getting the shed opened and finding out whether the cat inside is Mimi"
+    }
+  },
+  "title": "Wo steckt Mimi?",
+  "story": "Um sieben Uhr stand Mimis Futter wie jeden Abend in der Küche. Normalerweise saß die Katze schon neben ihrem Napf, bevor Mara die Dose öffnete. Heute war der Napf noch voll. Mara sah auf dem Balkon und unter dem Sofa nach. Dann ging sie noch einmal in den kleinen Garten vor dem Haus. Auch auf der Bank, wo Mimi gern in der Sonne lag, war sie nicht.\n\nMara machte sich Sorgen, weil Mimi sonst nie so spät zum Fressen kam. Sie zog ihre Jacke an und klingelte bei Jonas, ihrem Nachbarn. Er öffnete die Tür mit einem Geschirrtuch in der Hand.\n\n„Hast du Mimi heute gesehen?“, fragte Mara. „Ich vermisse sie seit dem Nachmittag.“\n\n„Ja, gegen vier“, sagte Jonas. „Ich habe sie auf der anderen Straßenseite gesehen, vor dem Durchgang neben den Briefkästen. Sie hat sich dort geputzt. Als ich mit meinem Einkauf zurückgekommen bin, war sie weg.“\n\nMara wusste, welchen Durchgang er meinte. Sie war schon oft daran vorbeigegangen, aber noch nie hindurch.\n\n„Kommst du mit? Ich möchte sie finden, bevor es dunkel wird.“\n\nJonas legte das Geschirrtuch weg und zog seine Schuhe an.\n\nDraußen blieben sie zuerst vor einem weißen Auto stehen. Mara ging in die Knie und sah darunter nach. Mimi hatte sich schon einmal unter einem Auto versteckt, weil ein Hund sie erschreckt hatte. Diesmal lag dort nur ein trockenes Blatt. Jonas ging ein Stück weiter und leuchtete mit seinem Handy unter einen blauen Wagen. Auch dort war keine Katze.\n\n„Mimi!“, rief Mara. Sie wartete, bis ein Fahrrad vorbeigefahren war, und rief noch einmal. Wenn Mimi in der Nähe war, kam sie nicht immer sofort. Manchmal hörte man erst ihr Miauen und sah sie dann zwischen zwei Autos hervorkommen. Aber diesmal blieb es still.\n\nAuf der anderen Straßenseite zeigte Jonas auf die Briefkästen. „Da hat sie gesessen. Fast genau da, wo du jetzt stehst.“\n\nNeben den Briefkästen führte ein schmaler Durchgang zwischen zwei Häusern hindurch. Die beiden gingen hinein und kamen in einen kleinen Hinterhof. Hinter den Häusern war es viel ruhiger als auf der Straße. An einer Wand standen Mülltonnen, und neben einer Bank wuchs ein großer Busch. Ganz hinten stand ein Geräteschuppen mit einer grünen Tür.\n\nMara schaute unter der Bank nach, während Jonas hinter den Mülltonnen suchte. Dann rief sie Mimi wieder. Sie wollte schon um den Busch herumgehen, als sie ein leises Miauen hörte.\n\n„Hast du das gehört?“ Sie blieb stehen.\n\nJonas nickte und zeigte zum Schuppen. „Ich glaube, es kam von da hinten.“\n\nSie gingen zur grünen Tür. Mara drückte vorsichtig auf die Klinke, aber die Tür war abgeschlossen. Neben dem Schuppen war nur ein schmaler Streifen Erde. Jonas leuchtete auch dort mit dem Handy hin. Er sah keine Katze.\n\nMara kniete sich vor die Tür. „Mimi? Ich bin hier.“\n\nWieder miaute eine Katze, diesmal etwas lauter. Mara war erleichtert, weil das Miauen tatsächlich aus dem Schuppen kam. Ob es Mimi war, konnte sie aber noch nicht sagen. Sie wollte am liebsten gleich die Tür öffnen und nachsehen.\n\n„Hier steht etwas“, sagte Jonas. Er hielt sein Handy näher an die Tür. Über der Klinke klebte ein kleiner Zettel, auf dem stand: „Bei Fragen zum Schuppen bitte in Wohnung 6 klingeln.“\n\n„Dann gehe ich nach vorn zu den Briefkästen“, sagte Jonas. „Bleib du hier. Wenn es Mimi ist, hört sie deine Stimme.“\n\nMara ging einen Schritt zurück, damit sie nicht direkt vor der Tür saß, und setzte sich auf die Bank. Als Jonas im Durchgang verschwand, rief sie noch einmal leise nach Mimi. Dann wartete sie darauf, dass in Wohnung sechs jemand die Tür öffnete.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 595,
+        "above": 0.071,
+        "atLevel": 0.089,
+        "sentenceWords": 9.81,
+        "longSentence": 14,
+        "clauses": 0.234,
+        "variety": 0.84
+      }
+    }
+  }
+}

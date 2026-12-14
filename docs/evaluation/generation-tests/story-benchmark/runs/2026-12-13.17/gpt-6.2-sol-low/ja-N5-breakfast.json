@@ -1,0 +1,178 @@
+{
+  "id": "ja-N5-breakfast",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:38:27.270Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "パン",
+        "meaning": "bread"
+      },
+      {
+        "word": "ジャム",
+        "meaning": "jam"
+      },
+      {
+        "word": "お皿",
+        "meaning": "plate",
+        "reading": "おさら"
+      },
+      {
+        "word": "置く",
+        "meaning": "put down",
+        "reading": "おく"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Place に + 置きます",
+        "explanation": "Use に to show where you put something."
+      }
+    ],
+    "guidance": "Show each step of making toast. Reuse パン, ジャム, and お皿 as the food goes onto the plates.",
+    "story": {
+      "names": [
+        "ゆみ",
+        "はる"
+      ],
+      "characters": [
+        "ゆみ: mother",
+        "はる: son"
+      ],
+      "goal": "はる: breakfast for both",
+      "problem": "Bread and jam ready, but no plates on the table",
+      "events": [
+        "ゆみ with bread and jam; はる sets out two plates",
+        "ゆみ puts bread on both plates; はる asks for jam on his",
+        "ゆみ spreads jam on はる’s bread and on her own; both sit down"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "パンとジャム",
+    "story": "朝です。お母さんのゆみはパンとジャムをテーブルに置きます。お皿がありません。\n「はる、お皿を二枚おねがいします」\nはるはお皿を二枚出します。テーブルに置きます。\nゆみはパンを焼きます。二枚のお皿にパンを一枚ずつ置きます。\n「ぼくのパンにジャムをぬってください」\nゆみははるのパンにジャムをぬります。自分のパンにもぬります。\n二人はテーブルにすわります。\n「お母さん、牛乳も飲みますか？」"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 8,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "ぬり",
+        "times": 2,
+        "rare": true
+      },
+      {
+        "word": "おねがい",
+        "times": 1
+      },
+      {
+        "word": "わり",
+        "times": 1
+      },
+      {
+        "word": "皿",
+        "times": 4,
+        "planned": true
+      },
+      {
+        "word": "焼き",
+        "times": 1
+      },
+      {
+        "word": "ジャム",
+        "times": 4,
+        "planned": true
+      },
+      {
+        "word": "ぼく",
+        "times": 1
+      },
+      {
+        "word": "枚",
+        "times": 4
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "二枚のお皿にパンを一枚ずつ置きます。",
+        "words": 13,
+        "wordsAboveLevel": [
+          "枚",
+          "皿"
+        ]
+      },
+      {
+        "text": "「はる、お皿を二枚おねがいします」",
+        "words": 9,
+        "wordsAboveLevel": [
+          "皿",
+          "枚",
+          "おねがい"
+        ]
+      },
+      {
+        "text": "ゆみははるのパンにジャムをぬります。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "ジャム",
+          "ぬり"
+        ]
+      },
+      {
+        "text": "はるはお皿を二枚出します。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "皿",
+          "枚"
+        ]
+      }
+    ]
+  },
+  "title": "パンとジャム",
+  "story": "朝です。お母さんのゆみはパンとジャムをテーブルに置きます。お皿はありません。\n「はる、お皿を二つ出してください」\nはるはお皿を二つ出します。テーブルに置きます。\nゆみはパンを焼きます。お皿にパンを置きます。もう一つのお皿にもパンを置きます。\n「ぼくのパンにジャムをぬってください」\nゆみははるのパンにジャムをぬります。自分のパンにもジャムをぬります。\n二人はテーブルにすわります。\n「お母さん、牛乳も飲みますか？」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 104,
+        "above": 0.115,
+        "atLevel": 1,
+        "sentenceWords": 7.7,
+        "longSentence": 13,
+        "clauses": 0.1,
+        "variety": 0.513
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 109,
+        "above": 0.064,
+        "atLevel": 1,
+        "sentenceWords": 7.55,
+        "longSentence": 11,
+        "clauses": 0.091,
+        "variety": 0.477
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "de-C2-parcel",
+  "language": "de",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:45:11.453Z",
+  "seconds": 53,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "aushändigen",
+        "meaning": "hand over to the recipient"
+      },
+      {
+        "word": "für jemanden bestimmt sein",
+        "meaning": "be meant for someone"
+      },
+      {
+        "word": "allerdings",
+        "meaning": "though; introducing a reservation"
+      },
+      {
+        "word": "nur zu",
+        "meaning": "go ahead; a warm invitation"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal particle doch in invitations",
+        "explanation": "In an invitation, doch can soften the nudge to do something the other person is hesitating to do."
+      },
+      {
+        "focus": "Distancing sollen for reported information",
+        "explanation": "Sollen can pass on a claim without vouching for it."
+      }
+    ],
+    "guidance": "Use slow, lyrical third person close to Marta, attentive to light on the counter, the sound of paper and the movement of hands. Nina begins with easy familiarity, but Marta retreats into formal pickup language when they disagree; Nina matches that formality until Marta can check the labels without feeling hurried. Never state that Nina sent Marta a birthday gift: let Marta’s birthday card by the till, Nina’s distinctive handwriting on the smaller parcel and Nina’s insistence that Marta open it rather than file it together make that clear.",
+    "story": {
+      "names": [
+        "Marta",
+        "Nina",
+        "Fink"
+      ],
+      "characters": [
+        "Marta Fink — shopkeeper running a parcel counter",
+        "Nina Fink — regular customer, no relation"
+      ],
+      "goal": "Nina’s pickup of her own parcel",
+      "problem": "Two parcels under the same surname; conflicting assumptions about the smaller one",
+      "events": [
+        "Nina’s collection notice at the counter",
+        "Marta’s placement of both parcels on Nina’s side",
+        "Nina’s push of the smaller parcel back toward Marta",
+        "Marta’s formal request to see the notice again",
+        "Pickup code match on the larger parcel",
+        "Marta’s given name on the smaller parcel beneath a folded label corner",
+        "Nina’s encouragement to open it now",
+        "Marta’s hand finding the end of the ribbon"
+      ],
+      "openThread": "Contents of Marta’s parcel"
+    }
+  },
+  "draft": {
+    "title": "Die andere Seite des Tresens",
+    "story": "Um diese Stunde fiel das Licht so flach durch die Scheibe, dass Marta auf dem Tresen jeden Schnitt sah, den sie je mit dem Paketmesser ins Holz gezogen hatte. Neben der Kasse stand seit dem Morgen eine gelbe Karte. Ihre Schwester hatte eine Kerze darauf gemalt, mit so viel rotem Filzstift, dass sich das Papier an der Flamme wellte.\n\n»Na, hast du was für mich?« Nina Fink legte ihr Handy auf den Tresen und drehte es mit zwei Fingern zu Marta hin. »Soll gestern schon angekommen sein. Ich hab die Nachricht erst in der Straßenbahn gesehen.«\n\nHinten im Regal standen zwei Pakete unter Fink. Das größere war ein schlichter Karton, das kleinere steckte in grauem Papier und war mit einem blauen Band verschnürt. Auf dem kleinen Adressaufkleber war nur der Nachname zu lesen. Marta hatte beide am Morgen nebeneinandergestellt; für eine zweite Fink brauchte sie im Laden gewöhnlich keinen Platz.\n\n»Heute gibt’s Nachschlag«, sagte sie und schob beide Pakete auf Ninas Seite.\n\nNina fing das kleine mit der flachen Hand ab und schob es zurück. Das Papier strich leise über das Holz.\n\n»Das bleibt bei dir.«\n\n»Du kannst es auch nächste Woche holen. Aber wenn du schon mal da bist …«\n\n»Marta, das ist nicht für mich.«\n\nNina ließ die Hand noch auf dem Paket liegen, und Marta, die es schon wieder hatte hinüberschieben wollen, zog ihre zurück. Es kam vor, dass jemand zu Hause die falsche Benachrichtigung öffnete oder am Tresen plötzlich nur noch wusste, was ungefähr in seinem Karton sein sollte. Für gewöhnlich half es, sich an die Reihenfolge zu halten.\n\n»Dürfte ich Ihre Abholbenachrichtigung noch einmal sehen?«\n\nNina nahm die Hand vom Papier. »Selbstverständlich.« Sie entsperrte das Handy und legte es so hin, dass Marta die ganze Zeile lesen konnte. »Lassen Sie sich ruhig Zeit.«\n\nDie letzten vier Stellen stimmten mit denen auf dem großen Karton überein. Marta las sie ein zweites Mal. Nina sah inzwischen zur Scheibe hinaus, wo sich im Glas die gelbe Karte spiegelte. Erst als Marta den großen Karton ein Stück vorschob, nahm sie ihn an sich.\n\n»Den kann ich Ihnen aushändigen«, sagte Marta. Das letzte Wort stand noch einen Augenblick zwischen ihnen, ordentlich wie ein leerer Karton, den niemand mehr brauchte.\n\nAm kleinen Paket hatte sich die obere Ecke des Aufklebers nach innen gefaltet. Marta strich sie mit dem Daumennagel glatt. Über dem Nachnamen kam ihr Vorname zum Vorschein. Das M hatte einen viel zu langen ersten Strich. Auf Ninas Zetteln, die sie ihr vor dem Urlaub brachte, fing das Wort Montag genauso an, als müsste der Rest der Woche darunter Platz finden.\n\nMarta nahm das Paket hoch und drehte sich halb zum Regal.\n\n»Mach’s doch hier auf«, sagte Nina. Sie hatte den großen Karton schon unter dem Arm, blieb aber am Tresen stehen.\n\n»Ich müsste nur eben …« Marta sah auf die freie Stelle im Regal.\n\n»Nur zu. Es ist gerade keiner da.«\n\nMarta stellte das Paket neben die Kasse. Dabei stieß sie an die gelbe Karte, die sich zur Seite neigte. Nina richtete sie auf, ohne sie umzudrehen. Die Schleife war so fest gezogen, dass Marta zunächst nur den Knoten unter den Fingern spürte. Dann fand sie das Ende des Bandes, das flach am Papier anlag."
+  },
+  "title": "Die andere Seite des Tresens",
+  "story": "Um diese Stunde strich das Licht so flach durch die Scheibe, dass auf dem Tresen selbst die alten Schnitte wieder zutage traten. In manchen blieb der Staub hängen, andere glänzten bis auf den Grund. Neben der Kasse stand seit dem Morgen die gelbe Karte. Ihre Schwester hatte eine Kerze darauf gemalt und die Flamme so lange mit rotem Filzstift ausgemalt, bis sich das Papier wellte.\n\n»Na, hast du was für mich?« Nina Fink legte ihr Handy auf den Tresen und drehte es mit zwei Fingern zu Marta hin. »Soll gestern schon angekommen sein. Hab die Nachricht erst in der Straßenbahn gesehen.«\n\nHinten im Regal standen zwei Pakete unter Fink. Das größere war ein schlichter Karton, das kleinere steckte in grauem Papier, mit einem blauen Band verschnürt. Auf dem kleinen Adressaufkleber war nur der Nachname zu lesen. Marta hatte die beiden am Morgen nebeneinandergestellt; für eine zweite Fink musste sie im Regal sonst kein Fach freihalten.\n\n»Heute gibt’s Nachschlag«, sagte sie und schob beide Pakete auf Ninas Seite.\n\nNina fing das kleine mit der flachen Hand ab und schob es zurück. Das Papier raschelte leise auf dem Holz.\n\n»Das bleibt bei dir.«\n\n»Du kannst es auch nächste Woche abholen. Aber wenn du schon mal da bist …«\n\n»Marta, das ist nicht für mich bestimmt.«\n\nNina ließ die Hand auf dem Paket liegen. Marta hatte schon wieder danach gegriffen und zog die Finger zurück. Es kam vor, dass jemand die falsche Nachricht vorzeigte und dann, mitten beim Suchen, anfing, den Inhalt des Kartons zu beschreiben. Die Reihenfolge war einfach: erst der Code, dann das Paket.\n\n»Dürfte ich Ihre Abholbenachrichtigung noch einmal sehen?«\n\nNina nahm die Hand vom Papier. »Selbstverständlich.« Sie entsperrte das Handy und rückte es so weit vor, bis Marta die ganze Zeile sehen konnte. »Lassen Sie sich ruhig Zeit.«\n\nDie letzten vier Stellen stimmten mit denen auf dem großen Karton überein. Marta ging sie ein zweites Mal durch. Nina blickte inzwischen zur Scheibe hinaus; im Glas stand, blass und verkehrt herum, die gelbe Karte. Erst als Marta den großen Karton ein Stück vorschob, nahm Nina ihn an sich.\n\n»Den kann ich Ihnen aushändigen«, sagte Marta. »Bei dem anderen müsste ich allerdings noch einmal nachsehen.«\n\nDie obere Ecke des kleinen Aufklebers hatte sich nach innen gefaltet. Marta fuhr mit dem Daumennagel darunter und strich sie glatt. Über dem Nachnamen stand jetzt ihr Vorname. Das M setzte mit einem viel zu langen Strich an. Auf den Zetteln, die Nina ihr vor dem Urlaub brachte, fing der Montag genauso an, als müsste der Rest der Woche darunter Platz finden.\n\nMarta hob das Paket an und wandte sich halb zum Regal.\n\n»Mach’s doch hier auf.« Nina hatte den großen Karton schon unter dem Arm, blieb aber am Tresen stehen.\n\n»Ich müsste nur eben …« Marta sah auf die freie Stelle im Regal.\n\n»Nur zu. Ist doch gerade keiner da.«\n\nMarta stellte das Paket neben die Kasse und streifte dabei die gelbe Karte. Nina fing sie mit einem Finger ab und stellte sie wieder gerade. Die Schleife war fest angezogen; Marta bekam erst nur den Knoten zu fassen. Dann fand sie das Ende des Bandes, flach am Papier.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 539,
+        "above": 0.033,
+        "atLevel": 0.033,
+        "sentenceWords": 13.11,
+        "longSentence": 29,
+        "clauses": 0.667,
+        "variety": 0.858
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 526,
+        "above": 0.036,
+        "atLevel": 0.036,
+        "sentenceWords": 13.11,
+        "longSentence": 22,
+        "clauses": 0.222,
+        "variety": 0.858
+      }
+    }
+  }
+}

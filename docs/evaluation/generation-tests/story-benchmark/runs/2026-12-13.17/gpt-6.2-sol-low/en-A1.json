@@ -1,0 +1,103 @@
+{
+  "id": "en-A1",
+  "language": "en",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:44:56.397Z",
+  "seconds": 19,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "ticket",
+        "meaning": "paper for a train trip"
+      },
+      {
+        "word": "train",
+        "meaning": "vehicle that runs on railway tracks"
+      },
+      {
+        "word": "go",
+        "meaning": "travel to a place"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "My and your",
+        "explanation": "Use my for your own ticket and your for the other person's ticket."
+      }
+    ],
+    "guidance": "Point to each friend's ticket as you read, then use ticket, train, and go to say where each friend is going.",
+    "story": {
+      "names": [
+        "Mia",
+        "Ben",
+        "York",
+        "Leeds"
+      ],
+      "characters": [
+        "Mia: Ben’s friend, with a ticket to York",
+        "Ben: Mia’s friend, with a ticket to Leeds"
+      ],
+      "goal": "Mia’s plan to take the same train as Ben",
+      "problem": "Tickets to different cities",
+      "events": [
+        "Mia’s ticket check at the station before choosing a train",
+        "Ben’s ticket check after Mia mentions York",
+        "Side-by-side comparison, each holding their own ticket: York and Leeds"
+      ],
+      "openThread": "Separate trains or new tickets"
+    }
+  },
+  "draft": {
+    "title": "Two Train Tickets",
+    "story": "Mia and Ben are at the train station.\n\n“Let’s take the same train,” says Mia. She looks at her ticket. “My ticket says York. What does your ticket say?”\n\nBen looks at his ticket. “My ticket says Leeds.”\n\nThey hold their tickets next to each other. Mia points to her ticket. “Look. York.”\n\nBen points to his ticket. “And here it says Leeds. Do we need two different trains?”\n\n“Or do we need new tickets?” asks Mia."
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [],
+    "hardestSentences": [
+      {
+        "text": "Mia and Ben are at the train station.",
+        "words": 8
+      },
+      {
+        "text": "They hold their tickets next to each other.",
+        "words": 8
+      }
+    ]
+  },
+  "title": "Two Train Tickets",
+  "story": "Mia and Ben are at a train station.\n\n“Let’s take the same train,” says Mia. Mia looks at her ticket. “My ticket says York. What does your ticket say?”\n\nBen looks at his ticket. “My ticket says Leeds.”\n\nBen holds his ticket. Mia holds her ticket next to Ben’s ticket. Mia points to her ticket. “Look. York.”\n\nBen points to his ticket. “This says Leeds. Do we need to go on two different trains?”\n\n“Or do we need new tickets?” asks Mia.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 80,
+        "above": 0,
+        "atLevel": 1,
+        "sentenceWords": 5.43,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.589
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 85,
+        "above": 0,
+        "atLevel": 1,
+        "sentenceWords": 5.25,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.491
+      }
+    }
+  }
+}

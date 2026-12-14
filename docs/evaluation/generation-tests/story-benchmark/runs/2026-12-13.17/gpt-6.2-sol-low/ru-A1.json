@@ -1,0 +1,134 @@
+{
+  "id": "ru-A1",
+  "language": "ru",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:33:12.758Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "билет",
+        "meaning": "ticket"
+      },
+      {
+        "word": "поезд",
+        "meaning": "train"
+      },
+      {
+        "word": "куда",
+        "meaning": "where to"
+      },
+      {
+        "word": "смотреть",
+        "meaning": "to look"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "в + destination",
+        "explanation": "Use в with the accusative to say which city a train goes to."
+      }
+    ],
+    "guidance": "Have each friend look at their own ticket and read the city name aloud; reuse билет, поезд, and куда as they compare.",
+    "story": {
+      "names": [
+        "Анна",
+        "Миша",
+        "Москва",
+        "Тула"
+      ],
+      "characters": [
+        "Анна: friend with the Moscow ticket",
+        "Миша: friend with the Tula ticket"
+      ],
+      "goal": "Анна’s wish to take the same train as Миша",
+      "problem": "Different cities on their tickets",
+      "events": [
+        "At the station, Анна’s question about their train",
+        "Each friend checking their own ticket and reading its city aloud: Moscow for Анна, Tula for Миша",
+        "Tickets side by side for a final check"
+      ],
+      "openThread": "Which city the friends choose"
+    }
+  },
+  "draft": {
+    "title": "Два билета",
+    "story": "Анна и Миша на вокзале. Анна хочет ехать с Мишей.\n\n— Куда едет наш поезд? — спрашивает Анна.\n\nАнна смотрит на свой билет.\n\n— Москва. Мой поезд едет в Москву. А куда едет твой поезд?\n\nМиша смотрит на свой билет.\n\n— Тула. Мой поезд едет в Тулу.\n\nАнна кладёт свой билет рядом с билетом Миши. На одном билете — «Москва», на другом — «Тула».\n\n— Так куда мы едем? — спрашивает Миша. — В Москву или в Тулу?"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "вокзале",
+        "times": 1
+      },
+      {
+        "word": "поезд",
+        "times": 4,
+        "planned": true
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "— Так куда мы едем? — спрашивает Миша. — В Москву или в Тулу?",
+        "words": 11
+      },
+      {
+        "text": "Анна и Миша на вокзале.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "вокзале"
+        ]
+      },
+      {
+        "text": "— Куда едет наш поезд? — спрашивает Анна.",
+        "words": 6,
+        "wordsAboveLevel": [
+          "поезд"
+        ]
+      },
+      {
+        "text": "Мой поезд едет в Москву.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "поезд"
+        ]
+      }
+    ]
+  },
+  "title": "Два билета",
+  "story": "Анна и Миша на вокзале. Анна хочет ехать с Мишей.\n\nАнна спрашивает:\n— Куда едет наш поезд?\n\nАнна смотрит на свой билет.\n— Москва. Мой поезд — в Москву. А твой поезд куда едет?\n\nМиша смотрит на свой билет.\n— Тула. Мой поезд — в Тулу.\n\nАнна кладёт свой билет рядом с билетом Миши. На билете Анны — «Москва». На билете Миши — «Тула».\n\nМиша спрашивает:\n— Куда мы едем? В Москву или в Тулу?",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 71,
+        "above": 0.028,
+        "atLevel": 1,
+        "sentenceWords": 5.6,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.529
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 69,
+        "above": 0.029,
+        "atLevel": 1,
+        "sentenceWords": 4.57,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.515
+      }
+    }
+  }
+}

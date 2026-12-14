@@ -1,0 +1,73 @@
+{
+  "id": "en-A2",
+  "language": "en",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:45:05.417Z",
+  "seconds": 14,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "ticket",
+        "meaning": "pass for a train ride"
+      },
+      {
+        "word": "check",
+        "meaning": "look at something to make sure it is right"
+      },
+      {
+        "word": "different",
+        "meaning": "not the same"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "but",
+        "explanation": "Use “but” to join two ideas that are different in an important way."
+      }
+    ],
+    "guidance": "Compare the two tickets using “ticket,” “different,” and “but.”",
+    "story": {
+      "names": [
+        "Mia",
+        "Sam",
+        "York",
+        "Leeds"
+      ],
+      "characters": [
+        "Mia: friend with a ticket to York",
+        "Sam: friend with a ticket to Leeds"
+      ],
+      "goal": "Mia’s trip to York with Sam",
+      "problem": "Tickets to different cities",
+      "events": [
+        "Mia and Sam at the station for their trip to York",
+        "Sam checking his own ticket for the train time and noticing Leeds",
+        "Mia showing Sam the word York on her own ticket",
+        "Both taking their own tickets to the ticket desk for help"
+      ],
+      "openThread": "Whether Sam can change his ticket and travel with Mia"
+    }
+  },
+  "title": "Two Tickets",
+  "story": "Mia and Sam stood by the big clock at the railway station. They wanted to go to York together, but Sam couldn't remember the train time. He took out his ticket to check.\n\n“Ten twenty,” he said. Then he looked at the ticket again. “Wait. This says Leeds.”\n\nMia took out her ticket and pointed to the word York. Sam held his ticket next to hers. The tickets looked the same, but the names were different.\n\n“Did you buy a ticket to Leeds?” Mia asked.\n\n“I wanted one for York,” Sam said. He looked up at the clock. “We still have ten minutes.”\n\nThey took their tickets to the ticket desk. Sam put his ticket on the desk, and Mia put hers beside it.\n\n“Can I change this?” Sam asked. “I want to take the same train as my friend.”\n\nThe woman at the desk looked at both tickets. “Let me check,” she said.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 156,
+        "above": 0.013,
+        "atLevel": 0.026,
+        "sentenceWords": 8.31,
+        "longSentence": 13,
+        "clauses": 0,
+        "variety": 0.735
+      }
+    }
+  }
+}

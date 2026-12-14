@@ -1,0 +1,102 @@
+{
+  "id": "de-B2",
+  "language": "de",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:44:18.178Z",
+  "seconds": 52,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Reiseziel",
+        "meaning": "destination"
+      },
+      {
+        "word": "die Buchungsbestätigung",
+        "meaning": "booking confirmation"
+      },
+      {
+        "word": "etwas übersehen",
+        "meaning": "to miss a detail"
+      },
+      {
+        "word": "auf einen späteren Zug umbuchen",
+        "meaning": "to switch a booking to a later train"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Indirect questions with ob and question words",
+        "explanation": "Use verb-final order when a character checks whether something is possible or asks which train to take."
+      }
+    ],
+    "guidance": "Let the friends compare their tickets in dialogue. Make Buchungsbestätigung clear by showing the destination in the confirmation email, and make umbuchen clear by showing the new departure time.",
+    "story": {
+      "names": [
+        "Mara",
+        "Jonas",
+        "Freiburg im Breisgau",
+        "Freiburg (Elbe)"
+      ],
+      "characters": [
+        "Mara — friend with the intended ticket",
+        "Jonas — friend who booked his own ticket in a hurry"
+      ],
+      "goal": "Mara's plan to travel with Jonas to Freiburg im Breisgau",
+      "problem": "Different destinations on the friends' tickets just before departure",
+      "events": [
+        "Mara's request to compare tickets after Jonas mentions a different first train",
+        "Side-by-side check of Mara's Freiburg im Breisgau ticket and Jonas's Freiburg (Elbe) ticket",
+        "Jonas's recollection of selecting the first result for Freiburg without reading the full name",
+        "Jonas's booking app offering a change to the intended destination, but only on a later train",
+        "Mara's decision to wait and change her own departure so they can travel together",
+        "Both friends confirming their new bookings and checking the full destination on each ticket"
+      ],
+      "openThread": "The later train still to come"
+    }
+  },
+  "draft": {
+    "title": "Welches Freiburg?",
+    "story": "Noch sechs Minuten bis zur Abfahrt. Mara stand mit Jonas vor der Anzeigetafel und schob ihm einen der beiden Kaffeebecher zu. „Gleis sieben. Komm, wir müssen los.“\n\nJonas nahm den Becher, blieb aber stehen. „Wieso sieben? Mein Zug nach Hamburg fährt von Gleis drei.“\n\n„Nach Hamburg?“ Mara zog ihr Handy aus der Tasche. „Zeig mal dein Ticket. Ich will sehen, welche Verbindung du gebucht hast.“\n\nJonas öffnete die Buchungsbestätigung, die er gestern per E-Mail bekommen hatte. Mara hielt ihr Handy neben seins. Unter „Reiseziel“ stand auf ihrem Ticket „Freiburg im Breisgau“. In seiner E-Mail stand „Freiburg (Elbe)“.\n\n„Ich hab einfach den ersten Treffer genommen“, sagte Jonas. Er las den Ortsnamen noch einmal. „Den Zusatz hab ich übersehen.“\n\nAuf der Anzeigetafel blinkte neben Maras Zug jetzt „Bitte einsteigen“. Jonas nickte in Richtung der Gleise. „Fahr schon mal. Ich schaue, ob ich das Ticket ändern kann.“\n\nMara blieb stehen. Während Jonas auf seinem Handy durch die Buchung ging, nahm sie einen Schluck Kaffee. Die beiden hatten seit Monaten kein ganzes Wochenende mehr zusammen verbracht. Sie wollte nicht schon wieder irgendwo sitzen und auf eine Nachricht von ihm warten.\n\n„Ich kann das Reiseziel ändern“, sagte Jonas schließlich. „Aber nach Freiburg im Breisgau bekomme ich erst um elf Uhr zweiundvierzig einen Platz.“\n\n„Dann buche ich auf den späteren Zug um.“\n\n„Du hast doch einen Fensterplatz.“\n\n„Und zwei Stunden Zeit, um mir wieder einen zu suchen.“ Mara öffnete ihre Buchung. „Sag mal, welche Zugnummer steht bei dir?“\n\nAls beide die Änderung bestätigt hatten, hielten sie ihre Handys noch einmal nebeneinander. Jonas las von seinem neuen Ticket vor: „Elf Uhr zweiundvierzig. Freiburg im Breisgau.“ Mara fuhr mit dem Finger über dieselbe Zeile auf ihrem Bildschirm.\n\nÜber ihnen verschwand ihre ursprüngliche Verbindung von der Anzeigetafel. Jonas hob seinen Becher. „Bis elf Uhr zweiundvierzig wird der kalt.“\n\nMara deutete auf die freien Plätze am Bahnhofscafé. „Dann trinken wir ihn jetzt. Und du erzählst mir, was du für heute Nachmittag geplant hast. Davon weiß ich nämlich immer noch nichts.“"
+  },
+  "findings": {
+    "reads": "easier"
+  },
+  "title": "Welches Freiburg?",
+  "story": "Als Mara Jonas vor der Anzeigetafel einen der beiden Kaffeebecher reichte, blieben noch sechs Minuten bis zur Abfahrt. „Gleis sieben. Komm, wir müssen los.“\n\nJonas nahm den Becher, rührte sich aber nicht. „Wieso sieben? Mein Zug nach Hamburg fährt von Gleis drei.“\n\n„Nach Hamburg?“ Mara zog ihr Handy aus der Tasche. „Zeig mal dein Ticket. Ich will sehen, welche Verbindung du gebucht hast.“\n\nJonas öffnete die Buchungsbestätigung, die er am Abend zuvor per E-Mail bekommen hatte, und Mara hielt ihr Handy neben seins. Unter „Reiseziel“ stand auf ihrem Ticket „Freiburg im Breisgau“, während in seiner Bestätigung „Freiburg (Elbe)“ stand.\n\n„Ich hatte es eilig und hab den ersten Treffer genommen.“ Jonas las den Ortsnamen noch einmal. „Den Zusatz hab ich übersehen.“\n\nNeben Maras Verbindung blinkte inzwischen „Bitte einsteigen“. Jonas nickte in Richtung der Gleise. „Fahr schon mal. Ich schaue, ob ich das Ticket ändern kann.“\n\nStatt zu Gleis sieben zu gehen, nahm Mara einen Schluck Kaffee, während Jonas in der App nach einer anderen Verbindung suchte. Die beiden hatten seit Monaten kein ganzes Wochenende mehr zusammen verbracht, und Mara wollte nicht schon wieder irgendwo sitzen und auf eine Nachricht von ihm warten.\n\n„Ich kann das Reiseziel ändern“, sagte Jonas schließlich. „Aber erst im Zug um elf Uhr zweiundvierzig ist noch ein Platz frei.“\n\n„Dann buche ich auf den späteren Zug um.“\n\n„Du hast doch einen Fensterplatz.“\n\n„Vielleicht krieg ich wieder einen.“ Mara öffnete ihre Buchung. „Sag mal, welche Zugnummer steht bei dir?“\n\nNachdem beide ihre Umbuchung bestätigt hatten, hielten sie die Handys erneut nebeneinander. „Elf Uhr zweiundvierzig. Freiburg im Breisgau“, las Jonas vor, während Mara mit dem Finger über dieselben Angaben auf ihrem neuen Ticket fuhr.\n\nÜber ihnen verschwand die Verbindung von Gleis sieben von der Anzeigetafel. Jonas hob seinen Becher. „Bis elf Uhr zweiundvierzig ist der Kaffee kalt.“\n\nMara deutete auf die freien Plätze am Bahnhofscafé. „Dann trinken wir ihn jetzt. Und du erzählst mir, was du für heute Nachmittag geplant hast. Davon weiß ich nämlich immer noch nichts.“",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 334,
+        "above": 0.039,
+        "atLevel": 0.072,
+        "sentenceWords": 8.67,
+        "longSentence": 14,
+        "clauses": 0.111,
+        "variety": 0.873
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 332,
+        "above": 0.039,
+        "atLevel": 0.072,
+        "sentenceWords": 11.69,
+        "longSentence": 21,
+        "clauses": 0.231,
+        "variety": 0.878
+      }
+    }
+  }
+}

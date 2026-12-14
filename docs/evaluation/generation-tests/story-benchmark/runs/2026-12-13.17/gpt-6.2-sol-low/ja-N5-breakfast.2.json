@@ -1,0 +1,166 @@
+{
+  "id": "ja-N5-breakfast",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:38:25.288Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "パン",
+        "meaning": "bread"
+      },
+      {
+        "word": "たまご",
+        "meaning": "egg"
+      },
+      {
+        "word": "お皿",
+        "meaning": "plate",
+        "reading": "おさら"
+      },
+      {
+        "word": "のせる",
+        "meaning": "put on top"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Place に",
+        "explanation": "Use に to mark where you put something."
+      }
+    ],
+    "guidance": "Show each person putting one food on both plates; reuse パン, たまご, お皿, and のせる.",
+    "story": {
+      "names": [
+        "ゆい",
+        "そうた"
+      ],
+      "characters": [
+        "ゆい: mother",
+        "そうた: son"
+      ],
+      "goal": "そうた: breakfast for both",
+      "problem": "Two empty plates",
+      "events": [
+        "そうた puts bread on each plate",
+        "ゆい puts a fried egg on each slice",
+        "そうた gives ゆい her plate and takes his own"
+      ],
+      "openThread": "Eating breakfast together"
+    }
+  },
+  "draft": {
+    "title": "二人の朝ごはん",
+    "story": "台所に、からのお皿が二つあります。そうたは、お母さんのゆいと朝ごはんを作ります。\n\n「ぼくはパンをのせます」\nそうたは、二つのお皿にパンを一枚ずつのせます。\n「じゃあ、私はたまごを焼きます」\nゆいはたまごを二つ焼きます。パンに一つずつのせます。\n\nそうたは、お皿を一つゆいにわたします。もう一つは自分の前に置きます。\n「お母さん、いっしょに食べましょう」"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 10,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "皿",
+        "times": 3,
+        "planned": true
+      },
+      {
+        "word": "焼き",
+        "times": 2
+      },
+      {
+        "word": "たま",
+        "times": 2,
+        "planned": true
+      },
+      {
+        "word": "ぼく",
+        "times": 1
+      },
+      {
+        "word": "作り",
+        "times": 1
+      },
+      {
+        "word": "枚",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "そうたは、二つのお皿にパンを一枚ずつのせます。",
+        "words": 15,
+        "wordsAboveLevel": [
+          "皿",
+          "枚"
+        ]
+      },
+      {
+        "text": "「じゃあ、私はたまごを焼きます」",
+        "words": 8,
+        "wordsAboveLevel": [
+          "たま",
+          "焼き"
+        ]
+      },
+      {
+        "text": "ゆいはたまごを二つ焼きます。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "たま",
+          "焼き"
+        ]
+      },
+      {
+        "text": "そうたは、お母さんのゆいと朝ごはんを作ります。",
+        "words": 11,
+        "wordsAboveLevel": [
+          "作り"
+        ]
+      }
+    ]
+  },
+  "title": "二人の朝ごはん",
+  "story": "台所にからのお皿が二つあります。そうたはお母さんのゆいと朝ごはんを作ります。\n「パンをのせます」とそうたが言います。\nそうたは二つのお皿にパンをのせます。\n「じゃあ、たまごを焼きます」とゆいが言います。\nゆいはたまごを二つ焼きます。二つのパンにたまごをのせます。\nそうたはお皿を一つゆいにわたします。もう一つは自分の前に置きます。\n「お母さん、いっしょに食べましょう」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 96,
+        "above": 0.073,
+        "atLevel": 1,
+        "sentenceWords": 10,
+        "longSentence": 15,
+        "clauses": 0.286,
+        "variety": 0.515
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 102,
+        "above": 0.049,
+        "atLevel": 1,
+        "sentenceWords": 10,
+        "longSentence": 12,
+        "clauses": 0.286,
+        "variety": 0.459
+      }
+    }
+  }
+}

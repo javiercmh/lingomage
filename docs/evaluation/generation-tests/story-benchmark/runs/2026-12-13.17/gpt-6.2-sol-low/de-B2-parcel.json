@@ -1,0 +1,79 @@
+{
+  "id": "de-B2-parcel",
+  "language": "de",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:44:03.090Z",
+  "seconds": 37,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Abholbeleg",
+        "meaning": "parcel pickup receipt"
+      },
+      {
+        "word": "die Sendungsnummer",
+        "meaning": "parcel tracking number"
+      },
+      {
+        "word": "etwas mit etwas abgleichen",
+        "meaning": "check one thing against another"
+      },
+      {
+        "word": "jemandem gehören",
+        "meaning": "belong to someone"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Embedded questions with wem and welcher",
+        "explanation": "In an embedded question about ownership or identity, the finite verb goes at the end."
+      }
+    ],
+    "guidance": "Let each person have a clear reason for thinking the parcel is the right one. Make Sendungsnummer clear by showing the same digits on the pickup receipt and the parcel label.",
+    "story": {
+      "names": [
+        "Lea Berger",
+        "Mara Berger",
+        "Tobias"
+      ],
+      "characters": [
+        "Lea Berger, customer collecting her parcel",
+        "Tobias, shopkeeper handling parcel pickups",
+        "Mara Berger, absent recipient with the same surname"
+      ],
+      "goal": "Lea’s pickup of her own parcel",
+      "problem": "Two similar parcels addressed to different people named Berger",
+      "events": [
+        "Lea at the shop counter with her pickup receipt on her phone",
+        "Tobias’s retrieval of the nearer parcel after hearing the surname",
+        "Lea’s initial acceptance of the familiar-looking box",
+        "Lea’s discovery of Mara’s first name on the label before leaving",
+        "Tobias’s return of Mara’s parcel to the shelf and check of the other parcel’s tracking number against Lea’s receipt",
+        "Confirmed handover of Lea’s parcel"
+      ],
+      "openThread": ""
+    }
+  },
+  "title": "Ein Paket für Berger",
+  "story": "Lea legte ihr Handy auf den Ladentisch. Auf dem Display war der Abholbeleg zu sehen. Tobias schob die Kasse zu und zog seine Brille aus der Hemdtasche.\n\n„Auf welchen Namen?“, fragte er.\n\n„Berger.“\n\nEr drehte sich zum Regal um. Auf dem Paket direkt hinter ihm stand der Name in großen Buchstaben. Er zog es heraus und stellte es vor Lea auf den Tresen.\n\n„Das ging ja schnell“, sagte sie. Der flache braune Karton sah genauso aus wie der, in dem der Laden ihr letztes Paar Schuhe geschickt hatte. Sogar der blaue Klebestreifen war derselbe. Sie steckte das Handy ein, nahm das Paket und wollte es sich gerade unter den Arm klemmen. Dabei fiel ihr Blick auf das Adressfeld.\n\n„Moment mal. Hier steht Mara Berger. Ich heiße Lea.“\n\nTobias setzte die Brille auf und beugte sich über das Etikett. „Stimmt. Ich hab nur auf den Nachnamen geschaut.“\n\nLea stellte das Paket wieder ab. „Und ich nur auf den Karton.“\n\nTobias schob Maras Paket zurück ins Regal. Erst als er sich bückte, sah er auf dem unteren Brett einen zweiten flachen Karton mit blauem Klebestreifen. Diesmal las er den ganzen Namen, bevor er ihn auf den Tresen legte.\n\n„Lea Berger. Gleichen wir noch die Sendungsnummer mit dem Beleg ab?“\n\nLea holte das Handy wieder heraus und hielt es neben das Etikett. Die Nummer unter dem Strichcode endete auf 4816. Auf dem Abholbeleg standen dieselben vier Ziffern. Tobias fuhr mit dem Finger auch den Rest der Nummer ab und nickte.\n\n„Das hier gehört Ihnen.“\n\nLea nahm das Paket unter den Arm. Vom Ladentisch aus konnte sie Maras Karton im Regal sehen. „Ob sie sich wohl auch Schuhe bestellt hat?“\n\nTobias lächelte. „Das muss sie uns schon selbst erzählen.“",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 288,
+        "above": 0.056,
+        "atLevel": 0.073,
+        "sentenceWords": 9.95,
+        "longSentence": 17,
+        "clauses": 0.045,
+        "variety": 0.8
+      }
+    }
+  }
+}

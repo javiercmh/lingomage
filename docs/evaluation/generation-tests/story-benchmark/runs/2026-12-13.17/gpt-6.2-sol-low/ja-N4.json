@@ -1,0 +1,150 @@
+{
+  "id": "ja-N4",
+  "language": "ja",
+  "level": "N4",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:47:48.268Z",
+  "seconds": 25,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "駅",
+        "meaning": "train station",
+        "reading": "えき"
+      },
+      {
+        "word": "切符",
+        "meaning": "train ticket",
+        "reading": "きっぷ"
+      },
+      {
+        "word": "見せる",
+        "meaning": "to show",
+        "reading": "みせる"
+      },
+      {
+        "word": "違う",
+        "meaning": "to be different",
+        "reading": "ちがう"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜と思っていた",
+        "explanation": "Use this for what someone believed before finding out otherwise."
+      }
+    ],
+    "guidance": "After reading, retell how the friends noticed the difference, using 切符 and 見せる.",
+    "story": {
+      "names": [
+        "ゆい",
+        "けん"
+      ],
+      "characters": [
+        "Yui: friend planning a day trip",
+        "Ken: friend joining her"
+      ],
+      "goal": "Yui’s plan to take the same train as Ken",
+      "problem": "Tickets for different destinations",
+      "events": [
+        "Yui and Ken at the station gate, each with a ticket bought separately",
+        "Yui showing Ken her ticket to check which train to take",
+        "Ken checking his own ticket and spotting a different station name",
+        "Both stepping aside with their own tickets to decide where to go"
+      ],
+      "openThread": "Which destination they will choose"
+    }
+  },
+  "draft": {
+    "title": "二人の切符",
+    "story": "ゆいとけんは、駅の改札の前で会った。二人は一緒に出かけるつもりだったが、切符は別々に買った。\n「どの電車に乗るの？」\nゆいはそう聞いて、けんに切符を見せた。けんは自分の切符を出して、二枚を見くらべた。\n「あれ、駅の名前が違うよ。ぼくのは青山だけど、ゆいのは青川だよ」\n「えっ、青川で川を見に行くと思ってた」\n「ぼくは青山の公園に行くと思ってたよ」\n二人はほかの人が通れるように、改札の横に移動した。ゆいは自分の切符を見てから、けんに聞いた。\n「じゃあ、今日はどっちに行こうか？」"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 14,
+      "atMost": 10
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "通れる",
+        "times": 1
+      },
+      {
+        "word": "改札",
+        "times": 2
+      },
+      {
+        "word": "青山",
+        "times": 2
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "二人はほかの人が通れるように、改札の横に移動した。",
+        "words": 17,
+        "wordsAboveLevel": [
+          "通れる",
+          "改札"
+        ]
+      },
+      {
+        "text": "ぼくのは青山だけど、ゆいのは青川だよ」",
+        "words": 13,
+        "wordsAboveLevel": [
+          "青山"
+        ]
+      },
+      {
+        "text": "ゆいとけんは、駅の改札の前で会った。",
+        "words": 12,
+        "wordsAboveLevel": [
+          "改札"
+        ]
+      },
+      {
+        "text": "「ぼくは青山の公園に行くと思ってたよ」",
+        "words": 12,
+        "wordsAboveLevel": [
+          "青山"
+        ]
+      }
+    ]
+  },
+  "title": "二人の切符",
+  "story": "駅には切符を入れる所がある。ゆいとけんはその前で会った。一緒に出かけるつもりだったが、切符は別々に買った。\n「どの電車に乗るの？」\nゆいはそう聞いて、けんに切符を見せた。けんも自分の切符を出した。それから、二枚の切符を見くらべた。\n「あれ、駅の名前が違うよ。ぼくのは青山だよ。ゆいのは青川だね」\n「えっ、青川へ川を見に行くと思っていたよ」\n「ぼくは青山の公園に行くと思っていたよ」\n二人は切符を入れる所の横に行った。ゆいは自分の切符を見て、けんに聞いた。\n「じゃあ、今日はどっちに行こうか？」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 146,
+        "above": 0.034,
+        "atLevel": 0.089,
+        "sentenceWords": 14,
+        "longSentence": 17,
+        "clauses": 0.333,
+        "variety": 0.628
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 149,
+        "above": 0.013,
+        "atLevel": 0.06,
+        "sentenceWords": 10.5,
+        "longSentence": 14,
+        "clauses": 0.125,
+        "variety": 0.624
+      }
+    }
+  }
+}

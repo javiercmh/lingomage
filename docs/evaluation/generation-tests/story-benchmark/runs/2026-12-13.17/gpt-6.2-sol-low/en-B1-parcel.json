@@ -1,0 +1,76 @@
+{
+  "id": "en-B1-parcel",
+  "language": "en",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:46:10.723Z",
+  "seconds": 59,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "parcel",
+        "meaning": "a wrapped package"
+      },
+      {
+        "word": "label",
+        "meaning": "a tag with a name on it"
+      },
+      {
+        "word": "belong to",
+        "meaning": "be owned by someone"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Possessive pronouns",
+        "explanation": "Use mine or yours in place of a noun when it is clear which object you mean."
+      },
+      {
+        "focus": "Cause with because",
+        "explanation": "Use because to explain why someone acts or thinks a certain way."
+      }
+    ],
+    "guidance": "Keep the action at the counter. Make the parcel labels easy to understand by showing each person turn a parcel over and read the name.",
+    "story": {
+      "names": [
+        "Nina",
+        "Sam"
+      ],
+      "characters": [
+        "Nina: customer picking up her order",
+        "Sam: shopkeeper with a parcel of his own"
+      ],
+      "goal": "Nina’s pickup of her paid order",
+      "problem": "Two nearly identical parcels on the counter, with both name labels facing down",
+      "events": [
+        "Nina’s arrival to collect her order",
+        "Sam’s slide of his own parcel toward Nina, assuming the nearer one is her order",
+        "Nina’s turn of the offered parcel to check the label before leaving",
+        "Nina’s discovery of Sam’s name and return of his parcel",
+        "Sam’s label check on the remaining parcel and handover to Nina"
+      ],
+      "openThread": ""
+    }
+  },
+  "title": "The Parcels on the Counter",
+  "story": "Nina walked up to the counter and took out her phone. Two small parcels sat beside the till. Both were wrapped in brown paper, and neither had a name on top.\n\n“Hi, Sam. I’m here to pick up the blue mug I ordered,” she said. “I paid for it yesterday.”\n\nSam glanced at the order on her phone. “Of course. I put yours here this morning.” He slid the nearer parcel across the counter. “That one’s yours. The other one’s mine. It came in the post just before lunch.”\n\nNina picked up the parcel but didn’t put it in her bag. She turned it over because she wanted to check the name before she left. A white label was stuck to the bottom. It said ‘Sam Green’.\n\n“Sam, I think this belongs to you,” she said. She set it down with the label facing up so he could read it.\n\n“Oh, you’re right. That’s mine.” Sam looked a little embarrassed. “I thought yours was the one closest to me.”\n\nHe turned over the other parcel and read the name on the label. “Nina Hall. This one really is yours.”\n\nNina smiled and took it. “I’m glad I checked. This is a birthday present for my sister, and I’m seeing her in ten minutes.”\n\nAs she opened her bag, she noticed a row of birthday cards next to the till.\n\n“Actually,” she said, leaving the parcel on the counter, “have you got a card with a cat on it? She loves cats.”\n\nSam pulled the little card stand towards them. “Let’s have a look.”",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 268,
+        "above": 0.019,
+        "atLevel": 0.078,
+        "sentenceWords": 9.73,
+        "longSentence": 14,
+        "clauses": 0.133,
+        "variety": 0.779
+      }
+    }
+  }
+}

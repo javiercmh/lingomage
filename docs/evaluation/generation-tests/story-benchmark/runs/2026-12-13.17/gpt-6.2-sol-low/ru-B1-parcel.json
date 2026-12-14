@@ -1,0 +1,83 @@
+{
+  "id": "ru-B1-parcel",
+  "language": "ru",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:33:56.022Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "посылка",
+        "meaning": "parcel"
+      },
+      {
+        "word": "забрать посылку",
+        "meaning": "pick up a parcel"
+      },
+      {
+        "word": "наклейка",
+        "meaning": "label on the parcel"
+      },
+      {
+        "word": "перепутать",
+        "meaning": "mix up two things"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Possession with чей, чья, чьё",
+        "explanation": "Choose the form that agrees with the thing being asked about, not its owner."
+      },
+      {
+        "focus": "Reasons with потому что",
+        "explanation": "Use потому что to explain why someone did or believed something."
+      }
+    ],
+    "guidance": "Keep both parcels easy to track. Show what a наклейка is by having the customer point to the name printed on it.",
+    "story": {
+      "names": [
+        "Анна",
+        "Павел",
+        "Мария"
+      ],
+      "characters": [
+        "Анна: customer collecting her parcel",
+        "Павел: shopkeeper who sets parcels aside for pickup",
+        "Мария: absent customer, owner of the other parcel"
+      ],
+      "goal": "Анна’s pickup of her parcel",
+      "problem": "Two similar parcels at the shop counter; Павел’s mistaken handoff",
+      "events": [
+        "Анна’s pickup request and name",
+        "Павел’s handoff of Мария’s parcel from Анна’s usual pickup spot, label face down",
+        "Анна’s turn of the parcel to check the label; discovery of Мария’s name",
+        "Анна’s return of Мария’s parcel to Павел",
+        "Павел’s check of the second parcel and handoff to Анна",
+        "Анна’s final name check and departure with her own parcel; Мария’s parcel set aside"
+      ],
+      "openThread": "Мария’s parcel still awaiting pickup"
+    }
+  },
+  "title": "Чья это посылка?",
+  "story": "Анна подошла к прилавку в маленьком магазине у дома. Хозяин магазина Павел как раз убирал ножницы в ящик. На прилавке стояли две почти одинаковые картонные коробки: одна у кассы, другая рядом с весами.\n\n— Здравствуйте! Я пришла забрать посылку. Анна Соколова.\n\n— Добрый день! Вот ваша, — сказал Павел и подал ей коробку, которая стояла у кассы.\n\nОбычно он оставлял посылки Анны именно там. На этот раз он не стал смотреть на имя, потому что был уверен, что взял нужную коробку.\n\nАнна уже хотела убрать посылку в сумку, но решила сначала проверить имя. Сверху и по бокам ничего не было. Она перевернула коробку и увидела белую наклейку.\n\n— Подождите, чья это посылка? — спросила она и показала пальцем на имя, напечатанное на наклейке. — Тут написано «Мария».\n\nАнна вернула коробку Павлу. Ей стало немного неловко, потому что минуту назад она чуть не убрала чужую посылку в сумку. Но Павел только покачал головой.\n\n— Это я перепутал. Простите, я посмотрел, где стоит коробка, а не что на ней написано.\n\nОн взял коробку у весов, перевернул её и на этот раз прочитал имя вслух:\n\n— Анна Соколова. Вот теперь точно ваша.\n\nАнна сама посмотрела на наклейку. Имя и фамилия были её. Она улыбнулась, положила коробку в сумку и попрощалась.\n\nУже у двери Анна оглянулась. Павел поставил коробку Марии обратно к кассе, но теперь наклейка была сверху. Рядом он оставил пустое место: Мария просила подержать её посылку до вечера и собиралась зайти после работы.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 236,
+        "above": 0.059,
+        "atLevel": 0.119,
+        "sentenceWords": 9.67,
+        "longSentence": 17,
+        "clauses": 0.167,
+        "variety": 0.852
+      }
+    }
+  }
+}

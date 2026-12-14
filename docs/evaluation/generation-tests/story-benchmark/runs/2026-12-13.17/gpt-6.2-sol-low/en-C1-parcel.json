@@ -1,0 +1,101 @@
+{
+  "id": "en-C1-parcel",
+  "language": "en",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:47:23.133Z",
+  "seconds": 53,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "set aside",
+        "meaning": "keep for someone to collect"
+      },
+      {
+        "word": "return address",
+        "meaning": "the sender’s address on a parcel"
+      },
+      {
+        "word": "turn up",
+        "meaning": "arrive to collect something"
+      },
+      {
+        "word": "at cross purposes",
+        "meaning": "talking about different things without realising it"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for earlier arrangements",
+        "explanation": "Use the past perfect to distinguish what someone arranged earlier from what happens at the counter."
+      }
+    ],
+    "guidance": "Let the misunderstanding emerge through polite assumptions rather than explanation. If you use ‘at cross purposes’, make its meaning clear when the two compare the labels.",
+    "story": {
+      "names": [
+        "Nora",
+        "Martin"
+      ],
+      "characters": [
+        "Nora — customer collecting a parcel",
+        "Martin — shopkeeper expecting a courier pickup"
+      ],
+      "goal": "Nora’s collection of the parcel Martin set aside for her",
+      "problem": "Two similar parcels at the counter, one to collect and one to send",
+      "events": [
+        "Nora’s arrival just before Martin’s scheduled courier pickup",
+        "Nora’s general request to collect a parcel; Martin’s handover of his outgoing box, its label facing down",
+        "Nora’s turn of the box to check for her name",
+        "Martin’s return address on the label; Nora’s recognition of the shop address",
+        "Nora’s clarification that she is the recipient, not the courier",
+        "Nora’s return of Martin’s box; Martin’s retrieval of Nora’s parcel from under the counter",
+        "Joint check of Nora’s name; Nora’s departure with her parcel"
+      ],
+      "openThread": "Martin’s outgoing parcel still awaiting the courier"
+    }
+  },
+  "draft": {
+    "title": "The Other Parcel",
+    "story": "Nora came into the shop just as Martin was peeling a strip of packing tape off his cuff. Outside, a van had pulled up close enough to the kerb to block half the window. Martin glanced at it, then at the clock above the till.\n\n‘Hello,’ Nora said. ‘I’m here to collect a parcel.’\n\n‘You’re a little early. Not that I’m complaining.’\n\nHe slid a brown cardboard box across the counter, taking care not to catch it on the brass lip. He had booked the courier for half past four, the quietest part of the afternoon, though last Tuesday the driver had turned up just as the school crowd descended on the shop.\n\n‘That was quick,’ Nora said. She had called at lunchtime, and Martin had promised to set her parcel aside. She’d expected him to ask for her surname, at least. But he was already reaching for his mug, so she drew the box towards her.\n\nIt was heavier than she’d expected. The label was underneath, and she turned the box on its side to look for her name. A broad strip of tape ran over the return address. Beneath it she could make out the shop’s name and the number on the door she’d just come through.\n\n‘This is yours,’ she said.\n\n‘That’s right.’ Martin blew across his tea. ‘I’m glad you’ve caught me before it went cold again.’\n\nNora kept one hand on the box. ‘No, I mean I’m not taking it for you. I’m collecting something addressed to me. Nora Bell.’\n\nMartin set his mug down without drinking. He looked past her to the window. The van was still there, but its driver had got out and was carrying a bunch of flowers into the hairdresser’s next door.\n\n‘Right,’ he said. ‘We were at cross purposes. That one’s going out.’\n\n‘And mine’s already come in, I hope.’\n\n‘It has. I put it down here so it wouldn’t get mixed up with anything.’ He heard himself say it and gave her a sideways look. She pushed his box back across the counter, this time with the label uppermost.\n\nMartin bent to retrieve a second brown box from the shelf under the till. It was almost exactly the same size as the first, though one corner had been crushed in transit. He turned it so they could both see the label.\n\n‘Nora Bell,’ he read, running a finger beneath the name.\n\n‘That’s me.’ She tucked the parcel under her arm. It was light enough that she could open the door without setting it down. ‘I hope your driver turns up before you have to make another cup.’\n\n‘At this point I’d make him one if it got him here.’\n\nThe door swung shut behind her. Martin took a sip, winced, and moved his parcel to the far end of the counter, where the next person through the door would at least have to ask for it."
+  },
+  "findings": {
+    "reads": "easier"
+  },
+  "title": "The Other Parcel",
+  "story": "Nora walked in to find Martin picking a strip of packing tape off his cuff. A van had drawn up so tight against the kerb that its blank flank filled half the shop window. Martin glanced from the van to the clock above the till.\n\n‘Hello,’ Nora said. ‘I’m here to collect a parcel.’\n\n‘You’re ahead of time. I won’t hold that against you.’\n\nHe eased a brown cardboard box across the counter, lifting it just enough to clear the brass lip. He had booked the courier for half past four, when the shop generally emptied out, though last Tuesday the driver had managed to turn up just as the school crowd descended.\n\n‘That was quick,’ Nora said. She had rung at lunchtime and Martin had promised to set her parcel aside, but she’d thought he might at least ask for a surname. He was already reaching for his mug, so she drew the box towards her.\n\nIt had more heft than she’d bargained for. She tipped it onto its side to look for her name on the label underneath. A broad strip of tape covered the return address, but through its sheen she could make out the shop’s name and the number she’d just passed on the door.\n\n‘This is yours,’ she said.\n\n‘That’s the one.’ Martin blew across his tea. ‘With any luck I’ll get to drink this while it’s still hot.’\n\nNora kept one hand on the box. ‘No, sorry. I’m not taking it anywhere for you. I’m collecting something addressed to me. Nora Bell.’\n\nMartin set his mug down without taking a sip and looked past her to the window. The van hadn’t moved, but its driver was halfway into the hairdresser’s next door with a bunch of flowers.\n\n‘Ah. We were at cross purposes.’ He nodded at the label she’d uncovered. ‘That one’s waiting to go out.’\n\n‘And mine’s already come in, I hope.’\n\n‘It has. I put it down here so it wouldn’t get mixed up with anything.’ He caught her eye as he said it. Nora slid his box back across the counter, label uppermost this time.\n\nMartin stooped to fetch a second brown box from the shelf under the till. It was all but identical to the first, save for a corner that had taken a knock in transit. He angled it so they could both see the label.\n\n‘Nora Bell,’ he read, tracing the line with a fingertip.\n\n‘That’s me.’ She tucked the parcel under her arm; this one was light enough to leave her a hand for the door. ‘I hope your driver turns up before you have to put the kettle on again.’\n\n‘At this point I’d make him a cup if it got him here.’\n\nThe door swung shut behind her. Martin took a sip, winced and shifted his parcel to the far end of the counter, where the next person through the door would at least have to ask for it.",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 491,
+        "above": 0.01,
+        "atLevel": 0.024,
+        "sentenceWords": 10.38,
+        "longSentence": 19,
+        "clauses": 0.128,
+        "variety": 0.835
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 497,
+        "above": 0.018,
+        "atLevel": 0.036,
+        "sentenceWords": 10.98,
+        "longSentence": 20,
+        "clauses": 0.133,
+        "variety": 0.849
+      }
+    }
+  }
+}

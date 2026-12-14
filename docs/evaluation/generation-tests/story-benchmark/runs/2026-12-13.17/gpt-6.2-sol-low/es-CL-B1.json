@@ -1,0 +1,83 @@
+{
+  "id": "es-CL-B1",
+  "language": "es-CL",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:35:45.683Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "pasaje",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "andén",
+        "meaning": "platform where passengers board"
+      },
+      {
+        "word": "destino",
+        "meaning": "place a train is going to"
+      },
+      {
+        "word": "boletería",
+        "meaning": "ticket counter"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Cause with porque",
+        "explanation": "Use porque to give a clear reason for a decision or reaction."
+      },
+      {
+        "focus": "Contrast with mientras que",
+        "explanation": "Use mientras que to contrast the destinations printed on the two tickets."
+      }
+    ],
+    "guidance": "Use everyday Chilean Spanish. Make destino clear by showing both friends pointing to the city names on their tickets, and introduce boletería through their decision to ask if a ticket can be changed.",
+    "story": {
+      "names": [
+        "Camila",
+        "Diego",
+        "Chillán",
+        "Talca"
+      ],
+      "characters": [
+        "Camila: friend organizing their day trip",
+        "Diego: friend who bought his own ticket"
+      ],
+      "goal": "Camila's day trip to Chillán with Diego",
+      "problem": "Camila's ticket to Chillán; Diego's ticket to Talca",
+      "events": [
+        "Friends together by the station departures board",
+        "Diego's search for their platform using his own ticket",
+        "Different city names noticed when Camila holds up her ticket",
+        "Diego's realization: selection of the wrong city while booking on his phone",
+        "Camila's decision to stay with Diego and ask about changing his ticket",
+        "Both joining the ticket-counter line, each holding their own ticket"
+      ],
+      "openThread": "Seat availability on Camila's train"
+    }
+  },
+  "title": "Dos pasajes, dos destinos",
+  "story": "Camila y Diego estaban frente a la pantalla de salidas de la estación. Camila había organizado un paseo por el día a Chillán. Quería llevar a Diego al mercado, porque él nunca había ido.\n\n—Voy a buscar el andén —dijo Diego.\n\nSacó su pasaje del bolsillo y buscó en la pantalla la salida a Talca. Cuando encontró el número del andén, Camila levantó su propio pasaje.\n\n—Espera. ¿Por qué estás mirando el tren a Talca? Mira, aquí dice Chillán.\n\nCamila puso los dos pasajes uno al lado del otro. Con el dedo, señaló el nombre de Chillán en el suyo. Diego señaló el de Talca en el otro.\n\n—Ahora me acuerdo —dijo Diego—. Compré el pasaje en el celular y elegí Talca sin darme cuenta.\n\nVolvió a mirar la pantalla. Faltaban quince minutos para la salida del tren a Chillán.\n\n—Anda no más —le dijo a Camila—. No quiero que pierdas el tren por mi culpa.\n\nCamila miró hacia el andén. Tenía muchas ganas de ir al mercado, pero no le hacía gracia almorzar sola en Chillán.\n\n—No voy a subir todavía. Vamos a la boletería y preguntamos si te pueden cambiar el pasaje.\n\nSe pusieron al final de la fila, cada uno con su pasaje en la mano. Había dos personas delante de ellos. Desde ahí todavía podían ver la pantalla. Diego miró la hora otra vez.\n\n—¿Quedará algún asiento en tu tren?\n\n—Con uno basta —dijo Camila, justo cuando llamaron a la primera persona de la fila.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 253,
+        "above": 0.024,
+        "atLevel": 0.047,
+        "sentenceWords": 9.88,
+        "longSentence": 15,
+        "clauses": 0.125,
+        "variety": 0.758
+      }
+    }
+  }
+}

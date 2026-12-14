@@ -1,0 +1,75 @@
+{
+  "id": "en-A2-parcel",
+  "language": "en",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:45:59.677Z",
+  "seconds": 63,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "parcel",
+        "meaning": "a box sent to someone"
+      },
+      {
+        "word": "pick up",
+        "meaning": "come to get something"
+      },
+      {
+        "word": "mine",
+        "meaning": "belonging to me"
+      },
+      {
+        "word": "yours",
+        "meaning": "belonging to you"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "mine and yours",
+        "explanation": "Use mine or yours in place of a noun to say who something belongs to."
+      }
+    ],
+    "guidance": "Have both characters check the names on the parcels, and reuse parcel, mine and yours as they sort them out.",
+    "story": {
+      "names": [
+        "Mia",
+        "Ben"
+      ],
+      "characters": [
+        "Mia: customer picking up her parcel",
+        "Ben: shopkeeper with a parcel of his own"
+      ],
+      "goal": "Mia’s pickup of her parcel",
+      "problem": "Two similar parcels on the counter, with both names facing down",
+      "events": [
+        "Mia’s arrival for pickup; Ben’s own parcel still on the counter beside hers",
+        "Mia’s reach for the nearer parcel and Ben’s offer of the other, both guessing by position",
+        "Ben’s name underneath the parcel he offers; Mia’s name underneath the one she reached for",
+        "Mia’s departure with her parcel; Ben’s own parcel behind the counter"
+      ],
+      "openThread": "None; both parcels with their owners"
+    }
+  },
+  "title": "Two Parcels",
+  "story": "Mia went into Ben’s shop to pick up a parcel. There were two small brown boxes on the counter, one for Mia and one for Ben. They looked the same.\n\n“Is this one mine?” Mia asked. She put her hand on the box near her.\n\n“I think that one’s mine,” said Ben. He picked up the other box. “This one’s yours. I put it next to the till.”\n\nMia turned her box over and found her name on the bottom. “Look, Ben. This one is mine after all.”\n\nBen looked at the bottom of the box in his hands. “And this one has my name on it!”\n\nMia laughed. “Good thing we looked.”\n\nShe thanked Ben and left with her parcel. Ben put his own parcel behind the counter. He had time to open it before the next customer came in.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 143,
+        "above": 0.028,
+        "atLevel": 0.084,
+        "sentenceWords": 8.33,
+        "longSentence": 12,
+        "clauses": 0.083,
+        "variety": 0.719
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "id": "ja-N5-cafe",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:39:13.549Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "お茶",
+        "meaning": "tea",
+        "reading": "おちゃ"
+      },
+      {
+        "word": "牛乳",
+        "meaning": "milk",
+        "reading": "ぎゅうにゅう"
+      },
+      {
+        "word": "入れる",
+        "meaning": "to add",
+        "reading": "いれる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "に with 入れます",
+        "explanation": "Use に after the drink you add something to."
+      }
+    ],
+    "guidance": "Show the milk going into the tea, and reuse お茶, 牛乳, and 入れます in short, polite lines.",
+    "story": {
+      "names": [
+        "ケン",
+        "ユイ"
+      ],
+      "characters": [
+        "ケン: café customer",
+        "ユイ: café server"
+      ],
+      "goal": "A drink he does not usually order",
+      "problem": "An unfamiliar milk tea on the menu",
+      "events": [
+        "ケン at the café counter, pointing to the pictured tea and asking about it",
+        "ユイ’s explanation: milk in the tea; ケン’s choice to order it",
+        "ユイ adding milk to ケン’s tea and handing him the cup"
+      ],
+      "openThread": "ケン’s first sip"
+    }
+  },
+  "draft": {
+    "title": "牛乳を入れたお茶",
+    "story": "ケンはカフェに入ります。いつもはコーヒーを飲みます。今日はメニューのお茶の写真を指でさします。\n「これは何ですか」\n店のユイさんが答えます。\n「ミルクティーです。お茶に牛乳を入れます」\n「じゃあ、これをください」\nユイさんはカップにお茶を入れます。そこに牛乳を入れます。お茶の色がうすくなります。\n「どうぞ」\nケンはカップを手に取ります。\n「どんな味かな」"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 8,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "ティー",
+        "times": 1
+      },
+      {
+        "word": "ミルク",
+        "times": 1
+      },
+      {
+        "word": "メニュー",
+        "times": 1
+      },
+      {
+        "word": "カフェ",
+        "times": 1
+      },
+      {
+        "word": "すく",
+        "times": 1
+      },
+      {
+        "word": "指",
+        "times": 1
+      },
+      {
+        "word": "答え",
+        "times": 1
+      },
+      {
+        "word": "味",
+        "times": 1
+      },
+      {
+        "word": "どんな",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "今日はメニューのお茶の写真を指でさします。",
+        "words": 13,
+        "wordsAboveLevel": [
+          "メニュー",
+          "指"
+        ]
+      },
+      {
+        "text": "「ミルクティーです。",
+        "words": 3,
+        "wordsAboveLevel": [
+          "ミルク",
+          "ティー"
+        ]
+      },
+      {
+        "text": "「どんな味かな」",
+        "words": 4,
+        "wordsAboveLevel": [
+          "どんな",
+          "味"
+        ]
+      },
+      {
+        "text": "お茶の色がうすくなります。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "すく"
+        ]
+      }
+    ]
+  },
+  "title": "お茶と牛乳",
+  "story": "ケンは店に入ります。いつもはコーヒーを飲みます。今日はお茶の写真をさします。\n「これは何ですか」\nユイさんが言います。\n「お茶に牛乳を入れます」\n「じゃあ、これをください」\nユイさんはカップにお茶を入れます。お茶に牛乳を入れます。お茶の色がうすくなります。\n「どうぞ」\nケンはカップを手に取ります。\n「おいしいですかね」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 91,
+        "above": 0.099,
+        "atLevel": 1,
+        "sentenceWords": 7.88,
+        "longSentence": 13,
+        "clauses": 0,
+        "variety": 0.605
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 79,
+        "above": 0.025,
+        "atLevel": 1,
+        "sentenceWords": 7.13,
+        "longSentence": 9,
+        "clauses": 0,
+        "variety": 0.537
+      }
+    }
+  }
+}

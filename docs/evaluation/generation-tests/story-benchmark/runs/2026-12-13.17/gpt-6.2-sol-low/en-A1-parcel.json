@@ -1,0 +1,153 @@
+{
+  "id": "en-A1-parcel",
+  "language": "en",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:44:57.347Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "box",
+        "meaning": "parcel"
+      },
+      {
+        "word": "name",
+        "meaning": "person’s name on a box"
+      },
+      {
+        "word": "your",
+        "meaning": "belonging to you"
+      },
+      {
+        "word": "my",
+        "meaning": "belonging to me"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "my and your + noun",
+        "explanation": "Use my for something that belongs to the speaker and your for something that belongs to the listener."
+      }
+    ],
+    "guidance": "Have Mia and Ben check the names on the boxes, reusing box, name, my, and your as they talk.",
+    "story": {
+      "names": [
+        "Mia",
+        "Ben"
+      ],
+      "characters": [
+        "Mia: customer picking up her parcel",
+        "Ben: shopkeeper with a parcel of his own"
+      ],
+      "goal": "Mia’s own parcel",
+      "problem": "Two identical boxes on the shop counter, with names underneath",
+      "events": [
+        "Ben’s offer of the nearer box to Mia, both names out of sight",
+        "Mia’s check underneath before taking it: Ben’s name",
+        "Ben’s check of the other box: Mia’s name; correct box to Mia, own box kept"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "Is This Your Box?",
+    "story": "Mia comes into Ben’s shop. There are two white boxes on the counter. They look the same.\n\n“Here’s your box,” Ben says. He gives Mia the box near her.\n\nMia turns the box over. “This is your name, Ben. Is this your box?”\n\nBen looks. “Yes, that’s my name!”\n\nHe turns the other box over. “And here’s your name, Mia.”\n\n“My box!” says Mia.\n\nBen gives Mia her box and puts his box beside the cash register."
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "beside",
+        "times": 1
+      },
+      {
+        "word": "counter",
+        "times": 1
+      },
+      {
+        "word": "register",
+        "times": 1
+      },
+      {
+        "word": "cash",
+        "times": 1
+      },
+      {
+        "word": "Box",
+        "times": 10,
+        "planned": true
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "Ben gives Mia her box and puts his box beside the cash register.",
+        "words": 13,
+        "wordsAboveLevel": [
+          "box",
+          "beside",
+          "cash",
+          "register"
+        ]
+      },
+      {
+        "text": "There are two white boxes on the counter.",
+        "words": 8,
+        "wordsAboveLevel": [
+          "boxes",
+          "counter"
+        ]
+      },
+      {
+        "text": "Is This Your Box?",
+        "words": 4,
+        "wordsAboveLevel": [
+          "Box"
+        ]
+      },
+      {
+        "text": "“Here’s your box,” Ben says.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "box"
+        ]
+      }
+    ]
+  },
+  "title": "Is This Your Box?",
+  "story": "Mia comes into Ben’s shop. Two white boxes are on the table. They look the same.\n\n“This is your box,” Ben says. He gives Mia the box near her.\n\nMia turns the box over. “This is your name, Ben. Is this your box?”\n\nBen looks. “Yes, that’s my name!”\n\nBen turns the other box over. “Here’s your name, Mia.”\n\n“My box!” says Mia.\n\nBen gives Mia her box and keeps his box.",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above"
+      ],
+      "measures": {
+        "words": 81,
+        "above": 0.062,
+        "atLevel": 1,
+        "sentenceWords": 5.78,
+        "longSentence": 13,
+        "clauses": 0,
+        "variety": 0.525
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 76,
+        "above": 0.013,
+        "atLevel": 1,
+        "sentenceWords": 5.22,
+        "longSentence": 9,
+        "clauses": 0,
+        "variety": 0.499
+      }
+    }
+  }
+}

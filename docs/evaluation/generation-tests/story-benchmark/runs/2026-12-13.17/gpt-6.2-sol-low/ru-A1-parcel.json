@@ -1,0 +1,158 @@
+{
+  "id": "ru-A1-parcel",
+  "language": "ru",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:33:34.924Z",
+  "seconds": 22,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "коробка",
+        "meaning": "box"
+      },
+      {
+        "word": "имя",
+        "meaning": "name"
+      },
+      {
+        "word": "мой",
+        "meaning": "my; mine"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "моя коробка / моё имя",
+        "explanation": "Use моя with коробка and моё with имя."
+      }
+    ],
+    "guidance": "Show each name as a box turns, and reuse коробка, имя, моя and моё.",
+    "story": {
+      "names": [
+        "Анна",
+        "Ира"
+      ],
+      "characters": [
+        "Анна: customer picking up her parcel",
+        "Ира: shopkeeper with a parcel of her own"
+      ],
+      "goal": "Анна’s own parcel",
+      "problem": "Two identical boxes on the counter, with names facing away from both women",
+      "events": [
+        "Анна’s request for her box; Ира’s offer of the nearer box without checking its name",
+        "Анна’s turn of the offered box to check; Ира’s name on the side",
+        "Ира’s check of the other box; Анна’s name; Анна’s pickup of her own box, Ира’s box still on the counter"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "Чья коробка?",
+    "story": "Анна заходит в магазин. За прилавком стоит Ира. На прилавке две одинаковые коробки.\n\n— Здравствуйте! Где моя коробка? — спрашивает Анна.\n\nИра даёт Анне коробку.\n\n— Вот ваша коробка.\n\nАнна поворачивает коробку. На боку имя: «Ира».\n\n— Это не моё имя, — говорит Анна.\n— Ой, это моё имя! Это моя коробка, — говорит Ира.\n\nАнна ставит коробку на прилавок. Ира поворачивает другую коробку. На боку имя: «Анна».\n\n— А вот моё имя! — говорит Анна.\n\nАнна берёт свою коробку. Коробка Иры остаётся на прилавке."
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "боку",
+        "times": 2
+      },
+      {
+        "word": "прилавком",
+        "times": 4
+      },
+      {
+        "word": "коробка",
+        "times": 11,
+        "planned": true
+      },
+      {
+        "word": "поворачивает",
+        "times": 2
+      },
+      {
+        "word": "одинаковые",
+        "times": 1
+      },
+      {
+        "word": "Ой",
+        "times": 1
+      },
+      {
+        "word": "заходит",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "На прилавке две одинаковые коробки.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "прилавке",
+          "одинаковые",
+          "коробки"
+        ]
+      },
+      {
+        "text": "Анна поворачивает коробку.",
+        "words": 3,
+        "wordsAboveLevel": [
+          "поворачивает",
+          "коробку"
+        ]
+      },
+      {
+        "text": "Анна ставит коробку на прилавок.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "коробку",
+          "прилавок"
+        ]
+      },
+      {
+        "text": "Ира поворачивает другую коробку.",
+        "words": 4,
+        "wordsAboveLevel": [
+          "поворачивает",
+          "коробку"
+        ]
+      }
+    ]
+  },
+  "title": "Две коробки",
+  "story": "Анна входит в магазин. Ира стоит за столом. На столе две коробки.\n\n— Здравствуйте! Где моя коробка? — спрашивает Анна.\n\nИра даёт Анне коробку.\n\n— Вот ваша коробка.\n\nАнна поворачивает коробку. На коробке имя: «Ира».\n\n— Это не моё имя, — говорит Анна.\n— Это моё имя! Это моя коробка, — говорит Ира.\n\nАнна ставит коробку на стол. Ира поворачивает вторую коробку. На коробке имя: «Анна».\n\n— Вот моё имя! — говорит Анна.\n\nАнна берёт свою коробку. Коробка Иры на столе.",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above"
+      ],
+      "measures": {
+        "words": 78,
+        "above": 0.154,
+        "atLevel": 1,
+        "sentenceWords": 4.22,
+        "longSentence": 5,
+        "clauses": 0,
+        "variety": 0.487
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 74,
+        "above": 0.041,
+        "atLevel": 1,
+        "sentenceWords": 4,
+        "longSentence": 5,
+        "clauses": 0,
+        "variety": 0.44
+      }
+    }
+  }
+}

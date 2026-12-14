@@ -1,0 +1,99 @@
+{
+  "id": "en-C1",
+  "language": "en",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:47:08.044Z",
+  "seconds": 57,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "concourse",
+        "meaning": "main open area inside the station"
+      },
+      {
+        "word": "double-check",
+        "meaning": "check again to make sure"
+      },
+      {
+        "word": "at cross purposes",
+        "meaning": "with different things in mind without realizing it"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for earlier assumptions",
+        "explanation": "Use the past perfect to show what each friend had assumed before they compared tickets."
+      }
+    ],
+    "guidance": "Let the friends' assumptions emerge through what each takes for granted. If using 'concourse', anchor it with the departure board and the people gathered beneath it.",
+    "story": {
+      "names": [
+        "Nina",
+        "Sam",
+        "Whitby",
+        "Scarborough"
+      ],
+      "characters": [
+        "Nina — friend who suggested Whitby",
+        "Sam — friend who suggested Scarborough"
+      ],
+      "goal": "Nina's wish to catch the train with Sam",
+      "problem": "Separately booked tickets to different coastal towns",
+      "events": [
+        "Meeting beneath the departure board",
+        "Separate bookings after a chat that settled the date but not the town",
+        "Sam's question about the Scarborough departure",
+        "Side-by-side check: Nina's ticket to Whitby, Sam's to Scarborough",
+        "Quick chat review: each friend's suggestion, neither friend's confirmation",
+        "Agreement not to board until they check whether either ticket can be changed",
+        "Both joining the ticket-office queue with their own tickets"
+      ],
+      "openThread": "Which destination they can still reach together"
+    }
+  },
+  "draft": {
+    "title": "Same Saturday",
+    "story": "Nina spotted Sam beneath the departure board, holding two coffees by their rims. All around him, people stood in loose clusters on the concourse, watching trains acquire platform numbers. He handed her the cup with the crooked lid.\n\n‘That one’s yours. I only spilt a bit.’\n\nShe took a careful sip. In her coat pocket was a scrap of paper with the name of a fish shop in Whitby. She could have saved it on her phone, but the woman at work who’d recommended it had drawn a little arrow beside the name and written, Go hungry. Nina wanted to show Sam.\n\n‘Is that ours?’ he asked. ‘The Scarborough at ten twenty-four?’\n\nNina looked up. ‘Why would that be ours?’\n\nSam lowered his coffee. ‘Because we’re going to Scarborough.’\n\nFor a second she thought he was making fun of the way she’d planned the day down to lunch. But he was already bringing up his ticket. Nina opened hers and held her phone next to his. The screens showed the same date, the same station of departure, and two quite different places to end up.\n\n‘I’d assumed you were on board with Whitby,’ she said.\n\n‘I’d taken your thumbs-up as a yes.’\n\n‘To Saturday.’\n\n‘Apparently.’\n\nSam pulled up their chat. There it was: Nina’s suggestion of Whitby, Sam’s reply that he’d quite fancy Scarborough, and then his question about whether Saturday still worked. Her thumbs-up sat beneath that last message. Nina had read his suggestion as something they might do another weekend. Neither of them had actually said where they were going before they went off and bought their tickets.\n\n‘We managed to book the same day,’ Sam said. ‘That’s something.’\n\nOn the board, a six appeared beside Scarborough. A man at the edge of their little patch of concourse hoisted his bag and set off. Sam shifted to let him through, then stayed where he was.\n\n‘You could still make it,’ Nina said.\n\n‘So could you, probably.’ He took a sip. ‘But you didn’t get up at seven to have lunch on your own.’\n\nShe pushed the scrap of paper deeper into her pocket. ‘Neither did you.’\n\nThe ticket office was across the concourse. Its queue had barely moved since she’d arrived, though the woman at the front was beginning to gather up the things she’d spread across the counter.\n\n‘Shall we see if they can change one of these?’ Nina said. ‘Before either of us gets on anything.’\n\nSam glanced up at the board once more. ‘Whichever one they’ll let us change?’\n\n‘Let’s find out what we’ve got to choose from first.’\n\nThey joined the queue side by side, each with a ticket ready on their phone. Nina’s screen went dark almost at once. She tapped it awake just as the woman at the counter picked up her bag."
+  },
+  "findings": {
+    "reads": "easier"
+  },
+  "title": "Same Saturday",
+  "story": "Nina picked Sam out beneath the departure board, a coffee pinched by the rim in each hand. Around him, people stood in loose knots on the concourse, waiting for platform numbers to appear. He passed her the cup with the lid askew.\n\n‘That one’s yours. I only spilt a bit.’\n\nShe took a cautious sip. In her coat pocket was a scrap of paper with the name of a fish shop in Whitby. She could have put it in her phone, but the woman at work who’d tipped her off had drawn a little arrow beside the name and scrawled Go hungry. It was the arrow, as much as the recommendation, that Nina wanted to show Sam.\n\n‘Is that us?’ he asked. ‘The ten twenty-four to Scarborough?’\n\nNina looked up. ‘Why would that be us?’\n\nSam lowered his coffee. ‘Well, that’s where we’re going.’\n\nFor a second she thought he was having a go at her for planning the day down to what they’d have for lunch. But he was already bringing up his ticket, so she opened hers and held the phones side by side to double-check. Same Saturday, same station. It was only when she got to the bottom of the screen that the two stopped matching.\n\n‘I’d assumed you were sold on Whitby,’ she said.\n\n‘I’d taken your thumbs-up as a yes.’\n\n‘To Saturday.’\n\n‘So I gather.’\n\nSam pulled up their chat. There it was: Nina putting in a word for Whitby, Sam saying he quite fancied Scarborough, then Sam again, asking if Saturday still worked. Her thumbs-up sat squarely beneath that last message. She’d filed Scarborough away as an idea for another weekend. They’d been talking at cross purposes and had each gone ahead and booked without so much as naming the town they expected to get off in.\n\n‘We got the day right,’ Sam said. ‘Credit where it’s due.’\n\nA six came up beside Scarborough. Just beyond Sam’s elbow, a man swung his bag onto his shoulder and made for the platform. Sam stepped aside to let him pass, but didn’t follow.\n\n‘You could still go,’ Nina said.\n\n‘So could you, probably.’ He took a sip. ‘But you didn’t get up at seven to have lunch on your own.’\n\nShe tucked the scrap of paper further into her pocket. ‘Neither did you.’\n\nThe ticket office was across the concourse. The queue had barely inched forward since she’d arrived, though the woman at the front had started retrieving the things she’d laid out on the counter.\n\n‘Shall we see if they’ll let us change one of these?’ Nina said. ‘Before either of us gets on a train.’\n\nSam gave the board one more look. ‘And we go wherever they’ll let us go?’\n\n‘Let’s see if we’ve even got a choice first.’\n\nThey took their place in the queue side by side, tickets up on their phones. Nina’s screen went dark almost at once. She tapped it awake just as the woman at the counter picked up her bag.",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 476,
+        "above": 0.008,
+        "atLevel": 0.023,
+        "sentenceWords": 9.29,
+        "longSentence": 18,
+        "clauses": 0.196,
+        "variety": 0.841
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 508,
+        "above": 0.018,
+        "atLevel": 0.03,
+        "sentenceWords": 9.92,
+        "longSentence": 22,
+        "clauses": 0.235,
+        "variety": 0.82
+      }
+    }
+  }
+}

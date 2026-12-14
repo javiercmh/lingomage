@@ -1,0 +1,95 @@
+{
+  "id": "de-C1-parcel",
+  "language": "de",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:44:37.256Z",
+  "seconds": 54,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "zur Abholung bereitliegen",
+        "meaning": "be ready for pickup"
+      },
+      {
+        "word": "das Gegenstück",
+        "meaning": "the other of two matching items"
+      },
+      {
+        "word": "auf etwas bestehen",
+        "meaning": "insist on something"
+      },
+      {
+        "word": "jemandem etwas aushändigen",
+        "meaning": "hand something over to someone"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Concession with zwar … aber",
+        "explanation": "Use zwar to acknowledge a point and aber to introduce the detail that outweighs it."
+      }
+    ],
+    "guidance": "Let each person sound reasonable from their own side. If using Gegenstück for the pickup slip, show the matching number on the parcel tag nearby.",
+    "story": {
+      "names": [
+        "Nora",
+        "Martin"
+      ],
+      "characters": [
+        "Nora: customer collecting a gift she paid for",
+        "Martin: shopkeeper with a gift of his own"
+      ],
+      "goal": "Nora’s pickup of her wrapped gift",
+      "problem": "Two nearly identical parcels on the counter; disagreement over the one nearest Nora",
+      "events": [
+        "Nora’s arrival with her numbered pickup slip",
+        "Nora’s assumption that the parcel by the card reader is hers, based on the blue ribbon she requested",
+        "Martin’s claim that the parcel Nora points to is his, based on where he remembers setting it",
+        "Nora’s request to check both parcels before taking either",
+        "Martin’s discovery of a numbered tag on the underside of the parcel by the card reader",
+        "Match with Nora’s slip; Martin’s recollection of swapping the parcels to clear space for a delivery",
+        "Martin’s handover of Nora’s parcel, his own still on the counter"
+      ],
+      "openThread": "Nora’s gift still unopened"
+    }
+  },
+  "draft": {
+    "title": "Die Nummer auf der Unterseite",
+    "story": "Nora zog den Abholschein aus der Manteltasche, noch bevor Martin hinter dem Tresen aufsah. Das Papier hatte sich um ihren Schlüsselbund gewickelt. Sie strich es auf der Glasplatte glatt, bis die Nummer 47 wieder vollständig zu lesen war.\n\n»Ah, das Geschenk«, sagte Martin und griff nach einem der beiden Päckchen auf dem Tresen.\n\n»Ich glaube, das hier ist meins.« Nora deutete auf das Päckchen neben dem Kartenlesegerät. Um das cremefarbene Papier lief ein schmales blaues Band. »Ich hatte extra um Blau gebeten.«\n\nMartin ließ die Hand auf dem anderen Päckchen liegen. Erst jetzt sah Nora, dass auch darum ein blaues Band gebunden war, vom selben matten Blau.\n\n»Das beim Kartenlesegerät ist meines«, sagte er. »Das habe ich vorhin selbst eingepackt und dort abgestellt, damit ich es nach Ladenschluss nicht vergesse. Ihres müsste hier liegen.«\n\nEr schob ihr das andere Päckchen ein Stück entgegen. Nora legte die Hände an die Kante des Tresens, ohne es anzufassen. Die beiden Schachteln waren beinahe gleich groß. An der Schleife, die ihr zuerst aufgefallen war, hing ein kurzer, schräg abgeschnittener Faden. Sie hätte nicht sagen können, weshalb ihr ausgerechnet der so vertraut vorkam.\n\n»Könnten wir bei beiden nachsehen, bevor Sie mir eins aushändigen?«, fragte sie und drehte den Abholschein zu ihm. »Dafür habe ich den hier doch bekommen.«\n\nMartin sah auf den Schein. Mit dem Daumen fuhr er unter das Band des Päckchens, das er ihr hatte geben wollen. Dann hob er es an und warf einen Blick auf die Unterseite. Dort waren nur die sauber eingeschlagenen Ecken des Papiers zu sehen.\n\n»Moment«, sagte er.\n\nDas Päckchen neben dem Kartenlesegerät war so dicht an dessen Kabel gerückt, dass er es erst ein Stück zu sich ziehen musste. Als er es kippte, kam unter dem Band ein flacher Kartonanhänger zum Vorschein. Darauf stand, mit demselben violetten Stempel wie auf Noras Schein, die Nummer 47. Martin hielt das Päckchen noch einen Augenblick schräg, sodass beide die Zahlen nebeneinander sehen konnten.\n\n»Jetzt weiß ich’s wieder«, sagte er. »Die Lieferung vorhin. Der Fahrer brauchte Platz für seinen Karton. Ich habe meines weggenommen und Ihres hierhergeschoben, damit er es nicht mit der Kante erwischt.« Er stellte das Päckchen vor Nora ab. »Ich wusste noch genau, wo ich meines hingestellt hatte. Nur nicht, wann.«\n\n»Und ich war mir wegen der Schleife sicher«, sagte Nora. »Dabei hätte ich bloß ein bisschen weiter nach links schauen müssen.«\n\nMartin nahm den Abholschein an sich und reichte ihr das richtige Päckchen mit beiden Händen über den Tresen. Sein eigenes ließ er stehen. Nora zog ihres an sich und spürte, wie sich das Band unter ihrem Daumen ein wenig lockerte. Für einen Moment war sie versucht, es noch im Laden aufzuziehen. Auf der Karte in ihrer Manteltasche stand bisher nur der Name des Empfängers. Was sie darunter schreiben wollte, würde ihr vielleicht leichter einfallen, wenn sie das Geschenk noch einmal vor sich sähe. Sie strich die Schleife glatt und ließ sie zu."
+  },
+  "title": "Die Nummer auf der Unterseite",
+  "story": "Noch ehe Martin hinter dem Tresen aufsah, zog Nora den Abholschein aus der Manteltasche. Das Papier hatte sich um ihren Schlüsselbund gewickelt. Sie strich die Knicke auf der Glasplatte aus, bis die 47 wieder deutlich zu lesen war.\n\n»Ah, das Geschenk. Das liegt schon zur Abholung bereit.« Martin griff nach einem der beiden Päckchen auf dem Tresen.\n\n»Ich hätte jetzt gedacht, das hier ist meins.« Nora deutete auf das Päckchen neben dem Kartenlesegerät. Um das cremefarbene Papier lief ein schmales blaues Band. »Ich hatte doch extra um Blau gebeten.«\n\nMartin ließ die Hand auf dem anderen Päckchen ruhen. Erst jetzt fiel Nora auf, dass es genauso verschnürt war, bis hin zu diesem matten Blau.\n\n»Das am Kartenlesegerät ist meins«, sagte er. »Das hab ich vorhin selbst eingepackt und extra dort abgestellt, damit ich’s nach Ladenschluss nicht vergesse. Ihres müsste das hier sein.«\n\nEr schob ihr das andere Päckchen ein Stück entgegen. Nora legte die Hände an die Tresenkante, ohne danach zu greifen. Die beiden Schachteln waren beinahe gleich groß. Aus der Schleife, die ihr zuerst aufgefallen war, stand ein kurzer, schräg abgeschnittener Faden ab. Weshalb ihr ausgerechnet der so vertraut vorkam, hätte sie nicht sagen können.\n\n»Würden Sie bitte bei beiden nachsehen, bevor Sie mir eins aushändigen?« Sie drehte den Abholschein zu ihm. »Ich will ja nicht auf dem da bestehen, nur weil mir die Schleife bekannt vorkommt. Aber dafür gibt’s doch die Nummer.«\n\nMartin senkte den Blick auf den Schein, fuhr mit dem Daumen unter das Band des Päckchens, das er ihr hatte geben wollen, und hob es an. Auf der Unterseite sah er nichts als die sauber eingeschlagenen Ecken des Papiers.\n\n»Moment mal.«\n\nDas Päckchen neben dem Kartenlesegerät stand so dicht am Kabel, dass Martin es erst ein Stück zu sich heranziehen musste. Als er es kippte, kam unter dem Band das Gegenstück zu Noras Abholschein zum Vorschein: ein flacher Kartonanhänger mit derselben violett gestempelten 47. Martin hielt das Päckchen noch einen Augenblick schräg, sodass sie die beiden Nummern nebeneinander sehen konnten.\n\n»Jetzt weiß ich’s wieder. Die Lieferung vorhin.« Er stellte das Päckchen vor Nora ab. »Der Fahrer brauchte Platz für seinen Karton. Da hab ich meines weggenommen und Ihres hier rübergeschoben, damit er’s nicht mit der Kante erwischt. Ich wusste zwar noch genau, wo ich meins zuerst abgestellt hatte, aber dass ich die beiden danach vertauscht hab, war mir entfallen.«\n\n»Und ich hab nur die eine blaue Schleife gesehen und schon gedacht, der Fall wär klar«, sagte Nora. »Dabei hätte ich bloß ein bisschen weiter nach links schauen müssen.«\n\nMartin nahm den Abholschein an sich und reichte ihr das richtige Päckchen mit beiden Händen über den Tresen. Sein eigenes ließ er stehen. Nora zog ihres an sich und merkte, wie das Band unter ihrem Daumen nachgab. Einen Moment lang war sie versucht, die Schleife noch im Laden aufzuziehen. Auf der Karte in ihrer Manteltasche stand bislang nur der Name des Empfängers. Vielleicht fiele ihr ein, was sie darunter schreiben könnte, wenn sie das Geschenk noch einmal vor sich sähe. Sie strich die Schleife glatt und ließ sie, wie sie war.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 489,
+        "above": 0.053,
+        "atLevel": 0.074,
+        "sentenceWords": 12.36,
+        "longSentence": 18,
+        "clauses": 0.273,
+        "variety": 0.832
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 516,
+        "above": 0.058,
+        "atLevel": 0.081,
+        "sentenceWords": 12.25,
+        "longSentence": 18,
+        "clauses": 0.417,
+        "variety": 0.846
+      }
+    }
+  }
+}

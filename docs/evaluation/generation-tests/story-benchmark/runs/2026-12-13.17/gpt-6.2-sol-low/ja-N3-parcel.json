@@ -1,0 +1,85 @@
+{
+  "id": "ja-N3-parcel",
+  "language": "ja",
+  "level": "N3",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:32:24.346Z",
+  "seconds": 24,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物を受け取る",
+        "meaning": "pick up a parcel",
+        "reading": "にもつをうけとる"
+      },
+      {
+        "word": "宛名",
+        "meaning": "recipient’s name on the label",
+        "reading": "あてな"
+      },
+      {
+        "word": "送り主",
+        "meaning": "sender",
+        "reading": "おくりぬし"
+      },
+      {
+        "word": "見比べる",
+        "meaning": "look at both to compare them",
+        "reading": "みくらべる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～と思っていた",
+        "explanation": "Use this to show what someone believed before finding out otherwise."
+      },
+      {
+        "focus": "～のは…のほう",
+        "explanation": "Use this to identify which of two items fits a description."
+      }
+    ],
+    "guidance": "Keep the labels concrete: point to who sent each parcel and who should receive it. Use short turns at the counter so it stays clear who is holding each box.",
+    "story": {
+      "names": [
+        "春香",
+        "直子"
+      ],
+      "characters": [
+        "春香: customer picking up a parcel from her sister",
+        "直子: shopkeeper running a parcel pickup counter"
+      ],
+      "goal": "春香’s pickup of the parcel from her sister",
+      "problem": "Two similar boxes; a sender’s name mistaken for a recipient’s name",
+      "events": [
+        "春香’s arrival at the counter and request for her parcel",
+        "直子’s quick glance at 春香’s name on the nearer box; handover of the parcel 春香 sent and brought in earlier",
+        "春香’s recognition of her own handwriting before leaving the counter",
+        "春香’s return of the box to the counter; both women’s comparison of its sender and recipient fields",
+        "直子’s check of the second box against 春香’s pickup notice; confirmation of 春香 as recipient and her sister as sender",
+        "Handover of the sister’s parcel to 春香; separation of 春香’s outgoing box for dispatch"
+      ],
+      "openThread": "Contents of the sister’s parcel"
+    }
+  },
+  "title": "よく似た二つの箱",
+  "story": "春香は、姉からの荷物を受け取りに、近所の店へ来た。カウンターの向こうには店主の直子がいた。\n\n「春香です。姉が送ってくれた荷物を取りに来ました」\n\n直子のそばには、同じくらいの大きさの茶色い箱が二つあった。直子は手前の箱に「春香」と書いてあるのを見て、その箱を差し出した。\n\n「お待たせしました。こちらですね」\n\n春香は箱を受け取った。帰ろうとしたとき、紙に書かれた自分の名前が目に入った。「春」の字が少し右に傾いている。見慣れた自分の字だった。\n\n「あれ、これ、今朝私がここに持ってきた箱かもしれません」\n\n春香は箱をカウンターに戻した。二人は箱に貼ってある紙の上と下を見比べた。上には荷物を受け取る人の名前があり、下には送った人の名前がある。\n\n「宛名は友達の名前です。私の名前があるのは、下の送り主のほうですね」\n\n「あっ、すみません。お名前が見えたので、春香さんに届いた箱だと思っていました」\n\n直子は奥の箱を手前に置いた。春香がスマホで荷物の到着を知らせる画面を開くと、直子は画面の番号と箱の番号を見比べた。今度は番号が合っていた。宛名は春香で、送り主は姉だった。\n\n「こちらが、お姉さんからの荷物ですね」\n\n直子はその箱を春香に渡し、今朝の箱は発送する荷物の棚に移した。\n\n春香が受け取った箱を抱え直すと、中で何かがコトンと鳴った。姉は「届いてからのお楽しみ」としか言っていなかった。何を送ってくれたんだろう。春香は早く家で箱を開けたくなった。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 375,
+        "above": 0.04,
+        "atLevel": 0.085,
+        "sentenceWords": 13.31,
+        "longSentence": 21,
+        "clauses": 0.375,
+        "variety": 0.656
+      }
+    }
+  }
+}

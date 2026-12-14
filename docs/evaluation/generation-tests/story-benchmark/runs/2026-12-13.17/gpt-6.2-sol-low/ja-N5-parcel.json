@@ -1,0 +1,158 @@
+{
+  "id": "ja-N5-parcel",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:47:47.257Z",
+  "seconds": 24,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "箱",
+        "meaning": "parcel box",
+        "reading": "はこ"
+      },
+      {
+        "word": "名前",
+        "meaning": "name on a box",
+        "reading": "なまえ"
+      },
+      {
+        "word": "見る",
+        "meaning": "look at",
+        "reading": "みる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "の for ownership",
+        "explanation": "Put の after a person's name to show that the box is theirs."
+      }
+    ],
+    "guidance": "Keep both boxes on the counter until the names are clear. Reuse 箱, 名前, and 見る as the two people check the boxes.",
+    "story": {
+      "names": [
+        "ゆい",
+        "けん"
+      ],
+      "characters": [
+        "ゆい: customer collecting her parcel",
+        "けん: shopkeeper with a parcel of his own"
+      ],
+      "goal": "ゆい's own parcel",
+      "problem": "Two identical boxes, with names facing the shopkeeper",
+      "events": [
+        "ゆい pointing to the nearer box as hers; けん pointing to the other",
+        "けん turning both boxes so ゆい can see their names",
+        "Both checking the names; ゆい taking her box and けん keeping his"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "どちらの箱？",
+    "story": "店の台に同じ箱が二つあります。ゆいは手前の箱を指します。\n「これが私の箱です」\n店のけんはもう一つの箱を指します。\n「ゆいさんの箱はこっちです」\nけんは二つの箱の向きを変えます。ゆいは名前を見ます。けんも名前を見ます。\n「あ、手前はけんさんの箱ですね」\nゆいは自分の箱を取ります。けんの箱はまだ台の上にあります。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 9,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "指し",
+        "times": 2
+      },
+      {
+        "word": "手前",
+        "times": 2
+      },
+      {
+        "word": "向き",
+        "times": 1
+      },
+      {
+        "word": "台",
+        "times": 2
+      },
+      {
+        "word": "変え",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "けんは二つの箱の向きを変えます。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "向き",
+          "変え"
+        ]
+      },
+      {
+        "text": "ゆいは手前の箱を指します。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "手前",
+          "指し"
+        ]
+      },
+      {
+        "text": "店のけんはもう一つの箱を指します。",
+        "words": 11,
+        "wordsAboveLevel": [
+          "指し"
+        ]
+      },
+      {
+        "text": "けんの箱はまだ台の上にあります。",
+        "words": 11,
+        "wordsAboveLevel": [
+          "台"
+        ]
+      }
+    ]
+  },
+  "title": "だれの箱？",
+  "story": "店の台に同じ箱が二つあります。ゆいは近い箱を指でさします。\n「これが私の箱です」\n店のけんはもう一つの箱を指でさします。\n「ゆいさんの箱はこっちです」\nけんは箱を二つとも回します。ゆいは名前を見ます。けんも名前を見ます。\n「あ、近い箱はけんさんのですね」\nゆいはゆいの箱を取ります。けんの箱は台の上にあります。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 95,
+        "above": 0.084,
+        "atLevel": 1,
+        "sentenceWords": 8.75,
+        "longSentence": 11,
+        "clauses": 0,
+        "variety": 0.467
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 99,
+        "above": 0.051,
+        "atLevel": 1,
+        "sentenceWords": 9.13,
+        "longSentence": 14,
+        "clauses": 0.125,
+        "variety": 0.5
+      }
+    }
+  }
+}

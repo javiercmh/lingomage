@@ -1,0 +1,80 @@
+{
+  "id": "ru-A2",
+  "language": "ru",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:33:33.824Z",
+  "seconds": 19,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "вокзал",
+        "meaning": "train station"
+      },
+      {
+        "word": "билет",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "сообщение",
+        "meaning": "text message"
+      },
+      {
+        "word": "касса",
+        "meaning": "ticket counter"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "а for contrast",
+        "explanation": "Use а to contrast the two destinations printed on the tickets."
+      }
+    ],
+    "guidance": "Compare the tickets side by side, then check the latest message; reuse билет and сообщение.",
+    "story": {
+      "names": [
+        "Аня",
+        "Миша",
+        "Тула",
+        "Москва"
+      ],
+      "characters": [
+        "Аня: friend with a ticket to Тула",
+        "Миша: friend with a ticket to Москва"
+      ],
+      "goal": "Аня’s plan to travel to Тула with Миша",
+      "problem": "Different destinations on the friends’ tickets",
+      "events": [
+        "At the station, Аня suggests checking both tickets before boarding",
+        "Each shows their own ticket: Аня’s to Тула, Миша’s to Москва",
+        "A chat check: Миша bought his ticket after reading the old plan for Москва, not Аня’s newer message about Тула",
+        "Both head to the ticket counter so Миша can ask about changing his ticket"
+      ],
+      "openThread": "Whether Миша can change his ticket in time"
+    }
+  },
+  "title": "Два билета",
+  "story": "Аня и Миша ждали поезд на вокзале. Аня достала телефон и сказала:\n\n— Давай проверим билеты. Мы ведь едем в Тулу?\n\n— В Тулу? — Миша тоже достал телефон. — Я думал, мы едем в Москву.\n\nОни положили телефоны рядом на скамейку. У Ани был билет до Тулы, а у Миши — до Москвы.\n\n— Смотри, вот твоё сообщение, — сказал Миша. — Ты пишешь: «В субботу едем в Москву». Я сразу купил билет.\n\n— Это старое сообщение. Посмотри, что я написала вчера вечером.\n\nМиша нашёл последнее сообщение: «В Москву поедем в другой раз. Завтра едем в Тулу».\n\n— А это я не прочитал, — сказал он и посмотрел на часы. — До поезда двадцать минут.\n\n— Пойдём к кассе. Может, ещё можно поменять билет.\n\nОни быстро подошли к кассе. Перед ними стояли два человека. Миша открыл билет на телефоне и стал ждать.",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 132,
+        "above": 0.023,
+        "atLevel": 0.091,
+        "sentenceWords": 6.71,
+        "longSentence": 11,
+        "clauses": 0,
+        "variety": 0.752
+      }
+    }
+  }
+}

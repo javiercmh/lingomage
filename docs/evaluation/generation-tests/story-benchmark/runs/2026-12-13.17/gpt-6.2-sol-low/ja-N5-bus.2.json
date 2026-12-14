@@ -1,0 +1,169 @@
+{
+  "id": "ja-N5-bus",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:40:37.074Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "バス",
+        "meaning": "bus"
+      },
+      {
+        "word": "博物館",
+        "meaning": "museum",
+        "reading": "はくぶつかん"
+      },
+      {
+        "word": "行く",
+        "meaning": "go",
+        "reading": "いく"
+      },
+      {
+        "word": "どの",
+        "meaning": "which (before a noun)"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Place + に + 行きます",
+        "explanation": "Use に after the place someone goes to."
+      }
+    ],
+    "guidance": "Find the question, then ask it aloud using どの, バス, 博物館, and 行きます.",
+    "story": {
+      "names": [
+        "エマ",
+        "ゆき"
+      ],
+      "characters": [
+        "Emma, a tourist",
+        "Yuki, a local at the bus stop"
+      ],
+      "goal": "Find the bus to the museum",
+      "problem": "Two buses at the stop; Emma unsure which goes there",
+      "events": [
+        "Emma sees buses 1 and 2 and asks Yuki which goes to the museum",
+        "Yuki points to bus 2 and confirms it goes to the museum",
+        "Emma checks the number and thanks Yuki"
+      ],
+      "openThread": "Emma’s museum visit"
+    }
+  },
+  "draft": {
+    "title": "博物館へのバス",
+    "story": "バス停にバスが二台あります。エマはゆきに聞きます。\n「すみません。どのバスが博物館に行きますか」\n\nゆきは二番のバスを指さします。\n「あのバスです。二番のバスが博物館に行きますよ」\n\nエマはバスの番号を見ます。二番です。\n「ありがとうございます」\nバスのドアが開きます。エマはバスに乗ります。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 7,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "指さし",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "バス停",
+        "times": 1
+      },
+      {
+        "word": "開き",
+        "times": 1
+      },
+      {
+        "word": "博物館",
+        "times": 3,
+        "planned": true
+      },
+      {
+        "word": "乗り",
+        "times": 1
+      },
+      {
+        "word": "すみません",
+        "times": 1
+      },
+      {
+        "word": "台",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "バス停にバスが二台あります。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "バス停",
+          "台"
+        ]
+      },
+      {
+        "text": "二番のバスが博物館に行きますよ」",
+        "words": 10,
+        "wordsAboveLevel": [
+          "博物館"
+        ]
+      },
+      {
+        "text": "ゆきは二番のバスを指さします。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "指さし"
+        ]
+      },
+      {
+        "text": "どのバスが博物館に行きますか」",
+        "words": 8,
+        "wordsAboveLevel": [
+          "博物館"
+        ]
+      }
+    ]
+  },
+  "title": "どのバス？",
+  "story": "一番のバスと二番のバスがあります。エマはゆきに聞きます。\n「すみません。どのバスが博物館に行きますか」\n\nゆきは二番のバスを指さします。\n「あのバスです。二番のバスは博物館に行きますよ」\n\nエマはバスの数字を見ます。二番です。\n「ありがとうございます」\nバスのドアが開きます。エマはバスに乗ります。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 75,
+        "above": 0.093,
+        "atLevel": 1,
+        "sentenceWords": 6.57,
+        "longSentence": 9,
+        "clauses": 0,
+        "variety": 0.495
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 76,
+        "above": 0.079,
+        "atLevel": 1,
+        "sentenceWords": 7,
+        "longSentence": 11,
+        "clauses": 0.143,
+        "variety": 0.487
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "ja-N1",
+  "language": "ja",
+  "level": "N1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:32:51.519Z",
+  "seconds": 51,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "乗車券",
+        "meaning": "train ticket",
+        "reading": "じょうしゃけん"
+      },
+      {
+        "word": "思い込み",
+        "meaning": "unchecked assumption",
+        "reading": "おもいこみ"
+      },
+      {
+        "word": "言い出しかねる",
+        "meaning": "hesitate to bring it up",
+        "reading": "いいだしかねる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜とばかり思っていた",
+        "explanation": "Use it when a discovery overturns something a character had taken for granted."
+      }
+    ],
+    "guidance": "Let each friend read their own ticket aloud so the two destinations are unmistakable. Use a brief hesitation or a practical gesture to hint at what neither friend wants to say.",
+    "story": {
+      "names": [
+        "真帆",
+        "直子",
+        "松本",
+        "長野"
+      ],
+      "characters": [
+        "真帆: friend expecting company all the way to Matsumoto",
+        "直子: friend planning to continue to Nagano"
+      ],
+      "goal": "Maho's wish for a train ride together",
+      "problem": "Different destinations after agreeing on a departure but buying tickets separately",
+      "events": [
+        "Maho and Naoko meet in front of the ticket gates",
+        "Maho takes out her own ticket to check the arrival time",
+        "Naoko checks her own ticket and gives a later arrival time",
+        "Both read their destinations aloud: Matsumoto for Maho, Nagano for Naoko",
+        "Maho recalls their messages: a departure time, no destination",
+        "Naoko points out their shared departure on the board",
+        "Both head to the gates together, each with her own ticket"
+      ],
+      "openThread": "Whether either friend will suggest meeting again at the destination next time"
+    }
+  },
+  "draft": {
+    "title": "改札の手前",
+    "story": "新宿駅の改札前で、真帆は人の流れから半歩よけた。柱の向こうから、直子の赤いマフラーが見えた。こっち、と手を挙げると、直子もコートのポケットから片手を出した。\n\n「間に合ったね」\n「うん。着いてからでも、お昼、ゆっくり食べられるかな」\n\n真帆は財布から指定席券を抜いた。駅前の蕎麦屋は昼どきには並ぶ。着く時刻だけでも見ておこうと思ったのだ。\n\n「十一時半過ぎか」\n「え、私のは一時前だけど」\n\n直子は切符を二枚取り出し、重ねたまま上の一枚を確かめた。真帆は自分の券に目を落とした。出発の時刻は、昨夜やりとりしたとおりだった。\n\n「私の、松本って書いてある」\n「こっちは長野。松本で乗り換えるから、それで遅いんだ」\n\n直子が下の一枚をずらすと、松本から先の列車が印字されていた。真帆は、二人とも松本で降りるとばかり思っていた。そういえば昨夜、直子が送ってきたのは『九時ちょうどのでどう？』という一行だけだった。真帆も『それにしよう』と返し、行き先にはひと言も触れなかった。\n\n「お昼って、松本で？」\n「うん。駅前に、前に話した蕎麦屋があるから」\n\n真帆はそこまで言って、財布の口を閉じた。二人で行くつもりだった、とは今さら言い出しかねた。直子は乗り継ぎの券をいったんポケットに入れかけ、もう一度引き出して時刻を見た。\n\n「乗り換え、十二分しかないや」\n「それじゃ、蕎麦は無理だね」\n「十二分で出てきたら、かえって心配だよ」\n\n真帆が笑うと、直子も切符から顔を上げた。ちょうど改札の上で発車案内の表示が切り替わった。\n\n「ほら、九時のあずさ。そこは一緒」\n\n直子の指の先に、二人が選んだ列車があった。座席を見比べると号車まで違った。真帆が「松本までに一回くらい、そっちに顔を出すよ」と言うと、直子は今度は迷わず乗り継ぎの券をしまった。\n\n改札へ向かいながら、真帆は自分の乗車券を取り出した。次はあの店の前で待ち合わせよう、と言えばいい。次の話をするにはまだ早い気もして、隣を見ると、直子もちょうどこちらを向いた。\n\n「何号車だっけ、真帆」\n「五号車」\n\n直子は「五ね」と繰り返した。改札が二つ並んで空き、二人はそれぞれの切符を手に、横に並んだまま通った。"
+  },
+  "title": "改札の手前",
+  "story": "新宿駅の改札前で、真帆は人波を避けて半歩、柱に寄った。向こうから直子の赤いマフラーが近づいてくる。こっち、と手を挙げると、直子もコートのポケットから片手を抜いて応えた。\n\n「間に合ったね」\n「うん。向こうに着いてからでも、お昼、ゆっくり食べられるかな」\n\n真帆は財布から指定席券を引き抜いた。駅前の蕎麦屋は昼どきともなれば列ができる。着く時刻だけでも確かめておきたかった。\n\n「十一時半過ぎか」\n「え、私のは一時前だけど」\n\n直子は切符を二枚取り出し、重ねたまま上の一枚に目を走らせた。真帆も手元の券に目を戻す。発車時刻は昨夜のやりとりどおりだった。\n\n「私のは、松本」\n「こっちは長野。あ、松本で乗り換えるから、そのぶん遅いんだ」\n\n直子が下の一枚をずらすと、松本から先の列車名がのぞいた。真帆は二人とも松本で降りるとばかり思っていた。思い込みだったらしい。昨夜、直子が送ってきたのは『九時ちょうどのでどう？』の一行きりで、真帆も『それにしよう』と返しただけだ。どちらも行き先にはひと言も触れなかった。\n\n「お昼って、松本で食べるつもりだったの？」\n「うん。ほら、前に話した蕎麦屋、駅前にあるから」\n\n真帆はそこで言葉を切り、財布の口を閉じた。二人で行くつもりだった、とは今さら言い出しかねた。直子は乗り継ぎの券をポケットにしまいかけ、また引き出して時刻を確かめた。\n\n「乗り換え、十二分しかないや」\n「さすがに蕎麦は無理だね」\n「十二分で食べて戻れたら、そっちのほうが心配だよ」\n\n真帆が吹き出すと、直子も切符から顔を上げた。折よく、改札の上の発車案内が切り替わった。\n\n「ほら、九時のあずさ。そこは一緒」\n\n直子が指さした先に、二人で決めた列車の名が出ていた。指定席券を突き合わせてみると、号車からして違う。真帆が「松本に着くまでに、一度くらいそっちに顔出すよ」と言うと、直子は今度こそ乗り継ぎの券をポケットに収めた。\n\n改札に歩を進めながら、真帆は自分の乗車券を取り出した。次はあの店の前で待ち合わせよう、と言えばいい。まだ発ってもいないのに次の話をするのも、と隣をうかがうと、直子もちょうどこちらを向いた。\n\n「真帆、何号車だっけ」\n「五号車」\n\n直子は「五ね」と繰り返した。隣り合う改札が空き、二人はそれぞれの切符を手に、肩を並べたまま通り抜けた。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 502,
+        "above": 0.014,
+        "atLevel": 0.032,
+        "sentenceWords": 14.22,
+        "longSentence": 22,
+        "clauses": 0.826,
+        "variety": 0.79
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 534,
+        "above": 0.015,
+        "atLevel": 0.036,
+        "sentenceWords": 14.71,
+        "longSentence": 20,
+        "clauses": 0.875,
+        "variety": 0.789
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "de-A2-parcel",
+  "language": "de",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:43:05.764Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Paket",
+        "meaning": "parcel"
+      },
+      {
+        "word": "abholen",
+        "meaning": "pick up"
+      },
+      {
+        "word": "der Vorname",
+        "meaning": "first name"
+      },
+      {
+        "word": "gehören",
+        "meaning": "belong to"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "gehören + dative",
+        "explanation": "Use the dative after gehören to say who owns something."
+      }
+    ],
+    "guidance": "Have Mia read the first name on the parcel before taking it, and reuse Paket, Name and gehören.",
+    "story": {
+      "names": [
+        "Mia Weber",
+        "Paul Weber",
+        "Tarek"
+      ],
+      "characters": [
+        "Mia Weber: customer picking up her parcel",
+        "Tarek: shopkeeper at the counter",
+        "Paul Weber: owner of the other parcel, not in the shop"
+      ],
+      "goal": "Mia’s own parcel from the shop counter",
+      "problem": "Two parcels for customers with the same last name",
+      "events": [
+        "Mia gives her last name at the counter",
+        "Tarek sees Weber on the nearest parcel and sets it in front of Mia",
+        "Mia checks the label before taking it and points out Paul’s first name",
+        "Tarek checks the other label, hands Mia her parcel and puts Paul’s back"
+      ],
+      "openThread": "Paul’s parcel still waiting for pickup"
+    }
+  },
+  "title": "Zwei Pakete für Weber",
+  "story": "Mia ging zur Kasse. Hinter der Kasse stand Tarek, und neben ihm lagen zwei Pakete.\n\n„Guten Tag, ich möchte ein Paket abholen. Mein Name ist Weber“, sagte Mia.\n\nTarek sah den Namen Weber auf dem ersten Paket und stellte es vor Mia auf die Kasse. „Bitte schön, das gehört Ihnen.“\n\nBevor Mia das Paket nahm, las sie den ganzen Namen. „Hier steht Paul Weber“, sagte sie und zeigte auf den Namen. „Das Paket gehört Paul. Ich heiße Mia.“\n\n„Oh, Moment!“ Tarek nahm das zweite Paket und las den Namen. „Hier steht Mia Weber. Dieses Paket gehört Ihnen.“\n\nEr gab Mia das richtige Paket und stellte das andere zurück. Jetzt war neben der Kasse nur noch ein Paket. „Mal sehen, wann Paul sein Paket abholt“, sagte Tarek.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 130,
+        "above": 0,
+        "atLevel": 0.008,
+        "sentenceWords": 10.14,
+        "longSentence": 17,
+        "clauses": 0.143,
+        "variety": 0.674
+      }
+    }
+  }
+}

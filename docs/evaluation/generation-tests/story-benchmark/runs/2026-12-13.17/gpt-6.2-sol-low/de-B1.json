@@ -1,0 +1,78 @@
+{
+  "id": "de-B1",
+  "language": "de",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:43:25.891Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Reiseziel",
+        "meaning": "destination"
+      },
+      {
+        "word": "das Gleis",
+        "meaning": "station track"
+      },
+      {
+        "word": "die Fahrkarte",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "sich am Schalter erkundigen",
+        "meaning": "ask at the ticket counter"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Verb-final order in weil clauses",
+        "explanation": "Use weil to give a reason and put the finite verb at the end of the clause."
+      }
+    ],
+    "guidance": "Use the city printed on each ticket to make Reiseziel clear. Show the ticket counter as a place where passengers can ask for help with their tickets.",
+    "story": {
+      "names": [
+        "Nina",
+        "Paul",
+        "Bonn",
+        "Köln"
+      ],
+      "characters": [
+        "Nina: friend with a ticket to Bonn",
+        "Paul: friend with a ticket to Köln"
+      ],
+      "goal": "Nina's day trip to Bonn with Paul",
+      "problem": "Paul's separate booking to Köln, an earlier idea they had discussed",
+      "events": [
+        "Nina at the station, checking her departure track",
+        "Paul checking his own ticket for the track",
+        "Different tracks prompting a side-by-side look at the destinations",
+        "Paul's booking before reading Nina's message confirming Bonn",
+        "Both heading to the ticket counter, each with their own ticket"
+      ],
+      "openThread": "Whether Paul can change his ticket in time for Nina's train"
+    }
+  },
+  "title": "Zwei Fahrkarten, zwei Reiseziele",
+  "story": "Nina stand mit Paul in der Bahnhofshalle und suchte ihren Zug auf der großen Anzeigetafel. Sie freute sich auf den Tag in Bonn, weil sie schon lange mit Paul am Rhein spazieren gehen wollte.\n\n„Gleis sechs“, sagte sie. „Wir haben noch zwölf Minuten.“\n\nPaul holte seine Fahrkarte aus der Jackentasche. „Komisch. Bei mir steht Gleis drei.“\n\nNina nahm ihre eigene Fahrkarte heraus und hielt sie neben seine. Erst jetzt sah sie, dass nicht nur die Gleise verschieden waren. Auf ihrer Fahrkarte stand als Reiseziel Bonn. Auf Pauls Fahrkarte stand Köln.\n\n„Du fährst nach Köln?“ Nina sah ihn überrascht an.\n\n„Nein, ich will doch mit dir fahren.“ Paul las die beiden Städtenamen noch einmal. Dann schüttelte er den Kopf. „Jetzt weiß ich, was passiert ist. Ich habe meine Fahrkarte schon gestern Nachmittag gekauft, weil ich dachte, dass wir nach Köln fahren. Darüber hatten wir doch zuerst gesprochen. Deine Nachricht über Bonn habe ich erst abends gelesen.“\n\n„Und da hast du nicht mehr an die Fahrkarte gedacht?“\n\nPaul nickte. „Tut mir leid.“\n\nNina steckte ihr Handy ein. Sie war kurz enttäuscht, weil sie den Ausflug nicht allein machen wollte. Dann sah sie den Schalter auf der anderen Seite der Halle.\n\n„Komm, wir erkundigen uns am Schalter“, sagte sie. „Vielleicht kannst du deine Fahrkarte noch gegen eine nach Bonn tauschen.“\n\nSie gingen hinüber. Vor ihnen stand nur eine Frau, die gerade ihr Geld einpackte. Paul hielt seine Fahrkarte schon bereit, und Nina ließ ihre draußen, damit sie am Schalter zeigen konnte, welchen Zug sie nehmen wollte. Als die Frau zur Seite trat, warf Nina noch einen Blick auf die Bahnhofsuhr. Sie hatten noch acht Minuten.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 276,
+        "above": 0.036,
+        "atLevel": 0.051,
+        "sentenceWords": 9.32,
+        "longSentence": 19,
+        "clauses": 0.263,
+        "variety": 0.844
+      }
+    }
+  }
+}

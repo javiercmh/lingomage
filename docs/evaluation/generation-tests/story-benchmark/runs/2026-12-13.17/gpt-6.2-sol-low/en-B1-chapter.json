@@ -1,0 +1,85 @@
+{
+  "id": "en-B1-chapter",
+  "language": "en",
+  "level": "B1",
+  "scope": "chapter",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:46:29.819Z",
+  "seconds": 30,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "call out",
+        "meaning": "say something loudly so it can be heard"
+      },
+      {
+        "word": "shake",
+        "meaning": "move something back and forth quickly"
+      },
+      {
+        "word": "shed",
+        "meaning": "a small outdoor building for storing things"
+      },
+      {
+        "word": "scratch",
+        "meaning": "scrape a surface with claws"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past continuous with when",
+        "explanation": "Use the past continuous for an action already in progress when something happens."
+      },
+      {
+        "focus": "Because clauses for reasons",
+        "explanation": "Use because to connect an action or feeling to its reason."
+      }
+    ],
+    "guidance": "Keep the search in clear time order. Show what a shed is by mentioning the garden tools kept inside, and make the scratching easy to picture by locating the sound low on the wooden door.",
+    "story": {
+      "names": [
+        "Nina",
+        "Tom",
+        "Milo",
+        "Rosa"
+      ],
+      "characters": [
+        "Nina, Milo’s owner",
+        "Tom, Nina’s next-door neighbour",
+        "Milo, Nina’s cat",
+        "Rosa, neighbour who owns the garden shed"
+      ],
+      "goal": "Nina’s search for Milo before dark",
+      "problem": "No sign of Milo at dinner; likely hiding place behind a locked door",
+      "events": [
+        "Nina’s unanswered dinner call at her back door",
+        "Tom’s offer to help after hearing Nina call from next door",
+        "Search under parked cars; Nina shaking Milo’s treat bag",
+        "Rosa’s front-door tip about Milo near her shed before she locked up",
+        "Rosa leading both neighbours through her garden toward the shed",
+        "Scratching low on the shed door; Rosa reaching for her key"
+      ],
+      "openThread": "Whether Milo is behind the shed door"
+    }
+  },
+  "title": "Where Is Milo?",
+  "story": "Nina was putting Milo’s dinner into his bowl when she noticed how quiet the kitchen was. Most evenings, Milo ran in as soon as he heard the bowl touch the floor. Sometimes he got there before she did.\n\nShe opened the back door and called out, “Milo! Dinner!”\n\nShe waited, but the only sound came from Tom’s garden next door. He was taking his washing off the line. A moment later, his head appeared above the fence.\n\n“Is Milo still out?” he asked.\n\n“Yes. I saw him after lunch, but I haven’t seen him since.” Nina looked down at the bowl in her hand. “He’s never late for dinner.”\n\nTom looked up at the sky. The sun was already low behind the houses. “I’ll help you look. Shall we start at the front?”\n\nNina put the bowl down inside the door. Before she left the kitchen, she picked up a bag of Milo’s favourite treats.\n\nThey met on the pavement outside Nina’s house. On the other side of the street, several cars were parked close together. Nina pointed to a small blue one.\n\n“He likes sitting under that car because the ground stays dry there.”\n\nThey crossed the street, and Tom bent down to look. There were a few dry leaves under the car, but no Milo. While Tom checked the next car, Nina shook the bag of treats. At home, that sound was enough to bring Milo downstairs, even when he was asleep on her bed. Here, nothing moved.\n\nThey went slowly along the street, stopping to look under each car. Nina was shaking the bag again when a dog began to bark behind a gate. She stopped and put the bag in her coat pocket. With all that noise, she wouldn’t be able to hear Milo if he answered.\n\nAt the last car, Tom stood up and brushed the dirt off his hands. “What about Rosa? She spends a lot of time in her garden. She might have seen him.”\n\nRosa lived three doors down from Nina. A light was on in her front room, so they went up the path and rang the bell.\n\nRosa opened the door in her slippers. Before Nina could finish asking about Milo, Rosa said, “Is he the grey cat with the white front paws?”\n\n“That’s him,” Nina said. “Did you see him today?”\n\n“Yes, this afternoon. I was putting my garden tools away when I saw him by the shed. He was sitting right outside the door, watching me.”\n\n“Did you see him leave?” Tom asked.\n\nRosa thought for a moment. “No. I went back to get my gloves, and when I came back, he wasn’t on the path anymore. I locked the shed after that.”\n\nNina looked past Rosa towards the back of the house. “Could we go and have a look? He might still be in the garden.”\n\n“Of course,” said Rosa. “Let me get my shoes.”\n\nA minute later, Rosa led them out through her back door. At the end of the garden, beside a pear tree, stood a small wooden shed. A long brush and an empty flowerpot stood against the wall. Nina looked behind the pot while Tom checked under the tree.\n\n“Milo?” Nina called out. This time she didn’t shake the bag. She wanted to hear what happened after she called.\n\nFor a few seconds, the garden was quiet. Then there was a soft scratching sound, low down on the wooden door. It sounded like claws moving across the wood. Nina bent down and saw a narrow gap beneath the door, but it was too dark inside to see anything.\n\nShe was getting up again when the scratching started a second time. Tom turned towards the door, and Nina knew he’d heard it too.\n\n“That must be coming from inside,” he said.\n\nNina wanted to call Milo’s name again, but she stayed quiet because she was hoping to hear him meow. Rosa reached into her pocket for the key.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 667,
+        "above": 0.015,
+        "atLevel": 0.03,
+        "sentenceWords": 10.39,
+        "longSentence": 16,
+        "clauses": 0.261,
+        "variety": 0.809
+      }
+    }
+  }
+}

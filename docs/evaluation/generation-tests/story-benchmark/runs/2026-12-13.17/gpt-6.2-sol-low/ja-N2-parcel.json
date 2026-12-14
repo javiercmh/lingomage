@@ -1,0 +1,144 @@
+{
+  "id": "ja-N2-parcel",
+  "language": "ja",
+  "level": "N2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:32:38.442Z",
+  "seconds": 38,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "荷物",
+        "meaning": "parcel",
+        "reading": "にもつ"
+      },
+      {
+        "word": "控え",
+        "meaning": "pickup receipt",
+        "reading": "ひかえ"
+      },
+      {
+        "word": "引き渡す",
+        "meaning": "hand over",
+        "reading": "ひきわたす"
+      },
+      {
+        "word": "見比べる",
+        "meaning": "compare side by side",
+        "reading": "みくらべる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～ものだと思っていた",
+        "explanation": "Use this to show what someone had assumed before finding out otherwise."
+      },
+      {
+        "focus": "～かける",
+        "explanation": "Attach this to a verb stem to show an action that starts but is not completed."
+      }
+    ],
+    "guidance": "Keep each parcel’s location clear as the two assumptions emerge. Clarify 控え by showing the customer take out a slip with a number on it.",
+    "story": {
+      "names": [
+        "美咲",
+        "田中"
+      ],
+      "characters": [
+        "美咲: customer collecting a prepaid order",
+        "田中: shopkeeper awaiting a parcel for the shop"
+      ],
+      "goal": "美咲’s pickup of her prepaid order",
+      "problem": "Two similar parcels at the counter, with their labels out of sight",
+      "events": [
+        "Side-by-side parcels on the counter; labels underneath",
+        "田中’s assumption that the parcel beside his till is the shop’s",
+        "田中’s offer of the other parcel; 美咲’s reach for it",
+        "美咲’s presentation of her pickup receipt before taking the parcel",
+        "田中’s check of both labels: matching order number beside the till, shop name on the offered parcel",
+        "田中’s handover of 美咲’s parcel and return of the shop’s parcel to his side"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "レジの横の荷物",
+    "story": "美咲が「注文した品を受け取りに来ました」と声をかけると、店主の田中はカウンターから顔を上げた。台の上には、同じくらいの大きさの茶色い箱が二つ並んでいた。一つはレジのすぐ横に、もう一つは客に近い台の端にあった。\n\n「お支払いはお済みですね。では、こちらを」\n\n田中は台の端の箱を滑らせた。店に届く荷物はいつもレジの横に置いていたので、今日もそちらが店の分だと思っていたのだ。\n\n美咲は箱に手を伸ばしかけて、上着のポケットに触れた。注文番号の印刷された控えを、すぐ出せるように入れておいたのだった。\n\n「これ、先にお見せしたほうがいいですか」\n\n「そうですね。念のため、番号を見ておきましょう」\n\n田中が箱を持ち上げると、底に貼られたラベルが見えた。そこに印刷されていたのは注文番号ではなく、店の名前だった。田中は何か言いかけて口を閉じ、レジの横の箱も持ち上げた。今度は底に番号があった。美咲の控えと見比べると、最後の一桁まで一致していた。\n\n「失礼しました。レジの横が店の分だとばかり思っていまして」\n\n「私も、出していただいたほうが自分のだと思ってました。もう持って帰るところでしたね」\n\n田中は店の荷物をレジの横に戻し、番号が見えるように箱を傾けてから、美咲に引き渡した。美咲は両腕で受け取ったが、出口へは向かわなかった。\n\n「あの、贈り物なんです。包んでいただくことはできますか」\n\n田中は台の端を見て、レジの横の箱をもう少し奥へ寄せた。「ええ。どなたへの贈り物ですか」"
+  },
+  "findings": {
+    "reads": "harder",
+    "wordsAboveLevel": [
+      {
+        "word": "引き渡し",
+        "times": 1
+      },
+      {
+        "word": "ラベル",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "田中は店の荷物をレジの横に戻し、番号が見えるように箱を傾けてから、美咲に引き渡した。",
+        "words": 25,
+        "wordsAboveLevel": [
+          "引き渡し"
+        ]
+      },
+      {
+        "text": "店に届く荷物はいつもレジの横に置いていたので、今日もそちらが店の分だと思っていたのだ。",
+        "words": 30
+      },
+      {
+        "text": "美咲が「注文した品を受け取りに来ました」と声をかけると、店主の田中はカウンターから顔を上げた。",
+        "words": 27
+      },
+      {
+        "text": "田中が箱を持ち上げると、底に貼られたラベルが見えた。",
+        "words": 15,
+        "wordsAboveLevel": [
+          "ラベル"
+        ]
+      }
+    ]
+  },
+  "title": "レジの横の荷物",
+  "story": "「注文した品を受け取りに来ました」\n\n美咲が声をかけると、店主の田中がカウンターから顔を上げた。台の上には、同じくらいの大きさの茶色い箱が二つ並んでいた。一つはレジのすぐ横に、もう一つは美咲に近い台の端にあった。\n\n「お支払いはお済みですね。では、こちらを」\n\n田中は台の端の箱を滑らせた。店に届く荷物は、いつもレジの横に置いていた。今日も店の荷物はそこにあるものだと思っていたのだ。\n\n美咲は箱に手を伸ばしかけて、上着のポケットに触れた。注文番号が印刷された控えを、すぐ出せるように入れておいたのだった。\n\n「これ、先にお見せしたほうがいいですか」\n\n「そうですね。念のため、番号を見ておきましょう」\n\n田中は台の端の箱を持ち上げた。箱の底には紙が貼ってあった。そこに印刷されていたのは注文番号ではなく、店の名前だった。田中は何か言いかけて口を閉じ、レジの横の箱も持ち上げた。今度は底に番号があった。美咲の控えと見比べると、最後の一桁まで同じだった。\n\n「失礼しました。レジの横が店の分だとばかり思っていまして」\n\n「私も、出していただいたほうが自分のだと思ってました。もう持って帰るところでしたね」\n\n田中は店の荷物をレジの横に戻した。それから、注文番号が見えるように美咲の箱を傾け、その箱を美咲に引き渡した。美咲は両腕で受け取ったが、出口へは向かわなかった。\n\n「あの、贈り物なんです。包んでいただくことはできますか」\n\n田中は台の端を見て、レジの横の箱をもう少し奥へ寄せた。「ええ。どなたへの贈り物ですか」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 378,
+        "above": 0.005,
+        "atLevel": 0.04,
+        "sentenceWords": 17.77,
+        "longSentence": 25,
+        "clauses": 0.462,
+        "variety": 0.711
+      }
+    },
+    "final": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 389,
+        "above": 0.003,
+        "atLevel": 0.033,
+        "sentenceWords": 15.24,
+        "longSentence": 20,
+        "clauses": 0.294,
+        "variety": 0.701
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "ru-A2-chapter",
+  "language": "ru",
+  "level": "A2",
+  "scope": "chapter",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:33:51.919Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "искать",
+        "meaning": "to look for"
+      },
+      {
+        "word": "кошка",
+        "meaning": "cat"
+      },
+      {
+        "word": "двор",
+        "meaning": "courtyard"
+      },
+      {
+        "word": "звать",
+        "meaning": "to call out to"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past tense with он and она",
+        "explanation": "Use позвал for ‘he called’ and позвала for ‘she called.’"
+      }
+    ],
+    "guidance": "Use simple time links between the three scenes, and reuse искать, кошка and звать as the neighbours move from one place to the next.",
+    "story": {
+      "names": [
+        "Анна",
+        "Миша",
+        "Муся"
+      ],
+      "characters": [
+        "Анна: Муся’s owner",
+        "Миша: Анна’s neighbour",
+        "Муся: Анна’s missing cat"
+      ],
+      "goal": "Find Муся and bring her home",
+      "problem": "Муся not in her usual spot by the front door",
+      "events": [
+        "After work, Анна’s check by the front door and call for Муся",
+        "Миша’s offer to help after hearing Анна call",
+        "Joint search under the courtyard benches where Муся likes to sit",
+        "Next stop: the shop on their street, another of Муся’s usual spots",
+        "Миша’s call by the shop and a meow from behind it"
+      ],
+      "openThread": "Whether the cat behind the shop is Муся"
+    }
+  },
+  "title": "Где Муся?",
+  "story": "Вечером Анна вернулась с работы. Обычно её кошка Муся ждала её у двери дома. Анна ставила сумку на пол, открывала дверь, и Муся первая входила в дом. Но сегодня у двери никого не было.\n\nАнна поставила сумку и позвала кошку:\n\n— Муся, иди домой!\n\nСосед Миша услышал Анну из окна и вышел из дома.\n\n— Муся опять во дворе? — спросил он.\n\n— Не знаю. Обычно она уже здесь. Я ещё утром видела её у двери.\n\n— Давай поищем вместе, — сказал Миша.\n\nОни пошли во двор. Там стояли две скамейки. В тёплые дни Муся часто сидела под одной из них. Анна посмотрела под первую скамейку, а Миша — под вторую. Под второй лежал сухой лист. Он двигался от ветра, и Миша сначала подумал, что это кошка.\n\nАнна ещё раз позвала Мусю. Потом они немного подождали, но кошка не вышла.\n\n— А у магазина ты сегодня смотрела? — спросил Миша. — Я вчера видел там Мусю.\n\nАнна вспомнила, что Муся любила сидеть у окна магазина. Оттуда кошка смотрела на людей на улице.\n\n— Нет, там я ещё не искала. Пойдём!\n\nМагазин был на той же улице, всего в двух минутах от дома. Когда Анна и Миша подошли к магазину, у окна никого не было. Анна заглянула под ступеньки у входа, а Миша отошёл к углу магазина и позвал:\n\n— Муся! Ты где?\n\nЗа магазином тихо мяукнула кошка. Анна сразу подошла к Мише.\n\n— Ты слышал? — тихо спросила она.\n\nМиша кивнул. Они постояли у угла, но кошка не показалась. Потом за магазином снова кто-то мяукнул, на этот раз чуть громче.\n\n— Пойдём посмотрим, — сказала Анна. — Может, это она.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 256,
+        "above": 0.043,
+        "atLevel": 0.117,
+        "sentenceWords": 8,
+        "longSentence": 12,
+        "clauses": 0.125,
+        "variety": 0.812
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "ja-N5-work",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:40:39.084Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "ここ",
+        "meaning": "here"
+      },
+      {
+        "word": "座る",
+        "meaning": "sit down",
+        "reading": "すわる"
+      },
+      {
+        "word": "おにぎり",
+        "meaning": "rice ball"
+      },
+      {
+        "word": "食べる",
+        "meaning": "eat",
+        "reading": "たべる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "で for place",
+        "explanation": "Use で after a place to show where an action happens."
+      }
+    ],
+    "guidance": "Use short, polite lines: have both coworkers use ここ and 座る as they choose seats, then bring back おにぎり and 食べる as they start lunch.",
+    "story": {
+      "names": [
+        "ミカ",
+        "ユイ"
+      ],
+      "characters": [
+        "ミカ: coworker on her first day",
+        "ユイ: coworker with her own lunch"
+      ],
+      "goal": "A place for ミカ to sit and eat lunch",
+      "problem": "ミカ unsure where to sit in the staff lunchroom",
+      "events": [
+        "ミカ beside an empty chair, her rice ball in hand, asking about the seat",
+        "ユイ's invitation to sit beside her; ミカ taking the empty seat",
+        "ユイ taking out her own rice ball; both eating lunch together"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "仕事の初日のお昼",
+    "story": "今日はミカの仕事の初日です。お昼です。ミカはおにぎりを手に持っています。いすが一つ空いています。\n「ここに座ってもいいですか」\nとなりのユイが言います。\n「はい、どうぞ。ここで一緒に食べましょう」\nミカはユイのとなりに座ります。ユイもかばんからおにぎりを出します。\n「ユイさんのおにぎりは何ですか」\n二人はおにぎりを食べます。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 7,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "おにぎり",
+        "times": 4,
+        "planned": true
+      },
+      {
+        "word": "座り",
+        "times": 1
+      },
+      {
+        "word": "初日",
+        "times": 2
+      },
+      {
+        "word": "お昼",
+        "times": 2
+      },
+      {
+        "word": "空い",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "ミカはおにぎりを手に持っています。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "おにぎり"
+        ]
+      },
+      {
+        "text": "仕事の初日のお昼",
+        "words": 5,
+        "wordsAboveLevel": [
+          "初日",
+          "お昼"
+        ]
+      },
+      {
+        "text": "ミカはユイのとなりに座ります。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "座り"
+        ]
+      },
+      {
+        "text": "今日はミカの仕事の初日です。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "初日"
+        ]
+      }
+    ]
+  },
+  "title": "おにぎり",
+  "story": "ミカは今日からここで働きます。昼です。ミカはおにぎりを持っています。いすが一つ空いています。\n「ここに座ってもいいですか」\nとなりのユイが言います。\n「はい、ここに座ってください。ここで一緒に食べましょう」\nミカはユイのとなりに座ります。ユイはかばんからおにぎりを出します。二人はおにぎりを食べます。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 88,
+        "above": 0.08,
+        "atLevel": 1,
+        "sentenceWords": 7.25,
+        "longSentence": 10,
+        "clauses": 0.375,
+        "variety": 0.668
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 78,
+        "above": 0.051,
+        "atLevel": 1,
+        "sentenceWords": 7,
+        "longSentence": 9,
+        "clauses": 0.5,
+        "variety": 0.644
+      }
+    }
+  }
+}

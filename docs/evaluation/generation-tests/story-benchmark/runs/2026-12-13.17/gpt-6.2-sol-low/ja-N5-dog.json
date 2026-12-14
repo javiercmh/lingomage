@@ -1,0 +1,140 @@
+{
+  "id": "ja-N5-dog",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:38:26.288Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "公園",
+        "meaning": "park",
+        "reading": "こうえん"
+      },
+      {
+        "word": "犬",
+        "meaning": "dog",
+        "reading": "いぬ"
+      },
+      {
+        "word": "見る",
+        "meaning": "look at",
+        "reading": "みる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Noun + を + 見ます",
+        "explanation": "Use を to mark who or what someone looks at."
+      }
+    ],
+    "guidance": "Show the girl and the dog looking at each other; reuse 公園, 犬, and 見ます.",
+    "story": {
+      "names": [
+        "ゆい",
+        "ポチ"
+      ],
+      "characters": [
+        "ゆい: girl in the park",
+        "ポチ: her neighbour’s dog"
+      ],
+      "goal": "A hello to ポチ",
+      "problem": "ポチ’s attention on the grass",
+      "events": [
+        "ゆい’s first sight of ポチ in the park",
+        "ポチ looking at the grass; ゆい calling his name",
+        "ポチ looking at ゆい; ゆい’s hello"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "公園のポチ",
+    "story": "ゆいは公園にいます。近くの家の犬がいます。ポチです。ゆいはポチを見ます。\n\nポチは草を見ます。ゆいのほうは見ません。\n\n「ポチ！」\n\nポチは顔を上げます。ゆいを見ます。\n\n「こんにちは、ポチ」\n\nポチはゆいのほうへ歩きます。"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "歩き",
+        "times": 1
+      },
+      {
+        "word": "こんにちは",
+        "times": 1
+      },
+      {
+        "word": "草",
+        "times": 1
+      },
+      {
+        "word": "上げ",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "ポチはゆいのほうへ歩きます。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "歩き"
+        ]
+      },
+      {
+        "text": "ポチは草を見ます。",
+        "words": 6,
+        "wordsAboveLevel": [
+          "草"
+        ]
+      },
+      {
+        "text": "ポチは顔を上げます。",
+        "words": 6,
+        "wordsAboveLevel": [
+          "上げ"
+        ]
+      },
+      {
+        "text": "「こんにちは、ポチ」",
+        "words": 2,
+        "wordsAboveLevel": [
+          "こんにちは"
+        ]
+      }
+    ]
+  },
+  "title": "公園のポチ",
+  "story": "ゆいは公園にいます。近くの家の犬もいます。ポチです。ゆいは犬のポチを見ます。\n\nポチは下を見ます。ゆいを見ません。\n\n「ポチ！」とゆいは言います。\n\nポチは顔を上げます。ゆいを見ます。\n\n「こんにちは、ポチ」\n\nポチはゆいのほうへ歩きます。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 59,
+        "above": 0.068,
+        "atLevel": 1,
+        "sentenceWords": 5.89,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.436
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 64,
+        "above": 0.047,
+        "atLevel": 1,
+        "sentenceWords": 5.8,
+        "longSentence": 8,
+        "clauses": 0.1,
+        "variety": 0.432
+      }
+    }
+  }
+}

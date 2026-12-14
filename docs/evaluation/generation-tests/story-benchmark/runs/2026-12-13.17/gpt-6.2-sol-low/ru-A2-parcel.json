@@ -1,0 +1,75 @@
+{
+  "id": "ru-A2-parcel",
+  "language": "ru",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:33:43.883Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "посылка",
+        "meaning": "parcel"
+      },
+      {
+        "word": "имя",
+        "meaning": "name"
+      },
+      {
+        "word": "давать",
+        "meaning": "to hand over"
+      },
+      {
+        "word": "смотреть",
+        "meaning": "to look"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "мой / моя",
+        "explanation": "Use мой with masculine nouns and моя with feminine nouns to say something is yours."
+      }
+    ],
+    "guidance": "Follow each parcel from the counter to its owner, reusing посылка and имя.",
+    "story": {
+      "names": [
+        "Анна",
+        "Иван"
+      ],
+      "characters": [
+        "Анна: customer picking up her parcel",
+        "Иван: shopkeeper with a parcel of his own"
+      ],
+      "goal": "Анна’s own parcel",
+      "problem": "Two similar parcels at the shop counter",
+      "events": [
+        "Анна’s request for her parcel; both parcels on the counter, names facing down",
+        "Иван’s quick handover of the nearer parcel, his own",
+        "Анна’s check underneath before leaving; discovery of Иван’s name",
+        "Return of Иван’s parcel to him; name check and handover of Анна’s parcel"
+      ],
+      "openThread": ""
+    }
+  },
+  "title": "Две посылки",
+  "story": "Анна подошла к Ивану. На прилавке лежали две одинаковые посылки, и имён на них не было видно.\n\n— Здравствуйте! Моя посылка уже здесь? — спросила Анна.\n\n— Да, вот она, — сказал Иван и дал ей посылку, которая лежала ближе к нему.\n\nАнна уже хотела уйти, но сначала перевернула посылку и посмотрела на имя.\n\n— Иван, тут ваше имя!\n\nИван взял посылку и тоже посмотрел на имя.\n\n— Точно, это моя посылка! А на второй, наверное, ваше имя.\n\nОн перевернул вторую посылку. Там было написано: «Анна».\n\n— Да, это моя, — сказала Анна, и Иван дал ей посылку.\n\nАнна уже держала свою посылку в руках, когда Иван посмотрел на свою и сказал:\n\n— Как хорошо, что вы посмотрели на имя! Я хотел открыть свою посылку и проверить, какого цвета мне прислали чашку. Хотите посмотреть?",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 127,
+        "above": 0.039,
+        "atLevel": 0.197,
+        "sentenceWords": 9.17,
+        "longSentence": 14,
+        "clauses": 0.167,
+        "variety": 0.684
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "ja-N5-phone",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:40:17.944Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "スマホ",
+        "meaning": "mobile phone"
+      },
+      {
+        "word": "かばん",
+        "meaning": "bag"
+      },
+      {
+        "word": "見る",
+        "meaning": "look in",
+        "reading": "みる"
+      },
+      {
+        "word": "ない",
+        "meaning": "isn't there"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Place に + thing が ありません",
+        "explanation": "Use に for the place where the thing is missing."
+      }
+    ],
+    "guidance": "Use polite non-past forms and reuse スマホ, かばん, and 見る as Mika checks each pocket.",
+    "story": {
+      "names": [
+        "ミカ"
+      ],
+      "characters": [
+        "Mika, at home with her bag"
+      ],
+      "goal": "Find her phone",
+      "problem": "Phone out of sight",
+      "events": [
+        "Mika checks her bag's main pocket",
+        "No phone there; Mika checks the small pocket",
+        "Phone in the small pocket; Mika takes it out"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "スマホはどこですか",
+    "story": "ミカは家にいます。スマホがありません。テーブルの上を見ます。そこにはありません。\n\nミカはかばんを開けます。大きいポケットを見ます。スマホはありません。次に、小さいポケットを見ます。\n\n「あ、ここにあります！」\n\nミカはスマホを出します。すぐに電話が鳴ります。\n\n「だれですか？」"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "鳴り",
+        "times": 1
+      },
+      {
+        "word": "次に",
+        "times": 1
+      },
+      {
+        "word": "スマホ",
+        "times": 4,
+        "planned": true
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "スマホはどこですか",
+        "words": 5,
+        "wordsAboveLevel": [
+          "スマホ"
+        ]
+      },
+      {
+        "text": "スマホがありません。",
+        "words": 5,
+        "wordsAboveLevel": [
+          "スマホ"
+        ]
+      },
+      {
+        "text": "スマホはありません。",
+        "words": 5,
+        "wordsAboveLevel": [
+          "スマホ"
+        ]
+      },
+      {
+        "text": "次に、小さいポケットを見ます。",
+        "words": 6,
+        "wordsAboveLevel": [
+          "次に"
+        ]
+      }
+    ]
+  },
+  "title": "スマホはどこ？",
+  "story": "ミカは家にいます。スマホがありません。テーブルの上を見ます。テーブルの上にスマホがありません。\n\nミカはかばんを開けます。大きいポケットを見ます。ここにスマホがありません。小さいポケットを見ます。\n\n「あ、ここにあります！」\n\nミカはスマホを出します。すぐにスマホが鳴ります。\n\n「だれですか？」",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 71,
+        "above": 0.042,
+        "atLevel": 1,
+        "sentenceWords": 5.7,
+        "longSentence": 6,
+        "clauses": 0,
+        "variety": 0.514
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 73,
+        "above": 0.027,
+        "atLevel": 1,
+        "sentenceWords": 6.1,
+        "longSentence": 9,
+        "clauses": 0,
+        "variety": 0.458
+      }
+    }
+  }
+}

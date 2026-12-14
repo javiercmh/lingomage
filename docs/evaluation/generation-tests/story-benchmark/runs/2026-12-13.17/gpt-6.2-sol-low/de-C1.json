@@ -1,0 +1,101 @@
+{
+  "id": "de-C1",
+  "language": "de",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:44:37.263Z",
+  "seconds": 69,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Zielbahnhof",
+        "meaning": "the station the ticket is for"
+      },
+      {
+        "word": "etwas übersehen",
+        "meaning": "to miss a detail"
+      },
+      {
+        "word": "auf etwas bestehen",
+        "meaning": "to insist on something"
+      },
+      {
+        "word": "etwas auf sich beruhen lassen",
+        "meaning": "to let the matter drop"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Concessive clauses with „auch wenn“",
+        "explanation": "Use „auch wenn“ to acknowledge a point without letting it change the decision."
+      },
+      {
+        "focus": "Konjunktiv II past for missed alternatives",
+        "explanation": "Use forms such as „hätte … können“ to look back on an option no longer available."
+      }
+    ],
+    "guidance": "Let the friends’ reactions hint at who normally takes charge. Anchor „Zielbahnhof“ in the two city names visible on their tickets, and use the grammar focuses only where they fit naturally.",
+    "story": {
+      "names": [
+        "Nora",
+        "Lea",
+        "Köln",
+        "Bonn"
+      ],
+      "characters": [
+        "Nora: friend with a ticket to Bonn",
+        "Lea: friend with a ticket to Köln"
+      ],
+      "goal": "Nora’s wish to continue to Bonn with Lea",
+      "problem": "Lea’s ticket valid only as far as Köln",
+      "events": [
+        "Both friends on the platform for the train via Köln to Bonn",
+        "Lea’s ticket booked from Nora’s earlier message naming Köln as their meeting point",
+        "Lea’s request to compare seat numbers before boarding",
+        "Side-by-side check revealing different destinations on their phones",
+        "Nora’s discovery of her unsent message about the change to Bonn",
+        "Lea’s purchase of a separate ticket from Köln to Bonn",
+        "Both friends boarding the same train with their own tickets"
+      ],
+      "openThread": "Whether Lea will bring up the unsent message again"
+    }
+  },
+  "draft": {
+    "title": "Bis Köln",
+    "story": "Nora stand auf dem Bahnsteig unter dem Schild für Abschnitt C und hielt zwei Kaffeebecher. Als Lea neben ihr stehen blieb, streckte Nora ihr den mit dem eingerissenen Deckel hin.\n\n„Ohne Zucker. Der Deckel hält, wenn du ihn nicht an der Lasche anfasst.“\n\nLea nahm den Becher mit beiden Händen. Auf der Anzeigetafel erschien der Zug nach Bonn, darunter in kleinerer Schrift der Halt in Köln.\n\n„Zeig mal deine Platznummer“, sagte Lea. „Wenn wir sowieso nicht nebeneinandersitzen, müssen wir uns nicht zu zweit mit den Taschen durch denselben Wagen schieben.“\n\n„Wagen sieben, Platz zweiundvierzig.“ Nora hatte ihr Handy schon in der Hand, öffnete aber trotzdem noch die Fahrkarte. Lea hielt ihres daneben. Die beiden Anzeigen sahen bis auf eine Zeile gleich aus. Unter „Zielbahnhof“ stand bei Nora „Bonn Hbf“, bei Lea „Köln Hbf“.\n\n„Wieso fährst du nur bis Köln?“\n\nLea sah erst auf die beiden Handys, dann auf Nora. „Weil du geschrieben hast: Wir treffen uns in Köln am Hauptbahnhof. Dann haben wir gemerkt, dass wir schon hier denselben Zug nehmen können. Also habe ich bis Köln gebucht.“\n\n„Aber wir wollten doch nach Bonn. Der Tisch ist für halb eins reserviert.“\n\n„Das mit dem Tisch höre ich zum ersten Mal.“\n\nNora öffnete ihren Chat. Unter Leas letztem „Bis gleich“ stand, blass im Eingabefeld, der Satz, den sie am Vorabend auf dem Sofa getippt hatte: „Doch lieber Bonn? Da kriegen wir draußen einen Tisch.“ Sie erinnerte sich noch, wie sie auf der Website des Restaurants nachgesehen hatte, ob die Terrasse geöffnet war. Den Tisch hatte sie reserviert. Auf den Pfeil neben der Nachricht hatte sie offenbar nicht gedrückt.\n\n„Hier“, sagte sie und hielt Lea das Display hin. „Ich hätte schwören können, dass ich das abgeschickt habe.“\n\nLea las den Satz. Ein paar Meter weiter klappten die Leute ihre Koffergriffe ein; der Zug rollte bereits am Bahnsteig entlang.\n\n„Ich kann auch in Köln aussteigen“, sagte Nora. „Den Tisch sage ich ab.“\n\nLea klemmte sich den Kaffeebecher in die Armbeuge und tippte auf ihrem Handy. „Ich wollte heute mit dir essen. Wo, ist mir ziemlich egal.“\n\nNora wollte ihr das Handy abnehmen. „Warte, das buche ich dir.“\n\nLea zog es ein Stück zurück. „Lass mich erst mal schauen, ob es geht.“ Sie tippte noch zweimal, wartete und hielt Nora dann die Buchungsbestätigung hin. Köln–Bonn, derselbe Zug. „So. Und ich sitze übrigens auf der vierundvierzig.“\n\nDie Türen gingen auf. Lea ließ Nora den Vortritt und reichte ihr den Becher, während sie ihre Tasche die Stufe hinaufhob. Nora hatte den Chat noch offen. Sie löschte den Entwurf, bevor sie das Handy einsteckte.\n\n„Halb eins, sagst du?“, fragte Lea hinter ihr.\n\nNora nickte und trat zur Seite, damit Lea nachkam. Lea setzte schon zu einer weiteren Frage an, doch im Gang schob sich ein Mann mit einem großen Koffer zwischen sie. Als er vorbei war, deutete sie nur auf die Sitznummern."
+  },
+  "title": "Bis Köln",
+  "story": "Nora wartete unter dem Schild für Abschnitt C, in jeder Hand einen Kaffeebecher. Kaum war Lea bei ihr, hielt sie ihr den mit dem eingerissenen Deckel hin.\n\n„Ohne Zucker. Der Deckel hält, solange du die Lasche in Ruhe lässt.“\n\nLea nahm den Becher mit beiden Händen. Auf der Anzeigetafel sprang die Verbindung nach Bonn auf, eine Zeile tiefer, kleiner gesetzt, der Zwischenhalt in Köln.\n\n„Zeig mal deine Platznummer“, sagte Lea. „Wenn wir eh nicht nebeneinandersitzen, brauchen wir uns nicht beide mit den Taschen durch denselben Wagen zu quetschen.“\n\n„Wagen sieben, Platz zweiundvierzig.“ Nora wusste es auswendig, rief die Fahrkarte aber trotzdem auf. Lea hielt ihr Handy daneben. Die Anzeigen glichen sich bis auf eine Zeile: Unter „Zielbahnhof“ stand bei Nora „Bonn Hbf“, bei Lea „Köln Hbf“.\n\n„Wieso bloß bis Köln?“\n\nLeas Blick ging von einem Display zum anderen, dann erst zu Nora. „Weil du geschrieben hast: Wir treffen uns in Köln am Hauptbahnhof. Danach haben wir bloß festgestellt, dass wir schon hier in denselben Zug steigen können. Also hab ich bis Köln gebucht.“\n\n„Aber wir wollten doch nach Bonn. Ich hab für halb eins einen Tisch reserviert.“\n\n„Von einem Tisch weiß ich nichts.“\n\nNora rief den Chat auf. Unter Leas letztem „Bis gleich“ stand, blass im Eingabefeld, der Satz vom Vorabend: „Doch lieber Bonn? Da kriegen wir draußen einen Tisch.“ Sie wusste noch, wie sie auf dem Sofa nachgesehen hatte, ob das Restaurant die Terrasse geöffnet hatte. Die Reservierung war durchgegangen. Nur den kleinen Pfeil neben der Nachricht hatte sie offenbar übersehen.\n\n„Hier.“ Sie hielt Lea das Display hin. „Ich hätte schwören können, dass ich das abgeschickt habe.“\n\nLea las den Satz. Ein paar Meter weiter ließen die Leute die Griffe ihrer Rollkoffer einschnappen; der Zug glitt schon am Bahnsteig entlang.\n\n„Ich kann auch in Köln aussteigen“, sagte Nora. „Den Tisch sag ich ab.“\n\nLea klemmte sich den Becher in die Armbeuge und tippte auf ihrem Handy. „Ich wollte mit dir essen. Wo, ist mir ziemlich egal, auch wenn du dir die Terrasse schon ausgesucht hast.“\n\nNora griff nach Leas Handy. „Warte, das buch ich dir.“\n\nLea zog es ein Stück zurück. „Lass mich erst mal schauen, ob’s geht.“ Nora bestand nicht darauf. Nach zwei weiteren Fingertipps und einer kurzen Pause hielt Lea ihr die Bestätigung hin: Köln–Bonn, derselbe Zug. „So. Und ich hab übrigens die vierundvierzig.“\n\nDie Türen gingen auf. Lea ließ Nora vor und reichte ihr den Becher, um die Tasche über die Stufe zu heben. Nora hatte den Chat noch offen. Bevor sie das Handy wegsteckte, löschte sie den Entwurf.\n\n„Halb eins, sagst du?“, fragte Lea hinter ihr.\n\nNora nickte und trat zur Seite, um sie durchzulassen. Lea setzte zu einer weiteren Frage an, doch ein Mann mit einem großen Koffer drängte sich zwischen sie. Als er vorbei war, deutete sie bloß auf die Sitznummern. Für den Moment ließ sie es dabei bewenden.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 478,
+        "above": 0.054,
+        "atLevel": 0.069,
+        "sentenceWords": 10.27,
+        "longSentence": 17,
+        "clauses": 0.192,
+        "variety": 0.808
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 479,
+        "above": 0.052,
+        "atLevel": 0.065,
+        "sentenceWords": 10.07,
+        "longSentence": 18,
+        "clauses": 0.148,
+        "variety": 0.83
+      }
+    }
+  }
+}

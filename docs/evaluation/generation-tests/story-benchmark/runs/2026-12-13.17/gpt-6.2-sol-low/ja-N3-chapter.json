@@ -1,0 +1,86 @@
+{
+  "id": "ja-N3-chapter",
+  "language": "ja",
+  "level": "N3",
+  "scope": "chapter",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:48:40.544Z",
+  "seconds": 39,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "見かける",
+        "meaning": "happen to see",
+        "reading": "みかける"
+      },
+      {
+        "word": "物置",
+        "meaning": "storage shed",
+        "reading": "ものおき"
+      },
+      {
+        "word": "鳴き声",
+        "meaning": "a cat's meow",
+        "reading": "なきごえ"
+      },
+      {
+        "word": "迎えに行く",
+        "meaning": "go pick someone up",
+        "reading": "むかえにいく"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～かもしれない",
+        "explanation": "Use this when suggesting where the cat might be without being sure."
+      },
+      {
+        "focus": "～たら",
+        "explanation": "Use this to say what someone will do if they see or hear the cat."
+      }
+    ],
+    "guidance": "Keep the search in clear time order and give each new place a visible reason. Let the neighbours talk through possibilities, then show what they actually notice. Make 物置 clear by mentioning the tools kept inside.",
+    "story": {
+      "names": [
+        "美咲",
+        "健太",
+        "ミケ"
+      ],
+      "characters": [
+        "Misaki, Mike's owner",
+        "Kenta, next-door neighbour",
+        "Mike, Misaki's cat"
+      ],
+      "goal": "Find Mike before dark",
+      "problem": "No sign of Mike near home; a promising shed locked",
+      "events": [
+        "Mike out through Misaki's open front door during a delivery",
+        "Misaki asking Kenta outside; Kenta's earlier sighting near the corner",
+        "Both checking under parked bicycles at the corner; no cat",
+        "Faint meow from the shared garden's locked tool shed across the street",
+        "Misaki staying by the shed to listen; Kenta going home for his garden group's key"
+      ],
+      "openThread": "Whether the cat inside the shed is Mike"
+    }
+  },
+  "title": "物置の向こうから",
+  "story": "夕方、美咲の家に荷物が届いた。美咲は玄関のドアを開け、両手で箱を受け取った。箱を床に置いて顔を上げると、足元を白いものが通った。猫のミケだった。白い背中に茶色と黒の模様がある。その背中が門の外に消えた。\n\n「ミケ、ごはんだよ」\n\nいつもなら、この一言で台所まで走ってくる。美咲は玄関の前でもう一度呼んだ。それから庭に回り、植木鉢の後ろやベンチの下をのぞいた。どこにもいなかった。\n\n庭から戻ると、隣の家の健太が門の前で自転車を拭いていた。\n\n「健太さん、ミケを見かけませんでしたか。さっき玄関から出ちゃって」\n\n健太は手を止めた。\n\n「ああ、買い物から帰ってくるとき、角で見かけましたよ。自転車が何台か止まってるところです」\n\n通りの向こうでは、家の二階の窓だけに夕日が当たっていた。暗くなったら、ミケがどこにいるか、もっと分かりにくくなる。できれば明るいうちに見つけたい。\n\n「まだ自転車のそばにいるかもしれませんね。一緒に見に行きましょうか」\n\n美咲はうなずいた。家からミケのごはんを少し持ってきて、健太と通りの角へ向かった。\n\n角には三台の自転車が並んでいた。美咲はしゃがんで、一台ずつ下をのぞいた。奥の青い自転車の下に白いものが見えた。少し横にずれて見ると、風で動いた紙だった。\n\n「見つけても、急に近づくと逃げちゃうかもしれません。見かけたら、私を呼んでください」\n\n「分かりました。僕は反対側を見てみますね」\n\n健太は自転車の列の向こうへ回った。美咲はごはんの袋を軽く振った。カサカサと音がした。家では袋を開ける前からミケが足元に来るのに、今日は何度振っても姿を見せない。\n\n「あのとき、すぐにドアを閉めればよかった」\n\n美咲が小さな声で言った。健太が何か言いかけたとき、二人の後ろで「ニャー」と短い声がした。\n\n美咲は立ち上がった。通りの向こうに、近所の人たちが野菜を育てている庭がある。車が来ないのを確かめて、二人は道を渡った。\n\n庭の入り口で足を止めると、今度はさっきより小さな鳴き声が聞こえた。トマトの畑の奥に、小さな物置があった。健太は庭の世話をする当番の日に、そこからスコップやじょうろを出して使うという。\n\n二人は細い道を通って物置の前まで行った。美咲が戸を引いてみたが、動かなかった。取っ手の下に鍵がかかっていた。\n\n「中にいるんでしょうか」\n\n「今日、水をやりに来た人がいたから、戸が開いている間に入ったのかもしれません」\n\n美咲は戸の前にしゃがんで、「ミケ」と呼んでみた。返事はなかった。戸の下には細いすき間があったが、中は暗くてよく見えなかった。\n\n健太はポケットを探った。出てきたのは自転車の鍵だけだった。\n\n「物置の鍵は家です。先週、当番だったので、まだ僕が持ってます。取ってきますね」\n\n美咲も立ち上がりかけたが、また鳴いたときにどこから聞こえるか確かめたくて、その場に残ることにした。\n\n「もしミケが外に出てきたら、ここから声をかけます。追いかけないで待ってみます」\n\n健太が庭を出ると、美咲はごはんの袋を膝に置いた。袋が鳴らないように、両手でそっと押さえた。通りの向こうで健太の家の門が閉まった。そのあと、物置の戸のすぐ向こうで、床を引っかくような音がした。\n\n「ミケ？」\n\n今度は小さな鳴き声が返ってきた。美咲はもう一度呼びたくなったが、口を閉じた。ミケが台所でごはんを待つときより、ずっと小さな声だった。美咲は立たずに、健太が鍵を持って戻ってくるのを待った。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 827,
+        "above": 0.035,
+        "atLevel": 0.088,
+        "sentenceWords": 12.6,
+        "longSentence": 20,
+        "clauses": 0.333,
+        "variety": 0.744
+      }
+    }
+  }
+}

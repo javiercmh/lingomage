@@ -1,0 +1,153 @@
+{
+  "id": "ja-N5-rain",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:39:14.555Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "雨",
+        "meaning": "rain",
+        "reading": "あめ"
+      },
+      {
+        "word": "傘",
+        "meaning": "umbrella",
+        "reading": "かさ"
+      },
+      {
+        "word": "一つ",
+        "meaning": "one (umbrella)",
+        "reading": "ひとつ"
+      },
+      {
+        "word": "二人",
+        "meaning": "two people",
+        "reading": "ふたり"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～が あります",
+        "explanation": "Use が あります to say that something is there."
+      }
+    ],
+    "guidance": "As you read, point to the umbrella in your mind and say 傘; then picture both friends under it and say 二人.",
+    "story": {
+      "names": [
+        "ゆい",
+        "はな"
+      ],
+      "characters": [
+        "ゆい: friend with an umbrella",
+        "はな: friend without an umbrella"
+      ],
+      "goal": "ゆい’s wish to keep both friends out of the rain",
+      "problem": "Sudden rain and only one umbrella",
+      "events": [
+        "First drops on the sidewalk; ゆい opening her umbrella",
+        "はな’s empty hands; ゆい’s offer to share",
+        "はな beside ゆい under the same umbrella; first steps together"
+      ],
+      "openThread": "The rest of their walk in the rain"
+    }
+  },
+  "draft": {
+    "title": "二人と一本の傘",
+    "story": "雨がぽつぽつとふります。道に小さな水の点ができます。\n\nゆいはかばんから傘を出します。傘を開きます。はなの手には傘がありません。\n\n「はなちゃん、こっちに来てください。二人で入りましょう」\n\nはなはゆいのとなりに来ます。二人は同じ傘に入ります。\n\n「家まで行きましょう」とゆいが言います。\n\n二人は雨の中をゆっくり歩きます。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 8,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "開き",
+        "times": 1
+      },
+      {
+        "word": "ふり",
+        "times": 1
+      },
+      {
+        "word": "歩き",
+        "times": 1
+      },
+      {
+        "word": "ぽ",
+        "times": 2
+      },
+      {
+        "word": "ゆっくり",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "雨がぽつぽつとふります。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "ぽ",
+          "ふり"
+        ]
+      },
+      {
+        "text": "二人は雨の中をゆっくり歩きます。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "ゆっくり",
+          "歩き"
+        ]
+      },
+      {
+        "text": "はなの手には傘がありません。",
+        "words": 10
+      },
+      {
+        "text": "「家まで行きましょう」とゆいが言います。",
+        "words": 10
+      }
+    ]
+  },
+  "title": "二人と一つの傘",
+  "story": "道に雨がふります。\n\nゆいのかばんに傘が一つあります。ゆいは傘を出します。傘を開きます。はなには傘がありません。\n\nゆいは言います。「はなちゃん、ここに来てください。二人で傘に入りましょう」\n\nはなはゆいのとなりに来ます。二人は一つの傘に入ります。\n\n「家まで行きましょう」とゆいは言います。\n\n二人は雨の中を歩きます。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 97,
+        "above": 0.062,
+        "atLevel": 1,
+        "sentenceWords": 8.38,
+        "longSentence": 10,
+        "clauses": 0.375,
+        "variety": 0.647
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 95,
+        "above": 0.032,
+        "atLevel": 1,
+        "sentenceWords": 7.5,
+        "longSentence": 9,
+        "clauses": 0.125,
+        "variety": 0.568
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "en-C2",
+  "language": "en",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:47:23.137Z",
+  "seconds": 52,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "hang on",
+        "meaning": "wait a moment"
+      },
+      {
+        "word": "oversight",
+        "meaning": "an accidental failure to notice something"
+      },
+      {
+        "word": "quite all right",
+        "meaning": "no trouble at all, politely put"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Tag questions seeking agreement",
+        "explanation": "A short tag can make an assumption sound like something both speakers already accept."
+      },
+      {
+        "focus": "Would in indirect questions",
+        "explanation": "Would can make a question about someone’s next move sound less intrusive."
+      }
+    ],
+    "guidance": "Use an affectionate but guarded letter from Clara to someone who already knows about the trip, but not what happened on the platform. Clara speaks in easy shorthand until Ruth’s clipped, courteous reply makes her stop treating the discrepancy as a shared booking error. Leave Ruth’s wish to take the trip alone unstated: her ticket was bought before the joint booking, she covers its destination rather than its price when Clara leans over, and she turns down an exchange before checking what it would cost.",
+    "story": {
+      "names": [
+        "Clara",
+        "Ruth",
+        "York",
+        "Durham"
+      ],
+      "characters": [
+        "Clara — letter writer expecting a weekend together",
+        "Ruth — close friend with a separate booking"
+      ],
+      "goal": "Clara’s attempt to get them both to York",
+      "problem": "Ruth’s ticket to Durham and her refusal to exchange it",
+      "events": [
+        "Platform wait before the northbound train",
+        "Clara’s request to compare seat numbers",
+        "Discovery of the two destinations",
+        "Earlier purchase date on Ruth’s ticket",
+        "Ruth’s thumb over the destination",
+        "Clara’s offer to arrange an exchange",
+        "Ruth’s immediate, formal refusal",
+        "Arrival of their train and boarding through separate doors"
+      ],
+      "openThread": "Whether Clara will ask Ruth about the earlier booking"
+    }
+  },
+  "draft": {
+    "title": "Through Separate Doors",
+    "story": "Darling Anna,\n\nYou know what a business we made of getting two nights in York. On the platform Ruth and I were still discussing whether the hotel would let us leave our bags before check-in, which is why I asked about the seats. I thought if we were across the aisle, as we’d been last time, I’d keep the sandwiches with me rather than pass the whole bag back and forth.\n\n‘We’re in B, aren’t we?’ I said. ‘What have you got?’\n\nRuth took a folded ticket out of her coat pocket. I had mine up on my phone, with YORK in lettering you could read from the footbridge. On hers, in perfectly ordinary print, it said DURHAM.\n\n‘Hang on. You’re going a bit far.’\n\nI said it in the tone in which I generally tell Ruth she’s put too much mustard on something, on the understanding that she’ll take no notice and I’ll have some anyway. She held the ticket still for a second, long enough for me to see the issue date. It was the Tuesday before the Sunday we’d sat at your kitchen table booking York. When I leaned over to look again, she put her thumb across Durham. The fare, just below it, was left in full view.\n\n‘That can’t be the one you booked on Sunday, can it?’\n\n‘No,’ she said. ‘It isn’t.’\n\nThere was an oversight somewhere, I still thought, though I was beginning to run out of places to put it. I opened the booking app and said I’d see whether they would let us exchange hers. We had nine minutes according to the board. Even if there was a charge, we could sort that out over lunch.\n\n‘That’s quite all right, Clara. I won’t be exchanging it.’\n\nI hadn’t even got as far as the page with the fares. My screen had gone dim while she was speaking, and I pressed the side button to turn it off altogether. It seemed rather rude, suddenly, to be looking at my phone.\n\n‘Of course,’ I said.\n\nAcross the tracks a man was trying to get his dog to drink from the lid of a flask. Ruth usually points out things like that to me, even when I’m looking straight at them. Neither of us said anything until the announcement came on and she told me where to stand for coach B. She knew which end it would be at. I nearly asked if she knew where she would be sitting, too, but she had already picked up her case.\n\nWhen the train stopped, there was a door right in front of us and another at the far end of the same coach. I held back to let a woman off. By the time she’d manoeuvred her pram down onto the platform, Ruth was at the other door. She lifted a hand, the way you do when you’ve found a seat for someone in a crowded room, and stepped aboard. I got in where I was. The doors were still open when I took out my phone again. I typed ‘Tuesday’ and found I couldn’t decide what ought to come before it.\n\nLove,\nClara"
+  },
+  "title": "Through Separate Doors",
+  "story": "Darling Anna,\n\nYou know what a business we made of getting two nights in York. On the platform we were still on about whether the hotel would take our bags before check-in, and from there I got on to seats. If we were across the aisle from each other again, I’d keep the sandwiches with me rather than spend half the journey passing the whole bag back and forth.\n\n‘We’re in B, aren’t we?’ I said. ‘What have you got?’\n\nRuth drew a folded ticket out of her coat pocket. I had mine up on my phone, with YORK in letters you could read from the footbridge. Hers said DURHAM in perfectly ordinary print.\n\n‘Hang on. You’re going a bit far.’\n\nIt came out the way I tell her she’s put too much mustard on something: she takes no notice and I have some anyway. She held the ticket still just long enough for me to catch the issue date. It was the Tuesday before that Sunday we spent at your kitchen table booking York. When I leaned over for another look, she laid her thumb across Durham. The fare, just underneath, was still there to read.\n\n‘That can’t be the one you booked on Sunday, can it?’\n\n‘No,’ she said. ‘It isn’t.’\n\nThere had to be an oversight somewhere, though I was running out of places to put it. I pulled up the app and said I’d see whether they would let us exchange hers. We had nine minutes by the board. If there was a charge, well, we could settle up over lunch.\n\n‘That’s quite all right, Clara. I won’t be exchanging it.’\n\nI hadn’t even got to the fares. The screen had dimmed while she was speaking, and I pressed the side button to put it out altogether.\n\n‘Of course,’ I said.\n\nAcross the tracks a man was trying to get his dog to drink out of a flask lid. Ruth usually points out things like that to me even when I’m looking straight at them. Neither of us spoke until the announcement came on, and then she told me where to stand for coach B. She knew which end it would come in at. I nearly asked if she knew where she would be sitting, too, but she’d already picked up her case.\n\nWhen the train drew in, one door stopped square in front of us and another at the far end of the same coach. I stood back to let a woman off, and by the time she’d got her pram down onto the platform Ruth was at the other door. She lifted a hand, the way you do when you’ve found someone a seat in a crowded room, and stepped aboard. I got in where I was. With the doors still open, I took out my phone again. I typed ‘Tuesday’ and couldn’t think what to put before it.\n\nLove,\nClara",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 533,
+        "above": 0.008,
+        "atLevel": 0.008,
+        "sentenceWords": 12.05,
+        "longSentence": 22,
+        "clauses": 0.545,
+        "variety": 0.828
+      }
+    },
+    "final": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 491,
+        "above": 0.008,
+        "atLevel": 0.008,
+        "sentenceWords": 11.62,
+        "longSentence": 23,
+        "clauses": 0.452,
+        "variety": 0.838
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "ja-N3",
+  "language": "ja",
+  "level": "N3",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T22:48:15.404Z",
+  "seconds": 28,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "切符",
+        "meaning": "train ticket",
+        "reading": "きっぷ"
+      },
+      {
+        "word": "行き先",
+        "meaning": "destination",
+        "reading": "いきさき"
+      },
+      {
+        "word": "見比べる",
+        "meaning": "look at two things side by side",
+        "reading": "みくらべる"
+      },
+      {
+        "word": "窓口",
+        "meaning": "ticket counter",
+        "reading": "まどぐち"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～つもりだった",
+        "explanation": "Use this form for an earlier intention that did not match what happened."
+      }
+    ],
+    "guidance": "Keep the discovery concrete: have both friends hold up their own tickets and point to the printed station names. Make 窓口 clear by showing someone buying a ticket there. Use ～つもりだった in dialogue if it fits naturally.",
+    "story": {
+      "names": [
+        "美咲",
+        "健太",
+        "青山駅",
+        "青山中央駅"
+      ],
+      "characters": [
+        "美咲: friend who arranged the outing and bought her own ticket",
+        "健太: friend who bought his own ticket at a machine"
+      ],
+      "goal": "美咲: catch the train to 青山駅 with 健太",
+      "problem": "健太’s ticket is for 青山中央駅, not 青山駅",
+      "events": [
+        "健太’s earlier selection of the first search result after entering the shared part of the station names",
+        "Friends meeting just outside the ticket gates, each with their own ticket",
+        "健太 showing his ticket while asking which platform to use",
+        "美咲 holding her own ticket beside his; both noticing the extra characters on his",
+        "健太 checking their meeting message and recognizing which station he selected",
+        "Friends joining the ticket-counter queue together, each still holding their own ticket"
+      ],
+      "openThread": "Whether 健太 can change his ticket before their train leaves"
+    }
+  },
+  "title": "二枚の切符",
+  "story": "美咲が改札の前で待っていると、青いリュックを背負った健太がやって来た。二人は、青山駅の近くにある公園へ遊びに行く約束をしていた。\n\n「お待たせ。何番ホーム？」\n健太はそう言いながら、券売機で買った切符を持ち上げた。美咲はホームの番号を答えようとしたが、健太の切符に目を止めた。\n「ちょっと待って。私のと見比べてみて」\n\n美咲も自分の切符を持ち上げ、健太の切符の横に並べた。美咲は「青山駅」を指さした。健太も自分の切符の駅名を指さした。そこには「青山中央駅」と書いてあった。\n「あれ。青山駅まで買ったつもりだったんだけど」\n健太はスマホを出し、待ち合わせのメッセージを開いた。美咲が送った文には、行き先が「青山駅」と書いてあった。\n「券売機で『青山』って入れて、一番上に出た駅を選んだんだ」\n健太はもう一度切符を見た。\n「そっか。一番上に出たのは、こっちだったんだ」\n\n美咲は改札の上の時計を見た。乗る予定の電車が出るまで、あと七分だった。\n「窓口で聞いてみよう。切符を替えてもらえるかもしれない」\nすぐ近くの窓口では、男の人がお金を払い、駅員から切符を受け取っていた。待っている人が前に二人いた。美咲も健太も、自分の切符を手に持ったまま、その列に並んだ。\n\n一人が窓口に進んだ。健太は時計を見上げた。\n「次、僕だね。まだ間に合うかな」",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 321,
+        "above": 0.069,
+        "atLevel": 0.115,
+        "sentenceWords": 13.4,
+        "longSentence": 20,
+        "clauses": 0.267,
+        "variety": 0.677
+      }
+    }
+  }
+}

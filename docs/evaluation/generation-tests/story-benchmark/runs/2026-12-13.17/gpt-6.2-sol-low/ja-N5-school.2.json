@@ -1,0 +1,153 @@
+{
+  "id": "ja-N5-school",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:39:32.672Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "教室",
+        "meaning": "classroom",
+        "reading": "きょうしつ"
+      },
+      {
+        "word": "ドア",
+        "meaning": "door"
+      },
+      {
+        "word": "見る",
+        "meaning": "look at",
+        "reading": "みる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～はどこですか",
+        "explanation": "Use this question to ask where something is."
+      }
+    ],
+    "guidance": "Follow Mina’s eyes from door to door, and reuse 教室 and ドア as she looks and asks.",
+    "story": {
+      "names": [
+        "ミナ",
+        "ゆい"
+      ],
+      "characters": [
+        "ミナ: new student",
+        "ゆい: classmate at the classroom door"
+      ],
+      "goal": "Mina’s search for her classroom",
+      "problem": "Two doors in the hall; Mina unsure which one",
+      "events": [
+        "Mina looks at both doors",
+        "Mina asks Yui where the classroom is",
+        "Yui points to her own door; Mina looks inside"
+      ],
+      "openThread": "Mina’s first class"
+    }
+  },
+  "draft": {
+    "title": "教室はどこですか",
+    "story": "ミナは新しい生徒です。教室をさがします。ろうかにドアが二つあります。右のドアを見ます。左のドアも見ます。\n左のドアの前にゆいがいます。ミナはゆいに聞きます。\n「一年一組の教室はどこですか。」\n「ここです。」\nゆいは左のドアを指さします。ミナは教室の中を見ます。先生が黒板の前にいます。ミナのいすはどこですか。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 7,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "指さし",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "ろう",
+        "times": 1
+      },
+      {
+        "word": "黒板",
+        "times": 1
+      },
+      {
+        "word": "さがし",
+        "times": 1
+      },
+      {
+        "word": "組",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "「一年一組の教室はどこですか。」",
+        "words": 10,
+        "wordsAboveLevel": [
+          "組"
+        ]
+      },
+      {
+        "text": "ろうかにドアが二つあります。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "ろう"
+        ]
+      },
+      {
+        "text": "ゆいは左のドアを指さします。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "指さし"
+        ]
+      },
+      {
+        "text": "先生が黒板の前にいます。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "黒板"
+        ]
+      }
+    ]
+  },
+  "title": "教室はどこですか",
+  "story": "ミナは新しい生徒です。ドアが二つあります。ミナは右のドアを見ます。左のドアも見ます。\n左のドアの前にゆいがいます。ミナはゆいに聞きます。\n「教室はどこですか。」\n「ここです。」\nゆいは左のドアを指さします。ミナは教室の中を見ます。先生がいます。ミナのいすはどこですか。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 93,
+        "above": 0.054,
+        "atLevel": 1,
+        "sentenceWords": 6.9,
+        "longSentence": 10,
+        "clauses": 0,
+        "variety": 0.529
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 79,
+        "above": 0.013,
+        "atLevel": 1,
+        "sentenceWords": 6.67,
+        "longSentence": 10,
+        "clauses": 0,
+        "variety": 0.473
+      }
+    }
+  }
+}

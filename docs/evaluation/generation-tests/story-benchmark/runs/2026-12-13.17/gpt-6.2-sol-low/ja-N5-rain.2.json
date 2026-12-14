@@ -1,0 +1,165 @@
+{
+  "id": "ja-N5-rain",
+  "copy": 2,
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T07:39:15.560Z",
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "雨",
+        "meaning": "rain",
+        "reading": "あめ"
+      },
+      {
+        "word": "傘",
+        "meaning": "umbrella",
+        "reading": "かさ"
+      },
+      {
+        "word": "入る",
+        "meaning": "get under the umbrella",
+        "reading": "はいる"
+      },
+      {
+        "word": "二人",
+        "meaning": "the two of them",
+        "reading": "ふたり"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "に with 入る",
+        "explanation": "Use に to mark what someone gets into or under."
+      }
+    ],
+    "guidance": "Show one friend opening the umbrella and the other getting under it; reuse 雨 and 傘 as both friends get out of the rain.",
+    "story": {
+      "names": [
+        "ゆい",
+        "はな"
+      ],
+      "characters": [
+        "Yui: friend with an umbrella",
+        "Hana: friend without one"
+      ],
+      "goal": "Yui and Hana both out of the rain",
+      "problem": "Sudden rain, only Yui's umbrella",
+      "events": [
+        "First drops on both friends",
+        "Yui's umbrella open; room for Hana",
+        "Hana under Yui's umbrella beside her; both out of the rain"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "二人で一本の傘",
+    "story": "ゆいとはなは道を歩きます。急に雨がふります。二人の顔に雨が当たります。\n\nはなが「傘がありません」と言います。ゆいはかばんから傘を出します。傘をさして、少し横に動きます。\n「はなさん、どうぞ。ここに入れますよ」\n\nはなはゆいのとなりに入ります。もう顔に雨は当たりません。二人は一本の傘で歩きます。前に大きな水たまりがあります。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 8,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "水たまり",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "ふり",
+        "times": 1
+      },
+      {
+        "word": "歩き",
+        "times": 2
+      },
+      {
+        "word": "当たり",
+        "times": 2
+      },
+      {
+        "word": "動き",
+        "times": 1
+      },
+      {
+        "word": "急",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "傘をさして、少し横に動きます。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "動き"
+        ]
+      },
+      {
+        "text": "二人は一本の傘で歩きます。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "歩き"
+        ]
+      },
+      {
+        "text": "急に雨がふります。",
+        "words": 6,
+        "wordsAboveLevel": [
+          "急",
+          "ふり"
+        ]
+      },
+      {
+        "text": "二人の顔に雨が当たります。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "当たり"
+        ]
+      }
+    ]
+  },
+  "title": "二人と一本の傘",
+  "story": "ゆいとはなは道を歩きます。雨がふります。二人の顔に雨が当たります。\n\nはなが「傘がありません」と言います。ゆいはかばんから傘を出します。傘をさします。少し横に動きます。\n「はなさん、どうぞ。傘に入れますよ」\n\nはなは傘に入ります。ゆいのとなりです。もう顔に雨は当たりません。二人は同じ傘で歩きます。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 100,
+        "above": 0.08,
+        "atLevel": 1,
+        "sentenceWords": 8.33,
+        "longSentence": 10,
+        "clauses": 0.333,
+        "variety": 0.676
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 91,
+        "above": 0.066,
+        "atLevel": 1,
+        "sentenceWords": 6.6,
+        "longSentence": 9,
+        "clauses": 0.3,
+        "variety": 0.629
+      }
+    }
+  }
+}
