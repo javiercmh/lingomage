@@ -1,10 +1,17 @@
-// Entry point: loads the chosen display language, then the app. A missing or broken catalog means English.
+// Entry point: applies the saved theme and display language, then loads the app. A missing or broken catalog means English.
 import { readFile } from './bridge.js';
 import { configureLanguage, resolveAppLanguage, translatePage } from './core/i18n.js';
+import { applyTheme, resolveTheme } from './core/theme.js';
 
 let setting = 'auto'; // the phone's language when settings are unreadable
-try { setting = JSON.parse(readFile('data/settings.json'))?.appLanguage; }
-catch { /* app.js reports unreadable settings */ }
+let savedTheme = 'dark';
+try {
+  const parsed = JSON.parse(readFile('data/settings.json'));
+  setting = parsed?.appLanguage;
+  savedTheme = parsed?.theme;
+} catch { /* app.js reports unreadable settings */ }
+const prefersLight = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: light)').matches;
+applyTheme(resolveTheme(savedTheme, prefersLight));
 const code = resolveAppLanguage(setting);
 if (code !== 'en') {
   try { configureLanguage(code, (await import(`./i18n/${code}.js`)).default); translatePage(document); }

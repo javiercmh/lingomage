@@ -8,7 +8,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 
 ## Principles
 
-- **Visual language:** follow the App² starter style and host slate palette, dark theme only (no separate reader theme). Use the tokens in `css/style.css` (`--paper`, `--card`, `--line`, `--field`, `--ink`, `--muted`, `--accent`, `--accent-strong`, `--tint`), subtle borders and restrained elevation.
+- **Visual language:** follow the App² starter style and host slate palette in dark and light themes (one theme across the whole app, no separate reader theme). Use the tokens in `css/style.css` (`--paper`, `--card`, `--line`, `--field`, `--ink`, `--muted`, `--accent`, `--accent-strong`, `--tint`), subtle borders and restrained elevation.
 - **Corners:** cards 18px, nested surfaces inside a card 16px, popovers and toolbars 14px, fields and buttons 12px, sheets 20px on their top edge. An inner corner is never larger than its container's.
 - **Visual weight:** each surface has at most one emphasized element (the hero card, the main action, the content the learner is waiting on). Secondary controls, options and status stay quiet: muted text, no filled box, smaller switch. Colour marks state (accent for on or current, amber for an actionable problem, red for destruction, green for ready), never decoration.
 - **Shared components:** use the shared classes, never feature-specific replacements: `small-btn` for row actions (`small-btn-quiet` borderless for a secondary text action, `small-btn-strong` accent-tinted for a row's main action), `round-btn` for close, `icon-btn` for icon-only actions, and the shared fields, `switch` and `settings-check` (see [Switch or checkbox](#switch-or-checkbox)).
@@ -235,8 +235,9 @@ Every rule here is a product assumption, not evidence of usability or learning e
 
 - A separate view from the Profile gear: a 44px back button (focus returns to the gear), then one card of sections under small uppercase labels. The footer says settings save automatically. Reader preferences stay in the reader.
 - **Helpers:** every option has a one- or two-line helper naming its benefit and any extra AI requests or conditions.
-- **Order:** Language, AI models, Vocabulary notes, While you read, then a closed Advanced [disclosure](#disclosure) for technical options.
+- **Order:** Language, Appearance, AI models, Vocabulary notes, While you read, then a closed Advanced [disclosure](#disclosure) for technical options.
 - **Language:** App language, each language listed by its own name. A refused App language change keeps the old value and says what to finish first ([display languages](docs/architecture/display-languages.md)).
+- **Appearance:** Theme (dark, light or following the phone's theme), applied immediately across the whole app without reloading.
 - **AI models:** one row each for Story model and Light model, showing the current model and effort. A row opens a [sheet](#dialogs-sheets-popovers-and-menus) with the models grouped by provider; at most one recommended model per provider carries a tag and stars its recommended effort, which is preselected in place of Default, and the chosen one shows a check and its Reasoning effort (only when offered). Choices apply immediately; the sheet stays open only while something is left to choose. The Light model sheet starts with Same as story model and, once a separate model is chosen, shows the Use it for checkboxes. A failed save closes the sheet so its notice is visible.
 - **Vocabulary notes:** a notes-per-chapter dropdown with short labels that fit narrow screens; the helper says it applies to new chapters.
 - **While you read:** background story context (on by default) and ready notifications (off by default; also turned on from the waiting note; when on but not allowed, a second helper says where to allow them).

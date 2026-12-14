@@ -1,0 +1,52 @@
+// Settings → Appearance: Dark, Light, or Phone theme (prefers-color-scheme).
+// Applies immediately without reloading, updates <meta name="theme-color"> and color-scheme,
+// and listens for OS theme changes while set to 'system'.
+export const THEMES = ['dark', 'light', 'system'];
+export const THEME_COLORS = { dark: '#090d16', light: '#f4f7fb' };
+
+export const isTheme = value => THEMES.includes(value);
+export const normalizeTheme = value => isTheme(value) ? value : 'dark';
+
+export function resolveTheme(setting, prefersLight = false) {
+  if (setting === 'light') return 'light';
+  if (setting === 'system') return prefersLight ? 'light' : 'dark';
+  return 'dark';
+}
+
+export function applyTheme(resolved, { document: doc = globalThis.document } = {}) {
+  const mode = resolved === 'light' ? 'light' : 'dark';
+  if (doc?.documentElement) {
+    doc.documentElement.dataset.theme = mode;
+    doc.documentElement.style.colorScheme = mode;
+  }
+  const meta = doc?.querySelector?.('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', THEME_COLORS[mode]);
+  return mode;
+}
+
+export function createThemeControl({ $, state, trySaveSettings, document: doc = globalThis.document, window: win = globalThis.window }) {
+  const select = $('app-theme');
+  const media = typeof win?.matchMedia === 'function' ? win.matchMedia('(prefers-color-scheme: light)') : null;
+  const prefersLight = () => Boolean(media?.matches);
+  const apply = () => applyTheme(resolveTheme(state.theme, prefersLight()), { document: doc });
+
+  function syncTheme() {
+    const value = normalizeTheme(state.theme);
+    if (select) select.value = value;
+    apply();
+  }
+
+  select?.addEventListener('change', () => {
+    state.theme = normalizeTheme(select.value);
+    apply();
+    trySaveSettings();
+  });
+
+  const onMediaChange = () => { if (state.theme === 'system') apply(); };
+  media?.addEventListener?.('change', onMediaChange);
+
+  return {
+    syncTheme,
+    destroy: () => media?.removeEventListener?.('change', onMediaChange)
+  };
+}

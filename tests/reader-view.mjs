@@ -65,7 +65,8 @@ globalThis.getComputedStyle ??= () => ({ fontSize: '16px', getPropertyValue: () 
   view.showWordNote(trigger, [{ word: '買う', meaning: 'to buy', forms: ['買います'] }]);
   assert.deepEqual(lookups, [['買う', 'note']], 'opening a word note records one lookup (PED-005)');
   const listen = popover.childNodes[0].childNodes[0].childNodes[1];
-  assert.match(cssSource, /\.inline-listen\s*\{[^}]*color:\s*#bfdbfe;/, 'idle note speaker uses the same bright color as chapter Listen');
+  assert.match(cssSource, /\.inline-listen\s*\{[^}]*color:\s*var\(--accent-icon\);/, 'idle note speaker uses the same color token as chapter Listen');
+  assert.match(cssSource, /\.reader-title-row\s+\.reader-listen\s*\{[^}]*color:\s*var\(--accent-icon\);/, 'chapter Listen uses the same color token as inline listen');
   assert.match(cssSource, /\.inline-listen\[data-playing="true"\]\s*\{\s*color:\s*var\(--muted\);/, 'playing note speaker switches to the same muted color as chapter Listen');
   assert.equal(listen.attributes['aria-label'], 'Listen to 買う');
   assert.equal(dom.document.activeElement, popover);

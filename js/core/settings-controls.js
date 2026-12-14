@@ -9,7 +9,7 @@ import { LANGUAGE_LOCALES, validLocaleFor } from './locales.js';
 
 export function createSettingsControls({
   $, enabledLanguages, LANGUAGES, levelDefinition, LEVELS, paintNotificationControls, renderPlayerFollow,
-  setReaderTextSize, state, STORY_GUIDES, syncDisplayLanguage, syncLanguageSettings, syncModelControls, workspaceStorage
+  setReaderTextSize, state, STORY_GUIDES, syncDisplayLanguage, syncLanguageSettings, syncModelControls, syncTheme = () => {}, workspaceStorage
 }) {
   // What this version loads into runtime state. Every other entry in settings.json is preserved by saves.
   const SETTINGS_ADMIT = {
@@ -33,7 +33,7 @@ export function createSettingsControls({
   // Puts every control a settings save can touch back in line with state after a rollback or a retry.
   // Re-rendered language rows keep keyboard focus and uncommitted typing.
   function syncSettingsControls() {
-    syncLanguageSettings(); syncDisplayLanguage();
+    syncLanguageSettings(); syncDisplayLanguage(); syncTheme();
     setReaderTextSize(state.readerFontSize);
     $('furigana-toggle').checked=state.furigana;
     $('reader-story').classList.toggle('hide-furigana', !state.furigana);

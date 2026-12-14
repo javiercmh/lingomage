@@ -10,6 +10,7 @@ import { scopeHelper } from './generation/scope-helper.js';
 import { createWorkspaceStorage, optionalStore } from './core/workspace-storage.js';
 import { createAiSession } from './core/ai-session.js';
 import { createDisplayLanguage } from './core/display-language.js';
+import { createThemeControl, normalizeTheme } from './core/theme.js';
 import { unsavedWorkReason } from './core/settings-feedback.js';
 import { createStatsView } from './screens/stats-view.js';
 import { createLanguageSettings } from './screens/language-settings.js';
@@ -108,7 +109,7 @@ const state = {
   stories: [], current: null, readerPositions: {}, checkpointBlocked: false, storageBlocked: false,
   // Settings (saved in data/settings.json; SETTINGS_ADMIT in js/core/settings-controls.js limits what loads)
   languageOrder: Object.keys(LANGUAGES), standardizedLevels: {}, targetLanguages: {}, learnerProfiles: {},
-  appLanguage: 'en', explanationLanguage: 'app', explanationLanguages: {},
+  appLanguage: 'en', explanationLanguage: 'app', explanationLanguages: {}, theme: 'dark',
   languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', reasoning: '', lightModel: '',
   lightReasoning: '', lightTasks: null, splitNotes: true, concurrentRequests: true,
   noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true,
@@ -302,6 +303,7 @@ const {
   settingsPersistence
 } = createSettingsControls({
   syncDisplayLanguage: () => displayLanguage.syncDisplayLanguage(), syncModelControls: () => modelSheet.paint(),
+  syncTheme: () => themeControl.syncTheme(),
   $, enabledLanguages, LANGUAGES, levelDefinition, LEVELS, paintNotificationControls,
   renderPlayerFollow: (...args) => renderPlayerFollow(...args),
   setReaderTextSize: (...args) => setReaderTextSize(...args), state, STORY_GUIDES,
@@ -501,17 +503,18 @@ const displayLanguage = createDisplayLanguage({
   $, state, syncLanguageSettings, trySaveSettings, reload: () => window.location.reload(),
   blockedReason: () => unsavedWorkReason({state, pipeline: runtime.pipeline, persistence: settingsPersistence})
 });
+const themeControl = createThemeControl({ $, state, trySaveSettings });
 $('reader-level').addEventListener('change', () => { $('reader-level-description').textContent = t(readingDescription(readerStory().language, $('reader-level').value)); describeScope($('reader-scope')); });
 $('reader-share').addEventListener('click', () => {
   const story = readerStory(); if (!story) return;
   closeReaderActions(); openShareDialog(story, {chapterIndex:state.readerChapter, trigger:$('reader-actions-toggle')});
 });
 $('reader-dialog').addEventListener('click', event => { if (event.target === $('reader-dialog')) $('reader-dialog').close(); });
-document.documentElement.style.colorScheme = 'dark';
 state.stories = JSON.parse(JSON.stringify(workspaceStorage.load('data/stories.json').value));
 loadReaderPositions();
 const settings = workspaceStorage.load('data/settings.json').value; state.providerId = settings.providerId || ''; state.model = settings.model || PREFERRED_MODEL; state.reasoning = settings.reasoning || ''; state.lightModel = settings.lightModel || ''; state.lightReasoning = settings.lightReasoning || ''; state.lightTasks = lightTasks(settings); state.splitNotes = settings.splitNotes !== false; state.concurrentRequests = settings.concurrentRequests !== false; state.noteDensity = NOTE_DENSITIES.includes(settings.noteDensity) ? settings.noteDensity : DEFAULT_NOTE_DENSITY; state.retryBrokenReplies = settings.retryBrokenReplies !== false; state.notifyWhenReady = settings.notifyWhenReady === true;
 state.appLanguage = settings.appLanguage || 'en'; state.explanationLanguage = settings.explanationLanguage || 'app';
+state.theme = normalizeTheme(settings.theme);
 state.furigana = settings.readingPreferences?.furigana !== false;
 state.readerFontSize = Math.max(15, Math.min(30, Number(settings.readingPreferences?.fontSize) || 19));
 state.speechRate = SPEECH_RATES.includes(Number(settings.readingPreferences?.speechRate)) ? Number(settings.readingPreferences.speechRate) : 1;
@@ -535,6 +538,7 @@ state.languageExpectations = Object.fromEntries(admitted('languageExpectations',
 state.languageLocales = Object.fromEntries(admitted('languageLocales', settings.languageLocales));
 state.explanationLanguages = Object.fromEntries(admitted('explanationLanguages', settings.explanationLanguages));
 displayLanguage.syncDisplayLanguage();
+themeControl.syncTheme();
 settingsPersistence.remember();
 renderTargetLanguageSettings(); populateTargetPicker();
 // Positions update in memory while scrolling; write them when the reader closes or the page is hidden.
