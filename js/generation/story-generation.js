@@ -10,7 +10,7 @@ function canonicalScript(text, language) {
 function decodeStory(value) {
   const note = item => (typeof item === 'string' ? item : item && typeof item === 'object' ? Object.values(item).filter(part => typeof part === 'string').join(': ') : '').trim().slice(0, 400);
   const notes = (items, maximum) => (Array.isArray(items) ? items : []).map(note).filter(Boolean).slice(0, maximum);
-  const story = { names: notes(value?.names, 20), characters: notes(value?.characters, 8), goal: note(value?.goal), problem: note(value?.problem), events: notes(value?.events, 12), openThread: note(value?.openThread) };
+  const story = { names: notes(value?.names, 20), characters: notes(value?.characters, 8), goal: note(value?.goal), turn: note(value?.turn), events: notes(value?.events, 12), openThread: note(value?.openThread) };
   return story.events.length ? story : null;
 }
 

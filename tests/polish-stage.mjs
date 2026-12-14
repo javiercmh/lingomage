@@ -155,9 +155,9 @@ for (const locale of ['es-CL', 'de-AT', 'es-419', 'ru']) {
 { // The story plan is English facts for every language and explanation language, and reaches the writer only.
   for (const explanation of ['en', 'de', 'ja']) assert.match(planInstructions('ja-JP', explanation, 'N5'), /story holds the facts of this part for the writer, always in English/);
   assert.match(storyInstructions('Japanese', 'N5', 'Guide.'), /never translate the notes/);
-  const reply = {...plan, story: {names: ['Anna', 3], characters: [{name: 'Anna', role: 'traveller'}], goal: 'catch the train', problem: 'no train', events: ['waits', 'asks'], openThread: 'where is it'}};
+  const reply = {...plan, story: {names: ['Anna', 3], characters: [{name: 'Anna', role: 'traveller'}], goal: 'catch the train', turn: 'no train', events: ['waits', 'asks'], openThread: 'where is it'}};
   const decoded = decodePlan(JSON.stringify(reply), 'de');
-  assert.deepEqual(decoded.story, {names: ['Anna'], characters: ['Anna: traveller'], goal: 'catch the train', problem: 'no train', events: ['waits', 'asks'], openThread: 'where is it'});
+  assert.deepEqual(decoded.story, {names: ['Anna'], characters: ['Anna: traveller'], goal: 'catch the train', turn: 'no train', events: ['waits', 'asks'], openThread: 'where is it'});
   for (const story of [undefined, null, 'text', {events: 'one'}, []]) assert.equal(decodePlan(JSON.stringify({...plan, story}), 'de').story, undefined, 'a missing or misshapen story plan never fails the plan');
 }
 for (const language of ['German', 'English', 'Spanish', 'Russian', 'Japanese']) assert.equal(polishInstructions(language, '', 'A1').replaceAll(language, 'X').replace('Use kanji and kana without romaji or readings. ', ''), polishInstructions('Italian', '', 'A1').replaceAll('Italian', 'X'), 'no language-specific example phrases');
