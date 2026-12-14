@@ -1,0 +1,192 @@
+{
+  "id": "ru-A2-tree",
+  "language": "ru",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:33:36.006Z",
+  "seconds": 29,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "сажать",
+        "meaning": "to plant"
+      },
+      {
+        "word": "дерево",
+        "meaning": "tree"
+      },
+      {
+        "word": "яма",
+        "meaning": "hole in the ground"
+      },
+      {
+        "word": "земля",
+        "meaning": "soil"
+      },
+      {
+        "word": "полить",
+        "meaning": "to water"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Прошедшее время: он и она",
+        "explanation": "In the past tense, use forms like держал for the boy and держала for his grandmother."
+      }
+    ],
+    "guidance": "Retell the planting in order using сначала, потом, дерево and земля.",
+    "story": {
+      "names": [
+        "Миша",
+        "Нина"
+      ],
+      "characters": [
+        "Миша: boy planting a tree",
+        "Нина: his grandmother"
+      ],
+      "goal": "Plant a young tree with Grandma in her garden",
+      "problem": "Keeping the tree straight while filling the hole",
+      "events": [
+        "Together in Grandma’s garden: a young tree beside a ready hole",
+        "Миша sets the tree in the hole and holds it straight",
+        "Нина covers the roots with soil while Миша holds the tree",
+        "Миша lets go, sees the tree stand straight, and waters it"
+      ],
+      "openThread": "The young tree’s growth"
+    }
+  },
+  "draft": {
+    "title": "Дерево для Миши",
+    "story": "Миша и бабушка Нина сажали дерево в саду. Бабушка уже выкопала яму, а рядом лежало маленькое дерево.\n\nСначала Миша поставил дерево в яму и взялся за него обеими руками. Бабушка отошла на шаг и посмотрела на дерево.\n\n— Чуть правее, Миша. Вот так, теперь ровно!\n\nПотом бабушка стала засыпать корни землёй. Миша хотел ей помочь, но, когда он убрал одну руку, дерево сразу наклонилось. Он снова взялся за него обеими руками, а бабушка добавила ещё земли.\n\n— Теперь отпусти, — сказала она.\n\nМиша убрал руки. Дерево стояло ровно! Тогда он взял лейку и полил землю вокруг дерева.\n\n— Бабушка, а когда оно будет выше меня?\n\n— Не сразу, — улыбнулась бабушка. — А давай посмотрим, кто из вас больше вырастет за лето?"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "выкопала",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "наклонилось",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "лейку",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "полил",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "правее",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "обеими",
+        "times": 2
+      },
+      {
+        "word": "яму",
+        "times": 2,
+        "planned": true
+      },
+      {
+        "word": "ровно",
+        "times": 2
+      },
+      {
+        "word": "сажали",
+        "times": 1
+      },
+      {
+        "word": "корни",
+        "times": 1
+      },
+      {
+        "word": "взялся",
+        "times": 2
+      },
+      {
+        "word": "отпусти",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "Сначала Миша поставил дерево в яму и взялся за него обеими руками.",
+        "words": 12,
+        "wordsAboveLevel": [
+          "яму",
+          "взялся",
+          "обеими"
+        ]
+      },
+      {
+        "text": "Бабушка уже выкопала яму, а рядом лежало маленькое дерево.",
+        "words": 9,
+        "wordsAboveLevel": [
+          "выкопала",
+          "яму"
+        ]
+      },
+      {
+        "text": "Он снова взялся за него обеими руками, а бабушка добавила ещё земли.",
+        "words": 12,
+        "wordsAboveLevel": [
+          "взялся",
+          "обеими"
+        ]
+      },
+      {
+        "text": "Тогда он взял лейку и полил землю вокруг дерева.",
+        "words": 9,
+        "wordsAboveLevel": [
+          "лейку",
+          "полил"
+        ]
+      }
+    ]
+  },
+  "title": "Как Миша и бабушка сажали дерево",
+  "story": "Миша и бабушка Нина сажали дерево в саду. Там уже была яма, а рядом лежало маленькое дерево.\n\nСначала Миша поставил дерево в яму и держал его двумя руками. Бабушка отошла на шаг и посмотрела на дерево.\n\n— Чуть вправо, Миша. Вот так, теперь ровно!\n\nПотом бабушка стала засыпать яму землёй. Миша хотел помочь бабушке и убрал одну руку, но дерево сразу наклонилось. Миша снова держал дерево двумя руками, а бабушка добавила ещё земли.\n\n— Теперь убери руки, — сказала бабушка.\n\nМиша убрал руки, а дерево стояло ровно! Тогда Миша полил землю вокруг дерева.\n\n— Бабушка, а когда дерево будет выше меня?\n\n— Не сразу, — сказала бабушка с улыбкой. — Давай посмотрим, кто за лето больше вырастет: ты или дерево?",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above"
+      ],
+      "measures": {
+        "words": 118,
+        "above": 0.127,
+        "atLevel": 0.305,
+        "sentenceWords": 8.3,
+        "longSentence": 13,
+        "clauses": 0.1,
+        "variety": 0.778
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 119,
+        "above": 0.059,
+        "atLevel": 0.303,
+        "sentenceWords": 8.67,
+        "longSentence": 12,
+        "clauses": 0,
+        "variety": 0.675
+      }
+    }
+  }
+}

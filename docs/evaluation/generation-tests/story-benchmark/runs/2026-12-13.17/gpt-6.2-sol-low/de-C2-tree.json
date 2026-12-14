@@ -1,0 +1,89 @@
+{
+  "id": "de-C2-tree",
+  "language": "de",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:29:48.589Z",
+  "seconds": 65,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "sachte",
+        "meaning": "gently, without forcing it"
+      },
+      {
+        "word": "schief",
+        "meaning": "crooked; not standing straight"
+      },
+      {
+        "word": "nun mal",
+        "meaning": "just the way it is"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal particle ruhig in requests",
+        "explanation": "In a request, ruhig can signal permission rather than urgency."
+      }
+    ],
+    "guidance": "Use a tender third-person voice close to the boy, who watches his grandmother’s hands without quite understanding what matters to her. Let him speak in quick, colloquial bursts and her in warm garden talk; when he straightens the sapling without prompting, have her shift from casual directions to a deliberate, adult-to-adult request for his judgment. Leave unstated that she wants him to think of the tree as his to care for: she lets him choose which side should face the path, takes her hands off the trunk while he steadies it, and leaves the watering can on his side.",
+    "story": {
+      "names": [],
+      "characters": [
+        "Boy, first-time tree planter",
+        "Grandmother, experienced gardener"
+      ],
+      "goal": "Get the sapling to stand straight",
+      "problem": "Sapling tilting as soil goes in",
+      "events": [
+        "Sapling lowered into the garden hole",
+        "Boy’s choice of side facing the path",
+        "First soil around the roots",
+        "Boy’s unprompted straightening of the trunk",
+        "Grandmother’s release of the trunk",
+        "Grandmother’s request for his judgment",
+        "Soil firmed and tree watered together",
+        "Watering can set down beside the boy"
+      ],
+      "openThread": "Who will water the tree next time"
+    }
+  },
+  "draft": {
+    "title": "Die Seite zum Weg",
+    "story": "Die Großmutter fasste den Apfelbaum so weit unten an, dass Emil ihre Finger zwischen den Wurzeln kaum noch sah. Es waren dieselben Finger, die ihm beim Zuknöpfen der Jacke immer zu schnell gewesen waren. Jetzt warteten sie, bis er mit beiden Knien am Rand der Grube lag und den Stamm zu fassen bekam.\n\n„Lass ihn ruhig ein Stück runter. Sachte, ja. Die feinen Wurzeln sollen sich nicht umbiegen.“\n\nDer Baum war leichter, als Emil gedacht hatte. Kaum stand er in der Grube, wollte Emil schon nach der Schaufel greifen, aber die Großmutter bat ihn, den Stamm ein wenig zu drehen. Einer der Zweige reichte weiter hinaus als die anderen. An seiner Spitze saßen zwei Knospen so dicht beieinander, dass Emil sie zuerst für eine gehalten hatte.\n\n„Welche Seite soll denn zum Weg?“\n\n„Ist das nicht egal?“\n\n„Für den Baum schon.“\n\nEmil drehte den langen Zweig zum Weg, sah ihn dort eine Weile an und drehte ihn wieder zurück. „So. Sonst bleibt man da hängen. Mit dem Korb oder so.“\n\nDie Großmutter ging um die Grube herum und sah sich den Baum vom Weg aus an. Dann kniete sie sich neben Emil und schob mit der freien Hand die erste Erde zwischen die Wurzeln. Ein feuchter Brocken blieb an ihrem Daumen hängen. Während sie ihn mit dem Zeigefinger abstreifte, neigte sich der Stamm zur Seite. Emil richtete ihn auf, noch ehe sie etwas sagen konnte. Er nahm dafür die zweite Hand dazu; mit einer allein hatte er ihn bloß in die andere Richtung gedrückt.\n\nDie Großmutter öffnete ihre Finger. Über Emils Händen war jetzt nur noch der helle Stamm.\n\n„Würdest du bitte entscheiden, ob er so bleiben kann?“\n\nSie sagte das, ohne dabei den Kopf schief zu legen oder selber am Stamm entlangzusehen. Emil kannte dieses Bitte von ihr, wenn sie am Telefon jemanden um etwas bat, das nicht ebenso gut ein anderer für sie erledigen konnte.\n\n„Von hier sieht’s gerade aus“, sagte er. „Kannst du noch mal auf den Weg? Aber sag erst mal nichts.“\n\nSie ging hinüber. Emil verglich den Stamm mit dem Pfosten am Gartentor, bis ihm auffiel, dass der Pfosten selber schief stand. Schließlich sah er nur noch auf den Baum. Er rückte ihn ein winziges Stück zu sich heran und sagte: „Jetzt kannst du.“\n\nSie schob die restliche Erde in die Grube, während er den Stamm hielt. Erst als sie beide die Erde mit den Sohlen angedrückt hatten, holte sie die volle Kanne vom Beet. Emil nahm den Griff, sie stützte den Boden, und beim Kippen rutschte seine Hand bis an ihre. Das Wasser sammelte sich in der flachen Mulde und zog vom Rand her ein. Wo es versickerte, wurde die Erde fast schwarz.\n\n„Noch was?“, fragte Emil.\n\nDie Großmutter hob die Kanne an, als wollte sie prüfen, ob noch etwas darin war, und stellte sie neben seinen rechten Schuh. „Heute nicht.“\n\nEmil strich mit der Schuhspitze einen Erdkrümel vom Griff. „Und wenn’s morgen regnet?“"
+  },
+  "title": "Die Seite zum Weg",
+  "story": "Die Großmutter fasste den Apfelbaum dicht über den Wurzeln, so tief, dass Emil ihre Finger kaum noch sah. Es waren dieselben Finger, die ihm beim Zuknöpfen der Jacke immer ein Loch voraus gewesen waren. Jetzt rührten sie sich nicht, bis er mit beiden Knien am Rand der Grube lag und den Stamm zu fassen bekam.\n\n„Lass ihn ruhig noch ein Stück runter. Sachte, ja? Die feinen Wurzeln sollen sich nicht umbiegen.“\n\nDer Baum wog längst nicht so viel, wie Emil gedacht hatte. Kaum saß er in der Grube, wollte Emil schon nach der Schaufel greifen, aber die Großmutter bat ihn, den Stamm ein wenig zu drehen. Ein Zweig ragte weiter vor als die anderen. An seiner Spitze saßen zwei Knospen so dicht aneinander, dass Emil sie erst für eine gehalten hatte.\n\n„Na, welche Seite soll zum Weg?“\n\n„Hä? Ist doch egal.“\n\n„Dem Baum schon.“\n\nEmil drehte den langen Zweig zum Weg, ließ ihn eine Weile darüberstehen und drehte ihn wieder zurück. „So. Sonst bleibt man da hängen. Mit dem Korb oder so.“\n\nDie Großmutter ging um die Grube herum und nahm den Baum vom Weg aus in Augenschein. Dann kniete sie sich neben Emil und schob mit der freien Hand die erste Erde zwischen die Wurzeln. Ein feuchter Brocken klebte an ihrem Daumen. Während sie ihn mit dem Zeigefinger abstreifte, kippte der Stamm zur Seite. Emil fing ihn ab, noch ehe sie etwas sagen konnte. Mit einer Hand drückte er ihn bloß auf die andere Seite; erst als er die zweite dazunahm, stand er wieder gerade.\n\nDie Großmutter nahm die Finger vom Stamm. Über Emils Händen war jetzt nur noch die helle Rinde.\n\n„Würdest du bitte entscheiden, ob er so stehen bleiben kann?“\n\nSie legte den Kopf nicht schief, sah auch nicht am Stamm entlang. Das Bitte klang wie am Telefon, wenn sie jemanden für einen Moment vom Apparat weg bat, um einen Zettel zu holen.\n\n„Von hier sieht’s gerade aus. Geh mal auf den Weg. Aber sag erst mal nix.“\n\nSie ging hinüber. Emil peilte über den Stamm zum Gartentor, aber auf den Pfosten war kein Verlass, der stand nun mal selber schief. Schließlich sah er nur noch auf den Baum, zog ihn einen Hauch zu sich heran und sagte: „Jetzt kannst du.“\n\nSie schob die restliche Erde in die Grube, während er den Stamm hielt. Erst als sie beide die Erde mit den Sohlen angedrückt hatten, holte sie die volle Kanne vom Beet. Emil griff nach dem Henkel, sie stützte die Kanne von unten, und beim Kippen rutschte seine Hand bis an ihre. Das Wasser stand einen Augenblick in der flachen Mulde, dann zog es vom Rand her ein. Wo es versickerte, wurde die Erde fast schwarz.\n\n„Noch was?“\n\nDie Großmutter hob die Kanne ein wenig an, als wollte sie prüfen, ob noch etwas darin war, und stellte sie neben seinen rechten Schuh. „Heute nicht.“\n\nEmil strich mit der Schuhspitze einen Erdkrümel vom Henkel. „Und wenn’s morgen regnet?“",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 493,
+        "above": 0.028,
+        "atLevel": 0.028,
+        "sentenceWords": 14.18,
+        "longSentence": 22,
+        "clauses": 0.5,
+        "variety": 0.843
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 494,
+        "above": 0.036,
+        "atLevel": 0.038,
+        "sentenceWords": 14.7,
+        "longSentence": 21,
+        "clauses": 0.37,
+        "variety": 0.842
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "ja-N4-room",
+  "language": "ja",
+  "level": "N4",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:51:06.796Z",
+  "seconds": 25,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "部屋",
+        "meaning": "room",
+        "reading": "へや"
+      },
+      {
+        "word": "見せる",
+        "meaning": "to show",
+        "reading": "みせる"
+      },
+      {
+        "word": "窓",
+        "meaning": "window",
+        "reading": "まど"
+      },
+      {
+        "word": "机",
+        "meaning": "desk",
+        "reading": "つくえ"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Verb て-form to link actions",
+        "explanation": "Use the て-form to join two actions that happen in order."
+      }
+    ],
+    "guidance": "Picture where the desk is, then use 部屋, 窓, and 机 to describe the room.",
+    "story": {
+      "names": [
+        "ゆい",
+        "まさお"
+      ],
+      "characters": [
+        "ゆい: girl with a new room",
+        "まさお: her grandfather"
+      ],
+      "goal": "Show her grandfather her new room",
+      "problem": "Her favorite part of the room not obvious from the door",
+      "events": [
+        "Yui welcomes her grandfather into her new room",
+        "Yui points out her desk by the window, her favorite spot",
+        "Grandfather comes closer and spots the tree outside",
+        "Yui shows him her drawing of the tree"
+      ],
+      "openThread": "What Yui will draw next"
+    }
+  },
+  "draft": {
+    "title": "窓のそばの机",
+    "story": "ゆいは新しい部屋のドアを開けて、おじいちゃんを中に入れた。おじいちゃんは入り口で部屋を見回した。\n「ゆいは、この部屋のどこが一番好き？」\n\nゆいは窓のそばの机を指さした。でも、入り口からはベッドの向こうに机が少し見えるだけだった。\n「こっちに来て。ここが一番好きなの」\n\nおじいちゃんは机のそばまで来て、窓の外を見た。\n「あ、大きな木が見えるね」\n\nゆいは机の上のノートを開いて、木の絵を見せた。\n「昨日、ここに座ってかいたの」\n\nおじいちゃんは絵を見て、にっこり笑った。\n「次は何をかくの？」\n\nゆいは新しいページを開いて、もう一度窓の外を見た。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 13,
+      "atMost": 10
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "指さし",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "入り口",
+        "times": 2
+      },
+      {
+        "word": "おじいちゃん",
+        "times": 4
+      },
+      {
+        "word": "かく",
+        "times": 1
+      },
+      {
+        "word": "にっこり",
+        "times": 1
+      },
+      {
+        "word": "回し",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "おじいちゃんは入り口で部屋を見回した。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "おじいちゃん",
+          "入り口",
+          "回し"
+        ]
+      },
+      {
+        "text": "おじいちゃんは絵を見て、にっこり笑った。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "おじいちゃん",
+          "にっこり"
+        ]
+      },
+      {
+        "text": "ゆいは新しい部屋のドアを開けて、おじいちゃんを中に入れた。",
+        "words": 15,
+        "wordsAboveLevel": [
+          "おじいちゃん"
+        ]
+      },
+      {
+        "text": "でも、入り口からはベッドの向こうに机が少し見えるだけだった。",
+        "words": 15,
+        "wordsAboveLevel": [
+          "入り口"
+        ]
+      }
+    ]
+  },
+  "title": "窓のそばの机",
+  "story": "ゆいは新しい部屋のドアを開けて、おじいちゃんを中に入れた。おじいちゃんはドアのそばで部屋の中を見た。\n「ゆいは、この部屋のどこが一番好き？」\n\nゆいは窓のそばの机を指でさした。でも、ドアのそばからは机が少ししか見えなかった。\n「こっちに来て。ここが一番好きなの」\n\nおじいちゃんは机のそばに来て、窓の外を見た。\n「あ、大きな木が見えるね」\n\nゆいは机の上のノートを開いて、木の絵を見せた。\n「昨日、ここに座ってかいたの」\n\nおじいちゃんは絵を見て笑った。\n「次は何をかくの？」\n\nゆいは新しいページを開いて、また窓の外を見た。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 146,
+        "above": 0.068,
+        "atLevel": 0.089,
+        "sentenceWords": 12.75,
+        "longSentence": 16,
+        "clauses": 0.125,
+        "variety": 0.64
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 149,
+        "above": 0.034,
+        "atLevel": 0.054,
+        "sentenceWords": 13.13,
+        "longSentence": 16,
+        "clauses": 0.125,
+        "variety": 0.619
+      }
+    }
+  }
+}

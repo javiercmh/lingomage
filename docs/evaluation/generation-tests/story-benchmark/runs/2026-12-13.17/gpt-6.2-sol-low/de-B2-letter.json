@@ -1,0 +1,77 @@
+{
+  "id": "de-B2-letter",
+  "language": "de",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:28:34.202Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Umschlag",
+        "meaning": "envelope"
+      },
+      {
+        "word": "der Absender",
+        "meaning": "sender"
+      },
+      {
+        "word": "zurückgeben",
+        "meaning": "to give back"
+      },
+      {
+        "word": "etwas wiedergutmachen",
+        "meaning": "to make up for something"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Indirect questions with ob",
+        "explanation": "Use ob to introduce an embedded yes-or-no question, with the finite verb at the end."
+      }
+    ],
+    "guidance": "Use an indirect question where Mara weighs whether to answer. If Absender needs a clue, show her turning the envelope over to look for a name. Let her reaction to the handwriting hint at the sisters’ history before explaining it.",
+    "story": {
+      "names": [
+        "Mara",
+        "Lena"
+      ],
+      "characters": [
+        "Mara: woman returning home",
+        "Lena: Mara’s estranged sister and letter writer"
+      ],
+      "goal": "Find out who left the letter and why",
+      "problem": "An unsigned envelope and an unexpected request from Lena",
+      "events": [
+        "Mara’s arrival home; a letter on the floor just inside her door",
+        "Envelope turned over in search of a sender; no name on either side",
+        "Envelope opened; Lena’s familiar handwriting and signature",
+        "Lena’s apology for borrowing Mara’s favorite jacket without asking",
+        "Lena’s offer to return the jacket in person, with a request for permission to visit",
+        "Mara’s first step toward a reply: opening Lena’s chat"
+      ],
+      "openThread": "Whether Mara will invite Lena over or ask her to leave the jacket at the door"
+    }
+  },
+  "title": "Post unter der Tür",
+  "story": "Mara wollte gerade die Wohnungstür hinter sich zuziehen, als etwas über den Boden schabte. Ein weißer Umschlag war unter der Tür eingeklemmt. Jemand musste ihn von draußen durch den Spalt geschoben haben. Sie zog ihn hervor und drehte ihn um. Weder vorn noch hinten stand ein Name.\n\nSie öffnete den Umschlag im Flur, noch mit dem Schlüssel in der Hand. Schon am ersten Wort erkannte sie die Schrift. Das M von „Mara“ hatte einen viel zu langen letzten Strich. Früher hatte sie Lena damit aufgezogen. Jetzt legte sie den Schlüssel vorsichtig auf die Kommode, damit er nicht so laut klirrte.\n\n„Liebe Mara,\n\nich hätte dich fragen müssen, bevor ich deine grüne Jacke mitgenommen habe. Ich weiß, dass du sie ständig getragen hast. Als du sie zurückhaben wolltest, habe ich gesagt, du sollst dich nicht so anstellen. Das tut mir leid.\n\nIch würde sie dir gern persönlich zurückgeben. Darf ich am Samstag vorbeikommen? Wenn dir das nicht recht ist, kann ich sie dir auch einfach vor die Tür legen.\n\nLena“\n\nMara las den ersten Absatz noch einmal. An die Jacke hatte sie in den letzten Wochen kaum gedacht. An den Satz, sie solle sich nicht so anstellen, dagegen öfter. Beim letzten Telefonat hatte sie noch versucht, Lena zu erklären, warum sie so wütend war. Irgendwann hatte sie gemerkt, dass ihre Schwester schon aufgelegt hatte.\n\nSie fragte sich, ob sie überhaupt antworten sollte. Dann zog sie ihr Handy aus der Manteltasche und öffnete Lenas Chat. Ganz unten stand noch die Nachricht, die Mara am Tag vor dem Streit geschickt hatte: ein Foto von zwei viel zu großen Stücken Kuchen auf einem kleinen Teller. „Deins ist das größere“, hatte sie dazugeschrieben.\n\nMara tippte auf das leere Nachrichtenfeld. Für „Leg sie einfach vor die Tür“ hätte sie nur ein paar Sekunden gebraucht. Stattdessen schrieb sie „Samstag“ und ließ den Daumen über der Tastatur in der Luft.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 316,
+        "above": 0.041,
+        "atLevel": 0.06,
+        "sentenceWords": 10.94,
+        "longSentence": 15,
+        "clauses": 0.333,
+        "variety": 0.807
+      }
+    }
+  }
+}

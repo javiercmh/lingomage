@@ -1,0 +1,77 @@
+{
+  "id": "de-B1-room",
+  "language": "de",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:49:39.219Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Bücherregal",
+        "meaning": "bookshelf"
+      },
+      {
+        "word": "der Fensterplatz",
+        "meaning": "spot by the window"
+      },
+      {
+        "word": "Platz machen für",
+        "meaning": "make room for"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Verb-final order in weil clauses",
+        "explanation": "Put the finite verb at the end of the weil clause that gives the reason."
+      },
+      {
+        "focus": "Relative clauses with wo",
+        "explanation": "Use wo to describe a place and put the finite verb at the end of the clause."
+      }
+    ],
+    "guidance": "Keep the tour in the order Mia shows things. Make Fensterplatz clear by having her point to the chair beside the window.",
+    "story": {
+      "names": [
+        "Mia",
+        "Paul"
+      ],
+      "characters": [
+        "Mia: proud of her new room",
+        "Paul: Mia’s grandfather and usual reading companion"
+      ],
+      "goal": "Mia’s first tour of her new room for Paul",
+      "problem": "Moving boxes on the chair she wants him to try",
+      "events": [
+        "Mia’s welcome at the bedroom door",
+        "Tour of her desk and bookshelf",
+        "Mia’s invitation to try the chair she chose for Paul",
+        "Paul’s offer to help after seeing the boxes",
+        "Together, boxes moved from the chair to the floor",
+        "Paul in the chair, Mia beside him with her favorite book"
+      ],
+      "openThread": "Their first reading session in the new room"
+    }
+  },
+  "title": "Ein Fensterplatz für Opa",
+  "story": "Mia stand an der Tür zu ihrem neuen Zimmer und wartete auf ihren Opa. Als Paul vor der Tür stand, trat sie zur Seite und sagte: „Komm rein, Opa! Ich zeige dir alles.“ Sie war stolz, weil sie zum ersten Mal ein Zimmer für sich allein hatte.\n\nZuerst zeigte sie ihm ihren Schreibtisch. „Hier mache ich meine Hausaufgaben. Aber heute habe ich hier nur gemalt.“ Sie hielt ein Bild hoch, auf dem ihr neues Zimmer zu sehen war. Paul betrachtete es und zeigte auf einen grünen Sessel neben dem Fenster.\n\n„Zu dem kommen wir gleich“, sagte Mia und ging zum Bücherregal. „Die Bücher, die wir zusammen lesen, stehen alle hier unten. Dann komme ich gut dran.“\n\nSchließlich zeigte sie auf den Sessel. „Und das ist dein Fensterplatz. Abends kannst du hier noch lange lesen, weil es am Fenster so hell ist. Möchtest du ihn ausprobieren?“\n\nPaul ging zum Fenster. Auf dem Sessel standen noch zwei Umzugskartons. Mia hatte sie am Morgen dort abgestellt, weil sie den Boden frei haben wollte. Jetzt war ihr das ein bisschen peinlich.\n\n„Warte, ich helfe dir“, sagte Paul. „Wo sollen die Kartons hin?“\n\nMia zeigte auf die freie Stelle neben dem Regal. Paul nahm den großen Karton, und Mia stellte den kleinen daneben. Dann setzte sich Paul in den Sessel. „Den hast du gut ausgesucht“, sagte er und legte die Hände auf die breiten Lehnen.\n\nMia holte ihr Lieblingsbuch aus dem Regal und setzte sich neben den Sessel auf den Teppich. Im Buch steckte noch das Lesezeichen vom letzten Sonntag.\n\nPaul beugte sich zu ihr. „Weißt du noch, wo wir aufgehört haben?“\n\nMia schlug das Buch auf. „Ja. Genau da, wo der Hund zum ersten Mal allein nach draußen geht.“",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 289,
+        "above": 0.021,
+        "atLevel": 0.035,
+        "sentenceWords": 9.35,
+        "longSentence": 14,
+        "clauses": 0.118,
+        "variety": 0.795
+      }
+    }
+  }
+}

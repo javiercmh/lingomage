@@ -1,0 +1,77 @@
+{
+  "id": "en-B2-room",
+  "language": "en",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:50:41.664Z",
+  "seconds": 33,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "make room for",
+        "meaning": "clear a space for something"
+      },
+      {
+        "word": "prop up",
+        "meaning": "support something so it stands upright"
+      },
+      {
+        "word": "windowsill",
+        "meaning": "the narrow ledge at the bottom of a window"
+      },
+      {
+        "word": "have second thoughts",
+        "meaning": "start to doubt a decision"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for an earlier plan",
+        "explanation": "Use the past perfect to show what someone had planned before the scene began."
+      }
+    ],
+    "guidance": "Let the grandfather's hesitation show through what he does with the photo. If 'windowsill' is unfamiliar, show him resting the frame on the ledge just below the glass.",
+    "story": {
+      "names": [
+        "Nora",
+        "Arthur"
+      ],
+      "characters": [
+        "Nora — proud of arranging her new room herself",
+        "Arthur — her grandfather, unsure whether his gift still suits her"
+      ],
+      "goal": "Nora's chance to show Arthur how she has made the room her own",
+      "problem": "Arthur's framed photo from their first camping trip; no clear spot for it on Nora's carefully arranged desk",
+      "events": [
+        "Nora's tour of the room, ending at her neatly arranged desk",
+        "Arthur's gift held back at the sight of the full desk",
+        "Nora's question about the frame in his hands",
+        "Arthur's offer of the camping photo, with no expectation that it go on the desk",
+        "Nora's choice of the empty windowsill, in view from her chair",
+        "Arthur holding the frame upright while Nora checks the view from her seat"
+      ],
+      "openThread": "The next camping trip they have yet to plan"
+    }
+  },
+  "title": "A Place by the Window",
+  "story": "“Come in, Grandad. You can actually open the door all the way now.”\n\nArthur pushed it gently until it touched the wall. Nora had moved the bed herself, she told him, one end at a time. She showed him the reading lamp she could reach without getting out of bed and the shelf she’d put low enough to use without standing on a chair.\n\n“And this is the best bit.” She pulled out the chair at her desk. “I can leave a drawing half finished and come back to it. No one needs the table for dinner.”\n\nArthur had planned to put his gift right next to her lamp. But there was a drawing under the lamp already, with a row of pencils laid out beside it. He turned the frame towards his jacket and ran his thumb along the wooden edge.\n\n“What have you got there?” Nora asked.\n\n“Something from our first camping trip.” He held it out. “It doesn’t have to go on the desk.”\n\nIn the photo, Nora was eight and wearing Arthur’s raincoat. The sleeves hung well past her hands. Behind her, one corner of their tent had come down.\n\n“I remember that,” she said. “You told me the tent was having a lie-down.”\n\n“Well, one of us had to see the funny side.”\n\nNora glanced around the room. “Try the windowsill.”\n\nArthur rested the frame on the wide ledge below the glass and held it upright while Nora sat down. From her chair she could see the whole photo, even the red cup beside her muddy boots.\n\n“A little more towards me,” she said. He turned the frame. “There. Now put the stand out.”\n\nArthur opened the little stand at the back and took his hand away. Nora stayed in her chair, looking at the tent.\n\n“If we went again,” she said, “would you let me choose where we put it?”\n\nArthur pulled up the stool from beside the bed. “Depends. Where are you thinking?”",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 336,
+        "above": 0.018,
+        "atLevel": 0.039,
+        "sentenceWords": 11.21,
+        "longSentence": 19,
+        "clauses": 0.105,
+        "variety": 0.818
+      }
+    }
+  }
+}

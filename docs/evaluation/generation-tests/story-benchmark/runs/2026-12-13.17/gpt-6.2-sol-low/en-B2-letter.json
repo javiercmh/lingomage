@@ -1,0 +1,76 @@
+{
+  "id": "en-B2-letter",
+  "language": "en",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:30:25.820Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "slide under",
+        "meaning": "push through the gap beneath"
+      },
+      {
+        "word": "noticeboard",
+        "meaning": "board where residents pin messages"
+      },
+      {
+        "word": "put up",
+        "meaning": "display for others to read"
+      },
+      {
+        "word": "take down",
+        "meaning": "remove from display"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for an earlier action",
+        "explanation": "Use the past perfect to show what had already happened before the main action."
+      }
+    ],
+    "guidance": "Keep the scene at the doorway and let the letter change how Maya reads the empty hall. Make the noticeboard clear through her memory of pinning up a note.",
+    "story": {
+      "names": [
+        "Maya",
+        "Jonah"
+      ],
+      "characters": [
+        "Maya — resident who proposed a repair club",
+        "Jonah — neighbour and letter writer"
+      ],
+      "goal": "Find out why a neighbour left her a letter",
+      "problem": "An apparently unanswered invitation, with the first meeting due tomorrow",
+      "events": [
+        "Maya home to a letter just inside her flat door",
+        "Maya's memory of pinning up the repair-club invitation without adding her flat number",
+        "Jonah's account in the letter of safeguarding the invitation after finding it on the hall floor",
+        "Jonah's signature and offer to bring tools to tomorrow's meeting",
+        "Maya's reply naming her first repair: a lamp with a loose shade"
+      ],
+      "openThread": "Who else might turn up tomorrow"
+    }
+  },
+  "title": "Under the Door",
+  "story": "Maya opened her flat door and heard paper scrape against the floor. An envelope lay just inside, with her name written across the front. Whoever had slid it under the door had left a corner sticking up, and the door had folded it over.\n\nShe set her shopping bag down and picked it up. For a moment she wondered if it was a complaint. On Monday, she had pinned an invitation to the noticeboard by the stairs: a repair club, open to anyone in the building with something broken or a little time to spare. She had signed the note but forgotten to add her flat number. By Wednesday the invitation was gone, and the first meeting was tomorrow. She’d been thinking about how long she ought to wait in the common room before admitting nobody was coming.\n\nInside the envelope was a short letter.\n\n“Hi Maya,\n\n“I found your invitation on the hall floor. I put it back up, but I took a photo first in case it fell down again. I stopped by to ask if I could bring some tools tomorrow. You weren’t in, so I thought I’d leave you a note. My door’s opposite yours.\n\n“Jonah”\n\nMaya looked across the empty hall. She knew Jonah by sight. He was the man who always held the front door open, even when she was still halfway down the street. She hadn’t known he had tools, or that he’d read the noticeboard.\n\nShe turned the letter over and found a pen in her bag. “Tools would be great. I’ve got a lamp with a loose shade. Can we start with that?”\n\nShe crossed the hall and slid her reply under Jonah’s door. Back at her own doorway, she picked up her shopping and glanced towards the stairs. The noticeboard was out of sight from here. She wondered who else had stopped to read it, and how many chairs she ought to set out tomorrow.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 328,
+        "above": 0.009,
+        "atLevel": 0.021,
+        "sentenceWords": 12.91,
+        "longSentence": 20,
+        "clauses": 0.261,
+        "variety": 0.801
+      }
+    }
+  }
+}

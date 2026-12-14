@@ -1,0 +1,96 @@
+{
+  "id": "es-CL-C2-letter",
+  "language": "es-CL",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:36:14.829Z",
+  "seconds": 50,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "hacer llegar",
+        "meaning": "pass along to the intended recipient"
+      },
+      {
+        "word": "dar por hecho",
+        "meaning": "take for granted"
+      },
+      {
+        "word": "no corresponde",
+        "meaning": "that's not appropriate"
+      },
+      {
+        "word": "igual",
+        "meaning": "all the same"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfecto de cortesía",
+        "explanation": "The imperfect can soften a request about the present by making it sound less immediate."
+      },
+      {
+        "focus": "Como si + imperfecto de subjuntivo",
+        "explanation": "This construction presents an imagined explanation for someone's behavior without asserting it as fact."
+      }
+    ],
+    "guidance": "Use a first-person voice whose indignation comes from being certain she knows what counts as good manners. Let the neighbor open with easy hallway familiarity and switch to formal usted when the narrator presses her, turning a favor into a boundary. Never state that the narrator had hoped the letter was for her: she stops with her keys still in the lock, checks the blank front twice, and smooths the envelope before handing it over.",
+    "story": {
+      "names": [],
+      "characters": [
+        "Returning resident, prickly about neighborly etiquette",
+        "Next-door neighbor, initially casual"
+      ],
+      "goal": "Find out why the letter is under her door",
+      "problem": "An unmarked envelope and an assumed favor",
+      "events": [
+        "Arrival at her apartment door",
+        "Envelope caught under the door",
+        "Keys left in lock; second look at blank front",
+        "Neighbor's arrival and explanation of intended recipient",
+        "Objection to being made an intermediary",
+        "Neighbor's formal request for the envelope back",
+        "Envelope smoothed and returned"
+      ],
+      "openThread": "Who the intended recipient is"
+    }
+  },
+  "draft": {
+    "title": "Por debajo de la puerta",
+    "story": "La luz del pasillo dura exactamente lo que me demoro en encontrar la llave si no vengo con bolsas. Esa tarde alcancé a meterla en la cerradura antes de que se apagara, y fue al buscar el interruptor, a tientas, cuando la punta de mi zapato topó con el sobre. Lo habían empujado por debajo de la puerta, pero no lo suficiente: una esquina se había quedado prendida en el burlete.\n\nMe agaché a sacarlo. Por delante no tenía nada, ni siquiera esa raya que dejan algunos lápices cuando uno empieza a escribir y se arrepiente. Lo di vuelta. La solapa estaba bien pegada. Volví a mirar el frente, esta vez bajo la luz recién encendida, sin sacar las llaves de la cerradura.\n\n—Ah, llegaste. Menos mal.\n\nMarta venía del ascensor con una bolsa de pan contra el pecho. En vez de pasar a su departamento, se apoyó en el marco de mi puerta, como si todavía estuviéramos en la época en que nos regábamos las plantas la una a la otra.\n\n—Te quería pedir que le hicieras llegar eso. Toqué el timbre, pero no había nadie.\n\n—Eso ya lo sé, Marta. ¿A quién se lo tengo que hacer llegar?\n\n—A la persona que viene a verte los jueves. Pensé que se lo podías pasar mañana.\n\nLo dijo con la soltura de quien pide que le reciban un pedido del supermercado. Yo habría empezado por preguntar si podía hacerle un favor. Incluso entre gente que se conoce de años, hay una diferencia entre pedir un favor y dejarlo encargado.\n\n—Podrías haberme preguntado antes de dar por hecho que mañana voy a recibir a alguien.\n\n—Si no viene mañana, da lo mismo. Cuando venga, no más.\n\n—No da lo mismo. Y no corresponde que estés pendiente de quién toca mi timbre.\n\nMarta bajó la bolsa. El papel crujió cuando la tomó por la boca. Hasta ese momento, cada vez que se apagaba la luz, la que estiraba el brazo para encenderla era yo. Esta vez lo hizo ella.\n\n—En ese caso, ¿podría usted devolverme el sobre, por favor?\n\nHacía once años que éramos vecinas y no me acordaba de que me hubiese tratado de usted ni cuando vino a avisarme que mi lavadora le estaba mojando el cielo de la cocina. Me puso la mano delante, abierta, sin acercarse un paso más.\n\nLa esquina que había quedado en el burlete se doblaba hacia arriba. La alisé contra la palma con el pulgar; como igual se levantaba, pasé la uña por el doblez antes de entregárselo. Marta lo guardó en la bolsa, al lado del pan.\n\n—Podrías decirme el nombre, por último —dije.\n\nYa tenía su puerta entreabierta. La sostuvo con el pie para sacar el sobre de la bolsa y dejarlo, a la vista, en el mueble de la entrada.\n\n—Si vuelve a tocar mi timbre por equivocación, se lo pregunto.\n\nLa luz se apagó de nuevo. Esta vez no la encendí. Tenía la mano en las llaves y, desde donde estaba, alcanzaba a oír que Marta todavía no cerraba."
+  },
+  "title": "Por debajo de la puerta",
+  "story": "La luz del pasillo dura justo lo que me demoro en dar con la llave, siempre que no venga con bolsas. Esa tarde alcancé a meterla en la cerradura antes de que se apagara la luz. Estiré la mano a tientas hacia el interruptor y la punta del zapato me topó con el sobre. Lo habían empujado por debajo de la puerta, pero a medias: una esquina seguía prendida en el burlete.\n\nMe agaché a sacarlo. Por delante no tenía nada, ni siquiera el surco que deja un lápiz cuando uno alcanza a escribir la primera letra y después la borra. Lo di vuelta: la solapa estaba bien pegada. Encendí la luz y volví a mirar el frente, sin sacar las llaves de la cerradura.\n\n—Ah, llegaste. Menos mal.\n\nMarta venía del ascensor con una bolsa de pan apretada contra el pecho. En vez de seguir hasta su departamento, se recostó en el marco de mi puerta, como si todavía estuviéramos en los tiempos en que nos regábamos las plantas la una a la otra.\n\n—Te quería pedir que le hicieras llegar eso. Toqué el timbre, pero no había nadie.\n\n—Eso ya lo sé, Marta. ¿A quién se lo tengo que hacer llegar?\n\n—A la persona que viene a verte los jueves. Pensé que se lo podías pasar mañana.\n\nLo dijo con la misma soltura con que me habría pedido que le recibiera un pedido del supermercado. Yo habría empezado por un «¿te puedo pedir un favor?». Con once años de vecindad, bien podía ahorrarse el saludo; la pregunta, no.\n\n—Podrías haberme preguntado antes de dar por hecho que mañana voy a recibir a alguien.\n\n—Si no viene mañana, da lo mismo. Cuando venga, no más.\n\n—No da lo mismo. Y no corresponde que estés pendiente de quién toca mi timbre.\n\nMarta despegó la bolsa del pecho y la agarró por la boca. Crujió el papel. Hasta entonces, cada vez que se apagaba la luz, me había tocado a mí estirar el brazo. Esta vez lo estiró ella.\n\n—En ese caso, ¿podría usted devolverme el sobre, por favor?\n\nNi cuando mi lavadora le mojó el cielo de la cocina me había tratado de usted. Me tendió la mano, con la palma hacia arriba, sin acercarse un paso más.\n\nLa esquina que había quedado prendida en el burlete se curvaba hacia arriba. La alisé con el pulgar contra la palma y, como igual se levantaba, le pasé la uña por el doblez antes de entregárselo. Marta lo guardó en la bolsa, al lado del pan.\n\n—Podrías decirme el nombre, por último —dije.\n\nYa tenía su puerta entreabierta. La sostuvo con el pie, sacó el sobre de la bolsa y lo dejó a la vista, sobre el mueble de la entrada.\n\n—Si vuelve a tocar mi timbre por equivocación, se lo pregunto.\n\nLa luz volvió a apagarse. Esta vez no la encendí. Tenía la mano en las llaves. La puerta de Marta no sonó.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 514,
+        "above": 0.025,
+        "atLevel": 0.025,
+        "sentenceWords": 14.52,
+        "longSentence": 31,
+        "clauses": 0.407,
+        "variety": 0.772
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 497,
+        "above": 0.03,
+        "atLevel": 0.03,
+        "sentenceWords": 13.52,
+        "longSentence": 23,
+        "clauses": 0.185,
+        "variety": 0.758
+      }
+    }
+  }
+}

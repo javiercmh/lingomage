@@ -1,0 +1,95 @@
+{
+  "id": "de-C1-tree",
+  "language": "de",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:29:36.534Z",
+  "seconds": 64,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Wurzelballen",
+        "meaning": "the mass of roots and soil around the sapling"
+      },
+      {
+        "word": "die Erde antreten",
+        "meaning": "to firm the soil with one’s foot"
+      },
+      {
+        "word": "etwas geraderücken",
+        "meaning": "to nudge something upright"
+      },
+      {
+        "word": "versickern",
+        "meaning": "to seep into the soil"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Concession with zwar … aber",
+        "explanation": "Use zwar to acknowledge one point before aber introduces what still needs attention."
+      }
+    ],
+    "guidance": "Let the grandmother’s trust show in when she lets go of the trunk. Make Wurzelballen clear as the pot slides off and the soil stays tangled in the roots.",
+    "story": {
+      "names": [
+        "Emil",
+        "Hanne"
+      ],
+      "characters": [
+        "Emil: boy planting his first tree",
+        "Hanne: his grandmother, guiding him by stepping in only when needed"
+      ],
+      "goal": "Emil’s wish to set his sapling upright himself",
+      "problem": "An uneven hole bottom that tips the sapling toward the garden path",
+      "events": [
+        "Emil easing his sapling out of its pot beside the prepared hole",
+        "Sapling leaning toward the path as Emil lowers it onto the uneven bottom",
+        "Hanne lifting the sapling clear so Emil can level the bottom",
+        "Emil guiding the sapling back down and checking it from the path",
+        "Hanne steadying the trunk while Emil fills the hole and firms the soil",
+        "Hanne letting go; the sapling staying upright",
+        "Emil watering the tree and waiting beside Hanne as the water seeps away"
+      ],
+      "openThread": "Whether Emil will spot the first new leaves on his next visit"
+    }
+  },
+  "draft": {
+    "title": "Vom Weg aus",
+    "story": "Der schwarze Topf gab unter Emils Knien ein leises Knacken von sich. Er drehte ihn ein Stück und drückte noch einmal zu. Hanne stand mit der Schaufel am Rand des Pflanzlochs. Am Vormittag hatte sie ihm noch gezeigt, wie man den Spaten mit dem Absatz in den Boden trieb. Seit das Loch fertig war, hatte sie kaum etwas gesagt.\n\n„Jetzt müsste er kommen“, sagte Emil.\n\nEr legte das Apfelbäumchen auf die Seite und zog den Topf ab. Ein paar Krümel fielen heraus, doch der Wurzelballen behielt seine Form. Feine, fast weiße Wurzeln zogen sich durch die dunkle Erde bis dorthin, wo eben noch der Topfrand gewesen war. Emil hatte erwartet, dass ihm die ganze Erde zwischen den Fingern wegrieseln würde. Entsprechend vorsichtig hob er den Ballen an und ließ ihn ins Loch hinab.\n\nDas Bäumchen stand zwar von allein, aber es neigte sich zum Gartenweg. Emil versuchte, den Stamm geradezurücken. Sobald er den Griff lockerte, kippte er wieder zur selben Seite.\n\nHanne ging in die Hocke. „Heb ihn noch mal ein bisschen an. Siehst du den Buckel da unten?“\n\nEmil sah ihn jetzt auch. Hanne griff unter den Ballen und hob das Bäumchen heraus. Während sie es hielt, zog Emil mit der Schaufel Erde von der höheren Seite ab. Beim ersten Zug schabte das Blatt nur über den festen Boden. Er setzte flacher an. Diesmal löste sich eine dünne Schicht, die er in die Mulde daneben schob.\n\n„Noch mal?“, fragte er.\n\nHanne reichte ihm das Bäumchen. Er ließ es hinunter, diesmal so langsam, dass er spürte, wie der Ballen aufsetzte. Dann trat er auf den Weg. Von da aus hatte er den senkrechten Pfosten am Gartentor als Vergleich. Der Stamm machte oben zwar einen kleinen Bogen, aber unten stand er gerade.\n\n„So bleibt er“, sagte Emil.\n\nHanne legte zwei Finger an den Stamm, während Emil die Erde zurück ins Loch schaufelte. Bei jeder Ladung verschwand ein Stück mehr von den hellen Wurzeln. Als das Loch gefüllt war, trat Emil die Erde ringsum an. An einer Stelle gab sie unter seiner Schuhspitze stärker nach als anderswo. Er holte noch eine halbe Schaufel voll und verteilte sie mit der Schuhsohle.\n\nAls er wieder aufsah, wischte Hanne sich bereits die Hände an der Hose ab. Er hatte gar nicht mitbekommen, wann sie losgelassen hatte. Das Bäumchen stand noch genauso da wie eben, als er es vom Weg aus betrachtet hatte.\n\nEmil holte die Gießkanne vom Beet und goss langsam. Das Wasser sammelte sich in einer flachen Pfütze um den Stamm. Eine Weile spiegelte sich darin der helle Himmel, dann versickerte es vom Rand her. Hanne wartete neben ihm, bis nur noch die nasse Erde zu sehen war.\n\nAn einem Zweig saß eine Knospe, kaum größer als ein Reiskorn. Emil war beim Ausziehen des Topfes mit dem Ärmel daran hängen geblieben.\n\n„Meinst du, wenn ich wiederkomme, ist die schon auf?“\n\nHanne beugte sich zu dem Zweig, ohne ihn anzufassen. „Die da würde ich mir merken“, sagte sie."
+  },
+  "title": "Vom Weg aus",
+  "story": "Der schwarze Topf knackte leise zwischen Emils Knien. Er drehte ihn ein Stück und drückte noch einmal zu. Hanne stand mit der Schaufel am Rand des Pflanzlochs. Am Vormittag hatte sie ihm noch gezeigt, wie man den Spaten mit dem Absatz in den Boden trieb; seit das Loch fertig war, hatte sie kaum ein Wort gesagt.\n\n„Jetzt müsste er sich lösen“, sagte Emil.\n\nEr legte das Apfelbäumchen auf die Seite und streifte den Topf ab. Bis auf ein paar Krümel blieb die dunkle Erde im Geflecht der feinen, fast weißen Wurzeln hängen. Selbst der obere Rand des Topfes zeichnete sich noch am Wurzelballen ab. Emil hatte damit gerechnet, dass ihm die ganze Erde durch die Finger rieseln würde. Er fasste mit beiden Händen unter den Ballen und ließ ihn behutsam ins Loch hinab.\n\nDas Bäumchen stand zwar von allein, aber es hing schief zum Gartenweg hin. Emil versuchte, den Stamm geradezurücken. Kaum lockerte er den Griff, sackte das Bäumchen wieder zur selben Seite weg.\n\nHanne ging in die Hocke. „Heb ihn noch mal ein bisschen an. Siehst du den Buckel da unten?“\n\nJetzt sah Emil ihn auch. Hanne griff unter den Ballen und hob das Bäumchen aus dem Loch. Während sie es hielt, zog Emil mit der Schaufel Erde von der höheren Seite ab. Beim ersten Zug schrammte das Blatt bloß über den festen Boden. Er setzte flacher an und bekam eine dünne Schicht los, die er in die Mulde daneben schob.\n\n„Noch mal?“, fragte er.\n\nHanne reichte ihm das Bäumchen. Diesmal ließ er es so langsam hinab, dass er spürte, wie der Ballen aufsetzte. Dann trat er auf den Weg und peilte am Pfosten des Gartentors entlang. Oben beschrieb der Stamm zwar einen kleinen Bogen, aber unten stand er gerade.\n\n„So bleibt er“, sagte Emil.\n\nHanne legte zwei Finger an den Stamm, während Emil die Erde zurück ins Loch schaufelte. Mit jeder Ladung verschwanden ein paar der hellen Wurzeln. Als das Loch gefüllt war, trat Emil die Erde ringsum an. An einer Stelle sank seine Schuhspitze tiefer ein als anderswo. Er holte noch eine halbe Schaufel voll und strich die Erde mit der Sohle glatt.\n\nAls er wieder aufsah, wischte Hanne sich schon die Hände an der Hose ab. Wann sie losgelassen hatte, war ihm entgangen. Das Bäumchen stand noch genauso da wie eben, als er es vom Weg aus in Augenschein genommen hatte.\n\nEmil holte die Gießkanne vom Beet und goss langsam. Um den Stamm bildete sich eine flache Pfütze, in der für eine Weile der helle Himmel stand. Dann versickerte das Wasser vom Rand her. Hanne blieb neben ihm stehen, bis nur noch die nasse Erde zu sehen war.\n\nAn einem Zweig saß eine Knospe, kaum größer als ein Reiskorn. Als er den Topf abgezogen hatte, war Emil mit dem Ärmel daran hängen geblieben.\n\n„Meinst du, die ist schon auf, wenn ich wiederkomme?“\n\nHanne beugte sich zu dem Zweig hinunter, ohne ihn zu berühren. „Die da würde ich mir merken“, sagte sie.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 496,
+        "above": 0.071,
+        "atLevel": 0.083,
+        "sentenceWords": 11.2,
+        "longSentence": 15,
+        "clauses": 0.225,
+        "variety": 0.859
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 498,
+        "above": 0.072,
+        "atLevel": 0.09,
+        "sentenceWords": 12.14,
+        "longSentence": 17,
+        "clauses": 0.27,
+        "variety": 0.853
+      }
+    }
+  }
+}

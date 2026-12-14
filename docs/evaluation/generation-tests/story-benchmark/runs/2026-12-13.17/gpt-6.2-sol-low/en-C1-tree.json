@@ -1,0 +1,96 @@
+{
+  "id": "en-C1-tree",
+  "language": "en",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:30:53.966Z",
+  "seconds": 42,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "root ball",
+        "meaning": "the roots and soil that come out of the pot together"
+      },
+      {
+        "word": "sit flush with",
+        "meaning": "be level with the surrounding surface"
+      },
+      {
+        "word": "tamp down",
+        "meaning": "press the loose soil down lightly"
+      },
+      {
+        "word": "give a little",
+        "meaning": "shift slightly under pressure"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "What-clefts",
+        "explanation": "A clause beginning with “what” can bring the key detail into focus after “be.”"
+      }
+    ],
+    "guidance": "Make the planting terms clear through action: the soil comes out of the pot with the roots, and a spade handle laid across the hole shows how high the tree sits. Let the grandmother’s confidence in the boy come through in what she leaves him to do.",
+    "story": {
+      "names": [
+        "Sam",
+        "Ruth"
+      ],
+      "characters": [
+        "Sam — boy planting his first tree",
+        "Ruth — his grandmother, guiding without taking over"
+      ],
+      "goal": "Sam’s first tree planted upright in Ruth’s garden",
+      "problem": "A hole slightly too deep for the potted tree",
+      "events": [
+        "Sam and Ruth easing the tree out of its pot beside the hole",
+        "Sam holding the tree upright in the hole",
+        "Ruth laying the spade handle across the opening to check the height",
+        "Sam spotting the gap below the handle and lifting the tree clear",
+        "Ruth steadying the tree while Sam adds soil underneath",
+        "Sam checking the height again, then filling around the roots",
+        "Sam watering until the loose soil settles",
+        "Ruth stepping back while Sam checks the trunk from two sides"
+      ],
+      "openThread": "Whether the tree takes root"
+    }
+  },
+  "draft": {
+    "title": "The First Apple Tree",
+    "story": "Sam had dug the hole wide enough to stand in with both feet. This had struck him as a useful measure until his grandmother came down the garden and asked how deep it was.\n\n‘About right,’ he said.\n\nRuth set the watering can beside the mound of earth. ‘Let’s see, then.’\n\nThey laid the apple tree on its side. Sam put a hand on the slender trunk, but Ruth tapped the rim of the pot, and he moved his hand there instead. She squeezed the black plastic until it gave a little. On his second tug, the pot came away, leaving a dense cylinder of soil laced with pale roots. He’d expected the soil to fall apart, and the weight of the root ball caught him off guard.\n\nHe lowered the tree into the hole, one hand beneath the roots and the other around the trunk. At once it looked smaller. The lowest branch, which had brushed his sleeve on the way down the garden, barely reached his knee.\n\nRuth laid the spade across the opening, its handle resting on either side. Sam crouched. There was a gap the width of two fingers between the handle and the top of the root ball.\n\n‘It’s sunk,’ he said.\n\n‘Only if we leave it there.’\n\nHe lifted the tree clear and passed it to her. Ruth held it against her apron while he scraped some earth back into the hole. He was about to fetch the spade when he saw the heel of his boot had left a hollow in the middle. He filled it by hand and pressed the soil firm with his palm.\n\nThis time, when he lowered the tree and replaced the spade, the top of the root ball sat flush with the ground. He looked up for Ruth to confirm it. She was picking a bit of bark off her cuff.\n\n‘That’s right,’ he said, mostly to himself.\n\nHe filled in around the roots, breaking up the larger clods between his fingers. There was a temptation to tamp the soil down hard, to make the tree as immovable as a fence post, but a light press with his hands was enough to keep it upright. He tipped the watering can slowly. The water collected in a shallow ring, then slipped away, drawing the loose soil down with it. He added another handful where it had settled.\n\nFrom beside the path the trunk looked straight. Ruth stepped back to let him pass, and he went round to look from the other side. The trunk was straight from there, too; what had fooled him the first time he’d looked down at it was the way the topmost twig bent towards the fence.\n\n‘How do we know if it’s taken?’ he asked.\n\nRuth bent one of the bare twigs just far enough for him to see it spring back. ‘You can come and look with me in spring.’\n\nSam ran his thumb lightly over a bud. It was so small he wasn’t sure he’d have noticed it if he hadn’t been looking for something that might change."
+  },
+  "title": "The First Apple Tree",
+  "story": "Sam had dug the hole wide enough to stand in with both feet. That had seemed as good a measure as any until his grandmother came down the garden and asked how deep he’d gone.\n\n‘About right,’ he said.\n\nRuth set the watering can down beside the heap of earth. ‘Let’s have a look, then.’\n\nThey laid the apple tree on its side. Sam took hold of the slender trunk, but Ruth tapped the rim of the pot, and he shifted his grip. She squeezed the black plastic until it gave a little. On his second tug, the pot came away, leaving a tight cylinder of earth threaded with pale roots. He’d expected the soil to crumble; the weight of the root ball took him by surprise.\n\nHe lowered the tree into the hole, one hand cupped under the roots, the other keeping the trunk upright. It looked smaller already. The lowest branch, which had snagged his sleeve on the way down the garden, barely came up to his knee.\n\nRuth laid the spade across the mouth of the hole, its handle resting on the ground at either end. Sam crouched and found he could fit two fingers between the underside of the handle and the top of the root ball.\n\n‘It’s sunk,’ he said.\n\n‘Only if we leave it there.’\n\nHe lifted the tree clear and handed it to her. Ruth steadied it against her apron while he scraped some earth back into the hole. He was about to reach for the spade when he noticed the dent his boot heel had left in the middle. He filled it by hand and firmed the earth with the heel of his palm.\n\nThis time, when he lowered the tree and laid the spade across the hole again, the top of the root ball sat flush with the ground. He glanced up to see if Ruth was looking. She was picking a fleck of bark off her cuff.\n\n‘That’s right, then,’ he said, mostly to himself.\n\nHe filled in around the roots, crumbling the bigger clods between his fingers. He was tempted to tamp down the soil until the tree was as solid as a fence post, but a light press with both hands was enough to keep it upright. He tipped the watering can slowly. Water pooled in a shallow ring before seeping away, taking the loose soil with it. He dropped another handful into the dip it left.\n\nFrom the path the trunk looked straight. Ruth stepped back to let him by, and he went round to sight it from the other side. It was straight from there, too; what had thrown him when he first looked down at it was the way the topmost twig leaned towards the fence.\n\n‘How’ll we know if it’s taken?’ he asked.\n\nRuth bent one of the bare twigs just far enough for him to see it spring back. ‘You can come and look with me in spring.’\n\nSam brushed his thumb over a bud. It was so small he might have missed it if he hadn’t been looking for something that might change.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 520,
+        "above": 0.015,
+        "atLevel": 0.035,
+        "sentenceWords": 12.9,
+        "longSentence": 22,
+        "clauses": 0.25,
+        "variety": 0.8
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 525,
+        "above": 0.029,
+        "atLevel": 0.053,
+        "sentenceWords": 13.36,
+        "longSentence": 22,
+        "clauses": 0.333,
+        "variety": 0.793
+      }
+    }
+  }
+}

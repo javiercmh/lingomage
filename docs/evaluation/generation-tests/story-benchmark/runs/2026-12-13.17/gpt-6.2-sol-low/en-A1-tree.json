@@ -1,0 +1,144 @@
+{
+  "id": "en-A1-tree",
+  "language": "en",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:29:53.680Z",
+  "seconds": 17,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "tree",
+        "meaning": "the small plant they put in the ground"
+      },
+      {
+        "word": "hole",
+        "meaning": "an open space in the ground"
+      },
+      {
+        "word": "water",
+        "meaning": "the liquid they give the tree"
+      }
+    ],
+    "grammar": [],
+    "guidance": "Show each step of planting. Reuse tree and hole as Ben puts the tree in the ground, then reuse water when Rosa gives it to Ben and he pours it.",
+    "story": {
+      "names": [
+        "Ben",
+        "Rosa"
+      ],
+      "characters": [
+        "Ben, a boy",
+        "Rosa, Ben’s grandmother"
+      ],
+      "goal": "Ben: planting a small tree with Rosa",
+      "problem": "Tree too wide for the hole",
+      "events": [
+        "Ben’s tree too wide for the hole in the garden",
+        "Rosa widening the hole; Ben setting the tree in it and adding soil",
+        "Rosa giving Ben water; Ben pouring it at the base of the tree"
+      ],
+      "openThread": "The little tree’s growth"
+    }
+  },
+  "draft": {
+    "title": "Ben’s Little Tree",
+    "story": "Ben holds a little tree. His grandmother Rosa digs a hole in the garden.\n\nBen tries to put the tree in the hole. The hole is too small.\n\n“I can make it bigger,” says Rosa. She digs a little more.\n\nNow the tree fits. Ben puts it in the hole. He puts soil around the tree.\n\nRosa gives Ben some water. Ben pours the water on the soil.\n\n“Can it grow taller than me?” Ben asks."
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "soil",
+        "times": 2
+      },
+      {
+        "word": "hole",
+        "times": 4,
+        "planned": true
+      },
+      {
+        "word": "pours",
+        "times": 1
+      },
+      {
+        "word": "digs",
+        "times": 2
+      },
+      {
+        "word": "fits",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "His grandmother Rosa digs a hole in the garden.",
+        "words": 9,
+        "wordsAboveLevel": [
+          "digs",
+          "hole"
+        ]
+      },
+      {
+        "text": "Ben pours the water on the soil.",
+        "words": 7,
+        "wordsAboveLevel": [
+          "pours",
+          "soil"
+        ]
+      },
+      {
+        "text": "Ben tries to put the tree in the hole.",
+        "words": 9,
+        "wordsAboveLevel": [
+          "hole"
+        ]
+      },
+      {
+        "text": "The hole is too small.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "hole"
+        ]
+      }
+    ]
+  },
+  "title": "Ben’s Little Tree",
+  "story": "Ben holds a little tree. His grandmother Rosa digs a hole in the ground.\n\nBen tries to put the tree in the hole. The hole is too small.\n\n“I can make it bigger,” says Rosa. She digs a little more.\n\nNow Ben can put the tree in the hole. He puts it in. Ben puts dirt around the tree.\n\nRosa gives Ben some water. Ben pours the water on the dirt.\n\n“Can it grow taller than me?” Ben asks.",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above"
+      ],
+      "measures": {
+        "words": 79,
+        "above": 0.089,
+        "atLevel": 1,
+        "sentenceWords": 5.73,
+        "longSentence": 9,
+        "clauses": 0,
+        "variety": 0.626
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "above"
+      ],
+      "measures": {
+        "words": 82,
+        "above": 0.073,
+        "atLevel": 1,
+        "sentenceWords": 6,
+        "longSentence": 9,
+        "clauses": 0,
+        "variety": 0.588
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "en-A2-tree",
+  "language": "en",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:37:00.385Z",
+  "seconds": 14,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "plant",
+        "meaning": "put a tree in the ground so it can grow"
+      },
+      {
+        "word": "dig",
+        "meaning": "move earth to make a hole"
+      },
+      {
+        "word": "hole",
+        "meaning": "an opening in the ground"
+      },
+      {
+        "word": "hold",
+        "meaning": "keep something in your hands"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "then",
+        "explanation": "Use “then” to show what happens next."
+      }
+    ],
+    "guidance": "Retell the planting in order using “dig,” “hold,” and “then.”",
+    "story": {
+      "names": [
+        "Ben",
+        "Rose"
+      ],
+      "characters": [
+        "Ben: boy planting a tree",
+        "Rose: Ben’s grandmother"
+      ],
+      "goal": "Plant a small tree in Rose’s garden",
+      "problem": "First hole too small for the tree",
+      "events": [
+        "Ben digging a hole while Rose holds the tree",
+        "Rose trying the tree in the hole; roots too wide",
+        "Rose lifting the tree out; Ben digging a wider hole",
+        "Rose holding the tree straight; Ben filling the hole and watering the tree"
+      ],
+      "openThread": "The tree’s growth"
+    }
+  },
+  "title": "Ben and Grandma Plant a Tree",
+  "story": "Ben dug a hole in the garden while Grandma Rose held the little tree. When Ben put down his shovel, Grandma tried to put the tree in the hole, but its roots did not fit.\n\n“Can you make the hole wider?” she asked.\n\nGrandma lifted the tree out, and Ben picked up his shovel again. This time he dug a hole as wide as his two hands. Then Grandma put the tree back in. Now there was room for all the roots.\n\n“Hold it straight, Grandma,” Ben said. He filled the hole with dirt and then poured water around the tree.\n\nGrandma let go, and the little tree stood on its own. Its top came up to Ben’s shoulder.\n\n“Do you think it’ll be taller than me next summer?” Ben asked.\n\n“Let’s see,” Grandma said. “You can help me water it until then.”",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 149,
+        "above": 0.04,
+        "atLevel": 0.114,
+        "sentenceWords": 9.91,
+        "longSentence": 14,
+        "clauses": 0.182,
+        "variety": 0.776
+      }
+    }
+  }
+}

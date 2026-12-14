@@ -1,0 +1,85 @@
+{
+  "id": "ja-N3-letter",
+  "language": "ja",
+  "level": "N3",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:31:37.227Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "封筒",
+        "meaning": "envelope",
+        "reading": "ふうとう"
+      },
+      {
+        "word": "すき間",
+        "meaning": "gap under the door",
+        "reading": "すきま"
+      },
+      {
+        "word": "差出人",
+        "meaning": "sender",
+        "reading": "さしだしにん"
+      },
+      {
+        "word": "見覚えがある",
+        "meaning": "look familiar",
+        "reading": "みおぼえがある"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～と for immediate discovery",
+        "explanation": "Use ～と to connect an action with what the character immediately notices."
+      },
+      {
+        "focus": "～てある for the result of a deliberate action",
+        "explanation": "Use ～てある to describe something left in a particular state on purpose."
+      }
+    ],
+    "guidance": "Keep the discovery in clear time order. Show the narrow space beneath the door with the envelope sticking out, and clarify 差出人 by having her turn the envelope over to look for a name.",
+    "story": {
+      "names": [
+        "美咲",
+        "由紀"
+      ],
+      "characters": [
+        "美咲: woman returning home from work",
+        "由紀: old friend and letter writer; absent"
+      ],
+      "goal": "Find out who left the letter and why",
+      "problem": "Her name on the envelope but no sender’s name",
+      "events": [
+        "美咲 at her apartment door after work",
+        "Envelope corner sticking out from beneath the door",
+        "Envelope pulled free; her own name on the front",
+        "Blank back; familiar handwriting on the front",
+        "Envelope opened; 由紀’s signature confirming the sender",
+        "Invitation to meet the next day; 美咲 reaching for her phone to reply"
+      ],
+      "openThread": "Why 由紀 wants to meet after so long"
+    }
+  },
+  "title": "ドアの下の手紙",
+  "story": "仕事から帰った美咲は、アパートの自分の部屋の前で立ち止まった。かばんから鍵を出して、ふと足元を見ると、ドアの下に白いものが見えた。せまいすき間から、封筒の角が少しだけ出ていた。\n\n美咲はしゃがんで、角を指でつまんだ。そっと引き抜くと、表に「美咲へ」と書いてあった。差出人の名前を探して裏返したが、裏には何も書いてなかった。\n\nもう一度、表の文字を見た。最後の「へ」が小さく、右に少し上がっている。その字には見覚えがあった。学生のころ、よく手紙をくれた友達がこんな字を書いていた。でも、もう何年も会っていない。どうして今、しかも郵便受けではなくドアの下に手紙があるのだろう。\n\nその場で封筒を開けると、中には二つに折ってある紙が一枚入っていた。広げて、まず一番下を見た。そこに「由紀」と書いてあった。やっぱり由紀だ。名前を見ただけで、久しぶりにあの声を聞きたくなった。\n\n「明日、駅前の喫茶店で会えない？　美咲に話したいことがあるの」\n\n手紙には、時間と店の名前も書いてあった。学生のころ、二人でよく寄った店だ。何の話だろう。気になったが、それよりもまず、明日なら会えると伝えたかった。美咲は手紙を持ったまま、かばんの中の携帯電話に手を伸ばした。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 304,
+        "above": 0.026,
+        "atLevel": 0.066,
+        "sentenceWords": 13.26,
+        "longSentence": 20,
+        "clauses": 0.421,
+        "variety": 0.752
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "ru-B2-tree",
+  "language": "ru",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:33:52.004Z",
+  "seconds": 23,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "саженец",
+        "meaning": "young tree for planting"
+      },
+      {
+        "word": "корни",
+        "meaning": "roots"
+      },
+      {
+        "word": "засыпать яму землёй",
+        "meaning": "fill the hole with soil"
+      },
+      {
+        "word": "придерживать",
+        "meaning": "hold steady"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "пока + imperfective verb",
+        "explanation": "Use пока with an imperfective verb to show what one person does while the other is busy."
+      },
+      {
+        "focus": "хотя for contrast",
+        "explanation": "Use хотя to show that someone acts despite a feeling or circumstance."
+      }
+    ],
+    "guidance": "Keep the focus on what each person notices and does. Make саженец clear by showing the thin trunk and roots, and make придерживать clear by showing whose hands keep the trunk upright.",
+    "story": {
+      "names": [
+        "Миша",
+        "Вера"
+      ],
+      "characters": [
+        "Миша — boy eager to do the planting himself",
+        "Вера — his grandmother, ready to help without taking over"
+      ],
+      "goal": "Миша’s first apple tree planted upright",
+      "problem": "Tree tilting whenever Миша lets go to move soil",
+      "events": [
+        "Миша lowering the apple sapling into the prepared garden hole",
+        "Trunk leaning as Миша reaches for the loose soil",
+        "Вера offering to hold the trunk after seeing it tilt",
+        "Миша accepting her help and filling the hole around the roots",
+        "Вера letting go once the tree stands on its own",
+        "Миша watering the upright tree, then handing Вера the empty can"
+      ],
+      "openThread": "When the young tree will bear its first apples"
+    }
+  },
+  "title": "Первая яблоня",
+  "story": "Миша опустил саженец в яму и повернул его так, чтобы самая длинная ветка смотрела в сторону дорожки. Яму он выкопал сам, хотя бабушка Вера дважды предлагала сменить его. Теперь оставалось засыпать корни, и можно будет сказать, что он посадил свою первую яблоню.\n\nОн потянулся за лопаткой. Стоило ему выпустить тонкий ствол из рук, как яблоня накренилась и ветка легла на траву. Миша выпрямил ствол и попробовал подгрести землю одной рукой, но лопатка застряла в плотном комке.\n\n— Давай я придержу, пока ты засыпаешь яму, — предложила бабушка.\n\nМиша уже открыл рот, чтобы сказать «я сам», но посмотрел на лопатку.\n\n— Только ветку не поворачивай. Я хочу, чтобы она была к дорожке.\n\nВера взялась за ствол обеими руками. Миша подхватил лопаткой рыхлую землю с края ямы. Пока он работал, бабушка молчала. Один раз она наклонилась, чтобы показать ему корень, который ещё торчал наружу, но рук со ствола не сняла.\n\nКогда Миша разровнял землю вокруг яблони, Вера разжала пальцы. Он на всякий случай вытянул руку, готовый подхватить ствол, но тот остался стоять прямо.\n\n— Теперь полей, — сказала бабушка.\n\nМиша лил воду не спеша, дожидаясь, пока она впитается. Под конец он наклонил лейку почти до земли, вытряхнул последние капли и протянул её бабушке.\n\n— Как думаешь, к моему следующему дню рождения уже будут яблоки?\n\nВера взяла лейку и посмотрела на ветку над дорожкой.\n\n— К следующему — вряд ли. А ты зачем её именно сюда повернул?\n\n— Чтобы первое яблоко было видно от калитки, — сказал Миша и отошёл на шаг проверить, не закрывает ли ветку куст смородины.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 248,
+        "above": 0.129,
+        "atLevel": 0.169,
+        "sentenceWords": 11.27,
+        "longSentence": 17,
+        "clauses": 0.6,
+        "variety": 0.892
+      }
+    }
+  }
+}

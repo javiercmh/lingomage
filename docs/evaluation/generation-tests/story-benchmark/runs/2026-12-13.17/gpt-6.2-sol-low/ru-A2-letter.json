@@ -1,0 +1,72 @@
+{
+  "id": "ru-A2-letter",
+  "language": "ru",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:33:07.737Z",
+  "seconds": 14,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "письмо",
+        "meaning": "letter"
+      },
+      {
+        "word": "дверь",
+        "meaning": "door"
+      },
+      {
+        "word": "открыть",
+        "meaning": "to open"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Прошедшее время: она",
+        "explanation": "Use the feminine past form, such as открыла, for what the woman did."
+      }
+    ],
+    "guidance": "Keep the scene at the doorway, link the actions with потом, and reuse дверь and письмо.",
+    "story": {
+      "names": [
+        "Анна"
+      ],
+      "characters": [
+        "Анна: woman coming home"
+      ],
+      "goal": "Get inside after coming home",
+      "problem": "An unexpected letter at her door",
+      "events": [
+        "Home arrival and front door opened",
+        "Letter on the floor just inside",
+        "Letter picked up; her own name on it",
+        "Letter opened; invitation to tea from her neighbor"
+      ],
+      "openThread": "Whether she will go for tea"
+    }
+  },
+  "title": "Письмо под дверью",
+  "story": "Вечером Анна вернулась домой с работы. Она поставила сумку на пол, достала ключ и открыла дверь. На полу в квартире лежало письмо. Наверное, кто-то положил его под дверь.\n\nАнна подняла письмо и увидела на нём своё имя. Потом она взяла сумку и вошла в квартиру. Дверь осталась открытой.\n\nАнна открыла письмо. Внутри была маленькая записка: «Анна, добрый вечер! Приходи ко мне на чай сегодня в семь. Я испекла пирог. Лена из квартиры напротив».\n\nАнна часто видела Лену у дома, но ещё ни разу не была у неё в гостях. Она посмотрела на телефон. До семи оставалось пять минут. После работы Анна хотела побыть дома, но ей было интересно поговорить с Леной. Она посмотрела на дверь напротив. Из-за двери пахло пирогом.",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 125,
+        "above": 0.064,
+        "atLevel": 0.112,
+        "sentenceWords": 7.14,
+        "longSentence": 13,
+        "clauses": 0,
+        "variety": 0.818
+      }
+    }
+  }
+}

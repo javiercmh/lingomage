@@ -1,0 +1,132 @@
+{
+  "id": "ja-N5-letter",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:31:13.103Z",
+  "seconds": 19,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "ドア",
+        "meaning": "door"
+      },
+      {
+        "word": "下",
+        "meaning": "under",
+        "reading": "した"
+      },
+      {
+        "word": "手紙",
+        "meaning": "letter",
+        "reading": "てがみ"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜の下に〜があります",
+        "explanation": "Use this pattern to say that something is under something else."
+      }
+    ],
+    "guidance": "Show ミカ picking up the letter. Reuse ドア, 下, and 手紙 as she notices it and reaches for it.",
+    "story": {
+      "names": [
+        "ミカ"
+      ],
+      "characters": [
+        "ミカ: woman coming home"
+      ],
+      "goal": "Get inside her home",
+      "problem": "A letter sticking out from under her door",
+      "events": [
+        "Arrival at her own door",
+        "Corner of a letter visible under the door",
+        "Letter pulled out and her own name spotted on it"
+      ],
+      "openThread": "What the letter says"
+    }
+  },
+  "draft": {
+    "title": "ドアの下の手紙",
+    "story": "ミカは家に帰ります。ドアの前でかぎを出します。ドアの下に白い手紙があります。手紙は少しだけ見えます。\n\nミカはドアの下に手をのばします。手紙を引っぱります。手紙には「ミカさんへ」と書いてあります。\n\n「私に？」\n\nミカはかぎをポケットに入れます。ドアの前で手紙を開けます。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 8,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "引っ",
+        "times": 1
+      },
+      {
+        "word": "ぱ",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "手紙を引っぱります。",
+        "words": 6,
+        "wordsAboveLevel": [
+          "引っ",
+          "ぱ"
+        ]
+      },
+      {
+        "text": "ミカはドアの下に手をのばします。",
+        "words": 12
+      },
+      {
+        "text": "手紙には「ミカさんへ」と書いてあります。",
+        "words": 11
+      },
+      {
+        "text": "ドアの下に白い手紙があります。",
+        "words": 9
+      }
+    ]
+  },
+  "title": "ドアの下の手紙",
+  "story": "ミカは家に帰ります。ドアの前でかぎを出します。ドアの下に白い手紙があります。手紙は少し見えます。ミカはドアの下に手をのばします。手紙を引っぱります。手紙に「ミカさんへ」と書いてあります。\n「私に？」\nミカはかぎをポケットに入れます。ドアの前で手紙を開けます。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 81,
+        "above": 0.025,
+        "atLevel": 1,
+        "sentenceWords": 7.88,
+        "longSentence": 12,
+        "clauses": 0.125,
+        "variety": 0.574
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 79,
+        "above": 0.025,
+        "atLevel": 1,
+        "sentenceWords": 7.75,
+        "longSentence": 12,
+        "clauses": 0.125,
+        "variety": 0.569
+      }
+    }
+  }
+}

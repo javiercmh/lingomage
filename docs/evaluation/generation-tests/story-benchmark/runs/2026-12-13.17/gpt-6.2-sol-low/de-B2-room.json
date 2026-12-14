@@ -1,0 +1,100 @@
+{
+  "id": "de-B2-room",
+  "language": "de",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:49:53.325Z",
+  "seconds": 35,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "jemandem etwas zeigen",
+        "meaning": "to show someone something"
+      },
+      {
+        "word": "die Schreibtischschublade",
+        "meaning": "the desk drawer"
+      },
+      {
+        "word": "an etwas hängen",
+        "meaning": "to be attached to something"
+      },
+      {
+        "word": "einen Platz finden für",
+        "meaning": "to find a place for"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Indirect questions with ob",
+        "explanation": "Use ob to introduce an indirect yes-or-no question, with the finite verb at the end."
+      }
+    ],
+    "guidance": "Let the small misunderstanding emerge through what each person notices. Make Schreibtischschublade clear by having Lina pull it open at her desk.",
+    "story": {
+      "names": [
+        "Lina",
+        "Paul"
+      ],
+      "characters": [
+        "Lina, proud of her new room",
+        "Paul, her grandfather and maker of her old wooden name sign"
+      ],
+      "goal": "Lina’s chance to show Paul her new room",
+      "problem": "Paul’s worry that Lina no longer wants the sign he made",
+      "events": [
+        "Lina’s tour of her new room, ending at the desk",
+        "Paul’s glance at the bare door where he expected Lina’s wooden sign",
+        "Paul’s question about whether Lina still wants the sign",
+        "Lina’s retrieval of her sign from the desk drawer, safe there until she finds a spot",
+        "Lina’s decision to try the sign on the desk, facing the door",
+        "Paul’s smile at the sign visible from the doorway"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "Ein Platz für Linas Schild",
+    "story": "„Bleib kurz da stehen, Opa. Von der Tür aus sieht man fast alles.“\n\nLina zog den Vorhang zur Seite. „Wenn ich morgens im Bett liege, sehe ich bis zu den Kastanien. Und hier passen endlich alle meine Bücher rein.“ Sie strich über das niedrige Regal, in dem noch ein ganzes Fach frei war. „Das da ist für neue.“\n\nPaul nickte. Als er die Tür ein Stück weiter öffnete, glitt sein Blick über das helle Holz. Lina war schon am Schreibtisch und drehte die Lampe so, dass sie direkt auf ihr aufgeschlagenes Heft schien.\n\n„Die kann ich anlassen, ohne dass das ganze Zimmer hell wird“, sagte sie. „Willst du dich mal setzen?“\n\nPaul legte die Hand auf die Stuhllehne, blieb aber stehen. „Ich hab mich gefragt, ob du das alte Schild überhaupt noch haben willst.“\n\n„Welches Schild?“\n\n„Na, das mit deinem Namen.“ Er sah zur Tür zurück. „Ich hätte damals vielleicht nicht unbedingt einen rosa Hasen neben das L malen müssen.“\n\nLina zog die Schreibtischschublade auf. Ganz vorn lag das Holzschild. Sie nahm es mit beiden Händen heraus. An einem Ohr des Hasen war die Farbe abgeblättert.\n\n„Ich wusste bloß noch nicht, wo es hin soll“, sagte sie. „An der Tür sehe ich es ja nur, wenn ich draußen bin.“\n\nPaul beugte sich vor. „Den Hasen könnte ich dir neu anmalen.“\n\nLina fuhr mit dem Finger über die kahle Stelle. „Lass ihn lieber so.“ Sie lehnte das Schild an den Fuß der Lampe und drehte es ein wenig zur Tür. „Geh noch mal dahin, wo du eben standest. Ich will wissen, ob man meinen Namen von da lesen kann.“\n\nPaul trat zurück bis zur Schwelle. Von dort fiel das Licht genau auf die vier Buchstaben, die er damals ins Holz geschnitten hatte. Sogar das helle Hasenohr konnte er sehen.\n\n„Und?“, fragte Lina und hielt das Schild noch mit einem Finger fest.\n\nPaul lächelte. „Ja. Genau so.“"
+  },
+  "findings": {
+    "reads": "easier"
+  },
+  "title": "Ein neuer Platz für Linas Schild",
+  "story": "„Bleib kurz da stehen, Opa. Von der Tür aus sieht man fast alles.“\n\nAls Lina ihrem Großvater das neue Zimmer zeigte, zog sie zuerst den Vorhang zur Seite. „Vom Bett aus sehe ich morgens bis zu den Kastanien.“ Dann strich sie über das niedrige Regal, in das endlich alle ihre Bücher passten. „Und das freie Fach ist für neue.“\n\nPaul nickte. Als er die Tür ein Stück weiter öffnete, fiel ihm auf, dass auf dem hellen Holz nichts hing. Lina war inzwischen am Schreibtisch und stellte die Lampe so ein, dass sie direkt auf das aufgeschlagene Heft schien.\n\n„Die kann ich anlassen, ohne dass das ganze Zimmer hell wird“, sagte sie. „Willst du dich mal setzen?“\n\nPaul legte die Hand auf die Stuhllehne, blieb aber stehen. „Ich hab mich gefragt, ob du das alte Schild überhaupt noch haben willst.“\n\n„Welches Schild?“\n\n„Na, das mit deinem Namen.“ Er blickte noch einmal zur Tür. „Ich hätte damals vielleicht keinen rosa Hasen neben das L malen sollen.“\n\nLina zog die Schreibtischschublade auf und hob das Holzschild, das gleich vorne lag, mit beiden Händen heraus. An einem Ohr des Hasen war die Farbe abgeblättert.\n\n„Ich hab noch keinen Platz dafür gefunden“, sagte sie. „Hier drin ist es sicher. Und wenn es an der Tür hängt, sehe ich es nur von draußen.“\n\nPaul beugte sich vor. „Den Hasen könnte ich dir neu anmalen.“\n\nLina strich mit dem Finger über die kahle Stelle. „Lass ihn lieber so.“ Sie lehnte das Schild an den Fuß der Lampe und drehte es ein wenig zur Tür. „Geh noch mal zur Tür, Opa. Ich will wissen, ob man meinen Namen von da aus lesen kann.“\n\nPaul trat bis zur Schwelle zurück. Im Licht der Lampe konnte er alle vier Buchstaben erkennen, die er damals ins Holz geschnitten hatte, und sogar die helle Stelle am Hasenohr.\n\n„Und?“, fragte Lina, die das Schild noch mit einem Finger festhielt.\n\nPaul lächelte. „Ja. Genau so.“",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 320,
+        "above": 0.047,
+        "atLevel": 0.059,
+        "sentenceWords": 8.72,
+        "longSentence": 17,
+        "clauses": 0.111,
+        "variety": 0.866
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 327,
+        "above": 0.043,
+        "atLevel": 0.052,
+        "sentenceWords": 11.4,
+        "longSentence": 19,
+        "clauses": 0.267,
+        "variety": 0.855
+      }
+    }
+  }
+}

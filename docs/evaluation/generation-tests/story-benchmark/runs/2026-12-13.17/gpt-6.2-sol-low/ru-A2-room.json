@@ -1,0 +1,75 @@
+{
+  "id": "ru-A2-room",
+  "language": "ru",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:51:48.006Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "комната",
+        "meaning": "room"
+      },
+      {
+        "word": "показать",
+        "meaning": "to show"
+      },
+      {
+        "word": "дедушка",
+        "meaning": "grandfather"
+      },
+      {
+        "word": "у окна",
+        "meaning": "by the window"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Прошедшее время",
+        "explanation": "In the past tense, use показала for the girl and сел for her grandfather."
+      }
+    ],
+    "guidance": "Have the girl pull up a chair for her grandfather, and reuse комната and у окна as she shows him where she likes to read.",
+    "story": {
+      "names": [
+        "Маша",
+        "Павел"
+      ],
+      "characters": [
+        "Маша — girl with a new room",
+        "Павел — her grandfather"
+      ],
+      "goal": "Show her grandfather her new room and favorite reading spot",
+      "problem": "Only one chair by the window",
+      "events": [
+        "Маша shows Павел her new room, starting with her desk by the window",
+        "Маша offers him her desk chair so he can see her favorite spot",
+        "Павел sits by the window while Маша pulls up a second chair from beside her bed",
+        "Маша opens her favorite book so they can look at it together"
+      ],
+      "openThread": "What they will read together"
+    }
+  },
+  "title": "Машина новая комната",
+  "story": "Дедушка Павел вошёл в Машину новую комнату. Маша сразу показала ему стол у окна.\n\n— Здесь я делаю уроки, — сказала она. — А ещё я люблю читать у окна. Садись, дедушка. Отсюда хорошо видно наш двор.\n\nДедушка сел на стул и посмотрел в окно. Во дворе дети играли в мяч.\n\n— Хорошее место, — сказал он. — А ты где сядешь?\n\nУ окна был только один стул, но рядом с кроватью стоял ещё один. Маша взяла его и поставила рядом с дедушкой. Потом она села и открыла свою любимую книгу. На первой странице был рисунок: маленькая собака стояла у двери большого дома.\n\n— Будем читать с начала? — спросила Маша. — Или сначала посмотрим, кто живёт в этом доме?\n\nДедушка наклонился к книге, чтобы лучше видеть рисунок.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 122,
+        "above": 0.008,
+        "atLevel": 0.057,
+        "sentenceWords": 8.56,
+        "longSentence": 13,
+        "clauses": 0.111,
+        "variety": 0.806
+      }
+    }
+  }
+}

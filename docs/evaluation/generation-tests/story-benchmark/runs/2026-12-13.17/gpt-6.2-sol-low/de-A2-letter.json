@@ -1,0 +1,75 @@
+{
+  "id": "de-A2-letter",
+  "language": "de",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:28:11.081Z",
+  "seconds": 14,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Brief",
+        "meaning": "letter"
+      },
+      {
+        "word": "die Tür",
+        "meaning": "door"
+      },
+      {
+        "word": "aufheben",
+        "meaning": "pick up"
+      },
+      {
+        "word": "öffnen",
+        "meaning": "open"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "dann + verb + subject",
+        "explanation": "Start with dann to show what happens next, and put the verb before the subject."
+      }
+    ],
+    "guidance": "Follow Mia from the door to the letter, and reuse Brief and Tür as she picks it up and opens it.",
+    "story": {
+      "names": [
+        "Mia",
+        "Lena"
+      ],
+      "characters": [
+        "Mia: arriving home",
+        "Lena: Mia’s neighbor and letter writer"
+      ],
+      "goal": "Find out who left the letter",
+      "problem": "No sender’s name on the envelope",
+      "events": [
+        "Mia home at her apartment door",
+        "Letter under the door, one corner visible",
+        "Mia picking up and opening the envelope",
+        "Lena’s name at the end of an invitation for coffee"
+      ],
+      "openThread": "Mia’s answer to the invitation"
+    }
+  },
+  "title": "Ein Brief unter der Tür",
+  "story": "Mia kam nach Hause und suchte vor ihrer Wohnungstür nach dem Schlüssel. Da sah sie eine weiße Ecke unter der Tür. Sie zog daran und hob den Brief auf. Auf dem Umschlag stand nur „Für Mia“. Von wem war der Brief?\n\nMia stellte ihre Tasche ab. Dann öffnete sie den Umschlag und nahm den Brief heraus.\n\n„Hallo Mia, hast du am Samstag Zeit? Ich möchte mit dir Kaffee trinken. Komm doch um drei zu mir. Liebe Grüße, Lena“\n\nLena wohnte gleich nebenan. Die beiden sagten sich oft Hallo, aber sie hatten noch nie zusammen Kaffee getrunken. Mia lächelte und las den Brief noch einmal. Dann schaute sie zu Lenas Tür. Sollte sie gleich klingeln oder Lena später eine Nachricht schreiben?",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 125,
+        "above": 0.016,
+        "atLevel": 0.04,
+        "sentenceWords": 8.27,
+        "longSentence": 12,
+        "clauses": 0,
+        "variety": 0.813
+      }
+    }
+  }
+}

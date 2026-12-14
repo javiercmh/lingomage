@@ -1,0 +1,72 @@
+{
+  "id": "en-B1-tree",
+  "language": "en",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:30:11.748Z",
+  "seconds": 17,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "roots",
+        "meaning": "the parts of a tree that grow under the ground"
+      },
+      {
+        "word": "soil",
+        "meaning": "the earth a plant grows in"
+      },
+      {
+        "word": "pat down",
+        "meaning": "to press gently with your hands"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Reason clauses with because",
+        "explanation": "Use because to explain why someone acts or feels a certain way."
+      }
+    ],
+    "guidance": "Keep the actions in clear time order. Show the roots at the bottom of the young tree before they go into the hole, and make “pat down” clear by showing hands pressing the soil.",
+    "story": {
+      "names": [
+        "Leo",
+        "Rose"
+      ],
+      "characters": [
+        "Leo: boy eager to plant his first tree",
+        "Rose: Leo’s grandmother, helping in her garden"
+      ],
+      "goal": "Leo’s first tree planted upright",
+      "problem": "Tree leaning when Leo lets go",
+      "events": [
+        "Leo lowering the young tree into the hole Rose dug",
+        "Tree tilting as Leo reaches for the soil",
+        "Leo holding the tree straight while Rose puts soil around the roots",
+        "Both patting down the soil; Leo letting go and seeing the tree stay upright",
+        "Leo giving the newly planted tree its first water"
+      ],
+      "openThread": "How the tree will grow"
+    }
+  },
+  "title": "Leo’s First Tree",
+  "story": "Leo knelt beside the hole his grandmother Rose had dug in her garden. This was his first tree, and he wanted to put it in the ground himself. He lifted the young apple tree and looked at the thin brown roots that hung from the bottom.\n\n“Are they all going to fit?” he asked.\n\n“Try it and see,” Grandma Rose said.\n\nLeo lowered the tree into the hole. The roots fit with room on every side. He smiled and let go of the trunk to reach for a handful of soil. At once, the tree leaned towards him. He grabbed it with both hands.\n\n“Can you hold it straight while I fill the hole?” Grandma Rose asked.\n\nLeo held the trunk still while she pushed the loose earth back into the hole around the roots. When the hole was nearly full, she pressed the soil gently with her hands. Leo kept one hand on the tree and used the other to pat down the soil on his side.\n\n“Try letting go now,” she said.\n\nHe lifted his hand slowly. The tree stayed straight. Leo grinned because this time it stood on its own.\n\nGrandma Rose passed him the watering can. He poured slowly and watched the soil turn dark around the tree.\n\n“How long until we get apples?” he asked.\n\n“A few years, maybe,” she said. “But we can look for new leaves this spring.”\n\nLeo bent closer to look at the branches. He wondered which one would get its first leaf.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 255,
+        "above": 0.024,
+        "atLevel": 0.102,
+        "sentenceWords": 9.62,
+        "longSentence": 18,
+        "clauses": 0.19,
+        "variety": 0.796
+      }
+    }
+  }
+}

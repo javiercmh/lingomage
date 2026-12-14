@@ -1,0 +1,71 @@
+{
+  "id": "en-A2-letter",
+  "language": "en",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:30:04.706Z",
+  "seconds": 16,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "letter",
+        "meaning": "a message written on paper"
+      },
+      {
+        "word": "pick up",
+        "meaning": "lift from the floor"
+      },
+      {
+        "word": "invite",
+        "meaning": "ask someone to come"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Simple past for events",
+        "explanation": "Use the simple past to tell what happened in order."
+      }
+    ],
+    "guidance": "Follow Anna as she picks up and reads the letter, and reuse “letter” and “door” to keep the action clear.",
+    "story": {
+      "names": [
+        "Anna",
+        "Sam"
+      ],
+      "characters": [
+        "Anna: woman arriving home",
+        "Sam: Anna’s neighbor and the letter’s writer"
+      ],
+      "goal": "Find out who wrote the letter and why",
+      "problem": "Anna’s name on the outside, but no sender’s name",
+      "events": [
+        "Arrival home; letter under the door",
+        "Anna’s name on the front; letter picked up and opened",
+        "Dinner invitation for tomorrow; Sam’s name at the bottom",
+        "Letter set beside the keys as a reminder to reply"
+      ],
+      "openThread": "Anna’s reply to Sam"
+    }
+  },
+  "title": "The Letter Under the Door",
+  "story": "When Anna came home, she opened her door and saw a letter on the floor. Someone put it under the door while she was out. Her name was on the front, but there was no other name.\n\nAnna picked up the letter and opened it. Inside, there was a short note: “Hi Anna, would you like to come over for dinner tomorrow? I’m making soup.” At the bottom of the note was Sam’s name. Sam lived next door, and they often said hello, but Anna never went to his flat for dinner.\n\nAnna smiled and put the letter on the table beside her keys. Now she wouldn’t forget to answer. She wanted to say yes, but she needed to check what time she finished work tomorrow.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 131,
+        "above": 0.015,
+        "atLevel": 0.023,
+        "sentenceWords": 11.78,
+        "longSentence": 18,
+        "clauses": 0.222,
+        "variety": 0.788
+      }
+    }
+  }
+}

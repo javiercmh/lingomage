@@ -6,7 +6,7 @@ import {SETS, setOf, topicOf, fileOf, benchmarkCases, currentPrompts, loadRuns, 
 
 const cases = benchmarkCases();
 const scenes = cases.filter(item => item.input.scope === 'scene');
-assert.deepEqual(SETS.map(set => scenes.filter(item => setOf(item) === set).length), [90, 30, 300], 'five languages at six levels, with three validation topics, one stress and ten test topics');
+assert.deepEqual(SETS.map(set => scenes.filter(item => setOf(item) === set).length), [90, 60, 300], 'five languages at six levels, with three validation topics, two stress and ten test topics');
 assert.equal(new Set(cases.map(item => item.id)).size, cases.length);
 assert.deepEqual(['de-A1', 'es-CL-B1-letter', 'ja-N5-bus', 'ja-N4-chapter', 'ru-C2-parcel'].map(id => [setOf({id}), topicOf({id})]), [['validation', 'tickets'], ['validation', 'letter'], ['test', 'bus'], ['validation', 'chapter'], ['stress', 'parcel']]);
 assert.deepEqual([fileOf('de-A1'), fileOf('de-A1', 2)], ['de-A1.json', 'de-A1.2.json'], 'a second copy never replaces the first');

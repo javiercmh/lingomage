@@ -1,0 +1,98 @@
+{
+  "id": "de-C2-letter",
+  "language": "de",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:29:50.636Z",
+  "seconds": 76,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "zur Kenntnis nehmen",
+        "meaning": "formally take note of"
+      },
+      {
+        "word": "ausrichten",
+        "meaning": "pass on a message"
+      },
+      {
+        "word": "schon gut",
+        "meaning": "it's all right; leave it there"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Konjunktiv I in indirect speech",
+        "explanation": "Use Konjunktiv I to relay someone else's words without making them the speaker's own."
+      },
+      {
+        "focus": "Modal particle doch",
+        "explanation": "In an invitation, doch can make a suggestion sound like the obvious next step."
+      }
+    ],
+    "guidance": "Use the voice of a woman writing to someone who knows half of it already: intimate and attentive, with no recap of shared history. The neighbor speaks in quick, familiar fragments; the woman slips into formal acknowledgment, and he stops answering as a friend and takes his leave. Leave unstated that she wants her father to come back, rather than merely to write again. Point only there: she skims his apology, takes his spare key off the hook, and sets it on the hall table within reach of the open door.",
+    "story": {
+      "names": [],
+      "characters": [
+        "Returning woman; first-person narrator",
+        "Familiar next-door neighbor; messenger",
+        "Estranged father; absent letter writer"
+      ],
+      "goal": "Find out why her father wrote",
+      "problem": "An apology without a proposed visit",
+      "events": [
+        "Homecoming at the apartment door",
+        "Letter just inside the threshold",
+        "Neighbor's account of the father's brief visit",
+        "Apology skimmed; final lines checked for a date",
+        "Formal acknowledgment; neighbor's departure",
+        "Father's spare key moved from hook to hall table"
+      ],
+      "openThread": "Whether she will ask her father to come back"
+    }
+  },
+  "draft": {
+    "title": "Gleich neben der Tür",
+    "story": "Der Umschlag lag so dicht hinter der Wohnungstür, dass ich ihn beim Aufschließen über die Fliesen schob. Erst hielt ich das Geräusch für ein Steinchen, das sich unten in der Tür verfangen hatte. Dann sah ich meinen Namen. Er hatte ihn ausgeschrieben, sogar den zweiten Vornamen. Du weißt, wie viel Platz er sich für das große M lässt; diesmal war am rechten Rand kaum noch etwas übrig.\n\nIch stand noch mit einem Fuß auf dem Treppenabsatz, als nebenan die Tür aufging. Rolf kam in Strümpfen heraus. An einem hing ein Stück vom Preisschild, das bei jedem Schritt auf den Stein tippte.\n\n„Ah, da bist du ja. Dein Vater war da. Viertelstunde her, höchstens.“\n\n„Hat er geklingelt?“\n\n„Bei dir zweimal. Dann bei mir. Er sei sowieso in der Gegend, hat er gesagt. Na ja, den Mantel hat er nicht mal aufgeknöpft.“ Rolf deutete mit dem Kinn auf den Umschlag. „Er wollte erst, dass ich dir den gebe. Dann hat er ihn selber druntergeschoben. Ich soll dir bloß ausrichten, der Brief sei von ihm. Als ob du das nicht siehst.“\n\nIch stellte die Einkaufstasche ab und fuhr mit dem Daumen unter die Lasche. Sie war nur in der Mitte angeklebt; das Papier riss trotzdem bis in meinen Namen hinein. Rolf blieb stehen. Sonst wäre er mit der Tasche schon in der Küche gewesen und hätte die Eier ausgeräumt, weil ich sie grundsätzlich zu weit unten einpacke.\n\n„Komm doch kurz rein“, sagte ich, ohne vom Blatt aufzusehen.\n\nMein Vater fing mit dem Sonntag an. Es tue ihm leid, wie er sich da verabschiedet habe. Weiter unten stand, dafür gebe es keine Entschuldigung, und gleich darauf kam ein Satz, der mit *allerdings* anfing. Ich ließ den Absatz aus und las die letzten Zeilen. Er würde sich freuen, von mir zu hören. Darunter stand sein Name und darunter nichts mehr. Das Datum oben rechts war von gestern.\n\n„Hat er sonst noch was gesagt?“\n\n„Nur, er wolle dich nicht überfallen. Ich hab gesagt, dann warten Sie doch fünf Minuten. Viel länger brauchst du um die Zeit ja nie.“ Rolf zog den Fuß über die Kante seiner Fußmatte, bis das Stück Papier daran hängen blieb. „War vielleicht nicht mein Ding, ihm das zu sagen.“\n\n„Schon gut“, sagte ich. Und weil er noch immer dastand, fügte ich hinzu: „Ich habe es zur Kenntnis genommen. Vielen Dank für die Übermittlung.“\n\nRolf hob den Kopf. Einen Augenblick lang sah es aus, als würde er lachen. Dann nahm er die Hand vom Türrahmen.\n\n„Gern geschehen“, sagte er. „Dann wünsche ich einen schönen Abend.“\n\nSeine Tür fiel leise ins Schloss. Ich hätte nur seinen Namen sagen müssen; so weit war er noch nicht. Stattdessen faltete ich das Blatt an den alten Knicken und steckte es zurück in den Umschlag.\n\nDer Ersatzschlüssel meines Vaters hing am hintersten Haken, wo man ihn nur sah, wenn man den Schal zur Seite schob. Ich nahm ihn ab und legte ihn auf den Flurtisch, ganz vorn an die Ecke. Von draußen hätte man ihn erreichen können, ohne einen Fuß in die Wohnung zu setzen. Als ich die Einkaufstasche über die Schwelle zog, blieb die Tür offen."
+  },
+  "title": "Gleich neben der Tür",
+  "story": "Der Umschlag lag so dicht hinter der Wohnungstür, dass ich ihn beim Aufmachen über die Fliesen schob. Nach dem Geräusch hätte es ein Steinchen sein können, das unter der Tür klemmte. Dann sah ich meinen Namen. Er hatte ihn ausgeschrieben, den zweiten Vornamen auch. Du weißt ja, wie viel Platz er sich für das große M lässt. Diesmal ging ihm am rechten Rand beinahe das Papier aus.\n\nIch stand noch mit einem Fuß auf dem Treppenabsatz, als nebenan die Tür aufging. Rolf kam auf Socken heraus, an einer Ferse ein Rest vom Preisschild, der bei jedem Schritt auf den Stein tippte.\n\n„Ah, da bist du ja. Dein Vater war da. Viertelstunde her, höchstens.“\n\n„Hat er bei mir geklingelt?“\n\n„Zweimal. Dann bei mir. Er sei sowieso in der Gegend, sagt er. Den Mantel hat er nicht mal aufgeknöpft.“ Rolf deutete mit dem Kinn auf den Umschlag. „Erst soll ich ihn dir geben, dann schiebt er ihn selber drunter. Soll dir bloß ausrichten, der Brief sei von ihm. Siehst du ja selber.“\n\nIch setzte die Einkaufstasche ab und fuhr mit dem Daumen unter die Lasche. Sie klebte nur in der Mitte, trotzdem riss der Umschlag bis in meinen Namen hinein. Rolf blieb auf dem Absatz stehen. Sonst wäre er mit der Tasche längst in der Küche gewesen und hätte zuallererst die Eier herausgeholt, die ich ihm zufolge grundsätzlich zu weit unten einpacke.\n\n„Komm doch kurz rein“, sagte ich und zog das Blatt heraus.\n\nMein Vater fing mit dem Sonntag an. Es tue ihm leid, wie er sich da verabschiedet habe. Weiter unten stand, dafür gebe es keine Entschuldigung, und gleich im nächsten Satz stand *allerdings*. Ich übersprang den Rest des Absatzes. In den letzten Zeilen stand, er würde sich freuen, von mir zu hören. Dann kam seine Unterschrift. Das einzige Datum stand oben rechts und war von gestern.\n\n„Hat er sonst noch was gesagt?“\n\n„Nur, er wolle dich nicht überfallen. Da hab ich gesagt: Warten Sie doch fünf Minuten. Um die Zeit bist du ja sonst immer gleich da.“ Rolf strich mit der Ferse über den Rand seiner Fußmatte, bis das Stück Papier in den Borsten hängen blieb. „Hätt ich vielleicht lassen sollen.“\n\n„Schon gut“, sagte ich. Er stand noch immer am Türrahmen. „Ich habe es zur Kenntnis genommen. Vielen Dank für die Übermittlung.“\n\nRolf hob den Kopf. Für einen Augenblick sah es aus, als würde er lachen. Dann nahm er die Hand vom Rahmen.\n\n„Gern geschehen“, sagte er. „Dann wünsche ich einen schönen Abend.“\n\nSeine Tür fiel leise ins Schloss. Ich legte das Blatt in die alten Falze und schob es zurück in den Umschlag.\n\nDen Ersatzschlüssel meines Vaters fand ich am hintersten Haken, hinter dem Schal. Ich nahm ihn ab und legte ihn auf den Flurtisch, an die Ecke gleich neben der Tür. Von draußen kam man heran, ohne über die Schwelle zu treten. Ich zog die Einkaufstasche herein und ließ die Tür offen.",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 523,
+        "above": 0.042,
+        "atLevel": 0.042,
+        "sentenceWords": 11.84,
+        "longSentence": 18,
+        "clauses": 0.323,
+        "variety": 0.845
+      }
+    },
+    "final": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 488,
+        "above": 0.043,
+        "atLevel": 0.043,
+        "sentenceWords": 11.32,
+        "longSentence": 17,
+        "clauses": 0.258,
+        "variety": 0.83
+      }
+    }
+  }
+}

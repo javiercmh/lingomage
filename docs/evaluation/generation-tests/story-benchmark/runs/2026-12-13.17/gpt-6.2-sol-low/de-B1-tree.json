@@ -1,0 +1,77 @@
+{
+  "id": "de-B1-tree",
+  "language": "de",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:28:32.197Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Spaten",
+        "meaning": "spade for digging"
+      },
+      {
+        "word": "ein Loch graben",
+        "meaning": "dig a hole"
+      },
+      {
+        "word": "die Wurzeln",
+        "meaning": "the tree’s roots"
+      },
+      {
+        "word": "die Erde festdrücken",
+        "meaning": "press the soil down"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Verb-final order in weil clauses",
+        "explanation": "Put the finite verb at the end of a weil clause that gives a reason."
+      }
+    ],
+    "guidance": "Keep the planting steps in clear order. Show what a Spaten does as the grandmother digs, and identify the Wurzeln as the part of the tree that goes into the hole.",
+    "story": {
+      "names": [
+        "Emil",
+        "Ruth"
+      ],
+      "characters": [
+        "Emil, a boy planting his first tree",
+        "Ruth, his grandmother"
+      ],
+      "goal": "Emil’s wish to plant the young tree upright with Ruth",
+      "problem": "Tree leaning when Emil lets go",
+      "events": [
+        "Ruth digging a hole in the garden",
+        "Emil setting the young tree in the hole",
+        "Emil letting go for a look; tree leaning",
+        "Emil holding the trunk straight while Ruth fills the hole and firms the soil",
+        "Emil letting go again; tree staying upright",
+        "Emil watering the soil around the trunk"
+      ],
+      "openThread": "How the tree will grow"
+    }
+  },
+  "title": "Emils erster Baum",
+  "story": "Emil stand mit seiner Oma Ruth im Garten. Zwischen dem Zaun und dem Gemüsebeet wollten sie einen jungen Apfelbaum pflanzen. Es war Emils erster Baum, und er wollte, dass er ganz gerade stand.\n\nRuth stach mit dem Spaten in den Boden. Sie hob ein Stück Erde heraus und legte es neben das Loch. Emil hielt den Baum am dünnen Stamm fest. Als das Loch groß genug war, setzte er den Baum hinein. Jetzt lagen alle Wurzeln im Loch, und der Stamm ragte aus der Erde.\n\nEmil ließ den Baum los, weil er ihn von ein paar Schritten Entfernung sehen wollte. Doch kaum hatte er die Hände weggenommen, neigte sich der Baum zum Zaun. Emil griff schnell wieder nach dem Stamm.\n\n„Hab ich ihn falsch hineingestellt?“, fragte er.\n\n„Nein“, sagte Ruth. „Die Wurzeln haben noch keinen Halt, weil um sie herum noch Erde fehlt. Hältst du ihn gerade, während ich das Loch fülle?“\n\nEmil hielt den Stamm mit beiden Händen fest. Ruth schob die Erde mit dem Spaten zurück ins Loch. Dann drückte sie die Erde rund um den Stamm mit dem Fuß fest.\n\nDiesmal nahm Emil erst eine Hand weg und dann die andere. Der Baum blieb gerade stehen. Emil lächelte und holte die Gießkanne, die neben dem Beet stand. Er goss langsam, damit das Wasser rund um den Stamm in die Erde laufen konnte.\n\n„Meinst du, er wird mal höher als der Zaun?“, fragte Emil.\n\n„Bestimmt“, sagte Ruth. „Aber zuerst schauen wir, wann er neue Blätter bekommt.“\n\nEmil sah nach oben. An einem der dünnen Zweige entdeckte er eine kleine grüne Knospe. Ob sich dort wohl das erste Blatt öffnen würde?",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 275,
+        "above": 0.044,
+        "atLevel": 0.069,
+        "sentenceWords": 10.33,
+        "longSentence": 13,
+        "clauses": 0.19,
+        "variety": 0.796
+      }
+    }
+  }
+}

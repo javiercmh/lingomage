@@ -1,0 +1,183 @@
+{
+  "id": "ru-A1-tree",
+  "language": "ru",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:33:09.743Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "дерево",
+        "meaning": "tree"
+      },
+      {
+        "word": "земля",
+        "meaning": "soil"
+      },
+      {
+        "word": "держать",
+        "meaning": "to hold"
+      },
+      {
+        "word": "вода",
+        "meaning": "water"
+      }
+    ],
+    "grammar": [],
+    "guidance": "Picture the planting and point to the tree, soil, and water as you say дерево, земля, and вода.",
+    "story": {
+      "names": [
+        "Миша",
+        "Анна"
+      ],
+      "characters": [
+        "Миша: boy planting a tree",
+        "Анна: Миша’s grandmother"
+      ],
+      "goal": "For Миша to plant a tree with Анна",
+      "problem": "The little tree tips without someone to hold it",
+      "events": [
+        "Миша sets the tree in the hole; Анна holds it when it tips",
+        "Миша puts soil around the tree; Анна lets go when it stands straight",
+        "Анна gives Миша water; Миша pours it onto the soil"
+      ],
+      "openThread": "The little tree’s growth"
+    }
+  },
+  "draft": {
+    "title": "Миша и маленькое дерево",
+    "story": "Миша и бабушка Анна в саду. Миша ставит маленькое дерево в яму. Дерево падает набок.\n— Бабушка, подержи дерево, пожалуйста!\nАнна держит дерево. Миша засыпает яму землёй.\n— Теперь дерево стоит прямо, — говорит Анна.\nАнна убирает руки. Дерево стоит. Анна даёт Мише лейку. В лейке вода. Миша льёт воду на землю.\n— Бабушка, а когда дерево вырастет?"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "набок",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "подержи",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "лейку",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "лейке",
+        "times": 1,
+        "rare": true
+      },
+      {
+        "word": "яму",
+        "times": 2
+      },
+      {
+        "word": "льёт",
+        "times": 1
+      },
+      {
+        "word": "убирает",
+        "times": 1
+      },
+      {
+        "word": "вырастет",
+        "times": 1
+      },
+      {
+        "word": "саду",
+        "times": 1
+      },
+      {
+        "word": "дерево",
+        "times": 8,
+        "planned": true
+      },
+      {
+        "word": "держит",
+        "times": 1,
+        "planned": true
+      },
+      {
+        "word": "прямо",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "Миша ставит маленькое дерево в яму.",
+        "words": 6,
+        "wordsAboveLevel": [
+          "дерево",
+          "яму"
+        ]
+      },
+      {
+        "text": "Дерево падает набок.",
+        "words": 3,
+        "wordsAboveLevel": [
+          "Дерево",
+          "набок"
+        ]
+      },
+      {
+        "text": "— Бабушка, подержи дерево, пожалуйста!",
+        "words": 4,
+        "wordsAboveLevel": [
+          "подержи",
+          "дерево"
+        ]
+      },
+      {
+        "text": "Анна держит дерево.",
+        "words": 3,
+        "wordsAboveLevel": [
+          "держит",
+          "дерево"
+        ]
+      }
+    ]
+  },
+  "title": "Миша и дерево",
+  "story": "Миша и бабушка Анна в саду. В земле яма. Миша ставит маленькое дерево в яму. Дерево падает.\n— Бабушка, держи дерево, пожалуйста!\nАнна держит дерево. Миша кладёт землю в яму.\n— Теперь дерево стоит прямо, — говорит Анна.\nАнна больше не держит дерево. Дерево стоит. Анна даёт Мише воду. Миша льёт воду на землю.\n— Бабушка, а дерево долго растёт?",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above"
+      ],
+      "measures": {
+        "words": 58,
+        "above": 0.224,
+        "atLevel": 1,
+        "sentenceWords": 3.9,
+        "longSentence": 6,
+        "clauses": 0,
+        "variety": 0.607
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "above"
+      ],
+      "measures": {
+        "words": 59,
+        "above": 0.153,
+        "atLevel": 1,
+        "sentenceWords": 4.1,
+        "longSentence": 6,
+        "clauses": 0,
+        "variety": 0.514
+      }
+    }
+  }
+}

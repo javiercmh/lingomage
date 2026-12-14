@@ -1,0 +1,91 @@
+{
+  "id": "ja-C2-tree",
+  "language": "ja",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:33:10.779Z",
+  "seconds": 55,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "手を添える",
+        "meaning": "steady something with a hand",
+        "reading": "てをそえる"
+      },
+      {
+        "word": "任せる",
+        "meaning": "leave it in someone’s hands",
+        "reading": "まかせる"
+      },
+      {
+        "word": "加減",
+        "meaning": "the right amount of pressure",
+        "reading": "かげん"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Sentence-final ね and よ",
+        "explanation": "Use ね to seek agreement and よ to present a judgment the listener need not already share."
+      }
+    ],
+    "guidance": "Use the intimate voice of the boy’s letter to someone who already knows the garden; begin with the planting, not a greeting or a tour. Let the boy speak in casual fragments and his grandmother give plain, clipped directions, then have her ask in polite Japanese whether the tree is straight, making his judgment the one they act on. Leave unstated her wish for him to take charge: she hands him the spade handle-first, takes her hands off the trunk before he checks it, and waits for his nod before pressing down the soil.",
+    "story": {
+      "names": [],
+      "characters": [
+        "Boy: letter writer and first-time tree planter",
+        "Grandmother: experienced gardener"
+      ],
+      "goal": "Plant the sapling upright with his grandmother",
+      "problem": "Sapling leaning as soil goes back into the hole",
+      "events": [
+        "Sapling lowered into the garden hole together",
+        "Trunk tipping as the first soil goes in",
+        "Spade handed to the boy handle-first",
+        "Boy shifting soil beneath the root ball",
+        "Grandmother releasing the trunk and asking for his assessment",
+        "Boy stepping back, checking the trunk, and nodding",
+        "Soil pressed down together around the upright sapling"
+      ],
+      "openThread": "The sapling’s first season in the garden"
+    }
+  },
+  "draft": {
+    "title": "まっすぐですか",
+    "story": "苗木を穴に下ろすとき、ぼくは幹の下のほうを持った。おばあちゃんは根っこにくっついた土のかたまりを両手で抱えていて、「せえの」の「せ」で先に腰をかがめるもんだから、ぼくのほうは「の」を言いそびれた。穴の底に着くと、細い枝がいっぺんに揺れて、ぼくの鼻をかすめた。\n「そこ持って。まだ離すな」\n　おばあちゃんがひとすくい目の土を入れたら、苗木はぼくの指の間で、すうっと物干しのほうへ傾いた。倒れたわけじゃないよ。あの物干しの柱だって少し傾いてるけど、それより傾いた。\n「引っぱるな。根の下がへこんでる」\n　おばあちゃんは幹に手を添えると、もう片方の手でスコップを持ち直し、柄のほうをぼくに差し出した。いつもなら「そこ、どいて」って言うところだ。ぼくはとっさに軍手をズボンで拭いた。柄にはおばあちゃんの手の跡が、湿った土でくっきりついていた。\n「こっちから入れんの？」\n「そう。ひと口でいい」\n　ひと口って、誰の口だろうね。ぼくがスコップの先にほんのちょっと土をのせて差し込むと、おばあちゃんは幹をわずかに起こした。その隙間に土を滑り込ませてスコップを抜いたら、苗木がさっきより浅いところで、とん、と止まった。もうひと口いるかと聞こうとしたときには、おばあちゃんの手は幹から離れていた。\n「どうですか。まっすぐですか」\n　回覧板を持ってきた人にだって、おばあちゃんはもう少し気楽な言い方をする。ぼくは口を開けたんだけど、返事をする前に、スコップを置いて二歩下がった。そこからだと先っぽの枝が横に張り出していて、また曲がったように見える。枝を見ないで、土から出たところから順に目でたどった。物干しの柱は、こういうとき全然あてにならないね。\n　ぼくがうなずくまで、おばあちゃんは膝に手を置いたまま、穴のそばにしゃがんでいた。うなずくと、ぼくが寄せた土に手のひらを当てた。ぼくも反対側にしゃがんで、同じように押した。初めは力の加減がわからなくて、軍手の指が半分埋まったけど、おばあちゃんの手元を見ると、指は土の上に寝かせたままで、手のひらの付け根だけが沈んでいた。まねをすると、土が根のまわりに詰まっていくのが、軍手越しにもわかった。\n「よし」\n　おばあちゃんが手を上げたあと、ぼくはもう一度だけ、さっきの場所まで下がってみた。今度は枝まで見た。いちばん低い枝の先に、爪の先ほどの芽がある。あそこから葉が出たら、縁側に座ったままでも見えるかな。物干しにシーツが掛かってない日なら、見えると思う。"
+  },
+  "title": "まっすぐですか",
+  "story": "苗木を穴に下ろすとき、ぼくは幹の下のほうを握った。おばあちゃんは根っこごと土のかたまりを両手で抱えてて、「せえの」の「せ」でもう腰をかがめるもんだから、ぼくは「の」を言いそびれた。根っこの土が穴の底につかえた拍子に、細い枝がいっせいにしなって、一本が鼻先をかすめた。\n「そこ持って。まだ離すな」\n　おばあちゃんがひとすくい目の土を落とすと、幹が指の間をすべって、すうっと物干しのほうへ傾いた。倒れたわけじゃないよ。あの物干しの柱だってちょっと傾いてるけど、それより傾いた。\n「引っぱるな。根の下がへこんでる」\n　おばあちゃんは幹に手を添えると、空いた手でスコップを持ち替え、柄をこっちに向けた。いつもなら「そこ、どいて」って言うところだ。ぼくはとっさに軍手をズボンにこすりつけた。柄には湿った土で、おばあちゃんの指の跡がくっきりついていた。\n「こっちから入れんの？」\n「そう。ひと口でいい」\n　ひと口って、誰の口だろうね。スコップの先にほんのちょっと土をのせて差し込むと、おばあちゃんが幹を少し起こした。できた隙間に土を滑り込ませて刃を抜くと、苗木はさっきより浅いところで、とん、と落ち着いた。もうひと口いるか聞こうとしたら、おばあちゃんの手はもう幹を離れていた。\n「どうですか。まっすぐですか」\n　回覧板を持ってきた人にだって、おばあちゃんはもう少し気楽にものを言う。ぼくは口を開けたけど、スコップを置いて二歩下がった。そこから見ると、てっぺんの枝が横に張り出してるせいで、また曲がったみたいに見える。枝は見ないで、土から顔を出したところから、幹だけを目でたどった。物干しの柱は、こういうとき全然あてにならないね。\n　ぼくがうなずくまで、おばあちゃんは膝に手を置いて、穴のそばにしゃがんでいた。うなずくと、ぼくが寄せた土に手のひらを当てた。ぼくも反対側にしゃがんで押してみたけど、力の加減がわからなくて、軍手の指が半分埋まった。おばあちゃんの手元を見ると、指は土の上に寝かせたまま、手のひらの付け根だけが沈んでいた。まねをすると、土が根のまわりに詰まっていくのが、軍手越しにもわかった。\n「よし」\n　おばあちゃんが手を上げてから、ぼくはもう一度だけ、さっきの場所まで下がった。今度は枝まで見た。いちばん低い枝の先に、爪の先ほどの芽がついてる。あそこから葉が出たら、縁側に座ったままでも見えるかな。物干しにシーツが掛かってない日なら、見えると思う。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 595,
+        "above": 0.015,
+        "atLevel": 0.015,
+        "sentenceWords": 19.96,
+        "longSentence": 27,
+        "clauses": 0.957,
+        "variety": 0.759
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 581,
+        "above": 0.015,
+        "atLevel": 0.015,
+        "sentenceWords": 19.61,
+        "longSentence": 27,
+        "clauses": 0.913,
+        "variety": 0.757
+      }
+    }
+  }
+}

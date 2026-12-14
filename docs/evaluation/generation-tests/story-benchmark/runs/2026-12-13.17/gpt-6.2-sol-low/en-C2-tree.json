@@ -1,0 +1,91 @@
+{
+  "id": "en-C2-tree",
+  "language": "en",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:31:16.127Z",
+  "seconds": 49,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "if you please",
+        "meaning": "a pointedly formal way to give a direction"
+      },
+      {
+        "word": "reckon",
+        "meaning": "think or judge, in casual speech"
+      },
+      {
+        "word": "that’ll do",
+        "meaning": "that is good enough; no more is needed"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Interrogatives as directives",
+        "explanation": "A question with “would you” can direct someone to act while keeping the tone formally polite."
+      }
+    ],
+    "guidance": "Use the boy’s affectionate letter voice, addressing someone who already knows the garden and his grandmother’s habits. Let her give brisk, formally polite directions while he answers in plain fragments; when he asks her opinion in the same careful register, it turns her inspection into a decision they make together. Leave unstated that she wants him to take charge: she hands him the spade before he asks, waits for his nod before they fill the hole, and lets him decide when to stop watering.",
+    "story": {
+      "names": [],
+      "characters": [
+        "Boy: letter writer and first-time tree planter",
+        "Grandmother: experienced gardener"
+      ],
+      "goal": "Get the sapling planted straight",
+      "problem": "A sloping patch that makes the trunk look crooked",
+      "events": [
+        "Grandmother’s spade handover at the planting spot",
+        "Boy’s first hole and trial placement",
+        "Conflicting views of the trunk from opposite sides",
+        "Boy’s request for her judgment",
+        "Joint check from the same spot",
+        "Boy’s adjustment and nod",
+        "Shared backfilling and boy’s final watering"
+      ],
+      "openThread": "Whether the sapling will take root"
+    }
+  },
+  "draft": {
+    "title": "From the Path",
+    "story": "Dear Mum,\n\nYou know the bit of garden below the kitchen window where Gran says the slope is nothing to speak of. It’s nothing to speak of until you put a tree on it. Then either the tree is leaning or the whole house is, and the house has the advantage of having been there longer.\n\nGran had set the apple tree beside the path, with its roots in a damp sack. I’d got as far as rolling up one sleeve when she handed me the spade.\n\n‘Would you take the turf off first, please? In one piece if you can.’\n\n‘Right.’\n\nI got it up in three, one of them so small that I could have put it in my pocket and improved the result considerably. Gran laid the pieces grass-side down without comment. When I’d dug the hole, she slipped the sack off and I lowered the tree in. Its roots spread out quite comfortably, which was more than could be said for my feet. One of them kept sliding downhill.\n\n‘A shade towards me, if you please,’ Gran said.\n\nI tipped the trunk towards her.\n\n‘There. That’ll do.’\n\n‘Looks worse from here.’\n\nShe bent her head a little, the way she does when someone on the radio gives the wrong answer and she’s prepared to let them have another go.\n\n‘Well,’ I said, ‘would you care to give me your opinion from the path?’\n\n‘Certainly,’ she said, and came round. ‘Make room, then. I can’t very well stand in your pocket.’\n\nI shuffled over and she put her cheek almost level with mine. From there you could see the trunk against the upright of the kitchen window, provided neither of you moved your head.\n\n‘Oh,’ she said.\n\nIt was a very small oh. I don’t suppose it carried as far as the kitchen.\n\n‘What do you reckon?’ I asked.\n\n‘Bring it back a touch. No, not as far as you had it before.’\n\nI shifted the roots a little rather than trying to bend the top into line, and the trunk came straight. Gran had a spadeful of earth ready, but she stood with the blade just above the hole until I nodded. She tipped it in close to the roots. I held the trunk while she put in a second load, and then she took my place while I shovelled the rest. We pressed the soil down with our heels, taking turns so there was always a hand on the tree.\n\n‘Would you pass me the can?’ I said.\n\nShe picked it up by the handle and gave it to me without so much as a word about the weight. I poured slowly, though the first rush still made a little channel down the slope. Gran put the toe of her boot in its way. The water collected round the trunk, sank, and collected again. There was another good slosh in the can when I said, ‘That’ll do.’ She moved her boot.\n\nWe stood on the path a bit longer. There’s a bud on the lowest branch, about the size of a grain of rice. Gran wouldn’t have me touch it, but she held the branch still so I could see the thin strip of green along one edge. From the kitchen you won’t be able to see it at all. I’ll show you where to stand."
+  },
+  "title": "From the Path",
+  "story": "Dear Mum,\n\nYou know the bit below the kitchen window where Gran says the slope is nothing to speak of. It’s nothing to speak of until you put a tree on it. Then either the tree is leaning or the whole house is, and the house has seniority.\n\nGran had propped the apple tree beside the path, its roots wrapped in a damp sack. I’d got one sleeve rolled up and was starting on the other when she held out the spade.\n\n‘Would you take the turf off first, please? In one piece if you can.’\n\n‘Right.’\n\nI lifted it in three pieces, one so small I could have slipped it into my pocket and made a rather better showing. Gran laid all three grass-side down without a word. Once I’d dug the hole, she slipped the sack off and I lowered the tree in. The roots had room to spread, which was more than I could say for my feet. Every time I planted both of them, the downhill one slid.\n\n‘A shade towards me, if you please,’ Gran said.\n\nI tipped the trunk towards her.\n\n‘There. That’ll do.’\n\n‘Worse from here.’\n\nShe tilted her head the way she does when someone on the radio gets an answer wrong and she’s prepared to let them have another go.\n\n‘Well,’ I said, ‘would you care to give me your opinion from the path?’\n\n‘Certainly.’ She came round. ‘Make room, then. I can’t very well stand in your pocket.’\n\nI shuffled over and she stooped till her cheek was nearly level with mine. From there you could sight the trunk against the side of the kitchen window, provided you kept your head still.\n\n‘Oh,’ she said.\n\nIt was a very small oh. I doubt it carried as far as the kitchen.\n\n‘What do you reckon?’ I asked.\n\n‘Bring it back a touch. No, not all the way.’\n\nI shifted the roots this time instead of trying to coax the top into line, and the trunk came straight. Gran had a spadeful of earth ready, but she held the blade over the hole till I nodded. She tipped the earth in close to the roots. I held the trunk for the next load, then she took my place while I shovelled in the rest. We took turns firming the soil with our heels so there was always a hand on the tree.\n\n‘Would you pass me the can?’ I said.\n\nShe handed it over without so much as a word about the weight. I tipped it gently, but the first rush still cut a little channel down the slope. Gran put the toe of her boot in its way. The water pooled round the trunk, sank in and pooled again. There was another good slosh in the can when I said, ‘That’ll do.’ She moved her boot.\n\nWe stood on the path a bit longer. There’s a bud on the lowest branch, about the size of a grain of rice. Gran wouldn’t have me touch it, but she held the branch still so I could see the thin strip of green along one edge. You won’t see it from the kitchen. I’ll show you where to stand.",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 565,
+        "above": 0.007,
+        "atLevel": 0.007,
+        "sentenceWords": 11.02,
+        "longSentence": 21,
+        "clauses": 0.294,
+        "variety": 0.796
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 539,
+        "above": 0.017,
+        "atLevel": 0.017,
+        "sentenceWords": 10.31,
+        "longSentence": 19,
+        "clauses": 0.192,
+        "variety": 0.803
+      }
+    }
+  }
+}

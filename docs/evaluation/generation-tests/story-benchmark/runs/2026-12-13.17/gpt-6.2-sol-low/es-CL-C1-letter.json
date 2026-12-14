@@ -1,0 +1,95 @@
+{
+  "id": "es-CL-C1-letter",
+  "language": "es-CL",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:36:02.759Z",
+  "seconds": 44,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "asomar",
+        "meaning": "to stick out into view"
+      },
+      {
+        "word": "el umbral",
+        "meaning": "the threshold"
+      },
+      {
+        "word": "el remitente",
+        "meaning": "the sender"
+      },
+      {
+        "word": "la letra",
+        "meaning": "handwriting"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Concession with «por más que» + subjunctive",
+        "explanation": "Use this construction when an effort makes no difference to the outcome."
+      }
+    ],
+    "guidance": "Use natural Chilean Spanish and let the handwriting hint at the sisters’ history. If «umbral» needs a clue, show the corner of the envelope on the floor just inside the door.",
+    "story": {
+      "names": [
+        "Paula",
+        "Inés"
+      ],
+      "characters": [
+        "Paula: woman returning to her apartment",
+        "Inés: Paula’s sister, out of touch for months"
+      ],
+      "goal": "Find out who left the letter and why",
+      "problem": "No sender’s name on the envelope",
+      "events": [
+        "Paula’s arrival home and opening of the apartment door",
+        "Envelope corner revealed just inside the threshold",
+        "Paula’s name on the front; no sender on the back",
+        "Recognition of Inés’s handwriting from the shape of the capital P",
+        "Paula’s decision to open her sister’s letter",
+        "Brief request from Inés to come by the next day, without a reason",
+        "Paula’s rereading and placement of the letter beside her keys"
+      ],
+      "openThread": "Why Inés wants to visit and whether Paula will agree"
+    }
+  },
+  "draft": {
+    "title": "La curva de la pe",
+    "story": "La llave dio media vuelta y se atascó. Paula tiró de la manilla hacia sí, como hacía siempre, y la cerradura cedió. Al empujar la puerta oyó un roce seco contra el piso. Del otro lado del umbral asomaba la punta de un sobre, justo donde la luz del pasillo formaba una franja sobre la madera.\n\nLo recogió antes de cerrar. Era un sobre corriente, blanco, sin estampilla. En el anverso decía Paula, a secas, en tinta azul. Le dio la vuelta, aunque ya había reconocido la letra. No había nombre de remitente. Tampoco hacía falta: Inés empezaba la pe mayúscula por abajo y, al cerrar la curva, se pasaba un poco hacia la izquierda. De niñas, cuando compartían dormitorio, su hermana escribía «Paula» en los papelitos que dejaba sobre la almohada después de una pelea. Una vez le había dejado uno que decía: «Te guardé la mitad de la marraqueta. La otra mitad era mía igual».\n\nPaula pasó el pulgar por la curva de la pe. Hacía cuatro meses que no veía a Inés. En el celular todavía tenía, sin borrar ni contestar, una foto del limonero de su hermana, vencido hacia un costado por el peso de la fruta. Se la había mandado dos días después de la última discusión, sin una palabra. Paula había ampliado la foto para ver si el tronco se había partido. Después había apagado la pantalla.\n\nDejó las llaves en el plato de greda que tenía junto a la entrada. El sobre estaba bien pegado y por un momento pensó en ir a buscar un cuchillo a la cocina para abrirlo sin romperlo. Acabó metiendo la uña por una esquina. El papel se rasgó con un ruido bastante más fuerte de lo que esperaba.\n\nAdentro había media hoja de cuaderno, doblada en dos.\n\n«Paula:\n\n¿Puedo pasar mañana, tipo siete? Si no te acomoda, dime no más.\n\nInés».\n\nVolvió a leerla. Por más que se detuviera en el «si no te acomoda», no encontraba ahí una pista de lo que Inés quería hablar. Ni siquiera sabía si quería hablar. Podía venir a buscar el chaleco gris que había dejado en el respaldo de una silla; Paula lo había lavado y guardado en un cajón hacía semanas. Estuvo a punto de sacar el celular y escribirle «¿Por qué?». Alcanzó a meter la mano en el bolsillo del abrigo, pero la retiró vacía.\n\nAlisó la hoja sobre el mueble de la entrada y la dejó al lado de las llaves. Una esquina se levantó apenas soltó el papel. Paula sacó del plato la llave del departamento y la puso encima, cuidando de no tapar el nombre de su hermana."
+  },
+  "title": "La curva de la pe",
+  "story": "La llave se trabó a media vuelta. Paula tiró de la manilla hacia sí, con el gesto de siempre, y la cerradura cedió. Al empujar la puerta oyó un roce seco contra el piso: justo del otro lado del umbral, en la franja de luz que caía sobre la madera, asomaba una esquina de un sobre.\n\nLo recogió antes de cerrar. Era un sobre blanco, de los corrientes, sin estampilla. Por delante decía Paula, a secas, en tinta azul. Le dio la vuelta, aunque ya había reconocido la letra. No había nombre de remitente. Ni falta que hacía: Inés empezaba la pe mayúscula desde abajo y, al cerrar la curva, se le iba un poquito a la izquierda. De niñas, cuando dormían en la misma pieza, su hermana escribía «Paula» en los papelitos que le dejaba sobre la almohada después de cada pelea. Una vez le había escrito: «Te guardé la mitad de la marraqueta. La otra mitad era mía igual».\n\nPaula repasó con el pulgar la curva de la pe. Llevaba cuatro meses sin ver a Inés. En el celular seguía, sin borrar ni contestar, la foto del limonero de su hermana, ladeado bajo el peso de la fruta. Se la había mandado a los dos días de la última discusión, sin una palabra. Paula había agrandado la foto para ver si el tronco se había rajado y después había apagado la pantalla.\n\nDejó caer las llaves en el plato de greda junto a la entrada. La solapa estaba tan bien pegada que por un momento pensó en ir a buscar un cuchillo a la cocina para abrir el sobre sin romperlo. Al final le metió la uña por una esquina. El papel se rasgó con un ruido que la sobresaltó.\n\nAdentro venía media hoja de cuaderno, doblada en dos.\n\n«Paula:\n\n¿Puedo pasar mañana, tipo siete? Si no te acomoda, dime no más.\n\nInés».\n\nLa leyó de nuevo. Por más que se quedara pegada en el «si no te acomoda», de ahí no sacaba en limpio de qué quería hablar Inés. Ni siquiera sabía si quería hablar. A lo mejor solo venía por el chaleco gris que había dejado en el respaldo de una silla; Paula lo había lavado y guardado en un cajón hacía semanas. Estuvo a punto de escribirle «¿Por qué?». Alcanzó a meter la mano en el bolsillo del abrigo, pero la sacó vacía.\n\nAlisó la hoja sobre el mueble de la entrada y la dejó junto a las llaves. Apenas soltó el papel, una punta volvió a levantarse. Paula sacó del plato la llave del departamento y la puso encima, cuidando de no tapar el nombre de su hermana.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 448,
+        "above": 0.027,
+        "atLevel": 0.042,
+        "sentenceWords": 12.64,
+        "longSentence": 23,
+        "clauses": 0.179,
+        "variety": 0.78
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 449,
+        "above": 0.036,
+        "atLevel": 0.053,
+        "sentenceWords": 13.73,
+        "longSentence": 26,
+        "clauses": 0.115,
+        "variety": 0.764
+      }
+    }
+  }
+}

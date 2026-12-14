@@ -1,0 +1,76 @@
+{
+  "id": "ru-B2-room",
+  "language": "ru",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:52:14.228Z",
+  "seconds": 26,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "выдвижной ящик",
+        "meaning": "desk drawer"
+      },
+      {
+        "word": "задевать что-то",
+        "meaning": "catch against something"
+      },
+      {
+        "word": "придвинуть что-то к стене",
+        "meaning": "move something closer to the wall"
+      },
+      {
+        "word": "проверить, не мешает ли",
+        "meaning": "check whether something is in the way"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Indirect yes–no questions with ли",
+        "explanation": "Use ли after the word being questioned when reporting a question or checking whether something is true."
+      }
+    ],
+    "guidance": "Let the grandfather's question about the drawer sound like curiosity, not criticism. Show what задевать means through the drawer catching on the chair.",
+    "story": {
+      "names": [
+        "Лена",
+        "Павел"
+      ],
+      "characters": [
+        "Лена — proud of arranging her new room herself",
+        "Павел — her grandfather, interested in her choices"
+      ],
+      "goal": "Лена's chance to show Павел her new room and why she arranged it this way",
+      "problem": "Her favorite chair blocks the desk drawer in its usual spot",
+      "events": [
+        "Лена's tour of the room, ending at the desk by the window",
+        "Павел's question about where she keeps her drawings",
+        "Лена's attempt to show him, drawer catching on the chair",
+        "Павел holding the chair while Лена angles it to clear the drawer and keep the window view",
+        "Successful drawer test and Лена's choice of a drawing to show him"
+      ],
+      "openThread": "None; room tour complete."
+    }
+  },
+  "title": "Место у окна",
+  "story": "— Только не говори сразу, нравится ли тебе, — сказала Лена, пропуская деда в комнату. — Сначала я объясню, почему здесь всё стоит именно так.\n\nПавел остановился у двери и убрал руки в карманы, словно боялся случайно что-нибудь переставить.\n\nЛена начала с книжной полки над кроватью. Нижнюю полку она оставила для книг, которые читала сейчас: до них можно было дотянуться, не вставая с подушки. Потом показала лампу, которую выбрала сама, и наконец подвела деда к письменному столу у окна.\n\n— А рисунки ты тоже здесь хранишь? — спросил Павел. Он наклонился, разглядывая карандаши в старой кружке.\n\n— Да, в выдвижном ящике. Сейчас покажу.\n\nЯщик выдвинулся на ширину ладони и стукнулся о подлокотник кресла. Лена потянула ещё раз, уже медленнее. Край ящика снова задел подлокотник.\n\n— Вчера кресло стояло у стены, — сказала она. — А утром я его сюда перетащила. Отсюда весь двор видно.\n\nПавел взялся за спинку, но двигать кресло не стал.\n\n— Придвинем к стене или попробуем повернуть?\n\nЛена села в кресло и посмотрела в окно. Ей нравилось видеть отсюда не только верхушки деревьев, но и скамейку, на которой дед ждал её после школы.\n\n— Давай повернём. Подержи спинку, а я разверну кресло чуть-чуть, только одним боком к столу.\n\nПавел придержал кресло, пока Лена меняла его положение. Потом она снова села, чтобы проверить, видна ли скамейка. Теперь её было видно целиком. Лена встала и потянула за ручку ящика. Тот выдвинулся до конца, не задев кресла.\n\nСверху лежал рисунок с цветами, который Лена приготовила для деда. Она уже взяла его за уголок, но передумала и достала из-под него другой лист. На нём был тот же двор, только зимой. На скамейке сидел человек в синей шапке.\n\nПавел посмотрел на рисунок, потом на свою шапку, которую всё ещё держал в руке.\n\n— Так вот чем ты у окна занимаешься, — сказал он и придвинулся ближе.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 297,
+        "above": 0.077,
+        "atLevel": 0.098,
+        "sentenceWords": 10.05,
+        "longSentence": 18,
+        "clauses": 0.35,
+        "variety": 0.91
+      }
+    }
+  }
+}

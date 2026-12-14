@@ -1,0 +1,85 @@
+{
+  "id": "ja-N2-tree",
+  "language": "ja",
+  "level": "N2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:32:15.431Z",
+  "seconds": 38,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "苗木",
+        "meaning": "young tree for planting",
+        "reading": "なえぎ"
+      },
+      {
+        "word": "根元",
+        "meaning": "base of the trunk",
+        "reading": "ねもと"
+      },
+      {
+        "word": "土を寄せる",
+        "meaning": "pull soil in around the tree",
+        "reading": "つちをよせる"
+      },
+      {
+        "word": "傾く",
+        "meaning": "lean to one side",
+        "reading": "かたむく"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～たまま",
+        "explanation": "Shows that one state continues while another action takes place."
+      },
+      {
+        "focus": "～うちに",
+        "explanation": "Shows that an action takes place before a condition changes."
+      }
+    ],
+    "guidance": "Keep the viewpoint with the boy. Ground 苗木 in the young tree he can hold with one hand, and make 土を寄せる clear through the grandmother pulling loose soil toward the trunk. Use the grammar only where the actions make the timing clear.",
+    "story": {
+      "names": [
+        "悠太",
+        "文子"
+      ],
+      "characters": [
+        "悠太 — boy eager to plant the tree himself",
+        "文子 — his grandmother, ready to help without taking over"
+      ],
+      "goal": "悠太’s first tree planted upright with 文子",
+      "problem": "Young tree leaning whenever 悠太 lets go to move the soil",
+      "events": [
+        "悠太 lowering the young tree into the hole in 文子’s garden",
+        "Trunk tilting as 悠太 frees both hands to pull in soil",
+        "文子 offering to hold the trunk after noticing the tilt",
+        "悠太 straightening the tree for 文子 to hold, then filling the hole",
+        "文子 releasing the trunk once the soil holds it upright",
+        "悠太 watering the tree and checking that it still stands straight"
+      ],
+      "openThread": "How the tree will grow"
+    }
+  },
+  "title": "まっすぐ立つまで",
+  "story": "悠太は、片手で持てるほど細い苗木を、祖母の文子と掘った穴にそっと下ろした。庭に自分の木を植えるのは初めてだ。穴を掘るのは手伝ってもらったけれど、植えるのは自分でやると、さっきから言い張っていた。\n\n幹を握ったまま、空いている手で土をかき集める。指の間から土がこぼれて、ちっとも穴が埋まらない。両手なら早いと思って幹から手を離したとたん、苗木は塀のほうへ傾いた。\n\n「幹だけ持ってようか。まっすぐにするのは悠太がやって」\n\n文子はそう言って、苗木には触れずに手を差し出した。悠太は幹を起こし、塀の柱と見比べながら角度を直した。\n\n「ここ。動かさないでね」\n「はいはい。じゃあ、持ってるうちに土を入れて」\n\n文子が幹を支え、空いた手で穴の縁の土を根元へ引き寄せた。悠太はその手つきをまねて、反対側から両手で土を寄せた。穴が埋まると、根元の周りを手のひらで軽く押さえた。\n\n「もう離していいよ」\n\n文子が指を一本ずつ離す。最後の一本が離れても、幹は動かなかった。悠太は立ち上がりかけたが、もう一度しゃがんで、塀の柱と見比べた。\n\nじょうろの水を注ぐと、根元の土が少し沈んだ。悠太はじょうろを置き、幹に手を伸ばしかけてやめた。水が土にしみ込んでも、苗木はまっすぐ立っていた。\n\n「これ、いつか塀より高くなる？」\n「なるだろうね。どっちに枝を伸ばすかは、まだ分からないけど」\n\n悠太は苗木の先を見上げた。今はまだ、いちばん上の葉にも手が届いた。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 358,
+        "above": 0.039,
+        "atLevel": 0.14,
+        "sentenceWords": 15.63,
+        "longSentence": 22,
+        "clauses": 0.737,
+        "variety": 0.741
+      }
+    }
+  }
+}

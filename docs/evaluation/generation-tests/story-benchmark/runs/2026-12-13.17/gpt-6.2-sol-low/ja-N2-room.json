@@ -1,0 +1,75 @@
+{
+  "id": "ja-N2-room",
+  "language": "ja",
+  "level": "N2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:51:32.942Z",
+  "seconds": 26,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "見回す",
+        "meaning": "look around the room",
+        "reading": "みまわす"
+      },
+      {
+        "word": "腰を下ろす",
+        "meaning": "sit down",
+        "reading": "こしをおろす"
+      },
+      {
+        "word": "居場所",
+        "meaning": "a place where one feels at home",
+        "reading": "いばしょ"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜ようにしてある",
+        "explanation": "Use this for an arrangement someone made in advance for a particular purpose."
+      }
+    ],
+    "guidance": "Let the grandfather’s pause and his choice to sit suggest how he feels. Give 居場所 a concrete clue through the chair the girl sets aside for him.",
+    "story": {
+      "names": [
+        "美咲",
+        "修一"
+      ],
+      "characters": [
+        "美咲: girl proud of her new room",
+        "修一: her grandfather and former reading companion"
+      ],
+      "goal": "Show her grandfather that there is a place for him in her new room",
+      "problem": "Her grandfather admires her things but stays by the door, unsure whether to come farther in",
+      "events": [
+        "美咲’s invitation from inside the room",
+        "修一’s look around from the doorway",
+        "美咲 pulling out a chair beside her own",
+        "修一 spotting their unfinished book on the desk",
+        "修一 taking the chair; 美咲 opening the book at their bookmark"
+      ],
+      "openThread": "The next page of their shared book"
+    }
+  },
+  "title": "窓辺の二つの椅子",
+  "story": "「おじいちゃん、こっち。机は窓のそばにしたの」\n\n美咲は部屋の中から祖父を呼んだ。引っ越しの段ボールがようやく片づいて、今日は初めて、部屋の隅まで見てもらえる。\n\n修一は敷居の手前に立ったまま、部屋を見回した。\n\n「明るい部屋だなあ。その棚も、自分で並べたのか」\n「うん。よく読む本は、座ったまま取れるようにしてあるの。ね、こっちから見てよ」\n\n修一は一歩踏み出しかけたが、新しい敷物の端に目を落とし、足を止めた。前の家では、美咲が何も言わなくても隣に座ってくれたのに。美咲は机に向き直り、自分の椅子の横から、もう一脚を引き出した。\n\n「こっちは、おじいちゃんの分。台所から持ってきたの」\n\n背もたれの塗装がはげた椅子だった。新しい机とは色が合わなかったが、美咲は、修一がいつもそこに腕をかけて本をのぞき込むのを覚えていた。\n\n「わしの分か」\n\n修一の目が椅子から机へ移った。机の端に、二人で読みかけていた本が置いてある。青いしおりが少しだけはみ出していた。\n\n「まだ、そこに挟んであったのか」\n「だって、船が着くところからは、一緒に読むって言ったでしょ」\n\n修一はすぐには答えなかった。やがて敷物を踏んで窓辺まで来ると、背もたれに手を置き、ゆっくり腰を下ろした。それから、机の真ん中を指で軽くたたいた。\n\n「ここなら、二人とも読めるな」\n\n美咲は自分の椅子を寄せ、青いしおりのところで本を開いた。どちらが先に読むかは、まだ決めていなかった。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 359,
+        "above": 0.022,
+        "atLevel": 0.067,
+        "sentenceWords": 16,
+        "longSentence": 24,
+        "clauses": 0.333,
+        "variety": 0.744
+      }
+    }
+  }
+}

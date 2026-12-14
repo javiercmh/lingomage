@@ -1,0 +1,163 @@
+{
+  "id": "ja-N5-room",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:50:59.725Z",
+  "seconds": 22,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "部屋",
+        "meaning": "room",
+        "reading": "へや"
+      },
+      {
+        "word": "新しい",
+        "meaning": "new",
+        "reading": "あたらしい"
+      },
+      {
+        "word": "机",
+        "meaning": "desk",
+        "reading": "つくえ"
+      },
+      {
+        "word": "見る",
+        "meaning": "look at",
+        "reading": "みる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Noun を 見ます",
+        "explanation": "Use を to mark the thing someone looks at."
+      }
+    ],
+    "guidance": "Have Hana point to her desk, then let her grandfather name what he sees. Reuse 部屋, 新しい, 机 and 見る.",
+    "story": {
+      "names": [
+        "はな",
+        "たろう"
+      ],
+      "characters": [
+        "Hana, a girl with a new room",
+        "Taro, Hana’s grandfather"
+      ],
+      "goal": "Hana’s tour of her new room for Taro",
+      "problem": "No obstacle; one small choice about what to show",
+      "events": [
+        "Hana’s invitation from the doorway; Taro’s first look at the new room",
+        "Hana’s choice of her new desk as the first thing to show",
+        "Taro’s look at Hana’s desk and simple praise for the desk and room"
+      ],
+      "openThread": "None; the room tour ends here"
+    }
+  },
+  "draft": {
+    "title": "はなの新しい部屋",
+    "story": "はなは部屋のドアを開けます。\n「おじいちゃん、私の部屋を見てください」\nたろうおじいちゃんは部屋に入ります。部屋の中を見ます。\nはなは机を指します。\n「まず、これを見てください。私の新しい机です」\nおじいちゃんは机を見ます。\n「白い机ですね。いい机です。部屋もいいですね」\nはなはにこっと笑います。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 7,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "指し",
+        "times": 1
+      },
+      {
+        "word": "おじいちゃん",
+        "times": 3
+      },
+      {
+        "word": "ろう",
+        "times": 1
+      },
+      {
+        "word": "こっ",
+        "times": 1
+      },
+      {
+        "word": "笑い",
+        "times": 1
+      },
+      {
+        "word": "まず",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "たろうおじいちゃんは部屋に入ります。",
+        "words": 8,
+        "wordsAboveLevel": [
+          "ろう",
+          "おじいちゃん"
+        ]
+      },
+      {
+        "text": "はなはにこっと笑います。",
+        "words": 7,
+        "wordsAboveLevel": [
+          "こっ",
+          "笑い"
+        ]
+      },
+      {
+        "text": "「おじいちゃん、私の部屋を見てください」",
+        "words": 8,
+        "wordsAboveLevel": [
+          "おじいちゃん"
+        ]
+      },
+      {
+        "text": "はなは机を指します。",
+        "words": 6,
+        "wordsAboveLevel": [
+          "指し"
+        ]
+      }
+    ]
+  },
+  "title": "はなの新しい部屋",
+  "story": "はなはドアを開けます。\n「おじいちゃん、私の新しい部屋を見てください」\nおじいちゃんのたろうは部屋に入ります。部屋を見ます。\nはなは机を指します。\n「これを見てください。私の新しい机です」\nたろうは机を見ます。\n「白い机ですね。いい机です。部屋もいいですね」\nはなは笑います。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 76,
+        "above": 0.105,
+        "atLevel": 1,
+        "sentenceWords": 6.83,
+        "longSentence": 8,
+        "clauses": 0.167,
+        "variety": 0.498
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 69,
+        "above": 0.058,
+        "atLevel": 1,
+        "sentenceWords": 5.67,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.447
+      }
+    }
+  }
+}

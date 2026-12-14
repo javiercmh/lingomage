@@ -1,0 +1,99 @@
+{
+  "id": "ja-N1-letter",
+  "language": "ja",
+  "level": "N1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:32:43.593Z",
+  "seconds": 66,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "差出人",
+        "meaning": "sender of a letter",
+        "reading": "さしだしにん"
+      },
+      {
+        "word": "心当たりがある",
+        "meaning": "have an idea who it might be",
+        "reading": "こころあたりがある"
+      },
+      {
+        "word": "見覚えがある",
+        "meaning": "recognize from having seen before",
+        "reading": "みおぼえがある"
+      },
+      {
+        "word": "書き添える",
+        "meaning": "add a brief written note",
+        "reading": "かきそえる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜とばかり思っていた",
+        "explanation": "Use this to reveal an assumption the character had not thought to question."
+      }
+    ],
+    "guidance": "Let the familiar handwriting overturn an ordinary assumption before the signature confirms the sender. Make 差出人 clear through the blank back of the envelope and the signature inside. Leave the reason for the sisters’ silence unstated.",
+    "story": {
+      "names": [
+        "真紀",
+        "奈緒"
+      ],
+      "characters": [
+        "真紀: woman returning home after work",
+        "奈緒: her younger sister, out of contact for months; present only through the letter"
+      ],
+      "goal": "Find out who left the letter",
+      "problem": "A sealed envelope with no sender’s name on the outside",
+      "events": [
+        "真紀’s arrival at her apartment door after work",
+        "Corner of her envelope visible beneath the door",
+        "Envelope lifted from the threshold; first assumption of a building notice",
+        "Her own name in familiar handwriting; no sender on the back",
+        "Envelope opened at the doorway; 奈緒’s signature confirming the recognition",
+        "Brief invitation from 奈緒 to meet, with a place and time added below",
+        "Letter folded and kept in 真紀’s hand as she unlocks the door"
+      ],
+      "openThread": "Whether 真紀 will meet 奈緒, and why 奈緒 chose a letter"
+    }
+  },
+  "draft": {
+    "title": "扉の下の手紙",
+    "story": "仕事帰りの真紀が鍵を取り出すと、廊下の照明がふっと消えた。人感センサーに向かって鍵を持った手を振る。明かりが戻り、玄関の扉の下に白いものが見えた。封筒の角だった。\n\n　管理会社の知らせだとばかり思っていた。先週も、断水のお知らせが同じように差し込んであった。真紀は鞄を肩に掛け直し、つま先のそばに出ていた角をつまんだ。扉の下をくぐってきた封筒は、思いのほか厚手で、折れ目ひとつなかった。\n\n　表には部屋番号もなく、「真紀へ」とだけあった。\n\n　「紀」の最後のはねが、字全体に比べて妙に大きい。見覚えがあるどころではなかった。妹の奈緒は、借りたものを返すとき、よく紙切れにそう書いてよこした。返してもらった文庫本にその紙が挟まったままなのを、ついこの間も見つけたばかりだった。\n\n　封筒を裏返した。差出人の名はない。糊づけされたふたの縁を親指でなぞり、真紀は廊下の突き当たりに目をやった。エレベーターは一階に止まっていた。奈緒と最後に言葉を交わしてから、もう何か月も経つ。ここまで来たのなら、呼び鈴を押すこともできたはずだ。\n\n　真紀は鍵をコートのポケットに戻した。部屋に入ってから開ければいいと思いながら、封筒の端に爪を差し入れていた。紙の裂ける音が、静かな廊下ではひどく大きく聞こえた。\n\n　便箋には「少し会えないかな」と一行だけあって、その下に奈緒の署名があった。真紀は署名のところまで読むと、もう一度、最初の一行に目を戻した。「話がある」とは書いていない。何についてなら今さら話せるのかと、読みもしないうちから身構えていた自分の指が、便箋の端をきつくつまんでいた。\n\n　署名の下には、土曜の午後三時、駅前の喫茶店、と書き添えてあった。店の名前はなかった。駅前には喫茶店が何軒もあるのに、奈緒と待ち合わせるなら、窓際の席から改札が見えるあの店だった。先に着いたほうが、出てくる相手を見つけて手を振る。真紀は、窓際の椅子が片方だけぐらつくことまで思い出した。\n\n　携帯を出しかけて、やめた。便箋には返事をくれとも書いていない。行けなかったら、奈緒は何時まであの席にいるつもりなのだろう。\n\n　真紀は便箋をもとの折り目に沿って畳んだ。封筒へ戻そうとすると、裂けた口に紙の端が引っかかった。入れ直すのは諦め、封筒ごと左手に握って、右手で鍵を回した。扉が開いても、手紙だけは鞄にしまわなかった。"
+  },
+  "title": "扉の下の手紙",
+  "story": "　仕事から戻った真紀が鞄から鍵を探り出したところで、廊下の明かりがふっと落ちた。鍵を握った手を人感センサーにかざすと、明かりが戻り、玄関の扉の下からのぞく白い三角が目に入った。封筒の角だった。\n\n　管理会社の知らせだとばかり思っていた。先週も、断水の通知が同じように差し込まれていたのだ。真紀はずり落ちかけた鞄を肩に掛け直し、つま先のすぐそばにのぞいていた角をつまんで引き抜いた。封筒は思いのほか厚手で、扉の下をくぐったというのに折れ目ひとつなかった。\n\n　表には部屋番号もなく、「真紀へ」とだけ記されていた。\n\n　「紀」の最後のはねだけが、字の大きさに不釣り合いなほど勢いよく伸びている。見覚えがあるどころではなかった。妹の奈緒は借りたものを返すたび、よく紙切れにそう書いてよこした。返してもらった文庫本にその紙が挟まったままなのを、ついこの間も見つけたばかりだ。\n\n　裏返してみたが、差出人の名はどこにもなかった。心当たりがあるといっても、あのはねひとつだ。真紀は糊で閉じられたふたの縁を親指でなぞり、廊下の突き当たりに目をやった。エレベーターは一階に止まっていた。奈緒と最後に言葉を交わしてから、もう何か月も経つ。ここまで来たのなら、呼び鈴くらい押せたはずだ。\n\n　真紀は鍵をコートのポケットに滑り込ませた。部屋に入ってからでいい、と思うそばから、封筒の端に爪を差し入れていた。紙の裂ける音が、静まり返った廊下に思いのほか大きく響いた。\n\n　便箋には「少し会えないかな」と一行だけあり、そのすぐ下に奈緒の署名があった。真紀はその二文字を読んでから、また最初の一行に目を戻した。「話がある」とは書いていない。何についてなら今さら話せるのか。開ける前からそんなことを考えていたせいか、便箋の端をつまむ指に力が入り、紙がかすかに波打っていた。\n\n　署名の下には、土曜の午後三時、駅前の喫茶店、と書き添えてあった。店の名前はない。駅前には喫茶店が何軒もあるが、奈緒と待ち合わせるといえば、窓際の席から改札が見えるあの店だった。先に着いたほうが、改札を抜けてくる相手を見つけて手を振る。窓際の椅子は片方だけ、腰を下ろすとぐらつく。そのことまで真紀は思い出した。\n\n　携帯を取り出しかけて、手を止めた。返事がほしいとは、どこにも書いていない。もし行かなかったら、奈緒は何時まであの席にいるつもりなのだろう。\n\n　真紀はもとの折り目をたどって便箋を畳んだ。封筒に戻しかけると、紙の角が裂けた口に引っかかった。入れ直すのは諦め、便箋と封筒を重ねて左手に握り、右手でポケットから鍵を出して回した。扉が開いても、手紙だけは鞄にしまわなかった。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 592,
+        "above": 0.017,
+        "atLevel": 0.035,
+        "sentenceWords": 15.39,
+        "longSentence": 23,
+        "clauses": 0.636,
+        "variety": 0.771
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 666,
+        "above": 0.015,
+        "atLevel": 0.042,
+        "sentenceWords": 17.06,
+        "longSentence": 28,
+        "clauses": 0.758,
+        "variety": 0.768
+      }
+    }
+  }
+}

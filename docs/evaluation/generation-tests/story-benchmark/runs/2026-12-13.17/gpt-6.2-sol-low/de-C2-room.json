@@ -1,0 +1,96 @@
+{
+  "id": "de-C2-room",
+  "language": "de",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:50:36.617Z",
+  "seconds": 61,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "herzeigen",
+        "meaning": "show someone something with pride"
+      },
+      {
+        "word": "zweckmäßig",
+        "meaning": "practical; fit for its purpose"
+      },
+      {
+        "word": "bloß",
+        "meaning": "just; no more than that"
+      },
+      {
+        "word": "rücken",
+        "meaning": "shift a piece of furniture a little"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Modal particle „doch“ in invitations",
+        "explanation": "In an invitation, „doch“ can gently counter the other person’s hesitation."
+      },
+      {
+        "focus": "Konjunktiv II in tentative suggestions",
+        "explanation": "Forms like „könnte“ make a suggestion sound provisional rather than settled."
+      }
+    ],
+    "guidance": "Use an eager teenage first person: she notices every pause and takes her grandfather’s reserve for disapproval. She starts in chatty fragments while he answers in measured, practical terms; when he asks if he may sit, she drops her breezy patter and answers with deliberate courtesy. Leave unstated that he wants to know whether he’s still welcome to spend time with her: he studies the chair rather than the new desk, keeps his coat on while standing, then drapes it over the chair only once she makes room for him.",
+    "story": {
+      "names": [],
+      "characters": [
+        "Teenage girl, proud of her new room",
+        "Grandfather, careful not to presume"
+      ],
+      "goal": "Share her pride in the new room",
+      "problem": "His restraint mistaken for disapproval",
+      "events": [
+        "Grandfather’s first look around the room",
+        "Proud introduction to the new desk",
+        "Measured appraisal, attention on the chair",
+        "More features pointed out to fill the pause",
+        "Grandfather’s request to sit",
+        "Chair cleared and drawn closer",
+        "Coat over the chair back; grandfather seated"
+      ],
+      "openThread": "Finding a place for their old visits in her new room"
+    }
+  },
+  "draft": {
+    "title": "Ein Stuhl am Fenster",
+    "story": "„Na, komm doch rein. Von da aus siehst du ja bloß den Schrank.“\n\nOpa trat über die Schwelle und blieb gleich dahinter stehen. Ich hatte die Tür extra ganz aufgemacht, damit er das Zimmer auf einen Blick sehen konnte: das Bett in der Nische, die grüne Wand, den Schreibtisch am Fenster. Jetzt fiel mir auf, dass man von der Tür aus auch das Verlängerungskabel sah. Es hing in einer ziemlich schlappen Schlaufe unter der Platte.\n\n„Der Tisch. Das ist eigentlich das Beste. Fass mal an, richtiges Holz. Und die Platte haben wir selber geölt.“\n\nIch strich mit der flachen Hand darüber, obwohl ich wusste, dass sie glatt war. Seit drei Tagen stellte ich mein Wasserglas auf einen Untersetzer, was ich jedem anderen Menschen sofort als Marotte ausgelegt hätte.\n\n„Am Fenster ist er zweckmäßig untergebracht“, sagte Opa. Dann sah er den Stuhl an.\n\nZweckmäßig. So hatte er auch die neuen Mülltonnen im Hof gefunden, weil man bei denen den Deckel nicht mehr mit der Hand aufmachen musste. Ich hätte die Tischplatte gern noch ein zweites Mal hergezeigt, diesmal von der Seite, wo man die Maserung besser sah. Aber er hatte die Hände in den Manteltaschen und machte keine Anstalten, eine davon herauszunehmen.\n\n„Die Lampe könnte ich auch links festmachen. Die ist bloß angeklemmt. Und das Grün sieht abends ganz anders aus, das kippt dann eher ins Graue. Auf der Farbkarte hieß es Salbei, aber ich finde, Salbei sieht staubiger aus. Findest du nicht?“\n\nEr betrachtete die Wand so gewissenhaft, dass ich mir wünschte, ich hätte ihn nach etwas gefragt, das man schneller entscheiden konnte. Unten hörte man Mama eine Schublade zuschieben. Opa drehte den Kopf zur Tür. Gleich würde er sagen, er wolle uns nicht länger aufhalten. Das sagte er sogar, wenn er sonntags als Erster zum Essen kam.\n\n„Dürfte ich mich einen Augenblick setzen?“\n\nEr hatte die Frage so gestellt, wie er sie auch beim Zahnarzt gestellt hätte, wenn im Wartezimmer auf dem einzigen freien Stuhl eine Handtasche gelegen hätte. Auf meinem lagen zwei Pullover und die Jeans, die ich vor seinem Klingeln noch rasch vom Bett genommen hatte.\n\n„Ja, natürlich“, sagte ich. „Warte bitte, ich mache dir Platz.“\n\nIch legte die Sachen aufs Bett und rückte den Stuhl unter dem Tisch hervor. Erst stand er mit dem Rücken zu mir, also drehte ich ihn noch ein Stück. Vom Bett aus konnte ich jetzt mit den Füßen fast an seine Schuhe stoßen, wie früher unten auf dem Sofa, wenn er die Zeitung auf den Knien auseinanderfaltete.\n\nOpa zog den Mantel aus, legte ihn über die Lehne und setzte sich. Die Ärmel reichten beinahe bis auf den Teppich. Ich wollte sie schon hochnehmen, aber er hatte es selbst gesehen und schlug sie mit einer Hand nach hinten.\n\n„So“, sagte er und zog die gefaltete Zeitung aus der Innentasche. „Du, bei der Sieben senkrecht bin ich heute nicht weitergekommen.“\n\nIch nahm den Bleistift vom Schreibtisch und setzte mich aufs Bett. Er hielt mir die Zeitung hin, ließ seine Hälfte aber noch nicht los."
+  },
+  "title": "Ein Stuhl am Fenster",
+  "story": "„Na, komm doch rein. Von da aus siehst du ja bloß den Schrank.“\n\nOpa trat über die Schwelle und blieb gleich dahinter stehen. Ich hatte die Tür extra sperrangelweit aufgemacht, damit er alles auf einen Blick hatte: das Bett in der Nische, die grüne Wand, den Schreibtisch am Fenster. Leider hatte man von da auch das Verlängerungskabel bestens im Blick. Es hing in einer schlappen Schlaufe unter der Platte.\n\n„Der Tisch. Eigentlich das Beste hier. Fass mal an. Richtiges Holz. Die Platte haben wir selber geölt.“\n\nIch fuhr mit der flachen Hand über die Platte, bis zur Kante, an der der Lappen beim Ölen immer hängen geblieben war. Seit drei Tagen stellte ich mein Wasserglas auf einen Untersetzer. Bei jedem anderen hätte ich darüber die Augen verdreht.\n\n„Am Fenster steht er zweckmäßig“, sagte Opa. Dann fiel sein Blick auf den Stuhl und blieb dort.\n\nZweckmäßig. Das waren auch die neuen Mülltonnen im Hof gewesen, bei denen man bloß aufs Pedal treten musste. Ich hätte ihm die Platte gern noch mal von der Seite hergezeigt. Da trat die Maserung viel deutlicher hervor. Aber er ließ beide Hände in den Manteltaschen.\n\n„Die Lampe könnte ich auch links festmachen. Die ist bloß angeklemmt. Und das Grün, das kippt abends eher ins Graue. Auf der Farbkarte hieß es Salbei, aber Salbei sieht doch staubiger aus. Findest du nicht?“\n\nEr nahm die Wand so gewissenhaft in Augenschein, dass ich mir wünschte, ich hätte ihm eine leichtere Frage gestellt. Unten schob Mama eine Schublade zu. Opa drehte den Kopf zur Tür. Jetzt kam bestimmt gleich, er wolle uns nicht länger aufhalten. Das sagte er sogar, wenn er sonntags als Erster zum Essen kam.\n\n„Dürfte ich mich einen Augenblick setzen?“\n\nSo hätte er auch beim Zahnarzt gefragt, wenn auf dem einzigen freien Stuhl eine Handtasche gelegen hätte. Auf meinem lagen zwei Pullover und die Jeans, die ich vor seinem Klingeln noch schnell vom Bett geräumt hatte.\n\n„Ja, natürlich“, sagte ich. „Warte bitte, ich mache dir Platz.“\n\nIch legte die Sachen zurück aufs Bett und rückte den Stuhl unter dem Tisch hervor. Die Lehne zeigte noch zu mir, also drehte ich ihn ein Stück und zog ihn näher heran. Wenn ich mich aufs Bett setzte, konnte ich jetzt mit den Fußspitzen fast an seine Schuhe stoßen, wie früher unten auf dem Sofa, wenn er die Zeitung auf den Knien auseinanderfaltete.\n\nOpa zog den Mantel aus, hängte ihn über die Lehne und setzte sich. Die Ärmel reichten beinahe bis auf den Teppich. Ich wollte sie schon hochnehmen, da schlug er sie mit einer Hand nach hinten.\n\n„So“, sagte er und zog die gefaltete Zeitung aus der Innentasche. „Du, bei der Sieben senkrecht bin ich heute nicht weitergekommen.“\n\nIch nahm den Bleistift vom Schreibtisch und setzte mich aufs Bett. Er hielt mir die Zeitung hin, ließ seine Hälfte aber noch nicht los.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 505,
+        "above": 0.05,
+        "atLevel": 0.051,
+        "sentenceWords": 14.73,
+        "longSentence": 26,
+        "clauses": 0.5,
+        "variety": 0.835
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 476,
+        "above": 0.05,
+        "atLevel": 0.055,
+        "sentenceWords": 12.96,
+        "longSentence": 22,
+        "clauses": 0.357,
+        "variety": 0.841
+      }
+    }
+  }
+}

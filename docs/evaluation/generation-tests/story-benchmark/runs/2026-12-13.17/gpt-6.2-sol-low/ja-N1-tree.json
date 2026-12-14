@@ -1,0 +1,105 @@
+{
+  "id": "ja-N1-tree",
+  "language": "ja",
+  "level": "N1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:32:49.642Z",
+  "seconds": 55,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "苗木",
+        "meaning": "young tree for planting",
+        "reading": "なえぎ"
+      },
+      {
+        "word": "根鉢",
+        "meaning": "ball of soil held together by the roots",
+        "reading": "ねばち"
+      },
+      {
+        "word": "土を寄せる",
+        "meaning": "draw soil in around the tree",
+        "reading": "つちをよせる"
+      },
+      {
+        "word": "見当をつける",
+        "meaning": "make a rough estimate",
+        "reading": "けんとうをつける"
+      },
+      {
+        "word": "手を添える",
+        "meaning": "steady something gently by hand",
+        "reading": "てをそえる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～かと思いきや",
+        "explanation": "Use this when an action or outcome overturns what someone expected a moment earlier."
+      }
+    ],
+    "guidance": "Let the grandmother’s trust show through when she takes her hands away. Make 根鉢 clear as the pot slides off and the soil stays in one piece.",
+    "story": {
+      "names": [
+        "悠太",
+        "千代"
+      ],
+      "characters": [
+        "悠太: boy planting his first tree",
+        "千代: his grandmother, familiar with the garden"
+      ],
+      "goal": "悠太’s first tree standing straight in his grandmother’s garden",
+      "problem": "An uneven hole bottom that makes the sapling lean",
+      "events": [
+        "悠太’s rough estimate of the hole depth from the pot",
+        "Pot removal by 千代 beside the hole",
+        "Trial placement by 悠太 and a visible lean",
+        "千代 holding the lifted sapling while 悠太 levels the bottom",
+        "Second placement with 悠太 steadying the trunk",
+        "千代 drawing soil around the roots",
+        "Both hands withdrawn; tree still upright",
+        "First watering by 悠太"
+      ],
+      "openThread": "The sapling’s first new leaves"
+    }
+  },
+  "draft": {
+    "title": "手を離したあと",
+    "story": "鉢を穴の脇に置き、悠太はしゃがんで横から見比べた。鉢の縁より指一本ぶん低いところまで土が入っている。そのぶんを差し引けば、穴の深さはこれで足りるはずだった。\n「掘れたよ」\n　千代は膝に落ちた土を払って立ち上がった。穴をのぞき込むかと思いきや、そのまま脇に腰を下ろし、鉢を横に寝かせた。片手で苗木の根元を支え、もう片方の手で鉢の側面を軽く叩く。鉢がするりと抜けても、土は崩れなかった。鉢の形を残した根鉢の表面に、白い根が細い糸のように回っていた。\n「下から持ってごらん」\n　悠太は両手で根鉢を受け取った。見た目よりずっしりして、冷たかった。穴の縁を崩さないよう、そろそろと下ろす。収まりはよかったが、顔を上げると、苗木の先が塀のほうへ傾いていた。幹を起こしてみると、根鉢の片側が浮いた。\n「おばあちゃん、ちょっと持ってて」\n　千代が苗木を持ち上げると、穴の底の片側に、掘り残した土が張り出していた。深さの見当をつけるとき、悠太が見ていたのは底のいちばん低いところだった。張り出したところを移植ごての先で削る。土をひとすくい外へ出すたび、空いた手で底をなでた。最後に指の腹で端から端までたどってから、千代を見上げた。\n「今度はどうだろう」\n　二人で根鉢を戻した。悠太が幹に手を添えると、千代は根鉢から両手を離し、穴の縁に積んであった土を寄せ始めた。悠太の指は幹を一周して、親指が人差し指の爪に触れた。握るほどのことはないと気づいて、指を少し開いた。千代はその手を見たが、幹には触れず、反対側にも土を寄せた。\n　千代が手のひらで土を軽く押さえ、膝の上に両手を戻した。悠太も一本ずつ指をほどいた。立ち上がって少し離れてみると、細い幹は塀の縦板と同じ向きに立っていた。\n　足元のじょうろを取って、悠太は最初の水をやった。根元のくぼみにたまった水が、土の色を変えながら引いていく。水がなくなるまで見届けてから、枝先の小さな芽に目を移した。まだ固く閉じている。葉が出たら台所からも見えるだろうか。悠太はじょうろを置き、苗木の向こうにある窓を見上げた。"
+  },
+  "title": "手を離したあと",
+  "story": "鉢を穴の脇に据え、悠太はしゃがみ込んで横から見比べた。鉢の縁から土の表面までは指一本ぶん。そのぶんを差し引いて見当をつければ、深さはこれで足りるはずだ。\n「掘れたよ」\n　千代は膝に落ちた土を払って立ち上がった。穴をのぞき込むかと思いきや、その脇に腰を下ろして鉢を横たえた。片手で苗木の根元を支え、もう片方の手で鉢の側面をこつこつと叩く。鉢だけがするりと抜け、根に抱え込まれた土は、鉢の形をそっくり残したまま崩れなかった。その根鉢の表面を、白い根が糸のように這っていた。\n「下から受けてごらん」\n　両手で受け取ると、根鉢は見かけよりも重く、手のひらがひやりとした。穴の縁を崩さないよう、そろそろと下ろす。すんなり収まったのに、顔を上げてみれば、苗木の先は塀のほうへ傾いでいた。幹を起こすと、今度は根鉢の片側が浮いた。\n「おばあちゃん、ちょっと持っててくれる？」\n　千代が苗木を持ち上げると、穴の底の片側に、掘り残した土が張り出していた。深さの見当をつけたとき、悠太は底のいちばん低いところしか見ていなかった。張り出しを移植ごての先で削り、土をひとすくい外へ出すたびに、空いた手で底をなでて確かめた。しまいに指の腹で端から端までたどり、千代を見上げた。\n「これならどうかな」\n　二人で根鉢を穴に戻した。悠太が幹に手を添えると、千代は根鉢からすっと両手を離し、穴の縁に盛ってあった土を寄せ始めた。幹に回した親指が人差し指の爪に触れた。握りしめなくても支えられるとわかって、悠太は少し指を開いた。千代はその手にちらりと目をやっただけで、幹には触れず、反対側にも土を寄せた。\n　千代は手のひらで土を軽く押さえると、両手を膝に置いた。悠太が指を一本ずつほどくあいだも、千代の手は膝の上にあった。立ち上がって少し離れてみると、細い幹は塀の縦板と平行に立っていた。\n　足元のじょうろを取り、悠太は初めての水をやった。根元のくぼみにたまった水が、土を黒く染めながら引いていく。すっかり引くのを見届けてから、枝先の小さな芽に目を移した。まだ固く閉じている。葉が出たら、台所からでも見えるだろうか。悠太はじょうろを置き、苗木越しに窓を見上げた。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 541,
+        "above": 0.006,
+        "atLevel": 0.041,
+        "sentenceWords": 16.32,
+        "longSentence": 22,
+        "clauses": 0.548,
+        "variety": 0.733
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 567,
+        "above": 0.007,
+        "atLevel": 0.049,
+        "sentenceWords": 18.31,
+        "longSentence": 27,
+        "clauses": 0.759,
+        "variety": 0.746
+      }
+    }
+  }
+}

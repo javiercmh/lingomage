@@ -1,0 +1,75 @@
+{
+  "id": "de-A2-tree",
+  "language": "de",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:28:13.092Z",
+  "seconds": 16,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Baum",
+        "meaning": "tree"
+      },
+      {
+        "word": "das Loch",
+        "meaning": "hole in the ground"
+      },
+      {
+        "word": "die Erde",
+        "meaning": "soil"
+      },
+      {
+        "word": "festhalten",
+        "meaning": "to hold steady"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "zuerst … dann",
+        "explanation": "Use zuerst and dann to show which action happens first and which comes next."
+      }
+    ],
+    "guidance": "Show each planting step in order and reuse Baum, Loch and Erde as Emil and his grandmother work together.",
+    "story": {
+      "names": [
+        "Emil",
+        "Anna"
+      ],
+      "characters": [
+        "Emil: boy planting a young tree",
+        "Anna: Emil’s grandmother, helping him plant it"
+      ],
+      "goal": "Emil’s young tree planted in Anna’s garden",
+      "problem": "Tree leaning in the hole before the soil is back in",
+      "events": [
+        "Emil and Anna dig a hole together",
+        "Emil sets the tree in the hole and sees it lean",
+        "Emil holds the tree straight while Anna puts the soil back",
+        "Emil lets go, sees the tree stand straight, and waters it"
+      ],
+      "openThread": "The young tree’s growth"
+    }
+  },
+  "title": "Ein Baum für Omas Garten",
+  "story": "Emil wollte einen kleinen Baum in Omas Garten pflanzen. „Hier hat er genug Platz“, sagte Oma Anna und zeigte auf eine Stelle neben dem Zaun.\n\nZuerst gruben Emil und seine Oma zusammen ein Loch. Dann stellte Emil den Baum hinein. Als er die Hände wegnahm, stand der Baum schief.\n\n„Halt den Baum noch ein bisschen fest“, sagte Oma Anna. Emil hielt ihn gerade, und seine Oma füllte das Loch wieder mit Erde. Dann drückte sie die Erde mit beiden Händen fest.\n\n„Jetzt kannst du loslassen“, sagte sie. Emil nahm die Hände weg. Diesmal blieb der Baum gerade stehen. Emil lächelte und goss den Baum mit seiner kleinen grünen Gießkanne.\n\n„Wird er mal größer als der Zaun?“, fragte Emil.\n\n„Bestimmt“, sagte seine Oma. „Aber das dauert noch.“\n\nEmil schaute vom Baum zum Zaun. Er wollte im nächsten Frühling wieder nachsehen.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 144,
+        "above": 0.076,
+        "atLevel": 0.118,
+        "sentenceWords": 8.18,
+        "longSentence": 11,
+        "clauses": 0,
+        "variety": 0.759
+      }
+    }
+  }
+}

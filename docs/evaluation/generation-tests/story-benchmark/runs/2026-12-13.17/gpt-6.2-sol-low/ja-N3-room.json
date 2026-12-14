@@ -1,0 +1,85 @@
+{
+  "id": "ja-N3-room",
+  "language": "ja",
+  "level": "N3",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:51:24.885Z",
+  "seconds": 25,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "案内する",
+        "meaning": "show someone around",
+        "reading": "あんないする"
+      },
+      {
+        "word": "机",
+        "meaning": "desk",
+        "reading": "つくえ"
+      },
+      {
+        "word": "引き出し",
+        "meaning": "drawer",
+        "reading": "ひきだし"
+      },
+      {
+        "word": "写真立て",
+        "meaning": "photo frame",
+        "reading": "しゃしんたて"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "～ために for purpose",
+        "explanation": "Use a plain nonpast verb before ために to explain the purpose of an action."
+      },
+      {
+        "focus": "～ておく for preparation",
+        "explanation": "Use the て-form with おく for something done in advance."
+      }
+    ],
+    "guidance": "Keep the tour in the new room and show what makes each spot special to 美咲. Make 写真立て clear through the action of setting the framed photo upright on the desk.",
+    "story": {
+      "names": [
+        "美咲",
+        "正夫"
+      ],
+      "characters": [
+        "美咲: girl proud of her new room",
+        "正夫: her grandfather, curious about her choices"
+      ],
+      "goal": "To show her grandfather what she likes about her new room",
+      "problem": "An empty spot on her desk, with no good place yet for her framed photo",
+      "events": [
+        "美咲’s welcome at the bedroom door",
+        "A look inside her desk drawer at the drawing supplies she sorted",
+        "正夫’s question about the framed photo lying flat on the desk",
+        "美咲’s demonstration of the frame blocking her sketchbook when upright",
+        "正夫’s suggestion of the far corner and 美咲’s test with her sketchbook open",
+        "The photo upright in its new spot, with both recognizing their park outing"
+      ],
+      "openThread": "What 美咲 will draw first at her new desk"
+    }
+  },
+  "title": "机のすみの写真",
+  "story": "「おじいちゃん、入って。私の新しい部屋を案内するね」\n\n美咲はドアを開けて、祖父の正夫を部屋に入れた。いちばん見せたかったのは、窓の下にある白い机だ。\n\n「ここなら、電気をつけなくても手元がよく見えるの」\n\n美咲は机の引き出しを開けた。手前にはよく使う鉛筆と消しゴムがあり、奥には色鉛筆が色の順に並んでいた。\n\n「絵を描くときにすぐ使えるように、並べておいたんだ」\n「青だけ、ずいぶん短いな」\n「空を描くのが好きだからね」\n\n正夫はうなずいて、机の上に目を向けた。写真立てが一つ、写真を上に向けて置いてあった。\n\n「これは立てないのかい？」\n「立てたいんだけど、ほら」\n\n美咲は写真立てを起こして、その手前でスケッチブックを開いた。ページの角が写真立てに当たり、写真が後ろに倒れそうになった。美咲はあわてて手で支えた。\n\n「じゃあ、奥のすみはどうだい？　そこなら絵を描く場所も残るだろう」\n\n美咲は写真立てを机の奥のすみに移した。スケッチブックを開いたまま、ページを一枚めくってみた。今度はどこにも当たらない。いすに座ってみると、顔を少し上げるだけで写真も見えた。\n\n「ああ、公園でお弁当を食べた日だな」と正夫が言った。\n「そう。おじいちゃんのおにぎり、大きかったね」\n\n写真の中で、二人はおにぎりを手に笑っていた。美咲もつられて笑った。\n\n「さて、新しい机で最初に何を描くんだい？」\n\n美咲は引き出しから短い青の色鉛筆を取った。それから、白いページと写真を交互に見た。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 345,
+        "above": 0.046,
+        "atLevel": 0.113,
+        "sentenceWords": 13.12,
+        "longSentence": 17,
+        "clauses": 0.235,
+        "variety": 0.732
+      }
+    }
+  }
+}

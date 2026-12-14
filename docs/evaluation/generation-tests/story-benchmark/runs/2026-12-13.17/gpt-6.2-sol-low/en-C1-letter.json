@@ -1,0 +1,91 @@
+{
+  "id": "en-C1-letter",
+  "language": "en",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:30:53.971Z",
+  "seconds": 42,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "pry up",
+        "meaning": "lift something fixed in place by levering it"
+      },
+      {
+        "word": "give oneself away",
+        "meaning": "accidentally reveal one's identity or involvement"
+      },
+      {
+        "word": "think better of it",
+        "meaning": "decide not to do something after all"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past perfect for an earlier event",
+        "explanation": "Use the past perfect to mark what happened before the scene's main action."
+      }
+    ],
+    "guidance": "Keep the scene at the doorway and let the letter's precise request imply the sender's unease. If ‘pry up’ is used, make the action clear with a glimpse of a tool slipped under the board.",
+    "story": {
+      "names": [
+        "Mara",
+        "Ellen"
+      ],
+      "characters": [
+        "Mara — returning tenant, protective of her privacy",
+        "Ellen — former tenant, letter writer, absent"
+      ],
+      "goal": "Find out why someone left a letter at her door",
+      "problem": "A former tenant's request to lift a floorboard just inside Mara's flat, with no explanation of what's underneath",
+      "events": [
+        "Mara home; envelope just inside the door",
+        "Mara's name on the envelope; no stamp",
+        "Mara opening the letter; Ellen's signature",
+        "Ellen's request to retrieve a small tin from under the loose board by the door",
+        "Ellen's mention of a chipped corner; Mara checking the board",
+        "Board shifting under Mara's heel",
+        "Mara pocketing the letter and closing the door before lifting the board"
+      ],
+      "openThread": "The tin's contents and why Ellen left it behind"
+    }
+  },
+  "draft": {
+    "title": "The Loose Board",
+    "story": "Mara opened her front door as far as the shopping bag would let her and saw an envelope lying on the mat. The point of one corner was bent where the door had caught it. Whoever had pushed it through had got down low to do it; there was barely room for a supermarket leaflet under there.\n\nHer name was written across the front in blue ink. Not ‘the occupier’ or even ‘Mara Ellis’, the name she used on the tenancy agreement, but ‘Mara’, as though the sender might have knocked if they’d been sure she was in. There was no stamp. She glanced at the door opposite, where a strip of light showed beneath the sill, then set the shopping down inside her flat and stepped in after it.\n\nShe slid a thumb under the flap. The letter was a single sheet, folded twice. There was a name at the bottom she recognised: Ellen. For months after she’d moved in, Mara had kept a pile of Ellen’s post on the windowsill. Eventually she’d stopped setting it aside and started writing ‘no longer at this address’ across the envelopes.\n\n‘There’s a loose floorboard just inside the front door,’ Ellen had written. ‘It’s the one with the chipped corner, on the hinge side. Would you lift it and take out the small tin underneath? Please don’t open it. If you could leave it by your door at seven on Thursday evening, I’ll collect it. There’s no need to wait out on the landing.’\n\nMara read the last sentence again. She’d have put ‘Thank you’ there herself. She turned the page over, expecting a number to call or at least an apology for the trouble, but the back was blank.\n\nA corner of the doormat had curled up against the skirting board. Mara nudged it aside with her shoe. A shallow chip marked the end of the board nearest the hinge, pale against the varnish. She’d been meaning to replace the mat since she moved in. It caught the door on damp days and never seemed to lie flat. Now she wondered if Ellen had chosen it precisely because it was wider than it needed to be.\n\nShe put her heel on the end of the board. It dipped, and the chipped corner rose a fraction. The sound it made was one she knew: a dry click she’d always taken for the latch settling as she came home.\n\nMara took her keys out again and slipped the tip of the smallest one under the raised corner. Then she thought better of it. From where she stood, she could see the light beneath the opposite door; anyone coming out would have a clear view of her crouching over the floor. She withdrew the key and folded the letter along its original creases. Thursday was tomorrow. Ellen hadn’t said what she’d do if there was nothing on the landing at seven.\n\nMara put the letter in her coat pocket and closed the door. She kept her hand on the handle until the latch clicked, then pressed her heel down again."
+  },
+  "title": "The Loose Board",
+  "story": "Mara eased the front door open as far as she could without putting the shopping down. An envelope lay on the mat, one corner buckled where the door had caught it. Whoever had pushed it through must have got down on their knees; the gap barely took a supermarket leaflet.\n\nHer name was inked across the front in blue. Not ‘the occupier’, or even ‘Mara Ellis’, the name she’d put on the tenancy agreement. Just ‘Mara’, as though whoever had left it might have knocked if they’d known she was in. No stamp. A strip of light showed under the door opposite. She glanced at it, then set the shopping down inside the flat and stepped in after it.\n\nShe worked a thumb under the flap and drew out a single sheet, folded twice. She knew the name at the foot of the page: Ellen. For months after she’d moved in, Mara had let Ellen’s post pile up on the windowsill. Eventually she’d stopped saving it for her and taken to writing ‘no longer at this address’ across the envelopes.\n\n‘There’s a loose floorboard just inside the front door,’ Ellen had written. ‘It’s the one on the hinge side, with a chip out of the corner. Would you lift it and take out the small tin underneath? Please don’t open it. If you could leave it by your door at seven on Thursday evening, I’ll collect it. There’s no need to wait out on the landing.’\n\nMara read that last sentence twice. She’d have put ‘Thank you’ there herself. She turned the sheet over, half expecting a phone number or at least a ‘Sorry to be a nuisance’. Nothing.\n\nOne corner of the mat had curled up against the skirting board. Mara hooked it aside with the toe of her shoe. A shallow chip showed pale against the varnish at the end of the board nearest the hinge. She’d been meaning to replace that mat since she’d moved in: it fouled the door in damp weather and never lay flat. It was wider than it needed to be. For the first time she wondered if that was why Ellen had bought it.\n\nShe set her heel on the end of the board. It dipped under her weight, lifting the chipped corner a fraction. The board gave itself away with a dry click she’d heard often enough coming home and had always put down to the latch settling.\n\nMara took out her keys again and slipped the tip of the smallest one under the raised corner to pry up the board. Then she thought better of it. The strip of light beneath the opposite door was still there. If anyone came out now, they’d have a clear view of her crouched over the floor. She drew the key out and folded the letter along its creases. Thursday was tomorrow. Ellen hadn’t said what she’d do if there was nothing on the landing at seven.\n\nMara tucked the letter into her coat pocket and shut the door. She kept her hand on the handle until the latch clicked, then pressed down with her heel again.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 519,
+        "above": 0.021,
+        "atLevel": 0.039,
+        "sentenceWords": 13.58,
+        "longSentence": 23,
+        "clauses": 0.368,
+        "variety": 0.806
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 526,
+        "above": 0.019,
+        "atLevel": 0.04,
+        "sentenceWords": 12.76,
+        "longSentence": 19,
+        "clauses": 0.317,
+        "variety": 0.811
+      }
+    }
+  }
+}

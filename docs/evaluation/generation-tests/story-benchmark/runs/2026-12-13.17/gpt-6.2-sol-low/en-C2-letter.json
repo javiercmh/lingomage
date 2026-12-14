@@ -1,0 +1,96 @@
+{
+  "id": "en-C2-letter",
+  "language": "en",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:31:17.100Z",
+  "seconds": 51,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "for the record",
+        "meaning": "to make one's position unmistakable"
+      },
+      {
+        "word": "acknowledge",
+        "meaning": "confirm receipt without agreeing"
+      },
+      {
+        "word": "drop by",
+        "meaning": "visit briefly and informally"
+      },
+      {
+        "word": "if you wouldn’t mind",
+        "meaning": "a polite formula that can hold someone at a distance"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Conditional requests with ‘would’ and ‘if’",
+        "explanation": "A conditional request can sound considerate or quietly insistent, depending on what the speaker leaves negotiable."
+      }
+    ],
+    "guidance": "Stay close to Leah in third person, letting her hopeful attention to small things set the tone. Kit speaks in the easy shorthand of a brother dropping by; Leah starts there too, then switches to the letter’s formal register to refuse him the answer he expects. Leave unstated that Kit wants her to move back in with him: the old house key is tucked inside the letter, he has cleared her bedside drawer, and he asks whether she still works late on Thursdays.",
+    "story": {
+      "names": [
+        "Leah",
+        "Kit"
+      ],
+      "characters": [
+        "Leah — newly living on her own",
+        "Kit — her brother and former housemate"
+      ],
+      "goal": "Find out why Kit left her a formal letter",
+      "problem": "A routine request carrying a personal expectation",
+      "events": [
+        "Leah home to a letter under the door",
+        "Kit’s written request to acknowledge receipt of her belongings",
+        "Old house key inside the fold",
+        "Kit’s arrival at the still-open door",
+        "His mention of the cleared bedside drawer",
+        "His question about her Thursday hours",
+        "Leah’s formal acknowledgment of the belongings alone",
+        "Key back in the envelope; envelope returned"
+      ],
+      "openThread": "Whether Kit can ask directly"
+    }
+  },
+  "draft": {
+    "title": "Acknowledgment of Receipt",
+    "story": "Leah had meant to be home in time to see what the afternoon light did in the hall. It was the only part of the flat she’d painted a colour she actually liked, rather than one she could reasonably expect to cover with a single coat of white. By the time she got her key in the lock, there was just enough sun left to turn the skirting board pink. It would do for a start.\n\nThe door caught on an envelope. She gave it a nudge with her toe and recognised Kit’s handwriting, which was neat on envelopes and nowhere else.\n\n‘Dear Leah,’ he had written. ‘I would be grateful if you could acknowledge receipt of the belongings delivered on Sunday.’\n\nThe belongings were a colander, two jumpers and a lamp he’d insisted was hers until she found his name on the underside in their mother’s handwriting. She’d been using it anyway. There was another line about bringing any omissions to his attention, and then his full signature, the one that began with a K large enough to put a roof over the rest of his name.\n\nSomething slid out of the fold and struck the floor. She knew the key by the dab of nail varnish she’d put on it years ago, when her front door and the office stationery cupboard had turned out to take near-identical keys.\n\n‘That was quick,’ Kit said.\n\nHe was standing at the open door, one hand still on the frame, as if he’d caught it for her on the way in.\n\n‘Were you waiting on the stairs?’\n\n‘Went down for milk. Thought I’d drop by on the way back.’\n\nHe had no milk. She picked up the key and held it by its edges. ‘You could have texted about the lamp.’\n\n‘You never answer about the lamp.’ He glanced past her to where it stood on the hall table, its shade a little crooked. ‘Looks all right there, actually.’\n\nShe straightened the shade, which only made it lean the other way.\n\n‘I cleared your bedside drawer,’ he said. ‘All that stuff of mine that crept into it. The batteries and what have you.’\n\n‘Did you find my little scissors?’\n\n‘No. I left the drawer empty.’ He took his hand off the frame. ‘Do you still work late on Thursdays?’\n\nShe could have told him she’d swapped to Wednesdays, or that last Thursday she’d come home early and eaten toast over the sink because nobody was going to ask whether that was dinner. Instead she looked down at the letter and ran her thumb along the crease he’d made to hold the key.\n\n‘For the record,’ she said, ‘I acknowledge receipt of the colander, both jumpers and the lamp.’\n\nHe looked at her then. Until she’d said it like that, he’d been halfway to smiling.\n\nShe slipped the key back into the fold and put the letter in its envelope. ‘Would you take this, if you wouldn’t mind?’\n\nKit took it. A corner of the key pressed through the paper, and he shifted his grip so it wouldn’t tear.\n\n‘Leah,’ he said, in quite a different voice.\n\nShe waited with her hand off the door."
+  },
+  "title": "Acknowledgment of Receipt",
+  "story": "Leah had meant to get home in time to see what the afternoon light made of the hall. It was the only bit of the flat she’d painted a colour she actually liked, rather than one she stood a fair chance of covering with a single coat of white. By the time she got her key in the lock, the sun had got no further up the wall than the skirting board, but it had turned that a lovely pink. It would do for a start.\n\nThe door snagged on an envelope. She nudged it clear with her toe and recognised Kit’s handwriting, which was neat on envelopes and nowhere else.\n\n‘Dear Leah,’ he had written. ‘I would be grateful if you could acknowledge receipt of the belongings delivered on Sunday.’\n\nThe belongings came to a colander, two jumpers and a lamp he’d sworn was hers until she turned it over and found his name on the base in their mother’s handwriting. She’d been using it anyway. There was a line about bringing any omissions to his attention, followed by his full signature, the one that began with a K big enough to put a roof over the rest of his name.\n\nSomething slipped out of the fold and hit the floor with a flat little clack. She knew the key by the dab of nail varnish she’d put on it years ago, when it turned out that the key to her front door was a dead ringer for the one to the office stationery cupboard.\n\n‘That was quick,’ Kit said.\n\nHe had one hand on the frame of the open door, as though he’d been holding it for her all along.\n\n‘Were you waiting on the stairs?’\n\n‘Just went down for milk. Thought I’d drop by on my way back.’\n\nHe had no milk. She picked up the key by its edges. ‘You could’ve just texted me about the lamp.’\n\n‘You never text back about the lamp.’ He glanced past her to the hall table, where it stood with its shade on the slant. ‘Looks all right there, actually.’\n\nShe gave the shade a tweak and it tipped the other way.\n\n‘Cleared your bedside drawer,’ he said. ‘All my bits and pieces that ended up in there. Batteries and what have you.’\n\n‘Did you find my little scissors?’\n\n‘No. Left it empty, though.’ He took his hand off the frame. ‘Still work late on Thursdays?’\n\nShe could have told him she’d swapped to Wednesdays, or that last Thursday she’d come home early and eaten toast over the sink with nobody to ask if that was dinner. She ran her thumb along the crease he’d made to hold the key.\n\n‘For the record,’ she said, ‘I acknowledge receipt of the colander, both jumpers and the lamp.’\n\nHe looked up at her, the smile still only half there.\n\nShe tucked the key back into the fold and slid the letter into its envelope. ‘Would you take this, if you wouldn’t mind?’\n\nKit took it. A corner of the key stood out sharp against the paper, and he shifted his grip so it wouldn’t tear.\n\n‘Leah,’ he said.\n\nShe waited with her hand off the door.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 536,
+        "above": 0.017,
+        "atLevel": 0.017,
+        "sentenceWords": 12.11,
+        "longSentence": 26,
+        "clauses": 0.273,
+        "variety": 0.814
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 537,
+        "above": 0.02,
+        "atLevel": 0.02,
+        "sentenceWords": 12.42,
+        "longSentence": 31,
+        "clauses": 0.233,
+        "variety": 0.806
+      }
+    }
+  }
+}

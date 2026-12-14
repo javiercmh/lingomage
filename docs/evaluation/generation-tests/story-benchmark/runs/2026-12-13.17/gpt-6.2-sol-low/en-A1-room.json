@@ -1,0 +1,101 @@
+{
+  "id": "en-A1-room",
+  "language": "en",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:49:57.371Z",
+  "seconds": 18,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "room",
+        "meaning": "the space where Mia sleeps"
+      },
+      {
+        "word": "bed",
+        "meaning": "the place where Mia sleeps"
+      },
+      {
+        "word": "sit",
+        "meaning": "rest on a seat or a bed"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Do you like ...?",
+        "explanation": "Use “Do you like” to ask someone if they like a thing or place."
+      }
+    ],
+    "guidance": "Let Mia show her room from the door, then invite Ben to sit. Reuse room, bed, and sit as they talk.",
+    "story": {
+      "names": [
+        "Mia",
+        "Ben"
+      ],
+      "characters": [
+        "Mia: girl with a new room",
+        "Ben: Mia’s grandfather"
+      ],
+      "goal": "Mia’s chance to show Ben her new room",
+      "problem": "Ben’s uncertainty about where to sit",
+      "events": [
+        "Mia’s welcome at the room door",
+        "Mia on her bed; Ben still by the door; Mia’s invitation to sit beside her",
+        "Ben beside Mia on her bed; Mia’s question and Ben’s warm answer about the room"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "Mia’s New Room",
+    "story": "Mia opens the door. Her grandfather Ben is there.\n\n“Come in, Grandpa! This is my new room.”\n\nMia sits on her bed. Ben looks around the room, but he stays by the door.\n\n“Where can I sit?” he asks.\n\n“Here, next to me,” says Mia.\n\nBen sits next to Mia on the bed.\n\n“Do you like my room?” Mia asks.\n\n“Yes, I love it,” says Ben. “Can we sit here a little longer?”"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [],
+    "hardestSentences": [
+      {
+        "text": "Ben looks around the room, but he stays by the door.",
+        "words": 11
+      },
+      {
+        "text": "Ben sits next to Mia on the bed.",
+        "words": 8
+      }
+    ]
+  },
+  "title": "Mia’s New Room",
+  "story": "Mia opens the door. Her grandfather Ben is there.\n\n“Come in, Grandpa! This is my new room.”\n\nMia sits on her bed. Ben looks at the room. He is still by the door.\n\n“Where can I sit?” Ben asks.\n\n“Here, next to me,” says Mia.\n\nBen sits on the bed with Mia.\n\n“Do you like my room?” Mia asks.\n\n“Yes, I love it,” says Ben. “Can we sit here a little longer?”",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 76,
+        "above": 0,
+        "atLevel": 1,
+        "sentenceWords": 5.29,
+        "longSentence": 11,
+        "clauses": 0,
+        "variety": 0.664
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 75,
+        "above": 0,
+        "atLevel": 1,
+        "sentenceWords": 4.5,
+        "longSentence": 7,
+        "clauses": 0,
+        "variety": 0.675
+      }
+    }
+  }
+}

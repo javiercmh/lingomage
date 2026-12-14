@@ -1,0 +1,76 @@
+{
+  "id": "en-B1-letter",
+  "language": "en",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:30:11.752Z",
+  "seconds": 18,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "envelope",
+        "meaning": "paper cover for a letter"
+      },
+      {
+        "word": "slide under",
+        "meaning": "push through the space beneath"
+      },
+      {
+        "word": "recognize",
+        "meaning": "know who or what something is from a familiar detail"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Past simple for successive actions",
+        "explanation": "Use the past simple to show what happened one step at a time."
+      },
+      {
+        "focus": "Because clauses for reasons",
+        "explanation": "Use because to explain why someone acts or feels a certain way."
+      }
+    ],
+    "guidance": "Keep the action at the apartment door. If envelope is unfamiliar, show Nora opening it and taking out the letter. Make her change of feeling clear through what she reads.",
+    "story": {
+      "names": [
+        "Nora",
+        "Maya"
+      ],
+      "characters": [
+        "Nora: returning home",
+        "Maya: Nora’s neighbor and the letter’s sender"
+      ],
+      "goal": "Find out who left the letter and why",
+      "problem": "An unexpected envelope just inside the door, with no sender’s name on it",
+      "events": [
+        "Nora’s arrival home and discovery of the envelope just inside her door",
+        "Nora’s name on the front; no sender’s name",
+        "Nora opening the envelope and finding Maya’s signature",
+        "Maya’s thanks for Nora’s help carrying groceries and invitation to tea the next day",
+        "Nora’s relief and decision to accept"
+      ],
+      "openThread": "Nora’s reply and tea with Maya"
+    }
+  },
+  "title": "The Letter Under the Door",
+  "story": "Nora came home with a bag of apples. When she opened her apartment door, she saw a white envelope on the floor, just inside. Someone had slid it under the door.\n\nShe put down her bag and picked up the envelope. Her name was on the front in large blue letters, but there was no other name. She turned it over. The back was blank. Nora felt a little worried because she didn’t usually get letters like this. When a neighbor needed something, they usually knocked.\n\nShe opened the envelope and took out a sheet of paper. Before she read the first line, she looked at the bottom and recognized her neighbor Maya’s name.\n\n“Dear Nora,” the letter began. “Thank you for helping me carry my groceries upstairs on Saturday. I bought six oranges because they were cheap. Then I bought six more. That’s why the bag was so heavy! Would you like to come over for tea tomorrow at four?”\n\nNora read the part about the oranges again and laughed. She felt relieved because Maya didn’t need help with anything. She just wanted to spend some time together. Nora liked that idea. She and Maya often said hello on the stairs, but they had never sat down for a chat.\n\nNora picked up her bag and took out two apples. She decided to go over and say yes while she still had her coat on. Maybe Maya would like a couple of apples to go with all those oranges.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 255,
+        "above": 0.012,
+        "atLevel": 0.047,
+        "sentenceWords": 10.68,
+        "longSentence": 17,
+        "clauses": 0.316,
+        "variety": 0.83
+      }
+    }
+  }
+}

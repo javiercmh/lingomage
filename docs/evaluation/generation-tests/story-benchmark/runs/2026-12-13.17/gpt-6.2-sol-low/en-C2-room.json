@@ -1,0 +1,98 @@
+{
+  "id": "en-C2-room",
+  "language": "en",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:51:21.855Z",
+  "seconds": 45,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "make yourself at home",
+        "meaning": "settle in and feel welcome"
+      },
+      {
+        "word": "if you don't mind",
+        "meaning": "a polite way to ask permission"
+      },
+      {
+        "word": "proper",
+        "meaning": "real or complete, as it should be"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Would you mind + -ing",
+        "explanation": "This form makes a request without assuming the other person will agree."
+      },
+      {
+        "focus": "I could have sworn + clause",
+        "explanation": "This pattern conveys a vivid recollection the speaker no longer fully trusts."
+      }
+    ],
+    "guidance": "Use a tender first-person voice looking back decades later, certain of small gestures but less sure of the words. The girl starts in the brisk voice of a tour guide, while her grandfather asks permission like a visitor. Let her switch to the plain directness she used with him in her old room, turning his permission to sit into an expectation that he'll stay. Leave unstated her fear that their bedtime reading won't survive the move: she's brought their unfinished book over with its place marked, set his usual chair beside the bed, and kept the lamp on his side.",
+    "story": {
+      "names": [],
+      "characters": [
+        "Girl — proud owner of the new room; older self narrating",
+        "Grandfather — first visitor; usual bedtime reader"
+      ],
+      "goal": "Show Grandfather the new room",
+      "problem": "Grandfather's guest-like reserve in the new space",
+      "events": [
+        "Girl's doorway welcome",
+        "Brisk tour of desk and window",
+        "Grandfather's permission request at his usual chair",
+        "Girl's direct invitation to sit beside the bed",
+        "Book from the old room, bookmark still in place",
+        "Grandfather's reach for the lamp on his side",
+        "Book opened at the marked page"
+      ],
+      "openThread": "Whether bedtime reading becomes a routine here"
+    }
+  },
+  "draft": {
+    "title": "On His Side",
+    "story": "I could have sworn I said, ‘Make yourself at home,’ though it’s equally possible I said, ‘You can come in now.’ What I remember exactly is that my grandfather wiped his feet at the threshold. There was no mat. He did it on a bare board, one foot and then the other, while I stood holding the door as wide as it would go.\n\n‘This is the desk,’ I said. ‘It’s a proper desk, not a dressing table. Look, you can get both knees under it.’\n\nHe bent a little to verify this. In the old room he would have wanted to know where I proposed to keep my third knee, but here he said, ‘So you can,’ and waited for me to show him the next thing.\n\nThe window was the principal attraction. You could see into the fork of the pear tree, where two branches made a level place that ought to have been of some interest to birds. None had taken it up so far. I showed him how the catch worked, then shut the window again because the curtain had begun to brush his sleeve. He’d have caught it and wrapped it round his wrist to make me laugh, ordinarily. He just moved his elbow.\n\nIt wasn’t a large room. By then we’d gone all the way round it except for the bed and the chair beside it. The chair had come from the old room, and I’d put it close enough to the bed that my grandfather could rest his feet on the bottom rail. One of its arms was worn quite smooth where his thumb went.\n\n‘Would you mind my sitting down?’ he asked. He had his hand on the back of the chair, not on the arm.\n\n‘Sit down, Grandad. You don’t have to get up again.’\n\nHe looked at me, then took hold of both arms and lowered himself into the seat. The small grunt he made was the first sound in the room that I hadn’t had to make allowances for.\n\nI pulled the book out from under my pillow. The corner of the cover had curled up a little, but the strip of blue ribbon still hung out exactly as far as it had when he’d closed the book the night before. I gave it to him flat on both palms.\n\n‘Oh,’ he said. ‘We didn’t get them across the river, did we?’\n\n‘They haven’t even untied the boat.’\n\nHe put his feet up on the rail and reached to his left without looking. The lamp was there. I’d pushed the table back and forth that afternoon until the switch was where his hand came down. He clicked it on, although there was still light enough from the window, and opened the book at the ribbon.\n\n‘How far are we going tonight?’ he asked.\n\nI tucked my feet under the blanket. ‘Let’s see what’s on the other side first.’"
+  },
+  "title": "On His Side",
+  "story": "I could have sworn I said, ‘Make yourself at home,’ though I might only have said, ‘You can come in now.’ I’m sure about his feet. My grandfather wiped them at the threshold, one and then the other, on a bare board, while I held the door as wide as it would go. There wasn’t a mat.\n\n‘This is the desk,’ I said. ‘It’s a proper desk, not a dressing table. Look, you can get both knees under it.’\n\nHe stooped to see. In the old room he’d have asked where I proposed to keep my third knee. Here he said, ‘So you can,’ and straightened up to see what came next.\n\nThe window was the principal attraction. It looked straight into the fork of the pear tree, where two branches made a shelf broad enough for a nest. So far there hadn’t been any takers. I showed him how the catch worked, then shut the window again because the curtain had begun to brush his sleeve. Ordinarily he’d have let it wind round his wrist and pretended it had got him. He just moved his elbow.\n\nIt didn’t take long to make the circuit. That left the bed and the chair beside it. The chair had come from the old room; I’d drawn it up close enough for him to put his feet on the bottom rail. His thumb had worn a shiny patch on one arm.\n\n‘Would you mind my sitting down?’ he asked. He had his hand on the back of the chair, not on the arm.\n\n‘Sit down, Grandad. You don’t have to get up again.’\n\nHe looked at me, then took hold of both arms and let himself down with the little grunt he always gave just before he was all the way in.\n\nI slid the book out from under my pillow. One corner of the cover had curled, but the blue ribbon still hung out just as far as it had when he’d closed the book the night before. I gave it to him flat on both palms.\n\n‘Oh,’ he said. ‘We didn’t get them across the river, did we?’\n\n‘They haven’t even untied the boat.’\n\nHe put his feet up on the rail and reached to his left without looking. The lamp was there. That afternoon I’d nudged the table this way and that until the switch was where his hand came down. He clicked it on, though there was still light enough from the window, and opened the book at the ribbon.\n\n‘How far are we going tonight?’ he asked.\n\nI tucked my feet under the blanket. ‘Let’s see what’s on the other side first.’",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 492,
+        "above": 0.006,
+        "atLevel": 0.006,
+        "sentenceWords": 12.23,
+        "longSentence": 27,
+        "clauses": 0.275,
+        "variety": 0.794
+      }
+    },
+    "final": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 447,
+        "above": 0.016,
+        "atLevel": 0.016,
+        "sentenceWords": 11.1,
+        "longSentence": 24,
+        "clauses": 0.275,
+        "variety": 0.803
+      }
+    }
+  }
+}

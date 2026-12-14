@@ -1,0 +1,126 @@
+{
+  "id": "en-A1-letter",
+  "language": "en",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:29:54.661Z",
+  "seconds": 18,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "door",
+        "meaning": "the part of the entrance you open"
+      },
+      {
+        "word": "letter",
+        "meaning": "a message on paper"
+      },
+      {
+        "word": "name",
+        "meaning": "what someone is called"
+      },
+      {
+        "word": "open",
+        "meaning": "move something so you can go in or see inside"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "a letter → the letter",
+        "explanation": "Use “a” when you first mention the letter and “the” when you talk about it again."
+      }
+    ],
+    "guidance": "Keep the action at the door. Reuse door, letter, name, and open as Mia finds the letter and sees her name on it.",
+    "story": {
+      "names": [
+        "Mia"
+      ],
+      "characters": [
+        "Mia, the woman who lives there"
+      ],
+      "goal": "Get inside her home",
+      "problem": "A letter under her door",
+      "events": [
+        "Mia’s arrival home and sight of the letter under her door",
+        "Mia taking the letter and seeing her own name on it",
+        "Mia opening her door with the letter in her hand"
+      ],
+      "openThread": "The message inside the unopened letter"
+    }
+  },
+  "draft": {
+    "title": "The Letter Under the Door",
+    "story": "Mia comes home. She takes her key out of her bag. Then she sees a letter under her door. She can see one corner of the letter.\n\nMia pulls the letter out. Her name is on it. She turns the letter over. There is no other name.\n\nMia opens the door with the letter in her hand. She looks at her name again. Does she want to open the letter now?"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "pulls",
+        "times": 1
+      },
+      {
+        "word": "key",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "She takes her key out of her bag.",
+        "words": 8,
+        "wordsAboveLevel": [
+          "key"
+        ]
+      },
+      {
+        "text": "Mia pulls the letter out.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "pulls"
+        ]
+      },
+      {
+        "text": "Mia opens the door with the letter in her hand.",
+        "words": 10
+      },
+      {
+        "text": "Then she sees a letter under her door.",
+        "words": 8
+      }
+    ]
+  },
+  "title": "The Letter Under the Door",
+  "story": "Mia comes home. She sees a letter under her door. Mia takes the letter from under the door.\n\nMia sees her name on the letter. She turns the letter over. There is no other name.\n\nMia has the letter in her hand. She opens the door. She looks at her name again. Does she want to open the letter now?",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 76,
+        "above": 0.026,
+        "atLevel": 1,
+        "sentenceWords": 6.45,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.617
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 65,
+        "above": 0,
+        "atLevel": 1,
+        "sentenceWords": 6,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.54
+      }
+    }
+  }
+}

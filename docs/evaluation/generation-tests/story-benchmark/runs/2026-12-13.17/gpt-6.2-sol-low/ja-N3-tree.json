@@ -1,0 +1,214 @@
+{
+  "id": "ja-N3-tree",
+  "language": "ja",
+  "level": "N3",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:31:57.317Z",
+  "seconds": 40,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "苗木",
+        "meaning": "young tree for planting",
+        "reading": "なえぎ"
+      },
+      {
+        "word": "根",
+        "meaning": "tree roots",
+        "reading": "ね"
+      },
+      {
+        "word": "土をかぶせる",
+        "meaning": "cover with soil",
+        "reading": "つちをかぶせる"
+      },
+      {
+        "word": "まっすぐ",
+        "meaning": "upright"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜ながら",
+        "explanation": "Use this to show two actions done at the same time by the same person."
+      },
+      {
+        "focus": "〜ように",
+        "explanation": "Use this to show what an action is meant to make happen or prevent."
+      }
+    ],
+    "guidance": "Introduce 苗木 as a small tree in a pot, and make 根 clear by showing the roots when the tree comes out. Use 〜ながら only where one person does both actions.",
+    "story": {
+      "names": [
+        "悠太",
+        "春子"
+      ],
+      "characters": [
+        "悠太: boy planting his first tree",
+        "春子: his grandmother"
+      ],
+      "goal": "Plant the young tree with his grandmother in her garden",
+      "problem": "Tree leaning when set in the hole",
+      "events": [
+        "春子 digging a hole beside the potted tree",
+        "春子 lifting the tree out of its pot into the hole",
+        "悠太 noticing the trunk leaning as 春子 reaches for soil",
+        "悠太 holding the trunk upright while 春子 covers the roots",
+        "悠太 letting go and seeing the tree stand straight",
+        "悠太 watering the tree and admiring it with 春子"
+      ],
+      "openThread": "How tall the tree will grow"
+    }
+  },
+  "draft": {
+    "title": "悠太の初めての木",
+    "story": "春子おばあちゃんの庭で、悠太は植木鉢に入った小さな木を見ていた。枝には、明るい緑の葉が何枚かついていた。\n\n「この苗木は、鉢から出して庭に植えるんだよ」\n\n春子は鉢のそばに穴を掘り始めた。悠太はしゃがんで、その手を見つめた。花なら植えたことがあるけれど、木を植えるのは初めてだった。\n\n穴が掘れると、春子は鉢を横にして、そっと苗木を抜いた。土のかたまりの外に、細い根が何本も見えた。春子は根のまわりの土が落ちないように、下から手で支えながら苗木を穴に入れた。\n\n春子が横に積んだ土に手を伸ばしたとき、悠太は木が傾いていることに気づいた。\n\n「おばあちゃん、ちょっとこっちに傾いてるよ」\n「ほんとだ。悠太、幹をまっすぐにして持っててくれる？」\n\n悠太は両手で細い幹を持った。少し向こうに押すと、木がまっすぐになった。春子は根が見えなくなるまで土をかぶせ、手のひらでその土を軽く押した。\n\n「もう手を離していいよ」\n\n悠太はゆっくり手を離した。風で葉が少し揺れたけれど、幹はまっすぐ立っていた。悠太はうれしくなって、春子の顔を見た。春子もにっこり笑っていた。\n\n悠太はじょうろで木のまわりに水をやった。水がしみこんだところから、土の色が濃くなった。じょうろを置くと、悠太は春子の隣に立って、もう一度木を眺めた。いちばん上の葉は、まだ悠太の肩より低かった。\n\n「来年の今ごろは、ぼくとどっちが高いかな」\n「さあ、どっちかな。今の高さ、覚えておこうね」"
+  },
+  "findings": {
+    "reads": "harder",
+    "sentenceLength": {
+      "average": 15,
+      "atMost": 13
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "苗木",
+        "times": 3,
+        "rare": true,
+        "planned": true
+      },
+      {
+        "word": "ょう",
+        "times": 2
+      },
+      {
+        "word": "みこ",
+        "times": 1
+      },
+      {
+        "word": "手のひら",
+        "times": 1
+      },
+      {
+        "word": "しゃがん",
+        "times": 1
+      },
+      {
+        "word": "かぶせ",
+        "times": 1
+      },
+      {
+        "word": "植木",
+        "times": 1
+      },
+      {
+        "word": "鉢",
+        "times": 4
+      },
+      {
+        "word": "傾い",
+        "times": 2
+      },
+      {
+        "word": "幹",
+        "times": 3
+      },
+      {
+        "word": "両手",
+        "times": 1
+      },
+      {
+        "word": "見つめ",
+        "times": 1
+      },
+      {
+        "word": "揺れ",
+        "times": 1
+      },
+      {
+        "word": "ばあちゃん",
+        "times": 2
+      },
+      {
+        "word": "たまり",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "春子おばあちゃんの庭で、悠太は植木鉢に入った小さな木を見ていた。",
+        "words": 22,
+        "wordsAboveLevel": [
+          "ばあちゃん",
+          "悠",
+          "植木",
+          "鉢"
+        ]
+      },
+      {
+        "text": "春子が横に積んだ土に手を伸ばしたとき、悠太は木が傾いていることに気づいた。",
+        "words": 26,
+        "wordsAboveLevel": [
+          "積ん",
+          "悠",
+          "傾い"
+        ]
+      },
+      {
+        "text": "穴が掘れると、春子は鉢を横にして、そっと苗木を抜いた。",
+        "words": 19,
+        "wordsAboveLevel": [
+          "掘れ",
+          "鉢",
+          "苗木"
+        ]
+      },
+      {
+        "text": "悠太はしゃがんで、その手を見つめた。",
+        "words": 10,
+        "wordsAboveLevel": [
+          "悠",
+          "しゃがん",
+          "見つめ"
+        ]
+      }
+    ]
+  },
+  "title": "悠太の初めての木",
+  "story": "春子おばあちゃんの庭で、悠太は小さな木を見ていた。木は土の入った鉢に植えてあった。枝には、明るい緑の葉が何枚かついていた。\n\n「この苗木は、鉢から出して庭に植えるんだよ」\n\n春子は鉢のそばに穴を掘り始めた。悠太はひざを曲げて体を低くし、春子の手をじっと見た。花なら植えたことがあるけれど、木を植えるのは初めてだった。\n\n穴ができると、春子は鉢を横にした。それから、苗木をそっと抜いた。土の外に細い根が何本も出ていた。春子は根のまわりの土が落ちないように、下から手で支えながら苗木を穴に入れた。\n\n春子は横に置いた土に手を伸ばした。そのとき、悠太は木がまっすぐ立っていないことに気づいた。\n\n「おばあちゃん、木がちょっとこっちに傾いてるよ」\n「ほんとだ。悠太、木の幹をまっすぐにして持っててくれる？」\n\n悠太は細い幹を左右の手で持った。少し向こうに押すと、木がまっすぐになった。春子は根が見えなくなるまで土をかぶせた。それから、かぶせた土を手で軽く押した。\n\n「もう手を離していいよ」\n\n悠太はゆっくり手を離した。風で葉が少し動いたけれど、幹はまっすぐ立っていた。悠太はうれしくなって、春子の顔を見た。春子も笑っていた。\n\n悠太はじょうろで木のまわりに水をやった。土は水を吸ったところから色が濃くなった。悠太はじょうろを置いて、春子の隣に立った。もう一度木を見ると、いちばん上の葉はまだ悠太の肩より低かった。\n\n「来年の今ごろは、ぼくとどっちが高いかな」\n「さあ、どっちかな。今の高さ、覚えておこうね」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 381,
+        "above": 0.097,
+        "atLevel": 0.199,
+        "sentenceWords": 15.4,
+        "longSentence": 25,
+        "clauses": 0.45,
+        "variety": 0.715
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 405,
+        "above": 0.072,
+        "atLevel": 0.17,
+        "sentenceWords": 13.67,
+        "longSentence": 18,
+        "clauses": 0.375,
+        "variety": 0.691
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "de-B1-letter",
+  "language": "de",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:28:29.181Z",
+  "seconds": 18,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Umschlag",
+        "meaning": "the envelope"
+      },
+      {
+        "word": "die Handschrift",
+        "meaning": "the handwriting"
+      },
+      {
+        "word": "jemandem Bescheid geben",
+        "meaning": "to let someone know"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Verb-final order in weil clauses",
+        "explanation": "Put the finite verb at the end of a clause introduced by weil."
+      },
+      {
+        "focus": "Indirect questions with ob",
+        "explanation": "Use ob to introduce an indirect yes-or-no question, with the finite verb at the end."
+      }
+    ],
+    "guidance": "Keep the action at the apartment door. Make Umschlag clear by having Nora open it and pull out the letter, and make Handschrift clear through the familiar way her neighbor writes Nora’s name.",
+    "story": {
+      "names": [
+        "Nora",
+        "Mila"
+      ],
+      "characters": [
+        "Nora: returning home from work",
+        "Mila: Nora’s neighbor and regular walking companion"
+      ],
+      "goal": "Find out why Mila left a letter",
+      "problem": "An unexpected note about their usual evening walk",
+      "events": [
+        "Nora unlocks her apartment and spots an envelope just inside the door",
+        "Nora picks it up and recognizes Mila’s handwriting on her own name",
+        "Letter from Mila: dead phone battery, evening walk still on, earlier meeting time to get home before dark",
+        "Nora checks her watch and sees she has just enough time",
+        "Nora pockets the letter and takes her walking shoes from beside the door"
+      ],
+      "openThread": "The walk itself"
+    }
+  },
+  "title": "Ein Brief unter der Tür",
+  "story": "Als Nora von der Arbeit nach Hause kam, war es im Treppenhaus schon still. Sie schloss ihre Wohnungstür auf und öffnete sie ein Stück. Gleich dahinter lag ein weißer Umschlag auf dem Boden. Jemand hatte ihn unter der Tür durchgeschoben.\n\nNora stellte ihre Tasche ab und hob den Umschlag auf. Darauf stand nur ihr Name. Das N war groß und ein bisschen schief. So schrieb ihre Nachbarin Mila das N immer. Nora erkannte ihre Handschrift sofort.\n\nNormalerweise schickte Mila ihr eine Nachricht, wenn sich etwas an ihrem Spaziergang änderte. Nora fragte sich, ob Mila heute vielleicht keine Zeit hatte. Das wäre schade gewesen, weil Nora nach dem langen Tag gern noch ein bisschen draußen sein wollte.\n\nSie öffnete den Umschlag und zog einen kleinen Zettel heraus.\n\n„Liebe Nora, mein Handy ist aus, weil der Akku leer ist. Deshalb gebe ich dir so Bescheid: Ich möchte heute trotzdem spazieren gehen. Treffen wir uns schon um halb sechs unten vor der Haustür? Dann sind wir wieder zu Hause, bevor es dunkel wird. Bis gleich, Mila“\n\nNora sah auf ihre Uhr. Es war schon fünf vor halb sechs. Fünf Minuten reichten gerade noch. Sie freute sich, dass Mila den Spaziergang nicht abgesagt hatte. Nora steckte den Zettel in ihre Jackentasche und nahm die Schuhe, die neben der Tür standen. Während sie die Schuhe anzog, überlegte sie, ob sie Mila heute den kleinen Weg am Bach zeigen sollte. Zusammen waren sie dort noch nie langgegangen.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 246,
+        "above": 0.024,
+        "atLevel": 0.045,
+        "sentenceWords": 9.7,
+        "longSentence": 17,
+        "clauses": 0.3,
+        "variety": 0.82
+      }
+    }
+  }
+}

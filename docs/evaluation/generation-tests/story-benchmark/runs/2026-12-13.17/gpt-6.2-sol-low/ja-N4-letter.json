@@ -1,0 +1,139 @@
+{
+  "id": "ja-N4-letter",
+  "language": "ja",
+  "level": "N4",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:31:37.232Z",
+  "seconds": 24,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "手紙",
+        "meaning": "letter",
+        "reading": "てがみ"
+      },
+      {
+        "word": "拾う",
+        "meaning": "pick up",
+        "reading": "ひろう"
+      },
+      {
+        "word": "開ける",
+        "meaning": "open",
+        "reading": "あける"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Verb て-form for sequence",
+        "explanation": "Use the て-form to link a first action to the one that follows."
+      }
+    ],
+    "guidance": "Retell how she picks up and opens the letter, using 手紙, 拾う, and 開ける.",
+    "story": {
+      "names": [
+        "ゆき"
+      ],
+      "characters": [
+        "Yuki, a woman arriving home"
+      ],
+      "goal": "Find out who sent the letter",
+      "problem": "Her name on the envelope, but no sender’s name",
+      "events": [
+        "Arrival at her door; envelope sticking out from underneath",
+        "Envelope picked up; her own name on the front",
+        "Envelope turned over; no sender’s name",
+        "Envelope opened; dinner invitation signed by her mother"
+      ],
+      "openThread": "Whether Yuki will go to dinner"
+    }
+  },
+  "draft": {
+    "title": "ドアの下の手紙",
+    "story": "ゆきが家に帰ると、ドアの下から白い封筒が少し出ていた。ゆきは封筒を拾って、表を見た。そこには「ゆきへ」と書いてあった。裏も見たが、だれからの手紙か分からなかった。\n\nゆきはその場で封筒を開けて、中の手紙を出した。\n\n「今夜、うちで一緒にご飯を食べない？」\n\n手紙の最後には「お母さんより」と書いてあった。母の家は近いが、このごろは電話で話すだけだった。ゆきは手紙をもう一度読んで、かばんから携帯を出した。今夜は家でゆっくりするつもりだった。ゆきは母の名前を画面に出したまま、少し考えた。"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 13,
+      "atMost": 10
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "ご飯",
+        "times": 1
+      },
+      {
+        "word": "ゆっくり",
+        "times": 1
+      },
+      {
+        "word": "画面",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "ゆきは母の名前を画面に出したまま、少し考えた。",
+        "words": 14,
+        "wordsAboveLevel": [
+          "画面"
+        ]
+      },
+      {
+        "text": "「今夜、うちで一緒にご飯を食べない？」",
+        "words": 9,
+        "wordsAboveLevel": [
+          "ご飯"
+        ]
+      },
+      {
+        "text": "今夜は家でゆっくりするつもりだった。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "ゆっくり"
+        ]
+      },
+      {
+        "text": "ゆきが家に帰ると、ドアの下から白い封筒が少し出ていた。",
+        "words": 18
+      }
+    ]
+  },
+  "title": "ドアの下の手紙",
+  "story": "ゆきは家に帰った。ドアの下から白い封筒が少し出ていた。ゆきは封筒を拾って、表を見た。「ゆきへ」と書いてあった。裏も見たが、名前はなかった。だれからの手紙か分からなかった。\n\nゆきはドアの前で封筒を開けて、中の手紙を出した。\n\n「今夜、うちで一緒にご飯を食べない？」\n\n手紙の最後には「お母さんより」と書いてあった。母の家は近いが、最近は電話で話すだけだった。\n\nゆきは手紙をもう一度読んで、かばんから携帯を出した。今日は家でゆっくりするつもりだった。ゆきは携帯に母の名前を出して、少し考えた。",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 143,
+        "above": 0.021,
+        "atLevel": 0.105,
+        "sentenceWords": 13.38,
+        "longSentence": 18,
+        "clauses": 0.5,
+        "variety": 0.694
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 144,
+        "above": 0.014,
+        "atLevel": 0.076,
+        "sentenceWords": 11.22,
+        "longSentence": 16,
+        "clauses": 0.333,
+        "variety": 0.677
+      }
+    }
+  }
+}

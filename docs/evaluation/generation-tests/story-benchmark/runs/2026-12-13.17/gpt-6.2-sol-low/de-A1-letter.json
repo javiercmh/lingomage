@@ -1,0 +1,124 @@
+{
+  "id": "de-A1-letter",
+  "language": "de",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:28:12.117Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "die Tür",
+        "meaning": "door"
+      },
+      {
+        "word": "der Brief",
+        "meaning": "letter"
+      },
+      {
+        "word": "sehen",
+        "meaning": "to see"
+      }
+    ],
+    "grammar": [],
+    "guidance": "Show Anna opening the door and picking up the letter. Reuse Tür, Brief, and forms of sehen as she looks down and then sees her name.",
+    "story": {
+      "names": [
+        "Anna"
+      ],
+      "characters": [
+        "Anna, a woman arriving home"
+      ],
+      "goal": "Get inside her home",
+      "problem": "An unexpected letter under her door",
+      "events": [
+        "Anna at her door, spotting the edge of a letter underneath",
+        "Door open; Anna picking up the letter",
+        "Her own name on the envelope"
+      ],
+      "openThread": "Who sends Anna the letter and why"
+    }
+  },
+  "draft": {
+    "title": "Ein Brief unter der Tür",
+    "story": "Anna kommt nach Hause. Vor ihrer Tür bleibt sie stehen. Sie schaut nach unten. Unter der Tür sieht sie ein Stück Papier.\n\nAnna öffnet die Tür. Jetzt sieht sie den ganzen Brief. Er liegt auf dem Boden. Anna hebt den Brief auf. Vorn auf dem Brief sieht sie ihren Namen: Anna.\n\n„Ein Brief für mich“, sagt sie leise. Sie dreht den Brief um. Hinten steht kein Name. „Von wem ist der Brief?“"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "Vorn",
+        "times": 1
+      },
+      {
+        "word": "dreht",
+        "times": 1
+      },
+      {
+        "word": "Boden",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "Vorn auf dem Brief sieht sie ihren Namen: Anna.",
+        "words": 9,
+        "wordsAboveLevel": [
+          "Vorn"
+        ]
+      },
+      {
+        "text": "Er liegt auf dem Boden.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "Boden"
+        ]
+      },
+      {
+        "text": "Sie dreht den Brief um.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "dreht"
+        ]
+      },
+      {
+        "text": "Unter der Tür sieht sie ein Stück Papier.",
+        "words": 8
+      }
+    ]
+  },
+  "title": "Ein Brief unter der Tür",
+  "story": "Anna kommt nach Hause. Vor ihrer Tür bleibt sie stehen. Sie schaut nach unten. Unter der Tür sieht Anna ein Stück Papier.\n\nAnna öffnet die Tür. Jetzt sieht sie den ganzen Brief. Anna hebt den Brief auf. Auf dem Brief sieht sie ihren Namen: Anna.\n\n„Ein Brief für mich“, sagt Anna leise. Sie dreht den Brief um. Auf der anderen Seite steht kein Name. „Von wem ist der Brief?“",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 77,
+        "above": 0.039,
+        "atLevel": 1,
+        "sentenceWords": 5.45,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.602
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 74,
+        "above": 0.014,
+        "atLevel": 1,
+        "sentenceWords": 5.7,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.576
+      }
+    }
+  }
+}

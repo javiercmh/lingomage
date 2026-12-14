@@ -1,0 +1,77 @@
+{
+  "id": "en-B1-room",
+  "language": "en",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:50:29.576Z",
+  "seconds": 32,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "show someone around",
+        "meaning": "take someone through a place so they can see it"
+      },
+      {
+        "word": "bookshelf",
+        "meaning": "a shelf for keeping books"
+      },
+      {
+        "word": "within reach",
+        "meaning": "close enough to touch or pick up"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Reasons with because",
+        "explanation": "Use because to explain why someone did something or felt a certain way."
+      },
+      {
+        "focus": "Want someone to do something",
+        "explanation": "Use want followed by a person and to plus a verb to say what you hope that person will do."
+      }
+    ],
+    "guidance": "Keep the tour in the bedroom and let the grandfather’s questions bring out why Maya arranged it this way. Show Maya taking a book from the shelf without getting up to make within reach clear.",
+    "story": {
+      "names": [
+        "Maya",
+        "Arthur"
+      ],
+      "characters": [
+        "Maya: proud of her new room",
+        "Arthur: Maya’s grandfather and longtime reading partner"
+      ],
+      "goal": "Showing Arthur her new room, especially her reading corner",
+      "problem": "A reading corner set up for one, with no seat for Arthur",
+      "events": [
+        "Maya’s bedroom tour, ending at the chair beside the bookshelf",
+        "Maya’s demonstration of reaching her books from the chair",
+        "Maya’s invitation to Arthur to read a page with her",
+        "Maya’s discovery of the missing second seat when Arthur asks where to sit",
+        "Maya’s desk chair pulled up beside her reading chair",
+        "Arthur’s first page from the book Maya hands him"
+      ],
+      "openThread": "What happens next in the book"
+    }
+  },
+  "title": "A Chair for Grandpa",
+  "story": "Maya opened her bedroom door and smiled. “Come in, Grandpa. I want to show you around.”\n\nArthur stepped inside and looked at the bed. “Why did you put it there?”\n\n“Because I like to see the tree when I wake up,” Maya said. A branch hung right outside the window. “And I put my desk here because there’s more light.”\n\nShe saved her favorite spot for last. Next to a low bookshelf stood a wide yellow chair. Maya sat down and stretched out her arm. She took a book from the shelf without getting up.\n\n“Even the books on the bottom shelf are within reach,” she said. “Do you remember this one?”\n\nArthur looked at the picture on the cover. “The boy with the little boat! We never finished that one, did we?”\n\n“No. I wanted you to read the next page with me.” Maya opened the book. A blue ribbon marked the place where they had stopped.\n\n“I’d love to,” Arthur said. “Where shall I sit?”\n\nMaya looked at the narrow space beside her chair. She had been so pleased that everything she needed was close by. She hadn’t thought about where Grandpa would sit.\n\nThen she stood up and pulled her chair away from the bookshelf a little. Now there was room for the desk chair beside it.\n\n“Here,” she said, and handed him the book.\n\nArthur sat down and began to read. On the first page, the boy heard a soft knock from under the seat of his boat. Arthur paused and looked at Maya.\n\n“It can’t be the boat making that noise,” she said, leaning closer. “Keep reading.”",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 276,
+        "above": 0.011,
+        "atLevel": 0.033,
+        "sentenceWords": 9,
+        "longSentence": 14,
+        "clauses": 0.111,
+        "variety": 0.817
+      }
+    }
+  }
+}

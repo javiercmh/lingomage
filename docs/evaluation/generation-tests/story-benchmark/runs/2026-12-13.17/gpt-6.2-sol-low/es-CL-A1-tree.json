@@ -1,0 +1,150 @@
+{
+  "id": "es-CL-A1-tree",
+  "language": "es-CL",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:34:59.452Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "árbol",
+        "meaning": "tree"
+      },
+      {
+        "word": "tierra",
+        "meaning": "soil"
+      },
+      {
+        "word": "agua",
+        "meaning": "water"
+      },
+      {
+        "word": "poner",
+        "meaning": "to put"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "¿Dónde…?",
+        "explanation": "Use ¿Dónde…? to ask where something is or where it goes."
+      }
+    ],
+    "guidance": "Follow where the tree, soil, and water go; reuse árbol, tierra, agua, and poner to name each step.",
+    "story": {
+      "names": [
+        "Tomás",
+        "Rosa"
+      ],
+      "characters": [
+        "Tomás, a boy with a small tree",
+        "Rosa, his grandmother"
+      ],
+      "goal": "Tomás planting his tree with Rosa",
+      "problem": "Tomás unsure where to put the tree",
+      "events": [
+        "Tomás asking where to put his tree; Rosa pointing to a hole in the yard",
+        "Tomás holding his tree upright in the hole; Rosa putting soil around it",
+        "Tomás letting go of the tree and pouring water onto the soil"
+      ],
+      "openThread": "The little tree’s growth"
+    }
+  },
+  "draft": {
+    "title": "El árbol de Tomás",
+    "story": "Tomás está en el patio con su abuela Rosa. Tiene un árbol pequeño en las manos.\n\n—Abuela, ¿dónde pongo mi árbol?\n—Aquí, en este hoyo.\n\nRosa señala el hoyo. Tomás pone el árbol dentro y lo sostiene con las dos manos. Rosa pone tierra alrededor del árbol.\n\nTomás lo suelta. El árbol no se cae.\n\n—¿Y el agua?\n—Sobre la tierra —dice Rosa.\n\nTomás riega su árbol y mira las hojas.\n\n—Abuela, ¿cuándo crece?"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "hoyo",
+        "times": 2
+      },
+      {
+        "word": "riega",
+        "times": 1
+      },
+      {
+        "word": "suelta",
+        "times": 1
+      },
+      {
+        "word": "sostiene",
+        "times": 1
+      },
+      {
+        "word": "crece",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "Tomás pone el árbol dentro y lo sostiene con las dos manos.",
+        "words": 12,
+        "wordsAboveLevel": [
+          "sostiene"
+        ]
+      },
+      {
+        "text": "—Aquí, en este hoyo.",
+        "words": 4,
+        "wordsAboveLevel": [
+          "hoyo"
+        ]
+      },
+      {
+        "text": "Rosa señala el hoyo.",
+        "words": 4,
+        "wordsAboveLevel": [
+          "hoyo"
+        ]
+      },
+      {
+        "text": "Tomás lo suelta.",
+        "words": 3,
+        "wordsAboveLevel": [
+          "suelta"
+        ]
+      }
+    ]
+  },
+  "title": "El árbol de Tomás",
+  "story": "Tomás está en el patio con su abuela Rosa. Tiene un árbol pequeño en las manos.\n\n—Abuela, ¿dónde pongo mi árbol?\n—Aquí, en este hoyo en la tierra.\n\nRosa señala el hoyo. Tomás pone el árbol en el hoyo y lo tiene recto con las dos manos. Rosa pone tierra alrededor del árbol.\n\nTomás quita las manos. El árbol no se cae.\n\n—¿Y el agua?\n—Sobre la tierra —dice Rosa.\n\nTomás pone agua sobre la tierra y mira las hojas.\n\n—Abuela, ¿cuándo crece mi árbol?",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above"
+      ],
+      "measures": {
+        "words": 78,
+        "above": 0.077,
+        "atLevel": 1,
+        "sentenceWords": 6.75,
+        "longSentence": 12,
+        "clauses": 0,
+        "variety": 0.61
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "above"
+      ],
+      "measures": {
+        "words": 89,
+        "above": 0.056,
+        "atLevel": 1,
+        "sentenceWords": 7.5,
+        "longSentence": 15,
+        "clauses": 0,
+        "variety": 0.539
+      }
+    }
+  }
+}

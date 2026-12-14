@@ -1,0 +1,78 @@
+{
+  "id": "ja-N4-tree",
+  "language": "ja",
+  "level": "N4",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:31:31.191Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "植える",
+        "meaning": "to plant",
+        "reading": "うえる"
+      },
+      {
+        "word": "穴",
+        "meaning": "hole",
+        "reading": "あな"
+      },
+      {
+        "word": "土",
+        "meaning": "soil",
+        "reading": "つち"
+      },
+      {
+        "word": "水をやる",
+        "meaning": "to water a plant",
+        "reading": "みずをやる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜てから",
+        "explanation": "Use 〜てから to show that one action happens after another."
+      }
+    ],
+    "guidance": "Follow the boy as he plants and waters the tree, reusing 木, 土, and 水.",
+    "story": {
+      "names": [
+        "ゆうた"
+      ],
+      "characters": [
+        "Boy planting his first tree",
+        "Grandmother helping him plant it"
+      ],
+      "goal": "The boy's small tree planted in his grandmother's garden",
+      "problem": "Tree leaning when the boy lets go",
+      "events": [
+        "Grandmother digging a hole for the boy's tree",
+        "Boy setting his tree in the hole and seeing it lean",
+        "Boy holding the tree straight while Grandmother adds soil",
+        "Boy watering the tree once it stands on its own"
+      ],
+      "openThread": "The boy's next watering"
+    }
+  },
+  "title": "ゆうたの小さな木",
+  "story": "ゆうたは、おばあちゃんの庭に小さな木を植えることにした。木を植えるのは初めてだった。\n\nおばあちゃんが穴をほってから、ゆうたはその穴に木を入れた。手をはなすと、木が横にかたむいた。\n\n「木をまっすぐ持っていてね」\n\nゆうたが木を持っている間に、おばあちゃんは穴に土を入れた。ゆうたはそっと手をはなした。今度は、木はまっすぐ立っていた。\n\n「じゃあ、水をやってみようか」\n\nゆうたは木の下の土に、ゆっくり水をやった。土の色が少しずつ黒くなった。ゆうたは空になったじょうろを見て、おばあちゃんに聞いた。\n\n「明日もぼくが水をやっていい？」",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 153,
+        "above": 0.085,
+        "atLevel": 0.144,
+        "sentenceWords": 12.4,
+        "longSentence": 18,
+        "clauses": 0.2,
+        "variety": 0.598
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "en-C1-room",
+  "language": "en",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:51:15.852Z",
+  "seconds": 46,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "the finishing touch",
+        "meaning": "the last detail that makes the room feel complete"
+      },
+      {
+        "word": "make do with",
+        "meaning": "manage with what is already available"
+      },
+      {
+        "word": "come into its own",
+        "meaning": "prove especially useful in the right setting"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "What-clefts",
+        "explanation": "A clause beginning with what can put the emphasis on the detail that follows be."
+      }
+    ],
+    "guidance": "Let their feelings show through what they handle and where they put it. If you use “come into its own,” show the lamp lighting the page without shining in her eyes.",
+    "story": {
+      "names": [
+        "Nora",
+        "Arthur"
+      ],
+      "characters": [
+        "Nora — girl proud of arranging her new room",
+        "Arthur — her grandfather, carrying a lamp she borrowed in her old room"
+      ],
+      "goal": "Nora’s chance to show Arthur the room she arranged herself",
+      "problem": "No room for Arthur’s lamp on Nora’s carefully arranged desk",
+      "events": [
+        "Nora’s tour of the desk and reading chair",
+        "Arthur’s offer of the familiar lamp for the desk",
+        "Nora’s reluctance to move her neatly laid-out things",
+        "Nora’s notice of the book on the dim chair seat",
+        "Nora’s suggestion of the low shelf beside the chair",
+        "Arthur’s placement of the lamp there at Nora’s invitation",
+        "Nora’s test with her open book and decision to keep the lamp there"
+      ],
+      "openThread": "Nora’s first evening reading in the new room"
+    }
+  },
+  "draft": {
+    "title": "A Place for the Lamp",
+    "story": "Nora had left the door open just wide enough for her grandfather to knock on it.\n\n‘Come in,’ she said, and stepped aside. ‘Start here.’\n\nShe had put the desk under the window, where she could see the top of the pear tree without having to lean over her work. She pulled out the bottom drawer to show Arthur the dividers she’d made from the lid of a shoebox. The first one bowed a little under the weight of her spare notebooks. Arthur ran a thumb along the cut edge.\n\n‘You did that with those blunt scissors of yours?’\n\n‘They’re only blunt at the tips.’\n\nHe nodded as though this settled a question he’d been considering for some time.\n\n‘And that’s the reading chair,’ she said. The chair had come from the landing, where it had spent years with a pile of clean towels on it. She’d turned it slightly away from the door. ‘What I like is that you can sit there and not see the desk at all.’\n\nArthur shifted the bundle he was carrying. Nora recognised the green shade before he’d even pulled the tea towel all the way off. She’d borrowed the lamp from him in her old room, and there was still a faint pencil mark on its base from the time she’d tried to sharpen a pencil over the wastepaper basket and missed.\n\n‘I thought this might be the finishing touch,’ he said. ‘On the desk.’\n\nNora looked at the little square of bare wood between her pencil tin and the stack of notebooks. The lamp would fit if she pushed the notebooks towards the window, but then she couldn’t open the window without moving them back. And she’d spent half the afternoon getting the desk to look as if there was room to do something on it.\n\nArthur folded the tea towel over his forearm. ‘I can take it back down.’\n\n‘Wait.’\n\nHer book lay face down on the seat of the reading chair. From where she stood, she could just make out the pale edges of the pages. The daylight stopped well short of that corner.\n\n‘Could you try it on the low shelf? Next to the chair?’\n\nArthur carried the lamp over and set it down. He left his hand on the base while Nora sat, in case she wanted it further forward. She picked up the book and let it fall open on her lap.\n\n‘A bit towards me,’ she said. ‘There.’\n\nHe plugged it in. The light fell across both pages, right into the crease, but the rim of the shade kept it out of her eyes. Nora tipped the book the way she did when she’d been reading for a while and had slid halfway down the chair. She could still see every word.\n\n‘Shall I leave it there, then?’\n\nNora reached over to try the switch for herself. She could get to it without even putting the book down.\n\n‘Yes, please.’\n\nArthur took the tea towel with him. At the door he asked whether she wanted it open or shut.\n\n‘Open for now,’ she said. She slipped the bookmark back between the pages. She’d been saving the next chapter for after supper, and now she knew exactly where she was going to read it."
+  },
+  "findings": {
+    "reads": "easier"
+  },
+  "title": "A Place for the Lamp",
+  "story": "Nora had left the door ajar, with just enough of it showing for her grandfather to knock.\n\n‘Come in,’ she said, standing aside. ‘Desk first.’\n\nShe’d set the desk beneath the window, where a glance up from her work took in the crown of the pear tree. She drew out the bottom drawer to show Arthur the dividers she’d cut from a shoebox lid; the first had begun to buckle under the weight of her spare notebooks. Arthur ran his thumb along the ragged edge.\n\n‘You managed that with those blunt scissors of yours?’\n\n‘It’s only the tips that are blunt. I can make do with them.’\n\nHe gave this the slow nod of a man who’d finally had an old suspicion confirmed.\n\n‘And that’s the reading chair.’ It had spent years on the landing under a pile of clean towels; she’d angled it slightly away from the door. ‘What I like is that once you’re sitting there, you can’t see the desk at all.’\n\nArthur hitched the bundle higher in his arms. Nora recognised the green shade before he’d got the tea towel all the way off. She’d borrowed the lamp from him in her old room, and a faint pencil streak still marked the base where she’d overshot the wastepaper basket while sharpening a pencil.\n\n‘I thought this might be the finishing touch,’ he said. ‘For the desk.’\n\nNora eyed the square of bare wood between her pencil tin and the stack of notebooks. She could squeeze the lamp in by shunting the notebooks towards the window, but she’d have to shift them back every time she wanted to open it. Besides, she’d spent half the afternoon getting the desk to look as though there was room to do something on it.\n\nArthur folded the tea towel over his forearm. ‘I can take it back downstairs.’\n\n‘Hang on.’\n\nHer book lay face down on the seat of the reading chair. From the desk she could just distinguish the pale edges of the pages: the daylight gave out well short of that corner.\n\n‘Could you try it on the low shelf? The one by the chair?’\n\nArthur took the lamp across and set it down, keeping a hand on the base in case she wanted it further forward. Nora settled into the chair and let the book fall open in her lap.\n\n‘A shade nearer me. There.’\n\nHe plugged it in. This was where the lamp came into its own: light reached right into the crease between the pages, yet the rim of the shade kept it out of her eyes. Nora tipped the book to the angle it usually ended up at once she’d slid halfway down the chair. Every word was still clear.\n\n‘Shall I leave it there, then?’\n\nNora reached across to try the switch herself. Her fingers found it without her having to put the book down.\n\n‘Yes, please.’\n\nArthur took the tea towel with him. At the door he paused, his hand on the handle. ‘Open or shut?’\n\n‘Open for now.’ She slipped the bookmark back into place. She’d been saving the next chapter for after supper, and now she knew exactly where she’d read it.",
+  "levelCheck": {
+    "draft": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 552,
+        "above": 0.009,
+        "atLevel": 0.014,
+        "sentenceWords": 11.4,
+        "longSentence": 22,
+        "clauses": 0.271,
+        "variety": 0.804
+      }
+    },
+    "final": {
+      "reads": "easier",
+      "outside": [
+        "atLevel",
+        "sentenceWords"
+      ],
+      "measures": {
+        "words": 537,
+        "above": 0.02,
+        "atLevel": 0.026,
+        "sentenceWords": 11.57,
+        "longSentence": 22,
+        "clauses": 0.174,
+        "variety": 0.814
+      }
+    }
+  }
+}

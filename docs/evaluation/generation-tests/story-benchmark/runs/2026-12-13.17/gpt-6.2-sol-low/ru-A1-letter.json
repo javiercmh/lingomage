@@ -1,0 +1,144 @@
+{
+  "id": "ru-A1-letter",
+  "language": "ru",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:33:06.811Z",
+  "seconds": 23,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "дверь",
+        "meaning": "door"
+      },
+      {
+        "word": "письмо",
+        "meaning": "letter"
+      },
+      {
+        "word": "имя",
+        "meaning": "name"
+      },
+      {
+        "word": "видеть",
+        "meaning": "to see"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "вижу",
+        "explanation": "Use вижу to say what you see right now."
+      }
+    ],
+    "guidance": "Show Anna looking down, then picking up the letter. Reuse дверь, письмо and имя as she looks more closely.",
+    "story": {
+      "names": [
+        "Анна"
+      ],
+      "characters": [
+        "Anna, a woman arriving home"
+      ],
+      "goal": "To get inside her home",
+      "problem": "An unexpected letter under her door",
+      "events": [
+        "Anna at her front door, letter visible underneath",
+        "Anna picking up the letter for a closer look",
+        "Her own name on the letter"
+      ],
+      "openThread": "The contents of the unopened letter"
+    }
+  },
+  "draft": {
+    "title": "Письмо под дверью",
+    "story": "Анна идёт домой. Вот её дверь. Анна достаёт ключ. Она смотрит вниз. Под дверью лежит письмо.\n\n— Письмо? Для меня?\n\nАнна поднимает письмо. На нём её имя: «Анна».\n\n— Да, это моё имя.\n\nАнна открывает дверь. Ключ у неё в одной руке, а письмо — в другой. Анна ещё не знает, что там внутри."
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "достаёт",
+        "times": 1
+      },
+      {
+        "word": "вниз",
+        "times": 1
+      },
+      {
+        "word": "поднимает",
+        "times": 1
+      },
+      {
+        "word": "внутри",
+        "times": 1
+      },
+      {
+        "word": "домой",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "Анна идёт домой.",
+        "words": 3,
+        "wordsAboveLevel": [
+          "домой"
+        ]
+      },
+      {
+        "text": "Анна достаёт ключ.",
+        "words": 3,
+        "wordsAboveLevel": [
+          "достаёт"
+        ]
+      },
+      {
+        "text": "Она смотрит вниз.",
+        "words": 3,
+        "wordsAboveLevel": [
+          "вниз"
+        ]
+      },
+      {
+        "text": "Анна поднимает письмо.",
+        "words": 3,
+        "wordsAboveLevel": [
+          "поднимает"
+        ]
+      }
+    ]
+  },
+  "title": "Письмо под дверью",
+  "story": "Анна подходит к своей двери. Она смотрит вниз. Под дверью лежит письмо.\n\n— Я вижу письмо. Это письмо для меня?\n\nАнна берёт письмо. На письме её имя: «Анна».\n\n— Да, это моё имя.\n\nАнна открывает дверь. В одной руке у неё ключ. В другой руке письмо. Анна пока не открывает письмо.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 54,
+        "above": 0.093,
+        "atLevel": 1,
+        "sentenceWords": 4.33,
+        "longSentence": 10,
+        "clauses": 0.111,
+        "variety": 0.7
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 52,
+        "above": 0.038,
+        "atLevel": 1,
+        "sentenceWords": 4.13,
+        "longSentence": 6,
+        "clauses": 0.125,
+        "variety": 0.64
+      }
+    }
+  }
+}

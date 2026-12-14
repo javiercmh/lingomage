@@ -1,0 +1,81 @@
+{
+  "id": "ru-B1-letter",
+  "language": "ru",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:33:28.887Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "конверт",
+        "meaning": "envelope"
+      },
+      {
+        "word": "под дверью",
+        "meaning": "under the door"
+      },
+      {
+        "word": "почерк",
+        "meaning": "handwriting"
+      },
+      {
+        "word": "узнать по почерку",
+        "meaning": "recognize by the handwriting"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Location versus direction with под",
+        "explanation": "Use the instrumental for where the letter is and the accusative for where someone slips it."
+      },
+      {
+        "focus": "Reason clauses with потому что",
+        "explanation": "Use потому что to explain why a character feels or does something."
+      }
+    ],
+    "guidance": "Keep the action at the apartment door. Make конверт clear by having her open it and take out the letter, and clarify почерк through the familiar way her sister writes her name.",
+    "story": {
+      "names": [
+        "Анна",
+        "Лена"
+      ],
+      "characters": [
+        "Анна — woman returning home",
+        "Лена — Анна’s sister and the letter’s writer, offstage"
+      ],
+      "goal": "Find out who left the letter and why",
+      "problem": "No sender’s name on the envelope",
+      "events": [
+        "Анна’s arrival at her apartment door",
+        "Envelope corner sticking out from beneath the door",
+        "Анна’s name on the envelope in Лена’s familiar handwriting",
+        "Анна opening the envelope to learn why Лена stopped by",
+        "Лена’s note about a dead phone, a missed visit, and a request to meet tomorrow",
+        "Анна putting the letter in her pocket and unlocking the door"
+      ],
+      "openThread": "What Лена wants to talk about tomorrow"
+    }
+  },
+  "title": "Письмо под дверью",
+  "story": "Анна вернулась с работы и остановилась у двери своей квартиры. Она уже достала ключи, когда заметила у порога уголок белого конверта. Конверт лежал под дверью. Анна наклонилась, вытянула его и увидела на нём своё имя. Больше на конверте ничего не было.\n\nАнна сразу узнала почерк сестры. Лена всегда писала первую букву её имени чуть крупнее остальных, а последнюю — совсем маленькой. Анна улыбнулась: сестра обычно звонила ей даже по дороге в магазин, а тут вдруг письмо. Она поставила сумку на пол, открыла конверт и достала сложенный листок.\n\n«Аня, я зашла к тебе после работы, но дома никого не было. Я не смогла позвонить, потому что телефон разрядился. Соседка дала мне бумагу и конверт, вот я и подсунула письмо под дверь. Давай завтра встретимся в кафе возле твоего дома? Я могу в шесть. Мне хочется кое о чём с тобой поговорить. Лена».\n\nАнна перечитала последнюю строчку. В шесть она как раз могла прийти. Ей хотелось увидеть Лену, потому что в последнее время они только созванивались и ни разу не посидели вместе. Но обычно сестра сразу говорила, о чём хочет поговорить.\n\nАнна достала телефон и написала: «Завтра в шесть буду. Что-то случилось?» Она немного подождала, но ответа не было. Наверное, Лена ещё не успела зарядить телефон. Анна сложила листок, убрала его в карман пальто и открыла дверь ключом. Ей всё ещё было интересно, о чём сестра хотела поговорить именно при встрече.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 232,
+        "above": 0.047,
+        "atLevel": 0.121,
+        "sentenceWords": 9.59,
+        "longSentence": 15,
+        "clauses": 0.118,
+        "variety": 0.861
+      }
+    }
+  }
+}

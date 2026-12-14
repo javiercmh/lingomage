@@ -1,0 +1,77 @@
+{
+  "id": "en-B2-tree",
+  "language": "en",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:30:26.824Z",
+  "seconds": 21,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "sapling",
+        "meaning": "a young tree"
+      },
+      {
+        "word": "root ball",
+        "meaning": "the roots and soil that come out of the pot together"
+      },
+      {
+        "word": "tilt",
+        "meaning": "lean to one side"
+      },
+      {
+        "word": "fill in",
+        "meaning": "put soil back into a hole"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "while-clauses for simultaneous actions",
+        "explanation": "Use while to show what one person does as the other works."
+      }
+    ],
+    "guidance": "Make the root ball clear when the tree slides out of its pot with soil still clinging to the roots. Show Noah's wish to work on his own through what he does and when he asks for help.",
+    "story": {
+      "names": [
+        "Noah",
+        "Ruth"
+      ],
+      "characters": [
+        "Noah: boy eager to plant the tree himself",
+        "Ruth: his grandmother, ready to help without taking over"
+      ],
+      "goal": "Noah's first tree planted upright in his grandmother's garden",
+      "problem": "Tree tilting whenever Noah lets go to reach for soil",
+      "events": [
+        "Noah's request to plant the sapling himself",
+        "Sapling out of its pot and into the prepared hole",
+        "Trunk leaning as Noah reaches for loose soil",
+        "Noah's request for Ruth to hold the trunk straight",
+        "Noah filling the hole while Ruth steadies the tree",
+        "Ruth letting go; Noah checking the upright tree and watering it"
+      ],
+      "openThread": "The young tree's growth"
+    }
+  },
+  "title": "Noah’s First Tree",
+  "story": "“Can I plant it myself?” Noah asked.\n\nHis grandmother, Ruth, set the spade beside the pile of soil. “Of course.” She turned a flowerpot upside down and sat on it, tucking her gardening gloves into her coat pocket.\n\nThe hole they’d dug was big enough for the little apple tree. Noah tipped the sapling onto its side and eased it out of its pot. The whole root ball slid free at once, with dark soil still clinging to the roots. He slipped both hands underneath it and lowered it carefully into the hole.\n\nFrom where he knelt, the trunk looked straight. But as soon as he let go to pull some soil into the hole, the tree tilted towards him. He caught it, straightened it and tried again, this time reaching with just one hand. He managed a handful of soil, most of which fell into his lap.\n\nRuth brushed a bit of dirt off her knee. She didn’t say anything.\n\n“Could you hold it straight while I fill in the hole?” Noah asked. “Just the trunk, though.”\n\nRuth came over and held the sapling with one hand. With both hands free, Noah could pull the soil back in from either side. He pressed it down gently with his palms, then sat back on his heels.\n\n“Try letting go now.”\n\nRuth opened her hand. Noah waited a moment, then stood up and took two steps back. The tree stayed upright. He picked up the watering can and poured slowly, watching the soil darken around the trunk.\n\n“How long before there are apples?” he asked.\n\n“A few years, probably.”\n\nNoah looked at the thin branches. None of them seemed strong enough to hold even one apple. But at the tip of the lowest branch was a green bud he hadn’t noticed before.\n\n“That part doesn’t take years, does it?” he asked, pointing to it.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 316,
+        "above": 0.032,
+        "atLevel": 0.066,
+        "sentenceWords": 10.38,
+        "longSentence": 16,
+        "clauses": 0.115,
+        "variety": 0.829
+      }
+    }
+  }
+}

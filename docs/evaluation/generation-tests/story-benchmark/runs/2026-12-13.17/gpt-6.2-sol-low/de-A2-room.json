@@ -1,0 +1,75 @@
+{
+  "id": "de-A2-room",
+  "language": "de",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:49:35.193Z",
+  "seconds": 17,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "das Zimmer",
+        "meaning": "room"
+      },
+      {
+        "word": "zeigen",
+        "meaning": "to show"
+      },
+      {
+        "word": "der Schreibtisch",
+        "meaning": "desk"
+      },
+      {
+        "word": "das Fenster",
+        "meaning": "window"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "möchte + infinitive",
+        "explanation": "Use möchte to say what someone wants to do, with the action verb at the end of the clause."
+      }
+    ],
+    "guidance": "Have Mia lead her grandfather to the desk, and reuse Zimmer, zeigen and Schreibtisch as she gives him the tour.",
+    "story": {
+      "names": [
+        "Mia",
+        "Paul"
+      ],
+      "characters": [
+        "Mia: girl with a new room",
+        "Paul: Mia’s grandfather"
+      ],
+      "goal": "Show Paul her new room",
+      "problem": "No chair at the desk for Paul to try it",
+      "events": [
+        "Mia’s welcome from inside her new room",
+        "Proud tour ending at her desk by the window",
+        "Paul’s wish to sit there; no chair at the desk",
+        "Mia’s chair moved over from beside her bed for Paul"
+      ],
+      "openThread": "What Mia will draw first at her desk"
+    }
+  },
+  "title": "Mias neues Zimmer",
+  "story": "Mia stand in ihrem neuen Zimmer und rief: „Komm rein, Opa! Ich möchte dir mein Zimmer zeigen.“\n\nOpa Paul kam herein. Zuerst zeigte Mia ihm ihr Bett mit der gelben Decke. Dann gingen sie zum Fenster. „Hier ist mein Schreibtisch“, sagte Mia und lächelte. „Am Fenster habe ich viel Licht. Hier möchte ich zeichnen.“\n\n„Da möchte ich kurz sitzen“, sagte Opa Paul. Doch am Schreibtisch stand kein Stuhl. Mia sah sich um. Neben dem Bett stand ihr Stuhl, und darauf lag ein Buch. Sie legte das Buch aufs Bett und schob den Stuhl zum Schreibtisch.\n\nOpa Paul setzte sich und sah aus dem Fenster. „Von hier sehe ich sogar den großen Baum im Garten.“ Dann zeigte er auf das Papier auf dem Schreibtisch. „Was möchtest du zuerst zeichnen?“\n\nMia nahm einen Stift und sah auch hinaus. „Ich habe schon eine Idee“, sagte sie.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 146,
+        "above": 0.007,
+        "atLevel": 0.034,
+        "sentenceWords": 7.8,
+        "longSentence": 12,
+        "clauses": 0,
+        "variety": 0.77
+      }
+    }
+  }
+}

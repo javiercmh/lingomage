@@ -1,0 +1,143 @@
+{
+  "id": "de-A1-tree",
+  "language": "de",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:28:17.113Z",
+  "seconds": 20,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Baum",
+        "meaning": "tree"
+      },
+      {
+        "word": "das Loch",
+        "meaning": "hole in the ground"
+      },
+      {
+        "word": "die Erde",
+        "meaning": "soil"
+      },
+      {
+        "word": "das Wasser",
+        "meaning": "water"
+      }
+    ],
+    "grammar": [],
+    "guidance": "Show each planting step as it happens. Reuse Baum, Loch, Erde and Wasser as the tree goes into the ground.",
+    "story": {
+      "names": [
+        "Ben",
+        "Anna"
+      ],
+      "characters": [
+        "Ben, a boy",
+        "Anna, Ben’s grandmother"
+      ],
+      "goal": "Ben’s small tree in the garden",
+      "problem": "A hole too small for the tree",
+      "events": [
+        "Ben tries the tree in the hole; the roots do not fit",
+        "Ben holds the tree; Anna makes the hole bigger",
+        "Ben holds the tree in the hole; Anna adds soil; Ben adds water"
+      ],
+      "openThread": "The tree’s growth"
+    }
+  },
+  "draft": {
+    "title": "Bens kleiner Baum",
+    "story": "Ben ist mit Oma Anna im Garten. Ben hält seinen kleinen Baum über ein Loch. Die Wurzeln passen nicht in das Loch.\n\n„Das Loch ist zu klein“, sagt Anna. Ben hält den Baum fest. Anna gräbt das Loch größer.\n\nJetzt passen die Wurzeln in das Loch. Ben hält den Baum gerade. Anna gibt Erde ins Loch. Jetzt steht der Baum. Ben gießt Wasser auf die Erde.\n\n„Oma, wie groß wird mein Baum?“"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "Wurzeln",
+        "times": 2
+      },
+      {
+        "word": "gräbt",
+        "times": 1
+      },
+      {
+        "word": "Loch",
+        "times": 6,
+        "planned": true
+      },
+      {
+        "word": "Erde",
+        "times": 2,
+        "planned": true
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "Die Wurzeln passen nicht in das Loch.",
+        "words": 7,
+        "wordsAboveLevel": [
+          "Wurzeln",
+          "Loch"
+        ]
+      },
+      {
+        "text": "Jetzt passen die Wurzeln in das Loch.",
+        "words": 7,
+        "wordsAboveLevel": [
+          "Wurzeln",
+          "Loch"
+        ]
+      },
+      {
+        "text": "Anna gräbt das Loch größer.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "gräbt",
+          "Loch"
+        ]
+      },
+      {
+        "text": "Anna gibt Erde ins Loch.",
+        "words": 5,
+        "wordsAboveLevel": [
+          "Erde",
+          "Loch"
+        ]
+      }
+    ]
+  },
+  "title": "Bens kleiner Baum",
+  "story": "Ben ist mit Oma Anna im Garten. Ben hält seinen kleinen Baum über ein Loch. Der Baum passt nicht in das Loch.\n\n„Das Loch ist zu klein“, sagt Anna. Ben hält den Baum fest. Anna gräbt Erde aus dem Loch. Jetzt ist das Loch größer.\n\nDer Baum passt jetzt in das Loch. Ben hält den Baum gerade. Anna gibt Erde in das Loch. Jetzt steht der Baum. Ben gießt Wasser auf die Erde.\n\n„Oma, wie groß wird mein Baum?“",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 75,
+        "above": 0.067,
+        "atLevel": 1,
+        "sentenceWords": 5.9,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.565
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 82,
+        "above": 0.037,
+        "atLevel": 1,
+        "sentenceWords": 6,
+        "longSentence": 7,
+        "clauses": 0,
+        "variety": 0.504
+      }
+    }
+  }
+}

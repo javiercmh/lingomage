@@ -1,0 +1,147 @@
+{
+  "id": "ru-A1-room",
+  "language": "ru",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:51:48.073Z",
+  "seconds": 23,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "комната",
+        "meaning": "room"
+      },
+      {
+        "word": "смотреть",
+        "meaning": "to look"
+      },
+      {
+        "word": "окно",
+        "meaning": "window"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Habitual present: я + verb",
+        "explanation": "Use я with a present-tense verb to say what you usually do."
+      }
+    ],
+    "guidance": "Have both characters look out the window so that смотреть and окно come up naturally.",
+    "story": {
+      "names": [
+        "Маша",
+        "Иван"
+      ],
+      "characters": [
+        "Маша: girl with a new room",
+        "Иван: her grandfather"
+      ],
+      "goal": "Маша showing Иван her new room",
+      "problem": "Иван at the door, too far from the window to see the view",
+      "events": [
+        "Маша welcoming Иван into her new room",
+        "Маша looking out the window and inviting Иван closer",
+        "Иван joining Маша at the window for a look"
+      ],
+      "openThread": "What else Маша wants to show Иван"
+    }
+  },
+  "draft": {
+    "title": "Новая комната Маши",
+    "story": "Дедушка Иван стоит у двери.\n— Дедушка, это моя новая комната! Вот моё окно.\n\nМаша смотрит в окно.\n— Я каждый день смотрю в окно. Там наш сад. Ты видишь?\n— Нет, отсюда не видно.\n— Иди сюда, дедушка!\n\nИван подходит к окну. Он тоже смотрит в окно.\n— А вот и наша яблоня!\n\nМаша идёт к столу.\n— Дедушка, а здесь у меня ещё кое-что!"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "яблоня",
+        "times": 1
+      },
+      {
+        "word": "кое",
+        "times": 1
+      },
+      {
+        "word": "отсюда",
+        "times": 1
+      },
+      {
+        "word": "видно",
+        "times": 1
+      },
+      {
+        "word": "сад",
+        "times": 1
+      },
+      {
+        "word": "подходит",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "— Нет, отсюда не видно.",
+        "words": 4,
+        "wordsAboveLevel": [
+          "отсюда",
+          "видно"
+        ]
+      },
+      {
+        "text": "— Дедушка, а здесь у меня ещё кое-что!",
+        "words": 8,
+        "wordsAboveLevel": [
+          "кое"
+        ]
+      },
+      {
+        "text": "Там наш сад.",
+        "words": 3,
+        "wordsAboveLevel": [
+          "сад"
+        ]
+      },
+      {
+        "text": "Иван подходит к окну.",
+        "words": 4,
+        "wordsAboveLevel": [
+          "подходит"
+        ]
+      }
+    ]
+  },
+  "title": "Новая комната Маши",
+  "story": "Дедушка Иван стоит у двери.\n— Дедушка, это моя новая комната! Вот моё окно.\n\nМаша смотрит в окно.\n— Я каждый день смотрю в окно. Там наш сад. Ты видишь сад?\n— Нет, я не вижу.\n— Иди сюда, дедушка!\n\nИван идёт к окну. Иван тоже смотрит в окно.\n— А вот и наше дерево с яблоками!\n\nМаша идёт к столу.\n— Дедушка, я хочу показать тебе ещё одну вещь!",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 64,
+        "above": 0.094,
+        "atLevel": 1,
+        "sentenceWords": 4.4,
+        "longSentence": 5,
+        "clauses": 0,
+        "variety": 0.729
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 67,
+        "above": 0.045,
+        "atLevel": 1,
+        "sentenceWords": 4.4,
+        "longSentence": 5,
+        "clauses": 0,
+        "variety": 0.651
+      }
+    }
+  }
+}

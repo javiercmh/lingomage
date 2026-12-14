@@ -1,0 +1,85 @@
+{
+  "id": "ru-B2-letter",
+  "language": "ru",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:33:36.929Z",
+  "seconds": 26,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "конверт",
+        "meaning": "envelope"
+      },
+      {
+        "word": "подписать",
+        "meaning": "write a name on an envelope"
+      },
+      {
+        "word": "адресат",
+        "meaning": "intended recipient"
+      },
+      {
+        "word": "перепутать",
+        "meaning": "mix up"
+      },
+      {
+        "word": "решиться на разговор",
+        "meaning": "bring oneself to talk"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Indirect questions with ли",
+        "explanation": "Use ли after the word in focus to report a yes-or-no question."
+      },
+      {
+        "focus": "Concession with хотя",
+        "explanation": "Use хотя to introduce a fact that contrasts with what happens next."
+      }
+    ],
+    "guidance": "Keep the scene on the landing. Make адресат clear through the neighbor’s name on the envelope, and let Anna’s pause before knocking hint at the tension between them.",
+    "story": {
+      "names": [
+        "Анна",
+        "Вера"
+      ],
+      "characters": [
+        "Анна — returning home; on strained terms with her neighbor",
+        "Вера — next-door neighbor"
+      ],
+      "goal": "Get inside after a long day",
+      "problem": "A letter under Anna’s door for the neighbor she has been avoiding",
+      "events": [
+        "Anna’s arrival; envelope sticking out beneath her door",
+        "Vera’s full name on the envelope; no apartment number",
+        "Anna’s hesitation after their recent argument; decision to knock",
+        "Vera’s recognition of her sister’s handwriting",
+        "Vera’s explanation: her sister’s first visit since the neighbors swapped apartments",
+        "Anna’s handover of the unopened letter; Vera’s invitation to stay and talk"
+      ],
+      "openThread": "Whether Anna accepts Vera’s invitation"
+    }
+  },
+  "title": "Письмо под дверью",
+  "story": "Анна поднялась на свой этаж и поставила сумку с продуктами у стены. Весь последний пролёт она думала только о том, как снимет ботинки и поставит чайник. Ключ уже был у неё в руке, когда она заметила белый уголок под дверью.\n\nИз-под двери торчал конверт. Анна вытащила его и прочитала: «Вере Павловне Крыловой». Ни номера квартиры, ни обратного адреса. Она взглянула на соседнюю дверь. До весны Вера жила здесь, а Анна — там. После обмена квартирами они ещё долго по привычке доставали ключи не у той двери.\n\nПроще всего было подсунуть письмо Вере и уйти. Анна даже наклонилась, но тут же выпрямилась. В прошлый раз они поссорились прямо на площадке из-за коробок, оставшихся после переезда. С тех пор Анна, возвращаясь с работы, прислушивалась: не вышла ли Вера на лестницу. Сейчас за дверью было тихо, хотя в щели у порога виднелся свет.\n\nАнна постучала, пока не успела передумать.\n\nВера открыла не сразу. На ней был фартук, а руки она вытирала кухонным полотенцем. Увидев Анну, она опустила взгляд туда, где раньше стояли коробки. Анна подняла конверт.\n\n— Это вам. Под моей дверью лежало.\n\nВера чуть подалась вперёд, чтобы разглядеть надпись.\n\n— Лена, — сказала она. — У неё «В» всегда как цифра восемь. Она сегодня заходила, первый раз после нашего обмена. Я ведь сказала ей, что переехала, а номер квартиры так и не назвала. Вот она двери и перепутала.\n\nАнна протянула ей конверт. Вера провела пальцем по заклеенному краю, но открывать письмо не стала.\n\n— Спасибо, что постучали. Я сама пару раз к вам подходила. Всё думала, дома ли вы. Хотя в тот раз я слышала, как вы ключом звякнули.\n\nАнна хотела сказать, что тогда тоже слышала её шаги, но не сказала.\n\n— У меня чайник только что вскипел, — добавила Вера и придержала дверь. — Зайдёте? Мне бы хотелось договорить. Только уже не про коробки.\n\nАнна нагнулась за сумкой. Ключ она убрала в карман.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 308,
+        "above": 0.052,
+        "atLevel": 0.097,
+        "sentenceWords": 8.71,
+        "longSentence": 14,
+        "clauses": 0.292,
+        "variety": 0.886
+      }
+    }
+  }
+}

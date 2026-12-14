@@ -1,0 +1,71 @@
+{
+  "id": "en-A2-room",
+  "language": "en",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:50:08.426Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "show",
+        "meaning": "let someone see something"
+      },
+      {
+        "word": "desk",
+        "meaning": "a table for reading or writing"
+      },
+      {
+        "word": "next to",
+        "meaning": "beside"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Linking actions with because",
+        "explanation": "Use because to give a simple reason for an action."
+      }
+    ],
+    "guidance": "As you read, picture where the desk goes. Then use show, desk, and next to to talk about a room.",
+    "story": {
+      "names": [
+        "Mia",
+        "Ben"
+      ],
+      "characters": [
+        "Mia — girl with a new room",
+        "Ben — Mia’s grandfather"
+      ],
+      "goal": "Mia’s tour for Ben, especially her new reading spot",
+      "problem": "Desk too far from the window for good light",
+      "events": [
+        "Mia’s tour of her bed and desk",
+        "Mia’s open book on the desk; Ben’s notice of the poor light",
+        "Ben’s suggestion: empty spot next to the window",
+        "Desk moved together; Mia reading Ben the first line"
+      ],
+      "openThread": "The rest of the book for Mia and Ben to read together"
+    }
+  },
+  "title": "Mia’s New Room",
+  "story": "“Come in, Grandpa,” Mia said. “I want to show you my new room.”\n\nFirst, she showed him her bed. Then she took him to the desk on the other side of the room. Her new book was open on it.\n\n“This is where I read,” Mia said. She sat down and put her finger on the first line.\n\nGrandpa Ben looked at the book. “Can you see the words well? It’s a little dark here.”\n\nMia looked from the desk to the window. There was nothing next to the window, and the floor there was bright.\n\n“How about over there?” Grandpa Ben asked.\n\nThey moved the desk together, and Mia sat down again. Now she could see every word. She read the first line to Grandpa Ben: “One morning, a cat found a little blue door.”\n\n“A door for a cat?” he asked. He brought a chair over and sat next to Mia.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 156,
+        "above": 0,
+        "atLevel": 0.013,
+        "sentenceWords": 8,
+        "longSentence": 13,
+        "clauses": 0,
+        "variety": 0.751
+      }
+    }
+  }
+}

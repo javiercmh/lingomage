@@ -1,0 +1,98 @@
+{
+  "id": "ja-C2-letter",
+  "language": "ja",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:32:53.674Z",
+  "seconds": 56,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "差出人",
+        "meaning": "sender listed on an envelope",
+        "reading": "さしだしにん"
+      },
+      {
+        "word": "差し支えなければ",
+        "meaning": "if you don’t mind",
+        "reading": "さしつかえなければ"
+      },
+      {
+        "word": "立ち話",
+        "meaning": "a quick chat in the hallway",
+        "reading": "たちばなし"
+      },
+      {
+        "word": "お構いなく",
+        "meaning": "please don’t trouble yourself",
+        "reading": "おかまいなく"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "「〜ていただけますか」での依頼",
+        "explanation": "This humble request form can restore distance between people who usually speak casually."
+      }
+    ],
+    "guidance": "Use a first-person plural chorus of neighbours who take genuine pleasure in their hallway chats and assume everyone else does too. Let the neighbour who speaks for the group use easy plain forms; have the woman answer in kind before switching to a carefully polite request that gets the neighbour to step back. Leave her wish to keep even the sender’s identity private unstated: she turns the envelope face down when the neighbour leans in, waits for the neighbour to move away, and checks the back only once the door is shut behind her; keep that last action audible rather than visible to the chorus.",
+    "story": {
+      "names": [],
+      "characters": [
+        "Returning resident",
+        "Neighbours lingering on the landing",
+        "One neighbour speaking for the group"
+      ],
+      "goal": "Get inside with the letter unread by others",
+      "problem": "A neighbour close enough to read the envelope",
+      "events": [
+        "Resident’s arrival during a hallway chat",
+        "Envelope jutting from beneath her door",
+        "Casual greeting and retrieval",
+        "Neighbour’s lean toward the address side",
+        "Envelope turned face down",
+        "Polite request for room at the door",
+        "Neighbour’s retreat and resident’s entry",
+        "Door click followed by paper rustle"
+      ],
+      "openThread": "Sender and contents of the letter"
+    }
+  },
+  "draft": {
+    "title": "おかえりのあと",
+    "story": "うちの階では、エレベーターを降りたからといって、すぐ家に着くわけではない。誰かが廊下にいれば、買い物袋を持ち替えるくらいの時間はそこで過ごす。私たちは立ち話が長引くと、そろそろ、と口々に言うのだが、たいていそのあとで一つ、ちゃんとした話が始まる。\n\nその晩も佐伯さんが、下の階の植木鉢をずいぶん熱心に枯らさずにいる人の話をしていた。エレベーターの扉が開いて、三浦さんが片手を上げた。コートの袖口が雨で濃くなっていた。\n\n「あ、おかえり。外、まだ降ってる？」\n「降ってる。傘、出したりしまったりするのがばかばかしくなってさ」\n\n傘を持たずに濡れて帰ってきたような言い方をして、三浦さんはきちんと畳んだ傘を持っていた。佐伯さんがそこを指さして笑いかけたとき、三浦さんは自分のドアの前で足を止めた。下の隙間から、白い封筒が半分ほどのぞいていた。\n\n「さっき通ったときにはなかったよ」と佐伯さんが言った。さっきが何時か、私たちのうち誰も聞かなかった。佐伯さんは、人の留守に届いたものについて、自分が見ていなかった時間まで短くしてくれる人だった。\n\n三浦さんは傘を壁に立てかけ、しゃがんで封筒を引き抜いた。表には部屋番号も切手もなく、名前だけが書いてあった。そこまでは、佐伯さんの肩越しに私たちにも見えた。\n\n「郵便受けじゃなくて、こっちなんだね」\n「うん、そうみたい」\n\n佐伯さんが、表の文字をもう少しよく見ようと首を伸ばした。三浦さんは立ち上がりながら、封筒を手のひらに伏せた。裏はコートの胸に当たって、どちらの面もこちらからは見えなくなった。鍵を出してからも、三浦さんはすぐには鍵穴に差さなかった。\n\n「すみません。少し下がっていただけますか」\n\n佐伯さんは一歩引いた。ドアは内開きだから、そこまで下がらなくても開けられたが、佐伯さんはもう半歩、私たちのほうへ戻ってきた。\n\n「あ、ごめん。傘、取ろうか」\n「お構いなく。おやすみなさい」\n\n三浦さんは傘を拾い、開けたドアの向こうへ体を滑り込ませた。私たちのおやすみは、早いのと遅いのがあって、最後の一人はほとんど閉まったドアに向かって言った。\n\nラッチがかちりと鳴った。そのあと、まだドアのすぐ向こうで、紙が一度だけ、手の中で返るような音がした。佐伯さんは植木鉢の話の続きを始めかけて、「あの人ね」と言ったきり、声を落とした。"
+  },
+  "title": "おかえりのあと",
+  "story": "うちの階では、エレベーターを降りたからといって、すぐ家に着くわけではない。廊下に誰かいれば、買い物袋を右から左へ持ち替えるくらいの時間はある。立ち話が長引くと、私たちはそろそろ、と口々に言うのだが、たいていそこからが話の本番だった。\n\nその晩も佐伯さんが、下の階の植木鉢を一つも枯らさない人の話をしていた。あの数をよ、と両手で鉢の列を示したところで、エレベーターの扉が開いた。三浦さんが片手を上げた。コートは袖口だけ、雨で色が濃くなっていた。\n\n「あ、おかえり。まだ降ってんの？」\n「降ってる。傘、開いたり畳んだり、もういいやと思ってさ」\n\n傘なんか差さずに帰ってきたような口ぶりで、その手にはきちんと畳んだ傘があった。佐伯さんがそれを指さして笑いかけたところで、三浦さんの足が止まった。ドアの下から白い封筒が半分ほどのぞいていた。\n\n「さっき通ったときは、なかったよ」\nさっきが何時か、私たちのうち誰も聞かなかった。佐伯さんのさっきは、朝のごみ出しからつい今しがたまで、けっこう幅がある。\n\n三浦さんは傘を壁に立てかけ、しゃがんで封筒を引き抜いた。表には部屋番号も切手もなく、名前が一行。そこまでは佐伯さんの肩越しに私たちにも見えた。\n\n「郵便受けじゃなくて、こっちにねえ」\n「うん、そうみたい」\n\n佐伯さんが宛名のほうへ首を伸ばすと、三浦さんは立ち上がりざま、封筒を手のひらに伏せた。裏はコートの胸にあてがっている。空いた手で鍵を出したが、鍵穴には差さなかった。\n\n「すみません。少し下がっていただけますか」\n\n佐伯さんは一歩引いた。うちのドアはどれも内開きだ。佐伯さんはもう半歩、私たちのほうへ戻ってきた。\n\n「あ、ごめん。傘、取ろっか」\n「お構いなく。おやすみなさい」\n\n三浦さんは傘を拾い、開けたドアの向こうへするりと入った。私たちのおやすみは一度にはそろわず、最後の一人はほとんど閉まったドアに向かって言った。\n\nラッチがかちりと鳴った。すぐ向こうで、紙が一度だけ、手の中で返るような音がした。佐伯さんが「あの人ね」と、さっきの話の調子で言った。続きはなかった。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 550,
+        "above": 0.007,
+        "atLevel": 0.007,
+        "sentenceWords": 18.92,
+        "longSentence": 30,
+        "clauses": 0.5,
+        "variety": 0.747
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 501,
+        "above": 0.01,
+        "atLevel": 0.01,
+        "sentenceWords": 16.48,
+        "longSentence": 26,
+        "clauses": 0.52,
+        "variety": 0.77
+      }
+    }
+  }
+}

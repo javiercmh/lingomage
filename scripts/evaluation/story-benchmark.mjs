@@ -16,15 +16,18 @@ const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 // Fixed: changing a case makes scores incomparable with earlier runs. Add cases instead.
 const LANGUAGES = {de: 'German', en: 'English', ja: 'Japanese', ru: 'Russian', 'es-CL': 'Spanish'};
-// Prompts are tuned on the validation topics and judged on the test topics (story-benchmark/README.md). The stress topic
-// is watched but never averaged.
+// Prompts are tuned on the validation topics and judged on the test topics (story-benchmark/README.md). The stress topics
+// are watched but never averaged.
 const TOPIC_SETS = {
   validation: {
     '': 'Two friends at a railway station discover their tickets are for different destinations.',
     '-letter': 'A woman comes home and finds a letter under her door.',
+    '-room': 'A girl shows her grandfather her new room.'
+  },
+  stress: {
+    '-parcel': 'A customer and a shopkeeper misunderstand which parcel belongs to whom.',
     '-tree': 'A boy plants a tree with his grandmother.'
   },
-  stress: {'-parcel': 'A customer and a shopkeeper misunderstand which parcel belongs to whom.'},
   test: {
     '-breakfast': 'A mother and her son make breakfast together.',
     '-dog': 'A girl meets her neighbour’s dog in the park.',

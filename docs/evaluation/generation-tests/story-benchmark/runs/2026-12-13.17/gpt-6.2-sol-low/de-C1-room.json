@@ -1,0 +1,96 @@
+{
+  "id": "de-C1-room",
+  "language": "de",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:50:37.560Z",
+  "seconds": 62,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Fenstergriff",
+        "meaning": "window handle"
+      },
+      {
+        "word": "die Schramme",
+        "meaning": "scratch in the wood"
+      },
+      {
+        "word": "verrücken",
+        "meaning": "shift a piece of furniture"
+      },
+      {
+        "word": "an etwas hängen",
+        "meaning": "be attached to something"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Concession with zwar … aber",
+        "explanation": "Use zwar to acknowledge one advantage and aber to introduce a competing consideration."
+      }
+    ],
+    "guidance": "Let the grandfather’s attention to the old desk suggest his feelings without naming them. Make Fenstergriff clear through his reaching for it and Schramme through a finger tracing the mark.",
+    "story": {
+      "names": [
+        "Mila",
+        "Ernst"
+      ],
+      "characters": [
+        "Mila, proud of arranging her new room",
+        "Ernst, her grandfather and the desk’s former owner"
+      ],
+      "goal": "Mila’s first tour of her new room for Ernst",
+      "problem": "Her carefully positioned desk blocking the window from opening fully",
+      "events": [
+        "Mila’s tour ending at the desk by the window",
+        "Mila’s demonstration of the view from her chair",
+        "Ernst’s recognition of a scratch on his former desk",
+        "Mila’s attempt to open the window for a better view",
+        "Window sash catching on the desk’s back corner",
+        "Mila’s choice of a small sideways shift to keep the view",
+        "Shared lift and successful window test",
+        "Mila’s invitation for Ernst to try the chair"
+      ],
+      "openThread": "Mila’s first work at the desk in its new spot"
+    }
+  },
+  "draft": {
+    "title": "Ein Stück nach links",
+    "story": "„Und das Beste kommt zum Schluss“, sagte Mila. Das Bett, das niedrige Bücherregal und die Haken hinter der Tür hatte sie ihrem Großvater schon gezeigt. Jetzt ging sie zum Schreibtisch am Fenster. Auf der Platte lag nur ein blauer Bleistift, und zwar genau dort, wo ihre rechte Hand landete, wenn sie sich setzte.\n\n„Von hier aus sieht man den Birnbaum.“ Sie rückte mit dem Stuhl dicht an die Tischkante. „Aber du musst dich setzen. Im Stehen sieht man bloß die Krone.“\n\nErnst blieb neben ihr stehen. Er hatte die Hände in den Taschen seiner Strickjacke und sah nicht hinaus, sondern auf die Tischplatte. Schließlich zog er die rechte Hand heraus und fuhr mit dem Zeigefinger eine helle Schramme im Holz entlang. Kurz vor der Kante machte sie einen kleinen Knick.\n\n„Die ist also noch da“, sagte er.\n\n„Die war schon drin, als wir den Tisch abgeholt haben.“\n\n„Das will ich hoffen.“ Er fuhr noch einmal über den Knick. „Da ist mir mal die Schreibtischlampe umgekippt. Danach habe ich jahrelang die Unterlage ein bisschen schief hingelegt, damit man nichts davon sieht.“\n\nMila beugte sich vor. Von ihrem Stuhl aus sah die Schramme aus wie ein dünner Ast. „Dann lege ich meine lieber gerade hin.“\n\nErnst strich mit der flachen Hand über die Stelle und trat zur Seite. Mila stand auf und drehte den Fenstergriff. „Warte, wenn das Fenster offen ist, sieht man sogar die Bank unter dem Baum.“ Sie zog den Flügel zu sich heran. Er ging eine Handbreit auf, dann stieß der Rahmen mit einem dumpfen Klopfen gegen die hintere Ecke des Schreibtischs.\n\nMila schob das Fenster wieder zu. Gestern hatte sie den Tisch so lange verrückt, bis der Stamm des Birnbaums genau in der Mitte des Fensters gestanden hatte. Beim Einräumen war ihr nicht eingefallen, dass sie das Fenster auch einmal ganz öffnen wollte.\n\n„Wir könnten ihn ein Stück vorziehen“, sagte Ernst.\n\nSie sah auf den schmalen Durchgang zwischen Stuhl und Bett. „Dann muss ich jedes Mal den Bauch einziehen.“ Links vom Tisch war noch Platz bis zum Regal. Mila ging in die Hocke, bis sie ungefähr auf Augenhöhe mit der Stuhllehne war, und rückte ein Stück nach links. Der Stamm wanderte an den Rand der Scheibe. Dafür war die Bank jetzt auch im Sitzen zu sehen.\n\n„Versuchen wir’s so.“\n\nErnst fasste unter die Platte, und Mila nahm das andere Ende. Auf sein Nicken hoben sie den Tisch gerade so weit an, dass die Füße nicht über den Boden scharrten. Beim Absetzen rollte der Bleistift los. Ernst hielt ihn mit dem Handrücken auf.\n\nDiesmal ließ sich das Fenster bis zur Wand öffnen. Draußen raschelte es im Birnbaum. Mila schob den Stuhl zurück und hielt ihn an der Lehne fest.\n\n„Jetzt du, Opa.“\n\nErnst setzte sich und legte den Bleistift neben die Schramme. „Was schreibst du hier als Erstes?“\n\nMila hatte ihm eigentlich nur noch die Bank zeigen wollen. Jetzt sah sie selbst wieder hinaus. Auf der Rückenlehne saß eine Amsel, den Schnabel voller trockener Halme. Mila ließ die Hand auf der Stuhllehne liegen. Sie wollte sehen, wohin der Vogel damit flog."
+  },
+  "title": "Ein Stück nach links",
+  "story": "„Und das Beste kommt zum Schluss“, sagte Mila. Das Bett, das niedrige Bücherregal und die Haken hinter der Tür hatte sie ihrem Großvater schon vorgeführt. Jetzt war der Schreibtisch am Fenster dran. Auf der Platte lag nichts als ein blauer Bleistift, und zwar genau da, wo ihre rechte Hand zu liegen kam, wenn sie sich setzte.\n\n„Von hier aus siehst du den Birnbaum.“ Sie zog den Stuhl dicht an die Tischkante. „Du musst dich aber setzen. Im Stehen kriegst du bloß die Krone zu sehen.“\n\nErnst blieb neben ihr stehen, die Hände in den Taschen seiner Strickjacke. Sein Blick ging nicht zum Fenster, sondern blieb an der Tischplatte hängen. Schließlich zog er die rechte Hand aus der Tasche und fuhr mit dem Zeigefinger eine helle Schramme im Holz nach, bis zu dem kleinen Knick kurz vor der Kante.\n\n„Die ist also immer noch da“, sagte er.\n\n„Die war schon drin, als wir den Tisch abgeholt haben.“\n\n„Das will ich hoffen.“ Er fuhr noch einmal über den Knick. „Da ist mir mal die Schreibtischlampe umgekippt. Hinterher hab ich jahrelang die Schreibunterlage ein bisschen schief hingelegt, damit die Stelle drunter verschwand.“\n\nMila beugte sich vor. Von ihrem Stuhl aus sah die Schramme aus wie ein dünner Ast. „Dann kann ich meine ja gerade hinlegen.“\n\nErnst strich mit der flachen Hand über die Stelle und trat beiseite. Mila stand auf. Als Ernst nach dem Fenstergriff langte, hatte sie ihn schon gedreht. „Warte, bei offenem Fenster siehst du sogar die Bank unterm Baum.“ Sie zog den Flügel zu sich heran. Nach einer Handbreit stieß der Rahmen mit einem dumpfen Klopfen gegen die hintere Ecke des Schreibtischs.\n\nMila drückte das Fenster wieder zu. Gestern hatte sie den Tisch so lange verrückt, bis der Stamm des Birnbaums genau in der Fenstermitte stand. Ans Aufmachen hatte sie beim Einräumen nicht gedacht. Dabei hing sie gerade an diesem Blick.\n\n„Wir könnten ihn ein Stück vorziehen“, sagte Ernst.\n\nMila musterte die schmale Lücke zwischen Stuhl und Bett. „Dann geht das Fenster zwar auf, aber ich muss jedes Mal den Bauch einziehen, wenn ich hier durchwill.“ Links vom Tisch war noch Luft bis zum Regal. Sie ging in die Hocke, bis sie etwa so tief hinuntersah wie im Sitzen, und rückte ein Stück nach links. Der Stamm wanderte an den Scheibenrand. Dafür kam die Bank ganz ins Blickfeld.\n\n„Versuchen wir’s so.“\n\nErnst griff unter die Platte, Mila packte am anderen Ende an. Auf sein Nicken hoben sie den Tisch gerade hoch genug, dass die Füße nicht über den Boden scharrten. Beim Absetzen geriet der Bleistift ins Rollen. Ernst fing ihn mit dem Handrücken ab.\n\nDiesmal schwang der Fensterflügel bis an die Wand. Draußen raschelte es im Birnbaum. Mila zog den Stuhl zurück und hielt ihn an der Lehne fest.\n\n„Jetzt bist du dran, Opa.“\n\nErnst setzte sich und legte den Bleistift neben die Schramme. „Na, was schreibst du hier als Erstes?“\n\nEigentlich hatte Mila ihm nur noch die Bank zeigen wollen. Jetzt sah sie selbst wieder hinaus. Auf der Rückenlehne saß eine Amsel, den Schnabel voller trockener Halme. Mila ließ die Hand auf der Stuhllehne liegen. Sie wollte sehen, wohin der Vogel damit flog.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 516,
+        "above": 0.045,
+        "atLevel": 0.058,
+        "sentenceWords": 10.92,
+        "longSentence": 19,
+        "clauses": 0.222,
+        "variety": 0.848
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 528,
+        "above": 0.057,
+        "atLevel": 0.074,
+        "sentenceWords": 10.59,
+        "longSentence": 18,
+        "clauses": 0.243,
+        "variety": 0.855
+      }
+    }
+  }
+}

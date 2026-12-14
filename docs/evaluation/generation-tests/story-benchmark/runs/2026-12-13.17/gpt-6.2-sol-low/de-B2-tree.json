@@ -1,0 +1,81 @@
+{
+  "id": "de-B2-tree",
+  "language": "de",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:28:43.264Z",
+  "seconds": 26,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Setzling",
+        "meaning": "young tree ready to plant"
+      },
+      {
+        "word": "der Wurzelballen",
+        "meaning": "roots and soil that come out of the pot together"
+      },
+      {
+        "word": "schief stehen",
+        "meaning": "lean to one side"
+      },
+      {
+        "word": "die Erde festdrücken",
+        "meaning": "press the soil down firmly"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "während clauses for simultaneous actions",
+        "explanation": "Use während with the finite verb at the end to show what one person does while the other is busy."
+      },
+      {
+        "focus": "damit clauses for purpose",
+        "explanation": "Use damit with the finite verb at the end to show what a character wants an action to achieve."
+      }
+    ],
+    "guidance": "Make Wurzelballen clear by showing the roots and soil sliding out of the pot together. Let the boy’s impatience show through his rush to scoop soil back into the hole.",
+    "story": {
+      "names": [
+        "Emil",
+        "Helga"
+      ],
+      "characters": [
+        "Emil: boy eager to plant his first tree",
+        "Helga: his grandmother, helping him plant it"
+      ],
+      "goal": "An upright young apple tree in the garden",
+      "problem": "An uneven hole bottom that makes the tree lean",
+      "events": [
+        "Emil digging the hole beside the potted tree",
+        "Helga sliding the tree out of its pot and lowering it into the hole",
+        "Emil reaching for loose soil; Helga pointing out the leaning trunk",
+        "Helga lifting the tree clear while Emil levels the bottom",
+        "Helga holding the tree upright while Emil fills the hole and presses down the soil",
+        "Emil watering the tree after Helga lets go"
+      ],
+      "openThread": "When the tree will bear its first apples"
+    }
+  },
+  "title": "Emils erster Apfelbaum",
+  "story": "Emil stach noch einmal mit dem Spaten in die Erde. Neben dem Loch stand der junge Apfelbaum in seinem Topf. Schon beim Frühstück hatte Emil sich den Baum so vorgestellt, wie er einmal aussehen sollte: mit Ästen, die bis zum Gartenzaun reichten. Jetzt war der Stamm kaum höher als seine Schulter.\n\n„Fertig“, sagte er und warf die letzte Schaufel Erde auf den Haufen.\n\nWährend Emil den Spaten beiseitelegte, kippte seine Großmutter Helga den Topf vorsichtig zur Seite. Die Wurzeln rutschten mitsamt der Erde heraus. Helga fasste den Wurzelballen mit beiden Händen und setzte den Baum ins Loch. Emil griff sofort nach der losen Erde.\n\n„Warte mal“, sagte Helga. „Schau dir den Stamm von da an, wo du gerade stehst.“\n\nEmil hielt inne. Der Baum stand schief. Seine Spitze zeigte zum Zaun, als hätte jemand von dort aus an ihr gezogen.\n\n„Ich kann auf der Seite einfach mehr Erde reinschieben“, schlug Emil vor.\n\nHelga ging in die Hocke. „Siehst du die Kante da unten? Auf der sitzt der Ballen. Ich hebe ihn noch mal an, damit du besser drankommst.“\n\nWährend Helga den Baum knapp über dem Loch hielt, schabte Emil die Kante mit dem Spaten ab. Diesmal legte er das Werkzeug erst weg, nachdem er mit der flachen Hand über den Boden gestrichen war.\n\n„Jetzt noch mal“, sagte er und trat einen Schritt zurück. „Ein kleines Stück zu mir, Oma. Ja, so.“\n\nHelga hielt den Stamm gerade, während Emil das Loch auffüllte. Er drückte die Erde ringsum mit den Händen fest, damit der Baum nicht gleich wieder zur Seite kippte. Als Helga losließ, blieb der Stamm gerade. Trotzdem wartete Emil noch einen Moment, bevor er zur Gießkanne griff.\n\nDas Wasser sammelte sich kurz um den Stamm und verschwand dann in der Erde. Emil stellte die leere Kanne ab und betrachtete die dünnen Zweige.\n\n„Meinst du, nächsten Sommer hängt da schon ein Apfel?“\n\nHelga schaute zu dem Zweig, auf den er zeigte. „Ausgerechnet an dem?“\n\nEmil nickte. Es war der einzige, an den er jetzt schon bequem herankam.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 339,
+        "above": 0.053,
+        "atLevel": 0.091,
+        "sentenceWords": 10.7,
+        "longSentence": 18,
+        "clauses": 0.348,
+        "variety": 0.834
+      }
+    }
+  }
+}

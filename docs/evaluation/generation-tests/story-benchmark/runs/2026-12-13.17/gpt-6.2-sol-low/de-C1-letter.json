@@ -1,0 +1,100 @@
+{
+  "id": "de-C1-letter",
+  "language": "de",
+  "level": "C1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:29:36.527Z",
+  "seconds": 67,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "der Türspalt",
+        "meaning": "the gap under the door"
+      },
+      {
+        "word": "der Knick",
+        "meaning": "crease in the paper"
+      },
+      {
+        "word": "die Handschrift",
+        "meaning": "handwriting"
+      },
+      {
+        "word": "etwas unterlassen",
+        "meaning": "refrain from doing something"
+      },
+      {
+        "word": "auf etwas bestehen",
+        "meaning": "insist on something"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "zwar … aber",
+        "explanation": "Acknowledge one fact with zwar before giving the contrasting point with aber."
+      }
+    ],
+    "guidance": "Use precise everyday details and let Nora’s actions suggest her mixed feelings. Make Türspalt clear by showing the envelope sticking out from beneath the door.",
+    "story": {
+      "names": [
+        "Nora",
+        "Eva"
+      ],
+      "characters": [
+        "Nora: returning tenant, on strained terms with Eva",
+        "Eva: Nora’s sister and the letter’s sender"
+      ],
+      "goal": "Find out why Eva left a letter instead of calling",
+      "problem": "An apology with one conspicuous omission",
+      "events": [
+        "Nora’s arrival at her apartment door",
+        "Envelope corner protruding from underneath",
+        "Door unlocked; Nora’s envelope picked up from the mat",
+        "Eva’s familiar handwriting on the envelope",
+        "Letter opened just inside the apartment",
+        "Eva’s apology for missing dinner; request to meet",
+        "No mention of their argument before the missed dinner",
+        "Letter folded at its original crease and kept beside Nora’s keys"
+      ],
+      "openThread": "Whether Nora will agree to meet without first bringing up the argument"
+    }
+  },
+  "draft": {
+    "title": "Neben den Schlüsseln",
+    "story": "Nora musste die Einkaufstasche absetzen, um den Schlüssel aus der Manteltasche zu ziehen. Dabei fiel ihr der cremefarbene Zipfel auf, der unten aus dem Türspalt ragte. Sie hätte ihn mit zwei Fingern zu fassen bekommen, schloss aber erst auf. Beim Öffnen schob die Tür den Umschlag über die Fußmatte, bis er an ihrer Schuhspitze liegen blieb.\n\nAuf dem Umschlag stand nur ihr Vorname. Für das N hatte Eva wie immer zweimal angesetzt. Nora hätte ihre Handschrift auch auf einem Einkaufszettel erkannt, selbst wenn darauf nichts weiter gestanden hätte als Milch und Salz. Sie hob den Umschlag auf und zog die Tür hinter sich zu. Die Einkaufstasche stand noch draußen. Einen Augenblick lang ließ sie sie dort, als gehörte sie jemand anderem. Dann holte sie sie herein.\n\nEva rief sonst an, wenn sie etwas zu sagen hatte. Wenn Nora nicht ranging, rief sie ein zweites Mal an, als könnte es beim ersten Mal am Klingelton gelegen haben. Einmal hatte Nora ihr angeboten, ihr den Ersatzschlüssel wiederzugeben, damit sie wenigstens nicht jedes Mal im Treppenhaus warten musste. Eva hatte darauf bestanden, dass Nora ihn behielt. »Für alle Fälle«, hatte sie gesagt. Auf Noras Frage, welche Fälle sie meine, war ihr keiner eingefallen.\n\nNora schob den Daumen unter die Lasche. Das Papier riss schräg ein, ausgerechnet bis an den Anfangsbuchstaben ihres Namens. Sie strich die lose Ecke glatt, bevor sie das Blatt herauszog.\n\n»Es tut mir leid, dass ich am Freitag nicht zum Essen gekommen bin. Ich hätte dir wenigstens absagen müssen. Hast du am Sonntag Zeit für einen Kaffee? Ich würde dich gern sehen. Eva.«\n\nDarunter stand noch: »Bei dir um die Ecke, wenn du magst.«\n\nNora las den Brief ein zweites Mal, jetzt langsamer, und drehte das Blatt um. Die Rückseite war leer. Für das Essen entschuldigte Eva sich also. Das war nicht nichts: Nora hatte den Tisch für zwei gedeckt und erst abgeräumt, als das Fett in der Pfanne schon weiß geworden war. Aber vom Donnerstag, von dem Streit am Telefon, stand da kein Wort. Nora hatte Eva gebeten, künftig nicht in ihrem Namen zuzusagen. Und Eva hatte, nach einer Pause, gesagt: »Dann sag du doch überhaupt mal was.«\n\nJetzt hätte Nora ihr schreiben können, dass sie am Sonntag Zeit hatte. Sie zog das Handy heraus und tippte sogar schon »Sonntag geht«. Ohne Punkt sah das aus, als käme noch etwas. Mit Punkt sah es aus, als wäre alles gesagt. Sie löschte die beiden Wörter und schob das Handy zurück in die Tasche.\n\nDas Blatt ließ sich am alten Knick zusammenfalten, ohne dass Nora hinsehen musste. Sie legte es neben ihre Schlüssel auf die schmale Ablage im Flur. Der Brief hob sich in der Mitte ein wenig, und sie widerstand dem Impuls, den Schlüsselbund daraufzulegen. Vom Café aus konnte man sonntags die Leute mit ihren Brötchentüten vorbeigehen sehen. Eva nahm dort immer den Platz mit Blick auf die Straße. Nora überlegte, ob sie diesmal vor ihr da sein wollte."
+  },
+  "title": "Neben den Schlüsseln",
+  "story": "Nora stellte die Einkaufstasche ab und kramte in der Manteltasche nach dem Schlüssel. Da erst bemerkte sie die cremefarbene Ecke, die unten aus dem Türspalt hervorlugte. Sie hätte sie mit zwei Fingern zu fassen bekommen, schloss aber erst einmal auf. Das Türblatt schob den Umschlag über die Fußmatte, bis er an ihrer Schuhspitze hängen blieb.\n\nAuf dem Umschlag stand bloß ihr Vorname. Beim N hatte Eva wie immer zweimal angesetzt. Nora hätte ihre Handschrift auch auf einem Einkaufszettel erkannt, auf dem nichts weiter stand als Milch und Salz. Sie hob den Umschlag auf und zog die Tür hinter sich zu. Die Einkaufstasche stand noch draußen. Einen Augenblick ließ sie sie stehen, als ginge sie sie nichts an. Dann holte sie sie doch herein.\n\nSonst griff Eva zum Telefon, wenn sie etwas zu sagen hatte. Ging Nora nicht ran, versuchte sie es gleich noch mal, als hätte es beim ersten Mal nicht laut genug geklingelt. Nora hatte einmal angeboten, ihr den Ersatzschlüssel zurückzugeben, damit Eva nicht jedes Mal im Treppenhaus warten musste. Eva hatte darauf bestanden, dass Nora ihn behielt. »Für alle Fälle«, hatte sie gesagt. Nur war ihr auf Nachfrage kein einziger eingefallen.\n\nNora fuhr mit dem Daumen unter die Lasche. Das Papier riss schräg ein, ausgerechnet bis zum N. Bevor sie das Blatt herauszog, strich sie die eingerissene Ecke glatt.\n\n»Es tut mir leid, dass ich dich am Freitag beim Essen hab sitzen lassen. Ich hätte dir wenigstens absagen müssen. Hast du Sonntag Zeit für einen Kaffee? Ich würde dich gern sehen. Eva«\n\nDarunter, mit ein wenig Abstand: »Bei dir um die Ecke, wenn du magst.«\n\nNora las den Brief noch einmal, diesmal langsamer, und wendete das Blatt. Die Rückseite war leer. Für das Essen entschuldigte Eva sich zwar, und das war nicht nichts: Nora hatte für zwei gedeckt und erst abgeräumt, als das Fett in der Pfanne schon weiß geworden war. Aber vom Donnerstag, vom Streit am Telefon, stand da kein Wort. Nora hatte Eva gebeten, es künftig zu unterlassen, in ihrem Namen zuzusagen. Darauf war es eine Weile still gewesen. Dann hatte Eva gesagt: »Dann sag du doch überhaupt mal was.«\n\nNora hätte ihr jetzt schreiben können, dass sie Sonntag Zeit hatte. Sie zog das Handy heraus und tippte schon »Sonntag geht«. Ohne Punkt sah es aus, als käme noch etwas. Mit Punkt, als wäre alles gesagt. Sie löschte die beiden Wörter und steckte das Handy wieder ein.\n\nDas Blatt fand fast von selber in den alten Knick zurück. Nora legte es neben die Schlüssel auf die schmale Ablage im Flur. In der Mitte wölbte es sich ein wenig. Sie ließ es so, statt den Schlüsselbund daraufzulegen. Vom Café aus konnte man sonntags die Leute mit ihren Brötchentüten vorbeiziehen sehen. Eva setzte sich dort immer so hin, dass sie auf die Straße schauen konnte. Nora überlegte, ob sie diesmal vor ihr da sein wollte.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 492,
+        "above": 0.049,
+        "atLevel": 0.061,
+        "sentenceWords": 11.44,
+        "longSentence": 19,
+        "clauses": 0.481,
+        "variety": 0.833
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 480,
+        "above": 0.05,
+        "atLevel": 0.06,
+        "sentenceWords": 10.68,
+        "longSentence": 17,
+        "clauses": 0.357,
+        "variety": 0.829
+      }
+    }
+  }
+}

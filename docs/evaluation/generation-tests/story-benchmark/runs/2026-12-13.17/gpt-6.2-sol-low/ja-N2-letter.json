@@ -1,0 +1,80 @@
+{
+  "id": "ja-N2-letter",
+  "language": "ja",
+  "level": "N2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:31:54.307Z",
+  "seconds": 23,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "差出人",
+        "meaning": "sender of the letter",
+        "reading": "さしだしにん"
+      },
+      {
+        "word": "見覚えがある",
+        "meaning": "recognize from having seen it before",
+        "reading": "みおぼえがある"
+      },
+      {
+        "word": "封を切る",
+        "meaning": "open a sealed envelope",
+        "reading": "ふうをきる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜かと思ったが",
+        "explanation": "Use this to contrast a first impression with what someone notices next."
+      },
+      {
+        "focus": "〜わけではない",
+        "explanation": "Use this to deny a specific inference without denying everything around it."
+      }
+    ],
+    "guidance": "Keep the discovery in 美香’s viewpoint. If 封を切る needs a clue, follow it with her pulling out the folded letter. Use the grammar only where it fits her changing impressions.",
+    "story": {
+      "names": [
+        "美香",
+        "直子"
+      ],
+      "characters": [
+        "美香 — woman returning home from work",
+        "直子 — older sister; out of touch since an argument"
+      ],
+      "goal": "Find out who left the letter and why",
+      "problem": "No sender’s name; familiar handwriting from someone she has avoided",
+      "events": [
+        "Home from work; envelope slid under the door into the entryway",
+        "美香 picks it up; handwritten name rules out a building notice",
+        "Recognition of 直子’s handwriting despite the blank sender line",
+        "美香 opens the envelope; signature confirms the sender",
+        "Request to talk before 直子 moves away; phone number on the letter",
+        "美香 enters the number and pauses before calling"
+      ],
+      "openThread": "Whether 美香 will call before her sister moves"
+    }
+  },
+  "title": "ドアの下の手紙",
+  "story": "仕事から帰って玄関のドアを開けると、足元で何かがこすれる音がした。白い封筒が一通、たたきに落ちている。ドアの下の隙間から差し込まれたらしく、端に細い折り目がついていた。\n\n管理会社からのお知らせかと思ったが、拾い上げてみると、表には手書きで「美香へ」とだけあった。裏返しても、差出人の名前はない。ただ、「美」の最後の一画が妙に長い。その字には見覚えがあった。姉の直子は、弁当を冷蔵庫に入れておいてくれるときも、こういう字で付箋に美香の名前を書いた。\n\n美香はドアを閉め、靴も脱がずに封を切った。二つ折りの便箋を取り出すと、先に一番下を見た。やはり、直子だった。\n\n「来週の土曜に引っ越します。その前に一度、話せないかな。電話番号、変わったので書いておきます」\n\nその下に番号が並んでいた。引っ越し先も、いつなら都合がいいかも書いていない。美香はもう一度、最初から読んだ。\n\n春に言い合って以来、姉の声を聞きたくなかったわけではない。仕事で帰りが遅くなるたびに、前なら駅に着くころに「夕飯、食べた？」と電話が来たことを思い出した。それでも、自分からかけて何を言えばいいのか分からないまま、季節が一つ過ぎた。\n\n美香はかばんから携帯を出し、便箋を見ながら番号を打ち込んだ。最後の一桁まで確かめてから、通話ボタンに親指を近づけた。もし直子がすぐに出たら、まず何と言おう。美香は口を開き、声に出さずに「お姉ちゃん」と言ってみた。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 352,
+        "above": 0.026,
+        "atLevel": 0.06,
+        "sentenceWords": 13.89,
+        "longSentence": 21,
+        "clauses": 0.778,
+        "variety": 0.78
+      }
+    }
+  }
+}

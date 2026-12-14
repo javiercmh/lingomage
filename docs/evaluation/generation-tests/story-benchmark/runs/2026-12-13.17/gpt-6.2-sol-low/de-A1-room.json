@@ -1,0 +1,121 @@
+{
+  "id": "de-A1-room",
+  "language": "de",
+  "level": "A1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:49:35.228Z",
+  "seconds": 17,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "Zimmer",
+        "meaning": "room"
+      },
+      {
+        "word": "neu",
+        "meaning": "new"
+      },
+      {
+        "word": "Bett",
+        "meaning": "bed"
+      },
+      {
+        "word": "Fenster",
+        "meaning": "window"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Das ist …",
+        "explanation": "Use Das ist … to point out and name something."
+      }
+    ],
+    "guidance": "Point to things in a room and name them with Das ist …; reuse Zimmer, Bett and Fenster.",
+    "story": {
+      "names": [
+        "Mia",
+        "Paul"
+      ],
+      "characters": [
+        "Mia, girl with a new room",
+        "Paul, Mia’s grandfather"
+      ],
+      "goal": "Mia’s tour of her new room for Paul",
+      "problem": "None; a simple room tour",
+      "events": [
+        "Mia welcomes Paul into her new room",
+        "Mia points out her bed and the window beside it",
+        "Paul admires the window; Mia names the bed as her favorite"
+      ],
+      "openThread": ""
+    }
+  },
+  "draft": {
+    "title": "Mias neues Zimmer",
+    "story": "Mia steht mit Opa Paul in ihrem Zimmer. „Das ist mein neues Zimmer, Opa!“\n\nMia geht zum Bett. „Das ist mein Bett. Es ist auch neu.“ Gleich neben dem Bett ist ein Fenster. Mia zeigt darauf. „Das ist mein Fenster.“\n\nPaul geht zum Fenster und sieht den Garten. „Dein Fenster ist schön! Hier sehe ich den ganzen Garten.“\n\nMia setzt sich auf ihr Bett. „Mein Bett mag ich am liebsten. Komm, Opa, hier ist Platz für dich!“"
+  },
+  "findings": {
+    "reads": "check",
+    "wordsAboveLevel": [
+      {
+        "word": "Komm",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "Komm, Opa, hier ist Platz für dich!“",
+        "words": 7,
+        "wordsAboveLevel": [
+          "Komm"
+        ]
+      },
+      {
+        "text": "Mia steht mit Opa Paul in ihrem Zimmer.",
+        "words": 8
+      },
+      {
+        "text": "Paul geht zum Fenster und sieht den Garten.",
+        "words": 8
+      },
+      {
+        "text": "Gleich neben dem Bett ist ein Fenster.",
+        "words": 7
+      }
+    ]
+  },
+  "title": "Mias neues Zimmer",
+  "story": "Mia und Opa Paul stehen im Zimmer. Mia sagt: „Das ist mein neues Zimmer, Opa!“\n\nMia geht zum Bett. „Das ist mein Bett. Das Bett ist auch neu.“ Das Fenster ist neben dem Bett. Mia zeigt auf das Fenster. „Das ist mein Fenster.“\n\nPaul geht zum Fenster. Er sieht den Garten. „Dein Fenster ist schön! Hier sehe ich den ganzen Garten.“\n\nMia setzt sich auf ihr Bett. „Ich mag mein Bett am liebsten. Opa, hier ist Platz für dich. Komm!“",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 80,
+        "above": 0.013,
+        "atLevel": 1,
+        "sentenceWords": 6,
+        "longSentence": 8,
+        "clauses": 0,
+        "variety": 0.6
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 83,
+        "above": 0.012,
+        "atLevel": 1,
+        "sentenceWords": 5.14,
+        "longSentence": 7,
+        "clauses": 0,
+        "variety": 0.522
+      }
+    }
+  }
+}

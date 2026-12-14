@@ -1,0 +1,171 @@
+{
+  "id": "ja-N5-tree",
+  "language": "ja",
+  "level": "N5",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:31:16.099Z",
+  "seconds": 22,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "木",
+        "meaning": "tree",
+        "reading": "き"
+      },
+      {
+        "word": "土",
+        "meaning": "soil",
+        "reading": "つち"
+      },
+      {
+        "word": "水",
+        "meaning": "water",
+        "reading": "みず"
+      },
+      {
+        "word": "入れる",
+        "meaning": "put in",
+        "reading": "いれる"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "を",
+        "explanation": "Use を after the thing someone puts in or holds."
+      }
+    ],
+    "guidance": "Picture the boy holding the tree, then use 木, 土, and 水 to name what you see as they plant it.",
+    "story": {
+      "names": [
+        "ゆう",
+        "はな"
+      ],
+      "characters": [
+        "Boy planting a tree",
+        "Boy’s grandmother"
+      ],
+      "goal": "Boy’s small tree upright in the garden",
+      "problem": "Tree leaning in the hole",
+      "events": [
+        "Boy puts his little tree in the garden hole; tree leans",
+        "Boy holds tree straight; grandmother puts soil in the hole",
+        "Boy lets go; tree stays up; both give it water"
+      ],
+      "openThread": "Tree’s growth"
+    }
+  },
+  "draft": {
+    "title": "ゆうの小さな木",
+    "story": "ゆうは、おばあちゃんのはなさんと庭にいます。ゆうは小さな木を穴に入れます。木が横にかたむきます。\n「ゆう、木をまっすぐにしてね」\nゆうは木を両手で持ちます。はなさんは穴に土を入れます。ゆうはそっと手をはなします。木はまっすぐです。二人で木に水をやります。\n「おばあちゃん、この木はぼくより大きくなる？」"
+  },
+  "findings": {
+    "reads": "check",
+    "sentenceLength": {
+      "average": 8,
+      "atMost": 6
+    },
+    "wordsAboveLevel": [
+      {
+        "word": "むき",
+        "times": 1
+      },
+      {
+        "word": "両手",
+        "times": 1
+      },
+      {
+        "word": "ばあちゃん",
+        "times": 2
+      },
+      {
+        "word": "そっと",
+        "times": 1
+      },
+      {
+        "word": "穴",
+        "times": 2
+      },
+      {
+        "word": "土",
+        "times": 1,
+        "planned": true
+      },
+      {
+        "word": "ぼく",
+        "times": 1
+      }
+    ],
+    "hardestSentences": [
+      {
+        "text": "はなさんは穴に土を入れます。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "穴",
+          "土"
+        ]
+      },
+      {
+        "text": "「おばあちゃん、この木はぼくより大きくなる？」",
+        "words": 9,
+        "wordsAboveLevel": [
+          "ばあちゃん",
+          "ぼく"
+        ]
+      },
+      {
+        "text": "ゆうは、おばあちゃんのはなさんと庭にいます。",
+        "words": 12,
+        "wordsAboveLevel": [
+          "ばあちゃん"
+        ]
+      },
+      {
+        "text": "ゆうは小さな木を穴に入れます。",
+        "words": 9,
+        "wordsAboveLevel": [
+          "穴"
+        ]
+      }
+    ]
+  },
+  "title": "ゆうの小さな木",
+  "story": "ゆうは庭にいる。おばあちゃんのはなさんもいる。ゆうは小さな木を穴に入れる。木がかたむく。\n「ゆう、木をまっすぐにしてね」\nゆうは木を持つ。はなさんは穴に土を入れる。ゆうは木から手をはなす。木はまっすぐだ。二人で木に水をやる。\n「おばあちゃん、この木はぼくより大きくなる？」",
+  "levelCheck": {
+    "draft": {
+      "reads": "harder",
+      "outside": [
+        "above",
+        "sentenceWords",
+        "longSentence"
+      ],
+      "measures": {
+        "words": 87,
+        "above": 0.103,
+        "atLevel": 1,
+        "sentenceWords": 8.25,
+        "longSentence": 12,
+        "clauses": 0.125,
+        "variety": 0.578
+      }
+    },
+    "final": {
+      "reads": "harder",
+      "outside": [
+        "above"
+      ],
+      "measures": {
+        "words": 79,
+        "above": 0.101,
+        "atLevel": 1,
+        "sentenceWords": 6.44,
+        "longSentence": 8,
+        "clauses": 0.111,
+        "variety": 0.563
+      }
+    }
+  }
+}

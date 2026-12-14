@@ -1,0 +1,101 @@
+{
+  "id": "ja-N1-room",
+  "language": "ja",
+  "level": "N1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:52:14.163Z",
+  "seconds": 58,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "見回す",
+        "meaning": "look around the room",
+        "reading": "みまわす"
+      },
+      {
+        "word": "置き場",
+        "meaning": "spot for keeping something",
+        "reading": "おきば"
+      },
+      {
+        "word": "手持ち無沙汰",
+        "meaning": "at a loss for something to do",
+        "reading": "てもちぶさた"
+      },
+      {
+        "word": "しっくりくる",
+        "meaning": "feel just right"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜かと思いきや",
+        "explanation": "Use it when what happens next overturns an expectation."
+      },
+      {
+        "focus": "〜とばかりに",
+        "explanation": "Use it to suggest what a gesture seems to say without quoting spoken words."
+      }
+    ],
+    "guidance": "Let the grandfather’s attention to the clock hint at his feelings without naming them. If 手持ち無沙汰 fits, show him folding and unfolding his glasses while he waits.",
+    "story": {
+      "names": [
+        "紬",
+        "修一"
+      ],
+      "characters": [
+        "紬: girl with a room of her own for the first time",
+        "修一: grandfather whose clock used to wake her each morning"
+      ],
+      "goal": "紬’s chance to show her grandfather how she has made the room her own",
+      "problem": "A bare bedside shelf; 紬’s uncertainty about asking to borrow 修一’s clock",
+      "events": [
+        "紬’s tour of her desk and the books arranged by the window",
+        "修一’s pause at the bare bedside shelf",
+        "紬’s admission of wanting to borrow his familiar clock",
+        "修一’s offer to lend it; his check for room beside the lamp",
+        "紬’s shift of the lamp to make room",
+        "Both leaning back to judge the new arrangement"
+      ],
+      "openThread": "The clock still in 修一’s room, with a place now waiting for it"
+    }
+  },
+  "draft": {
+    "title": "目覚ましの置き場",
+    "story": "「机は、ここにしたの」\n\n紬は椅子を引いて、祖父の修一に座ってみせた。初めて持った自分の部屋だった。机も椅子も前から使っていたものなのに、座ったまま椅子を回しても誰の邪魔にもならない。それがまだ少しおかしかった。\n\n「夕方でも、手元が暗くならないんだよ。それから、本は窓の下」\n\n窓の下の低い本棚には、背の高さも色もまちまちな本が並んでいた。修一は部屋をひとわたり見回すと、背表紙を端から目で追った。\n\n「大きさでそろえたんじゃないんだな」\n「うん。次に読みたい順」\n\n修一の指が、列の真ん中から半分のぞいている薄い本の背に触れた。\n\n「それは途中。先に読んだのがどれか、分かるように」\n\n修一は本を押し戻さず、指だけを引っ込めた。それからベッドの脇で足を止めた。枕元の棚には、小さな照明が一つあるきりだった。\n\n「ここは、まだ何も置かないのか」\n\n紬は椅子の背に両腕を重ね、そこに顎を載せた。棚の話になったら切り出すつもりだったのに、いざ聞かれてみると、何も置かないのも悪くないような気がした。修一は手持ち無沙汰になったのか、外した眼鏡のつるを畳んでは、また開いた。\n\n「おじいちゃんの目覚まし、あるでしょ。あの、止めてもすぐには鳴りやまないやつ」\n「上のボタンを、押し切るんだよ」\n「知ってる。おじいちゃんは一回で止めるから」\n\n前は、隣の部屋であれが鳴ると、紬も布団の中で目を開けた。音が途切れてから廊下をスリッパが行き過ぎるまで、もう少しだけ眠っていられた。\n\n「あれ、貸してもらえないかな」\n\n修一は眼鏡をかけ直した。何時に起きるんだと聞かれるかと思いきや、照明の横に手をかざし、親指と人差し指を広げた。\n\n「貸すのはいいけど、ここに置くなら、もうちょっと幅が要るな」\n\n紬は立ち上がり、照明を棚の奥へずらした。コードが壁との隙間にすとんと落ちた。修一がもう一度指を広げると、今度は両側に少しずつ余裕があった。\n\n「文字盤、枕のほうに向けたら見やすいかな」\n「夜中に目が覚めるたび、時刻を見ることになるぞ」\n\n紬は照明の向きだけを少し変え、修一と並んで一歩下がった。さっきまで照明が真ん中に載っていたときより、端に寄せた今のほうがしっくりきた。\n\n「あしたは、何時に鳴らす？」\n\n修一は棚を見たまま聞いた。紬も空いたところに目をやった。時計はまだ祖父の部屋にあるのに、明日の朝はここで鳴るのだと思うと、いつもの時刻を答える前に、もう一度その音を思い出しておきたかった。"
+  },
+  "title": "目覚ましの置き場",
+  "story": "「机は、ここにしたの」\n\n紬は椅子を引き、祖父の修一の前で座ってみせた。自分の部屋を持つのは、これが初めてだった。机も椅子も使い慣れたものなのに、座ったままくるりと向きを変えても、誰の邪魔にもならない。それがまだ、妙におかしかった。\n\n「夕方になっても、手元に影が落ちないんだよ。で、本は窓の下」\n\n窓の下の低い本棚には、背丈も色もまちまちな本が並んでいた。修一は部屋をひとわたり見回すと、背表紙を端から目でたどった。\n\n「背の順ってわけじゃないんだな」\n「うん。次に読みたい順」\n\n修一の指が、列の中ほどで半分せり出した薄い本の背に触れた。\n\n「それは読みかけ。どれから読み始めたか、忘れないように」\n\n修一は本を押し戻さず、そっと指を離した。それからベッドの脇まで来て、足を止めた。枕元の棚には、小さな照明が一つあるきりだった。\n\n「ここは、まだ何も置かないのか」\n\n紬は椅子の背に両腕を重ね、その上に顎を預けた。棚の話が出たら切り出すつもりだったのに、いざ聞かれてみると、このまま空けておくのも悪くない気がしてきた。修一は手持ち無沙汰になったのか、外した眼鏡のつるを畳んでは開いた。\n\n「おじいちゃんの目覚まし、あるでしょ。ほら、止めたつもりでも、まだ鳴ってるやつ」\n「上のボタンを、下まで押し込むんだよ」\n「知ってる。おじいちゃん、一回で止めるもん」\n\n前は、隣の部屋であれが鳴ると、紬も布団の中で目を開けた。音が途切れ、廊下をスリッパの足音が通り過ぎるまでが、朝のほんの短い二度寝だった。\n\n「あれ、貸してもらえないかな」\n\n修一は眼鏡をかけ直した。何時に起きるんだと聞かれるかと思いきや、照明の横に手をかざし、目覚ましの幅はこれくらいだとばかりに、親指と人差し指を広げた。\n\n「貸すのはかまわないけど、ここじゃ、もう少し幅がいるな」\n\n紬は立ち上がって照明を棚の奥へずらした。コードが壁との隙間にすとんと落ちる。修一が改めて指を広げると、今度は両脇にわずかながら余裕があった。\n\n「文字盤、枕のほうに向けたら見やすいかな」\n「夜中に目が覚めるたび、いちいち時刻を確かめることになるぞ」\n\n紬は照明の向きだけを少し直し、修一と並んで一歩引いた。さっきまでのように照明が真ん中を占めているより、こうして端に寄せたほうがしっくりきた。\n\n「あしたは、何時に鳴らす？」\n\n修一は棚から目を離さずに聞いた。紬も空いたところに目をやった。時計はまだ祖父の部屋にある。それが明日の朝はここで鳴るのだと思うと、いつもの時刻を口にする前に、もう一度あの音を思い出しておきたかった。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 597,
+        "above": 0.002,
+        "atLevel": 0.025,
+        "sentenceWords": 17.84,
+        "longSentence": 29,
+        "clauses": 0.76,
+        "variety": 0.768
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 621,
+        "above": 0.003,
+        "atLevel": 0.031,
+        "sentenceWords": 18.04,
+        "longSentence": 32,
+        "clauses": 0.769,
+        "variety": 0.775
+      }
+    }
+  }
+}

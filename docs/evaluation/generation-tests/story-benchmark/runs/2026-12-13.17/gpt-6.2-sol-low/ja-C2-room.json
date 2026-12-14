@@ -1,0 +1,100 @@
+{
+  "id": "ja-C2-room",
+  "language": "ja",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:52:20.196Z",
+  "seconds": 58,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "お披露目",
+        "meaning": "the grand unveiling",
+        "reading": "おひろめ"
+      },
+      {
+        "word": "拝見する",
+        "meaning": "to have a look (humbly)",
+        "reading": "はいけんする"
+      },
+      {
+        "word": "遠慮する",
+        "meaning": "to hold back out of politeness",
+        "reading": "えんりょする"
+      },
+      {
+        "word": "よそよそしい",
+        "meaning": "distant, as with a stranger"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "〜てもよろしいでしょうか",
+        "explanation": "This form makes a request for permission sound ceremoniously polite."
+      },
+      {
+        "focus": "〜たっけ",
+        "explanation": "This ending lets a speaker check a memory aloud in a familiar register."
+      }
+    ],
+    "guidance": "Use a tender first-person voice looking back decades later, oddly sure of the order of the tour but less sure of who spoke first. Let the girl chatter in plain speech while her grandfather plays the ceremoniously polite guest. When she switches to polite speech to offer him a seat, make it put real distance between them until he answers in the plain speech he used when they shared a room. Leave unstated her fear that having a room of her own means losing their bedtime reading: his bookmark is still in their unfinished book, the spare chair is angled toward her pillow, and she tests the lamp from his seat.",
+    "story": {
+      "names": [],
+      "characters": [
+        "Girl — proud owner of her first room; narrator looking back",
+        "Grandfather — former roommate and bedtime reader"
+      ],
+      "goal": "Give her grandfather a proper tour of her new room",
+      "problem": "His playful guest manners making a familiar routine suddenly uncertain",
+      "events": [
+        "Grandfather’s ceremonious request at the doorway",
+        "Girl’s brisk tour of desk and bed",
+        "Unfinished book on bedside table, his bookmark still in place",
+        "Girl’s test of the reading lamp from the spare chair",
+        "Stiffly polite offer of the chair",
+        "Grandfather’s plainspoken recollection of where they stopped",
+        "Girl’s return to the marked page",
+        "Book passed into his hands"
+      ],
+      "openThread": "Whether bedtime reading will continue in the new room"
+    }
+  },
+  "draft": {
+    "title": "枕のほうを向いた椅子",
+    "story": "机が先で、次がベッドだった。あれから四十年も経つのに、部屋を案内した順番だけは妙にはっきりしている。戸口で先に口を開いたのがどちらだったかは、いくら思い返してもわからない。私が「どうぞ」と言うのを待つ祖父の顔も、待ちきれずに祖父の袖を引く私の手も、同じくらいよく浮かぶ。\n\n「では、お部屋を拝見してもよろしいでしょうか」\n\n祖父は敷居の手前で背筋を伸ばした。つい前の晩まで同じ部屋に寝ていて、私が布団から足を出すたびに黙って掛け直してくれた人が、である。\n\n「いいよ。まずね、机。ここに座ると窓から電線が見えるの。鳥が来ても、立たないで見てられるよ。で、こっちがベッド。壁にくっつけたから、寝返り打っても落ちない」\n「それは何よりでございます」\n「落ちるとしたら、こっちだけ」\n\n壁と反対の縁を手のひらで叩くと、祖父はそこまで来て、なるほどと身をかがめた。その拍子に、枕元の台に置いた本に目が行った。表紙と背のあいだから、祖父のしおりが少し出ていた。何年も使っている青い紙で、つまむところだけ色が抜けている。私は引っ越しの荷物にその本を入れるとき、一度抜けかけたしおりを、同じページの同じ深さまで押し戻した。\n\nベッドの脇には予備の椅子があった。机に向けると背もたれが通り道に出るので、枕のほうへ斜めに振ってある。私はそこに腰を下ろし、本を膝にのせて、台のランプをつけた。座ってみると、かさの縁がちょうど目の高さに来る。少し下を向ければ、手元は明るいままで、枕には光が当たらない。かさを動かすと、祖父の上着のボタンが一つ、明かりの中に入った。\n\n私は本を持って立った。\n\n「よろしかったら、こちらにお掛けください」\n\n祖父のお披露目ごっこに付き合ったつもりだったのに、言い終わるころには、椅子を勧めた相手の顔をまともに見られなくなっていた。祖父もすぐには座らなかった。戸口ではあれほど似合っていたよそゆきの顔で、私が空けた椅子を見ていた。\n\n「どこまで読んだっけ。犬が先に舟に乗ったとこか」\n\n祖父はそう言って腰を下ろし、壁際に寄せてあった私の上履きを、片足でベッドの下へ押し込んだ。前の部屋でも、夜はいつもそこに入れられた。朝になると私が探すのに。\n\n「犬はまだ岸にいるよ。乗ったのは郵便屋さん」\n\nしおりのところを開いてみると、郵便屋さんはまだ片足しか舟にかけていなかった。私はそこを指で押さえたまま、本を祖父の膝まで運んだ。祖父が両手で受け取ってからも、私の指はしばらくその一行に残っていた。"
+  },
+  "title": "枕のほうを向いた椅子",
+  "story": "机が先で、その次がベッドだった。四十年も経つのに、部屋を案内した順番だけは妙にはっきりしている。戸口でどちらが先に口を開いたかとなると、いくら記憶をたぐってもわからない。私の「どうぞ」を待っている祖父の顔も、待ちきれずに祖父の袖を引く私の手も、同じくらいありありと浮かぶ。\n\n「では、お部屋を拝見してもよろしいでしょうか」\n\n祖父は敷居の手前できちんと背筋を伸ばした。つい前の晩まで同じ部屋で寝ていて、私が布団から足をはみ出させるたびに、黙って掛け直してくれた人が、である。\n\n「いいよ。まずね、机。ここに座ると窓から電線が見えるの。鳥が来ても立たないで見てられるよ。で、こっちがベッド。壁にくっつけたから、寝返り打っても落ちない」\n「それは何よりでございます」\n「落ちるとしたら、こっちだけ」\n\n壁と反対側の縁を手のひらで叩くと、祖父はそこまで来て、なるほどと覗き込んだ。その拍子に、枕元の台に置いた本に目が留まった。ページの間から祖父のしおりが少しのぞいていた。何年も使っている青い紙で、指でつまむところだけ色が抜けている。荷造りのときに一度抜けかけたのを、私は同じページの同じ深さまで押し戻しておいた。\n\nベッドの脇には予備の椅子があった。机のほうに向けると背もたれが通り道に張り出すので、枕のほうへ斜めに振ってある。私はそこに腰を下ろし、本を膝にのせて、台のランプをつけた。かさの縁がちょうど目の高さに来た。少し下に向けてやれば、手元の明るさはそのままで、枕に光が落ちない。かさの角度を変えると、祖父の上着のボタンが一つ、明かりに入った。\n\n私は本を抱えて立ち上がった。\n\n「よろしかったら、こちらにお掛けください」\n\nお披露目なら、お客に椅子を勧めるところまでやらなくちゃ、と思ったのだ。言い終わっても、私は祖父の上着のボタンを見ていた。祖父はすぐには腰を下ろさず、戸口で見せたよそゆきの顔のまま、私が空けた椅子に目を落とした。\n\n「どこまで読んだっけ。犬が先に舟に乗ったとこか」\n\n祖父はそう言って腰を下ろすと、壁際に寄せてあった私の上履きを、片足でベッドの下へ押し込んだ。前の部屋でも、夜になるといつもそうやって布団の下じゃなく、ベッドの下へ入れられた。朝になると私が探すのに。\n\n「犬はまだ岸にいるよ。乗ったのは郵便屋さん」\n\nしおりを挟んだページを開いてみると、郵便屋さんはまだ舟に片足をかけただけだった。私はその一行を指で押さえたまま、本を祖父の膝まで運んだ。祖父が両手で受け取ってからも、しばらく指はそこに残っていた。",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 624,
+        "above": 0.006,
+        "atLevel": 0.006,
+        "sentenceWords": 19,
+        "longSentence": 29,
+        "clauses": 0.56,
+        "variety": 0.751
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 638,
+        "above": 0.008,
+        "atLevel": 0.008,
+        "sentenceWords": 19.56,
+        "longSentence": 29,
+        "clauses": 0.68,
+        "variety": 0.755
+      }
+    }
+  }
+}

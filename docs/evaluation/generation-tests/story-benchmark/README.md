@@ -6,15 +6,17 @@ Generated stories kept with the exact prompts that produced them, to tune story 
 
 | Set | Topics | Use |
 | --- | --- | --- |
-| Validation | Railway tickets (two people, a small problem), `-letter` (one person, mostly narration), `-tree` (a shared activity where nothing goes wrong), `-chapter` (a missing cat) | Tune prompts. Read these stories closely. |
+| Validation | Railway tickets (two people, a small problem), `-letter` (one person, mostly narration), `-room` (a girl shows her grandfather her new room: everyday words, no problem in the topic), `-chapter` (a missing cat) | Tune prompts. Read these stories closely. |
 | Test | Ten everyday topics, `-breakfast` to `-work` | Judge a finished change. |
-| Stress | `-parcel` (a mixed-up parcel) | Watch only; never part of an average. |
+| Stress | `-parcel` (a mixed-up parcel: long noun phrases), `-tree` (planting a tree: words of one subject) | Watch only; never part of an average. |
 
 Every topic is a scene in English, German, Russian and Spanish at A1 to C2 and in Japanese at N5 to N1 and C2. Only `-chapter` is a chapter, at A2 or N4 and B1 or N3, to show whether a longer story stays consistent. The topics are in `scripts/evaluation/story-benchmark.mjs`. Never change one, or scores stop being comparable; add topics instead.
 
 Why two sets: prompts tuned and judged on the same topics may suit only those. Until 2026-12-14 tickets and parcel did both jobs, and both are a mix-up between two people. Earlier results rest on them.
 
 **Parcel stories read longer than they are hard at N5.** They keep saying which of two similar boxes is meant, which adds words but hardly any difficulty. On 2026-12-14, three new ones averaged 8.2 words per narrated sentence, and 23 on other topics 7.2.
+
+**Tree stories need words above the level at A1 and N5.** In prompt 2026-12-13.17's run, four of the five beginner stories read too hard, each only for its words, which the topic itself brings (the hole, the soil, digging).
 
 ## Changing a prompt
 
