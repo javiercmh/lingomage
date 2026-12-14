@@ -33,8 +33,9 @@ export function createGenerationStatusUi({
     const eta = document.createElement('p'); eta.className = 'gen-eta'; eta.hidden = true;
     // The vocabulary warm-up (js/generation/vocab-warmup.js) shows only for runs with a saved language plan.
     root.warmupView = vocabWarmup.createView();
-    Object.assign(root, { stepsToggle: toggle, stepsToggleText: toggleText, stepsList: list, stepsExpanded: false });
-    root.append(bar, toggle, list, status, eta, root.warmupView, createWaitNote()); return root;
+    const waitNote = createWaitNote();
+    Object.assign(root, { stepsToggle: toggle, stepsToggleText: toggleText, stepsList: list, stepsExpanded: false, waitNote });
+    root.append(bar, toggle, list, status, eta, root.warmupView, waitNote); return root;
   }
   function paintCompact(root) {
     const compact = !root.warmupView.hidden, { stepsToggle: toggle, stepsList: list } = root;
@@ -75,6 +76,12 @@ export function createGenerationStatusUi({
       root.stepsToggleText.textContent = summary.text;
     }
     if (root.warmupFor !== op.id) { root.warmupFor = op.id; root.stepsExpanded = false; }
+    // A kept warm-up card was moved out of this progress view into its ready host; give a reused view a fresh one.
+    if (root.warmupView?.kept) {
+      root.warmupView = vocabWarmup.createView();
+      if (typeof root.insertBefore === 'function' && root.waitNote?.parentNode === root) root.insertBefore(root.warmupView, root.waitNote);
+      else root.append(root.warmupView);
+    }
     vocabWarmup.paint(root.warmupView, generationLive() ? op : null);
     paintCompact(root);
     tickProgress();

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { loadFactory, deps } from './support/factory-harness.mjs';
 
 const createGenerationResults = await loadFactory('js/generation/generation-results.js', 'createGenerationResults');
+const createGenerationStatusUi = await loadFactory('js/generation/generation-status-ui.js', 'createGenerationStatusUi');
 const createVocabWarmup = await loadFactory('js/generation/vocab-warmup.js', 'createVocabWarmup');
 const { warmupVisible } = await import('../js/generation/vocab-warmup.js');
 const harnessDocument = globalThis.document;
@@ -132,5 +133,29 @@ globalThis.document = harnessDocument;
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8'), css = await readFile(new URL('../css/style.css', import.meta.url), 'utf8');
   assert.match(css, /#warmup-ready-create:not\(\[hidden\]\) ~ #story-form \{ display: none; \}/);
   assert.match(html, /<div id="warmup-ready-create"[^>]* hidden><\/div>\s*<form id="story-form"/);
+}
+// 7. Reused progress card (Create): keeping the first run's warm-up moves its element out into the ready host;
+// a later run on the same progress card gets a fresh warm-up view and still shows its flashcards.
+{
+  const warmup = createVocabWarmup(deps({ SPEECH_LANGUAGES: { ja: 'ja-JP' }, state: { furigana: true } }));
+  const statusUi = createGenerationStatusUi(deps({ generationLive: () => true, state: { stories: [], notifyWhenReady: false }, vocabWarmup: warmup }));
+  const progress = statusUi.createProgressView();
+  const plan1 = { vocabulary: [{ word: '朝', meaning: 'morning' }], grammar: [], guidance: '' };
+  const plan2 = { vocabulary: [{ word: '夜', meaning: 'night' }], grammar: [], guidance: '' };
+  const op1 = { id: 'create-1', kind: 'create', language: 'ja', stage: 'prose', plan: plan1 };
+  const op2 = { id: 'create-2', kind: 'create', language: 'ja', stage: 'prose', plan: plan2 };
+  statusUi.paintProgress(progress, op1);
+  assert.equal(progress.warmupView.hidden, false, 'first run shows flashcards');
+  const firstView = progress.warmupView;
+  warmup.offer('create-1', 'story-1', { message: 'Your story is ready', onRead() {} });
+  const host = document.createElement('div'); host.hidden = true;
+  assert.equal(warmup.keep('create-1', host), true);
+  warmup.release('story-1');
+  statusUi.paintProgress(progress, op2);
+  assert.notEqual(progress.warmupView, firstView, 'reused progress card replaces the kept warm-up view');
+  assert.equal(progress.warmupView.hidden, false, 'second run shows flashcards');
+  assert.equal(warmup.wasShown('create-2'), true);
+  assert.equal(progress.warmupView.warmup.cards[0].front, '夜');
+  assert.ok(progress.children.includes(progress.warmupView), 'fresh warm-up view is attached to the progress card');
 }
 console.log('PASS warm-up ready offer: offered on the card, kept after the run, no automatic opening, Read and Close');
