@@ -20,7 +20,7 @@ for (const name of Object.keys(base)) {
 // The line under Reading scope names the length for the language and level, and follows a change to any of the three.
 app = await bootApp({files: {...base, 'data/settings.json': '{"targetLanguages":{"de":"enabled","ja":"enabled"},"standardizedLevels":{"de":"A1","ja":"N5"}}'}});
 {
-  const helper = () => app.el('scope-description').textContent;
+  const helper = () => app.el('scope-description').textContent.replaceAll('\u2060', '').replaceAll('\u00a0', ' ');
   const choose = (id, value) => { app.el(id).value = value; app.dispatch(id, 'change'); };
   choose('language', 'de'); assert.match(helper(), /50–90 words/);
   app.click(app.buttonWithText(app.el('reading-scope-group'), 'Chapter')); assert.match(helper(), /150–250 words/);

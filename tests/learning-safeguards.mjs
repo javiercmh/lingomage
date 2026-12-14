@@ -35,7 +35,8 @@ const story = (language='de', length='short') => {
   assert.equal(prompts.scopeGuide('longer', 'de', 'A1'), chapter, 'saved Longer passage reads as Chapter');
   // The learner sees the length the prompt asks for.
   for (const [language, level] of [['de','A1'],['de','A2'],['es','B1'],['en','B2'],['ru','C2'],['ja','N5'],['ja','N4'],['ja','N3'],['ja','N1']]) for (const scope of ['scene','chapter']) {
-    const shown = scopeHelper({description: 'General', scope, language, difficulty: level});
+    const raw = scopeHelper({description: 'General', scope, language, difficulty: level}), shown = raw.replaceAll('\u2060', '').replaceAll('\u00a0', ' ');
+    assert.match(raw, /, about\u00a0\u2060[\d,]+\u2060–\u2060[\d,]+\u2060\u00a0(words|characters)\.$/, 'a wrapped line keeps the length whole');
     const length = /roughly ([\d,]+–[\d,]+ (?:words|characters));/.exec(prompts.scopeGuide(scope, language, level))[1];
     assert.ok(shown.endsWith(`, about ${length}.`), `${language} ${level} ${scope}: ${shown}`);
   }
