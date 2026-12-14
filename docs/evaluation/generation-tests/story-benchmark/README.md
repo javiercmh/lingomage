@@ -21,12 +21,31 @@ Why two sets: prompts tuned and judged on the same topics may suit only those. U
 ## Changing a prompt
 
 1. Choose the validation topics that show the problem (`--topics`) and write them twice (`--copies 2`), only for the languages and levels the change affects. The same prompts can give very different stories: two N5 breakfast stories averaged 7.6 and 10 words per sentence.
-2. Read them, adjust the prompt and repeat.
+2. Read them with the [questions below](#reading-the-stories), adjust the prompt and repeat.
 3. Once it is finished, write the test topics for those levels. Judge them as a group, never by one story.
 4. If a test story leads to another prompt change, move its topic to validation. Keep at least six test topics; add new ones if needed.
 5. Before a release, test three topics at every level, others than last time.
 
 Live runs use ChatGPT plan allowance: ask first, and say how many stories. Each needs two or three requests.
+
+## Reading the stories
+
+Ask what is in the text, not how good it is, and note the passage each answer rests on. There is no total score; describe the set, for example "4 of 20 change nothing".
+
+| Criterion | Question | Warning sign |
+| --- | --- | --- |
+| Change | What is different at the end for someone: knowledge, feeling, relationship, decision or situation? | Nothing |
+| Curiosity | Where does a reader want to know something, and what? | Nowhere |
+| Turn | What makes the moment worth telling: an obstacle, choice, discovery, memory, question or surprise? | None |
+| Conflict | If something goes wrong, does it come from the idea, from a person's wish or character, or from chance alone? | Chance alone, and the story would work without it |
+| Ending | Does the last paragraph stay in the moment, ask an open question, plan another day, settle everything or sum up? | One kind dominates the set |
+| Tone | Which feelings occur? | Only warm ones across the set |
+| Said or shown | Does the narrator name the main feeling or motive, or do actions show it? | Only named, from B1 or N3 up |
+| Clarity | Is it always clear who speaks and who has what? | Any unclear passage |
+| Language | Which phrases are wrong or unnatural? | Any |
+| Sameness | Do stories on one topic share their turn, ending, central object or relationship? | Most of them do |
+
+Flat stories lack change or curiosity. Sameness shows only when stories on one topic are read side by side. Level, sentence length and returning words are measured by the commands below. These questions are a reading aid from tuning prompts; nobody has tested whether two readers answer them alike.
 
 ## Commands
 
