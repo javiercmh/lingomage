@@ -17,6 +17,7 @@ export function createWordNote({
     if (popover.hidden) { if (wasDefine) renderReaderGeneration(); return; }
     popover.hidden = true;
     if (restoreFocus) state.wordNoteTrigger?.focus();
+    state.wordNoteTrigger?.removeAttribute?.('aria-expanded'); state.wordNoteTrigger?.removeAttribute?.('aria-controls');
     state.wordNoteTrigger = null;
     document.querySelectorAll('.gloss-note-trigger[aria-expanded="true"]').forEach(button => { button.removeAttribute('aria-expanded'); button.removeAttribute('aria-controls'); });
     if (wasDefine) renderReaderGeneration();
@@ -117,6 +118,7 @@ export function createWordNote({
       if (note.word && !sameForm) {
         const form = document.createElement('span'); form.className = 'word-note-form'; form.textContent = localize(`Dictionary form: ${canonical}`); item.append(form);
       }
+      if (note.reading) { const reading = document.createElement('span'); reading.className = 'word-note-form'; reading.lang = 'ja'; reading.textContent = note.reading; item.append(reading); }
       item.append(meaning); popover.append(item);
     }
     if (helpId) {

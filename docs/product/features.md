@@ -14,7 +14,7 @@ What LingoMage does now, its confirmed requirements and its defaults. Interactio
 | Help | Explain a selection, Define a word as a saved vocabulary note, More detail, edit and delete saved follow-up questions, examples, device Translate, Speak | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Listening | Chapter listening with a sentence player | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Reader | Chapter brief: the chapter's request under the title, with a read-only sheet that opens Rewrite filled in | [PED-004](../pedagogy/PED-004-level-guided-generation.md#decisions) |
-| Reader | Check yourself: optional, unscored questions about the chapter, written on request, beside New chapter, with words to use and the story's sentences to compare | [PED-007](../pedagogy/PED-007-story-question.md) |
+| Reader | Check yourself: optional, unscored questions about the chapter, written on request, beside New chapter, with words to use, a hint from the story and a sample answer | [PED-007](../pedagogy/PED-007-story-question.md) |
 | Story growth | Continue, Rewrite as alternate paths, each with its own request, delete single chapters, a chapter and its successors, or paths, rebuild derived story memory from saved chapters | [PED-003](../pedagogy/PED-003-story-memory-and-paths.md) |
 | Library | Local stories, latest-activity hero, sort, language filter, rename, bulk delete | `DESIGN.md` (navigation only) |
 | Profile | Time in LingoMage, Most looked up with detail sheet, language list and levels | [PED-005](../pedagogy/PED-005-consultation-signals.md) |

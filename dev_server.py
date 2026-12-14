@@ -522,7 +522,8 @@ class Handler(SimpleHTTPRequestHandler):
                 response_text = self.mock_notes(request_data, data.get('instructions') or '')
             elif request_data.get('kind') == 'question':
                 questions = ['What do they do after the market?', 'What do they buy there?', 'Why do they go to the market?']
-                response_text = json.dumps({'question': questions[len(request_data.get('asked', [])) % len(questions)]})
+                response_text = json.dumps({'question': questions[len(request_data.get('asked', [])) % len(questions)], 'answer': [1],
+                                            'sample': 'Anna kauft Brot auf dem Markt.', 'words': [{'word': 'Markt', 'meaning': 'market', 'form': 'Markt'}, {'word': 'kaufen', 'meaning': 'to buy', 'form': 'kauft'}]})
             elif request_data.get('kind') == 'define':
                 response_text = self.mock_define(request_data)
             elif request_data.get('kind') in {'explain', 'translate', 'examples'}:
