@@ -49,6 +49,10 @@ Code lives in `js/`: `app.js` starts and wires the app, `bridge.js` talks to App
 
 Contributors and coding agents start with [AGENTS.md](AGENTS.md). See also the [pedagogical decisions](docs/pedagogy/README.md) and the [development tools](docs/architecture/overview.md#development-tools) for reading data, word lists and story tests.
 
+## Scientific collaboration
+
+LingoMage's design is documented in the [research evidence log](docs/research/README.md), [pedagogical decisions](docs/pedagogy/README.md) and [learning evaluation plan](docs/evaluation/learning-evaluation-plan.md). If you are a researcher interested in collaborating on reading difficulty, natural reading behaviour or language-learning evaluation with LingoMage, please reach out via the contact details on my [GitHub profile](https://github.com/javiercmh).
+
 ## Licence
 
 LingoMage's own code and content are under the [MIT licence](LICENSE). The word lists packaged under `data/` come from other projects and keep their own licences, which the MIT licence does not replace:
