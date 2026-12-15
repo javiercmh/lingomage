@@ -12,12 +12,13 @@ const quantile = (values, share) => { const sorted = [...values].sort((a, b) => 
 const round = (value, places) => Math.round(value * 10 ** places) / 10 ** places;
 const KEYS = {above: 3, atLevel: 3, sentenceWords: 1, longSentence: 1, clauses: 2, variety: 3}, LIMITS = ['above', 'sentenceWords', 'longSentence', 'clauses'];
 
-const found = {}, lists = {}, web = LEVELS.map(() => []);
+const found = {}, lists = {}, web = LEVELS.map(() => []), ruWhole = LEVELS.map(() => []);
 for (const {language, source, rank, text, names} of await levelledTexts(folder)) {
   const result = analyzeText(text, language, (language === 'ja' ? JLPT : LEVELS)[rank], lists[language] ??= loadLists(language), {names});
   if (!(result?.measures.words >= MIN_WORDS)) continue;
   // Ranges come from whole sentences of narration only.
   if (result.measures.aroundSpeech) result.measures.sentenceWords = result.measures.longSentence = null;
+  if (language === 'ru' && source !== 'ru-cefr-short') { ruWhole[rank].push(result.measures); continue; }
   (found[language] ??= LEVELS.map(() => []))[rank].push(result.measures);
   if (language === 'es' && source !== 'cervantes-exams') web[rank].push(result.measures);
 }
@@ -34,12 +35,18 @@ const mean = rank => {
   const found = lenders.map(levels => levels[rank]).filter(Boolean);
   return Object.fromEntries(Object.keys(KEYS).map(key => [key, [0, 1].map(end => found.reduce((sum, item) => sum + item[key][end], 0) / found.length)]));
 };
-// Russian sentences are measured from A1 to B1 only: fragments end at 30 words, which would cut the long sentences of
-// higher levels short. Variety stays borrowed, because a bundle mixes five subjects.
+// Russian vocabulary comes from RU-CEFR-Short bundles at every level; sentences, clauses and variety come from whole
+// texts (MSU Media Library and SPbGU TRKI exams) where a level has at least 15 of them (A2 to C1), falling back to
+// RU-CEFR-Short sentences at A1 and borrowed values at C2.
 measured.ru = LEVELS.map((_, rank) => {
-  const {variety, ...own} = quantiles(bundles[rank], rank), borrowed = mean(rank), short = rank < 3;
-  if (!short) for (const key of ['sentenceWords', 'longSentence', 'clauses']) delete own[key];
-  return {texts: bundles[rank].length, assumed: short ? ['variety'] : ['sentenceWords', 'longSentence', 'clauses', 'variety'], ...borrowed, ...own};
+  const {variety: _v, ...fromBundles} = quantiles(bundles[rank], rank), borrowed = mean(rank), whole = ruWhole[rank];
+  if (whole.length >= 15) {
+    const {above: _a, atLevel: _l, ...fromWhole} = quantiles(whole, rank);
+    return {texts: bundles[rank].length + whole.length, ...borrowed, ...fromBundles, ...fromWhole};
+  }
+  const short = rank < 3;
+  if (!short) for (const key of ['sentenceWords', 'longSentence', 'clauses']) delete fromBundles[key];
+  return {texts: bundles[rank].length, assumed: short ? ['variety'] : ['sentenceWords', 'longSentence', 'clauses', 'variety'], ...borrowed, ...fromBundles};
 });
 // Japanese sentence lengths are measured on graded readers where a level has enough of them (N5 to N1). Above, the
 // borrowed values are scaled by the highest measured level; C2 keeps a wide upper end, since fiction for adults runs
@@ -60,7 +67,10 @@ for (const levels of Object.values(measured)) {
 for (const item of measured.ja) delete item.clauses;
 const languages = Object.fromEntries(Object.entries(measured).map(([language, levels]) => [language, levels.map(item => Object.fromEntries(Object.entries(item).map(([key, value]) => [key, KEYS[key] ? value.map(number => round(number, KEYS[key])) : value])))]));
 // What an A2, B1, N4 or N3 draft with long sentences is shortened to: the middle of the level's published texts (PED-004).
-for (const [language, levels] of Object.entries(languages)) for (const rank of [1, 2]) levels[rank].sentenceAim = round(quantile(found[language][rank].map(item => item.sentenceWords).filter(Number.isFinite), 0.5), 1);
+for (const [language, levels] of Object.entries(languages)) for (const rank of [1, 2]) {
+  const pool = language === 'ru' && ruWhole[rank].length >= 15 ? ruWhole[rank] : found[language][rank];
+  levels[rank].sentenceAim = round(quantile(pool.map(item => item.sentenceWords).filter(Number.isFinite), 0.5), 1);
+}
 const lines = Object.entries(languages).map(([language, levels]) => `    "${language}": [\n${levels.map(item => `      ${JSON.stringify(item)}`).join(',\n')}\n    ]`);
 fs.writeFileSync(path.join(DATA, 'level-ranges.json'), `{
   "version": ${JSON.stringify(LEVEL_CHECK_VERSION)},

@@ -112,8 +112,8 @@ for (const [language, text, length] of [
   assert.equal(tags.sentenceWords, 2); assert.equal(compareWithRange({...tags, atLevel: 0}, 'de', 'B1', ranges).reads, 'inside');
 }
 assert.equal(compareWithRange(plain, 'it', 'A1', ranges), null);
-// Russian sentences are measured from A1 to B1, vocabulary at every level; only the rest is borrowed.
-assert.deepEqual(ranges.languages.ru.map(item => item.assumed.includes('sentenceWords')), [false, false, false, true, true, true]); assert.ok(ranges.languages.ru.every(item => !item.assumed.includes('above')));
+// Russian sentences are measured from A1 to C1, vocabulary at every level; only C2 sentences and A1/C2 variety are borrowed.
+assert.deepEqual(ranges.languages.ru.map(item => Boolean(item.assumed?.includes('sentenceWords'))), [false, false, false, false, false, true]); assert.ok(ranges.languages.ru.every(item => !item.assumed?.includes('above')));
 // Spanish is measured at every level. Its A1 limits hold back a draft with short sentences but too many hard words.
 assert.ok(ranges.languages.es.every(item => item.texts >= 15 && !item.assumed));
 assert.deepEqual(compareWithRange({...plain, above: 0.06}, 'es', 'A1', ranges).measures, ['above']);

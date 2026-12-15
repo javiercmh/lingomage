@@ -77,14 +77,23 @@ export async function levelledTexts(folder) {
   }
   // Russian fragments are too short to measure alone, so five neighbours of a level make one text of about 120 words;
   // the file is already in random order. They come without a list of names: a capital inside a sentence marks one.
+  const russianNames = text => [...text.matchAll(/(?<=[\p{Ll}\d,;:] [«"]?)\p{Lu}[\p{L}-]+/gu)].map(match => match[0]);
   const fragments = CEFR.map(() => new Set());
   for (const [, quoted, plain, level] of (await local(path.join(folder, 'ru-cefr-short.csv'), RUSSIAN)).matchAll(/^(?:"((?:[^"]|"")*)"|([^",\n]*)),([1-6])\r?$/gm)) fragments[level - 1].add((quoted?.replaceAll('""', '"') ?? plain).trim());
   fragments.forEach((set, rank) => {
     const list = [...set];
     for (let start = 0; start + BUNDLE <= list.length; start += BUNDLE) {
       const text = list.slice(start, start + BUNDLE).join('\n');
-      texts.push({language: 'ru', source: 'ru-cefr-short', rank, text, names: [...text.matchAll(/(?<=[\p{Ll}\d,;:] [«"]?)\p{Lu}[\p{L}-]+/gu)].map(match => match[0])});
+      texts.push({language: 'ru', source: 'ru-cefr-short', rank, text, names: russianNames(text)});
     }
   });
+  // Whole human-graded Russian texts (MSU Media Library A1-B2 and SPbGU TRKI exams B2-C2), collected by russian-texts.py.
+  const russianWhole = path.join(folder, 'ru.json');
+  if (fs.existsSync(russianWhole)) {
+    for (const {level, source, text} of JSON.parse(fs.readFileSync(russianWhole, 'utf8'))) {
+      const rank = CEFR.indexOf(level);
+      if (rank >= 0) texts.push({language: 'ru', source, rank, text, names: russianNames(text)});
+    }
+  }
   return texts;
 }
