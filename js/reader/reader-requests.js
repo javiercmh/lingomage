@@ -29,12 +29,12 @@ export function createReaderRequests({
     // state.requestId, so this request keeps its own id and never touches that slot.
     const shared = !config.alongsideNotes;
     if (shared && state.requestId) throw new Error('Another AI request is still running. Wait for it to finish before starting another.');
-    if (!ai.available) throw new Error('Connect an AI provider in App² Settings → AI first.');
+    if (!ai.available) throw new Error(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Connect an AI provider in App² Settings → AI first.');
     const model = state.models.find(item => item.id === config.model); if (!model) throw new Error(String(config.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model first.');
     const { providers } = await ai.providers();
     const connected = providers?.filter(provider => provider.connected) || [];
     const provider = connected.find(item => item.id === (config.providerId || state.providerId)) || connected[0];
-    if (!provider) throw new Error('Connect an AI provider in App² Settings → AI first.');
+    if (!provider) throw new Error(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Connect an AI provider in App² Settings → AI first.');
     if (config.providerId && provider.id !== config.providerId) throw new Error('The available AI provider changed. Choose a model in Settings first.');
     const providerId = provider.id;
     if (shared) state.requestId = 'starting';

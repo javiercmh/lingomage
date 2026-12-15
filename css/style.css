@@ -1242,13 +1242,27 @@ select.field.target-explanation { padding-right: 40px; }
 ::highlight(question-answer) { background-color: var(--highlight-bg); color: inherit; }
 
 #host-services { scroll-margin-top: calc(var(--app-inset-top, 0px) + 12px); }
-#add-service { margin: 0; padding: 0; border: 0; }
-#add-service > summary { color: var(--accent-text); }
-#add-service > summary::before { content: '+'; font-size: 22px; font-weight: 400; }
-#add-service[open] > summary { margin: 0; }
+.services-header { min-height: 54px; }
+.services-header-icon { flex: none; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); }
+.services-header-icon svg { width: 20px; height: 20px; color: var(--muted); }
+.services-body { margin-top: 6px; }
+.service-list { display: flex; flex-direction: column; }
+.service-item { min-height: 58px; padding: 10px 0; }
+.service-icon { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--tint); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
+.service-item .service-icon svg { width: 20px; height: 20px; color: var(--ink); }
+.service-item .service-state { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.service-item .service-state.is-connected { color: var(--success-text); }
+.service-add-btn { min-height: 46px; margin-top: 10px; border: 1px solid var(--line-field); border-radius: 12px; background: transparent; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.service-add-btn:hover { background: var(--tint-hover); }
+.service-picker-list { display: flex; flex-direction: column; gap: 10px; }
+.service-picker-row { min-height: 58px; padding: 10px 12px; border-radius: 16px; }
+.service-picker-icon { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--accent-tint); color: var(--accent-icon); display: inline-flex; align-items: center; justify-content: center; }
+.service-picker-icon svg { width: 18px; height: 18px; color: var(--accent-icon); }
+.service-picker-row .service-picker-chevron { color: var(--muted); }
+.service-icon svg.icon-fill, .service-picker-icon svg.icon-fill { fill: currentColor; stroke: none; }
+.service-icon svg.icon-stroke, .service-picker-icon svg.icon-stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .service-row { min-height: 48px; font-size: 14px; font-weight: 600; }
 .service-row::after { content: ''; width: 7px; height: 7px; flex: none; border: solid var(--muted); border-width: 2px 2px 0 0; transform: rotate(45deg); margin: 0 6px 0 auto; }
 .service-row .helper { margin: 0 0 0 auto; font-weight: 400; }
 .service-row:has(.helper)::after { margin-left: 0; }
-#available-services { padding-left: 20px; }
-#host-device .settings-section-label, #host-services .settings-section-label { margin-bottom: 4px; }
+#host-device .settings-section-label, #host-services .settings-section-label, #host-updates .settings-section-label { margin-bottom: 4px; }

@@ -5,7 +5,7 @@ import { localize, t } from '../core/i18n.js';
 import { progressSummary } from './generation-progress.js';
 import { remainingText, remainingTime, estimateGeneration, timingSamples } from './generation-timing.js';
 import { lightTaskConfig } from '../core/light-model.js';
-import { hasNotificationPermission, requestNotificationPermission, openNotificationSettings, notify } from '../bridge.js';
+import { ai, hasNotificationPermission, requestNotificationPermission, openNotificationSettings, notify } from '../bridge.js';
 import { continueChapterNumber } from '../core/story-model.js';
 
 export function createGenerationStatusUi({
@@ -172,7 +172,7 @@ export function createGenerationStatusUi({
   function paintNotificationControls() {
     document.querySelectorAll('.gen-wait').forEach(paintWaitNote);
     $('notify-ready').checked = state.notifyWhenReady;
-    const hint = $('notify-ready-status'), text = permissionMissing() ? t('Notifications are off for LingoMage. Allow them in App²: LingoMage menu → Permissions.') : '';
+    const hint = $('notify-ready-status'), text = permissionMissing() ? t(ai.hostSettings ? 'Notifications are off for LingoMage. Allow them in Settings → Device → Notification permissions.' : 'Notifications are off for LingoMage. Allow them in App²: LingoMage menu → Permissions.') : '';
     hint.textContent = text; hint.hidden = !text;
   }
   function setReadyNotifications(on) {

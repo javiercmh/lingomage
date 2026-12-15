@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 let run = 0;
 
 function createElement(registry, document, id = '') {
-  const values = {id, children: [], dataset: {}, style: {}, hidden: false, disabled: false, value: '', textContent: '', className: '', checked: false, handlers: {}, attributes: {}};
+  const values = {id, children: [], dataset: {}, style: {}, hidden: false, open: false, disabled: false, value: '', textContent: '', className: '', checked: false, handlers: {}, attributes: {}, classes: new Set()};
   const stub = function () {};
   const element = new Proxy(stub, {
     get(_, key) {
@@ -17,13 +17,15 @@ function createElement(registry, document, id = '') {
       if (key === 'options' || key === 'childNodes') return values.children;
       if (key === 'append') return (...nodes) => { values.children.push(...nodes); };
       if (key === 'replaceChildren') return (...nodes) => { values.children = nodes; };
+      if (key === 'showModal') return () => { values.open = true; };
+      if (key === 'close') return () => { values.open = false; };
       if (key === 'addEventListener') return (type, handler) => { (values.handlers[type] ||= []).push(handler); };
-      if (key === 'setAttribute') return (name, value) => { values.attributes[name] = String(value); };
+      if (key === 'setAttribute') return (name, value) => { values.attributes[name] = String(value); if (name === 'class') { values.className = String(value); values.classes = new Set(String(value).split(/\s+/).filter(Boolean)); } };
       if (key === 'getAttribute') return name => values.attributes[name] ?? null;
       if (key === 'removeAttribute') return name => { delete values.attributes[name]; };
       if (key === 'focus') return () => { document.activeElement = element; };
       if (key in values) return values[key];
-      if (key === 'classList') return {add() {}, remove() {}, toggle() {}, contains: () => false};
+      if (key === 'classList') return {add: (...names) => names.forEach(n => values.classes.add(n)), remove: (...names) => names.forEach(n => values.classes.delete(n)), toggle: (name, force) => { const on = force === undefined ? !values.classes.has(name) : Boolean(force); values.classes[on ? 'add' : 'delete'](name); return on; }, contains: name => values.classes.has(name)};
       if (key === 'getBoundingClientRect') return () => ({top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0});
       if (key === 'getClientRects' || key === 'querySelectorAll') return () => [];
       if (key === 'closest' || key === 'matches' || key === 'contains') return () => null;
@@ -37,7 +39,7 @@ function createElement(registry, document, id = '') {
 }
 
 // files: {'data/settings.json': '...'}; absent keys are missing files. Returns the booted app's test handles.
-export async function bootApp({files = {}, seedDefaults = true, hostSettings} = {}) {
+export async function bootApp({files = {}, seedDefaults = true, hostSettings, hostUpdates} = {}) {
   const store = new Map();
   const read = name => fs.readFileSync(path.join(root, name), 'utf8');
   store.set('file:data/learning-profiles.json', read('data/learning-profiles.json'));
@@ -46,7 +48,7 @@ export async function bootApp({files = {}, seedDefaults = true, hostSettings} = 
   const registry = new Map(), document = {activeElement: null, documentElement: null, body: null, head: null, visibilityState: 'visible', title: ''};
   const elementFor = id => { if (!registry.has(id)) registry.set(id, createElement(registry, document, id)); return registry.get(id); };
   Object.assign(document, {
-    getElementById: elementFor, querySelector: () => createElement(registry, document), querySelectorAll: () => [],
+    getElementById: elementFor, querySelector: () => createElement(registry, document), querySelectorAll: selector => selector === '.view' ? ['view-create', 'view-library', 'view-profile', 'view-settings'].map(elementFor) : [],
     createElement: () => createElement(registry, document), createElementNS: () => createElement(registry, document), createTextNode: () => createElement(registry, document), createRange: () => createElement(registry, document),
     addEventListener() {}, removeEventListener() {}
   });
@@ -54,7 +56,7 @@ export async function bootApp({files = {}, seedDefaults = true, hostSettings} = 
   const control = {failKeys: new Set(), reloads: 0};
   const windowHandlers = [];
   const stubs = {
-    document, window: globalThis, AppSettings: hostSettings,
+    document, window: globalThis, AppSettings: hostSettings, AppUpdates: hostUpdates,
     // Stored keys are enumerable own properties, as in a browser (the bridge lists files with Object.keys).
     localStorage: new Proxy({}, {
       get: (_, key) => ({

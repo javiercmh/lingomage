@@ -20,6 +20,8 @@
     "providers": [
       "chatgpt",
       "openrouter",
+      "gemini",
+      "claude",
       "custom"
     ]
   },

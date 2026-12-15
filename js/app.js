@@ -1,7 +1,7 @@
 import { localize, t } from './core/i18n.js';
 import { lightTasks } from './core/light-model.js';
 import { hasMultipleLocales, languageKey, localeLabel, selectedLocale } from './core/locales.js';
-import { ai, readFile, writeFile, writeFileAsync, listFiles, selectionMenu } from './bridge.js';
+import { ai, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu } from './bridge.js';
 import { createSelectionMenuRouter } from './core/selection-menu.js';
 import { SPEECH_RATES } from './reader/reader-player.js';
 import { parseContent, validateStory } from './generation/learning-validation.js';
@@ -191,7 +191,7 @@ function setView(name) {
   });
   document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === `view-${name}`));
   if (name === 'library') renderLibrary();
-  if (name === 'settings') refreshServices();
+  if (name === 'settings') { refreshServices(); refreshUpdates(); }
   if (name === 'profile') { renderStats(); renderLookups(); startStatsRefresh(); } else stopStatsRefresh();
   if (name === 'profile' || name === 'settings') { if (name === 'profile') renderTargetLanguageSettings(); if (state.storageBlocked) showStorageErrors(); }
   window.scrollTo(0, 0);
@@ -242,48 +242,185 @@ $('background-context').addEventListener('change', () => {
   if (!trySaveSettings()) return;
   if (!state.backgroundStoryContext) stopBackgroundContext().catch(() => {});
 });
-// A single settings surface. Only the host can collect credentials or change device permissions.
+// A single settings surface matching App². Only the host can collect credentials or change device permissions.
+const PROVIDER_PATHS = {
+  chatgpt: { fill: true, d: 'M22.28 9.82a5.98 5.98 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .75 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07Zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5ZM3.6 18.3a4.47 4.47 0 0 1-.54-3.01l.14.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65ZM2.34 7.9A4.49 4.49 0 0 1 4.71 5.92V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4 14.01a4.5 4.5 0 0 1-1.66-6.12Zm16.6 3.85-5.84-3.39L15.12 7.2a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.41-.66Zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66ZM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.79 2.76a.79.79 0 0 0-.39.68v6.72Zm1.1-2.36 2.6-1.5 2.61 1.5v3l-2.6 1.5-2.61-1.5v-3Z' },
+  openrouter: { fill: false, d: 'M3 12h17m-5-5 5 5-5 5M3 4h5l4 8M3 20h5l4-8' },
+  gemini: { fill: true, d: 'M12 2C12.8 7.2 16.8 11.2 22 12c-5.2.8-9.2 4.8-10 10-.8-5.2-4.8-9.2-10-10 5.2-.8 9.2-4.8 10-10Z' },
+  claude: { fill: true, d: 'M7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Zm5.65-4C11.83 7.67 9.61 6 7 6a6 6 0 1 0 5.65 8H17v4h4v-4h2v-4H12.65Z' },
+  custom: { fill: true, d: 'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 14H4V8h16v10Zm-8-4H8v-2h4v2Zm6 0h-4v-2h4v2Z' }
+};
+function iconSvg(pathData, fill, extraClass = '') {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const kind = fill ? 'icon-fill' : 'icon-stroke';
+  svg.setAttribute('class', extraClass ? `${kind} ${extraClass}` : kind);
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', pathData);
+  svg.appendChild(path);
+  return svg;
+}
+function serviceIcon(kind, wrapperClass) {
+  const box = document.createElement('span');
+  box.className = wrapperClass;
+  box.setAttribute('aria-hidden', 'true');
+  const spec = PROVIDER_PATHS[kind] || PROVIDER_PATHS.custom;
+  box.append(iconSvg(spec.d, spec.fill));
+  return box;
+}
+function chevronSvg(className = '') {
+  return iconSvg('m9 6 6 6-6 6', false, className);
+}
+
 let serviceRevision = 0;
+let servicesExpanded = false;
+let lastAvailableCount = 0;
+function paintServicesHeader(connectedCount) {
+  const hasConnected = connectedCount > 0;
+  const open = hasConnected && servicesExpanded;
+  $('services-body').hidden = !open;
+  $('services-header').setAttribute('aria-expanded', String(open));
+  const d = !hasConnected ? 'M12 5v14M5 12h14' : open ? 'm18 15-6-6-6 6' : 'm6 9 6 6 6-6';
+  $('services-header-icon').replaceChildren(iconSvg(d, false));
+}
 async function refreshServices() {
   if (!ai.hostSettings || state.storageBlocked) return;
   const revision = ++serviceRevision;
   $('host-services').hidden = false;
+  if ($('model-footer')) $('model-footer').textContent = t('Manage AI services in Settings.');
   try {
     const status = await ai.hostSettings('status');
     if (revision !== serviceRevision) return;
-    const names = {chatgpt:'ChatGPT', openrouter:'OpenRouter', custom:t('Custom endpoint')};
-    const rows = [], available = [];
+    const names = { chatgpt: 'ChatGPT', openrouter: 'OpenRouter', gemini: 'Gemini', claude: 'Claude', custom: t('Custom endpoint') };
+    const summaries = {
+      chatgpt: t('Sign in with your ChatGPT account'),
+      openrouter: t('Connect with an OpenRouter API key'),
+      gemini: t('Connect with a Google AI Studio API key'),
+      claude: t('Connect with a Claude API key'),
+      custom: t('Use your own compatible server')
+    };
+    const rows = [], available = [], enabledNames = [], connectedNames = [];
     const focused = document.activeElement?.dataset.service;
-    for (const {id, connected} of status.providers) {
-      if (!Object.hasOwn(names, id)) continue;
-      const row = document.createElement('button');
-      row.type = 'button';
-      row.className = 'model-row service-row';
-      row.dataset.service = id;
-      row.setAttribute('aria-haspopup', 'dialog');
-      const label = document.createElement('span');
-      label.textContent = names[id];
-      if (!connected) row.setAttribute('aria-label', names[id] + ' · ' + t('Connect'));
-      row.append(label);
-      if (connected) {
-        const detail = document.createElement('span');
-        detail.className = 'helper';
-        detail.textContent = status.active === id ? t('Active') : t('Connected');
-        row.append(detail);
+    for (const { id, name, connected, enabled, canAdd } of status.providers || []) {
+      const kind = id.startsWith('custom') ? 'custom' : id;
+      const defaultName = names[kind] || id;
+      const baseTitle = (id === 'custom' && (!name || name === 'Custom endpoint')) ? t('Custom endpoint') : (name || defaultName);
+      const isConnected = Boolean(connected && !canAdd);
+      if (isConnected) {
+        const isEnabled = enabled !== false;
+        connectedNames.push(baseTitle);
+        if (isEnabled) enabledNames.push(baseTitle);
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'model-row service-item';
+        row.dataset.service = id;
+        row.setAttribute('aria-haspopup', 'dialog');
+        const text = document.createElement('span');
+        text.className = 'share-row-text';
+        const title = document.createElement('b');
+        title.textContent = baseTitle;
+        const stateText = document.createElement('small');
+        stateText.className = `service-state${isEnabled ? ' is-connected' : ''}`;
+        stateText.textContent = !isEnabled ? t('Hidden') : status.active === id ? t('Active') : t('Connected');
+        text.append(title, stateText);
+        row.append(serviceIcon(kind, 'service-icon'), text, chevronSvg());
+        row.addEventListener('click', () => openService('provider', id));
+        rows.push(row);
+      } else {
+        const pickerTitle = (canAdd || id === 'custom') && (!name || canAdd || name === 'Custom endpoint') ? t('Custom endpoint') : baseTitle;
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'share-row share-row-btn service-picker-row';
+        row.dataset.service = id;
+        row.setAttribute('aria-haspopup', 'dialog');
+        const text = document.createElement('span');
+        text.className = 'share-row-text';
+        const title = document.createElement('b');
+        title.textContent = pickerTitle;
+        const helper = document.createElement('small');
+        helper.className = 'helper';
+        helper.textContent = summaries[kind] || '';
+        text.append(title, helper);
+        row.append(serviceIcon(kind, 'service-picker-icon'), text, chevronSvg('service-picker-chevron'));
+        row.addEventListener('click', () => {
+          $('service-picker-dialog')?.close?.();
+          openService('provider', id);
+        });
+        available.push(row);
       }
-      row.addEventListener('click', () => openService('provider', id));
-      (connected ? rows : available).push(row);
     }
+    lastAvailableCount = available.length;
     $('service-list').replaceChildren(...rows);
     $('available-services').replaceChildren(...available);
     $('add-service').hidden = !available.length;
-    if (!available.length) $('add-service').open = false;
+    if (!rows.length) {
+      $('services-summary').textContent = t('No services added');
+    } else if (enabledNames.length) {
+      $('services-summary').textContent = t('{names} · available', { names: enabledNames.join(', ') });
+    } else {
+      $('services-summary').textContent = t('{names} · hidden from apps', { names: connectedNames.join(', ') });
+    }
+    paintServicesHeader(rows.length);
+    if (!available.length && $('service-picker-dialog')?.open) $('service-picker-dialog').close();
     if (focused) [...rows, ...available].find(row => row.dataset.service === focused)?.focus({preventScroll:true});
     $('host-notifications').hidden = !status.notifications;
     $('host-backup').hidden = !status.backup;
-    $('host-device').hidden = !status.notifications && !status.backup;
+    if ($('host-permissions')) $('host-permissions').hidden = !status.permissions;
+    $('host-device').hidden = !status.notifications && !status.backup && !status.permissions;
     $('service-error').hidden = true;
   } catch { if (revision === serviceRevision) serviceError(); }
+}
+$('services-header')?.addEventListener('click', () => {
+  if (!$('service-list').children.length) {
+    if (lastAvailableCount) $('service-picker-dialog')?.showModal?.();
+  } else {
+    servicesExpanded = !servicesExpanded;
+    paintServicesHeader($('service-list').children.length);
+  }
+});
+$('add-service')?.addEventListener('click', () => {
+  if (lastAvailableCount) $('service-picker-dialog')?.showModal?.();
+});
+$('service-picker-close')?.addEventListener('click', () => $('service-picker-dialog')?.close?.());
+$('service-picker-dialog')?.addEventListener('click', event => {
+  if (event.target === $('service-picker-dialog')) $('service-picker-dialog').close();
+});
+let updateRevision = 0;
+function formatVersion(version) {
+  const clean = String(version || '').trim();
+  if (!clean) return '';
+  return /^v/i.test(clean) ? clean : `v${clean}`;
+}
+async function refreshUpdates() {
+  const section = $('host-updates');
+  if (!section) return;
+  if (!updates.available || state.storageBlocked) {
+    section.hidden = true;
+    return;
+  }
+  const revision = ++updateRevision;
+  section.hidden = false;
+  try {
+    const info = await updates.status();
+    if (revision !== updateRevision) return;
+    if (info?.availableVersion) {
+      $('host-updates-label').textContent = t('Update available');
+      $('host-updates-detail').textContent = formatVersion(info.availableVersion);
+    } else if (info?.hostAvailableVersion) {
+      $('host-updates-label').textContent = t('App² update available');
+      $('host-updates-detail').textContent = formatVersion(info.hostAvailableVersion);
+    } else {
+      $('host-updates-label').textContent = t('Check for updates');
+      $('host-updates-detail').textContent = formatVersion(info?.version);
+    }
+    $('host-updates-error').hidden = true;
+  } catch {
+    if (revision === updateRevision) {
+      $('host-updates-label').textContent = t('Check for updates');
+      $('host-updates-detail').textContent = '';
+    }
+  }
 }
 function serviceError() {
   $('service-error').textContent = t('Could not open settings. Try again.');
@@ -297,17 +434,41 @@ async function openService(action, provider) {
 }
 $('host-notifications').addEventListener('click', () => openService('notifications'));
 $('host-backup').addEventListener('click', () => openService('backup'));
-window.addEventListener('lingomage:services', () => {
-  window.chimeraSettingsRequested = false;
-  setView('settings');
-  $('add-service').open = true;
-  $('host-services').scrollIntoView({block:'start'});
+$('host-permissions')?.addEventListener('click', () => openService('permissions'));
+$('host-updates-open')?.addEventListener('click', async () => {
+  try {
+    $('host-updates-error').hidden = true;
+    await updates.open();
+  } catch {
+    $('host-updates-error').textContent = t('Could not open updates. Try again.');
+    $('host-updates-error').hidden = false;
+  }
 });
-for (const event of ['focus', 'app2:ai:connection', 'chimera:settings']) {
+async function openServicesSection() {
+  window.chimeraSettingsRequested = false;
+  window.app2SettingsRequested = false;
+  servicesExpanded = true;
+  setView('settings');
+  $('host-services').scrollIntoView({block:'start'});
+  await refreshServices();
+  if (!$('service-list').children.length && lastAvailableCount) {
+    $('service-picker-dialog')?.showModal?.();
+  }
+}
+window.addEventListener('lingomage:services', openServicesSection);
+window.addEventListener('app2:open-settings', openServicesSection);
+for (const event of ['focus', 'app2:ai:connection', 'chimera:settings', 'app2:settings']) {
   window.addEventListener(event, () => {
-    if ($('view-settings').classList.contains('active')) refreshServices();
+    if ($('view-settings').classList.contains('active')) {
+      refreshServices();
+      refreshUpdates();
+    }
+    if (event === 'app2:settings') refreshModels();
   });
 }
+window.addEventListener('app2:updates', () => {
+  if ($('view-settings').classList.contains('active')) refreshUpdates();
+});
 
 $('open-settings').addEventListener('click', () => { setView('settings'); $('settings-back').focus({ preventScroll: true }); });
 $('settings-back').addEventListener('click', () => { setView('profile'); $('open-settings').focus({ preventScroll: true }); });
@@ -670,4 +831,4 @@ if (restoredStory) {
   openReader(restoredStory);
 }
 
-if (ai.hostSettings && window.chimeraSettingsRequested) window.dispatchEvent(new Event('lingomage:services'));
+if (ai.hostSettings && (window.chimeraSettingsRequested || window.app2SettingsRequested)) openServicesSection();

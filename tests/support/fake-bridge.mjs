@@ -11,6 +11,7 @@ export const bridge = {
   selectionMenu: { available: false, set() {} },
   share: { available: false, text: async () => ({ launched: true }), file: async () => ({ launched: true }) },
   save: { available: false, text: async () => ({ saved: true }) },
+  updates: { available: false, status: async () => null, open: async () => false },
   notify: () => false,
   hasNotificationPermission: () => false,
   requestNotificationPermission: async () => false,
@@ -19,7 +20,7 @@ export const bridge = {
 };
 export const isNative = false;
 export const ai = bridge.ai, speech = bridge.speech, translation = bridge.translation;
-export const selectionMenu = bridge.selectionMenu, share = bridge.share, save = bridge.save;
+export const selectionMenu = bridge.selectionMenu, share = bridge.share, save = bridge.save, updates = bridge.updates;
 export function readFile(path) { return files.get(path) ?? ''; }
 export function writeFile(path, text) { files.set(path, String(text)); return true; }
 export async function writeFileAsync(path, text) { return writeFile(path, text); }

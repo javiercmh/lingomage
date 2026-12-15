@@ -12,7 +12,7 @@ import { parallelLimitFor } from '../generation/generation-pipeline.js';
 import { recoverySummary, failureInfo, appendFailureDetails, discardFailureMessage } from '../generation/generation-errors.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { selectedLocale } from '../core/locales.js';
-import { bindAiSetupButton, canOpenAiSetup } from '../core/ai-setup.js';
+import { canOpenAiSetup } from '../core/ai-setup.js';
 
 export function createCreateFlow({
   $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeScope, guideFor, noteParts, notifyStopped, openReader, persistReaderStory,
@@ -78,11 +78,22 @@ export function createCreateFlow({
   }
   // No connected provider: a "Set up AI" button where App² can open its AI settings, written directions elsewhere.
   async function showAiSetup() {
+    if (ai.hostSettings) {
+      $('form-error').textContent = t('Connect an AI service in Settings.');
+      $('form-ai-setup').hidden = false;
+      return;
+    }
     const canOpen = await canOpenAiSetup();
-    $('form-error').textContent = ai.hostSettings ? t('Connect an AI service in Settings.') : canOpen ? t('Connect an AI provider in App² to write stories.') : t('Open App² → Settings → AI and connect a provider, then return here.');
+    $('form-error').textContent = canOpen ? t('Connect an AI provider in App² to write stories.') : t('Open App² → Settings → AI and connect a provider, then return here.');
     $('form-ai-setup').hidden = !canOpen;
   }
-  bindAiSetupButton($('form-ai-setup'), message => { $('form-error').textContent = message; });
+  $('form-ai-setup').addEventListener('click', () => {
+    if (ai.hostSettings) {
+      window.dispatchEvent(new Event('lingomage:services'));
+      return;
+    }
+    ai.openSettings().catch(error => { $('form-error').textContent = error?.message || String(error); });
+  });
   $('story-form').addEventListener('submit', generate);
   $('language').addEventListener('change', () => populateDifficulty());
   $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); describeScope($('reading-scope')); });

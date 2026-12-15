@@ -8,7 +8,10 @@ const status = {
     { id: 'openrouter', connected: true },
     { id: 'custom', connected: true }
   ],
-  active: 'openrouter'
+  active: 'openrouter',
+  notifications: true,
+  backup: true,
+  permissions: false
 };
 const hostSettings = {
   postMessage(message) {
@@ -30,15 +33,28 @@ const app = await bootApp({
 const lastCall = action => calls.findLast(call => call.action === action)?.options;
 const connected = app.el('service-list');
 const available = app.el('available-services');
-const disclosure = app.el('add-service');
-const rows = container => container.children.map(row => row.children.map(label => label.textContent));
+const addBtn = app.el('add-service');
+const picker = app.el('service-picker-dialog');
+const header = app.el('services-header');
+const body = app.el('services-body');
+const rows = container => container.children.map(row => row.children[1].children.map(label => label.textContent));
 
 assert.deepEqual(lastCall('theme'), { provider: '', theme: 'light' }, 'the saved theme reaches the host on startup');
 app.dispatch('open-settings', 'click');
 await Promise.resolve();
-assert.equal(disclosure.hidden, false);
+await Promise.resolve();
+
+assert.equal(app.el('services-summary').textContent, 'OpenRouter, Custom endpoint · available');
+assert.equal(body.hidden, true, 'starts collapsed with connected services');
+assert.equal(addBtn.hidden, false);
 assert.deepEqual(rows(connected), [['OpenRouter', 'Active'], ['Custom endpoint', 'Connected']]);
-assert.deepEqual(rows(available), [['ChatGPT']]);
+assert.deepEqual(rows(available), [['ChatGPT', 'Sign in with your ChatGPT account']]);
+assert.equal(app.el('host-permissions').hidden, true, 'Chimera keeps Permissions hidden');
+assert.equal(app.el('host-updates').hidden, true, 'Chimera keeps App updates hidden');
+
+app.dispatch('services-header', 'click');
+assert.equal(body.hidden, false, 'header expands AI services list');
+assert.equal(header.getAttribute('aria-expanded'), 'true');
 
 app.el('app-theme').value = 'dark';
 app.dispatch('app-theme', 'change');
@@ -46,8 +62,12 @@ assert.deepEqual(lastCall('theme'), { provider: '', theme: 'dark' }, 'manual the
 
 window.dispatchEvent(new Event('lingomage:services'));
 await Promise.resolve();
-assert.equal(disclosure.open, true, 'the host shortcut opens the disclosure');
+await Promise.resolve();
+assert.equal(body.hidden, false, 'the host shortcut expands AI services');
+app.dispatch('add-service', 'click');
+assert.equal(picker.open, true, 'Add another service opens the provider picker sheet');
 app.click(available.children[0]);
+assert.equal(picker.open, false, 'choosing a provider closes the sheet');
 assert.deepEqual(lastCall('provider'), { provider: 'chatgpt', theme: 'dark' }, 'the provider dialog receives the current theme');
 
 app.el('app-theme').value = 'system';
@@ -57,9 +77,10 @@ assert.equal(lastCall('theme').followSystem, true, 'Phone theme clears the nativ
 status.providers[0].connected = true;
 app.dispatch('open-settings', 'click');
 await Promise.resolve();
+await Promise.resolve();
 assert.deepEqual(rows(connected), [['ChatGPT', 'Connected'], ['OpenRouter', 'Active'], ['Custom endpoint', 'Connected']]);
 assert.deepEqual(rows(available), []);
-assert.equal(disclosure.hidden, true, 'the disclosure is hidden once every service is connected');
-assert.equal(disclosure.open, false, 'hiding the disclosure also closes it');
+assert.equal(addBtn.hidden, true, 'Add another service hides once every service is connected');
+assert.equal(picker.open, false, 'picker sheet closes when nothing remains to add');
 
-console.log('PASS standalone settings: provider grouping, connection labels, host shortcut and resolved theme payloads');
+console.log('PASS standalone settings: App²-style service card, picker sheet, connection labels, host shortcut and resolved theme payloads');

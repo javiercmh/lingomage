@@ -409,16 +409,30 @@ if (UPDATES) UPDATES.onmessage = event => {
   if (!pending) return;
   clearTimeout(pending.timer);
   updateRequests.delete(result.id);
-  pending.resolve(Boolean(result.opened));
+  if (result.error) {
+    pending.reject(new Error(result.error.message || result.error.code || 'Update request failed.'));
+    return;
+  }
+  pending.resolve(Object.hasOwn(result, 'value') ? (result.value ?? null) : Boolean(result.opened));
 };
 export const updates = {
   available: Boolean(UPDATES),
+  status() {
+    if (!UPDATES || !window.AppSettings) return Promise.resolve(null);
+    const id = `update-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => { updateRequests.delete(id); reject(new Error('Update status timed out.')); }, 5000);
+      updateRequests.set(id, { resolve, reject, timer });
+      try { UPDATES.postMessage(JSON.stringify({ id, action: 'status' })); }
+      catch (error) { clearTimeout(timer); updateRequests.delete(id); reject(error); }
+    });
+  },
   open() {
     if (!UPDATES) return Promise.reject(new Error('App updates require a supported App² host.'));
     const id = `update-${Date.now()}-${Math.random().toString(36).slice(2)}`;
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => { updateRequests.delete(id); reject(new Error('Update review did not open.')); }, 10000);
-      updateRequests.set(id, { resolve, timer });
+      updateRequests.set(id, { resolve, reject, timer });
       try { UPDATES.postMessage(JSON.stringify({ id, action: 'open' })); }
       catch (error) { clearTimeout(timer); updateRequests.delete(id); reject(error); }
     });
