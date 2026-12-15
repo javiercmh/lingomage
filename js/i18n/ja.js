@@ -4,6 +4,7 @@ export default {
   'Custom endpoint': 'カスタムエンドポイント',
   'Active': '使用中',
   'Connected': '接続済み',
+  'Add AI service': 'AIサービスを追加',
   'Connect': '接続',
   'Device': '端末',
   'Notification permissions': '通知の許可',

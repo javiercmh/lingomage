@@ -32,4 +32,6 @@ Standalone connection rows use the app language. Native credential and permissio
 - New interface text: wrap it in `t()`/`tn()` and add the key to all four catalogs. `tests/display-languages.mjs` fails on missing keys, placeholders or plural forms. It cannot find text that was never wrapped, or templates passed to `localize()` without a matching key.
 - New language: add it to `DISPLAY_LANGUAGES` and `ENGLISH_NAMES`, add its catalog and list it in `manifest.json`; for explanations, extend the language sets in `js/generation/learning-validation.js`.
 
+In standalone Settings, LingoMage translates “Add AI service” and the connection labels. Provider names retain their branding. The host supplies the text inside native sign-in dialogs.
+
 Translations are drafted by AI and corrected from user feedback; no qualified reviewer has checked them.

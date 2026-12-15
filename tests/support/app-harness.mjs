@@ -16,6 +16,7 @@ function createElement(registry, document, id = '') {
       if (key === 'then') return undefined;
       if (key === 'options' || key === 'childNodes') return values.children;
       if (key === 'append') return (...nodes) => { values.children.push(...nodes); };
+      if (key === 'replaceChildren') return (...nodes) => { values.children = nodes; };
       if (key === 'addEventListener') return (type, handler) => { (values.handlers[type] ||= []).push(handler); };
       if (key === 'setAttribute') return (name, value) => { values.attributes[name] = String(value); };
       if (key === 'getAttribute') return name => values.attributes[name] ?? null;
@@ -36,7 +37,7 @@ function createElement(registry, document, id = '') {
 }
 
 // files: {'data/settings.json': '...'}; absent keys are missing files. Returns the booted app's test handles.
-export async function bootApp({files = {}, seedDefaults = true} = {}) {
+export async function bootApp({files = {}, seedDefaults = true, hostSettings} = {}) {
   const store = new Map();
   const read = name => fs.readFileSync(path.join(root, name), 'utf8');
   store.set('file:data/learning-profiles.json', read('data/learning-profiles.json'));
@@ -53,7 +54,7 @@ export async function bootApp({files = {}, seedDefaults = true} = {}) {
   const control = {failKeys: new Set(), reloads: 0};
   const windowHandlers = [];
   const stubs = {
-    document, window: globalThis,
+    document, window: globalThis, AppSettings: hostSettings,
     // Stored keys are enumerable own properties, as in a browser (the bridge lists files with Object.keys).
     localStorage: new Proxy({}, {
       get: (_, key) => ({
@@ -65,6 +66,7 @@ export async function bootApp({files = {}, seedDefaults = true} = {}) {
       getOwnPropertyDescriptor: (_, key) => store.has(key) ? {value: store.get(key), enumerable: true, configurable: true, writable: true} : undefined
     }),
     addEventListener: (type, handler) => windowHandlers.push([type, handler]), removeEventListener() {},
+    dispatchEvent: event => { for (const [type, handler] of windowHandlers) if (type === event.type) handler(event); return true; },
     matchMedia: () => ({matches: false, addEventListener() {}}), innerWidth: 400, innerHeight: 800, scrollTo() {},
     location: {reload: () => { control.reloads++; }}, history: {pushState() {}, back() {}, state: null}, visualViewport: null, getComputedStyle: () => ({}),
     XMLHttpRequest: class { open() {} setRequestHeader() {} send() { this.status = 0; } },
@@ -75,6 +77,7 @@ export async function bootApp({files = {}, seedDefaults = true} = {}) {
     Event: class { constructor(type) { this.type = type; } }, CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail; } }
   };
   for (const [key, value] of Object.entries(stubs)) Object.defineProperty(globalThis, key, {value, configurable: true, writable: true});
+  document.defaultView = globalThis;
   Object.defineProperty(globalThis, 'navigator', {value: {userAgent: 'node'}, configurable: true});
   await import(`${pathToFileURL(path.join(root, 'js/app.js')).href}?run=${++run}`);
   await new Promise(resolve => setTimeout(resolve, 0));

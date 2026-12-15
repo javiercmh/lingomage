@@ -13,14 +13,16 @@ export function resolveTheme(setting, prefersLight = false) {
   return 'dark';
 }
 
-export function applyTheme(resolved, { document: doc = globalThis.document } = {}) {
+export function applyTheme(resolved, { document: doc = globalThis.document, preference = resolved } = {}) {
   const mode = resolved === 'light' ? 'light' : 'dark';
   if (doc?.documentElement) {
+    doc.documentElement.dataset.themePreference = normalizeTheme(preference);
     doc.documentElement.dataset.theme = mode;
     doc.documentElement.style.colorScheme = mode;
   }
   const meta = doc?.querySelector?.('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', THEME_COLORS[mode]);
+  doc?.defaultView?.dispatchEvent(new Event('lingomage:theme'));
   return mode;
 }
 
@@ -28,7 +30,7 @@ export function createThemeControl({ $, state, trySaveSettings, document: doc = 
   const select = $('app-theme');
   const media = typeof win?.matchMedia === 'function' ? win.matchMedia('(prefers-color-scheme: light)') : null;
   const prefersLight = () => Boolean(media?.matches);
-  const apply = () => applyTheme(resolveTheme(state.theme, prefersLight()), { document: doc });
+  const apply = () => applyTheme(resolveTheme(state.theme, prefersLight()), { document: doc, preference: state.theme });
 
   function syncTheme() {
     const value = normalizeTheme(state.theme);

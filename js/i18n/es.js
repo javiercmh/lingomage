@@ -4,6 +4,7 @@ export default {
   'Custom endpoint': 'Servidor personalizado',
   'Active': 'Activo',
   'Connected': 'Conectado',
+  'Add AI service': 'Añadir servicio de IA',
   'Connect': 'Conectar',
   'Device': 'Dispositivo',
   'Notification permissions': 'Permisos de notificaciones',

@@ -11,7 +11,7 @@ try {
   savedTheme = parsed?.theme;
 } catch { /* app.js reports unreadable settings */ }
 const prefersLight = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: light)').matches;
-applyTheme(resolveTheme(savedTheme, prefersLight));
+applyTheme(resolveTheme(savedTheme, prefersLight), { preference: savedTheme });
 const code = resolveAppLanguage(setting);
 if (code !== 'en') {
   try { configureLanguage(code, (await import(`./i18n/${code}.js`)).default); translatePage(document); }

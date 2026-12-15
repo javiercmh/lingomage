@@ -252,25 +252,33 @@ async function refreshServices() {
     const status = await ai.hostSettings('status');
     if (revision !== serviceRevision) return;
     const names = {chatgpt:'ChatGPT', openrouter:'OpenRouter', custom:t('Custom endpoint')};
-    const rows = [];
+    const rows = [], available = [];
     const focused = document.activeElement?.dataset.service;
     for (const {id, connected} of status.providers) {
       if (!Object.hasOwn(names, id)) continue;
       const row = document.createElement('button');
       row.type = 'button';
-      row.className = 'secondary-btn service-row';
+      row.className = 'model-row service-row';
       row.dataset.service = id;
       row.setAttribute('aria-haspopup', 'dialog');
       const label = document.createElement('span');
       label.textContent = names[id];
-      const detail = document.createElement('span');
-      detail.textContent = (connected ? status.active === id ? t('Active') : t('Connected') : t('Connect')) + ' ›';
-      row.append(label, detail);
+      if (!connected) row.setAttribute('aria-label', names[id] + ' · ' + t('Connect'));
+      row.append(label);
+      if (connected) {
+        const detail = document.createElement('span');
+        detail.className = 'helper';
+        detail.textContent = status.active === id ? t('Active') : t('Connected');
+        row.append(detail);
+      }
       row.addEventListener('click', () => openService('provider', id));
-      rows.push(row);
+      (connected ? rows : available).push(row);
     }
     $('service-list').replaceChildren(...rows);
-    if (focused) rows.find(row => row.dataset.service === focused)?.focus({preventScroll:true});
+    $('available-services').replaceChildren(...available);
+    $('add-service').hidden = !available.length;
+    if (!available.length) $('add-service').open = false;
+    if (focused) [...rows, ...available].find(row => row.dataset.service === focused)?.focus({preventScroll:true});
     $('host-notifications').hidden = !status.notifications;
     $('host-backup').hidden = !status.backup;
     $('host-device').hidden = !status.notifications && !status.backup;
@@ -292,6 +300,7 @@ $('host-backup').addEventListener('click', () => openService('backup'));
 window.addEventListener('lingomage:services', () => {
   window.chimeraSettingsRequested = false;
   setView('settings');
+  $('add-service').open = true;
   $('host-services').scrollIntoView({block:'start'});
 });
 for (const event of ['focus', 'app2:ai:connection', 'chimera:settings']) {

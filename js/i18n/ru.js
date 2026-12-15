@@ -4,6 +4,7 @@ export default {
   'Custom endpoint': 'Свой сервер',
   'Active': 'Используется',
   'Connected': 'Подключено',
+  'Add AI service': 'Добавить сервис ИИ',
   'Connect': 'Подключить',
   'Device': 'Устройство',
   'Notification permissions': 'Разрешения на уведомления',

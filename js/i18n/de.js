@@ -4,6 +4,7 @@ export default {
   'Custom endpoint': 'Eigener Endpunkt',
   'Active': 'Aktiv',
   'Connected': 'Verbunden',
+  'Add AI service': 'KI-Dienst hinzufügen',
   'Connect': 'Verbinden',
   'Device': 'Gerät',
   'Notification permissions': 'Benachrichtigungsrechte',

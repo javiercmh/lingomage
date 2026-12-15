@@ -149,9 +149,16 @@ function hostSettings(action, provider = '') {
     };
     const timer = setTimeout(() => finish({error:true}), 5000);
     settingsCalls.set(id, finish);
-    try { settingsChannel.postMessage(JSON.stringify({id, action, options:{provider}})); }
+    const { theme, themePreference } = document.documentElement.dataset;
+    const options = { provider, theme };
+    if (themePreference === 'system') options.followSystem = true;
+    try { settingsChannel.postMessage(JSON.stringify({id, action, options})); }
     catch { finish({error:true}); }
   });
+}
+
+if (settingsChannel) {
+  window.addEventListener('lingomage:theme', () => hostSettings('theme').catch(() => {}));
 }
 
 export const ai = {
