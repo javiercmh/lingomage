@@ -128,7 +128,34 @@ async function aiCapabilities() {
 }
 const aiSessionSupport = async () => !!(await aiCapabilities());
 
+// Standalone hosts return public connection metadata only. Credentials stay in native UI.
+const settingsChannel = window.AppSettings;
+const settingsCalls = new Map();
+let settingsSequence = 0;
+if (settingsChannel) settingsChannel.onmessage = event => {
+  let response;
+  try { response = JSON.parse(event.data); } catch { return; }
+  const callback = settingsCalls.get(response.id);
+  if (callback) callback(response);
+};
+function hostSettings(action, provider = '') {
+  return new Promise((resolve, reject) => {
+    const id = 'settings-' + (++settingsSequence);
+    const finish = response => {
+      clearTimeout(timer);
+      settingsCalls.delete(id);
+      if (response.error) reject(new Error('Settings unavailable'));
+      else resolve(response.value);
+    };
+    const timer = setTimeout(() => finish({error:true}), 5000);
+    settingsCalls.set(id, finish);
+    try { settingsChannel.postMessage(JSON.stringify({id, action, options:{provider}})); }
+    catch { finish({error:true}); }
+  });
+}
+
 export const ai = {
+  hostSettings: settingsChannel ? hostSettings : null,
   // Channel presence only; discover connection separately via providers().
   available: !!AI || !!DEV?.mockAi || !!DEV?.liveAi,
   developmentMock: !AI && !!DEV?.mockAi,
@@ -209,9 +236,9 @@ export const ai = {
   },
   // App² Settings → AI shown over this app, so the user connects a provider without leaving.
   // -> boolean: false in browsers (also with the development AI servers) and on older hosts.
-  settingsSupported: async () => !!AI && !!(await aiCapabilities())?.settings?.includes?.('ai'),
+  settingsSupported: async () => !!settingsChannel || !!AI && !!(await aiCapabilities())?.settings?.includes?.('ai'),
   // -> true once the screen is shown. Call from a user action. Errors: unsupported, not_visible.
-  openSettings: () => aiCall('openSettings'),
+  openSettings: () => settingsChannel ? Promise.resolve(window.dispatchEvent(new Event('lingomage:services'))) : aiCall('openSettings'),
   // Cancels and releases the native request; subsequent result() may be not_found.
   cancel: async (id) => { const result = await aiCall('cancel', { requestId: id }); aiResults.delete(id); return result; },
   // Release terminal results only after durable save or handled failure. -> true

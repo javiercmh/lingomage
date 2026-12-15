@@ -23,6 +23,7 @@ export function createModelSettings({
       if (!provider) {
         state.models = [];
         $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close();
+        if (ai.hostSettings) { $('ai-setup').hidden = true; $('ai-settings').hidden = true; return; }
         const helper = $('ai-setup').querySelector('.helper');
         helper.textContent = ai.developmentLive
           ? t('ChatGPT is not connected in Codex. Run `codex login`, then restart the development server with --chatgpt.')
@@ -34,6 +35,7 @@ export function createModelSettings({
         }
         return;
       }
+      if (ai.hostSettings) $('ai-settings').hidden = false;
       const hadModel = !!state.model;
       const providerChanged = !!state.providerId && state.providerId !== provider.id;
       if (providerChanged) { state.model = ''; state.reasoning = ''; state.lightModel = ''; state.lightReasoning = ''; state.models = []; }

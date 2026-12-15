@@ -80,4 +80,17 @@ for (const [supported, shown] of [[true, true], [false, false]]) {
   assert.match($('form-error').textContent, shown ? /^Connect an AI provider in App²/ : /^Open App² → Settings → AI/);
   if (shown) { await $('form-ai-setup').dispatch('click'); assert.equal(fake.opened(), 1); }
 }
+{
+  host({ supported: true });
+  bridge.ai.hostSettings = async () => ({ providers: [] });
+  const { $, api } = settings();
+  await api.refreshModels();
+  assert.equal($('ai-setup').hidden, true, 'standalone connections replace the App² setup card');
+  assert.equal($('ai-settings').hidden, true, 'no empty model header until connected');
+  host({ supported: true, connected: true });
+  await api.refreshModels();
+  assert.equal($('ai-settings').hidden, false);
+  assert.equal($('model-controls').hidden, false);
+  delete bridge.ai.hostSettings;
+}
 console.log('PASS Set up AI is offered only where App² can open Settings → AI, opens it, reports a failed open and hides once a provider connects; a failed model list offers Try again instead');

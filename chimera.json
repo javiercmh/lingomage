@@ -25,9 +25,9 @@
   },
   "ui": {
     "orientation": "any",
-    "settingsEntry": "menu"
+    "settingsEntry": "integrated"
   },
   "signing": {
-    "android": "LINGOMAGE_RELEASE_*"
+    "android": "APPAPP_RELEASE_*"
   }
 }

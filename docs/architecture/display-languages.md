@@ -8,7 +8,7 @@ The interface is available in English, German, Spanish, Japanese and Russian (`D
 | Explanation language (default) | `explanationLanguage`: a language code, or `app` | AI-written notes, explanations, plan meanings and translations, from the next request on | Same as App language |
 | Explanation language (one language) | `explanationLanguages`: a map from the base code of the language being learned (`es` for every region) to a language code | The same, for that language; kept after Stop learning | The default |
 
-App² screens, the device translator and story text are not affected.
+Standalone connection rows use the app language. Native credential and permission dialogs, App² screens, the device translator and story text are not affected.
 
 ## Interface wording
 

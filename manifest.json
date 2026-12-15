@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -272,6 +272,7 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.8.0": ["Manage AI connections and backups from Profile → Settings in the standalone app."],
       "1.7.0": [
         "Use LingoMage in English, German, Spanish, Japanese or Russian, and learn English too",
         "Choose a regional variety for each language you learn",

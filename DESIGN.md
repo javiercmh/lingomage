@@ -233,6 +233,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 
 ### Settings
 
+- Standalone apps use a single Profile gear. Group service connections above model choices, with the current connection state beside each service. Keep credentials and device permissions in native dialogs.
 - A separate view from the Profile gear: a 44px back button (focus returns to the gear), then one card of sections under small uppercase labels. The footer says settings save automatically. Reader preferences stay in the reader.
 - **Helpers:** every option has a one- or two-line helper naming its benefit and any extra AI requests or conditions.
 - **Order:** Language, Appearance, AI models, Vocabulary notes, While you read, then a closed Advanced [disclosure](#disclosure) for technical options.

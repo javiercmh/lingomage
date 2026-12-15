@@ -1,5 +1,15 @@
 // Russian (вы). Keys are the English interface wording; see docs/architecture/display-languages.md.
 export default {
+  'AI services': 'Сервисы ИИ',
+  'Custom endpoint': 'Свой сервер',
+  'Active': 'Используется',
+  'Connected': 'Подключено',
+  'Connect': 'Подключить',
+  'Device': 'Устройство',
+  'Notification permissions': 'Разрешения на уведомления',
+  'Backup & restore': 'Резервное копирование и восстановление',
+  'Could not open settings. Try again.': 'Не удалось открыть настройки. Попробуйте ещё раз.',
+  'Connect an AI service in Settings.': 'Подключите сервис ИИ в настройках.',
   'Workspace needs attention': 'Нужно проверить данные приложения',
   'Retry loading': 'Загрузить снова',
   'Build a story': 'Создайте историю',

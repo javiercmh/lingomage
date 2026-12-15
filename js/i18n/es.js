@@ -1,5 +1,15 @@
 // Spanish (neutral, tú). Keys are the English interface wording; see docs/architecture/display-languages.md.
 export default {
+  'AI services': 'Servicios de IA',
+  'Custom endpoint': 'Servidor personalizado',
+  'Active': 'Activo',
+  'Connected': 'Conectado',
+  'Connect': 'Conectar',
+  'Device': 'Dispositivo',
+  'Notification permissions': 'Permisos de notificaciones',
+  'Backup & restore': 'Copia de seguridad y restauración',
+  'Could not open settings. Try again.': 'No se pudieron abrir los ajustes. Inténtalo de nuevo.',
+  'Connect an AI service in Settings.': 'Conecta un servicio de IA en Ajustes.',
   'Workspace needs attention': 'El espacio de trabajo necesita atención',
   'Retry loading': 'Volver a cargar',
   'Build a story': 'Crea una historia',

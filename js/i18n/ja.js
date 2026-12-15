@@ -1,5 +1,15 @@
 // Japanese (です・ます). Keys are the English interface wording; see docs/architecture/display-languages.md.
 export default {
+  'AI services': 'AIサービス',
+  'Custom endpoint': 'カスタムエンドポイント',
+  'Active': '使用中',
+  'Connected': '接続済み',
+  'Connect': '接続',
+  'Device': '端末',
+  'Notification permissions': '通知の許可',
+  'Backup & restore': 'バックアップと復元',
+  'Could not open settings. Try again.': '設定を開けませんでした。もう一度お試しください。',
+  'Connect an AI service in Settings.': '設定でAIサービスに接続してください。',
   'Workspace needs attention': 'ワークスペースの確認が必要です',
   'Retry loading': '再読み込み',
   'Build a story': '練習のための',

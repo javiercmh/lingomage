@@ -191,6 +191,7 @@ function setView(name) {
   });
   document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === `view-${name}`));
   if (name === 'library') renderLibrary();
+  if (name === 'settings') refreshServices();
   if (name === 'profile') { renderStats(); renderLookups(); startStatsRefresh(); } else stopStatsRefresh();
   if (name === 'profile' || name === 'settings') { if (name === 'profile') renderTargetLanguageSettings(); if (state.storageBlocked) showStorageErrors(); }
   window.scrollTo(0, 0);
@@ -241,6 +242,64 @@ $('background-context').addEventListener('change', () => {
   if (!trySaveSettings()) return;
   if (!state.backgroundStoryContext) stopBackgroundContext().catch(() => {});
 });
+// A single settings surface. Only the host can collect credentials or change device permissions.
+let serviceRevision = 0;
+async function refreshServices() {
+  if (!ai.hostSettings || state.storageBlocked) return;
+  const revision = ++serviceRevision;
+  $('host-services').hidden = false;
+  try {
+    const status = await ai.hostSettings('status');
+    if (revision !== serviceRevision) return;
+    const names = {chatgpt:'ChatGPT', openrouter:'OpenRouter', custom:t('Custom endpoint')};
+    const rows = [];
+    const focused = document.activeElement?.dataset.service;
+    for (const {id, connected} of status.providers) {
+      if (!Object.hasOwn(names, id)) continue;
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'secondary-btn service-row';
+      row.dataset.service = id;
+      row.setAttribute('aria-haspopup', 'dialog');
+      const label = document.createElement('span');
+      label.textContent = names[id];
+      const detail = document.createElement('span');
+      detail.textContent = (connected ? status.active === id ? t('Active') : t('Connected') : t('Connect')) + ' ›';
+      row.append(label, detail);
+      row.addEventListener('click', () => openService('provider', id));
+      rows.push(row);
+    }
+    $('service-list').replaceChildren(...rows);
+    if (focused) rows.find(row => row.dataset.service === focused)?.focus({preventScroll:true});
+    $('host-notifications').hidden = !status.notifications;
+    $('host-backup').hidden = !status.backup;
+    $('host-device').hidden = !status.notifications && !status.backup;
+    $('service-error').hidden = true;
+  } catch { if (revision === serviceRevision) serviceError(); }
+}
+function serviceError() {
+  $('service-error').textContent = t('Could not open settings. Try again.');
+  $('service-error').hidden = false;
+}
+async function openService(action, provider) {
+  try {
+    $('service-error').hidden = true;
+    await ai.hostSettings(action, provider);
+  } catch { serviceError(); $('service-error').scrollIntoView({block:'nearest'}); }
+}
+$('host-notifications').addEventListener('click', () => openService('notifications'));
+$('host-backup').addEventListener('click', () => openService('backup'));
+window.addEventListener('lingomage:services', () => {
+  window.chimeraSettingsRequested = false;
+  setView('settings');
+  $('host-services').scrollIntoView({block:'start'});
+});
+for (const event of ['focus', 'app2:ai:connection', 'chimera:settings']) {
+  window.addEventListener(event, () => {
+    if ($('view-settings').classList.contains('active')) refreshServices();
+  });
+}
+
 $('open-settings').addEventListener('click', () => { setView('settings'); $('settings-back').focus({ preventScroll: true }); });
 $('settings-back').addEventListener('click', () => { setView('profile'); $('open-settings').focus({ preventScroll: true }); });
 document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => setView(tab.dataset.view)));
@@ -601,3 +660,5 @@ if (restoredStory) {
   state.readerHistoryEntry = true;
   openReader(restoredStory);
 }
+
+if (ai.hostSettings && window.chimeraSettingsRequested) window.dispatchEvent(new Event('lingomage:services'));

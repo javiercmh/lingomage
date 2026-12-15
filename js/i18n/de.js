@@ -1,5 +1,15 @@
 // German (du). Keys are the English interface wording; see docs/architecture/display-languages.md.
 export default {
+  'AI services': 'KI-Dienste',
+  'Custom endpoint': 'Eigener Endpunkt',
+  'Active': 'Aktiv',
+  'Connected': 'Verbunden',
+  'Connect': 'Verbinden',
+  'Device': 'Gerät',
+  'Notification permissions': 'Benachrichtigungsrechte',
+  'Backup & restore': 'Sichern und wiederherstellen',
+  'Could not open settings. Try again.': 'Einstellungen konnten nicht geöffnet werden. Versuch es erneut.',
+  'Connect an AI service in Settings.': 'Verbinde in den Einstellungen einen KI-Dienst.',
   'Workspace needs attention': 'Der Arbeitsbereich braucht Aufmerksamkeit',
   'Retry loading': 'Erneut laden',
   'Build a story': 'Erstelle eine Geschichte',
