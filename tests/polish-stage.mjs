@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
-import {NARRATIVE_VOICES, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, polishInstructions, storyInstructions} from '../js/generation/prompts.js';
+import {NARRATIVE_VOICES, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, polishInstructions, recentStoryNames, storyInstructions} from '../js/generation/prompts.js';
 import {decodePlan} from '../js/generation/story-generation.js';
 import {validatePolish} from '../js/generation/learning-validation.js';
 import {progressSteps} from '../js/generation/generation-progress.js';
@@ -146,6 +146,14 @@ for (const level of ['B2', 'N2']) {
 }
 assert.equal(new Set(Array.from({length: 300}, (_, i) => narrativeVoice(`story-${i}`))).size, NARRATIVE_VOICES.length, 'every voice can come up');
 assert.deepEqual(planInput({difficulty: 'C1'}, 'create', 'x'), {difficulty: 'C1', kind: 'language-plan'});
+// avoidNames: create only, skips names already requested in the brief, and collects newest same-language names first.
+assert.deepEqual(planInput({difficulty: 'B1', topic: 'Анна находит письмо'}, 'create', 'x', ['Анна', 'Вера', 'вера', 'Лида']), {difficulty: 'B1', topic: 'Анна находит письмо', kind: 'language-plan', avoidNames: ['Вера', 'Лида']});
+assert.deepEqual(planInput({difficulty: 'B1', topic: 'letter'}, 'continue', 'x', ['Вера', 'Лида']), {difficulty: 'B1', topic: 'letter', kind: 'language-plan'});
+assert.deepEqual(recentStoryNames([
+  {language: 'es-CL', updatedAt: '2026-12-10', chapters: [{versions: [{languagePlan: {story: {names: ['Ana', 'Diego']}}}]}]},
+  {language: 'ru', updatedAt: '2026-12-12', chapters: [{versions: [{languagePlan: {story: {names: ['Вера']}}}]}]},
+  {language: 'es-MX', updatedAt: '2026-12-14', chapters: [{versions: [{languagePlan: {story: {names: ['Javiera', 'ana']}}}]}]},
+], 'es-CL'), ['Javiera', 'ana', 'Diego']);
 // Locale selector prompt
 for (const locale of ['es-CL', 'de-AT', 'es-419', 'ru']) {
   const guide = localeGuide(locale);

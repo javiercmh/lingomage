@@ -300,7 +300,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
             op.result=attachReadings(validate(op),readingPlan(op.prose,op.kind),{readings:[]},op.kind); op.stage='ready'; save(); break;
           }
           const locale = resolveLocale(op.input?.languageCode || op.language);
-          const input = stage === 'plan' ? planInput(op.input, op.kind, op.id) : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, op.plan, op.prose, op.levelFindings) : stage === 'notes' ? notesInput(op, canonicalProse(op)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
+          const input = stage === 'plan' ? planInput(op.input, op.kind, op.id, op.recentNames) : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, op.plan, op.prose, op.levelFindings) : stage === 'notes' ? notesInput(op, canonicalProse(op)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
           const instructions = stage === 'plan' ? planInstructions(locale, op.config.explanationLanguage, op.input?.difficulty) : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language, locale, op.input.difficulty, op.levelFindings) : stage === 'notes' ? notesInstructions(op.config.noteDensity, locale, op.config.explanationLanguage, op.input?.difficulty) : READING_INSTRUCTIONS;
           if (!op.request) {
             mark('start');

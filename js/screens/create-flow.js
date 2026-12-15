@@ -5,7 +5,7 @@
 // app.js calls createCreateFlow where the section used to be.
 import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
-import { storyInstructions } from '../generation/prompts.js';
+import { recentStoryNames, storyInstructions } from '../generation/prompts.js';
 import { lightModelChoice } from '../core/light-model.js';
 import { storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
@@ -58,7 +58,8 @@ export function createCreateFlow({
       const languageCode = $('language').value, locale = selectedLocale(languageCode, state.languageLocales), difficulty = $('difficulty').value;
       const requestInput = storyInput();
       const requestProfile = JSON.parse(requestInput);
-      const op = await runContentOperation({kind:'create', language:locale, input:requestProfile, profileVersion:PROFILE_DEFINITIONS.version, instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale), config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false,...explanationField(state, locale)}});
+      const recentNames = recentStoryNames(state.stories, languageCode);
+      const op = await runContentOperation({kind:'create', language:locale, input:requestProfile, ...(recentNames.length ? {recentNames} : {}), profileVersion:PROFILE_DEFINITIONS.version, instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale), config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false,...explanationField(state, locale)}});
       showOperationResult(op);
     } catch (error) {
       if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast(t('Generation cancelled')); return; }
@@ -78,7 +79,7 @@ export function createCreateFlow({
   // No connected provider: a "Set up AI" button where App² can open its AI settings, written directions elsewhere.
   async function showAiSetup() {
     const canOpen = await canOpenAiSetup();
-    $('form-error').textContent = canOpen ? t('Connect an AI provider in App² to write stories.') : t('Open App² → Settings → AI and connect a provider, then return here.');
+    $('form-error').textContent = ai.hostSettings ? t('Connect an AI service in Settings.') : canOpen ? t('Connect an AI provider in App² to write stories.') : t('Open App² → Settings → AI and connect a provider, then return here.');
     $('form-ai-setup').hidden = !canOpen;
   }
   bindAiSetupButton($('form-ai-setup'), message => { $('form-error').textContent = message; });

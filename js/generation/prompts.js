@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-15.1';
+export const PROMPT_VERSION = '2026-12-15.2';
 
 // Regional locale guidance for any language (docs/languages/README.md).
 export const localeGuide = locale => `Write for the locale ${locale}. Where everyday words, spelling, forms of address or grammar differ between regions, use the ones usual in that locale; if the code names no region, use widely understood ones. Keep the language natural and not overly informal: no heavy slang, fillers or phonetic spelling, also in dialogue, unless the learner’s preferences or the story brief ask for it. The locale sets the language, not the place: do not set the story there unless the brief asks for it.`;
@@ -119,7 +119,7 @@ const STORY_LIMITS = {introductory: [2, 3, 5], beginner: [3, 4, 6], intermediate
 const STORY_LOGIC = ' Give every character who speaks a name, unless the brief wants them unnamed. Each event needs an ordinary reason that a reader can see: people act on what they want, see and know, and nobody misses the obvious only to create a problem. When the story turns on a mistake, one event notes its simple cause and another shows how the truth is noticed. It must be clear at every point who has what and whose it is. Go through the events once from each character’s side and change anything that does not make sense.';
 const storyPlan = difficulty => {
   const [people, scene, chapter] = STORY_LIMITS[introductory(difficulty) ? 'introductory' : SIMPLIFY_LEVELS.has(difficulty) ? 'beginner' : ADVANCED_LEVELS.has(difficulty) ? 'advanced' : 'intermediate'];
-  return ` story holds the facts of this part for the writer, always in English whatever the story’s language: names (a list of every name used, of people, animals and places, spelled exactly as in the story, in its own language and script; choose fresh, varied everyday names usual for the story’s language and locale rather than generic textbook defaults), characters (up to ${people} short notes: who they are), goal (what the main character wants now), turn (what makes this moment worth telling: an obstacle, a choice, a discovery, a memory, a question or a small surprise, whichever grows most naturally out of the brief; keep a problem the brief already has, but never add a mishap, a missing or badly placed thing, or a doubt only to have one), events (up to ${scene} short notes in order for a scene, up to ${chapter} for a chapter), and openThread (what is still unsaid, undecided or unknown within this moment, unless the learner asks for an ending; not a plan to meet or do it again another time, unless the brief is about one). Write notes of a few words, never sentences to be translated, dialogue, description or wording for the story. Plan only events that can be told in the words and grammar of this level, with concrete actions and no more people or objects than needed.${LITERARY_LEVELS.has(difficulty) ? '' : STORY_LOGIC} Follow the learner’s brief, storyMemory and recentProse exactly where they say what happens.`;
+  return ` story holds the facts of this part for the writer, always in English whatever the story’s language: names (a list of every name used, of people, animals and places, spelled exactly as in the story, in its own language and script; choose fresh, varied everyday names usual for the story’s language and locale rather than generic textbook defaults; when avoidNames is present, do not reuse those names for characters the learner’s brief does not name, and always keep any name the learner’s brief asks for, even in another grammatical form), characters (up to ${people} short notes: who they are), goal (what the main character wants now), turn (what makes this moment worth telling: an obstacle, a choice, a discovery, a memory, a question or a small surprise, whichever grows most naturally out of the brief; keep a problem the brief already has, but never add a mishap, a missing or badly placed thing, or a doubt only to have one), events (up to ${scene} short notes in order for a scene, up to ${chapter} for a chapter), and openThread (what is still unsaid, undecided or unknown within this moment, unless the learner asks for an ending; not a plan to meet or do it again another time, unless the brief is about one). Write notes of a few words, never sentences to be translated, dialogue, description or wording for the story. Plan only events that can be told in the words and grammar of this level, with concrete actions and no more people or objects than needed.${LITERARY_LEVELS.has(difficulty) ? '' : STORY_LOGIC} Follow the learner’s brief, storyMemory and recentProse exactly where they say what happens.`;
 };
 export const planInstructions = (locale = '', explanation = 'en', difficulty = '') => {
   const base = SIMPLIFY_LEVELS.has(difficulty)
@@ -140,7 +140,42 @@ export const NARRATIVE_VOICES = [
   'a letter to someone who knows half of it already'
 ];
 export const narrativeVoice = seed => NARRATIVE_VOICES[[...String(seed)].reduce((hash, char) => (hash * 31 + char.codePointAt(0)) >>> 0, 7) % NARRATIVE_VOICES.length];
-export const planInput = (input, kind, seed) => ({...input, kind: 'language-plan', ...(kind === 'create' && LITERARY_LEVELS.has(input.difficulty) ? {suggestedVoice: narrativeVoice(seed)} : {})});
+// Collects up to `limit` recently planned character names from saved stories in the same language.
+export function recentStoryNames(stories, languageCode, limit = 20) {
+  const target = baseLanguage(languageCode), seen = new Set(), names = [];
+  const sorted = [...(Array.isArray(stories) ? stories : [])].filter(story => baseLanguage(story?.language) === target)
+    .sort((a, b) => String(b?.updatedAt || b?.createdAt || '').localeCompare(String(a?.updatedAt || a?.createdAt || '')));
+  for (const story of sorted) {
+    for (const chapter of story.chapters || []) {
+      for (const version of chapter.versions || []) {
+        for (const raw of version?.languagePlan?.story?.names || []) {
+          const name = String(raw || '').trim(), key = name.toLowerCase();
+          if (!name || seen.has(key)) continue;
+          seen.add(key); names.push(name);
+          if (names.length >= limit) return names;
+        }
+      }
+    }
+  }
+  return names;
+}
+export function planInput(input, kind, seed, recentNames = []) {
+  const brief = `${input?.topic || ''} ${input?.prompt || ''}`.toLowerCase();
+  const seen = new Set(), avoidNames = [];
+  if (kind === 'create' && Array.isArray(recentNames)) {
+    for (const raw of recentNames) {
+      const name = String(raw || '').trim(), key = name.toLowerCase();
+      if (!name || seen.has(key) || brief.includes(key)) continue;
+      seen.add(key); avoidNames.push(name);
+      if (avoidNames.length >= 20) break;
+    }
+  }
+  return {
+    ...input, kind: 'language-plan',
+    ...(kind === 'create' && LITERARY_LEVELS.has(input.difficulty) ? {suggestedVoice: narrativeVoice(seed)} : {}),
+    ...(avoidNames.length ? {avoidNames} : {})
+  };
+}
 
 // Scope guidance sent as scopeDescription (PED-004): structure first, with a soft length range by level band.
 // Ranges come from the 2026-11-26 scope comparison, where structure alone made chapters only ~1.6x a scene and
