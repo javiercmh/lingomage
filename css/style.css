@@ -269,6 +269,8 @@ select.field { padding-right: 48px; appearance: none; -webkit-appearance: none; 
 .segment[aria-checked="true"] { background: var(--accent-seg-bg); color: var(--accent-seg-ink); box-shadow: inset 0 0 0 1px var(--accent); }
 .segment:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .segment:disabled { opacity: .55; }
+.theme-segmented { grid-template-columns: repeat(3, 1fr); }
+.theme-segmented .segment { padding: 0 8px; }
 .helper { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .word-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 11px 0 2px; }
 .word-chip { display: flex; min-height: 38px; align-items: center; gap: 5px; padding: 2px 5px 2px 11px; border: 1px solid var(--accent-border); border-radius: 999px; background: var(--accent-tint); color: var(--accent-pill-ink); font-size: 13px; }

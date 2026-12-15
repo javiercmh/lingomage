@@ -1,7 +1,27 @@
-// Theme (Settings → Appearance): dark, light and phone-theme resolution, live OS updates, persistence and rollback.
+// Theme (Settings → Appearance): System, Dark and Light segmented control, live OS updates, persistence and rollback.
 import assert from 'node:assert/strict';
 import { applyTheme, createThemeControl, isTheme, normalizeTheme, resolveTheme, THEME_COLORS } from '../js/core/theme.js';
 import { bootApp } from './support/app-harness.mjs';
+
+function makeElement(doc) {
+  const listeners = new Map();
+  const attributes = new Map();
+  const node = {
+    children: [],
+    dataset: {},
+    textContent: '',
+    tabIndex: -1,
+    append(...items) { this.children.push(...items); },
+    setAttribute(name, value) { attributes.set(name, String(value)); },
+    getAttribute(name) { return attributes.get(name) ?? null; },
+    addEventListener(type, fn) { (listeners.get(type) ?? listeners.set(type, []).get(type)).push(fn); },
+    dispatch(type, event = {}) { for (const fn of listeners.get(type) || []) fn({ preventDefault() {}, ...event }); },
+    focus() { doc.activeElement = node; }
+  };
+  return node;
+}
+
+const checkedTheme = group => group.children.find(btn => btn.getAttribute('aria-checked') === 'true')?.dataset.value;
 
 // Resolution and normalization.
 assert.equal(isTheme('dark'), true);
@@ -36,13 +56,8 @@ assert.equal(resolveTheme('unknown', true), 'dark');
   assert.equal(meta.content, THEME_COLORS.dark);
 }
 
-// createThemeControl responds to select changes and OS prefers-color-scheme changes when set to 'system'.
+// createThemeControl renders System, Dark, Light buttons, handles click/arrow keys and OS changes on 'system'.
 {
-  const listeners = new Map();
-  const select = {
-    value: 'dark',
-    addEventListener(type, fn) { listeners.set(type, fn); }
-  };
   let mediaListener = null;
   const media = {
     matches: false,
@@ -51,20 +66,30 @@ assert.equal(resolveTheme('unknown', true), 'dark');
   };
   const meta = { content: THEME_COLORS.dark, setAttribute(name, value) { if (name === 'content') this.content = value; } };
   const doc = {
+    activeElement: null,
     documentElement: { dataset: {}, style: {} },
-    querySelector: selector => selector === 'meta[name="theme-color"]' ? meta : null
+    querySelector: selector => selector === 'meta[name="theme-color"]' ? meta : null,
+    createElement: () => makeElement(doc)
   };
+  const group = makeElement(doc);
   const win = { matchMedia: query => query === '(prefers-color-scheme: light)' ? media : null };
   const state = { theme: 'system' };
   let saves = 0;
   const control = createThemeControl({
-    $: id => id === 'app-theme' ? select : null,
+    $: id => id === 'app-theme' ? group : null,
     state, trySaveSettings: () => { saves += 1; return true; },
     document: doc, window: win
   });
 
+  assert.deepEqual(group.children.map(btn => [btn.dataset.value, btn.textContent]), [
+    ['system', 'System'],
+    ['dark', 'Dark'],
+    ['light', 'Light']
+  ]);
+
   control.syncTheme();
-  assert.equal(select.value, 'system');
+  assert.equal(checkedTheme(group), 'system');
+  assert.deepEqual(group.children.map(btn => btn.tabIndex), [0, -1, -1]);
   assert.equal(doc.documentElement.dataset.theme, 'dark');
 
   media.matches = true;
@@ -72,13 +97,32 @@ assert.equal(resolveTheme('unknown', true), 'dark');
   assert.equal(doc.documentElement.dataset.theme, 'light', 'system follows OS switch to light');
   assert.equal(meta.content, THEME_COLORS.light);
 
-  select.value = 'dark';
-  listeners.get('change')();
+  group.children[1].dispatch('click');
   assert.equal(state.theme, 'dark');
+  assert.equal(checkedTheme(group), 'dark');
+  assert.deepEqual(group.children.map(btn => btn.tabIndex), [-1, 0, -1]);
   assert.equal(saves, 1);
   assert.equal(doc.documentElement.dataset.theme, 'dark');
 
-  // OS changes do not override an explicit dark choice.
+  // Arrow key navigation cycles through System → Dark → Light → System and focuses the selected radio button.
+  group.children[1].dispatch('keydown', { key: 'ArrowRight' });
+  assert.equal(state.theme, 'light');
+  assert.equal(checkedTheme(group), 'light');
+  assert.equal(doc.activeElement, group.children[2]);
+  assert.equal(saves, 2);
+
+  group.children[2].dispatch('keydown', { key: 'ArrowRight' });
+  assert.equal(state.theme, 'system');
+  assert.equal(checkedTheme(group), 'system');
+  assert.equal(doc.activeElement, group.children[0]);
+  assert.equal(saves, 3);
+
+  group.children[0].dispatch('keydown', { key: 'ArrowLeft' });
+  assert.equal(state.theme, 'light');
+  assert.equal(doc.activeElement, group.children[2]);
+
+  // OS changes do not override an explicit choice.
+  group.children[1].dispatch('click');
   media.matches = true;
   mediaListener();
   assert.equal(doc.documentElement.dataset.theme, 'dark');
@@ -95,21 +139,22 @@ assert.equal(resolveTheme('unknown', true), 'dark');
     'data/generation-checkpoints.json': '[]'
   };
   const app = await bootApp({ files: base });
-  assert.equal(app.el('app-theme').value, 'light');
+  const group = app.el('app-theme');
+  assert.deepEqual(group.children.map(btn => btn.textContent), ['System', 'Dark', 'Light']);
+  assert.equal(checkedTheme(group), 'light');
   assert.equal(app.document.documentElement.dataset.theme, 'light');
   assert.equal(app.document.documentElement.style.colorScheme, 'light');
 
   // Failed save rolls back both the control and the applied theme; Retry save reapplies it.
   app.failWrites('data/settings.json');
-  app.el('app-theme').value = 'dark';
-  app.dispatch('app-theme', 'change');
-  assert.equal(app.el('app-theme').value, 'light', 'control rolled back on write failure');
+  app.click(app.buttonWithText(group, 'Dark'));
+  assert.equal(checkedTheme(group), 'light', 'control rolled back on write failure');
   assert.equal(app.document.documentElement.dataset.theme, 'light', 'applied theme rolled back on write failure');
   assert.equal(app.el('settings-write-error').hidden, false);
 
   app.failWrites('data/settings.json', false);
   app.click(app.buttonWithText(app.el('settings-write-error'), 'Retry save'));
-  assert.equal(app.el('app-theme').value, 'dark');
+  assert.equal(checkedTheme(group), 'dark');
   assert.equal(app.document.documentElement.dataset.theme, 'dark');
   assert.equal(JSON.parse(app.file('data/settings.json')).theme, 'dark');
 }
@@ -123,11 +168,11 @@ assert.equal(resolveTheme('unknown', true), 'dark');
       'data/generation-checkpoints.json': '[]'
     }
   });
-  assert.equal(app.el('app-theme').value, 'dark');
+  assert.equal(checkedTheme(app.el('app-theme')), 'dark');
   assert.equal(app.document.documentElement.dataset.theme, 'dark');
   app.el('furigana-toggle').checked = false;
   app.dispatch('furigana-toggle', 'change');
   assert.equal(JSON.parse(app.file('data/settings.json')).theme, 'sepia');
 }
 
-console.log('PASS theme: resolution, OS sync, app wiring, rollback and unknown-value preservation');
+console.log('PASS theme: segmented control order, resolution, OS sync, app wiring, rollback and unknown-value preservation');

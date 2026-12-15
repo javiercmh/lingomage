@@ -214,7 +214,7 @@ export default {
   'Theme': 'Тема',
   'Dark': 'Тёмная',
   'Light': 'Светлая',
-  'Phone theme': 'Тема телефона',
+  'System': 'Система',
   'Applies to the whole app, including the reader.': 'Применяется ко всему приложению, включая читалку.',
   'Default ({language})': 'Общий ({language})',
   'Explained in {language}': 'Объяснения: {language}',

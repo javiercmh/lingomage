@@ -214,7 +214,7 @@ export default {
   'Theme': 'Design',
   'Dark': 'Dunkel',
   'Light': 'Hell',
-  'Phone theme': 'Design des Geräts',
+  'System': 'System',
   'Applies to the whole app, including the reader.': 'Gilt für die gesamte App, einschließlich des Readers.',
   'Default ({language})': 'Standard ({language})',
   'Explained in {language}': 'Erklärt auf {language}',

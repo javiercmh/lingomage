@@ -214,7 +214,7 @@ export default {
   'Theme': 'テーマ',
   'Dark': 'ダーク',
   'Light': 'ライト',
-  'Phone theme': '端末のテーマ',
+  'System': 'システム',
   'Applies to the whole app, including the reader.': 'リーダーを含め、アプリ全体に適用されます。',
   'Default ({language})': '共通 ({language})',
   'Explained in {language}': '解説：{language}',

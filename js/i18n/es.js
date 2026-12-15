@@ -214,7 +214,7 @@ export default {
   'Theme': 'Tema',
   'Dark': 'Oscuro',
   'Light': 'Claro',
-  'Phone theme': 'Tema del teléfono',
+  'System': 'Sistema',
   'Applies to the whole app, including the reader.': 'Se aplica a toda la app, incluido el lector.',
   'Default ({language})': 'General ({language})',
   'Explained in {language}': 'Explicaciones en {language}',

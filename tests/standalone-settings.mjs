@@ -56,8 +56,8 @@ app.dispatch('services-header', 'click');
 assert.equal(body.hidden, false, 'header expands AI services list');
 assert.equal(header.getAttribute('aria-expanded'), 'true');
 
-app.el('app-theme').value = 'dark';
-app.dispatch('app-theme', 'change');
+assert.deepEqual(app.el('app-theme').children.map(btn => btn.textContent), ['System', 'Dark', 'Light']);
+app.click(app.buttonWithText(app.el('app-theme'), 'Dark'));
 assert.deepEqual(lastCall('theme'), { provider: '', theme: 'dark' }, 'manual theme changes reach the host');
 
 window.dispatchEvent(new Event('lingomage:services'));
@@ -70,9 +70,8 @@ app.click(available.children[0]);
 assert.equal(picker.open, false, 'choosing a provider closes the sheet');
 assert.deepEqual(lastCall('provider'), { provider: 'chatgpt', theme: 'dark' }, 'the provider dialog receives the current theme');
 
-app.el('app-theme').value = 'system';
-app.dispatch('app-theme', 'change');
-assert.equal(lastCall('theme').followSystem, true, 'Phone theme clears the native override');
+app.click(app.buttonWithText(app.el('app-theme'), 'System'));
+assert.equal(lastCall('theme').followSystem, true, 'System clears the native override');
 
 status.providers[0].connected = true;
 app.dispatch('open-settings', 'click');
