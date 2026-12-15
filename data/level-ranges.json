@@ -36,11 +36,11 @@
     ],
     "ja": [
       {"texts":50,"assumed":["above","atLevel","variety"],"above":[0.03,0.079],"atLevel":[1,1],"sentenceWords":[4,6.5],"longSentence":[7,10],"variety":[0.677,0.799]},
-      {"texts":34,"assumed":["above","atLevel","variety"],"above":[0.029,0.116],"atLevel":[0.057,0.174],"sentenceWords":[6.9,12.5],"longSentence":[10,22],"variety":[0.718,0.821],"sentenceAim":10.4},
-      {"texts":19,"assumed":["above","atLevel","variety"],"above":[0.023,0.102],"atLevel":[0.042,0.143],"sentenceWords":[11.3,15.3],"longSentence":[17.7,22.9],"variety":[0.716,0.835],"sentenceAim":12.6},
-      {"assumed":true,"above":[0.024,0.1],"atLevel":[0.044,0.146],"sentenceWords":[15.4,17.5],"longSentence":[24,27],"variety":[0.743,0.839]},
-      {"assumed":true,"above":[0.016,0.075],"atLevel":[0.026,0.102],"sentenceWords":[15.7,36.9],"longSentence":[24.9,66.1],"variety":[0.759,0.843]},
-      {"assumed":true,"above":[0.032,0.098],"atLevel":[0.034,0.1],"sentenceWords":[16.2,37.6],"longSentence":[28.4,66.1],"variety":[0.788,0.854]}
+      {"texts":41,"assumed":["above","atLevel","variety"],"above":[0.029,0.116],"atLevel":[0.057,0.174],"sentenceWords":[7.3,12.4],"longSentence":[10,21.3],"variety":[0.718,0.821],"sentenceAim":9.9},
+      {"texts":24,"assumed":["above","atLevel","variety"],"above":[0.023,0.102],"atLevel":[0.042,0.143],"sentenceWords":[11.5,14.9],"longSentence":[18,24.6],"variety":[0.716,0.835],"sentenceAim":12.6},
+      {"texts":21,"assumed":["above","atLevel","variety"],"above":[0.024,0.1],"atLevel":[0.044,0.146],"sentenceWords":[12.3,19.9],"longSentence":[21,33],"variety":[0.743,0.839]},
+      {"texts":21,"assumed":["above","atLevel","variety"],"above":[0.016,0.075],"atLevel":[0.026,0.102],"sentenceWords":[15.1,19.9],"longSentence":[25,33],"variety":[0.759,0.843]},
+      {"assumed":true,"above":[0.032,0.098],"atLevel":[0.034,0.1],"sentenceWords":[15.5,37.6],"longSentence":[28.6,66.1],"variety":[0.788,0.854]}
     ]
   }
 }

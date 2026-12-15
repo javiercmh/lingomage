@@ -41,10 +41,10 @@ measured.ru = LEVELS.map((_, rank) => {
   if (!short) for (const key of ['sentenceWords', 'longSentence', 'clauses']) delete own[key];
   return {texts: bundles[rank].length, assumed: short ? ['variety'] : ['sentenceWords', 'longSentence', 'clauses', 'variety'], ...borrowed, ...own};
 });
-// Japanese sentence lengths are measured on graded readers where a level has enough of them (N5 to N3). Above, the
-// borrowed values are scaled by what N3 shows, which fits the few N2 books; N1 and C2 keep a wide upper end, since fiction
-// for adults runs longer than any graded reader. Vocabulary stays borrowed everywhere: readers explain rare words with
-// pictures and count names as hard words, so their limit would let hard stories through.
+// Japanese sentence lengths are measured on graded readers where a level has enough of them (N5 to N1). Above, the
+// borrowed values are scaled by the highest measured level; C2 keeps a wide upper end, since fiction for adults runs
+// longer than any graded reader. Vocabulary stays borrowed everywhere: readers explain rare words with pictures and
+// count names as hard words, so their limit would let hard stories through.
 const SENTENCES = ['sentenceWords', 'longSentence'], JA_UNITS = 1.6, top = readers.findLastIndex(list => list.length >= 15);
 measured.ja = LEVELS.map((_, rank) => {
   const borrowed = mean(rank), books = readers[rank], own = books.length >= 15 ? quantiles(books, rank) : null, highest = quantiles(readers[top]);

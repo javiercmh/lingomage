@@ -16,6 +16,13 @@ const RUSSIAN = 'https://raw.githubusercontent.com/Digital-Pushkin-Lab/RU-CEFR-S
 // Reading passages of Instituto Cervantes exams (CC BY-NC-SA 4.0). Longer texts only: the shorter ones are notices,
 // headlines and answers to match. Versions for schools are left out, because their levels overlap.
 const CERVANTES = 'https://zenodo.org/api/records/15790139/files/ic-uned-rc-es-without-images-without-keys.json/content', PASSAGE_WORDS = 80;
+// Empirical mapping of additional Japanese graded readers (from published-readers.py) onto JLPT N4 to N1.
+const EXTRA_JA_LEVELS = {
+  'sakura A': 'N4', 'sakura B': 'N3',
+  'sakura D': 'N2', 'sakura E': 'N2',
+  'sakura F': 'N1', 'sakura G': 'N1', 'sakura H': 'N1',
+  'tadoku-info L4': 'N1',
+};
 
 export function loadLists(language) {
   const read = folder => fs.readFileSync(path.join(DATA, folder, `${language}.txt`), 'utf8'), frequency = parseFrequencyList(read('word-frequency'), language);
@@ -41,6 +48,13 @@ export async function levelledTexts(folder) {
   const texts = [], japanese = path.join(folder, 'ja.json');
   if (!fs.existsSync(japanese)) throw Error(`Missing ${japanese}: run scripts/word-levels/japanese-readers.py first.`);
   for (const {level, text} of JSON.parse(fs.readFileSync(japanese, 'utf8'))) texts.push({language: 'ja', source: 'readers', rank: JLPT.indexOf(level), text});
+  const readersFile = path.join(path.dirname(folder), 'readers.json');
+  if (fs.existsSync(readersFile)) {
+    for (const {language, source, level, text} of JSON.parse(fs.readFileSync(readersFile, 'utf8'))) {
+      const mapped = language === 'ja' ? EXTRA_JA_LEVELS[`${source} ${level}`] : null;
+      if (mapped) texts.push({language: 'ja', source, rank: JLPT.indexOf(mapped), text});
+    }
+  }
   for (const [language, sets] of Object.entries(SETS)) {
     const seen = new Set();
     for (const set of sets) {
