@@ -48,7 +48,12 @@ Stories that publishers wrote or adapted for learners show what a level looks li
 | Russian | 28 stories, tales and parts | [Reading room](https://rus4chld.pushkininstitute.ru/#/readingroom/a1) of the Pushkin Institute, for children who grow up with Russian abroad: A1 10, A2 4, B1 5, B2 9 (mostly Pushkin) |
 | Russian | 514 bundles of about 300 words | [RuAdapt](https://github.com/Digital-Pushkin-Lab/RuAdapt), adapted by Zlatoust: A2 19, B1 495. Paragraphs are shuffled, so connections between sentences mean nothing and the spread between books is understated. B2 is a single play and was left out |
 | English | 48 stories or parts | [American Stories](https://learningenglish.voanews.com/z/1581), VOA Learning English: classics retold, one undivided level |
-| Japanese | 103 books | NPO Tadoku and KC Yomuyomu, as for the [level ranges](level-indicators.md#ranges): N5 43 (very short books left out), N4 34, N3 19, N2 7 |
+| English | 17 stories | [Open Oregon ESL Readers](https://openoregon.pressbooks.pub/homeandschool/) (Timothy Krause, CC BY 4.0): A1 8 (*Home and School*), A1–A2 9 (*Portland People and Places*) |
+| English | 33 books | [Paul Nation's Mid-Frequency Readers](https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/readers) (Victoria University of Wellington, fiction only): 11 classics each at 4,000, 6,000 and 8,000 word families |
+| Japanese | 104 books | NPO Tadoku and KC Yomuyomu, as for the [level ranges](level-indicators.md#ranges): N5 43 (very short books left out), N4 34, N3 19, N2 7, N1 1 |
+| Japanese | 46 books | [JGR Sakura](https://jgrpg-sakura.com/) (Sakura Tadoku Lab): full library across headword levels A (400w) 7, B (550w) 5, C (750w) 7, D (1,000w) 6, E (1,400w) 8, F (2,100w) 7, G (2,900w) 4, H (4,500w) 2 |
+| Japanese | 115 stories | [Tadoku no Hiroba](https://tadoku.info/stories/chottostories/) (*Chotto Stories*, non-ruby PDFs, logic puzzles excluded): word levels L1 11, L2 58, L3 39, L4 7 |
+| Japanese | 11 stories | [Tongari Books](https://tongari-books.blogspot.com/): L3 1, L4 6, L5 4 |
 
 Sources were searched in each language. Not used: Yomujp (fiction mostly N6 to N4, older texts for members only), Hueber's shop (refuses automated downloads), Russian university readers (exercises and adapted press), and story sites without named authors.
 
