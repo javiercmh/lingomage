@@ -27,11 +27,17 @@ export function warmupVisible(op, held = false) {
     && !['ready', 'applied'].includes(op.stage) && warmupCards(op.plan).length);
 }
 
+function headwordReading(word, reading, language) {
+  if (baseLanguage(language) === 'ja' && reading?.length <= 600
+      && /\p{Script=Han}/u.test(word) && /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(reading)) return reading;
+  return '';
+}
+
 // Japanese headwords with a usable reading get ruby over their kanji only (okurigana stays plain); a reading that
 // cannot be split this way stays over the whole headword, as the reader does for unaligned readings.
 export function headwordSegments(word, reading, language) {
-  if (baseLanguage(language) !== 'ja' || !reading) return [{ text: word }];
-  return japaneseSegments(word, [{ text: word, reading }]);
+  const kana = headwordReading(word, reading, language);
+  return kana ? japaneseSegments(word, [{ text: word, reading: kana }]) : [{ text: word }];
 }
 
 export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
@@ -150,7 +156,8 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     const view = root.warmup, item = view.cards[index];
     if (!item || !speech.available) return;
     recordLookup(view, index, 'listen');
-    try { await speakSelection(speech, item.front, resolveLocale(view.language) || SPEECH_LANGUAGES[view.language] || 'en'); }
+    const spokenText = headwordReading(item.front, item.reading, view.language) || item.front;
+    try { await speakSelection(speech, spokenText, resolveLocale(view.language) || SPEECH_LANGUAGES[view.language] || 'en'); }
     catch (error) { toast(localize(`Could not play audio: ${error.message}`)); }
   }
 

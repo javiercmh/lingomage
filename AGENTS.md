@@ -56,7 +56,7 @@ Say in the plan or report what goes where. Commit each repository separately, ea
 - Label product assumptions and evidence limits. Never claim certified CEFR alignment or proven learning effectiveness.
 - Never hard-code example words, phrases or sentences in a prompt: describe the rule instead, since a model copies examples into stories and notes. Grammar terms and closed-class forms that are the rule itself may be named.
 - When prompts or learning behavior change: update the PED and language docs, increment `PROMPT_VERSION` in `js/generation/prompts.js` (where all prompts except story memory live), and preserve saved-story provenance. Tune story and plan prompts on the [story benchmark](docs/evaluation/generation-tests/story-benchmark/README.md#changing-a-prompt)'s validation topics and judge the finished change on its test topics, for the levels it affects; offer those runs, since they use plan allowance.
-- Japanese canonical text stays separate from furigana; copy and speech omit readings. Russian uses Cyrillic without transliteration.
+- Japanese canonical text stays separate from furigana; copy and reader speech omit readings, and vocabulary warm-up speech uses valid headword readings. Russian uses Cyrillic without transliteration.
 
 ## Code rules
 

@@ -135,23 +135,27 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.equal(warmup.wasShown('op-x'), false);
 }
 
-// 5. Listening speaks the headword in the story language; failures are reported.
+// 5. Listening uses Japanese headword readings even with furigana hidden; failures are reported.
 {
   const spoken = [], toasts = [];
   bridge.speech.available = true;
   bridge.speech.speak = async options => { spoken.push(options); return { status: 'completed' }; };
   try {
-    const warmup = createVocabWarmup(deps({ SPEECH_LANGUAGES, state: { furigana: true }, toast: message => toasts.push(message) }));
+    const warmup = createVocabWarmup(deps({ SPEECH_LANGUAGES, state: { furigana: false }, toast: message => toasts.push(message) }));
     const root = warmup.createView(), { track, count } = root.parts;
-    warmup.paint(root, op());
+    const vocabulary = [plan.vocabulary[0], { word: '上', meaning: 'above', reading: 'うえ' },
+      { word: '朝', meaning: 'morning', reading: 'asa' }];
+    warmup.paint(root, op({ plan: { vocabulary } }));
     const listen = track.children[0].children[1];
     assert.equal(listen.hidden, false);
     assert.equal(listen.getAttribute('aria-label'), 'Listen to 買う');
     await listen.dispatch('click');
-    assert.deepEqual(spoken, [{ text: '買う', language: 'ja-JP' }]);
+    assert.deepEqual(spoken, [{ text: 'かう', language: 'ja-JP' }]);
     // Each card's speaker plays its own word without flipping it or moving the carousel.
     await track.children[1].children[1].dispatch('click');
-    assert.deepEqual(spoken.at(-1), { text: '友達', language: 'ja-JP' });
+    assert.deepEqual(spoken.at(-1), { text: 'うえ', language: 'ja-JP' });
+    await track.children[2].children[1].dispatch('click');
+    assert.deepEqual(spoken.at(-1), { text: '朝', language: 'ja-JP' });
     assert.equal(count.textContent, '1 of 3');
     assert.equal(track.children[1].children[0].dataset.revealed, 'false');
     bridge.speech.speak = async () => { throw new Error('No voice'); };
