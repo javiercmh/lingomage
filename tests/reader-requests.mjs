@@ -395,7 +395,7 @@ for (const index of [0, 2, 4]) {
 }
 console.log('PASS editing first, middle and last follow-ups truncates saved history after the edited answer, with generation and save retry');
 
-// 8b. Regenerate a More detail answer written without a question: the question stays optional, the replaced answer is
+// 8b. Regenerate a Explain further answer written without a question: the question stays optional, the replaced answer is
 // sent so the model answers afresh, and later follow-ups are truncated as for any edit.
 {
   const entry = { id: 'H', kind: 'explain', passage: 'Wort', start: 4, end: 8, text: 'Original', followUps: [{ action: 'detail', text: 'Old detail', followUp: '' }, { action: 'detail', text: 'Later detail', followUp: 'Why?' }] };
@@ -460,7 +460,7 @@ console.log('PASS editing first, middle and last follow-ups truncates saved hist
   assert.ok(detailPrompt.includes('Preserve Japanese in Japanese script without romaji'));
   assert.ok(helpInstructions('initial').includes('Return only one JSON object'));
   assert.ok(helpInstructions('examples').includes('Return only one JSON object'));
-  assert.ok(helpInstructions('detail').includes('replacedAnswer') && !helpInstructions('initial').includes('replacedAnswer'), 'only More detail is told which answer it replaces');
+  assert.ok(helpInstructions('detail').includes('replacedAnswer') && !helpInstructions('initial').includes('replacedAnswer'), 'only Explain further is told which answer it replaces');
 
   // Examples validation via production learning-validation.js + reader-text.js.
   const examples = [0, 1, 2].map(() => ({

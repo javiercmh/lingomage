@@ -361,7 +361,7 @@ export function createHelpCards({
       }
       if (item.kind === 'explain' && !state.explanationSelectionMode) {
         const buttons = document.createElement('div'); buttons.className = 'help-actions';
-        const detail = document.createElement('button'); detail.type = 'button'; detail.className = 'small-btn'; detail.textContent = t('More detail'); detail.setAttribute('aria-expanded', 'false');
+        const detail = document.createElement('button'); detail.type = 'button'; detail.className = 'small-btn'; detail.textContent = t('Explain further'); detail.setAttribute('aria-expanded', 'false');
         const examples = document.createElement('button'); examples.type = 'button'; examples.className = 'small-btn'; examples.textContent = t(followUps.some(entry => entry.action === 'examples') ? 'More examples' : 'Generate examples');
         examples.addEventListener('click', async () => {
           examples.disabled = true;
@@ -373,7 +373,7 @@ export function createHelpCards({
         const input = document.createElement('input'); input.type = 'text'; input.id = label.htmlFor; input.className = 'field'; input.maxLength = 500; input.placeholder = t('E.g. How is this form different? (optional)');
         const actions = document.createElement('div'); actions.className = 'reader-edit-actions';
         const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary-btn'; cancel.textContent = t('Cancel');
-        const send = document.createElement('button'); send.type = 'submit'; send.className = 'primary-btn'; send.textContent = t('More detail');
+        const send = document.createElement('button'); send.type = 'submit'; send.className = 'primary-btn'; send.textContent = t('Explain further');
         actions.append(cancel, send); form.append(label, input, actions);
         detail.addEventListener('click', () => { form.hidden = false; detail.hidden = true; detail.setAttribute('aria-expanded', 'true'); input.focus(); });
         cancel.addEventListener('click', () => { form.hidden = true; detail.hidden = false; detail.setAttribute('aria-expanded', 'false'); detail.focus(); });

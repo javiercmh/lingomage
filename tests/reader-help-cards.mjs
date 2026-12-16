@@ -333,7 +333,7 @@ function treeDom() {
   assert.deepEqual(spokenExamples.map(({ text, language }) => [text, language]), examples.map(example => [example.sentence, 'ja-JP']));
   assert.ok(nodes.some(node => node.tagName === 'RT' && node.textContent === 'そら'));
 
-  const detail = nodes.find(node => node.tagName === 'BUTTON' && node.textContent === 'More detail');
+  const detail = nodes.find(node => node.tagName === 'BUTTON' && node.textContent === 'Explain further');
   const form = nodes.find(node => node.tagName === 'FORM');
   await detail.dispatch('click'); assert.equal(form.hidden, false); assert.equal(calls.length, 0);
   const cancel = nodes.find(node => node.tagName === 'BUTTON' && node.textContent === 'Cancel');
@@ -343,7 +343,7 @@ function treeDom() {
   const input = nodes.find(node => node.tagName === 'INPUT');
   input.value = 'Why this ending?';
   await form.dispatch('submit'); assert.equal(calls[1][1], 'detail'); assert.equal(calls[1][2], 'Why this ending?');
-  // Regenerate: an example set asks for a set in its place; the explanation itself has none (More detail answers do, tested below).
+  // Regenerate: an example set asks for a set in its place; the explanation itself has none (Explain further answers do, tested below).
   const regenerateButtons = nodes.filter(node => node.tagName === 'BUTTON' && node.getAttribute?.('aria-label')?.startsWith('Regenerate'));
   assert.deepEqual(regenerateButtons.map(node => node.getAttribute('aria-label')), ['Regenerate examples']);
   await regenerateButtons[0].dispatch('click');
@@ -358,7 +358,7 @@ function treeDom() {
     cards.renderSavedHelp({ id: 'C', help: [sample] }, v);
   }
 
-  // Regenerate on More detail answers: one under each, with or without a question; it opens the edit form, whose
+  // Regenerate on Explain further answers: one under each, with or without a question; it opens the edit form, whose
   // question is optional only when the answer had none.
   {
     const detailVersion = { id: 'Vd', story: '空は青く、風はやさしいです。' };
@@ -368,7 +368,7 @@ function treeDom() {
     const renderDetail = () => cards.renderSavedHelp(chapterD, detailVersion);
     renderDetail();
     const buttons = () => dom.descendants(dom.$('reader-help').childNodes[0]).filter(node => node.tagName === 'BUTTON' && node.getAttribute?.('aria-label') === 'Regenerate explanation');
-    assert.equal(buttons().length, 2, 'every More detail answer offers Regenerate');
+    assert.equal(buttons().length, 2, 'every Explain further answer offers Regenerate');
     state.followUpEdit = null;
     await buttons()[0].dispatch('click');
     assert.deepEqual([state.followUpEdit?.index, state.followUpEdit?.question], [0, '']);

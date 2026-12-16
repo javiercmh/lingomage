@@ -178,7 +178,7 @@ export function createReaderRequests({
       if (overlaps.length && !await confirmReplaceHelp(overlaps)) return;
     }
     const providerId = state.providerId, model = state.model, reasoning = storyEffort(state);
-    // Explain and More detail use the light model when Settings → Advanced ticks Explanations; Examples go
+    // Explain and Explain further use the light model when Settings → Advanced ticks Explanations; Examples go
     // through the pipeline, which applies the Examples task itself.
     const explainConfig = lightTaskConfig(state, 'explanations');
     state.readerHelpBusy = true;

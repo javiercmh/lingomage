@@ -349,7 +349,7 @@ export default {
   'Delete': 'Eliminar',
   'Finish or save the current AI response before deleting.': 'Termina o guarda la respuesta de IA actual antes de eliminar.',
   'Follow-up deleted': 'Pregunta eliminada',
-  'More detail': 'Más detalles',
+  'Explain further': 'Explicar más',
   'Generate examples': 'Crear ejemplos',
   'More examples': 'Más ejemplos',
   'What would you like explained?': '¿Qué quieres que te explique?',

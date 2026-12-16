@@ -18,7 +18,7 @@ Source reviews: [reading and glossing](../research/reading-and-glossing.md), [re
 
 ## Current baseline
 
-Implemented ([PED-002](../pedagogy/PED-002-contextual-reading-support.md), [PED-003](../pedagogy/PED-003-story-memory-and-paths.md), [PED-004](../pedagogy/PED-004-level-guided-generation.md)): self-selected level targets; optional vocabulary and grammar focuses planned before prose; contextual notes with first-occurrence underlines; on-demand Explain, More detail and examples; saved narrative memory and alternate paths; device chapter and selected-text speech; "another story from the same practice text". Not implemented: quizzes, review, scheduling, dialogue, any measure of learning. Learner production and feedback on it exist only as the optional, unreviewed answer check of [PED-007](../pedagogy/PED-007-story-question.md). Learning effectiveness of any of this is unvalidated.
+Implemented ([PED-002](../pedagogy/PED-002-contextual-reading-support.md), [PED-003](../pedagogy/PED-003-story-memory-and-paths.md), [PED-004](../pedagogy/PED-004-level-guided-generation.md)): self-selected level targets; optional vocabulary and grammar focuses planned before prose; contextual notes with first-occurrence underlines; on-demand Explain, Explain further and examples; saved narrative memory and alternate paths; device chapter and selected-text speech; "another story from the same practice text". Not implemented: quizzes, review, scheduling, dialogue, any measure of learning. Learner production and feedback on it exist only as the optional, unreviewed answer check of [PED-007](../pedagogy/PED-007-story-question.md). Learning effectiveness of any of this is unvalidated.
 
 ## Horizon 1: strengthen reading
 

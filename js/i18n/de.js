@@ -349,7 +349,7 @@ export default {
   'Delete': 'Löschen',
   'Finish or save the current AI response before deleting.': 'Schließe die aktuelle KI-Antwort ab oder speichere sie, bevor du löschst.',
   'Follow-up deleted': 'Nachfrage gelöscht',
-  'More detail': 'Mehr Details',
+  'Explain further': 'Weiter erklären',
   'Generate examples': 'Beispiele erstellen',
   'More examples': 'Mehr Beispiele',
   'What would you like explained?': 'Was möchtest du erklärt haben?',

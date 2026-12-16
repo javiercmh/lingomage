@@ -4,7 +4,7 @@ import { resolveEffort, storyEffort } from './model-suggestions.js';
 // provider means the story model and its effort. Settings → AI models → Light model → "Use it for" picks the
 // tasks; story planning and writing always use the story model.
 // notes: vocabulary notes, including Define. readings: Japanese kanji readings. memory: story context
-// summaries and condensing. explanations: Explain and More detail. examples: More examples.
+// summaries and condensing. explanations: Explain and Explain further. examples: More examples.
 export const LIGHT_TASKS = ['notes', 'readings', 'memory', 'explanations', 'examples'];
 export const DEFAULT_LIGHT_TASKS = ['notes', 'readings', 'memory'];
 
