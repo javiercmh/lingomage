@@ -428,7 +428,7 @@ let updateRevision = 0;
 function formatVersion(version) {
   const clean = String(version || '').trim();
   if (!clean) return '';
-  return /^v/i.test(clean) ? clean : `v${clean}`;
+  return /^[0-9]/.test(clean) ? `v${clean}` : clean;
 }
 async function refreshUpdates() {
   const section = $('host-updates');
