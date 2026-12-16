@@ -23,6 +23,19 @@ export function parseContent(raw, { repairBrackets = false } = {}) {
     throw Object.assign(new Error('The response was not valid JSON. Explicitly retry or discard this request.'), { code: 'invalid_json' });
   }
 }
+// Model prose sometimes contains literal paragraph breaks inside JSON strings.
+export function parseProseContent(raw) {
+  try { return parseContent(raw); }
+  catch (error) {
+    if (error.code !== 'invalid_json') throw error;
+    const text = String(raw);
+    const escaped = text.replace(/"(?:\\[\s\S]|[^"\\])*"/g, quoted =>
+      quoted.replace(/\\[\s\S]|[\r\n\t]/g, token =>
+        token.length === 1 ? JSON.stringify(token).slice(1, -1) : token));
+    if (escaped === text) throw error;
+    return parseContent(escaped);
+  }
+}
 const CLOSERS = { '{': '}', '[': ']' };
 function firstMismatch(text) {
   const stack = [];

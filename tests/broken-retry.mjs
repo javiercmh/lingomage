@@ -6,8 +6,16 @@ import { createPipeline, MAX_BROKEN_RESENDS } from '../js/generation/generation-
 import { progressSteps } from '../js/generation/generation-progress.js';
 import { recoverySummary } from '../js/generation/generation-errors.js';
 import { decodePlan } from '../js/generation/story-generation.js';
-import { parseContent } from '../js/generation/learning-validation.js';
+import { parseContent, parseProseContent } from '../js/generation/learning-validation.js';
 import { validSettings, settingsSnapshot } from '../js/core/workspace-storage.js';
+
+const literalParagraphs = '{"title":"Tickets","story":"One.\n\nTwo.\tThree."}';
+assert.deepEqual(parseProseContent(literalParagraphs), {title: 'Tickets', story: 'One.\n\nTwo.\tThree.'});
+assert.deepEqual(parseProseContent('{"title":"Tickets","story":"She said \\"yes\\".\nNext."}'), {
+  title: 'Tickets', story: 'She said "yes".\nNext.'
+});
+assert.throws(() => parseProseContent(literalParagraphs.slice(0, -2)), {code: 'invalid_json'});
+assert.throws(() => parseContent(literalParagraphs), {code: 'invalid_json'});
 
 const WORDS = ['Hund', 'Katze', 'Vogel', 'Fisch', 'Pferd', 'Maus'];
 const story = WORDS.map(word => `Der ${word} läuft schnell durch den Garten. `.repeat(12).trim()).join('\n\n');

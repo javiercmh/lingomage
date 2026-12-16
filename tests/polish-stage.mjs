@@ -141,8 +141,16 @@ for (const level of ['B2', 'N2']) {
     assert.equal(planInstructions('en-US', 'en', level).split(' story holds ')[0], planInstructions('en-US').split(' story holds ')[0], 'only the story limits differ');
     if (level !== 'B2') assert.equal(polishInstructions('English', 'en-US', level), polishInstructions('English', 'en-US'));
     assert.equal(notesInstructions('standard', 'en-US', 'en', level), notesInstructions('standard', 'en-US'));
-    assert.match(storyInstructions('English', level, 'Guide.', 'en-US'), /Prefer clear references.*at most one mistake or misunderstanding/);
+    assert.match(storyInstructions('English', level, 'Guide.', 'en-US'), /Prefer clear references/);
   }
+}
+for (const level of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'N5', 'N4', 'N3', 'N2', 'N1']) {
+  const language = level.startsWith('N') ? 'Japanese' : 'English';
+  const prompt = storyInstructions(language, level, 'Guide.');
+  assert.doesNotMatch(prompt, /at most one mistake or misunderstanding/);
+  assert.match(prompt, /enough clues, appropriate to their level, to follow what each character believes/);
+  assert.match(prompt, /Let the misunderstanding carry forward if it serves the story/);
+  if (level !== 'C2') assert.match(planInstructions('', 'en', level), /if it is corrected in this part/);
 }
 assert.equal(new Set(Array.from({length: 300}, (_, i) => narrativeVoice(`story-${i}`))).size, NARRATIVE_VOICES.length, 'every voice can come up');
 assert.deepEqual(planInput({difficulty: 'C1'}, 'create', 'x'), {difficulty: 'C1', kind: 'language-plan'});

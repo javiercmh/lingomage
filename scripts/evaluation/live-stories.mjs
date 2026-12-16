@@ -4,7 +4,7 @@ import path from 'node:path';
 import {decodePlan} from '../../js/generation/story-generation.js';
 import {needsPolish, planInput, planInstructions, polishFindings, polishInput, polishInstructions} from '../../js/generation/prompts.js';
 import {levelCheck} from './level-check.mjs';
-import {parseContent, validatePolish, validateProse} from '../../js/generation/learning-validation.js';
+import {parseProseContent, validatePolish, validateProse} from '../../js/generation/learning-validation.js';
 
 export const write = (file, value) => { fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file + '.tmp', JSON.stringify(value, null, 2) + '\n'); fs.renameSync(file + '.tmp', file); };
 
@@ -57,19 +57,19 @@ export async function runAll(items, folder, work) {
 // on this computer and is saved with the story, as in the app. `trace.raw` keeps the last reply for failure logs.
 export async function writeStory(ask, {id, language, plan, instructions, input}, trace) {
   const level = input.difficulty, languagePlan = decodePlan(trace.raw = await ask(plan || planInstructions('', 'en', level), planInput(input, 'create', id)), language);
-  const draft = validateProse(parseContent(trace.raw = await ask(instructions, {...input, kind: 'create', languagePlan})), language);
+  const draft = validateProse(parseProseContent(trace.raw = await ask(instructions, {...input, kind: 'create', languagePlan})), language);
   const check = prose => levelCheck({language, input, plan: languagePlan}, prose);
   const before = check(draft), first = {title: draft.title, story: draft.story};
   if (!needsPolish(level, before)) return {languagePlan, ...first, levelCheck: {draft: before?.summary}};
   const findings = polishFindings(level, before);
-  const final = validatePolish(parseContent(trace.raw = await ask(polishInstructions(input.language, '', level, findings), polishInput(input, languagePlan, first, findings))), first, language, level);
+  const final = validatePolish(parseProseContent(trace.raw = await ask(polishInstructions(input.language, '', level, findings), polishInput(input, languagePlan, first, findings))), first, language, level);
   return {languagePlan, draft: first, findings, title: final.title, story: final.story, levelCheck: {draft: before?.summary, final: check(final)?.summary}};
 }
 
 // The one-prompt control (story-benchmark.mjs, baselineCases): one request, no plan and no edit. The script check
 // still applies, and the level check is saved, with the names from the reply, so that both methods are judged alike.
 export async function writeBaseline(ask, {language, level, instructions, request}, trace) {
-  const reply = parseContent(trace.raw = await ask(instructions, request)), {title, story} = validateProse(reply, language);
+  const reply = parseProseContent(trace.raw = await ask(instructions, request)), {title, story} = validateProse(reply, language);
   const names = Array.isArray(reply.names) ? reply.names.filter(name => typeof name === 'string' && name.trim()) : [];
   return {title, story, names, levelCheck: {draft: levelCheck({language, input: {difficulty: level}, plan: {story: {names}}}, {title, story})?.summary}};
 }

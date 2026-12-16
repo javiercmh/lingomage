@@ -4,7 +4,7 @@ import { aiNotification } from '../core/ai-notification.js';
 import { decodePlan } from './story-generation.js';
 import { baseLanguage, resolveLocale } from '../core/locales.js';
 import { planInput, planInstructions, needsPolish, notesInstructions, polishFindings, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
-import { parseContent, validateContentSize, validatePolish, validateProse, validateNotes, validateStory, validateExamples, readingPlan, attachReadings, attachReadingMap, validateReadings, readingSpansFor, notesParts, noteMinUnits, noteTargetUnits, mergeNoteParts, numberedText, SAFEGUARD_VERSION } from './learning-validation.js';
+import { parseContent, parseProseContent, validateContentSize, validatePolish, validateProse, validateNotes, validateStory, validateExamples, readingPlan, attachReadings, attachReadingMap, validateReadings, readingSpansFor, notesParts, noteMinUnits, noteTargetUnits, mergeNoteParts, numberedText, SAFEGUARD_VERSION } from './learning-validation.js';
 
 // A saved operation can hold several requests: the main one and, for Japanese notes plus readings,
 // one per parallel part. Every cancel, release and recovery path walks all of them.
@@ -315,7 +315,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           }
           await checkCancelled(op);
           let response;
-          try { mark('wait'); const raw = await wait(op.request.id); op.request.completedAt = now(); await checkCancelled(op); response = stage === 'plan' ? decodePlan(raw,op.language) : parseContent(raw, {repairBrackets:stage === 'notes'}); }
+          try { mark('wait'); const raw = await wait(op.request.id); op.request.completedAt = now(); await checkCancelled(op); response = stage === 'plan' ? decodePlan(raw,op.language) : stage === 'polish' || (stage === 'prose' && op.kind !== 'examples') ? parseProseContent(raw) : parseContent(raw, {repairBrackets:stage === 'notes'}); }
           catch (error) {
             if (op.discardRequested) throw error;
             if (error?.code !== 'generation_cancelled') track(op, op.request, stage, stage, canResendBroken(op, stage, error) ? 'resent' : 'failed');
