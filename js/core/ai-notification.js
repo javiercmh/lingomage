@@ -19,6 +19,7 @@ const OTHER = {
   explain: t('Explaining your selection'),
   define: t('Writing a vocabulary note'),
   question: t('Writing a question'),
+  check: t('Checking your answer'),
   summary: t('Preparing story context'),
   'memory-compact': t('Condensing story memory')
 };

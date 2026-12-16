@@ -529,6 +529,13 @@ class Handler(SimpleHTTPRequestHandler):
                 q, tr = questions[len(request_data.get('asked', [])) % len(questions)]
                 response_text = json.dumps({'question': q, 'translation': tr, 'answer': [1],
                                             'sample': 'Anna kauft Brot auf dem Markt.', 'words': [{'word': 'Markt', 'meaning': 'market', 'form': 'Markt'}, {'word': 'kaufen', 'meaning': 'to buy', 'form': 'kauft'}]}, ensure_ascii=False)
+            elif request_data.get('kind') == 'check':
+                # Deterministic feedback: a fix is offered only for a word the answer really contains, as the app requires.
+                answer = str(request_data.get('answer', ''))
+                fixes = [{'quote': 'gehen', 'fix': 'gehen zusammen', 'why': 'Mock correction: say that they go together.'}] if 'gehen' in answer else []
+                response_text = json.dumps({'verdict': 'partly' if fixes else 'right',
+                                            'note': 'Mock feedback: your answer names the place. The story also says who goes there.',
+                                            'fixes': fixes}, ensure_ascii=False)
             elif request_data.get('kind') == 'define':
                 response_text = self.mock_define(request_data)
             elif request_data.get('kind') in {'explain', 'translate', 'examples'}:

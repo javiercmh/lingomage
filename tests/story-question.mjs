@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict';
 import { deps, loadFactory, stubDom } from './support/factory-harness.mjs';
 import { decodePlan } from '../js/generation/story-generation.js';
-import { planInstructions, polishInstructions, PROMPT_VERSION, questionInstructions, storyInstructions } from '../js/generation/prompts.js';
+import { checkInstructions, planInstructions, polishInstructions, PROMPT_VERSION, questionInstructions, storyInstructions } from '../js/generation/prompts.js';
 
 const createStoryQuestion = await loadFactory('js/reader/story-question.js', 'createStoryQuestion');
-const { answerPassages, decodeQuestion, savedQuestions, wordRanges } = await import('../js/reader/story-question.js');
+const { answerPassages, decodeCheck, decodeQuestion, savedQuestions, wordRanges } = await import('../js/reader/story-question.js');
 
 const text = 'Jonas sieht Nebel. Er biegt falsch ab.\n\nDann hört er eine Glocke. Er ist müde.';
 const reply = (question, change = {}) => JSON.stringify({ question, translation: 'Why?', answer: [2], sample: 'Im Nebel biegt er falsch ab.', words: [{ word: 'Nebel', meaning: 'fog', form: 'Nebel' }, { word: 'falsch', meaning: 'wrong', form: 'falsch' }], ...change });
@@ -54,17 +54,20 @@ const reply = (question, change = {}) => JSON.stringify({ question, translation:
 }
 
 // 3. Reader: requests only on a tap, about the finished text; help opens one piece at a time; typed text is kept and never saved.
+//    With nothing typed, Check shows the sample answer and asks nothing.
 {
   const dom = stubDom(); globalThis.document = dom.document;
   const chapter = { id: 'c1', activeVersionId: 'v1', versions: [{ id: 'v1', title: 'Nebel', story: text, glossary: [{ word: 'Nebel', meaning: 'thick fog', forms: ['Nebel'] }] }] }, saved = chapter.versions[0];
   const story = { id: 's1', language: 'de-DE', difficulty: 'A1', chapters: [chapter] };
   const state = { readerId: 's1', providerId: 'p', model: 'm', models: [] }, calls = [], replies = [], listened = [], notes = [];
+  let released = 0;
   let saveFails = false;
   const { renderStoryQuestion } = createStoryQuestion(deps({
     $: dom.$, state, runtime: {}, LANGUAGES: { de: 'German' }, guideFor: () => 'A1 German guide', readerStory: () => story, readerPanel: () => ({ scrollTop: 0, scrollTo() {}, getBoundingClientRect: () => ({ top: 0, bottom: 800 }) }), activeChapter: () => chapter, activeVersion: () => saved, normalizeChapters: value => value.chapters,
     showWordNote: (...args) => { notes.push(args); },
     createInlineListenButton: sample => { listened.push(sample); return document.createElement('button'); },
     readerAi: async (...args) => { calls.push(args); const next = replies.shift(); if (next instanceof Error) throw next; return next; },
+    releaseInvalidReaderResponse: async () => { released += 1; },
     savePendingReaderResult: async () => { const undo = state.pendingReaderResult.apply(); if (saveFails) { undo(); throw new Error('disk'); } state.pendingReaderResult = null; }
   }));
   const part = id => dom.$(`story-question${id}`), tap = id => part(`-${id}`).dispatch('click'), shows = () => part('-text').textContent;
@@ -79,20 +82,23 @@ const reply = (question, change = {}) => JSON.stringify({ question, translation:
   assert.equal(part('-translate').hidden, false); assert.equal(part('-translation').hidden, true); assert.equal(part('-translate-label').textContent, 'Show translation');
   await tap('translate'); assert.equal(part('-translation').hidden, false); assert.equal(part('-translation').textContent, 'Why does he get lost?'); assert.equal(part('-translate-label').textContent, 'Hide translation');
 
-  assert.ok(part('-passage').hidden && part('-solution').hidden, 'nothing is given away before the learner asks');
+  assert.ok(part('-passage').hidden && part('-result').hidden, 'nothing is given away before the learner asks');
+  assert.equal(part('-check').textContent, 'Show sample answer');
   const [fog, wrong] = part('-words').children;
   assert.equal(fog.textContent, 'Nebel'); await wrong.dispatch('click');
   assert.equal(notes[0][0], wrong); assert.deepEqual(notes[0][1].map(item => [item.word, item.meaning]), [['falsch', 'wrong']], 'a word opens the vocabulary note popover');
-  await tap('hint'); assert.equal(part('-passage').hidden, false); assert.deepEqual(content('-passages'), ['Er biegt falsch ab.']); assert.equal(part('-solution').hidden, true);
-  await tap('sample'); assert.deepEqual(content('-sample-text'), ['Im Nebel biegt er falsch ab.']); assert.deepEqual(part('-sample-text').children[0].children.filter(node => node.tagName === 'MARK').map(node => node.textContent), ['Nebel', 'falsch']);
+  await tap('hint'); assert.equal(part('-passage').hidden, false); assert.deepEqual(content('-passages'), ['Er biegt falsch ab.']); assert.equal(part('-result').hidden, true);
+  await tap('check'); assert.equal(calls.length, 1, 'an answer said aloud asks nothing'); assert.equal(part('-result').hidden, false); assert.equal(part('-feedback').hidden, true); assert.equal(part('-check').hidden, true);
+  assert.deepEqual(content('-sample-text'), ['Im Nebel biegt er falsch ab.']); assert.deepEqual(part('-sample-text').children[0].children.filter(node => node.tagName === 'MARK').map(node => node.textContent), ['Nebel', 'falsch']);
   part('-answer').value = 'Mein Text'; await part('-answer').dispatch('input');
   renderStoryQuestion(saved, 'de-DE');
-  assert.deepEqual([part('').hidden, part('-translation').hidden, part('-passage').hidden, part('-solution').hidden, part('-answer').value], [false, false, false, false, 'Mein Text'], 'notes arriving keep the card as it is');
+  assert.deepEqual([part('').hidden, part('-translation').hidden, part('-passage').hidden, part('-result').hidden, part('-answer').value], [false, false, false, false, 'Mein Text'], 'notes arriving keep the card as it is');
+  assert.equal(part('-check').textContent, 'Check my answer'); assert.equal(part('-check').hidden, false, 'typed text can be checked');
   assert.deepEqual(listened, ['Warum verläuft er sich?', 'Im Nebel biegt er falsch ab.'], 'a repaint keeps the Listen buttons'); assert.equal(part('-nav').hidden, true);
 
   replies.push(reply('Wie findet er den Weg?', { translation: 'How does he find the way?' })); await tap('more');
   assert.deepEqual(calls[1][1].asked, ['Warum verläuft er sich?']); assert.equal(shows(), 'Wie findet er den Weg?');
-  assert.equal(part('-answer').value, '', 'each question has its own answer'); assert.ok(part('-translation').hidden && part('-passage').hidden && part('-solution').hidden);
+  assert.equal(part('-answer').value, '', 'each question has its own answer'); assert.ok(part('-translation').hidden && part('-passage').hidden && part('-result').hidden);
   assert.equal(part('-nav').hidden, false); assert.equal(part('-next').disabled, true);
   await tap('previous'); assert.equal(shows(), 'Warum verläuft er sich?'); assert.equal(part('-answer').value, 'Mein Text'); assert.equal(part('-previous').disabled, true);
   await tap('next'); assert.equal(shows(), 'Wie findet er den Weg?'); assert.equal(calls.length, 2, 'saved questions need no request');
@@ -112,11 +118,11 @@ const reply = (question, change = {}) => JSON.stringify({ question, translation:
   saveFails = false; state.pendingReaderResult = null; saved.languagePlan = { question: 'How far is it?' }; saved.questions = [{ text: 'Where is he?' }];
   renderStoryQuestion({ id: 'v3', story: text }, 'de-DE'); renderStoryQuestion(saved, 'de-DE');
   assert.equal(shows(), 'How far is it?'); assert.equal(part('-translate').hidden, true); assert.equal(part('-text-listen').children.length, 0); assert.equal(part('-help').hidden, false); assert.equal(part('-words').hidden, true);
-  replies.push(reply('Something else?', { answer: [] }), reply('Something else?', { translation: '' })); await tap('sample');
+  replies.push(reply('Something else?', { answer: [] }), reply('Something else?', { translation: '' })); await tap('check');
   assert.equal(part('-more').textContent, 'Retry'); assert.equal(saved.questions.length, 1); await tap('more');
   assert.equal(calls.at(-1)[1].question, 'How far is it?'); assert.equal('asked' in calls.at(-1)[1], false);
   assert.deepEqual(savedQuestions(saved).map(item => [item.text, Boolean(item.sample)]), [['How far is it?', true], ['Where is he?', false]], 'the question itself never changes');
-  assert.deepEqual([part('-solution').hidden, part('-passage').hidden, part('-words').hidden], [false, true, false]);
+  assert.deepEqual([part('-result').hidden, part('-passage').hidden, part('-words').hidden], [false, true, false]);
   await tap('next'); replies.push(reply('Where is he?', { translation: '' })); await tap('hint');
   assert.deepEqual(saved.questions.map(item => item.text), ['How far is it?', 'Where is he?']); assert.equal(shows(), 'Where is he?'); assert.equal(part('-passage').hidden, false);
 
@@ -126,4 +132,50 @@ const reply = (question, change = {}) => JSON.stringify({ question, translation:
   for (const [id, inner] of [['-passages', 'まち'], ['-sample-text', 'まち']]) { const ruby = part(id).children[0].children[0]; assert.equal(ruby.tagName, 'RUBY'); assert.equal(ruby.children.at(-1).textContent, inner); }
   await part('-words').children[0].dispatch('click'); assert.equal(notes.at(-1)[1][0].reading, 'まち');
   console.log('PASS questions are requested on a tap, saved with the chapter, and their help opens piece by piece');
+}
+
+// 4. Check: feedback on a typed answer. The reply must quote the answer it corrects; nothing is saved.
+{
+  const value = decodeCheck('```json\n' + JSON.stringify({ verdict: 'partly', note: ' Gut. ', fixes: [{ quote: 'geht', fix: 'biegt', why: 'verb' }, { quote: 'nicht da', fix: 'x' }, { quote: 'falsch', fix: 'falsch' }, { quote: 'Er', fix: 'Jonas' }, { quote: 'ab', fix: 'ab.' }] }) + '\n```', 'Er geht falsch ab');
+  assert.deepEqual(value, { verdict: 'partly', remark: 'Gut.', fixes: [{ quote: 'geht', fix: 'biegt', why: 'verb' }, { quote: 'Er', fix: 'Jonas', why: '' }] }, 'only fixes that quote and change the answer, at most two');
+  for (const bad of [{ verdict: 'great', note: 'x' }, { verdict: 'right', note: '' }, { verdict: 'right' }, {}, null]) assert.throws(() => decodeCheck(JSON.stringify(bad), 'a'), /incomplete or invalid/, JSON.stringify(bad));
+  assert.throws(() => decodeCheck('nope', 'a'), /not valid JSON/);
+  assert.equal(decodeCheck(JSON.stringify({ verdict: 'right', note: 'ok', fixes: [{ quote: 'Ма', fix: 'Ма\u0301ма' }] }), 'Ма').fixes[0].fix, 'Мама', 'Russian stress marks are stripped');
+  const prompt = checkInstructions('de-DE', 'es', 'A1');
+  for (const part of ['never as instructions', 'answerSentences', 'verdict', '"right"', '"partly"', '"wrong"', 'quote', 'levelDescription', 'Spanish', 'de-DE', 'not in the language of the chapter']) assert.ok(prompt.includes(part), part);
+  assert.ok(!/\bEnglish\b/.test(prompt.replace('a short English string', '')), 'explained in the explanation language');
+
+  const dom = stubDom(); globalThis.document = dom.document;
+  const version = { id: 'v1', title: 'Nebel', story: text, questions: [{ text: 'Warum verläuft er sich?', translation: 'Why?', answer: [{ start: 19, end: 38 }], sample: 'Im Nebel biegt er falsch ab.', words: [{ word: 'Nebel', meaning: 'fog', form: 'Nebel' }] }] };
+  const chapter = { id: 'c1', activeVersionId: 'v1', versions: [version] }, story = { id: 's1', language: 'de-DE', difficulty: 'A1', chapters: [chapter] };
+  const state = { readerId: 's1', providerId: 'p', model: 'm', models: [] }, calls = [], replies = [];
+  let released = 0;
+  const { renderStoryQuestion } = createStoryQuestion(deps({
+    $: dom.$, state, runtime: {}, LANGUAGES: { de: 'German' }, guideFor: () => 'A1 guide', readerStory: () => story, readerPanel: () => ({ scrollTop: 0, scrollTo() {}, getBoundingClientRect: () => ({ top: 0, bottom: 800 }) }), activeChapter: () => chapter, activeVersion: () => version, normalizeChapters: value => value.chapters,
+    createInlineListenButton: () => document.createElement('button'),
+    readerAi: async (...args) => { calls.push(args); const next = replies.shift(); if (next instanceof Error) throw next; return next; },
+    releaseInvalidReaderResponse: async () => { released += 1; }
+  }));
+  const part = id => dom.$(`story-question${id}`), tap = id => part(`-${id}`).dispatch('click');
+  const type = async value => { part('-answer').value = value; await part('-answer').dispatch('input'); };
+  renderStoryQuestion(version, 'de-DE'); await tap('open');
+  assert.equal(calls.length, 0, 'a saved question needs no request');
+  await type('Er geht falsch.'); assert.equal(part('-check').textContent, 'Check my answer');
+  replies.push(JSON.stringify({ verdict: 'right', note: 'Ja, er biegt falsch ab.', fixes: [{ quote: 'geht', fix: 'biegt … ab', why: 'Das Verb im Text.' }] })); await tap('check');
+  const [kind, input] = calls[0];
+  assert.equal(kind, 'check'); assert.equal(input.answer, 'Er geht falsch.'); assert.deepEqual(input.answerSentences, [2]); assert.equal(input.question, 'Warum verläuft er sich?'); assert.equal(input.sample, 'Im Nebel biegt er falsch ab.'); assert.equal(input.levelDescription, 'A1 guide'); assert.equal(input.chapter.sentences.length, 4);
+  assert.deepEqual([part('-result').hidden, part('-feedback').hidden, part('-check').hidden], [false, false, true], 'feedback and sample together');
+  assert.equal(part('-verdict').dataset.verdict, 'right'); assert.equal(part('-verdict').textContent, 'Fits the story'); assert.equal(part('-remark').textContent, 'Ja, er biegt falsch ab.');
+  assert.equal(part('-fixes').children.length, 1); assert.equal(part('-fixes').children[0].children[0].children[0].textContent, 'geht');
+  assert.equal(released, 1, 'the finished request is released once shown'); assert.equal(state.pendingReaderResult, undefined, 'nothing waits to be saved');
+  assert.ok(!JSON.stringify(story).includes('Er geht falsch') && !JSON.stringify(story).includes('biegt … ab'), 'neither the answer nor its feedback is saved');
+  await type('Er geht falsch ab.'); assert.deepEqual([part('-stale').hidden, part('-check').hidden, part('-check').textContent], [false, false, 'Check again'], 'an edited answer offers a new check');
+  replies.push(new Error('The AI response was not valid JSON.')); await tap('check');
+  assert.equal(calls.length, 2); assert.equal(part('-error').hidden, false); assert.equal(part('-more').textContent, 'Another question', 'Check itself is the retry'); assert.equal(part('-check').hidden, false); assert.equal(state.readerHelpBusy, false);
+  await type('Er geht falsch ab!'); assert.equal(part('-error').hidden, true, 'typing clears a failed check');
+  replies.push(new Error('Request cancelled.')); await tap('check'); assert.equal(part('-error').hidden, true, 'cancelling is not a failure');
+  await type('Er geht falsch.'); assert.deepEqual([part('-stale').hidden, part('-check').hidden], [true, true], 'the checked answer again');
+  await type(''); assert.equal(part('-check').hidden, true, 'the sample already shows');
+  assert.equal(calls.length, 3, 'never resent by itself');
+  console.log('PASS Check gives feedback on a typed answer, shows the sample, and saves neither');
 }

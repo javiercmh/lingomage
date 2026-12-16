@@ -1,10 +1,11 @@
 // Reader → Check yourself (PED-007): a button beside New chapter opens a question about what happened in the chapter.
 // The question is written on request from the finished text, so it cannot shape the story, and is saved with the
 // version; Another question asks for a new one. With it come a few words to use, the
-// sentences that answer it (Hint) and a sample answer. Never scored or corrected: what is typed stays in memory until
-// the app closes.
+// sentences that answer it (Hint) and a sample answer. Check sends a typed answer to the AI, which says whether it fits
+// the story and points out up to two language mistakes; with nothing typed it only shows the sample answer. The answer
+// and its feedback stay in memory until the app closes and are never saved.
 import { explanationLanguage, t } from '../core/i18n.js';
-import { PROMPT_VERSION, questionInstructions } from '../generation/prompts.js';
+import { checkInstructions, PROMPT_VERSION, questionInstructions } from '../generation/prompts.js';
 import { failureInfo, recoverySummary } from '../generation/generation-errors.js';
 import { baseLanguage, languageKey, languageName, resolveLocale } from '../core/locales.js';
 import { lightTaskConfig } from '../core/light-model.js';
@@ -12,7 +13,8 @@ import { markStoryActivity } from '../screens/library-activity.js';
 import { japaneseSegments, stripRussianStress } from './reader-text.js';
 import { canonicalRange, sentenceRanges } from './reader-player.js';
 
-const MAX_WORDS = 4, MAX_ANSWER = 6, MAX_QUESTION = 300, MAX_SAMPLE = 1000, MAX_NOTED = 80;
+const MAX_WORDS = 4, MAX_ANSWER = 6, MAX_QUESTION = 300, MAX_SAMPLE = 1000, MAX_NOTED = 80, MAX_FIXES = 2, MAX_REMARK = 600;
+export const VERDICTS = ['right', 'partly', 'wrong'];
 const fold = text => stripRussianStress(String(text || '')).trim().toLocaleLowerCase();
 const string = (value, limit) => typeof value === 'string' && value.trim().length <= limit ? value.trim() : '';
 const list = value => Array.isArray(value) ? value : [];
@@ -72,6 +74,19 @@ export function decodeQuestion(raw, { asked = [], sentences = [], locale = '', n
   };
 }
 
+// Feedback on the learner's answer as it is shown: a known verdict and a remark are required. A fix is kept only when it
+// quotes the answer exactly and changes it, so that it always points at what the learner wrote.
+export function decodeCheck(raw, answer = '') {
+  let value;
+  try { value = JSON.parse(String(raw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
+  catch { throw new Error('The AI response was not valid JSON.'); }
+  const verdict = VERDICTS.includes(value?.verdict) ? value.verdict : '', remark = string(value?.note, MAX_REMARK);
+  if (!verdict || !remark) throw new Error('The AI response was incomplete or invalid.');
+  const fixes = list(value?.fixes).map(item => ({ quote: string(item?.quote, 200), fix: stripRussianStress(string(item?.fix, 200)), why: string(item?.why, 300) }))
+    .filter(item => item.quote && item.fix && answer.includes(item.quote) && fold(item.quote) !== fold(item.fix)).slice(0, MAX_FIXES);
+  return { verdict, remark, fixes };
+}
+
 // The answering sentences as passages: neighbours are one passage, so that speech keeps its quotation marks.
 export function answerPassages(story, answer) {
   const passages = [];
@@ -118,9 +133,10 @@ export function createStoryQuestion({
   savePendingReaderResult, showWordNote, state, stopBackgroundContext, toast
 }) {
   const drafts = new Map(); // version id and question → typed text, for this session only
+  const checks = new Map(); // version id and question → {answer, verdict, remark, fixes}: the latest feedback, for this session only
   let shown = null, open = false, at = 0, painted = '';
-  let translating = false, hinting = false, sampling = false; // what the learner opened for this question
-  let writing = null, failed = null; // {id, help}: a question, or the help for a saved one, for this version id; failed adds its text
+  let translating = false, hinting = false, sampling = false; // what the learner opened for this question; sampling: the result is shown
+  let writing = null, failed = null; // {id, help, check}: a question, the help for a saved one or a check, for this version id; failed adds its text
   const questions = () => savedQuestions(shown?.version);
   const draftKey = () => `${shown.version.id}:${questions()[at]?.text || ''}`;
 
@@ -149,9 +165,29 @@ export function createStoryQuestion({
     $('story-question-sample-text').replaceChildren(...(sample ? [textNode(sample, current.sampleSegments, { ranges: wordRanges(sample, words) }, locale)] : []));
     $('story-question-listen').replaceChildren(...(sample ? [createInlineListenButton(sample, locale)] : []));
   }
+  const VERDICT_LABELS = { right: () => t('Fits the story'), partly: () => t('Partly right'), wrong: () => t('Not what the story says') };
+  function paintFeedback(check, stale) {
+    $('story-question-feedback').hidden = !check;
+    $('story-question-stale').hidden = !check || !stale;
+    if (!check) return;
+    const { locale } = shown;
+    $('story-question-verdict').dataset.verdict = check.verdict;
+    $('story-question-verdict').textContent = VERDICT_LABELS[check.verdict]();
+    $('story-question-remark').lang = explanationLanguage(state, locale);
+    $('story-question-remark').textContent = check.remark;
+    $('story-question-fixes').hidden = !check.fixes.length;
+    $('story-question-fixes').replaceChildren(...check.fixes.map(({ quote, fix, why }) => {
+      const item = document.createElement('li'), change = document.createElement('p'), before = document.createElement('s'), after = document.createElement('b');
+      before.lang = after.lang = locale; before.textContent = quote; after.textContent = fix;
+      change.append(before, document.createTextNode(' → '), after); item.append(change);
+      if (why) { const reason = document.createElement('small'); reason.lang = explanationLanguage(state, locale); reason.textContent = why; item.append(reason); }
+      return item;
+    }));
+  }
   function paint() {
     const current = shown ? questions()[at] : null, question = current?.text || '', hasTranslation = Boolean(current?.translation);
-    const busy = Boolean(shown) && writing?.id === shown.version.id, helping = busy && Boolean(writing.help), failure = shown && failed?.id === shown.version.id ? failed.text : '';
+    const busy = Boolean(shown) && writing?.id === shown.version.id, helping = busy && Boolean(writing.help || writing.check), failure = shown && failed?.id === shown.version.id ? failed.text : '';
+    const typed = $('story-question-answer').value.trim(), check = shown && question ? checks.get(draftKey()) : null, stale = Boolean(check) && check.answer !== typed;
     const key = shown ? JSON.stringify([shown.version.id, shown.locale, current, Boolean(shown.version.storySegments)]) : '';
     if (shown && key !== painted) { painted = key; build(current); }
     $('story-question-open').hidden = !shown;
@@ -167,19 +203,22 @@ export function createStoryQuestion({
     $('story-question-nav').hidden = questions().length < 2;
     $('story-question-count').textContent = t('Question {n} of {total}', { n: at + 1, total: questions().length });
     $('story-question-previous').disabled = at < 1; $('story-question-next').disabled = at + 1 >= questions().length;
-    $('story-question-help').hidden = helping; $('story-question-hint').setAttribute('aria-expanded', String(hinting));
+    $('story-question-help').hidden = busy && Boolean(writing.help); $('story-question-hint').setAttribute('aria-expanded', String(hinting));
     $('story-question-passage').hidden = !hinting || !current?.answer.length;
-    $('story-question-sample').setAttribute('aria-expanded', String(sampling));
-    $('story-question-solution').hidden = !sampling || !current?.sample;
+    $('story-question-result').hidden = !sampling || !current?.sample;
+    paintFeedback(sampling && current?.sample ? check : null, stale);
+    // Check is needed only while something is left to show: the sample, or feedback on what is typed now.
+    $('story-question-check').hidden = busy || !question || (typed ? Boolean(check) && !stale : sampling && Boolean(current?.sample));
+    $('story-question-check').textContent = !typed ? t('Show sample answer') : check ? t('Check again') : t('Check my answer');
     $('story-question-progress').hidden = !busy;
-    $('story-question-status').textContent = helping ? t('Writing the hint and sample answer…') : busy ? t('Writing a question…') : '';
+    $('story-question-status').textContent = writing?.check ? t('Checking your answer…') : helping ? t('Writing the hint and sample answer…') : busy ? t('Writing a question…') : '';
     $('story-question-error').hidden = !failure || busy; $('story-question-error').textContent = failure;
     $('story-question-more').hidden = busy;
-    $('story-question-more').textContent = failure ? t('Retry') : question ? t('Another question') : t('Write a question');
+    $('story-question-more').textContent = failure && !failed.check ? t('Retry') : question ? t('Another question') : t('Write a question');
   }
   function showQuestion(index) {
-    at = index; failed = null; translating = hinting = sampling = false; leavePassage();
-    $('story-question-answer').value = drafts.get(draftKey()) || ''; paint();
+    at = index; failed = null; translating = hinting = false; leavePassage();
+    $('story-question-answer').value = drafts.get(draftKey()) || ''; sampling = checks.has(draftKey()); paint();
   }
   // Repainted with the chapter, also when its notes arrive: an open card and what is open in it stay.
   function renderStoryQuestion(version, locale) {
@@ -213,25 +252,44 @@ export function createStoryQuestion({
     if (move) panel.scrollTo({ top: panel.scrollTop + move, behavior: behavior() });
   }
 
-  // Writes a new question or, with `help` ({question, row}), the words, hint and sample answer of a saved one that has none.
-  async function writeQuestion(help = null) {
+  // Shows the result below Check: as much of it as fits, with focus on it rather than the text field.
+  function revealResult() {
+    const result = $('story-question-result'); result.focus({ preventScroll: true });
+    const panel = readerPanel(), view = panel.getBoundingClientRect(), box = result.getBoundingClientRect();
+    const move = Math.min(Math.max(0, box.bottom + 12 - view.bottom), box.top - view.top - NAVIGATION_ROW);
+    if (move > 0) panel.scrollTo({ top: panel.scrollTop + move, behavior: behavior() });
+  }
+
+  // The chapter the card shows, or null with a toast when another request is running. Like Define, a request may run
+  // while a shown chapter's vocabulary notes are still arriving (alongside).
+  async function requestContext() {
     const story = readerStory(), chapterId = activeChapter().id, versionId = activeVersion().id;
     const version = normalizeChapters(story).find(item => item.id === chapterId)?.versions.find(item => item.id === versionId);
-    if (!version) return;
+    if (!version) return null;
     if (runtime.backgroundRun) await stopBackgroundContext();
-    // Like Define, it may run while a shown chapter's vocabulary notes are still arriving.
     const alongside = Boolean(runtime.pipeline?.busy && runtime.pipeline.records.some(op => op.earlyApplied));
-    if (state.checkpointBlocked || (runtime.pipeline?.records.length && !alongside) || state.readerHelpBusy || state.readerEditBusy || (state.requestId && !alongside)) { toast(t('Another AI request is still running. Wait for it to finish.')); return; }
+    if (state.checkpointBlocked || (runtime.pipeline?.records.length && !alongside) || state.readerHelpBusy || state.readerEditBusy || (state.requestId && !alongside)) { toast(t('Another AI request is still running. Wait for it to finish.')); return null; }
+    const locale = resolveLocale(story.language);
+    return { story, chapterId, versionId, version, alongside, locale, explaining: explanationLanguage(state, locale), levelDescription: guideFor?.(story.language, story.difficulty) || '',
+      ranges: sentenceRanges(version.story, locale).filter(([from, to]) => version.story.slice(from, to).trim()), sameView: () => state.readerId === story.id && activeVersion().id === versionId };
+  }
+
+  // Writes a new question or, with `help` ({question, row}), the words, hint and sample answer of a saved one that has none.
+  // True once it is saved.
+  async function writeQuestion(help = null) {
+    const context = await requestContext();
+    if (!context) return false;
+    const { story, chapterId, versionId, version, alongside } = context;
     const config = { ...lightTaskConfig(state, 'notes'), ...(alongside ? { alongsideNotes: true } : {}) };
-    const sameView = () => state.readerId === story.id && activeVersion().id === versionId;
+    const { sameView, locale, explaining, ranges, levelDescription } = context;
+    let done = false;
     state.readerHelpBusy = true;
     try {
       try { persistReaderStory(story); await releaseSavedInference(); }
-      catch (error) { toast(error.message); renderPendingReaderResult(); return; }
+      catch (error) { toast(error.message); renderPendingReaderResult(); return false; }
       writing = { id: versionId, help }; failed = null; paint(); renderReaderGeneration();
       try {
-        const asked = savedQuestions(version).map(item => item.text), locale = resolveLocale(story.language), explaining = explanationLanguage(state, locale), ranges = sentenceRanges(version.story, locale).filter(([from, to]) => version.story.slice(from, to).trim());
-        const levelDescription = guideFor?.(story.language, story.difficulty) || '';
+        const asked = savedQuestions(version).map(item => item.text);
         const input = { language: LANGUAGES[languageKey(story.language)] || languageName(story.language), languageCode: locale, difficulty: story.difficulty, ...(levelDescription ? { levelDescription } : {}), chapter: { title: version.title || story.title, sentences: numbered(version.story, ranges) }, noted: list(version.glossary).slice(0, MAX_NOTED).map(({ word, meaning }) => ({ word, meaning })), ...(help ? { question: help.question } : { asked }) };
         const question = decodeQuestion(await readerAi('question', input, questionInstructions(locale, explaining, story.difficulty), $('story-question-progress'), config), { asked: help ? [] : asked, sentences: ranges, locale, notes: list(version.glossary), explaining, requireTranslation: !help });
         if (help) question.text = help.question;
@@ -244,11 +302,12 @@ export function createStoryQuestion({
           return () => { if (before === undefined) delete version.questions; else version.questions = before; undoActivity(); };
         } };
         try { await savePendingReaderResult(); }
-        catch { if (sameView()) renderPendingReaderResult(); return; }
-        writing = null;
+        catch { if (sameView()) renderPendingReaderResult(); return false; }
+        writing = null; done = true;
         if (sameView()) {
           shown = { ...shown, version };
-          if (help) { hinting = help.row === 'hint'; sampling = !hinting; paint(); if (open) reveal(); $(`story-question-${help.row}`).focus({ preventScroll: true }); }
+          if (help?.row === 'hint') { hinting = true; paint(); if (open) reveal(); $('story-question-hint').focus({ preventScroll: true }); }
+          else if (help) { sampling = true; paint(); if (open) revealResult(); }
           else { showQuestion(questions().length - 1); if (open) reveal(); }
         }
       } catch (error) {
@@ -256,6 +315,35 @@ export function createStoryQuestion({
         try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
         if (sameView() && open) $('story-question').focus({ preventScroll: true }); // its Cancel button goes away
         if (!cancelled) failed = { id: versionId, help, text: recoverySummary({ kind: 'question', error: error.message, failure: failureInfo(error, 'question') }) };
+      }
+    } finally { writing = null; state.readerHelpBusy = false; paint(); renderReaderGeneration(); }
+    return done;
+  }
+
+  // Feedback on the typed answer. It is shown, never saved: the finished request is released as soon as it is decoded.
+  async function checkAnswer(answer) {
+    const current = questions()[at], key = draftKey(), context = await requestContext();
+    if (!context || !current?.sample) return;
+    const { story, versionId, alongside, locale, explaining, ranges, levelDescription, sameView } = context;
+    const config = { ...lightTaskConfig(state, 'explanations'), ...(alongside ? { alongsideNotes: true } : {}) };
+    state.readerHelpBusy = true;
+    try {
+      try { persistReaderStory(story); await releaseSavedInference(); }
+      catch (error) { toast(error.message); renderPendingReaderResult(); return; }
+      writing = { id: versionId, check: true }; failed = null; paint(); renderReaderGeneration();
+      try {
+        const answerSentences = ranges.map(([start], index) => current.answer.some(range => range.start === start) ? index + 1 : 0).filter(Boolean);
+        const input = { language: LANGUAGES[languageKey(story.language)] || languageName(story.language), languageCode: locale, difficulty: story.difficulty, ...(levelDescription ? { levelDescription } : {}), chapter: { title: context.version.title || story.title, sentences: numbered(context.version.story, ranges) }, question: current.text, answerSentences, sample: current.sample, answer };
+        const feedback = decodeCheck(await readerAi('check', input, checkInstructions(locale, explaining, story.difficulty), $('story-question-progress'), config), answer);
+        checks.set(key, { answer, ...feedback });
+        try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
+        writing = null;
+        if (sameView() && draftKey() === key) { sampling = true; paint(); if (open) revealResult(); }
+      } catch (error) {
+        const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
+        try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
+        if (sameView() && open) $('story-question').focus({ preventScroll: true });
+        if (!cancelled) failed = { id: versionId, check: true, text: recoverySummary({ kind: 'check', error: error.message, failure: failureInfo(error, 'check') }) };
       }
     } finally { writing = null; state.readerHelpBusy = false; paint(); renderReaderGeneration(); }
   }
@@ -273,15 +361,22 @@ export function createStoryQuestion({
     return writeQuestion(failed?.help);
   });
   for (const [id, step] of [['previous', -1], ['next', 1]]) $(`story-question-${id}`).addEventListener('click', () => { if (shown && !writing && questions()[at + step]) { showQuestion(at + step); reveal(); } });
-  $('story-question-answer').addEventListener('input', () => { if (shown) drafts.set(draftKey(), $('story-question-answer').value); });
-  function toggleHelp(row) {
+  $('story-question-answer').addEventListener('input', () => { if (!shown) return; drafts.set(draftKey(), $('story-question-answer').value); if (failed?.check) failed = null; paint(); });
+  $('story-question-hint').addEventListener('click', () => {
     if (!shown || writing) return;
     const current = questions()[at];
-    if (!current?.sample) return writeQuestion({ question: current.text, row });
-    if (row === 'hint') hinting = !hinting; else sampling = !sampling;
-    paint();
-  }
-  for (const row of ['hint', 'sample']) $(`story-question-${row}`).addEventListener('click', () => toggleHelp(row));
+    if (!current?.sample) return writeQuestion({ question: current.text, row: 'hint' });
+    hinting = !hinting; paint();
+  });
+  // With nothing typed (an answer said aloud), Check only shows the sample answer and asks the AI nothing.
+  $('story-question-check').addEventListener('click', async () => {
+    if (!shown || writing) return;
+    const current = questions()[at], answer = $('story-question-answer').value.trim();
+    if (!current) return;
+    if (!current.sample && !await writeQuestion({ question: current.text, row: 'sample' })) return;
+    if (!answer) { sampling = true; paint(); revealResult(); return; }
+    return checkAnswer(answer);
+  });
   $('story-question-translate').addEventListener('click', () => { if (!shown || !questions()[at]?.translation) return; translating = !translating; paint(); });
   $('story-question-show').addEventListener('click', () => { if (shown) showPassage(); });
   $('story-question-back').addEventListener('click', () => { leavePassage(); reveal(); });
