@@ -3,7 +3,7 @@
 import { explanationLanguage, localize, t } from '../core/i18n.js';
 import { DEFINE_INSTRUCTIONS, PROMPT_VERSION, defineInstructions } from '../generation/prompts.js';
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
-import { canonicalRange } from './reader-player.js';
+import { clearDefinePending, completeDefinePending, markDefinePending } from './pending-underline.js';
 import { failureInfo, recoverySummary } from '../generation/generation-errors.js';
 import { glossaryForTrigger } from './reader-activation.js';
 import { lightTaskConfig } from '../core/light-model.js';
@@ -50,32 +50,6 @@ export function createDefineNote({
       const box = popover.getBoundingClientRect();
       if (box.bottom > window.innerHeight - 12) popover.style.top = `${Math.max(12, rect.top - box.height - 8)}px`;
     });
-  }
-  // While the note is written, the selected words glow and their dotted underline draws itself in; the layer
-  // sits over the story text, has no text of its own, and disappears with the next story render.
-  function markDefinePending(passage) {
-    clearDefinePending();
-    const root = $('reader-story'), range = canonicalRange(root, passage.start, passage.end);
-    if (!range) return;
-    const origin = root.getBoundingClientRect(), layer = document.createElement('div'), seen = new Set();
-    layer.className = 'define-pending-layer'; layer.setAttribute('aria-hidden', 'true');
-    for (const rect of range.getClientRects()) {
-      const key = [rect.left, rect.top, rect.width, rect.height].map(Math.round).join();
-      if (!rect.width || seen.has(key)) continue;
-      seen.add(key);
-      const mark = document.createElement('span'); mark.className = 'define-pending';
-      Object.assign(mark.style, { left: `${rect.left - origin.left}px`, top: `${rect.top - origin.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
-      layer.append(mark);
-    }
-    root.append(layer);
-  }
-  function clearDefinePending() { document.querySelectorAll('.define-pending-layer').forEach(layer => layer.remove()); }
-  // The underline finishes drawing before the saved note replaces it.
-  function completeDefinePending() {
-    const layer = document.querySelector('.define-pending-layer');
-    if (!layer || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
-    layer.classList.add('complete');
-    return new Promise(resolve => setTimeout(resolve, 200));
   }
   function defineInProgress() { const popover = $('word-note-popover'); return !popover.hidden && popover.dataset.define === 'true'; }
   async function defineSelection(selected = state.readerSelection) {

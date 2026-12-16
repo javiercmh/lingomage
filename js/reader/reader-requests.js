@@ -12,6 +12,7 @@ import { markStoryActivity } from '../screens/library-activity.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { timingEntry } from '../generation/generation-timing.js';
 import { helpContext, overlappingHelp, resolvedHelpContext, savedFollowUps, validTextRange } from './help-context.js';
+import { clearDefinePending, completeDefinePending, markDefinePending } from './pending-underline.js';
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
 
 export function createReaderRequests({
@@ -189,6 +190,7 @@ export function createReaderRequests({
       state.activeHelpRequest = helpRequest;
       setReaderGeneration({ storyId: story.id, pathId: story.activePathId, chapterId: chapter.id, versionId: version.id, helpId: existingHelp?.id, phase: 'working', message: action === 'initial' ? t('Explaining selection…') : action === 'detail' ? t('Writing more detail…') : t('Generating examples…') });
       renderSavedHelp(chapter, version);
+      if (action === 'initial') markDefinePending(passage, 'explain');
       const clearLoading = () => {
         if (state.activeHelpRequest === helpRequest) state.activeHelpRequest = null;
         helpRequest.loading.remove();
@@ -239,6 +241,7 @@ export function createReaderRequests({
         // The learner may have kept reading during the request: the re-render keeps where they are now, not where they asked.
         try { await savePendingReaderResult(); }
         catch { if (state.readerId === story.id) renderPendingReaderResult(); return; }
+        if (action === 'initial') await completeDefinePending();
         if (!followUpEdit && state.readerId === story.id && activeChapter().id === chapter.id && activeVersion().id === version.id) {
           const panel = readerPanel(), current = panel.scrollTop;
           renderSavedHelp(chapter, version); panel.scrollTop = current;
@@ -292,7 +295,7 @@ export function createReaderRequests({
           $('reader-help-section').hidden = false;
         }
       } finally { clearLoading(); }
-    } finally { state.readerHelpBusy = false; renderReaderGeneration(); }
+    } finally { if (action === 'initial') clearDefinePending(); state.readerHelpBusy = false; renderReaderGeneration(); }
   }
   return {
     explainSelection, readerAi, releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult,

@@ -566,6 +566,10 @@ html:lang(ja) { word-break: auto-phrase; }
 .define-pending { position: absolute; border-radius: 3px; background: rgba(122,167,255,.14); animation: define-glow 1.4s ease-in-out infinite; }
 .define-pending::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px); transform-origin: left; animation: define-draw 4s cubic-bezier(.2,.7,.3,1) forwards; }
 .define-pending-layer.complete .define-pending::after { animation: define-finish .18s ease-out forwards; }
+/* Explain: the passage is highlighted in the saved explanation's colours, which pulse until the answer arrives. */
+.define-pending-layer.explain .define-pending { background: var(--explained-bg); border-bottom: 2px solid var(--explained-border); animation: explain-glow 1.4s ease-in-out infinite; }
+.define-pending-layer.explain .define-pending::after { content: none; }
+@keyframes explain-glow { 50% { background: var(--explained-hover); } }
 @keyframes define-glow { 50% { background: rgba(122,167,255,.28); } }
 @keyframes define-draw { from { transform: scaleX(0); } to { transform: scaleX(.88); } }
 @keyframes define-finish { from { transform: scaleX(.88); } to { transform: scaleX(1); } }
