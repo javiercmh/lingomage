@@ -51,7 +51,7 @@ Ask what is in the text, not how good it is, and note the passage each answer re
 | Language | Which phrases are wrong or unnatural? | Any |
 | Sameness | Do stories on one topic share their turn, ending, central object or relationship? | Most of them do |
 
-Flat stories lack change or curiosity. Sameness shows only when stories on one topic are read side by side. Level, sentence length and returning words are measured by the commands below. These questions are a reading aid from tuning prompts; nobody has tested whether two readers answer them alike.
+Flat stories lack change or curiosity. Sameness shows only when stories on one topic are read side by side. Level, sentence length and returning words are measured by the commands below. Their fixed answers, and new questions on causal links, episode elements and background knowledge, are in [text quality measures](../text-quality-measures.md). These questions are a reading aid from tuning prompts; nobody has tested whether two readers answer them alike.
 
 ## One-prompt control
 

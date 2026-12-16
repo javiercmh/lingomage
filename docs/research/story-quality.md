@@ -88,6 +88,8 @@ Who judges matters as much as what is judged: lay readers and LLM judges reward 
 
 ## Measure inventory
 
+Operational definitions: [text quality measures](../evaluation/generation-tests/text-quality-measures.md).
+
 | Construct | Measure | Kind | LingoMage today | Status |
 | --- | --- | --- | --- | --- |
 | Absorption, transportation, engagement | SWAS, TS-SF, NES | learners | Not measured | Strong; needs a learner study |

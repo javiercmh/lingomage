@@ -69,6 +69,8 @@ Published materials-evaluation checklists report reliability (for example a Rasc
 
 ## Measure inventory
 
+Operational definitions: [text quality measures](../evaluation/generation-tests/text-quality-measures.md).
+
 | Construct | Measure | Kind | LingoMage today | Status |
 | --- | --- | --- | --- | --- |
 | Lexical load | Share of words above the level; frequency profile | computed | Level check, `score` | Supported; thresholds are conventions |
