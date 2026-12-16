@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
+import path from 'node:path';
 import {styleMeasures, median, repetition, peopleOf} from '../scripts/evaluation/story-style.mjs';
 import {parseFrequencyList} from '../js/analysis/word-frequency.js';
 import {parseWordLevels} from '../js/analysis/word-levels.js';
-import {SETS, setOf, topicOf, fileOf, benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf, spread, styleTable, loadReference, loadReaders} from '../scripts/evaluation/story-benchmark.mjs';
+import {RUNS, BASELINES, BASELINE_FORMAT, baselineCases, currentBaseline, SETS, setOf, topicOf, fileOf, benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf, spread, styleTable, loadReference, loadReaders} from '../scripts/evaluation/story-benchmark.mjs';
 
 const cases = benchmarkCases();
 const scenes = cases.filter(item => item.input.scope === 'scene');
@@ -17,6 +18,21 @@ assert.ok(cases.every(item => rankOf(item.level) >= 0 && item.input.levelDescrip
 const current = currentPrompts();
 assert.ok(matchesCurrent({...current, cases: cases.slice(0, 12)}, current), 'added cases leave a run current');
 assert.ok(!matchesCurrent({...current, plan: 'other'}, current) && !matchesCurrent({...current, cases: [{...cases[0], instructions: 'other'}]}, current), 'a changed prompt does not match');
+
+// The one-prompt control: one case per scene, with the same id, and nothing in the request but language, level and topic.
+{
+  const controls = baselineCases();
+  assert.deepEqual(controls.map(item => item.id), scenes.map(item => item.id), 'every scene, same ids, no chapters');
+  for (const item of controls) {
+    const scene = scenes.find(other => other.id === item.id);
+    assert.equal(item.request, `Write a story for a learner of ${scene.input.language} at ${item.level.startsWith('N') ? 'JLPT' : 'CEFR'} level ${item.level}. Topic: ${scene.input.topic}`);
+    assert.equal(item.instructions, BASELINE_FORMAT);
+  }
+  assert.ok(!/level|simple|learner|vocabulary|sentence/i.test(BASELINE_FORMAT), 'the format asks nothing about difficulty');
+  assert.notEqual(currentBaseline().storyPromptHash, current.storyPromptHash);
+  assert.ok(path.relative(RUNS, BASELINES).startsWith('..'), 'control stories live outside runs/, so they never join or replace pipeline stories');
+  assert.ok(loadRuns().every(run => run.stories.every(item => item.method !== 'one-prompt')));
+}
 
 const story = (language, level, windowZipf) => ({language, level, features: {windowZipf}});
 assert.deepEqual(orderedPairs([story('de', 'A1', 5.7), story('de', 'B1', 5.5), story('de', 'C1', 5.6), story('ja', 'N1', 5), story('ru', 'A1', null), story('ru', 'C1', 5)], 'windowZipf'), {correct: 2, total: 3, c1c2: {correct: 0, total: 0}}, 'same language only; missing values left out; lower Zipf is harder');

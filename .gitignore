@@ -43,6 +43,7 @@ docs/evaluation/generation-tests/ai-evals/runs/
 # Story benchmark: only the newest run is tracked; older stories stay local
 docs/evaluation/generation-tests/story-benchmark/runs/*
 !docs/evaluation/generation-tests/story-benchmark/runs/2026-12-13.17/
+docs/evaluation/generation-tests/story-benchmark/baselines/
 docs/evaluation/generation-tests/story-benchmark/experiments/*
 !docs/evaluation/generation-tests/story-benchmark/experiments/c2-voice-2026-12-07/
 

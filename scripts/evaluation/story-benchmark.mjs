@@ -87,6 +87,28 @@ export function matchesCurrent(prompts, current = currentPrompts()) {
   return prompts.plan === current.plan && prompts.cases.every(item => cases.get(item.id) === JSON.stringify(item));
 }
 
+// The one-prompt control: the same scenes asked for in one request that names only the language, the level and the
+// topic, as a learner might ask any chat model. It shows what the app's pipeline (plan, guide, prose, level edit) adds.
+// Fixed like the topics: never change BASELINE_PROMPT or BASELINE_FORMAT; add another variant with its own version.
+// Its runs live in baselines/, never in runs/, so that they cannot replace pipeline stories of the same case.
+export const BASELINES = path.join(RUNS, '../baselines');
+export const BASELINE_VERSION = 'one-prompt-1';
+// The only instruction besides the request: a reply the scripts can read, the story text alone (so that readings or
+// translations are not measured as story), and the people's names, which the level check leaves out as it does with the plan's names.
+export const BASELINE_FORMAT = 'Reply only with a JSON object with the keys "title" (string), "story" (string) and "names" (the names of the people in the story, as an array of strings). The story holds the story text alone, without translations, readings, glossary or notes.';
+// What a learner would type: Japanese levels as JLPT, the others, Russian included, as CEFR. Japanese C2 is CEFR too.
+export const baselineRequest = (language, level, topic) => `Write a story for a learner of ${language} at ${/^N[1-5]$/.test(level) ? 'JLPT' : 'CEFR'} level ${level}. Topic: ${topic}`;
+// One per scene case, with the same id; chapters are left out.
+export const baselineCases = () => benchmarkCases().filter(item => item.input.scope === 'scene').map(({id, language, level, input}) => ({
+  id, language, level, instructions: BASELINE_FORMAT, request: baselineRequest(LANGUAGES[language], level, input.topic)
+}));
+export function currentBaseline() {
+  const cases = baselineCases();
+  return {method: 'one-prompt', promptVersion: BASELINE_VERSION, storyPromptHash: crypto.createHash('sha256').update(JSON.stringify({version: BASELINE_VERSION, cases})).digest('hex').slice(0, 16), cases};
+}
+// A baseline story carries the names from its reply where pipeline stories carry their plan's.
+export const loadBaselines = () => loadRuns(BASELINES).map(run => ({...run, stories: run.stories.map(story => ({...story, languagePlan: {story: {names: story.names || [], characters: story.names || []}}}))}));
+
 // Japanese readings (furigana) are saved apart from the story, as <model>-<effort>/readings/<case>.json.
 export const readingPrompt = READING_INSTRUCTIONS;
 const withReadings = (folder, file, story) => {

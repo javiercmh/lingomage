@@ -53,6 +53,20 @@ Ask what is in the text, not how good it is, and note the passage each answer re
 
 Flat stories lack change or curiosity. Sameness shows only when stories on one topic are read side by side. Level, sentence length and returning words are measured by the commands below. These questions are a reading aid from tuning prompts; nobody has tested whether two readers answer them alike.
 
+## One-prompt control
+
+A control for the whole method: the same scenes, asked for in one request that names only the language, the level and the topic, as a learner might ask any chat model. Comparing it with the pipeline (language plan, level guide, prose, level edit) on the same cases shows what the pipeline adds, and both sit beside the graded readers in `compare`.
+
+- **Same cases.** One per scene case, with the same id, model, effort and copy; chapters are left out. Pairs are matched on all four.
+- **The prompt.** The request is "Write a story for a learner of ⟨language⟩ at ⟨CEFR or JLPT⟩ level ⟨level⟩. Topic: ⟨topic⟩": JLPT for N5 to N1, CEFR otherwise, Russian and Japanese C2 included. The only other instruction is the reply format: JSON with title, story and the people's names, and the story text alone, without translations or readings, so that they are not measured as story. Both are in `baselineCases()` (`scripts/evaluation/story-benchmark.mjs`) and saved in each control run's `prompts.json`. Never change them; add another variant with its own `BASELINE_VERSION`.
+- **One request, no edit.** The script check still applies, unusable replies go to `failures.jsonl`, and the app's level check is saved but changes nothing.
+- **Kept apart.** Control runs are saved in `baselines/<version>/`, never in `runs/`, so that they cannot replace pipeline stories of the same case. Git ignores them; runs behind a finding go to the research repository.
+- **Judge on the test topics** (`--set test`). The pipeline's prompts were tuned on the validation topics, so a comparison there favours it.
+
+`compare` prints, for the pairs both methods wrote: unusable replies, what the level check finds now (each side with its own names: the plan's or the reply's), pairs of levels where the higher one measures as harder, style medians per band beside published fiction and graded readers, and names and phrases that come back across stories. Japanese measures use readings only where both stories of a pair have them (`readings --baseline` writes the control's).
+
+**Not controlled.** Length: the pipeline asks for a scene's length and the control does not, so `words` there is length, not difficulty. Names come from the plan on one side and from the reply on the other. The [reading questions](#reading-the-stories) are not asked by `compare`; read both sets side by side, ideally blind.
+
 ## Commands
 
 ```sh
@@ -61,9 +75,11 @@ node scripts/story-benchmark.mjs score              # text measures of the newes
 node scripts/story-benchmark.mjs style              # sentences, connections, speech and repetition
 node scripts/story-benchmark.mjs plot --out p.html  # charts of the newest judged run
 
-python3 dev_server.py 8889 --chatgpt                # for the two live commands below
+python3 dev_server.py 8889 --chatgpt                # for the live commands below
 node scripts/story-benchmark.mjs generate --model gpt-6.2-sol --effort low --language ja --levels N5 --copies 2
 node scripts/story-benchmark.mjs readings --model gpt-6.2-sol --effort low   # furigana, one request per Japanese story
+node scripts/story-benchmark.mjs generate --baseline --set test --model gpt-6.2-sol --effort low   # the one-prompt control, one request per story
+node scripts/story-benchmark.mjs compare --set test           # the pipeline beside the control
 ```
 
 `generate`, `score` and `style` use the validation set. Choose another with `--set test`, `stress` or `all`, and single topics with `--topics breakfast,dog`. Comparisons with runs before 2026-12-14 need `--set all`. `--run <folder>` reads another run. `generate` writes only missing stories.

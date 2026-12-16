@@ -20,7 +20,7 @@ export async function connect({model, effort, endpoint}) {
   const found = (await bridge({action: 'models', providerId: 'chatgpt'})).models.find(item => item.id === model);
   if (!found?.reasoningLevels.includes(effort)) throw Error(`Unavailable: ${model} ${effort}`);
   const ask = async (instructions, input) => {
-    const requestId = await bridge({action: 'start', data: {providerId: 'chatgpt', model, reasoningEffort: effort, instructions, input: JSON.stringify(input)}});
+    const requestId = await bridge({action: 'start', data: {providerId: 'chatgpt', model, reasoningEffort: effort, instructions, input: typeof input === 'string' ? input : JSON.stringify(input)}});
     const deadline = Date.now() + 600000;
     while (Date.now() < deadline) {
       const raw = await bridge({action: 'result', requestId});
@@ -64,4 +64,12 @@ export async function writeStory(ask, {id, language, plan, instructions, input},
   const findings = polishFindings(level, before);
   const final = validatePolish(parseContent(trace.raw = await ask(polishInstructions(input.language, '', level, findings), polishInput(input, languagePlan, first, findings))), first, language, level);
   return {languagePlan, draft: first, findings, title: final.title, story: final.story, levelCheck: {draft: before?.summary, final: check(final)?.summary}};
+}
+
+// The one-prompt control (story-benchmark.mjs, baselineCases): one request, no plan and no edit. The script check
+// still applies, and the level check is saved, with the names from the reply, so that both methods are judged alike.
+export async function writeBaseline(ask, {language, level, instructions, request}, trace) {
+  const reply = parseContent(trace.raw = await ask(instructions, request)), {title, story} = validateProse(reply, language);
+  const names = Array.isArray(reply.names) ? reply.names.filter(name => typeof name === 'string' && name.trim()) : [];
+  return {title, story, names, levelCheck: {draft: levelCheck({language, input: {difficulty: level}, plan: {story: {names}}}, {title, story})?.summary}};
 }
