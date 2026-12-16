@@ -343,11 +343,32 @@ function treeDom() {
   const input = nodes.find(node => node.tagName === 'INPUT');
   input.value = 'Why this ending?';
   await form.dispatch('submit'); assert.equal(calls[1][1], 'detail'); assert.equal(calls[1][2], 'Why this ending?');
-  // Regenerate: only an example set offers it, and asks for a set in its place; the explanation does not.
+  // Regenerate: an example set asks for a set in its place; the explanation itself has none (More detail answers do, tested below).
   const regenerateButtons = nodes.filter(node => node.tagName === 'BUTTON' && node.getAttribute?.('aria-label')?.startsWith('Regenerate'));
   assert.deepEqual(regenerateButtons.map(node => node.getAttribute('aria-label')), ['Regenerate examples']);
   await regenerateButtons[0].dispatch('click');
   assert.deepEqual([calls[2][1], calls[2][3].helpId, calls[2][3].replaceExamplesIndex], ['examples', 'H', 0]);
+
+  // Regenerate on More detail answers: one under each, with or without a question; it opens the edit form, whose
+  // question is optional only when the answer had none.
+  {
+    const detailVersion = { id: 'Vd', story: '空は青く、風はやさしいです。' };
+    const detailItem = { id: 'D', kind: 'explain', passage: 'く', start: 3, end: 4, contextStart: 0, contextEnd: detailVersion.story.length, text: 'Focused.', versionId: 'Vd', profile: {},
+      followUps: [{ action: 'detail', text: 'Detail without a question' }, { action: 'detail', followUp: 'Why this form?', text: 'Detail with a question' }] };
+    const chapterD = { id: 'C', help: [detailItem] };
+    const renderDetail = () => cards.renderSavedHelp(chapterD, detailVersion);
+    renderDetail();
+    const buttons = () => dom.descendants(dom.$('reader-help').childNodes[0]).filter(node => node.tagName === 'BUTTON' && node.getAttribute?.('aria-label') === 'Regenerate explanation');
+    assert.equal(buttons().length, 2, 'every More detail answer offers Regenerate');
+    state.followUpEdit = null;
+    await buttons()[0].dispatch('click');
+    assert.deepEqual([state.followUpEdit?.index, state.followUpEdit?.question], [0, '']);
+    const field = dom.descendants(dom.$('reader-help').childNodes[0]).find(node => node.tagName === 'TEXTAREA');
+    assert.equal(field.required, false, 'the question stays optional for an answer written without one');
+    state.followUpEdit = { item: detailItem, index: 1, question: 'Why this form?' }; renderDetail();
+    assert.equal(dom.descendants(dom.$('reader-help').childNodes[0]).find(node => node.tagName === 'TEXTAREA').required, true);
+    state.followUpEdit = null;
+  }
 
   // Safe text rendering for HTML-like characters in story context.
   const htmlVersion = { id: 'Vhtml', story: '<img src=x>く' };

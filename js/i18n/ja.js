@@ -338,6 +338,7 @@ export default {
   'Later explanations and examples will be removed.': '以降の解説と例文は削除されます。',
   'Regenerate': '再作成',
   'Regenerate examples': '例文を再作成',
+  'Regenerate explanation': '解説を再作成',
   'Explanation selection': '解説の選択',
   'Delete selected explanations': '選択した解説を削除',
   'Select explanation': '解説を選択',

@@ -209,8 +209,11 @@ export function createHelpCards({
   function renderFollowUpEdit(card, trigger, draft, removesLaterContent, selected) {
     const form = document.createElement('form'); form.className = 'help-edit-follow-up';
     form.id = `edit-follow-up-${draft.item.id}-${draft.index}`;
-    const label = document.createElement('label'); label.className = 'field-label'; label.textContent = t('Edit follow-up question');
-    const input = document.createElement('textarea'); input.rows = 2; input.className = 'field'; input.required = true; input.maxLength = 500;
+    // An answer written without a question can be regenerated too; its question stays optional.
+    const hasQuestion = Boolean(draft.question);
+    const label = document.createElement('label'); label.className = 'field-label'; label.textContent = hasQuestion ? t('Edit follow-up question') : t('What would you like explained?');
+    const input = document.createElement('textarea'); input.rows = 2; input.className = 'field'; input.required = hasQuestion; input.maxLength = 500;
+    if (!hasQuestion) input.placeholder = t('E.g. How is this form different? (optional)');
     input.id = `${form.id}-input`; label.htmlFor = input.id; input.value = draft.question;
     input.addEventListener('input', () => { draft.question = input.value; });
     form.append(label, input);
@@ -237,7 +240,7 @@ export function createHelpCards({
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const question = input.value.trim();
-      if (!question || submit.disabled) return;
+      if ((hasQuestion && !question) || submit.disabled) return;
       draft.question = input.value; draft.running = true; draft.syncControls();
       try { await explainSelection('explain', 'detail', question, selected(), undefined, draft); }
       finally { draft.running = false; draft.syncControls(); }
@@ -306,13 +309,22 @@ export function createHelpCards({
             regenerating ? () => explainSelection('explain', 'examples', '', { ...selected(), replaceExamplesIndex: index, ...(followUp.id ? { replaceExamplesId: followUp.id } : {}) }) : null);
           continue;
         }
+        const openEdit = () => {
+          if (state.readerHelpBusy || state.pendingReaderResult) return;
+          const open = state.followUpEdit;
+          if (open?.item !== item || open.index !== index) state.followUpEdit = { item, index, question: followUp.followUp || '' };
+          renderSavedHelp(chapter, version);
+          document.getElementById(`edit-follow-up-${item.id}-${index}-input`)?.focus();
+        };
+        // Regenerate opens the edit form (prefilled, question optional) so the prompt can change before asking again.
+        const regenerate = regenerating ? createRegenerateButton(t('Regenerate explanation'), async () => openEdit()) : null;
+        const editing = state.followUpEdit?.item === item && state.followUpEdit.index === index ? state.followUpEdit : null;
         if (followUp.followUp) {
           const row = document.createElement('div'); row.className = 'help-question-row';
           const question = document.createElement('p'); question.className = 'help-question help-text-selectable'; question.textContent = followUp.followUp; row.append(question);
           card.append(row);
           if (!state.explanationSelectionMode) {
-            const current = state.followUpEdit;
-            const draft = current?.item === item && current.index === index ? current : null;
+            const draft = editing;
             const menu = document.createElement('details'); menu.className = 'follow-up-menu';
             const trigger = document.createElement('summary'); trigger.className = 'icon-btn follow-up-menu-toggle';
             trigger.setAttribute('aria-label', localize(`Actions for follow-up: ${followUp.followUp}`)); trigger.title = t('Follow-up actions');
@@ -339,18 +351,13 @@ export function createHelpCards({
                 return replacement?.querySelector('.follow-up-menu-toggle') || replacement?.querySelector('.help-actions button');
               });
             });
-            edit.addEventListener('click', () => {
-              menu.open = false;
-              if (state.readerHelpBusy || state.pendingReaderResult) return;
-              const open = state.followUpEdit;
-              if (open?.item !== item || open.index !== index) state.followUpEdit = { item, index, question: followUp.followUp };
-              renderSavedHelp(chapter, version);
-              const formId = `edit-follow-up-${item.id}-${index}`;
-              document.getElementById(`${formId}-input`)?.focus();
-            });
+            edit.addEventListener('click', () => { menu.open = false; openEdit(); });
           }
+        } else if (editing && regenerate) {
+          renderFollowUpEdit(card, regenerate, editing, index < followUps.length - 1, selected);
         }
         const more = document.createElement('div'); more.className = 'help-detail help-text-selectable'; more.lang = followUp.explanationLanguage || 'en'; renderDetailText(more, followUp.text); card.append(more);
+        if (regenerate) { const row = document.createElement('div'); row.className = 'help-regenerate-row'; row.append(regenerate); card.append(row); }
       }
       if (item.kind === 'explain' && !state.explanationSelectionMode) {
         const buttons = document.createElement('div'); buttons.className = 'help-actions';

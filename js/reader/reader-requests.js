@@ -171,7 +171,8 @@ export function createReaderRequests({
     if (!validTextRange(version.story, passage.start, passage.end) || version.story.slice(passage.start, passage.end) !== passage.text) { toast(t('Select the passage again to request help.')); return; }
     const existingHelp = action !== 'initial' ? chapter.help?.find(entry => entry.id === passage.helpId) : null;
     if (action !== 'initial' && !existingHelp) return;
-    if (followUpEdit && (existingHelp !== followUpEdit.item || !savedFollowUps(existingHelp)[followUpEdit.index]?.followUp)) return;
+    const replacedEntry = followUpEdit && existingHelp === followUpEdit.item ? savedFollowUps(existingHelp)[followUpEdit.index] : null;
+    if (followUpEdit && (!replacedEntry || replacedEntry.action === 'examples')) return;
     if (action === 'initial') {
       const overlaps = overlappingHelp(chapter, version.id, passage.start, passage.end);
       if (overlaps.length && !await confirmReplaceHelp(overlaps)) return;
@@ -202,7 +203,7 @@ export function createReaderRequests({
         const promptHistory = followUpEdit ? retainedHistory.filter(entry => entry.action !== 'examples') : retainedHistory;
         const previousExplanation = existingHelp ? JSON.stringify({ explanation: existingHelp.text, followUps: promptHistory.map(entry => ({ action: entry.action || 'detail', question: entry.followUp || '', text: entry.text || '', examples: entry.examples })) }) : '';
         const key = languageKey(story.language), locale = resolveLocale(story.language), explaining = explanationLanguage(state, locale), explainingField = explanationField(state, locale);
-        const helpInput={ action, language:LANGUAGES[key] || languageName(story.language), languageCode:locale, difficulty:story.difficulty, sourceText:version.story, start:passage.start, end:passage.end, passage:passage.text, ...context, profile:passage.profile, followUp, previousExplanation };
+        const helpInput={ action, language:LANGUAGES[key] || languageName(story.language), languageCode:locale, difficulty:story.difficulty, sourceText:version.story, start:passage.start, end:passage.end, passage:passage.text, ...context, profile:passage.profile, followUp, previousExplanation, ...(action === 'detail' && replacedEntry?.text ? { replacedAnswer: replacedEntry.text } : {}) };
         if (action === 'examples') {
           const op=await runContentOperation({kind:'examples',language:locale,input:helpInput,instructions:helpInstructions(action, locale, explaining),config:{providerId,model,reasoning,light:lightModelChoice(state),retryBroken:state.retryBrokenReplies !== false,...explainingField},target:{storyId:story.id,chapterId:chapter.id,versionId:version.id,helpId:existingHelp.id,start:passage.start,end:passage.end,passage:passage.text,...(Number.isInteger(passage.replaceExamplesIndex) ? {replaceIndex:passage.replaceExamplesIndex,...(passage.replaceExamplesId ? {replaceId:passage.replaceExamplesId} : {})} : {})}});
           clearLoading(); recordSelectionLookup(passage, 'examples'); showOperationResult(op); return;

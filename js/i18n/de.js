@@ -338,6 +338,7 @@ export default {
   'Later explanations and examples will be removed.': 'Spätere Erklärungen und Beispiele werden entfernt.',
   'Regenerate': 'Neu erzeugen',
   'Regenerate examples': 'Beispiele neu erzeugen',
+  'Regenerate explanation': 'Erklärung neu erzeugen',
   'Explanation selection': 'Auswahl der Erklärungen',
   'Delete selected explanations': 'Ausgewählte Erklärungen löschen',
   'Select explanation': 'Erklärung auswählen',
