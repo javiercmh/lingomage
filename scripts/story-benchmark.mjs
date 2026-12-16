@@ -148,9 +148,9 @@ function compare() {
   console.log(`Run ${path.basename(run.dir)} against baseline ${path.basename(control.dir)}, set ${set}: ${pairs.length} pairs (${[...groups(pairs.map(([story]) => story)).keys()].join(', ')}).`);
   const failures = dir => fs.readdirSync(dir, {withFileTypes: true}).filter(entry => entry.isDirectory()).flatMap(entry => {
     const file = path.join(dir, entry.name, 'failures.jsonl');
-    return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line)).filter(item => inSet(item)) : [];
+    return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line)).filter(item => inSet(item) && !/usage limit/i.test(item.error)) : [];
   }).length;
-  console.log(`Unusable replies in set ${set}: pipeline ${failures(run.dir)}, one prompt ${failures(control.dir)}.`);
+  console.log(`Unusable replies in set ${set} (usage-limit stops left out): pipeline ${failures(run.dir)}, one prompt ${failures(control.dir)}.`);
 
   // Level check: both sides checked again now, each with its own names (plan or reply).
   const reads = story => levelCheck({language: story.language, input: {difficulty: story.level}, plan: story.languagePlan}, story)?.summary.reads || 'unknown';
