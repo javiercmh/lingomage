@@ -1,7 +1,7 @@
 import { localize, t } from './core/i18n.js';
 import { lightTasks } from './core/light-model.js';
 import { hasMultipleLocales, languageKey, localeLabel, selectedLocale } from './core/locales.js';
-import { ai, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu } from './bridge.js';
+import { ai, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, hasNotificationPermission, requestNotificationPermission, openNotificationSettings } from './bridge.js';
 import { createSelectionMenuRouter } from './core/selection-menu.js';
 import { SPEECH_RATES } from './reader/reader-player.js';
 import { parseContent, validateStory } from './generation/learning-validation.js';
@@ -36,6 +36,7 @@ import { createChapterBrief } from './reader/chapter-brief.js';
 import { createStoryQuestion } from './reader/story-question.js';
 import { createModelSettings } from './generation/model-settings.js';
 import { createModelSheet } from './generation/model-sheet.js';
+import { createServiceDetail } from './screens/service-detail.js';
 import { createReaderSelection } from './reader/reader-selection.js';
 import { createReaderListen } from './reader/reader-listen.js';
 import { createHelpCards } from './reader/help-cards.js';
@@ -276,6 +277,38 @@ function chevronSvg(className = '') {
 let serviceRevision = 0;
 let servicesExpanded = false;
 let lastAvailableCount = 0;
+// On hosts with ai.services the page draws service management itself; the host only keeps credentials.
+const servicesSupported = ai.services ? ai.services.supported() : Promise.resolve(false);
+let lastListing = null;
+const serviceDetail = createServiceDetail({
+  ai, $, t, serviceIcon,
+  onChange: () => refreshServices()
+});
+const SERVICE_STATES = {
+  connecting: 'Connecting…', restoring: 'Restoring saved connection…', signin_required: 'Sign-in needed',
+  unavailable: 'Can’t use AI'
+};
+function servicesToProviders(listing) {
+  const providers = listing.services.map(({ id, name, status, enabled }) => ({
+    id, name, status, enabled, connected: status !== 'not_connected'
+  }));
+  const customs = listing.services.filter(service => service.kind === 'custom').length;
+  if (customs < (listing.maxCustomEndpoints || 1)) providers.push({ id: 'custom:new', name: '', connected: false, canAdd: true });
+  return providers;
+}
+function paintNotificationsRow() {
+  const row = $('host-notifications');
+  const allowed = hasNotificationPermission();
+  const text = document.createElement('span');
+  text.className = 'share-row-text';
+  const title = document.createElement('b');
+  title.textContent = t('Notification permissions');
+  const detail = document.createElement('small');
+  detail.className = `service-state${allowed ? ' is-connected' : ''}`;
+  detail.textContent = allowed ? t('Allowed') : t('Off. Tap to allow.');
+  text.append(title, detail);
+  row.replaceChildren(text);
+}
 function paintServicesHeader(connectedCount) {
   const hasConnected = connectedCount > 0;
   const open = hasConnected && servicesExpanded;
@@ -291,7 +324,11 @@ async function refreshServices() {
   if ($('model-footer')) $('model-footer').textContent = t('Manage AI services in Settings.');
   try {
     const status = await ai.hostSettings('status');
+    let listing = null;
+    if (await servicesSupported) { try { listing = await ai.services.list(); } catch { /* falls back to the host's own list */ } }
     if (revision !== serviceRevision) return;
+    lastListing = listing;
+    if (listing) { status.providers = servicesToProviders(listing); serviceDetail.update(listing.services); }
     const names = { chatgpt: 'ChatGPT', openrouter: 'OpenRouter', gemini: 'Gemini', claude: 'Claude', custom: t('Custom endpoint') };
     const summaries = {
       chatgpt: t('Sign in with your ChatGPT account'),
@@ -302,7 +339,7 @@ async function refreshServices() {
     };
     const rows = [], available = [], enabledNames = [], connectedNames = [];
     const focused = document.activeElement?.dataset.service;
-    for (const { id, name, connected, enabled, canAdd } of status.providers || []) {
+    for (const { id, name, connected, enabled, canAdd, status: serviceStatus } of status.providers || []) {
       const kind = id.startsWith('custom') ? 'custom' : id;
       const defaultName = names[kind] || id;
       const baseTitle = (id === 'custom' && (!name || name === 'Custom endpoint')) ? t('Custom endpoint') : (name || defaultName);
@@ -322,7 +359,7 @@ async function refreshServices() {
         title.textContent = baseTitle;
         const stateText = document.createElement('small');
         stateText.className = `service-state${isEnabled ? ' is-connected' : ''}`;
-        stateText.textContent = !isEnabled ? t('Hidden') : status.active === id ? t('Active') : t('Connected');
+        stateText.textContent = SERVICE_STATES[serviceStatus] ? t(SERVICE_STATES[serviceStatus]) : !isEnabled ? t('Hidden') : status.active === id ? t('Active') : t('Connected');
         text.append(title, stateText);
         row.append(serviceIcon(kind, 'service-icon'), text, chevronSvg());
         row.addEventListener('click', () => openService('provider', id));
@@ -365,6 +402,7 @@ async function refreshServices() {
     if (!available.length && $('service-picker-dialog')?.open) $('service-picker-dialog').close();
     if (focused) [...rows, ...available].find(row => row.dataset.service === focused)?.focus({preventScroll:true});
     $('host-notifications').hidden = !status.notifications;
+    if (listing && status.notifications) paintNotificationsRow();
     $('host-backup').hidden = !status.backup;
     if ($('host-permissions')) $('host-permissions').hidden = !status.permissions;
     $('host-device').hidden = !status.notifications && !status.backup && !status.permissions;
@@ -429,10 +467,22 @@ function serviceError() {
 async function openService(action, provider) {
   try {
     $('service-error').hidden = true;
+    if (action === 'provider' && lastListing) {
+      const service = lastListing.services.find(item => item.id === provider);
+      if (service && service.status !== 'not_connected') serviceDetail.open(service);
+      else await ai.services.connect(provider);
+      return;
+    }
     await ai.hostSettings(action, provider);
   } catch { serviceError(); $('service-error').scrollIntoView({block:'nearest'}); }
 }
-$('host-notifications').addEventListener('click', () => openService('notifications'));
+$('host-notifications').addEventListener('click', () => {
+  if (!lastListing) { openService('notifications'); return; }
+  // Allow first; once Android stops asking, the way back is the app's notification settings.
+  if (!hasNotificationPermission()) requestNotificationPermission();
+  else openNotificationSettings();
+});
+window.addEventListener('app2:notifperm', () => { if (lastListing) paintNotificationsRow(); });
 $('host-backup').addEventListener('click', () => openService('backup'));
 $('host-permissions')?.addEventListener('click', () => openService('permissions'));
 $('host-updates-open')?.addEventListener('click', async () => {

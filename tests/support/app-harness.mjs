@@ -39,7 +39,7 @@ function createElement(registry, document, id = '') {
 }
 
 // files: {'data/settings.json': '...'}; absent keys are missing files. Returns the booted app's test handles.
-export async function bootApp({files = {}, seedDefaults = true, hostSettings, hostUpdates} = {}) {
+export async function bootApp({files = {}, seedDefaults = true, hostSettings, hostUpdates, hostAi} = {}) {
   const store = new Map();
   const read = name => fs.readFileSync(path.join(root, name), 'utf8');
   store.set('file:data/learning-profiles.json', read('data/learning-profiles.json'));
@@ -56,7 +56,7 @@ export async function bootApp({files = {}, seedDefaults = true, hostSettings, ho
   const control = {failKeys: new Set(), reloads: 0};
   const windowHandlers = [];
   const stubs = {
-    document, window: globalThis, AppSettings: hostSettings, AppUpdates: hostUpdates,
+    document, window: globalThis, AppSettings: hostSettings, AppUpdates: hostUpdates, AppAI: hostAi,
     // Stored keys are enumerable own properties, as in a browser (the bridge lists files with Object.keys).
     localStorage: new Proxy({}, {
       get: (_, key) => ({

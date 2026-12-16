@@ -241,6 +241,25 @@ export const ai = {
     // -> true. Idempotent for your own session; not_found for an unknown or foreign id.
     end: (sessionId) => aiCall('endSession', { data: { sessionId } }),
   },
+  // Manage this app's own AI services from its own UI. The host keeps credentials and sign-in native:
+  // connect() shows the host's key sheet (or the ChatGPT browser sign-in) and returns once it is shown;
+  // watch app2:ai:connection or call list() again for the outcome. Nothing returned is a secret.
+  services: {
+    // -> boolean: true only on hosts that implement these calls (others use hostSettings/openSettings).
+    supported: async () => { try { return !!(await aiCapabilities())?.services; } catch { return false; } },
+    // -> {services:[{id,name,kind,status,connected,enabled,models?,allowPaid?,url?}],maxCustomEndpoints}
+    list: () => aiCall('servicesList'),
+    // providerId is a listed id, or 'custom:new' for a new custom endpoint. Call from a user action while visible.
+    connect: (providerId) => aiCall('servicesConnect', { data: { providerId } }),
+    setEnabled: (providerId, enabled) => aiCall('servicesSetEnabled', { data: { providerId, enabled } }),
+    // models: array of model ids, or null for all models.
+    setModels: (providerId, models) => aiCall('servicesSetModels', { data: { providerId, models } }),
+    // Turning paid models on asks the user natively; read allowPaid from list() afterwards.
+    setAllowPaid: (allow) => aiCall('servicesAllowPaid', { data: { allow } }),
+    disconnect: (providerId) => aiCall('servicesDisconnect', { data: { providerId } }),
+    // -> {models:[{id,name,reasoningLevels}]}: everything the provider offers, not only the chosen ones.
+    models: (providerId) => aiCall('servicesModels', { data: { providerId } }),
+  },
   // App² Settings → AI shown over this app, so the user connects a provider without leaving.
   // -> boolean: false in browsers (also with the development AI servers) and on older hosts.
   settingsSupported: async () => !!settingsChannel || !!AI && !!(await aiCapabilities())?.settings?.includes?.('ai'),
