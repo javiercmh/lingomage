@@ -2,7 +2,7 @@ import { SIMPLIFY_LEVELS } from './prompts.js';
 import { glossaryRanges, resolveGlossaryForms, stripRussianStress, withRussianStress } from '../reader/reader-text.js';
 const baseLanguage = code => String(code || '').trim().split('-')[0].toLowerCase();
 
-export const SAFEGUARD_VERSION = '2026-12-12.1';
+export const SAFEGUARD_VERSION = '2026-12-16.1';
 // A generous transport/storage bound, independent of note count and reading level.
 export const MAX_CONTENT_UNITS = 1000000;
 export function validateContentSize(value) {
@@ -334,7 +334,12 @@ export function validateExamples(value, language, { requireHighlight = false } =
     if (requireHighlight || example.highlight !== undefined) {
       boundedText(example.highlight, example.sentence.length, 'Example highlight');
       start = example.sentence.indexOf(example.highlight);
-      if (start < 0 || start !== example.sentence.lastIndexOf(example.highlight)) invalid('An example highlight must occur exactly once in its sentence.');
+      let last = example.sentence.lastIndexOf(example.highlight);
+      // Models sometimes capitalize a highlight that is lower case mid-sentence; accept a case-only difference when
+      // lowering keeps every offset (no length-changing case mappings), so the range still points into the sentence.
+      const lower = example.sentence.toLowerCase(), wanted = example.highlight.toLowerCase();
+      if (start < 0 && lower.length === example.sentence.length && wanted.length === example.highlight.length) { start = lower.indexOf(wanted); last = lower.lastIndexOf(wanted); }
+      if (start < 0 || start !== last) invalid('An example highlight must occur exactly once in its sentence.');
       end = start + example.highlight.length;
     }
     const splitsPair = offset => offset > 0 && offset < example.sentence.length && /[\uD800-\uDBFF]/.test(example.sentence[offset-1]) && /[\uDC00-\uDFFF]/.test(example.sentence[offset]);
