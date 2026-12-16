@@ -58,6 +58,10 @@ Agreement must be checked per language; a pooled figure over five languages hide
 
 `zapfEtAl2016NominalReliability` (abstract, [DOI](https://doi.org/10.1186/s12874-016-0200-9)): for nominal answers, Fleiss' κ and Krippendorff's α with bootstrap confidence intervals are equally suitable. Rare answers make κ unstable; report how often each answer occurs. Comparative judgement reports scale separation reliability (`kinnearEtAl2025CJMeta`).
 
+**Thresholds are conventions.** The usual floors for chance-corrected agreement, .80, or .667 for tentative conclusions, match power simulations in most content-analysis settings. Small samples or small expected effects need more than .80 (`geiss2021PowerContentAnalysis`, abstract, [DOI](https://doi.org/10.5117/ccr2021.1.003.geis)). Story criteria fall well below these floors even between people: ICC .28 to .56 for HANNA's criteria (`chhunEtAl2022HANNA`), Fleiss κ .41 on average for experts on the creative-writing tests (`chakrabartyEtAl2024ArtOrArtifice`). A fixed floor applied to agreement between a judge and one person would therefore reject most story questions, partly because of the person's own noise.
+
+**Relative tests compare the judge with people.** The alternative annotator test asks whether an LLM agrees with the other annotators at least as well as each human annotator does. It needs a modest annotated subset and several human annotators (`calderonEtAl2025AltTest`, abstract, [DOI](https://doi.org/10.18653/v1/2025.acl-long.782)). Across 20 tasks, judges' agreement with people varied with the property judged, the raters' expertise and whether the text was generated. The authors advise validating a judge on each task before use (`bavarescoEtAl2025JudgeBench`, abstract and excerpts, [DOI](https://doi.org/10.18653/v1/2025.acl-short.20)).
+
 ## What this means for the quality study
 
 Status: recommendations from the literature, not yet tried.
@@ -66,7 +70,7 @@ Status: recommendations from the literature, not yet tried.
 2. No total score; criteria measure different things (`chhunEtAl2022HANNA`).
 3. Use pairwise comparison for engagement and overall preference, judged in both orders (`feinEtAl2026LitBench`, `wangEtAl2024NotFair`).
 4. Judge from another model family, run at least twice per text; report self-agreement (`haldarHockenmaier2025RatingRoulette`, `pombalEtAl2026RubricSelfPreference`).
-5. Report κ or α with bootstrap intervals per question and per language; fix the threshold before labelling (`zapfEtAl2016NominalReliability`, `knochChapelle2017RatingValidation`).
+5. Report κ or α with bootstrap intervals per question and per language. Fix the decision rule before labelling, and prefer one relative to agreement between people over a fixed floor (`zapfEtAl2016NominalReliability`, `knochChapelle2017RatingValidation`, `calderonEtAl2025AltTest`).
 6. Thirty texts can show whether a question works in the reader's languages, not across five.
 7. Literary qualities (originality, suspense degree) stay with people (`chakrabartyEtAl2024ArtOrArtifice`, `matlinEtAl2025Suspense`).
 

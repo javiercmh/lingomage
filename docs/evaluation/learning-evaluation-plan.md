@@ -17,7 +17,7 @@ What success would mean, conceptually: a learner understands new text with less 
 
 ## What does not establish learning on its own
 
-- **Engagement** (time spent, streaks, enjoyment, taps, reading volume, help use) is a usage signal. It may motivate a feature but is not learning.
+- **Engagement** (time spent, streaks, enjoyment, taps, reading volume, help use) is a usage signal. It may motivate a feature but is not learning. Measures of a reader's absorption, enjoyment and understanding of a story are deferred to the user study ([reader measures](generation-tests/text-quality-measures.md#reader-measures)).
 - **AI text quality** (readable, accurate notes, level-fit as judged by a reviewer or model) concerns the product, not the learner.
 - **Task performance** on a practiced item or repeated task may reflect learning, familiarity or both. It does not establish durable or transferable ability without further assessment.
 - **Self-report** and AI-estimated difficulty are orientation, not measurement.

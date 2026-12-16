@@ -158,7 +158,7 @@ This stands in for engagement. It is not a measure of it: only learners can repo
 
 ## Reader measures
 
-These are answered by learners, never by a judge, and belong to the [learning evaluation plan](../learning-evaluation-plan.md). Three things are needed together:
+**Deferred to the user study.** Nothing here is planned before learners read LingoMage stories in a study under the [learning evaluation plan](../learning-evaluation-plan.md). These measures are answered by learners, never by a judge. What that study will need is recorded now, so that it starts from the evidence. Three things are needed together:
 
 - **Absorption: the Story World Absorption Scale.** It has 18 items in four parts (attention, transportation, emotional engagement and mental imagery), each answered from −3 to 3 (completely disagree to completely agree). The items are in Table 6 of `kuijpersEtAl2014StoryWorldAbsorption` (p. 109); full text read. No second absorption scale is needed. The scale correlated with the transportation scale at r = .69 and with the Narrative Engagement Scale at .66. It also predicted enjoyment and impact better than either, though in one study of 61 adult readers and one story. An adapted version worked for Dutch adolescents learning German, with α = .94 (`ramachersWillems2023ShortStoriesFL`). The Transportation Scale–Short Form (`appelEtAl2015TransportationShort`) is kept only as a fallback where 18 items are too many; its items have not been read.
 - **Understanding.** The scale assumes that readers understood the story and does not measure it. For learners that is the main confound, since a story read in a foreign language absorbed less than its translation (`ramachersWillems2023ShortStoriesFL`). Absorption is therefore read only beside a comprehension check of the same story ([learning evaluation plan](../learning-evaluation-plan.md), step 3), plus one item on how hard the text felt. The Narrative Engagement Scale's understanding part (`busselleBilandzic2009NarrativeEngagement`) is a validated self-report option; its items have not been read.
@@ -171,9 +171,9 @@ The scale was built in Dutch and published in English. Learners answer it in the
 No judge answer counts until the quality study keeps the question. The study is run in the research repository (protocol: `studies/story-quality/protocol.md`). For each question, it labels about 30 texts in two ways:
 
 - **by a person**, blind to source, level and prompt;
-- **by a judge** from another model family than the writer, twice and equally blind.
+- **by a judge** from another model family than the writer, twice and equally blind. The judge model is not chosen yet; the study compares candidates.
 
-It reports agreement per question and per language, with bootstrap intervals (`zapfEtAl2016NominalReliability`, `haldarHockenmaier2025RatingRoulette`, `pombalEtAl2026RubricSelfPreference`). Each question then has one of three outcomes: it is kept, rewritten, or left to people.
+It reports agreement per question and per language, with bootstrap intervals (`zapfEtAl2016NominalReliability`, `haldarHockenmaier2025RatingRoulette`, `pombalEtAl2026RubricSelfPreference`). Each question then has one of three outcomes: it is kept, rewritten, or left to people. The rule is relative: a judge must agree with people about as well as people agree with each other (`calderonEtAl2025AltTest`). Fixed floors such as α ≥ .667 are conventions, and people themselves fall below them on story criteria ([judging text quality](../../research/quality-judging.md#agreement-statistics)).
 
 Computed measures need no such study, but their limits are in the reviews linked from each row.
 
