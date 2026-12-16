@@ -10,18 +10,22 @@ export function createModelSettings({
   trySaveSettings
 }) {
   let modelRefreshVersion = 0;
+  // Host-aware wording: inside an integrated host (App² 12+ or a standalone build) services live in LingoMage Settings.
+  $('model-footer').textContent = t(ai.hostSettings ? 'Manage AI services in Settings.' : 'Connect more providers in App² → Settings → AI.');
+  function createNote(text) { const note = $('create-ai-note'); note.textContent = text || ''; note.hidden = !text; }
+  const setupNote = () => createNote(t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect a provider, then return here.'));
   async function refreshModels() {
     if (state.storageBlocked) return;
     const refreshVersion = ++modelRefreshVersion;
     $('ai-models-error').hidden = true;
-    if (!ai.available) { $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close(); return; }
+    if (!ai.available) { setupNote(); $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close(); return; }
     try {
       const {providers} = await ai.providers();
       if (refreshVersion !== modelRefreshVersion) return;
       const connected = providers?.filter(provider => provider.connected) || [];
       const provider = connected.find(item => item.id === state.providerId) || connected[0];
       if (!provider) {
-        state.models = [];
+        state.models = []; setupNote();
         $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close();
         if (ai.hostSettings) { $('ai-setup').hidden = true; $('ai-settings').hidden = true; return; }
         const helper = $('ai-setup').querySelector('.helper');
@@ -41,6 +45,7 @@ export function createModelSettings({
       if (providerChanged) { state.model = ''; state.reasoning = ''; state.lightModel = ''; state.lightReasoning = ''; state.photoModel = ''; state.photoReasoning = ''; state.models = []; }
       // A provider is connected now, so the Create form's "Set up AI" button has done its job too.
       state.providerId = provider.id; $('ai-setup').hidden = true; $('model-controls').hidden = false; $('form-ai-setup').hidden = true;
+      createNote('');
       const response = await ai.models(provider.id);
       if (refreshVersion !== modelRefreshVersion) return;
       state.models = response.models || [];
@@ -62,6 +67,7 @@ export function createModelSettings({
       // The host or the provider could not answer (often the network): offer a retry, not "connect a provider",
       // which would send someone with a working connection back to setup.
       if (refreshVersion !== modelRefreshVersion) return;
+      createNote('');
       $('ai-setup').hidden = true; $('model-controls').hidden = true; $('ai-models-error').hidden = false; modelSheet.close();
     }
   }

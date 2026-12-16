@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "minimumHostLevel": 11,
+  "minimumHostLevel": 12,
   "identity": {
     "name": "LingoMage",
     "android": {

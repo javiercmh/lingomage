@@ -38,7 +38,7 @@ export default {
   'Reading level': '読解レベル',
   'Reading level and scope': '読解レベルと長さ',
   '✦ Generate my story': '✦ 物語を作る',
-  'Generation uses your AI provider connected in App².': '作成には、App²で接続したAIプロバイダーを使います。',
+  'Story model: {model}': '物語用モデル: {model}',
   'Creating your story': '物語を作成中',
   'Weaving your ideas into a story.': 'アイデアを物語にしています。',
   'Cancel': 'キャンセル',

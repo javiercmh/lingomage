@@ -133,8 +133,15 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     card.append(head, list, use);
     box.replaceChildren(card);
   }
+  // The Create form names the story model that will write; without a connected service model-settings explains setup.
+  function paintCreateNote() {
+    const note = $('create-ai-note'), model = chosen('story');
+    if (!note) return;
+    if (model) { note.textContent = t('Story model: {model}', { model: parts(model).label }); note.hidden = false; }
+    else if (state.models?.length) note.hidden = true;
+  }
   function paint() {
-    paintSetup(); paintRow('story'); paintRow('light'); paintRow('photo');
+    paintSetup(); paintRow('story'); paintRow('light'); paintRow('photo'); paintCreateNote();
     if (!dialog.open) return;
     if (state.models?.length) paintSheet(); else dialog.close();
   }

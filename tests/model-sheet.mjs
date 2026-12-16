@@ -125,3 +125,10 @@ function fixture(given = {}) {
   }
 }
 console.log('PASS model rows and sheet');
+{
+  // The Create form names the story model that will write, and hides the note while none is chosen.
+  const f = fixture(); f.sheet.paint();
+  assert.equal(f.$('create-ai-note').hidden, true, 'no model chosen yet: the note stays hidden');
+  f.state.model = 'a'; f.sheet.paint();
+  assert.equal(f.$('create-ai-note').hidden, false); assert.equal(f.text('create-ai-note'), 'Story model: GPT-6.2-Sol');
+}

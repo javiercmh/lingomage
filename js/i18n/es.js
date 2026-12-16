@@ -38,7 +38,7 @@ export default {
   'Reading level': 'Nivel de lectura',
   'Reading level and scope': 'Nivel de lectura y extensión',
   '✦ Generate my story': '✦ Crear mi historia',
-  'Generation uses your AI provider connected in App².': 'La creación usa tu proveedor de IA conectado en App².',
+  'Story model: {model}': 'Modelo para historias: {model}',
   'Creating your story': 'Creando tu historia',
   'Weaving your ideas into a story.': 'Convirtiendo tus ideas en una historia.',
   'Cancel': 'Cancelar',
