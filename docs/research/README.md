@@ -16,7 +16,7 @@ demonstrated learning effectiveness.
 
 ## Evidence record
 
-Use [references.bib](references.bib) for shared bibliographic metadata and stable citation keys. Link implemented choices from the [pedagogical decision log](../pedagogy/README.md); research reviews retain study findings and access limitations. The bibliography holds sources cited by the reviews, including self-assessment, story and learner-text quality, AI judges, level-guided generation, reading and glossing, retrieval and spacing, instruction, feedback, listening and production, lexical-unit terminology, level descriptors and story memory. It does not cover every historical research candidate: some review notes still cite sources by link only. Where volume, issue, pages or an access date could not be confirmed, the record says so in its `note` field instead of guessing.
+Use [references.bib](references.bib) for shared bibliographic metadata and stable citation keys. Link implemented choices from the [pedagogical decision log](../pedagogy/README.md); research reviews retain study findings and access limitations. Every key in it is cited somewhere in `docs/`, so grepping a key finds where it is used. Some older review notes still cite sources by link only. Where volume, issue, pages or an access date could not be confirmed, the record says so in its `note` field instead of guessing.
 
 Add a Markdown record under this directory for each reviewed topic. Include:
 

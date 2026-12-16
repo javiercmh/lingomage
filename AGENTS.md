@@ -27,6 +27,8 @@ Every doc, what it contains, and when to read or update it. Update the matching 
 | [`docs/research/`](docs/research/README.md) | Evidence reviews per topic with sources, access levels and limits; `references.bib` holds citation keys | Citing or adding evidence |
 | [`docs/languages/`](docs/languages/README.md) | Per-language rules (script, readings, orthography), earlier designs, review criteria | Changing anything language-specific |
 
+Before calling a source, construct or measure new or missing, grep `docs/research/` (reviews and `references.bib`) and [`text-quality-measures.md`](docs/evaluation/generation-tests/text-quality-measures.md), including its "Not adopted" list, and say what you searched. That file's Evidence column maps each measure to its sources.
+
 **Product scope and evaluation**
 
 | File | What you'll find | Read or update when |

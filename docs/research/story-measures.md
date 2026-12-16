@@ -1,7 +1,7 @@
 # Story measures: variety, connections and creativity
 
 - **Question:** Which measures, beyond vocabulary level and sentence length, can describe generated stories and compare them with published texts, for level and for quality?
-- **Reviewed:** 2026-12-13. Scoped review via Consensus, not systematic. How a story is checked against its level is in [level indicators](level-indicators.md).
+- **Reviewed:** 2026-12-13. Scoped review via Consensus, not systematic. How a story is checked against its level is in [level indicators](level-indicators.md); story quality, learner-text quality and judging are reviewed in [story quality](story-quality.md), [learner text quality](learner-text-quality.md) and [judging text quality](quality-judging.md).
 - **Access:** abstracts and Consensus search records, with excerpts for some; no full text read. These findings choose what the benchmark reports. They set no rule for stories or prompts.
 - **Used in:** `node scripts/story-benchmark.mjs style` ([benchmark](../evaluation/generation-tests/story-benchmark/README.md)).
 

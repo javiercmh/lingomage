@@ -32,7 +32,7 @@ The measures are used to compare generated stories with the one-prompt control, 
 **Not adopted:**
 
 - **A model over many features** to place a text at a level ([why](../../research/level-indicators.md#why-the-app-does-not-use-a-regression)).
-- **Sentiment arcs from word lists.** The evidence comes from films and novels (`bergerEtAl2021EmotionalDynamics`, `ohmanEtAl2024EmotionArcs`). Scenes of 100 to 600 words give too few words for an arc, and lists differ in quality across the five languages. Revisit this if C12 shows warm stories across most sets.
+- **Sentiment arcs from word lists.** The evidence comes from films and novels (`bergerEtAl2021EmotionalDynamics`, `ohmanEtAl2024EmotionArcs`). Scenes of 100 to 600 words give too few words for an arc, and lists differ in quality across the five languages. Revisit this if C12 shows warm stories across most sets. Arcs built from the feelings of events, not from word lists, worked on short student narratives (`somasundaranEtAl2020StudentEmotionArcs`); the other arc studies are in [story quality](../../research/story-quality.md#tension-emotion-and-endings).
 - **Originality scores** of single stories ([why](../../research/story-measures.md#creativity)).
 
 ## Judge questions
