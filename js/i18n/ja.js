@@ -852,7 +852,7 @@ export default {
   'App updates': 'アプリのアップデート',
   'Check for updates': 'アップデートを確認',
   'Update available': 'アップデートがあります',
-  'App² update available': 'App²のアップデートがあります',
+  'App update available': 'アプリのアップデートがあります',
   'AI': 'AI',
   'No services added': 'サービスが追加されていません',
   '{names} · available': '{names} · 利用可能',

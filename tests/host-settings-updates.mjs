@@ -88,7 +88,7 @@ updateStatus.availableVersion = null;
 updateStatus.hostAvailableVersion = '1.17.0';
 window.dispatchEvent(new Event('app2:updates'));
 await new Promise(resolve => setTimeout(resolve, 0));
-assert.equal(app2.el('host-updates-label').textContent, 'App² update available');
+assert.equal(app2.el('host-updates-label').textContent, 'App update available');
 assert.equal(app2.el('host-updates-detail').textContent, 'v1.17.0');
 
 updateStatus.hostAvailableVersion = null;

@@ -446,7 +446,7 @@ async function refreshUpdates() {
       $('host-updates-label').textContent = t('Update available');
       $('host-updates-detail').textContent = formatVersion(info.availableVersion);
     } else if (info?.hostAvailableVersion) {
-      $('host-updates-label').textContent = t('App² update available');
+      $('host-updates-label').textContent = t('App update available');
       $('host-updates-detail').textContent = formatVersion(info.hostAvailableVersion);
     } else {
       $('host-updates-label').textContent = t('Check for updates');

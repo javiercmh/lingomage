@@ -852,7 +852,7 @@ export default {
   'App updates': 'App-Updates',
   'Check for updates': 'Nach Updates suchen',
   'Update available': 'Update verfügbar',
-  'App² update available': 'App²-Update verfügbar',
+  'App update available': 'App-Update verfügbar',
   'AI': 'KI',
   'No services added': 'Keine Dienste hinzugefügt',
   '{names} · available': '{names} · verfügbar',

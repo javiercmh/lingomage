@@ -852,7 +852,7 @@ export default {
   'App updates': 'Обновления приложения',
   'Check for updates': 'Проверить обновления',
   'Update available': 'Доступно обновление',
-  'App² update available': 'Доступно обновление App²',
+  'App update available': 'Доступно обновление приложения',
   'AI': 'ИИ',
   'No services added': 'Сервисы не добавлены',
   '{names} · available': '{names} · доступно',

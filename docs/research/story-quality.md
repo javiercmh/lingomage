@@ -1,0 +1,109 @@
+# Story quality: what makes a short story good, and how to measure it
+
+- **Question:** Which features make a short fictional text a good story (engaging, coherent, emotionally effective, original, informative), how can each be measured, and which of the benchmark's reading questions have research behind them?
+- **Reviewed:** 2026-12-16. Scoped review via Consensus (literature-review workflow, high effort; 112 papers included by the agent), not systematic. Companion reviews: [learner text quality](learner-text-quality.md) and [judging text quality](quality-judging.md). Creativity measures and repetition between stories are in [story measures](story-measures.md) and are not repeated here.
+- **Access:** Consensus records. *abstract*: a verbatim abstract passage was read; *excerpt*: a verbatim passage from the body; *record*: title and the agent's summary only (provisional). No full text read. Numbers below are only those seen verbatim.
+- **Informs:** the [story benchmark](../evaluation/generation-tests/story-benchmark/README.md#reading-the-stories) questions and the planned quality study. It sets no rule for stories or prompts.
+
+Almost all of this evidence comes from adult first-language readers of English, German or Dutch. Whether it holds for learners reading simple language is an open question.
+
+## Reader experience
+
+| Stable key | Access | Finding | Application and limit |
+| --- | --- | --- | --- |
+| `busselleBilandzic2009NarrativeEngagement` | abstract, excerpt | Narrative Engagement Scale: understanding, attentional focus, emotional engagement and narrative presence; 12 items, reliability above .80. [DOI](https://doi.org/10.1080/15213260903287259) | Answered by readers, not by a text measure. |
+| `appelEtAl2015TransportationShort` | abstract | Six-item Transportation Scale–Short Form, structure and reliability confirmed in three studies. [DOI](https://doi.org/10.1080/15213269.2014.987400) | Short enough for learner studies. |
+| `kuijpersEtAl2014StoryWorldAbsorption` | abstract | Story World Absorption Scale: attention, transportation, emotional engagement, mental imagery; predicts enjoyment and impact. [DOI](https://doi.org/10.1075/ssol.4.1.05kui) | Adapted for German as a foreign language in `ramachersWillems2023ShortStoriesFL`. |
+| `vanLaerEtAl2014TransportationMeta` | abstract, excerpt | Meta-analysis of 132 effect sizes from 76 articles. Its model names identifiable characters, an imaginable plot and verisimilitude as story antecedents of transportation; which of them the meta-analysis confirmed was not seen. [DOI](https://doi.org/10.1086/673383) | Candidate text features for a judge; to be checked in the full text. Mostly persuasion research. |
+| `appelEtAl2025IChatGPT` | abstract, excerpt | Readers of ChatGPT stories were less transported, with no difference in novelty or entertainment; fewer personal pronouns mediated the gap; positive affect words were unrelated. [DOI](https://doi.org/10.1057/s41599-025-06341-2) | Already counted by `style`. |
+| `hartungEtAl2017FictionFact` | abstract, figure caption | First-person perspective raised attention and emotional engagement; framing as fact or fiction did not matter. [DOI](https://doi.org/10.3389/fpsyg.2017.01618) | |
+
+## Structure and characters
+
+| Stable key | Access | Finding | Application and limit |
+| --- | --- | --- | --- |
+| `chenBornstein2024CausalStructure` | abstract | Narratives are largely defined by causal connections across time; review of how causal structure shapes comprehension and memory. [DOI](https://doi.org/10.1016/j.tics.2024.04.003) | |
+| `antonyEtAl2024CausalMemory` | abstract | Recall followed causal and chronological links more than semantic or temporal ones; events with more incoming causes were remembered better. [DOI](https://doi.org/10.1162/jocn_a_02216) | Film, not text. |
+| `nahatame2018PairedSentences` | (in [story measures](story-measures.md)) | Second-language readers processed and remembered causally related sentences better. | Causal links matter for learners too. |
+| `huangFung2024Identification` | abstract | 12-item identification scale: merging, perspective-taking, understanding, emotional involvement; invariant across two narratives. [DOI](https://doi.org/10.1007/s12144-024-06191-2) | Reader measure. |
+| `vanKriekenEtAl2017LinguisticCues` | excerpt | Identification has spatiotemporal, perceptual, cognitive, moral, emotional and embodied dimensions, each evoked by different linguistic cues of the character's viewpoint. [DOI](https://doi.org/10.3389/fpsyg.2017.01190) | Theory; cues a judge could note. |
+| `gagarinaEtAl2019MAIN`, `lindgrenEtAl2023MAINOverview` | abstract, excerpt | MAIN assesses story structure and internal state terms in children's narratives in many languages, including German and Russian; its story-structure score counts setting, internal states as initiating event and reaction, goal, attempt and outcome in each episode. [DOI](https://doi.org/10.21248/zaspil.56.2019.414), [DOI](https://doi.org/10.21248/zaspil.65.2023.623) | A coding scheme for goal structure, designed for children's narratives, not for quality. |
+
+## Tension, emotion and endings
+
+| Stable key | Access | Finding | Application and limit |
+| --- | --- | --- | --- |
+| `bermejoBerrosEtAl2022NarrativeTension` | abstract | The organization of suspense, surprise or curiosity induces narrative tension; curiosity triggers and organizes the other two. [DOI](https://doi.org/10.1016/j.poetic.2022.101664) | Supports the "Curiosity" question. |
+| `matlinEtAl2025Suspense` | abstract | Language models can tell whether a text is meant to be suspenseful, but not how much, nor its rise and fall. Preprint. [DOI](https://doi.org/10.48550/arxiv.2508.15794) | A judge can say whether, not how much. |
+| `tianEtAl2024HumanLevelNarratives` | (in [story measures](story-measures.md)) | Generated stories were evenly positive and lacked tension. | |
+| `bergerEtAl2021EmotionalDynamics` | abstract | Over 4,000 films, more volatile sentiment was rated more positively; experiments supported a causal effect. [DOI](https://doi.org/10.1093/jcr/ucab010) | Films; English sentiment tools. |
+| `ohmanEtAl2024EmotionArcs` | abstract | In 9,000 novels, emotional entropy and the shape of emotion arcs correlated with proxies of reception. [DOI](https://doi.org/10.18653/v1/2024.latechclfl-1.7) | Novels; proxies, not readers' ratings. |
+| `reaganEtAl2016EmotionalArcs` | abstract | Six basic arc shapes; some had more downloads. [DOI](https://doi.org/10.1140/epjds/s13688-016-0093-1) | Arc shape is not a quality criterion. |
+| `wangEtAl2025NovelBenchmark` | abstract | Generated fiction showed a "high-starting, low-ending" pattern compared with human fiction. [DOI](https://doi.org/10.18653/v1/2025.findings-acl.1114) | Endings are a known weakness. |
+| `hudhaEtAl2026NarrativeClosure` | abstract | A typology of ending techniques in bestselling novels; endings complete the arc while leaving room for interpretation. [DOI](https://doi.org/10.62754/ais.v7i1.1290) | Typology only; says nothing about which ending is better. |
+| `wagnerEtAl2025FairPlay` | excerpt | Models achieved surprise or retrospective coherence but rarely both ("fair play"); readers rated real stories higher on fairness, coherence and enjoyment, not on surprise. Preprint. [DOI](https://doi.org/10.48550/arxiv.2507.13841) | A twist must fit what came before. |
+
+## Craft rules tested
+
+| Stable key | Access | Finding | Application and limit |
+| --- | --- | --- | --- |
+| `berksWilliams2026ConflictualDialogue` | abstract | Adding conflictual dialogue changed no rated outcome in two experiments. [DOI](https://doi.org/10.5964/ejop.17499) | Conflict for its own sake did not help; matches the "Conflict" warning sign. |
+| `castano2024LessIsMore` | abstract | Hypothesis that showing rather than telling characters' emotions sharpens emotion recognition. [DOI](https://doi.org/10.1177/17540739241232350) | A hypothesis, not a tested quality rule. |
+
+## Generated stories against human ones
+
+| Stable key | Access | Finding |
+| --- | --- | --- |
+| `chakrabartyEtAl2024ArtOrArtifice` | abstract, excerpt | Torrance Test of Creative Writing: 14 binary tests; expert stories passed 84.7% on average, LLM stories 3 to 10 times fewer; LLM judges did not correlate positively with experts. [DOI](https://doi.org/10.1145/3613904.3642731) |
+| `ismayilzadaEtAl2024CreativeStories` | abstract | LLM stories fell short in novelty, surprise and diversity; non-experts and LLM judges rated them more creative, driven by length and complexity, while experts attended to meaning. Preprint. |
+| `marcoEtAl2025ReaderMetric` | abstract | Non-expert readers value readability and richness; experts value thematic development, rhetorical variety and sentiment dynamics. |
+| `begus2024ExperimentalNarratives` | abstract, excerpt | ChatGPT stories had less imaginative scenarios and rhetoric than crowd-written ones, and leaned to simplistic, moralizing resolutions. [DOI](https://doi.org/10.1057/s41599-024-03868-8) |
+| `farrell2026ItalianStories` | abstract | Italian readers slightly preferred AI-written stories; differences were modest. [DOI](https://doi.org/10.26615/issn.2815-4711.2026_001) |
+| `kaufmanEtAl2009CAT` | abstract | Experts rated story creativity far more consistently than novices; the two correlated at .71. [DOI](https://doi.org/10.1002/j.2162-6057.2009.tb01316.x) |
+
+Who judges matters as much as what is judged: lay readers and LLM judges reward fluent, rich surface; experts reward meaning, development and surprise that fits. LingoMage's readers are learners, a third audience none of these studies tested.
+
+## The benchmark's questions against the literature
+
+| Question | Support | Note |
+| --- | --- | --- |
+| Change | Indirect: goal–outcome structure (`gagarinaEtAl2019MAIN`), character understanding (`huangFung2024Identification`) | No study shows that a character must change. |
+| Curiosity | Supported: `bermejoBerrosEtAl2022NarrativeTension` | A judge can say where, not how strongly (`matlinEtAl2025Suspense`). |
+| Turn | Partly: surprise and tension research; "fair play" (`wagnerEtAl2025FairPlay`) | Should also ask whether the turn fits what came before. |
+| Conflict | Supported as stated: conflict added for its own sake did not help (`berksWilliams2026ConflictualDialogue`) | |
+| Ending | Weak: typologies only; generated endings weaker (`wangEtAl2025NovelBenchmark`, `begus2024ExperimentalNarratives`) | "Settles everything" and moralizing endings are the documented weakness. |
+| Tone | Supported: positivity of generated stories (`tianEtAl2024HumanLevelNarratives`); emotional variation (`bergerEtAl2021EmotionalDynamics`) | |
+| Said or shown | Weak: hypothesis (`castano2024LessIsMore`) | Keep as a description, not a quality rule. |
+| Clarity | Indirect: referential cohesion helps learners ([learner text quality](learner-text-quality.md)) | |
+| Language | Supported for generated German (`drackertEtAl2025GermanInputTexts`) | Needs native readers. |
+| Sameness | Strongly supported (`xuEtAl2025Echoes`, `doshiHauser2024CollectiveDiversity`) | See [story measures](story-measures.md). |
+
+**Well-supported constructs the benchmark lacks:**
+
+- **Causal coherence:** are the events linked by cause, or only listed? Best supported for comprehension and memory, including for L2 readers.
+- **Identifiable character with a goal:** antecedent of transportation; a goal and an attempt can be coded.
+- **Imaginability and concrete detail:** antecedent of transportation; sensory detail also predicted creativity ratings (`orwigEtAl2024LanguageOfCreativity`).
+- **Fit of the turn:** surprise that is consistent in hindsight.
+- **Reader experience itself:** absorption or transportation, which only readers can report.
+
+## Measure inventory
+
+| Construct | Measure | Kind | LingoMage today | Status |
+| --- | --- | --- | --- | --- |
+| Absorption, transportation, engagement | SWAS, TS-SF, NES | learners | Not measured | Strong; needs a learner study |
+| Causal coherence | Events linked by cause; causal connectives | judge; computed in part | Connectives by type in `style` | Strong |
+| Character and goal | Goal, attempt, outcome, internal states | judge | Not asked | Moderate |
+| Curiosity, suspense | Where the reader wants to know something | judge | "Curiosity" | Moderate; judges weak on degree |
+| Surprise that fits | Turn and its consistency | judge | "Turn" | Moderate |
+| Emotional range | Feelings named; sentiment variation per story and set | judge; computed with word lists | "Tone" | Moderate; sentiment lists per language needed |
+| Personal pronouns | Per 100 words | computed | `style` | Moderate, one study |
+| Ending | Kind of ending, across a set | judge | "Ending" | Weak as quality; useful for sameness |
+| Originality of one story | Expert judgement; DSI | expert; computed | Not measured ([why](story-measures.md#creativity)) | Contested |
+| Sameness across stories | Plot elements, names, phrases | judge; computed | `style` names and phrases | Strong |
+| Showing or telling | Named or acted feelings | judge | "Said or shown" | Weak |
+
+## Open questions
+
+- Do learners' absorption and enjoyment follow the same text features as first-language readers'?
+- Can causal coherence and goal structure be labelled reliably in short simple stories? The [judging review](quality-judging.md) and the quality study address this.
+- Do the published graded readers already compared in [story measures](story-measures.md) differ from generated stories on causal links, character goals and endings?
