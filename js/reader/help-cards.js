@@ -44,7 +44,20 @@ export function createHelpCards({
       dialog.showModal(); $('replace-help-cancel').focus();
     });
   }
-  function renderHelpExamples(card, examples, passage, language = 'en', explaining = 'en') {
+  // A quiet button that asks for a new example set in place of the one above it.
+  function createRegenerateButton(label, run) {
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'help-regenerate';
+    button.setAttribute('aria-label', label); button.title = label;
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>';
+    const text = document.createElement('span'); text.textContent = t('Regenerate'); button.append(text);
+    button.addEventListener('click', async () => {
+      if (button.disabled) return;
+      button.disabled = true;
+      try { await run(); } finally { button.disabled = false; }
+    });
+    return button;
+  }
+  function renderHelpExamples(card, examples, passage, language = 'en', explaining = 'en', regenerate = null) {
     const section = document.createElement('section'); section.className = 'help-examples help-text-selectable';
     const title = document.createElement('h3'); title.textContent = t('Examples');
     const list = document.createElement('ol');
@@ -58,7 +71,12 @@ export function createHelpCards({
       line.append(sentence, createInlineListenButton(example.sentence, language));
       row.append(line, translation); list.append(row);
     }
-    section.append(title, list); card.append(section);
+    if (regenerate) {
+      const head = document.createElement('div'); head.className = 'help-examples-head';
+      head.append(title, createRegenerateButton(t('Regenerate examples'), regenerate));
+      section.append(head, list);
+    } else section.append(title, list);
+    card.append(section);
   }
   function toggleAllExplanations() {
     const ids = [...$('reader-help').querySelectorAll('.help-card')].map(card => card.dataset.helpId);
@@ -280,9 +298,14 @@ export function createHelpCards({
       if (item.followUp) { const initialQuestion = document.createElement('p'); initialQuestion.className = 'help-question help-text-selectable'; initialQuestion.textContent = item.followUp; card.append(initialQuestion); }
       card.append(body);
       const followUps = savedFollowUps(item);
+      const regenerating = item.kind === 'explain' && !state.explanationSelectionMode;
       const selected = () => ({ text: item.passage, start: item.start ?? 0, end: item.end ?? ((item.start ?? 0) + item.passage.length), storyId: readerStory().id, chapterId: chapter.id, versionId: version.id, helpId: item.id, profile: profileSnapshot(readerStory()) });
       for (const [index, followUp] of followUps.entries()) {
-        if (followUp.action === 'examples') { renderHelpExamples(card, followUp.examples, item.passage, readerStory().language, followUp.explanationLanguage); continue; }
+        if (followUp.action === 'examples') {
+          renderHelpExamples(card, followUp.examples, item.passage, readerStory().language, followUp.explanationLanguage,
+            regenerating ? () => explainSelection('explain', 'examples', '', { ...selected(), replaceExamplesIndex: index, ...(followUp.id ? { replaceExamplesId: followUp.id } : {}) }) : null);
+          continue;
+        }
         if (followUp.followUp) {
           const row = document.createElement('div'); row.className = 'help-question-row';
           const question = document.createElement('p'); question.className = 'help-question help-text-selectable'; question.textContent = followUp.followUp; row.append(question);
@@ -332,7 +355,7 @@ export function createHelpCards({
       if (item.kind === 'explain' && !state.explanationSelectionMode) {
         const buttons = document.createElement('div'); buttons.className = 'help-actions';
         const detail = document.createElement('button'); detail.type = 'button'; detail.className = 'small-btn'; detail.textContent = t('More detail'); detail.setAttribute('aria-expanded', 'false');
-        const examples = document.createElement('button'); examples.type = 'button'; examples.className = 'small-btn'; examples.textContent = t('Generate examples');
+        const examples = document.createElement('button'); examples.type = 'button'; examples.className = 'small-btn'; examples.textContent = t('More examples');
         examples.addEventListener('click', async () => {
           examples.disabled = true;
           try { await explainSelection('explain', 'examples', '', selected()); }

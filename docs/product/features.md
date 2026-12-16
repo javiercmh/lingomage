@@ -11,7 +11,7 @@ What LingoMage does now, its confirmed requirements and its defaults. Interactio
 | Levels | One self-selected standardized reading level per language, per-story override | [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
 | Reader | Canonical text, furigana (Japanese), text size, vocabulary notes at first occurrence | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Reader | Bookmarks in the chapter text, listed per storyline; draggable scrollbar with bookmark ticks | `DESIGN.md` (navigation only) |
-| Help | Explain a selection, Define a word as a saved vocabulary note, More detail, edit and delete saved follow-up questions, examples, device Translate, Speak | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
+| Help | Explain a selection, Define a word as a saved vocabulary note, More detail, edit and delete saved follow-up questions, examples (More examples, Regenerate an example set), device Translate, Speak | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Listening | Chapter listening with a sentence player | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Reader | Chapter brief: the chapter's request under the title, with a read-only sheet that opens Rewrite filled in | [PED-004](../pedagogy/PED-004-level-guided-generation.md#decisions) |
 | Reader | Check yourself: optional, unscored questions about the chapter, written on request, beside New chapter, with words to use, a hint from the story, and Check, which gives AI feedback on a typed answer (whether it fits the story, up to two corrections; never saved) beside a sample answer | [PED-007](../pedagogy/PED-007-story-question.md) |

@@ -75,7 +75,9 @@ function applyContentOperation(op, partial = null) {
     const help=chapter?.help?.find(h=>h.id === op.target.helpId);
     if (!help || !version || version.story.slice(op.target.start,op.target.end) !== op.target.passage) throw new Error('The source explanation changed. Discard this operation.');
     const item={id:`help-${op.id}`,kind:'explain',action:'examples',passage:op.target.passage,start:op.target.start,end:op.target.end,chapterId:chapter.id,versionId:version.id,examples:result.examples,text:'',followUp:op.input.followUp || '',profile:op.input.profile,...provenance};
-    help.followUps=[...savedFollowUps(help),item];
+    // Regenerate examples: the new set takes the replaced set's place; if that set is gone, it is added last.
+    const followUps=savedFollowUps(help), target=op.target, replaced=Number.isInteger(target.replaceIndex) && followUps[target.replaceIndex]?.action === 'examples' && (!target.replaceId || followUps[target.replaceIndex].id === target.replaceId) ? target.replaceIndex : -1;
+    help.followUps=replaced >= 0 ? followUps.map((entry,index)=>index === replaced ? item : entry) : [...followUps,item];
   } else {
     const path=candidate.paths.find(p=>p.id === op.target.pathId);
     if (!path || JSON.stringify(path.entries) !== JSON.stringify(op.target.entries)) throw new Error('The destination path changed. Discard this operation.');

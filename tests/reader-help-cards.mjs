@@ -338,11 +338,16 @@ function treeDom() {
   await detail.dispatch('click'); assert.equal(form.hidden, false); assert.equal(calls.length, 0);
   const cancel = nodes.find(node => node.tagName === 'BUTTON' && node.textContent === 'Cancel');
   await cancel.dispatch('click'); assert.equal(form.hidden, true); assert.equal(calls.length, 0);
-  const generate = nodes.find(node => node.tagName === 'BUTTON' && node.textContent === 'Generate examples');
+  const generate = nodes.find(node => node.tagName === 'BUTTON' && node.textContent === 'More examples');
   await generate.dispatch('click'); assert.equal(calls[0][1], 'examples'); assert.equal(calls[0][3].helpId, 'H');
   const input = nodes.find(node => node.tagName === 'INPUT');
   input.value = 'Why this ending?';
   await form.dispatch('submit'); assert.equal(calls[1][1], 'detail'); assert.equal(calls[1][2], 'Why this ending?');
+  // Regenerate: only an example set offers it, and asks for a set in its place; the explanation does not.
+  const regenerateButtons = nodes.filter(node => node.tagName === 'BUTTON' && node.getAttribute?.('aria-label')?.startsWith('Regenerate'));
+  assert.deepEqual(regenerateButtons.map(node => node.getAttribute('aria-label')), ['Regenerate examples']);
+  await regenerateButtons[0].dispatch('click');
+  assert.deepEqual([calls[2][1], calls[2][3].helpId, calls[2][3].replaceExamplesIndex], ['examples', 'H', 0]);
 
   // Safe text rendering for HTML-like characters in story context.
   const htmlVersion = { id: 'Vhtml', story: '<img src=x>く' };
