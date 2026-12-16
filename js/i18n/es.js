@@ -894,4 +894,13 @@ export default {
   'Can’t use AI': 'No puede usar IA',
   'Allowed': 'Permitidas',
   'Off. Tap to allow.': 'Desactivadas. Toca para permitir.',
+  'Shown in this app': 'Se muestran en esta app',
+  'Reset to all': 'Restablecer a todos',
+  'Show all': 'Mostrar todos',
+  'Drag to reorder {name}': 'Arrastra para reordenar {name}',
+  'Remove {name}': 'Quitar {name}',
+  'Add all {name}': 'Añadir todos de {name}',
+  'Remove all {name}': 'Quitar todos de {name}',
+  'No models match your search.': 'Ningún modelo coincide con la búsqueda.',
+  '{count} of {total}': '{count} de {total}',
 };

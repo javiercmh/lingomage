@@ -894,4 +894,13 @@ export default {
   'Can’t use AI': 'AI を使えません',
   'Allowed': '許可済み',
   'Off. Tap to allow.': 'オフ。タップして許可。',
+  'Shown in this app': 'このアプリに表示',
+  'Reset to all': 'すべてに戻す',
+  'Show all': 'すべて表示',
+  'Drag to reorder {name}': '{name} をドラッグして並べ替え',
+  'Remove {name}': '{name} を削除',
+  'Add all {name}': '{name} をすべて追加',
+  'Remove all {name}': '{name} をすべて削除',
+  'No models match your search.': '検索に一致するモデルはありません。',
+  '{count} of {total}': '{count}/{total}',
 };

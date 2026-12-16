@@ -894,4 +894,13 @@ export default {
   'Can’t use AI': 'Не может использовать ИИ',
   'Allowed': 'Разрешено',
   'Off. Tap to allow.': 'Выключено. Нажми, чтобы разрешить.',
+  'Shown in this app': 'Показываются в этом приложении',
+  'Reset to all': 'Сбросить на все',
+  'Show all': 'Показать все',
+  'Drag to reorder {name}': 'Перетащите, чтобы изменить порядок: {name}',
+  'Remove {name}': 'Убрать {name}',
+  'Add all {name}': 'Добавить все: {name}',
+  'Remove all {name}': 'Убрать все: {name}',
+  'No models match your search.': 'Нет моделей, подходящих под поиск.',
+  '{count} of {total}': '{count} из {total}',
 };

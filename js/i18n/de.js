@@ -894,4 +894,13 @@ export default {
   'Can’t use AI': 'Kann KI nicht nutzen',
   'Allowed': 'Erlaubt',
   'Off. Tap to allow.': 'Aus. Tippen zum Erlauben.',
+  'Shown in this app': 'In dieser App angezeigt',
+  'Reset to all': 'Alle zurücksetzen',
+  'Show all': 'Alle anzeigen',
+  'Drag to reorder {name}': '{name} per Ziehen neu anordnen',
+  'Remove {name}': '{name} entfernen',
+  'Add all {name}': 'Alle {name} hinzufügen',
+  'Remove all {name}': 'Alle {name} entfernen',
+  'No models match your search.': 'Keine Modelle passen zur Suche.',
+  '{count} of {total}': '{count} von {total}',
 };
