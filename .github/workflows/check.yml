@@ -1,6 +1,9 @@
 name: Validate subapp
 on:
+  # Scratch and dev pushes rely on local checks; CI covers PRs, main and releases.
   push:
+    branches: [main]
+    tags: ['v*']
   pull_request:
 jobs:
   checks:
