@@ -1,0 +1,80 @@
+{
+  "id": "es-B1-tree",
+  "language": "es",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:35:18.534Z",
+  "seconds": 19,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "hacer un hoyo",
+        "meaning": "to dig a hole"
+      },
+      {
+        "word": "raíces",
+        "meaning": "roots"
+      },
+      {
+        "word": "cubrir con tierra",
+        "meaning": "to cover with soil"
+      },
+      {
+        "word": "regar",
+        "meaning": "to water"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Preterite and imperfect in narration",
+        "explanation": "Use the preterite for completed steps and the imperfect for ongoing actions, feelings, or conditions."
+      },
+      {
+        "focus": "Cause with porque",
+        "explanation": "Use porque to give a clear reason for an action or feeling."
+      }
+    ],
+    "guidance": "Keep the planting steps in order and make the boy’s worry clear. Show the roots at the bottom of the little tree before they go into the hole.",
+    "story": {
+      "names": [
+        "Tomás",
+        "Elena"
+      ],
+      "characters": [
+        "Tomás: boy planting his first tree",
+        "Elena: his grandmother"
+      ],
+      "goal": "Tomás’s first tree planted with his grandmother",
+      "problem": "A first hole too shallow to cover all the roots",
+      "events": [
+        "Tomás digging in Elena’s yard while she holds the young tree",
+        "Elena lowering the tree to check the fit; roots still above ground",
+        "Elena lifting the tree clear while Tomás digs deeper",
+        "Elena holding the tree upright while Tomás covers the roots",
+        "Tomás watering the soil and proudly checking the tree with Elena"
+      ],
+      "openThread": "Tomás’s first turn watering the tree on his own"
+    }
+  },
+  "title": "El primer árbol de Tomás",
+  "story": "Tomás hizo un hoyo en el patio de su abuela Elena. Era el primer árbol que iba a plantar y quería ponerlo junto a la reja, donde llegaba el sol. Mientras él sacaba la tierra con una pala, su abuela sostenía el arbolito. Debajo del tronco, Tomás podía ver las raíces: algunas eran tan delgadas como un hilo.\n\n—A ver si cabe —dijo la abuela.\n\nBajó el arbolito hasta el fondo del hoyo, pero algunas raíces quedaron por encima del suelo. Tomás se preocupó porque pensó que tenía que empezar de nuevo.\n\n—El lugar está bien —le dijo Elena—. Solo falta sacar un poco más de tierra.\n\nLa abuela levantó el árbol y Tomás siguió cavando. Esta vez, cuando Elena lo bajó, todas las raíces quedaron dentro del hoyo.\n\n—Abuela, ¿lo puedes sostener derechito?\n\nMientras Elena sujetaba el tronco, Tomás cubrió las raíces con tierra. Después tomó la regadera con las dos manos y echó agua despacio. Le gustó ver cómo la tierra cambiaba de color al mojarse.\n\nCuando Elena soltó el tronco, el arbolito quedó de pie. Tomás se agachó para mirarlo desde un lado y sonrió. Estaba orgulloso porque, aunque el hoyo le había quedado un poco bajo al principio, había logrado plantar su primer árbol.\n\n—La próxima vez quiero regarlo yo solo —dijo.\n\n—Ya —respondió su abuela—. ¿Y cómo vas a saber cuándo necesita agua?\n\nTomás miró la tierra mojada. Hasta ese momento solo había pensado en cómo llevar la regadera llena sin botar el agua.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 254,
+        "above": 0.059,
+        "atLevel": 0.118,
+        "sentenceWords": 12.63,
+        "longSentence": 19,
+        "clauses": 0.563,
+        "variety": 0.815
+      }
+    }
+  }
+}

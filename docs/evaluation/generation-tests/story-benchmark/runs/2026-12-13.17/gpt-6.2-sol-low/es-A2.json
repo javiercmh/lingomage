@@ -1,0 +1,77 @@
+{
+  "id": "es-A2",
+  "language": "es",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:35:27.580Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "boleto",
+        "meaning": "train ticket"
+      },
+      {
+        "word": "estación",
+        "meaning": "train station"
+      },
+      {
+        "word": "revisar",
+        "meaning": "to check"
+      },
+      {
+        "word": "cambiar",
+        "meaning": "to exchange"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "pero",
+        "explanation": "Use pero to connect two ideas that contrast."
+      }
+    ],
+    "guidance": "Have the friends hold their tickets side by side, and reuse boleto and revisar as they check where each train goes.",
+    "story": {
+      "names": [
+        "Ana",
+        "Diego",
+        "Rancagua",
+        "San Fernando"
+      ],
+      "characters": [
+        "Ana, Diego's friend",
+        "Diego, Ana's friend"
+      ],
+      "goal": "Ana's plan to travel with Diego to Rancagua",
+      "problem": "Diego's ticket for San Fernando instead",
+      "events": [
+        "Friends at the station, one ticket each, both expecting to go to Rancagua",
+        "Diego's ticket check for the departure time; San Fernando on his ticket",
+        "Side-by-side comparison; Rancagua on Ana's ticket",
+        "Both to the ticket window to ask about changing Diego's ticket"
+      ],
+      "openThread": "Whether Diego can exchange his ticket in time"
+    }
+  },
+  "title": "Dos pasajes, dos destinos",
+  "story": "Ana y Diego estaban en la estación. Cada uno tenía su pasaje y los dos pensaban viajar juntos a Rancagua.\n\nDiego revisó su pasaje para ver la hora, pero lo primero que vio fue el nombre de otra ciudad.\n\n—Mi pasaje dice San Fernando —dijo Diego—. ¿Qué dice el tuyo?\n\nAna sacó su pasaje del bolsillo y puso los dos sobre un banco, uno al lado del otro. Revisaron los nombres: en el de Ana decía «Rancagua» y en el de Diego, «San Fernando».\n\n—Compré mi pasaje ayer —dijo Diego—, pero no revisé el nombre.\n\nAna miró el reloj. Faltaban diez minutos para la salida de su tren. Los dos fueron rápido a la boletería.\n\n—Hola, ¿puedo cambiar este pasaje por uno a Rancagua? —preguntó Diego.\n\nLa mujer de la boletería miró el pasaje y luego la pantalla.\n\n—Un momento. Voy a ver si queda un asiento.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 151,
+        "above": 0.066,
+        "atLevel": 0.106,
+        "sentenceWords": 11.13,
+        "longSentence": 19,
+        "clauses": 0,
+        "variety": 0.715
+      }
+    }
+  }
+}

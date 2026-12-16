@@ -4,7 +4,7 @@
 //   node scripts/story-benchmark.mjs style [--run <folder name>]
 //   node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json
 //   node scripts/story-benchmark.mjs plot --out <file.html> [--run <folder name>]
-//   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es-CL] [--levels C1,N1] [--scope chapter] [--set validation] [--topics letter,room] [--copies 2] [--endpoint http://localhost:8889]
+//   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es] [--levels C1,N1] [--scope chapter] [--set validation] [--topics letter,room] [--copies 2] [--endpoint http://localhost:8889]
 // style reads the newest saved version of every case, or one run: sentences, connections, speech and what repeats between stories.
 // readers measures downloaded graded readers (scripts/evaluation/published-readers.py) again; style shows their medians.
 // --language <code>, --levels C1,N1 and --scope scene|chapter limit generate to the cases a prompt change affects.

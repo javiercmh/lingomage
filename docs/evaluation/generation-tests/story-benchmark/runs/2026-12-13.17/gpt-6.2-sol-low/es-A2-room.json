@@ -1,0 +1,75 @@
+{
+  "id": "es-A2-room",
+  "language": "es",
+  "level": "A2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:52:37.338Z",
+  "seconds": 15,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "pieza",
+        "meaning": "bedroom"
+      },
+      {
+        "word": "mostrar",
+        "meaning": "to show"
+      },
+      {
+        "word": "ventana",
+        "meaning": "window"
+      },
+      {
+        "word": "al lado de",
+        "meaning": "next to"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "estar + place",
+        "explanation": "Use estar to say where something is."
+      }
+    ],
+    "guidance": "Have Sofía show her grandfather around the room, reusing pieza and al lado de to keep the layout clear.",
+    "story": {
+      "names": [
+        "Sofía",
+        "Luis"
+      ],
+      "characters": [
+        "Sofía: girl with a new bedroom",
+        "Luis: Sofía’s grandfather"
+      ],
+      "goal": "Show Luis her new bedroom",
+      "problem": "Her favorite spot still missing a chair",
+      "events": [
+        "Sofía welcomes Luis into her room",
+        "Sofía shows him her desk by the window",
+        "Luis asks where she’ll sit to read",
+        "Sofía points to the spot for her chair"
+      ],
+      "openThread": "Sofía’s first book to read by the window"
+    }
+  },
+  "title": "La pieza nueva de Sofía",
+  "story": "—Pasa, abuelo. Te quiero mostrar mi pieza nueva.\n\nLuis entró y Sofía lo llevó hasta la ventana. Al lado de la ventana estaba el escritorio, con un cuaderno abierto.\n\n—Aquí dibujo —dijo Sofía—. Desde aquí veo el árbol del patio.\n\nLuis miró por la ventana y vio un pájaro en el árbol. Después miró los libros que estaban sobre la cama.\n\n—¿Y dónde vas a sentarte para leer?\n\nSofía señaló un espacio vacío al otro lado de la ventana.\n\n—Aquí. Es mi lugar favorito de la pieza, pero todavía falta una silla.\n\nSofía se sentó en el suelo, en el lugar de la silla. Desde ahí también podía ver el pájaro.\n\n—Abuelo, ¿me pasas esos dos libros de la cama? Quiero leer aquí ahora, pero no sé cuál abrir primero.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 135,
+        "above": 0.015,
+        "atLevel": 0.022,
+        "sentenceWords": 10.29,
+        "longSentence": 12,
+        "clauses": 0,
+        "variety": 0.747
+      }
+    }
+  }
+}

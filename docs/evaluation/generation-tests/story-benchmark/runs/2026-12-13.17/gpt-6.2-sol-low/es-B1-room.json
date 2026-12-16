@@ -1,0 +1,81 @@
+{
+  "id": "es-B1-room",
+  "language": "es",
+  "level": "B1",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:52:59.489Z",
+  "seconds": 22,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "pieza",
+        "meaning": "bedroom"
+      },
+      {
+        "word": "escritorio",
+        "meaning": "desk"
+      },
+      {
+        "word": "marco",
+        "meaning": "picture frame"
+      },
+      {
+        "word": "a contraluz",
+        "meaning": "with the light behind it"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfect for background, preterite for actions",
+        "explanation": "Use the imperfect for how the room looked and the preterite for what the girl and her grandfather did."
+      },
+      {
+        "focus": "Reasons with porque",
+        "explanation": "Use porque to give a direct reason for a feeling or a choice."
+      }
+    ],
+    "guidance": "Use pieza for the bedroom in Chilean Spanish. If you use a contraluz, show that the window is behind the photo and that the faces are hard to see.",
+    "story": {
+      "names": [
+        "Sofía",
+        "Héctor"
+      ],
+      "characters": [
+        "Sofía — proud of her new bedroom",
+        "Héctor — Sofía’s grandfather"
+      ],
+      "goal": "Sofía’s first tour of her new bedroom for Héctor",
+      "problem": "A favorite photo hard to see with the window behind it",
+      "events": [
+        "Sofía’s welcome at the bedroom door",
+        "Quick tour of her bed and desk",
+        "Sofía’s favorite photo of herself and Héctor, in her frame on the windowsill",
+        "Héctor’s closer look, faces still hard to see",
+        "Sofía’s move of her frame to the desk, away from the glare",
+        "Shared look at the now-clear photo"
+      ],
+      "openThread": ""
+    }
+  },
+  "title": "La foto en la pieza nueva",
+  "story": "Sofía esperaba a su abuelo en la puerta de su pieza nueva. Cuando lo vio llegar, abrió la puerta de par en par.\n\n—Pasa, abuelo. Eres el primero al que se la muestro.\n\nHéctor entró despacio y miró a su alrededor. Al lado de la puerta estaba la cama, con una manta amarilla que él conocía bien.\n\n—Esa manta era de tu mamá —dijo.\n\n—Sí. La elegí porque me gusta cómo se ve con las paredes blancas. Y mira, acá tengo mi escritorio. Ahora puedo dibujar sin tener que sacar los platos de la mesa.\n\nSofía se rio y le mostró el cajón donde guardaba sus lápices. Luego señaló el marco de madera que había puesto junto al vidrio de la ventana.\n\n—Y esa es mi foto favorita. ¿Te acuerdas de ese día?\n\nHéctor se acercó y se ajustó los anteojos. La foto quedaba a contraluz: la ventana estaba justo detrás del marco y, con tanta luz, apenas se veían las caras.\n\n—Veo dos personas en un banco —dijo—. ¿Somos nosotros?\n\nSofía tomó el marco y lo dejó en una esquina del escritorio, lejos de la ventana. Entonces los dos pudieron verse en la foto, sentados en la plaza, cada uno con un helado en la mano.\n\n—¡Ahora me acuerdo! —dijo Héctor—. Te estabas riendo porque yo tenía helado en la nariz.\n\nSofía se inclinó para mirar mejor. Allí estaba la manchita blanca, justo en la punta de la nariz. Se rio de nuevo y giró un poco el marco hacia la silla.\n\n—Ahí lo voy a dejar —dijo—. Así lo veo cuando me siento a dibujar.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 273,
+        "above": 0.018,
+        "atLevel": 0.044,
+        "sentenceWords": 13.08,
+        "longSentence": 20,
+        "clauses": 0.154,
+        "variety": 0.771
+      }
+    }
+  }
+}

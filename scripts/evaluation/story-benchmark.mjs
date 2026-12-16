@@ -6,6 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {PROMPT_VERSION, READING_INSTRUCTIONS, CALIBRATE_LEVELS, levelBand, planInstructions, polishInstructions, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
 import {textFeatures} from '../../js/analysis/text-features.js';
+import {languageKey} from '../../js/core/locales.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
 import {parseWordLevels} from '../../js/analysis/word-levels.js';
 import {STYLE_MEASURES, styleMeasures, median, repetition} from './story-style.mjs';
@@ -15,7 +16,8 @@ export const RUNS = path.join(ROOT, 'docs/evaluation/generation-tests/story-benc
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 // Fixed: changing a case makes scores incomparable with earlier runs. Add cases instead.
-const LANGUAGES = {de: 'German', en: 'English', ja: 'Japanese', ru: 'Russian', 'es-CL': 'Spanish'};
+// Spanish is `es`, with no region and no locale text; the app's default locale (es-CL) is not tested. Until 2026-12-16 the code was `es-CL`.
+const LANGUAGES = {de: 'German', en: 'English', ja: 'Japanese', ru: 'Russian', es: 'Spanish'};
 // Prompts are tuned on the validation topics and judged on the test topics (story-benchmark/README.md). The stress topics
 // are watched but never averaged.
 const TOPIC_SETS = {
@@ -58,7 +60,7 @@ export const fileOf = (id, copy = 1) => `${id}${copy > 1 ? `.${copy}` : ''}.json
 export function benchmarkCases() {
   const profiles = read(path.join(ROOT, 'data/learning-profiles.json'));
   return Object.keys(LANGUAGES).flatMap(language => (language === 'ja' ? JLPT : CEFR).flatMap(level => {
-    const {framework, levels} = profiles.standardizedLevels[language], guide = levels.find(item => item.id === level);
+    const {framework, levels} = profiles.standardizedLevels[languageKey(language)], guide = levels.find(item => item.id === level);
     const stories = Object.values(TOPIC_SETS).flatMap(Object.entries).map(([suffix, topic]) => [suffix, topic, 'scene']);
     if (CHAPTER_LEVELS.includes(level)) stories.push(['-chapter', CHAPTER_TOPIC, 'chapter']);
     return stories.map(([suffix, topic, scope]) => ({

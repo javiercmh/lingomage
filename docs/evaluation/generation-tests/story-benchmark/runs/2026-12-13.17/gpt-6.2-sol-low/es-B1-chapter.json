@@ -1,0 +1,83 @@
+{
+  "id": "es-B1-chapter",
+  "language": "es",
+  "level": "B1",
+  "scope": "chapter",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:36:05.767Z",
+  "seconds": 30,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "buscar a",
+        "meaning": "look for someone or a pet"
+      },
+      {
+        "word": "la vereda",
+        "meaning": "the sidewalk"
+      },
+      {
+        "word": "el portón",
+        "meaning": "the large entrance gate"
+      },
+      {
+        "word": "el maullido",
+        "meaning": "the sound a cat makes"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "Imperfect background and preterite events",
+        "explanation": "Use the imperfect for what was already happening and the preterite for the event that changed the situation."
+      },
+      {
+        "focus": "Cause with porque",
+        "explanation": "Use porque to give a clear reason for a feeling or an action."
+      }
+    ],
+    "guidance": "Use familiar Chilean Spanish. Make portón clear by having the neighbors look through its bars, and connect maullido to the cat by having the sound repeat when they call her.",
+    "story": {
+      "names": [
+        "Paula",
+        "Diego",
+        "Luna"
+      ],
+      "characters": [
+        "Paula, Luna’s owner",
+        "Diego, Paula’s next-door neighbor",
+        "Luna, Paula’s cat"
+      ],
+      "goal": "Paula’s search for Luna before dark",
+      "problem": "No sign of Luna in her usual spots",
+      "events": [
+        "At Paula’s house, Luna’s usual dinner call unanswered",
+        "Diego’s offer to help after seeing Paula check under her front steps",
+        "Along the sidewalk, checks under parked cars and around familiar garden entrances",
+        "At a closed driveway gate, a faint sound while a car passes",
+        "After the street quiets, Paula’s call followed by a second meow and a glimpse of Luna behind the bars",
+        "At the house entrance, Diego ringing the bell while Paula stays where Luna can see her"
+      ],
+      "openThread": "Whether anyone is home to open the gate"
+    }
+  },
+  "title": "¿Dónde está Luna?",
+  "story": "A las siete de la tarde, Paula abrió la puerta de la cocina y llamó a su gata.\n\n—¡Luna, a comer!\n\nDejó el plato en el suelo y esperó. A esa hora, Luna solía aparecer antes de que Paula terminara de servirle la comida. A veces venía del patio y otras veces bajaba de la silla donde dormía. Pero esa tarde no apareció.\n\nPaula revisó el patio y miró detrás de las cortinas. Después salió a la entrada de la casa. Se agachó para mirar debajo de los escalones, porque a Luna le gustaba dormir ahí cuando hacía calor. Solo encontró un par de hojas secas.\n\nDiego, su vecino de al lado, volvía del almacén con una bolsa de pan. Se detuvo al verla en el suelo.\n\n—¿Se te cayó algo?\n\n—No, estoy buscando a Luna. No vino a comer y no está en la casa.\n\n—Dejo el pan y te ayudo —dijo Diego.\n\nPaula miró hacia el final de la calle. Todavía había luz, pero pronto iba a oscurecer. Le preocupaba no ver a Luna si estaba escondida debajo de un auto.\n\nUn minuto después, los dos caminaban por la vereda. Diego miraba debajo de los autos estacionados y Paula se detenía en las entradas de los jardines. Conocía bien esos lugares porque, cuando volvía del trabajo, a veces encontraba a Luna tomando sol junto a las plantas.\n\nEn el jardín de la esquina había una maceta grande donde la gata solía esconderse. Paula se acercó a la reja y llamó en voz baja. Como no vio ningún movimiento, se agachó un poco más para mirar detrás de la maceta.\n\n—Nada —dijo, al levantarse—. Ayer estaba justo ahí.\n\n—Sigamos por este lado —dijo Diego—. Todavía nos faltan dos casas.\n\nCaminaron hasta un portón gris que cerraba la entrada de autos de una casa. Desde la vereda podían mirar por entre las barras del portón. Adentro se veía un camino de cemento y, a un costado, unas plantas altas.\n\nJusto cuando iban a seguir, pasó un auto. Entre el ruido del motor, Paula oyó un sonido corto y débil. Se quedó quieta.\n\n—¿Escuchaste eso?\n\nDiego negó con la cabeza. Esperaron a que el auto doblara en la esquina. Cuando la calle quedó en silencio, Paula se acercó al portón.\n\n—¿Luna?\n\nEsta vez los dos oyeron el maullido. Venía de las plantas. Paula volvió a llamar y, después de otro maullido, vio una cara blanca entre las hojas. Luna salió despacio y se acercó a las barras. Paula la reconoció por la mancha negra que tenía al lado de la nariz.\n\n—Ahí estás —dijo Paula.\n\nSe arrodilló para quedar más cerca. Luna se sentó al otro lado del portón y la miró. Paula se sintió más tranquila al verla caminar bien, pero no podía sacarla: el espacio entre las barras era demasiado estrecho para que pasara la gata.\n\nA unos pasos del portón estaba la entrada de la casa. Ya no llegaba el sol a esa parte de la calle y Paula no veía ninguna luz en las ventanas.\n\n—Voy a tocar el timbre —dijo Diego—. Tú quédate aquí para que Luna te vea.\n\nPaula se quedó agachada junto al portón y le habló a su gata con la misma voz que usaba en la cocina. Luna se acercó un poco más y puso una pata entre las barras.\n\nDiego apretó el timbre. Desde la vereda se oyó cómo sonaba dentro de la casa. Mientras esperaban, Paula dejó la mano abierta junto a la pata de Luna. La gata la olió y se quedó ahí.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 597,
+        "above": 0.027,
+        "atLevel": 0.064,
+        "sentenceWords": 11.62,
+        "longSentence": 18,
+        "clauses": 0.244,
+        "variety": 0.78
+      }
+    }
+  }
+}

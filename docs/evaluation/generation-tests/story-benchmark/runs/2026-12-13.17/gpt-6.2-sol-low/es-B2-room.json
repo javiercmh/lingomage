@@ -1,0 +1,76 @@
+{
+  "id": "es-B2-room",
+  "language": "es",
+  "level": "B2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.18",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-14T08:53:03.494Z",
+  "seconds": 25,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "velador",
+        "meaning": "bedside table"
+      },
+      {
+        "word": "alcanzar",
+        "meaning": "to reach"
+      },
+      {
+        "word": "enchufe",
+        "meaning": "electrical outlet"
+      },
+      {
+        "word": "hacer espacio",
+        "meaning": "to make room"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "para que + subjunctive",
+        "explanation": "Use para que with the subjunctive to show what someone wants an action to make possible."
+      }
+    ],
+    "guidance": "Use natural Chilean Spanish. Make velador clear by placing it next to the bed, and show why the enchufe matters by having the lamp cord fall short. Let the grandfather’s feelings come through in what he notices and offers to do.",
+    "story": {
+      "names": [
+        "Antonia",
+        "Héctor"
+      ],
+      "characters": [
+        "Antonia: proud of her new room and its reading corner",
+        "Héctor: her grandfather and longtime reading companion"
+      ],
+      "goal": "Antonia’s first reading session with Héctor in her new room",
+      "problem": "Antonia’s lamp cord too short to reach the outlet from her reading corner",
+      "events": [
+        "Antonia’s tour of the new room, ending at the two chairs she set out for them",
+        "Antonia’s attempt to plug in her lamp before they start reading",
+        "Héctor’s suggestion to swap the bedside table and the chair nearest the outlet",
+        "Antonia checking the cord’s reach while Héctor makes space for the table",
+        "Lamp on; Héctor settling into the chair Antonia chose for him and opening their book"
+      ],
+      "openThread": "What happens next in their book"
+    }
+  },
+  "title": "Un sillón para el abuelo",
+  "story": "—Pasa, abuelo. Pero no mires todavía hacia la ventana.\n\nHéctor entró con el libro bajo el brazo y se quedó mirando la pared, tan serio que Antonia se rio. Le mostró el escritorio, donde por fin podía dejar un cuaderno abierto sin tener que correr nada, y la repisa que había instalado su mamá. Después lo tomó del brazo y lo hizo darse vuelta.\n\nJunto a la ventana había dos sillones. En el más ancho, Antonia había puesto un cojín en el respaldo.\n\n—Ese es el tuyo. Le puse el cojín para que no te quede tan atrás el respaldo.\n\nHéctor apretó el cojín con la palma.\n\n—Conque por eso desapareció del living.\n\nAntonia se agachó a enchufar la lámpara, que había dejado en el velador al lado de la cama. Quería encenderla antes de que su abuelo abriera el libro: desde el sillón se veía bien el patio, pero a esa hora ya costaba distinguir las letras. Estiró el cable por detrás del sillón ancho. Le faltaba un palmo para llegar al enchufe.\n\n—Podemos cambiar el velador y mi sillón de lugar —dijo Héctor—. Así la lámpara queda al lado del enchufe y entre los dos.\n\nAntonia miró el sillón. Había pasado un buen rato girándolo hasta encontrar el ángulo justo para que su abuelo pudiera ver el patio sin torcer el cuello.\n\n—Ya, pero déjalo mirando un poquito hacia la ventana.\n\nHéctor apartó el sillón para hacerle espacio al velador. Mientras él lo acomodaba junto al enchufe, Antonia sostuvo la lámpara y comprobó que el cable llegaba sin quedar tirante. Después enchufó la lámpara y orientó la pantalla para que la luz cayera sobre las páginas.\n\nHéctor se sentó en el sillón ancho. Antes de abrir el libro, miró por la ventana.\n\n—Desde acá se ve el limonero entero —dijo.\n\nAntonia se acomodó en el otro sillón. Su abuelo abrió el libro por la página doblada y se lo acercó para que pudieran leer los dos.\n\n—A ver —dijo ella—. ¿La niña va a abrir la puerta o no?",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 346,
+        "above": 0.043,
+        "atLevel": 0.075,
+        "sentenceWords": 13.47,
+        "longSentence": 25,
+        "clauses": 0.158,
+        "variety": 0.788
+      }
+    }
+  }
+}

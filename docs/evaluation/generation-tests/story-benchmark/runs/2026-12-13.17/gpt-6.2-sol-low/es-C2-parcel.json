@@ -1,0 +1,99 @@
+{
+  "id": "es-C2-parcel",
+  "language": "es",
+  "level": "C2",
+  "scope": "scene",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "promptVersion": "2026-12-13.17",
+  "storyPromptHash": "1a21033e9b328cab",
+  "createdAt": "2026-12-13T23:37:13.142Z",
+  "seconds": 52,
+  "languagePlan": {
+    "vocabulary": [
+      {
+        "word": "encargo",
+        "meaning": "item ordered for pickup"
+      },
+      {
+        "word": "a nombre de",
+        "meaning": "under someone’s name"
+      },
+      {
+        "word": "hacerse cargo de",
+        "meaning": "take responsibility for"
+      },
+      {
+        "word": "no más",
+        "meaning": "go ahead; that’s all"
+      }
+    ],
+    "grammar": [
+      {
+        "focus": "usted with third-person verb forms",
+        "explanation": "In Chilean Spanish, usted can mark distance or turn an ordinary exchange pointedly formal."
+      },
+      {
+        "focus": "Conditional for tentative claims",
+        "explanation": "The conditional can make a claim about which parcel is whose sound less categorical."
+      }
+    ],
+    "guidance": "Use an observant teenage first-person voice that takes the smallest counter gestures seriously and draws the wrong conclusion. Let the shopkeeper start with easy Chilean familiarity and the teenager retreat into clipped, formal usted, prompting the shopkeeper to stop teasing and check the slips. Leave unstated that the shopkeeper’s parcel is a birthday surprise for the teenager: she flips over its tag before it can be read, one corner of a birthday card shows under the string, and the back of the card bears the teenager’s name. Let the teenager read the shopkeeper’s discretion as distrust.",
+    "story": {
+      "names": [
+        "Antonia"
+      ],
+      "characters": [
+        "Antonia — teenage customer and narrator",
+        "Unnamed shopkeeper — owner of the second parcel"
+      ],
+      "goal": "Collect her order and leave",
+      "problem": "Two nearly identical parcels; a pickup slip resting on the wrong one",
+      "events": [
+        "Antonia’s order pickup at the counter",
+        "Claim on the parcel beneath the loose slip",
+        "Shopkeeper’s mistaken offer of the other parcel to clear her own from the counter",
+        "Shopkeeper’s quick reversal and flipped gift tag",
+        "Antonia’s formal request to check the slips",
+        "Birthday card corner and handwritten name glimpsed during the check",
+        "Order number matched to Antonia’s parcel",
+        "Antonia’s departure with her order"
+      ],
+      "openThread": "When the shopkeeper will give Antonia the other parcel"
+    }
+  },
+  "draft": {
+    "title": "El papel suelto",
+    "story": "La señora del bazar tenía la costumbre de seguir haciendo lo que estaba haciendo mientras una le hablaba, y a mí siempre me daba por decir lo menos importante primero, para que cuando llegara a lo otro ya me estuviera mirando.\n\n—Hola. Vengo por un encargo.\n\n—Pasa no más, Antonia. Si el timbre ya te anunció a toda la cuadra.\n\nSobre el mesón había dos paquetes del mismo porte, envueltos en papel café y amarrados con pita. Encima del que me quedaba más cerca había un comprobante suelto con el membrete del bazar. Alcancé a leer «Retiro en tienda», que era lo mismo que decía el papel que traía en el bolsillo.\n\n—Ese sería el mío —dije, y puse un dedo sobre el comprobante para que no se corriera.\n\n—Ese no, pues. El tuyo sería este. Llévatelo no más, así me despejas un poquito el mesón.\n\nMe acercó el otro paquete con las dos manos. Yo ya lo había agarrado por debajo cuando ella vio la etiqueta que colgaba de la pita y tiró del bulto hacia sí, apenas lo justo para que yo tuviera que soltarlo. Después dio vuelta la etiqueta con la uña.\n\n—Espérate. Este es mío. Ya estoy repartiendo lo que no corresponde.\n\nSe rio sola. Yo metí las manos en los bolsillos, aunque para sacar mi comprobante me habría bastado con una. Hasta ese momento no se me había ocurrido que alguien pudiera verme tocar un papel y pensar que estaba tratando de llevármelo con todo lo que tuviera debajo.\n\n—¿Puede usted revisar los comprobantes, por favor?\n\nLa señora dejó de sonreír antes de levantar la vista.\n\n—Por supuesto. ¿A nombre de quién está el encargo?\n\nEra la primera vez que me preguntaba el nombre después de habérmelo dicho. Le pasé mi copia y esperé a que lo leyera. Ella levantó el comprobante suelto y, para hacerles sitio a los dos papeles, puso su paquete de costado. Bajo la pita asomaba una esquina de cartulina con dos velitas impresas. La tarjeta se había doblado un poco en la punta y por detrás se leía «Antonia», con la misma letra inclinada con que la señora anotaba lo que mi mamá dejaba pendiente hasta fin de mes. Miré mi comprobante. No quería que la señora tuviera que dar vuelta también la tarjeta.\n\n—Cuarenta y siete —dijo, juntando los bordes de los dos papeles—. Y aquí está el cuarenta y siete.\n\nEn la base del primer paquete, casi encima del doblez, tenía el número escrito a lápiz. La señora lo giró para que pudiera verlo sin agacharme y me lo entregó junto con mi copia.\n\n—¿Te cabe en la mochila, Antonia?\n\n—Sí, gracias.\n\nCabía si sacaba el estuche, pero me lo acomodé bajo el brazo. Al abrir la puerta sonó el timbre y alcancé a oír mi nombre otra vez. Me di vuelta. La señora tenía una mano encima del paquete que quedaba.\n\n—¿Mañana sales a la misma hora?\n\nLe dije que sí. La puerta, que nunca cerraba bien a la primera, esta vez se cerró sola."
+  },
+  "title": "El papel suelto",
+  "story": "La señora del bazar tenía la costumbre de no levantar la vista hasta que terminaba lo que tenía entre manos. Yo le decía primero cualquier cosa, para que cuando llegara a lo que importaba ya me estuviera mirando.\n\n—Hola. Vengo por un encargo.\n\n—Pasa no más, Antonia. Si el timbre ya le avisó a toda la cuadra que llegaste.\n\nEn el mesón había dos paquetes del mismo porte, forrados en papel café y amarrados con pita. Sobre el que me quedaba a mano descansaba un comprobante suelto, con el membrete del bazar. Alcancé a leer «Retiro en tienda», igual que en el papel que traía en el bolsillo.\n\n—Ese sería el mío —dije, y sujeté el comprobante con la punta del índice.\n\n—Ese no, po. El tuyo sería este. Llévatelo no más, así me despejas un poquito el mesón.\n\nMe arrimó el otro paquete con las dos manos. Yo ya lo tenía tomado por debajo cuando a ella se le fueron los ojos a la etiqueta que colgaba de la pita. Recogió el paquete de un tirón corto, lo justo para que a mí se me quedaran las manos vacías, y con la uña le dio vuelta a la etiqueta.\n\n—Espérate. Este es mío. De este me hago cargo yo. Ya ando repartiendo lo que no corresponde.\n\nSe rio sola. Yo me metí las dos manos en los bolsillos, aunque con una sola me alcanzaba para sacar mi comprobante. En el papel del mesón había quedado la marquita de mi uña.\n\n—¿Puede usted revisar los comprobantes, por favor?\n\nSe le borró la sonrisa antes de que levantara la vista.\n\n—Por supuesto. ¿A nombre de quién está el encargo?\n\nNunca me había preguntado el nombre después de llamarme por él. Le tendí mi copia por una punta y esperé a que la leyera. Ella levantó el comprobante suelto y, para hacerles sitio a los dos papeles, puso su paquete de canto. Debajo de la pita asomaba una esquina de cartulina con dos velitas impresas. La punta de la tarjeta se había doblado y por el reverso se leía «Antonia», con la misma letra ladeada con que la señora anotaba lo que mi mamá dejaba pendiente hasta fin de mes. Bajé la vista a mi comprobante.\n\n—Cuarenta y siete —dijo, emparejando los dos papeles—. Y aquí está el cuarenta y siete.\n\nEl primer paquete llevaba el número a lápiz en la base, pegado al doblez. La señora lo giró para que yo pudiera verlo sin agacharme y me lo pasó junto con mi copia.\n\n—¿Te cabe en la mochila, Antonia?\n\n—Sí, gracias.\n\nMe cabía si sacaba el estuche, pero me lo afirmé bajo el brazo. Al abrir la puerta sonó el timbre y, por encima del repique, alcancé a oír mi nombre otra vez. Me di vuelta. La señora tenía una mano apoyada en el paquete que quedaba.\n\n—¿Mañana sales a la misma hora?\n\nLe dije que sí. La puerta, que nunca cerraba bien a la primera, esta vez se cerró sola.",
+  "levelCheck": {
+    "draft": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 511,
+        "above": 0.029,
+        "atLevel": 0.029,
+        "sentenceWords": 14.21,
+        "longSentence": 28,
+        "clauses": 0.25,
+        "variety": 0.792
+      }
+    },
+    "final": {
+      "reads": "inside",
+      "outside": [],
+      "measures": {
+        "words": 503,
+        "above": 0.048,
+        "atLevel": 0.048,
+        "sentenceWords": 13.96,
+        "longSentence": 20,
+        "clauses": 0.208,
+        "variety": 0.766
+      }
+    }
+  }
+}

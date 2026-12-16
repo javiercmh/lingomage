@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {RUNS, rankOf, scoreStories} from './story-benchmark.mjs';
 
-const LANGUAGES = [['all', 'Average'], ['en', 'English'], ['de', 'German'], ['es-CL', 'Spanish'], ['ru', 'Russian'], ['ja', 'Japanese']];
+const LANGUAGES = [['all', 'Average'], ['en', 'English'], ['de', 'German'], ['es', 'Spanish'], ['ru', 'Russian'], ['ja', 'Japanese']];
 const PLOTS = [
   ['measured', 'Difficulty, measured', 'Rarer words and longer sentences, comparable within a language only.', -2, 6],
   ['difficulty', 'Difficulty, judged', 'How hard the language is for a learner.', 1, 5],
