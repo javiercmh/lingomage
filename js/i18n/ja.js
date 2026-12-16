@@ -350,6 +350,7 @@ export default {
   'Finish or save the current AI response before deleting.': '削除の前に、現在のAIの回答を完了するか保存してください。',
   'Follow-up deleted': '質問を削除しました',
   'More detail': 'もっと詳しく',
+  'Generate examples': '例文を作る',
   'More examples': '例文をもっと',
   'What would you like explained?': '何を解説しますか？',
   'E.g. How is this form different? (optional)': '例：この形はどう違いますか？（任意）',

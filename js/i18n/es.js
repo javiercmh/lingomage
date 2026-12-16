@@ -350,6 +350,7 @@ export default {
   'Finish or save the current AI response before deleting.': 'Termina o guarda la respuesta de IA actual antes de eliminar.',
   'Follow-up deleted': 'Pregunta eliminada',
   'More detail': 'Más detalles',
+  'Generate examples': 'Crear ejemplos',
   'More examples': 'Más ejemplos',
   'What would you like explained?': '¿Qué quieres que te explique?',
   'E.g. How is this form different? (optional)': 'P. ej.: ¿Por qué esta forma?',

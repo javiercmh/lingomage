@@ -350,6 +350,7 @@ export default {
   'Finish or save the current AI response before deleting.': 'Сначала завершите или сохраните текущий ответ ИИ.',
   'Follow-up deleted': 'Уточнение удалено',
   'More detail': 'Подробнее',
+  'Generate examples': 'Создать примеры',
   'More examples': 'Ещё примеры',
   'What would you like explained?': 'Что вам объяснить?',
   'E.g. How is this form different? (optional)': 'Например: почему эта форма?',

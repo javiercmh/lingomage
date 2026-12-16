@@ -349,6 +349,15 @@ function treeDom() {
   await regenerateButtons[0].dispatch('click');
   assert.deepEqual([calls[2][1], calls[2][3].helpId, calls[2][3].replaceExamplesIndex], ['examples', 'H', 0]);
 
+  // The button reads Generate examples until a set exists, then More examples.
+  {
+    const noSets = { id: 'N', kind: 'explain', passage: 'く', start: 3, end: 4, contextStart: 0, contextEnd: 14, text: 'Focused.', versionId: 'V', profile: {} };
+    cards.renderSavedHelp({ id: 'C', help: [noSets] }, v);
+    const labels = dom.descendants(dom.$('reader-help').childNodes[0]).filter(node => node.tagName === 'BUTTON').map(node => node.textContent);
+    assert.ok(labels.includes('Generate examples') && !labels.includes('More examples'));
+    cards.renderSavedHelp({ id: 'C', help: [sample] }, v);
+  }
+
   // Regenerate on More detail answers: one under each, with or without a question; it opens the edit form, whose
   // question is optional only when the answer had none.
   {

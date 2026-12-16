@@ -362,7 +362,7 @@ export function createHelpCards({
       if (item.kind === 'explain' && !state.explanationSelectionMode) {
         const buttons = document.createElement('div'); buttons.className = 'help-actions';
         const detail = document.createElement('button'); detail.type = 'button'; detail.className = 'small-btn'; detail.textContent = t('More detail'); detail.setAttribute('aria-expanded', 'false');
-        const examples = document.createElement('button'); examples.type = 'button'; examples.className = 'small-btn'; examples.textContent = t('More examples');
+        const examples = document.createElement('button'); examples.type = 'button'; examples.className = 'small-btn'; examples.textContent = t(followUps.some(entry => entry.action === 'examples') ? 'More examples' : 'Generate examples');
         examples.addEventListener('click', async () => {
           examples.disabled = true;
           try { await explainSelection('explain', 'examples', '', selected()); }
