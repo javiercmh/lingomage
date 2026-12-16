@@ -1,6 +1,6 @@
 // Reader → chapter brief: chips under the title show the request the chapter was written from (the first chapter's
 // story idea when it had none) and the learning goal of an older chapter. Either chip opens a read-only sheet with the
-// full text and Rewrite with these, which opens the edit panel filled in. Editing happens only in that panel.
+// full text and Rewrite with these, which opens the edit panel filled in with that text. Editing happens only in that panel.
 import { localize, t } from '../core/i18n.js';
 import { chapterDirection, chapterGoal, chapterRequest } from '../core/story-model.js';
 
@@ -10,7 +10,7 @@ export function createChapterBrief({ $, pathChapters, readerStory, showEditPanel
   function renderChapterBrief(story, chapter, version) {
     const index = pathChapters(story).indexOf(chapter);
     const goal = chapterGoal(story, version), direction = chapterDirection(story, version, index);
-    shown = { goal, direction, request: chapterRequest(story, version), version, index };
+    shown = { goal, direction, request: chapterRequest(story, version, index), version, index };
     $('reader-brief-goal').hidden = !goal;
     $('reader-brief-goal-text').textContent = goal;
     $('reader-brief-direction').hidden = !direction.text;
@@ -39,7 +39,7 @@ export function createChapterBrief({ $, pathChapters, readerStory, showEditPanel
     $('reader-brief-dialog').showModal();
     $('reader-brief-close').focus();
   }
-  // The story idea is already sent with every chapter, so only a chapter's own request is carried into the panel.
+  // The panel gets what the sheet shows: the request (the story idea for a first chapter without one) and any goal.
   function rewriteWithBrief() {
     const values = { prompt: shown.request };
     trigger = null; $('reader-brief-dialog').close();

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { bridge, loadFactory, deps, stubDom } from './support/factory-harness.mjs';
-import { chapterDirection, chapterGoal, createStoryModel } from '../js/core/story-model.js';
+import { chapterDirection, chapterGoal, createStoryModel, withoutStoryIdea } from '../js/core/story-model.js';
 import { createStoryMemory } from '../js/generation/story-memory.js';
 import { createGenerationController } from '../js/generation/generation-controller.js';
 import { chapterInstructions, PLAN_INSTRUCTIONS, polishInstructions, storyInstructions } from '../js/generation/prompts.js';
@@ -64,8 +64,8 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   assert.equal(dom.$('reader-brief').hidden, true, 'imported text without idea or goal shows no brief');
   console.log('PASS brief chips: one line with ellipsis, goal and direction shown only when present, hidden for imported text');
 
-  // 3. Sheet: read-only full text; Rewrite with these opens the panel filled in. The story idea is not copied into
-  // the prompt, because every chapter request already carries it.
+  // 3. Sheet: read-only full text; Rewrite with these opens the panel filled in with what the sheet shows, which for
+  // a first chapter without a request of its own includes the story idea.
   brief.renderChapterBrief(story, chapters[1], { goal: 'Dative', prompt: 'Marta finds the writer', difficulty: 'B1', scope: 'chapter' });
   await dom.$('reader-brief-direction').dispatch('click');
   assert.equal(dom.$('reader-brief-dialog').open, true);
@@ -84,8 +84,23 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   assert.ok(!html.includes('reader-brief-continue') && !html.includes('id="rewrite-chapter"'), 'Rewrite lives in the brief sheet and the story menu; Continue is the one button below the story');
   assert.ok(rule('.reader-primary-actions').includes('justify-content: flex-end') && rule('.reader-primary-actions button').includes('width: auto'), 'Continue sits on the right below the story, sized to its label');
   await dom.$('reader-brief-rewrite').dispatch('click');
-  assert.deepEqual(edits.at(-1), ['rewrite', 'append', { prompt: 'Past tenses' }], 'the story idea is not copied into the prompt');
+  assert.deepEqual(edits.at(-1), ['rewrite', 'append', { prompt: 'A bookshop mystery\nPast tenses' }], 'the first chapter\'s story idea fills the prompt with its goal');
+  brief.renderChapterBrief(story, chapters[0], { goal: '', prompt: '' });
+  await dom.$('reader-brief-direction').dispatch('click');
+  await dom.$('reader-brief-rewrite').dispatch('click');
+  assert.deepEqual(edits.at(-1), ['rewrite', 'append', { prompt: 'A bookshop mystery' }], 'an idea-only chapter fills the prompt with the idea: the sheet says it is filled in');
   console.log('PASS brief sheet shows the full goal and direction; Rewrite with these prefills the edit panel');
+}
+
+// 3b. The story idea in a first chapter's Rewrite box is left out of the request only while it is unchanged.
+{
+  const story = { topic: 'A bookshop mystery' };
+  assert.equal(withoutStoryIdea(story, 'A bookshop mystery'), '');
+  assert.equal(withoutStoryIdea(story, '  A bookshop mystery\nPast tenses '), 'Past tenses');
+  assert.equal(withoutStoryIdea(story, 'A bookshop mystery in Berlin'), 'A bookshop mystery in Berlin', 'an edited idea stays');
+  assert.equal(withoutStoryIdea(story, 'Make it rainy'), 'Make it rainy');
+  assert.equal(withoutStoryIdea({ topic: '' }, 'Make it rainy'), 'Make it rainy');
+  console.log('PASS the story idea is left out of a first chapter\u2019s request only while the box still starts with it unchanged');
 }
 
 // 4. Continue and Rewrite have no goal; Rewrite of an older chapter moves its goal into the request.
@@ -154,9 +169,12 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
 
   state.readerChapter = 0;
   flow.showEditPanel('rewrite');
-  assert.equal(dom.$('reader-prompt').value, 'Past tenses', 'an older version without its own goal uses the story’s');
+  assert.equal(dom.$('reader-prompt').value, 'A bookshop mystery\nPast tenses', 'a first chapter without a request starts from the story idea, and an older version without its own goal uses the story’s');
   await dom.$('reader-edit-submit').dispatch('click');
   assert.equal(story.chapters[0].versions.at(-1).goal, '', 'the old goal now lives in the request');
+  assert.equal(requested.prompt, 'Past tenses', 'the unchanged story idea is sent once, as the topic, not again in the request');
+  assert.equal(requested.topic, 'A bookshop mystery');
+  assert.equal(story.chapters[0].versions.at(-1).prompt, 'Past tenses', 'and it is not saved as the chapter\u2019s own request, so the chip still shows it as the story idea');
   const order = ['id="reader-edit-dialog"', 'id="reader-prompt"', 'id="reader-edit-options"', 'id="reader-level"', 'id="reader-scope-group"', 'id="reader-edit-submit"'].map(part => html.indexOf(part));
   assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), 'the sheet asks for the request first and folds level and scope into one row');
   assert.ok(html.indexOf('id="reader-edit-dialog"') < html.indexOf('id="continue-choice-dialog"'), 'Back closes the last open dialog in the page, and the choice can open above the request sheet');

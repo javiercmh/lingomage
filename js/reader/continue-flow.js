@@ -8,7 +8,7 @@ import { discardFailureMessage, failureInfo } from '../generation/generation-err
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
 import { storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
-import { chapterRequest, pathLabel } from '../core/story-model.js';
+import { chapterRequest, pathLabel, withoutStoryIdea } from '../core/story-model.js';
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
 
 export function createContinueFlow({
@@ -68,7 +68,7 @@ export function createContinueFlow({
   }
   // prefill ({prompt}, and difficulty, scope and error when known) comes from the chapter brief, a changed
   // target or a failed request; without one, a request the learner closed earlier comes back. Otherwise
-  // Rewrite starts from that chapter's request.
+  // Rewrite starts from that chapter's request (the story idea for a first chapter without one).
   function showEditPanel(mode, continueMode = 'append', prefill = null) {
     if (state.readerEditBusy) return;
     const story = readerStory(), chapters = pathChapters(story), version = activeVersion(), key = languageKey(story.language);
@@ -78,7 +78,7 @@ export function createContinueFlow({
     $('reader-level-description').textContent = t(readingDescription(key, $('reader-level').value)) || t('Choose a reading level for the new version.');
     fillScopeOptions($('reader-scope'), prefill?.scope || version.scope || story.scope);
     $('reader-edit-error').textContent = localize(prefill?.error || '') || blockedReason();
-    $('reader-prompt').value = prefill ? prefill.prompt : mode === 'rewrite' ? chapterRequest(story, version) : '';
+    $('reader-prompt').value = prefill ? prefill.prompt : mode === 'rewrite' ? chapterRequest(story, version, state.readerChapter) : '';
     dialog.dataset.mode = mode;
     const resolvedMode = mode === 'continue' ? (continueMode || 'append') : '';
     dialog.dataset.continueMode = resolvedMode;
@@ -159,6 +159,8 @@ export function createContinueFlow({
     if (state.checkpointBlocked || runtime.pipeline?.records.length) { keepDraft(); dialog.close(); if (runtime.pipeline?.records.length) showPendingRecovery(); else showStorageErrors(); return; }
     const prompt = $('reader-prompt').value.trim();
     const story = readerStory(), chapters = pathChapters(story), chapter = chapters[state.readerChapter], version = activeVersion(chapter), mode = dialog.dataset.mode;
+    // The story idea that Rewrite of a first chapter starts with is sent once, as `topic`; the box keeps it if the request fails.
+    const requestPrompt = mode === 'rewrite' && state.readerChapter === 0 ? withoutStoryIdea(story, prompt) : prompt;
     const continueMode = mode === 'continue' ? (dialog.dataset.continueMode || 'append') : '';
     const path = selectedPath(story), entries = path.entries.map(entry => ({ ...entry })), rewriteIndex = state.readerChapter;
     const sourceVersion = mode === 'continue' ? (continueMode === 'append' ? activeVersion(chapters[chapters.length - 1]) : version) : version;
@@ -169,7 +171,7 @@ export function createContinueFlow({
     if (ai.available === false || (Array.isArray(state.models) && !state.models.length && $('ai-setup')?.hidden === false)) { $('reader-edit-error').textContent=t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect a provider, then return here.'); return; }
     if (!String(model || '').trim()) { $('reader-edit-error').textContent=t('No AI model is selected. Open Settings and choose an AI model before generating.'); return; }
     if (Array.isArray(state.models) && !state.models.some(item => item.id === model)) { $('reader-edit-error').textContent=t('The selected AI model is not available now. Open Settings and choose an available model.'); return; }
-    const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', scope, scopeDescription: scopeGuide(scope, locale, difficulty), learnerProfile: { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) }, prompt };
+    const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', scope, scopeDescription: scopeGuide(scope, locale, difficulty), learnerProfile: { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) }, prompt: requestPrompt };
     const instructions = chapterInstructions(LANGUAGES[key] || languageName(story.language), difficulty, guideFor(key, difficulty), mode, locale);
     const memoryEntries = mode === 'continue' ? (continueMode === 'append' ? entries : entries.slice(0, rewriteIndex + 1)) : entries.slice(0, rewriteIndex);
     const target = {

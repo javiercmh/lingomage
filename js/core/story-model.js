@@ -117,9 +117,17 @@ export function continueResultPathId(op) {
 export function chapterGoal(story, version) {
   return typeof version?.goal === 'string' ? version.goal.trim() : String(story?.goal || '').trim();
 }
-// What Rewrite starts from. A goal saved back then joins the request, where the learner can read and change it.
-export function chapterRequest(story, version) {
-  return [String(version?.prompt || '').trim(), chapterGoal(story, version)].filter(Boolean).join('\n');
+// What Rewrite starts from: the direction the chip shows (the chapter's request, or for the first chapter, given its
+// index, the story idea it was created from) and, from an older chapter, its goal, so the box holds what the sheet shows.
+export function chapterRequest(story, version, index) {
+  return [chapterDirection(story, version, index).text, chapterGoal(story, version)].filter(Boolean).join('\n');
+}
+// A first chapter's Rewrite box starts with the story idea, which every request already carries as `topic`. When the
+// box still starts with it unchanged it is left out of the chapter request, so it is sent and saved once; any edit to it stays.
+export function withoutStoryIdea(story, prompt) {
+  const idea = String(story?.topic || '').trim(), text = String(prompt || '').trim();
+  if (!idea || (text !== idea && !text.startsWith(`${idea}\n`))) return text;
+  return text.slice(idea.length).trim();
 }
 export function chapterDirection(story, version, index) {
   const prompt = String(version?.prompt || '').trim();
