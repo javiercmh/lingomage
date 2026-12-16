@@ -254,16 +254,26 @@ function deferred() {
   // Toasts use the frontmost open dialog and retain the default duration elsewhere.
   const appSource = fs.readFileSync('js/app.js', 'utf8');
   let scheduled, parent;
-  const toastNode = {};
+  const toastClasses = new Set();
+  const toastNode = { classList: { toggle: (name, on) => on ? toastClasses.add(name) : toastClasses.delete(name) }, children: [], append(...nodes) { this.children.push(...nodes); } };
+  const made = tag => { const node = { tag, listeners: {}, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(type, fn) { this.listeners[type] = fn; } }; return node; };
   const toastContext = {
-    state: {}, localize: text => text, $: () => toastNode, clearTimeout() {}, setTimeout(fn, ms) { scheduled = { fn, ms }; },
-    document: { querySelectorAll: () => [{ append() { throw Error('behind reader'); } }, { append(node) { parent = node; } }], body: { append() { throw Error('behind dialogs'); } } }
+    state: {}, localize: text => text, t: text => text, $: () => toastNode, clearTimeout() {}, setTimeout(fn, ms) { scheduled = { fn, ms }; },
+    document: { createElement: made, querySelectorAll: () => [{ append() { throw Error('behind reader'); } }, { append(node) { parent = node; } }], body: { append() { throw Error('behind dialogs'); } } }
   };
   vm.createContext(toastContext);
   vm.runInContext(appSource.slice(appSource.indexOf('function toast('), appSource.indexOf('function setView(')), toastContext);
   toastContext.toast('Request cancelled'); assert.equal(parent, toastNode); assert.equal(scheduled.ms, 2600); assert.equal(toastNode.hidden, false);
   scheduled.fn(); assert.equal(toastNode.hidden, true);
   toastContext.toast('Request cancelled'); assert.equal(scheduled.ms, 2600);
+  // An error toast never times out: it keeps its text and a × close until closed or replaced.
+  scheduled = null; toastNode.children = [];
+  toastContext.toast('Could not save', { error: true });
+  assert.equal(scheduled, null, 'no timer for an error'); assert(toastClasses.has('toast-action')); assert.equal(toastNode.hidden, false);
+  const [errorText, errorClose] = toastNode.children;
+  assert.equal(errorText.textContent, 'Could not save'); assert.equal(errorClose.attrs['aria-label'], 'Close');
+  errorClose.listeners.click(); assert.equal(toastNode.hidden, true);
+  toastContext.toast('Saved'); assert(!toastClasses.has('toast-action'), 'a later toast is brief again'); assert.equal(scheduled.ms, 2600);
 
   // Explain handoff timing through production createReaderRequests: follows aiSession.start() and precedes ai.wait(id).
   {

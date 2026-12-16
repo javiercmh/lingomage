@@ -71,7 +71,7 @@ export function createGenerationResults({
     if (story.activePathId !== targetPath.id) {
       rememberReaderPosition?.();
       const previous = story.activePathId; story.activePathId = targetPath.id;
-      try { persistReaderStory(story); } catch (error) { story.activePathId = previous; toast(error.message); return null; }
+      try { persistReaderStory(story); } catch (error) { story.activePathId = previous; toast(error.message, { error: true }); return null; }
     }
     state.readerChapter = index;
     if (state.readerPositions) state.readerPositions[`${story.id}:${targetPath.id}`] = { chapterId: `chapter-${op.id}`, scrollTop: 0 };
@@ -86,7 +86,7 @@ export function createGenerationResults({
   // PED-006: when the learner was shown the warm-up, the chapter is offered on the warm-up card itself (ready
   // message with Read beside it) instead of opening; when the run ends the card moves to a host that stays.
   function offerStory(op, story) {
-    vocabWarmup?.offer?.(op.id, story.id, { message: t('Your story is ready'), onRead: () => ensureReaderOpen(story).catch(error => toast(error.message)) });
+    vocabWarmup?.offer?.(op.id, story.id, { message: t('Your story is ready'), onRead: () => ensureReaderOpen(story).catch(error => toast(error.message, { error: true })) });
   }
   function offerChapter(op, story, message) {
     // Read follows the status bar's chapter offer; once that chapter has been opened there is nothing left to do.
@@ -118,7 +118,7 @@ export function createGenerationResults({
     if (op.kind === 'create') {
       setReaderGeneration({ storyId: story.id, phase: 'working', message: notesProgressMessage(op) });
       if (offer) { offerStory(op, story); return; }
-      ensureReaderOpen(story).catch(error => toast(error.message)); toast(t('Your story is ready. Vocabulary notes are on their way.')); return;
+      ensureReaderOpen(story).catch(error => toast(error.message, { error: true })); toast(t('Your story is ready. Vocabulary notes are on their way.')); return;
     }
     if (isContinue) {
       const viewingReplaced = isReplace && $('reader-dialog').open && state.readerId === story.id && selectedPath(story)?.id === op.target.pathId && state.readerChapter >= continuePrefixEntries(op.target).length;
@@ -190,7 +190,7 @@ export function createGenerationResults({
     }
     if (op.kind !== 'examples') queueBackgroundContext(story.id, isContinue ? resultPathId : op.kind === 'rewrite' ? `path-${op.id}` : null);
     const offer = warmupShown(op.id);
-    if (op.kind === 'create') { setReaderGeneration(null); if (offer) { offerStory(op, story); keepWarmup(op, 'warmup-ready-create'); return; } ensureReaderOpen(story).catch(error => toast(error.message)); return; }
+    if (op.kind === 'create') { setReaderGeneration(null); if (offer) { offerStory(op, story); keepWarmup(op, 'warmup-ready-create'); return; } ensureReaderOpen(story).catch(error => toast(error.message, { error: true })); return; }
     if (isContinue) {
       const viewingReplaced = isReplace && $('reader-dialog').open && state.readerId === story.id && selectedPath(story)?.id === op.target.pathId && state.readerChapter >= continuePrefixEntries(op.target).length;
       if (viewingReplaced || (!offer && watchingChapterLoading(story, op))) {

@@ -102,7 +102,7 @@ export function createReaderBookmarks({
     const next = change(Array.isArray(before) ? before : []);
     if (next.length) story.bookmarks = next; else delete story.bookmarks;
     try { persistReaderStory(story); }
-    catch (error) { if (before === undefined) delete story.bookmarks; else story.bookmarks = before; toast(error.message); return false; }
+    catch (error) { if (before === undefined) delete story.bookmarks; else story.bookmarks = before; toast(error.message, { error: true }); return false; }
     renderBookmarks(); return true;
   }
   function toggleBookmark() {

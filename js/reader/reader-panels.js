@@ -73,9 +73,9 @@ export function createReaderPanels({state, $, window, document, getComputedStyle
     for (const [id, direction] of [['reader-text-smaller', -1], ['reader-text-larger', 1]]) listen($(id), 'click', () => {
       const slider = $('reader-text-size');
       keepReadingLocation(() => setReaderTextSize(Number(slider.value) + direction * Number(slider.step || 1)));
-      try { persistSettings(); } catch (error) { toast(error.message); }
+      try { persistSettings(); } catch (error) { toast(error.message, { error: true }); }
     });
-    listen($('reader-text-size'), 'change', () => { try { persistSettings(); } catch (error) { toast(error.message); } });
+    listen($('reader-text-size'), 'change', () => { try { persistSettings(); } catch (error) { toast(error.message, { error: true }); } });
     listen(document, 'pointerdown', event => {
       if (!event.target.closest?.('.reader-floating-panel, #reader-navigation-toggle, #reader-preferences-toggle')) closeReaderPanels();
     });

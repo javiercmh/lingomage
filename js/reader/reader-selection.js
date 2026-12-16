@@ -276,7 +276,7 @@ export function createReaderSelection({
         state.readerSelection = null;
         $('selection-toolbar').hidden = true;
       }
-      catch { toast(t('Could not copy the selection.')); }
+      catch { toast(t('Could not copy the selection.'), { error: true }); }
     });
   });
   return {};

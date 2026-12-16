@@ -176,11 +176,21 @@ $('storage-retry').addEventListener('click', () => {
   $('storage-retry-note').textContent=localize(reason);
   if (!reason) window.location.reload();
 });
-function toast(message) {
+// A toast confirms briefly; an error toast ({error: true}) stays until closed or replaced (DESIGN.md: Feedback channel).
+function toast(message, { error = false } = {}) {
   const el = $('toast');
   ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append(el);
-  el.textContent = localize(message); el.hidden = false;
-  clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+  clearTimeout(state.toastTimer); el.classList.toggle('toast-action', error); el.textContent = '';
+  if (error) {
+    const text = document.createElement('span'); text.className = 'toast-text'; text.textContent = localize(message);
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'toast-close'; close.setAttribute('aria-label', t('Close')); close.textContent = '×';
+    close.addEventListener('click', () => { el.hidden = true; });
+    el.append(text, close);
+  } else {
+    el.textContent = localize(message);
+    state.toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+  }
+  el.hidden = false;
 }
 function setView(name) {
   if (name !== 'library' && state.storySelectionMode) leaveStorySelection();

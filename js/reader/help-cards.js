@@ -133,7 +133,7 @@ export function createHelpCards({
     if (!ids.size || pendingDeletionBlocked()) return false;
     const before=chapter.help || []; chapter.help=before.filter(item=>!(item.versionId===version.id&&ids.has(item.id)));
     try { persistReaderStory(story); clearExplanationSelection(); renderSavedHelp(chapter,version); toast(localize(`${ids.size} ${ids.size===1?'explanation':'explanations'} deleted`)); return true; }
-    catch(error) { chapter.help=before; renderSavedHelp(chapter,version); toast(error.message); return false; }
+    catch(error) { chapter.help=before; renderSavedHelp(chapter,version); toast(error.message, { error: true }); return false; }
   }
   function createHelpLoading(action, followUp, copyOverride = null) {
     const panel = document.createElement('div'); panel.className = 'help-loading'; panel.setAttribute('role', 'status'); panel.setAttribute('aria-live', 'polite');

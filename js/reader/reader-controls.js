@@ -42,7 +42,7 @@ export function createReaderControls({
     if (!story || selectedPath(story).id === nextId) return;
     rememberReaderPosition(); closeWordNote(); clearExplanationSelection();
     const previous = story.activePathId; story.activePathId = nextId;
-    try { persistReaderStory(story); } catch (error) { story.activePathId = previous; toast(error.message); return; }
+    try { persistReaderStory(story); } catch (error) { story.activePathId = previous; toast(error.message, { error: true }); return; }
     const position = state.readerPositions[`${story.id}:${selectedPath(story).id}`];
     state.readerChapter = Math.max(0, pathChapters(story).findIndex(chapter => chapter.id === position?.chapterId));
     const keepNavigation = !$('reader-navigation-panel').hidden;

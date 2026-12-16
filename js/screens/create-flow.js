@@ -97,7 +97,7 @@ export function createCreateFlow({
   $('story-form').addEventListener('submit', generate);
   $('language').addEventListener('change', () => populateDifficulty());
   $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); describeScope($('reading-scope')); });
-  $('cancel-generation').addEventListener('click', async () => { if (stopPreparing) { stopPreparing(); return; } try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message); } });
+  $('cancel-generation').addEventListener('click', async () => { if (stopPreparing) { stopPreparing(); return; } try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message, { error: true }); } });
 
   function renderRecoveryPanel(container, pending, savedLabel) {
     container.textContent = ''; container.hidden = !pending;

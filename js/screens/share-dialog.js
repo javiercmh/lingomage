@@ -106,12 +106,12 @@ export function createShareDialog({
       $('import-dialog').close(); libraryChanged(); toast(localize(`Imported “${story.title || 'Untitled story'}”`));
     } catch (error) {
       console.warn(error);
-      toast(error.userMessage || (['store_invalid', 'write_failed'].includes(error.code) ? error.message : t('Could not import the story. Your stories are unchanged.')));
+      toast(error.userMessage || (['store_invalid', 'write_failed'].includes(error.code) ? error.message : t('Could not import the story. Your stories are unchanged.')), { error: true });
     } finally { state.importingStory = false; $('import-story').disabled = false; input.value = ''; $('import-story').focus({preventScroll:true}); }
   });
   function openShareDialog(story, {chapterIndex = null, trigger}) {
     const saved = workspaceStorage.entries.get('data/stories.json')?.value.find(item => item.id === story.id);
-    if (!saved) { toast(t('Could not share the story.')); return; }
+    if (!saved) { toast(t('Could not share the story.'), { error: true }); return; }
     const snapshot = JSON.parse(JSON.stringify(saved));
     const modelStory = JSON.parse(JSON.stringify(snapshot));
     const chapter = chapterIndex === null ? null : pathChapters(modelStory)[chapterIndex];

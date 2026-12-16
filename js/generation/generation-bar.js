@@ -189,7 +189,7 @@ export function createGenerationBar({
     openReader(story);
   }
   async function cancelGeneration() {
-    if (runtime.pipeline?.busy) { try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message); } return; }
+    if (runtime.pipeline?.busy) { try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message, { error: true }); } return; }
     if (state.activeChapterRequest) { state.activeChapterRequest.cancelledByUser=true; state.activeChapterRequest.stopped=true; }
     document.querySelector('.reader-ai-cancel')?.click();
   }
@@ -204,7 +204,7 @@ export function createGenerationBar({
     if (story.activePathId !== path.id) {
       rememberReaderPosition();
       const previous = story.activePathId; story.activePathId = path.id;
-      try { persistReaderStory(story); } catch (error) { story.activePathId = previous; toast(error.message); return null; }
+      try { persistReaderStory(story); } catch (error) { story.activePathId = previous; toast(error.message, { error: true }); return null; }
     }
     state.readerChapter = path.entries.findIndex(entry => entry.chapterId === target.chapterId && entry.versionId === target.versionId);
     state.readerPositions[`${story.id}:${path.id}`] = { chapterId: target.chapterId, scrollTop: 0 }; persistReaderPosition();
@@ -222,7 +222,7 @@ export function createGenerationBar({
     }
     if (status.phase === 'cleanup') {
       try { await releaseInvalidReaderResponse(); setReaderGeneration(null); toast(t('Request cancelled')); }
-      catch { toast(t('Could not finish cancelled request. Try again.')); }
+      catch { toast(t('Could not finish cancelled request. Try again.'), { error: true }); }
       return;
     }
     if (status.phase === 'working' && status.readyTarget) {

@@ -60,7 +60,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 ### Feedback channel
 
 - Report each event once, in the most local channel that is visible: inline at the place it happened (a field, a card, the open sheet), else the status bar, else a toast. Never two channels for one event (no toast when a visible bar or card already says it).
-- A toast is brief and confirms or reports; it never holds an action the learner needs. Errors, recovery and unsaved work never time out.
+- A toast is brief and confirms or reports; it never holds an action the learner needs. Errors, recovery and unsaved work never time out: an error toast stays, with the shared × close, until closed or replaced.
 - Copy confirms in place (the icon becomes a check for a moment, plus a polite announcement); Android confirms clipboard writes itself, so no app toast.
 
 ### Loading

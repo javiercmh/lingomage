@@ -71,7 +71,7 @@ export function createDefineNote({
     state.readerHelpBusy = true;
     try {
       try { persistReaderStory(story); await releaseSavedInference(); }
-      catch (error) { toast(error.message); renderPendingReaderResult(); return; }
+      catch (error) { toast(error.message, { error: true }); renderPendingReaderResult(); return; }
       $('selection-toolbar').hidden = true;
       if (!defineRequestHost) { defineRequestHost = document.createElement('span'); defineRequestHost.hidden = true; readerPanel().append(defineRequestHost); }
       // A skeleton of the note: the same heading, with shimmering lines where the meaning will appear.

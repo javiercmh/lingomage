@@ -43,7 +43,7 @@ export function createLibrarySelection({
     if (!ids.size || pendingDeletionBlocked()) return false;
     const previous=state.stories; state.stories=previous.filter(story=>!ids.has(story.id));
     try { persistStories(); leaveStorySelection(); renderLibrary(); toast(localize(`${ids.size} ${ids.size===1?'story':'stories'} deleted`)); return true; }
-    catch(error) { state.stories=previous; toast(error.message); return false; }
+    catch(error) { state.stories=previous; toast(error.message, { error: true }); return false; }
   }
   return {
     beginStorySelection, leaveStorySelection, removeSelectedStories, syncStorySelection, toggleStorySelection

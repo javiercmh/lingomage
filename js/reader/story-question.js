@@ -286,7 +286,7 @@ export function createStoryQuestion({
     state.readerHelpBusy = true;
     try {
       try { persistReaderStory(story); await releaseSavedInference(); }
-      catch (error) { toast(error.message); renderPendingReaderResult(); return false; }
+      catch (error) { toast(error.message, { error: true }); renderPendingReaderResult(); return false; }
       writing = { id: versionId, help }; failed = null; paint(); renderReaderGeneration();
       try {
         const asked = savedQuestions(version).map(item => item.text);
@@ -329,7 +329,7 @@ export function createStoryQuestion({
     state.readerHelpBusy = true;
     try {
       try { persistReaderStory(story); await releaseSavedInference(); }
-      catch (error) { toast(error.message); renderPendingReaderResult(); return; }
+      catch (error) { toast(error.message, { error: true }); renderPendingReaderResult(); return; }
       writing = { id: versionId, check: true }; failed = null; paint(); renderReaderGeneration();
       try {
         const answerSentences = ranges.map(([start], index) => current.answer.some(range => range.start === start) ? index + 1 : 0).filter(Boolean);
