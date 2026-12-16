@@ -148,8 +148,10 @@ for (const level of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'N5', 'N4', 'N3', 'N2',
   const language = level.startsWith('N') ? 'Japanese' : 'English';
   const prompt = storyInstructions(language, level, 'Guide.');
   assert.doesNotMatch(prompt, /at most one mistake or misunderstanding/);
-  assert.match(prompt, /enough clues, appropriate to their level, to follow what each character believes/);
+  assert.match(prompt, /enough clues, appropriate to their level, to follow the beliefs that drive the scene/);
   assert.match(prompt, /Let the misunderstanding carry forward if it serves the story/);
+  assert.match(prompt, /Keep established facts consistent across narration and dialogue, making changes clear/);
+  assert.equal(prompt.includes('Keep the plot easy to follow at this level'), ['B1', 'B2', 'N3', 'N2'].includes(level), level);
   if (level !== 'C2') assert.match(planInstructions('', 'en', level), /if it is corrected in this part/);
 }
 assert.equal(new Set(Array.from({length: 300}, (_, i) => narrativeVoice(`story-${i}`))).size, NARRATIVE_VOICES.length, 'every voice can come up');
