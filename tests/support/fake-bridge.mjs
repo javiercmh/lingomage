@@ -5,6 +5,7 @@ const files = new Map();
 export const bridge = {
   ai: { available: true, developmentLive: false, developmentMock: false,
     providers: async () => ({ providers: [] }), models: async () => ({ models: [] }),
+    imagesSupported: async () => false,
     start: async () => { throw new Error('ai.start is not stubbed'); }, wait: async () => '', acknowledge: async () => {}, cancel: async () => {} },
   speech: { available: false, speak: async () => ({ status: 'completed' }), stop: async () => {} },
   translation: { available: false, open: async () => ({ launched: true }), availability: async () => ({ available: false }) },

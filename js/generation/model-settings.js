@@ -38,14 +38,18 @@ export function createModelSettings({
       if (ai.hostSettings) $('ai-settings').hidden = false;
       const hadModel = !!state.model;
       const providerChanged = !!state.providerId && state.providerId !== provider.id;
-      if (providerChanged) { state.model = ''; state.reasoning = ''; state.lightModel = ''; state.lightReasoning = ''; state.models = []; }
+      if (providerChanged) { state.model = ''; state.reasoning = ''; state.lightModel = ''; state.lightReasoning = ''; state.photoModel = ''; state.photoReasoning = ''; state.models = []; }
       // A provider is connected now, so the Create form's "Set up AI" button has done its job too.
       state.providerId = provider.id; $('ai-setup').hidden = true; $('model-controls').hidden = false; $('form-ai-setup').hidden = true;
       const response = await ai.models(provider.id);
       if (refreshVersion !== modelRefreshVersion) return;
       state.models = response.models || [];
+      // Hosts that cannot send images to the AI hide the Photo model and the Photos import.
+      state.imagesSupported = await ai.imagesSupported();
+      if (refreshVersion !== modelRefreshVersion) return;
       if (!state.models.some(model => model.id === state.model)) { state.model = ''; state.reasoning = ''; }
       if (state.lightModel && !state.models.some(model => model.id === state.lightModel)) { state.lightModel = ''; state.lightReasoning = ''; }
+      if (state.photoModel && !state.models.some(model => model.id === state.photoModel)) { state.photoModel = ''; state.photoReasoning = ''; }
       trySaveSettings(); // A write failure is reported by the settings notice; it does not mean the provider is unavailable.
       if (state.models.length) {
         const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');

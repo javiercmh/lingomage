@@ -21,6 +21,7 @@ const OTHER = {
   question: t('Writing a question'),
   check: t('Checking your answer'),
   summary: t('Preparing story context'),
+  photo: t('Reading your photos'),
   'memory-compact': t('Condensing story memory')
 };
 

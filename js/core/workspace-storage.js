@@ -63,7 +63,7 @@ export function validStories(value) {
 }
 export function validSettings(value) {
   if (!object(value)) return false;
-  const strings = ['providerId','model','reasoning','lightModel','lightReasoning','theme','appLanguage','explanationLanguage'];
+  const strings = ['providerId','model','reasoning','lightModel','lightReasoning','photoModel','photoReasoning','theme','appLanguage','explanationLanguage'];
   if (strings.some(key => value[key] !== undefined && typeof value[key] !== 'string')) return false;
   if (value.languageOrder !== undefined && !list(value.languageOrder, item => typeof item === 'string')) return false;
   if (value.languageSetupDismissed !== undefined && typeof value.languageSetupDismissed !== 'boolean') return false;
@@ -212,12 +212,12 @@ export function createWorkspaceStorage({read, write, writeAsync = write, exists}
 }
 
 const SETTINGS_PATH = 'data/settings.json';
-const SCALARS = ['providerId','model','reasoning','lightModel','lightReasoning','lightTasks','splitNotes','concurrentRequests','noteDensity','retryBrokenReplies','notifyWhenReady','languageSetupDismissed','backgroundStoryContext','shareVocabularyNotes','theme','appLanguage','explanationLanguage'];
+const SCALARS = ['providerId','model','reasoning','lightModel','lightReasoning','photoModel','photoReasoning','lightTasks','splitNotes','concurrentRequests','noteDensity','retryBrokenReplies','notifyWhenReady','languageSetupDismissed','backgroundStoryContext','shareVocabularyNotes','theme','appLanguage','explanationLanguage'];
 const MAPS = ['targetLanguages','standardizedLevels','learnerProfiles','languageExpectations','languageLocales','explanationLanguages'];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 export function settingsSnapshot(state) {
-  return clone({providerId:state.providerId,model:state.model,reasoning:state.reasoning,lightModel:state.lightModel || '',lightReasoning:state.lightReasoning || '',lightTasks:Array.isArray(state.lightTasks) ? [...state.lightTasks] : ['notes','readings','memory'],splitNotes:state.splitNotes !== false,concurrentRequests:state.concurrentRequests !== false,noteDensity:state.noteDensity || 'standard',retryBrokenReplies:state.retryBrokenReplies !== false,notifyWhenReady:state.notifyWhenReady === true,targetLanguages:state.targetLanguages,languageOrder:state.languageOrder,learnerProfiles:state.learnerProfiles,languageExpectations:state.languageExpectations,languageLocales:state.languageLocales || {},explanationLanguages:state.explanationLanguages || {},languageSetupDismissed:state.languageSetupDismissed,backgroundStoryContext:state.backgroundStoryContext !== false,shareVocabularyNotes:state.shareVocabularyNotes === true,standardizedLevels:state.standardizedLevels,readingPreferences:{furigana:state.furigana,fontSize:state.readerFontSize,speechRate:state.speechRate,followAlong:state.followAlong},theme:state.theme || 'dark',appLanguage:state.appLanguage || 'en',explanationLanguage:state.explanationLanguage || 'app'});
+  return clone({providerId:state.providerId,model:state.model,reasoning:state.reasoning,lightModel:state.lightModel || '',lightReasoning:state.lightReasoning || '',photoModel:state.photoModel || '',photoReasoning:state.photoReasoning || '',lightTasks:Array.isArray(state.lightTasks) ? [...state.lightTasks] : ['notes','readings','memory'],splitNotes:state.splitNotes !== false,concurrentRequests:state.concurrentRequests !== false,noteDensity:state.noteDensity || 'standard',retryBrokenReplies:state.retryBrokenReplies !== false,notifyWhenReady:state.notifyWhenReady === true,targetLanguages:state.targetLanguages,languageOrder:state.languageOrder,learnerProfiles:state.learnerProfiles,languageExpectations:state.languageExpectations,languageLocales:state.languageLocales || {},explanationLanguages:state.explanationLanguages || {},languageSetupDismissed:state.languageSetupDismissed,backgroundStoryContext:state.backgroundStoryContext !== false,shareVocabularyNotes:state.shareVocabularyNotes === true,standardizedLevels:state.standardizedLevels,readingPreferences:{furigana:state.furigana,fontSize:state.readerFontSize,speechRate:state.speechRate,followAlong:state.followAlong},theme:state.theme || 'dark',appLanguage:state.appLanguage || 'en',explanationLanguage:state.explanationLanguage || 'app'});
 }
 export function restoreSettingsSnapshot(state, value) {
   const {readingPreferences, ...fields} = clone(value);

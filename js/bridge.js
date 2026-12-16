@@ -169,14 +169,23 @@ export const ai = {
   developmentLive: !AI && !!DEV?.liveAi,
   // -> {providers:[{id,name,connected}]} without account identifiers.
   providers: () => aiCall('providers'),
-  // -> {models:[{id,name,reasoningLevels}]} in account-specific server order.
+  // -> {models:[{id,name,reasoningLevels,images?}]} in account-specific server order. images: true = reads images,
+  // false = text only, missing = unknown (still handle a provider error).
   models: (providerId = 'chatgpt') => aiCall('models', { providerId }),
   // -> request ID. Omit reasoningEffort for provider default; use advertised levels.
   // Optional title/body are short text for the native running-request notification, shown beside
   // the host-derived app name. They never affect the request.
   // Optional sessionId (from sessions.begin) runs the request under an operation session.
-  start: async ({ providerId = 'chatgpt', model, instructions = '', input, reasoningEffort, title, body, sessionId } = {}) => {
+  // Optional images: [{mimeType:'image/jpeg'|'image/png'|'image/webp', data: plain base64}], at most 4 (5 MiB each,
+  // 10 MiB together), for a model that reads images (see models().images and imagesSupported()).
+  start: async ({ providerId = 'chatgpt', model, instructions = '', input, reasoningEffort, title, body, sessionId, images } = {}) => {
+    const hasImages = Array.isArray(images) ? images.length > 0 : images != null;
+    // Hosts without image support ignore the field, and the model would then answer about a photo it never saw.
+    if (hasImages && !(await ai.imagesSupported())) {
+      throw Object.assign(new Error('This host cannot send images to the AI. Update App².'), { code: 'unsupported' });
+    }
     const data = { providerId, model, instructions, input, reasoningEffort };
+    if (hasImages) data.images = images;
     if (title !== undefined) data.title = title;
     if (body !== undefined) data.body = body;
     if (sessionId !== undefined) data.sessionId = sessionId;
@@ -262,6 +271,8 @@ export const ai = {
   },
   // App² Settings → AI shown over this app, so the user connects a provider without leaving.
   // -> boolean: false in browsers (also with the development AI servers) and on older hosts.
+  // -> boolean. True when ai.start accepts images (host answer, or the development mock); false on any failed probe.
+  imagesSupported: async () => { try { return !AI && DEV?.mockAi ? true : !!AI && !!(await aiCapabilities())?.images; } catch { return false; } },
   settingsSupported: async () => !!settingsChannel || !!AI && !!(await aiCapabilities())?.settings?.includes?.('ai'),
   // -> true once the screen is shown. Call from a user action. Errors: unsupported, not_visible.
   openSettings: () => settingsChannel ? Promise.resolve(window.dispatchEvent(new Event('lingomage:services'))) : aiCall('openSettings'),

@@ -112,7 +112,7 @@ const state = {
   languageOrder: Object.keys(LANGUAGES), standardizedLevels: {}, targetLanguages: {}, learnerProfiles: {},
   appLanguage: 'en', explanationLanguage: 'app', explanationLanguages: {}, theme: 'dark',
   languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', reasoning: '', lightModel: '',
-  lightReasoning: '', lightTasks: null, splitNotes: true, concurrentRequests: true,
+  lightReasoning: '', photoModel: '', photoReasoning: '', imagesSupported: false, lightTasks: null, splitNotes: true, concurrentRequests: true,
   noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true,
   shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1, followAlong: true,
   // AI models offered by the host
@@ -732,7 +732,7 @@ const {
   selectedPath, state, toast, trySaveSettings, workspaceStorage
 });
 createImportDialog({
-  $, LANGUAGES: LANGUAGE_LABELS, LEVELS, fillLevelOptions, libraryChanged, openReader, persistStories,
+  $, ai, aiSession, LANGUAGES: LANGUAGE_LABELS, LEVELS, fillLevelOptions, libraryChanged, openReader, persistStories,
   state, toast, workspaceStorage
 });
 const {
@@ -791,7 +791,7 @@ $('reader-share').addEventListener('click', () => {
 $('reader-dialog').addEventListener('click', event => { if (event.target === $('reader-dialog')) $('reader-dialog').close(); });
 state.stories = JSON.parse(JSON.stringify(workspaceStorage.load('data/stories.json').value));
 loadReaderPositions();
-const settings = workspaceStorage.load('data/settings.json').value; state.providerId = settings.providerId || ''; state.model = settings.model || PREFERRED_MODEL; state.reasoning = settings.reasoning || ''; state.lightModel = settings.lightModel || ''; state.lightReasoning = settings.lightReasoning || ''; state.lightTasks = lightTasks(settings); state.splitNotes = settings.splitNotes !== false; state.concurrentRequests = settings.concurrentRequests !== false; state.noteDensity = NOTE_DENSITIES.includes(settings.noteDensity) ? settings.noteDensity : DEFAULT_NOTE_DENSITY; state.retryBrokenReplies = settings.retryBrokenReplies !== false; state.notifyWhenReady = settings.notifyWhenReady === true;
+const settings = workspaceStorage.load('data/settings.json').value; state.providerId = settings.providerId || ''; state.model = settings.model || PREFERRED_MODEL; state.reasoning = settings.reasoning || ''; state.lightModel = settings.lightModel || ''; state.lightReasoning = settings.lightReasoning || ''; state.photoModel = settings.photoModel || ''; state.photoReasoning = settings.photoReasoning || ''; state.lightTasks = lightTasks(settings); state.splitNotes = settings.splitNotes !== false; state.concurrentRequests = settings.concurrentRequests !== false; state.noteDensity = NOTE_DENSITIES.includes(settings.noteDensity) ? settings.noteDensity : DEFAULT_NOTE_DENSITY; state.retryBrokenReplies = settings.retryBrokenReplies !== false; state.notifyWhenReady = settings.notifyWhenReady === true;
 state.appLanguage = settings.appLanguage || 'en'; state.explanationLanguage = settings.explanationLanguage || 'app';
 state.theme = normalizeTheme(settings.theme);
 state.furigana = settings.readingPreferences?.furigana !== false;

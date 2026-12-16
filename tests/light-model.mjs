@@ -20,12 +20,12 @@ const models = [{ id: 'main', reasoningLevels: ['low', 'high'] }, { id: 'fast', 
 }
 
 { // Recommended models use their recommended effort until the learner picks one; others use the provider default.
-  const offered = [{ id: 'gpt-6.2-sol', reasoningLevels: ['low', 'high'] }, { id: 'models-1', name: 'Gemini · gemini-4-neon', reasoningLevels: ['low', 'medium'] }, { id: 'gpt-6-luna', reasoningLevels: ['low', 'high'] }, { id: 'gemini-4-hydrogen', reasoningLevels: [] }];
+  const offered = [{ id: 'gpt-6.2-sol', reasoningLevels: ['low', 'high'] }, { id: 'models-1', name: 'Gemini · gemini-4-neon', reasoningLevels: ['low', 'medium'] }, { id: 'gpt-6.1-terra', reasoningLevels: ['low', 'medium', 'high'] }, { id: 'gemini-4-hydrogen', reasoningLevels: [] }];
   const state = { models: offered, providerId: 'combined', model: 'gpt-6.2-sol', reasoning: '' };
   assert.equal(storyEffort(state), 'low'); assert.equal(storyEffort({ ...state, reasoning: 'high' }), 'high', 'a choice wins');
   assert.equal(storyEffort({ ...state, model: 'models-1' }), 'medium'); assert.equal(lightTaskConfig(state).reasoning, 'low');
-  assert.equal(storyEffort({ ...state, model: 'gpt-6-luna' }), '', 'a light recommendation does not apply to stories');
-  assert.equal(lightModelChoice({ ...state, lightModel: 'gpt-6-luna' }).reasoning, 'high');
+  assert.equal(storyEffort({ ...state, model: 'gpt-6.1-terra' }), '', 'a light recommendation does not apply to stories');
+  assert.equal(lightModelChoice({ ...state, lightModel: 'gpt-6.1-terra' }).reasoning, 'medium');
   assert.equal(lightModelChoice({ ...state, lightModel: 'gemini-4-hydrogen' }).reasoning, '', 'an effort the host does not offer is never sent');
 }
 

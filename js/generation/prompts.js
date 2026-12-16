@@ -6,6 +6,19 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
 export const PROMPT_VERSION = '2026-12-16.4';
 
+// Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
+// and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
+// are the two markers the reply may carry; js/screens/photo-import.js reads them.
+export const PHOTO_NO_TEXT = 'NO_TEXT', PHOTO_UNCLEAR = '[?]';
+export const PHOTO_INSTRUCTIONS = [
+  'Transcribe the text printed or written on the page in the attached photo.',
+  'Copy it exactly as written, in its own language and script, with its spelling, accents, punctuation and capitalization. Never translate, correct, summarize or explain it.',
+  'Put each heading on its own line. Separate paragraphs with one blank line. Join the lines of one paragraph into a single line, and join a word that was hyphenated across a line break.',
+  'Leave out page numbers, running headers and footers, captions of illustrations, and text that is not part of the page itself.',
+  `Write ${PHOTO_UNCLEAR} in place of any word you cannot read. If the photo has no readable text, reply with ${PHOTO_NO_TEXT} only.`,
+  'Reply with the transcription only: no comments, no code fences.'
+].join('\n');
+
 // Regional locale guidance for any language (docs/languages/README.md).
 export const localeGuide = locale => `Write for the locale ${locale}. Where everyday words, spelling, forms of address or grammar differ between regions, use the ones usual in that locale; if the code names no region, use widely understood ones. Keep the language natural and not overly informal: no heavy slang, fillers or phonetic spelling, also in dialogue, unless the learner’s preferences or the story brief ask for it. The locale sets the language, not the place: do not set the story there unless the brief asks for it.`;
 

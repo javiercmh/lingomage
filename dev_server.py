@@ -470,6 +470,14 @@ class Handler(SimpleHTTPRequestHandler):
                 return fail('invalid_request', 'Select a ChatGPT model and provide a text input')
             if self.server.ai_mode == 'mock' and (data.get('model') != 'development-mock' or data.get('reasoningEffort')):
                 return fail('invalid_request', 'Select the development mock model without reasoning effort')
+            images = data.get('images')
+            if images is not None and not (
+                isinstance(images, list) and len(images) <= 4 and all(
+                    isinstance(item, dict) and isinstance(item.get('mimeType'), str) and isinstance(item.get('data'), str)
+                    for item in images)):
+                return fail('invalid_request', 'images must be a list of at most four {mimeType, data} objects')
+            if images and self.server.ai_mode != 'mock':
+                return fail('invalid_request', 'The development ChatGPT bridge cannot read photos')
             if self.server.ai_mode == 'chatgpt' and not any(item.get('id') == data['model'] for item in self.server.models):
                 return fail('invalid_request', 'The selected ChatGPT model is not available from Codex.')
             with self.server.request_lock:
@@ -485,7 +493,9 @@ class Handler(SimpleHTTPRequestHandler):
                 request_data = {}
             if isinstance(request_data.get('languageCode'), str):
                 request_data['languageCode'] = fixture_language(request_data['languageCode'])
-            if request_data.get('kind') == 'summary':
+            if images:
+                response_text = self.mock_photo(len(images))
+            elif request_data.get('kind') == 'summary':
                 # Memory version 3: the answer lists changes only. The mock adds one minor event per piece
                 # (never dropping any), so long stories reach the compaction step as with a real model.
                 chunk = request_data.get('chapterChunk', '')
@@ -697,6 +707,13 @@ class Handler(SimpleHTTPRequestHandler):
         return json.dumps({'contextStart': utf16_len(source[:start]) if start >= 0 else -1,
                            'contextEnd': utf16_len(source[:start]) + utf16_len(context) if start >= 0 else -1,
                            'contextTranslation': '', 'explanation': explanation}, ensure_ascii=False)
+
+    @staticmethod
+    def mock_photo(count):
+        """Return a labelled-fixture transcription of a photographed page, with one unreadable word."""
+        return ('Ein kleiner Ausflug\n\n'
+                'Am Morgen gehen Mia und Leo zum Markt. Sie sehen viele Menschen und hören leise [?] Musik.\n\n'
+                'Mia kauft Brot, und Leo findet einen roten Ball.')
 
     @staticmethod
     def mock_story(raw_input):

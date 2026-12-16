@@ -2,15 +2,16 @@
 // effort (and, for the light model, its tasks). Every choice applies immediately.
 import { t } from '../core/i18n.js';
 import { LIGHT_TASKS, lightTasks } from '../core/light-model.js';
-import { modelParts, resolveEffort, suggestedEffort } from '../core/model-suggestions.js';
+import { availableSetups, modelParts, resolveEffort, setupDifferences, suggestedEffort } from '../core/model-suggestions.js';
+import { readsPhotos } from '../core/photo-model.js';
 
 const CHECK = '<svg class="model-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
 const STAR = '<svg class="model-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
 
 export function createModelSheet({ $, state, trySaveSettings }) {
   const dialog = $('model-dialog');
-  const FIELDS = { story: ['model', 'reasoning'], light: ['lightModel', 'lightReasoning'] };
-  let kind = 'story';
+  const FIELDS = { story: ['model', 'reasoning'], light: ['lightModel', 'lightReasoning'], photo: ['photoModel', 'photoReasoning'] };
+  let kind = 'story', setupProvider = '';
   const chosen = which => state.models?.find(model => model.id === state[FIELDS[which][0]]);
   const parts = model => modelParts(model, state.providerId);
   const effortName = level => level ? t(level[0].toUpperCase() + level.slice(1)) : t('Default');
@@ -25,10 +26,11 @@ export function createModelSheet({ $, state, trySaveSettings }) {
   function paintRow(which) {
     const row = $(`${which}-model-open`), model = chosen(which), effort = model && resolveEffort(model, state[FIELDS[which][1]], which, state.providerId);
     row.disabled = !state.models?.length || Boolean(state.storageBlocked);
+    row.hidden = which === 'photo' && !state.imagesSupported;
     row.dataset.model = model?.id || '';
     $(`${which}-model-value`).textContent = model
       ? parts(model).label + (model.reasoningLevels?.includes(effort) ? ` · ${t('{effort} effort', { effort: effortName(effort) })}` : '')
-      : which === 'light' ? t('Same as story model') : state.models?.length ? t('Choose a model') : t('No models available');
+      : which !== 'story' ? t('Same as story model') : state.models?.length ? t('Choose a model') : t('No models available');
   }
   function button(className, key, pressed, act) {
     const node = element('button', className);
@@ -49,7 +51,7 @@ export function createModelSheet({ $, state, trySaveSettings }) {
       // A recommended model stars its recommended level, preselected until another is chosen, and offers no provider default.
       const starred = model.reasoningLevels.includes(tag), current = resolveEffort(model, state[FIELDS[kind][1]], kind, state.providerId);
       levels.setAttribute('role', 'group'); levels.setAttribute('aria-label', t('Reasoning effort'));
-      [...(starred ? [] : ['']), ...model.reasoningLevels].forEach(level => {
+      [...(starred || kind === 'photo' ? [] : ['']), ...model.reasoningLevels].forEach(level => {
         const segment = button('segment', `effort:${level}`, level === current, () => chooseEffort(level));
         segment.textContent = effortName(level);
         if (starred && level === tag) { segment.insertAdjacentHTML?.('afterbegin', STAR); segment.setAttribute('aria-label', `${effortName(level)}, ${t('Recommended')}`); }
@@ -66,11 +68,11 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     return card;
   }
   function paintSheet() {
-    $('model-dialog-title').textContent = kind === 'story' ? t('Story model') : t('Light model');
-    $('model-dialog-subtitle').textContent = kind === 'story' ? t('Writes stories, examples and explanations.') : t('An optional faster model for lighter tasks.');
+    $('model-dialog-title').textContent = { story: t('Story model'), light: t('Light model'), photo: t('Photo model') }[kind];
+    $('model-dialog-subtitle').textContent = { story: t('Writes stories, examples and explanations.'), light: t('An optional faster model for lighter tasks.'), photo: t('Reads the text of photos when you import a story. Models that cannot read images are not listed.') }[kind];
     const groups = new Map();
-    if (kind === 'light') groups.set(null, [null]);
-    state.models.forEach(model => { const { group } = parts(model); groups.set(group, [...(groups.get(group) || []), model]); });
+    if (kind !== 'story') groups.set(null, [null]);
+    state.models.filter(model => kind !== 'photo' || readsPhotos(model)).forEach(model => { const { group } = parts(model); groups.set(group, [...(groups.get(group) || []), model]); });
     const key = dialog.contains(document.activeElement) ? document.activeElement.dataset?.key : null;
     $('model-dialog-list').replaceChildren(...[...groups].map(([group, models]) => {
       const section = element('section', 'share-group');
@@ -84,8 +86,55 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     const ticked = lightTasks(state);
     document.querySelectorAll('[data-light-task]').forEach(box => { box.checked = ticked.includes(box.dataset.lightTask); });
   }
+  // The recommended setup of one provider above the rows: a card that applies it, or, once its models are in use,
+  // a line that says whether they still are.
+  function paintSetup() {
+    const box = $('model-setup'), setups = state.storageBlocked ? [] : availableSetups(state.models || [], state.providerId, state.imagesSupported);
+    box.hidden = !setups.length;
+    if (!setups.length) return box.replaceChildren();
+    const scored = setups.map(setup => ({ setup, differences: setupDifferences(state, setup) }));
+    const best = scored.reduce((a, b) => b.differences.length < a.differences.length || (b.differences.length === a.differences.length && b.setup.provider === setupProvider) ? b : a);
+    const apply = setup => {
+      state.model = setup.story.id; state.reasoning = ''; state.lightModel = setup.light.id; state.lightReasoning = '';
+      if (setup.photo) { state.photoModel = setup.photo.id; state.photoReasoning = ''; }
+      save();
+    };
+    if (best.differences.length < (best.setup.photo ? 3 : 2)) {
+      const line = element('div', 'setup-line'), text = element('span', 'share-row-text');
+      text.append(element('b', '', t('{provider} recommended', { provider: best.setup.provider })),
+        element('small', 'helper', best.differences.length ? t(best.differences.length > 1 ? 'More than one model differs' : { story: 'Story model differs', light: 'Light model differs', photo: 'Photo model differs' }[best.differences[0]]) : t('In use')));
+      line.append(text);
+      if (best.differences.length) {
+        const reset = element('button', 'link-btn', t('Use recommended')); reset.type = 'button';
+        reset.addEventListener('click', () => apply(best.setup)); line.append(reset);
+      }
+      return box.replaceChildren(line);
+    }
+    const shown = scored.find(item => item.setup.provider === setupProvider)?.setup || best.setup;
+    const card = element('div', 'setup-card'), head = element('div', 'setup-head'), list = element('dl', 'setup-list');
+    head.append(element('b', '', t('Recommended setup')));
+    if (setups.length > 1) {
+      const choices = element('div', 'segmented');
+      choices.setAttribute('role', 'group'); choices.setAttribute('aria-label', t('Provider'));
+      setups.forEach(({ provider }) => {
+        const choice = button('segment', `setup:${provider}`, provider === shown.provider, () => { setupProvider = provider; paintSetup(); });
+        choice.textContent = provider; choices.append(choice);
+      });
+      head.append(choices);
+    }
+    for (const which of ['story', 'light', 'photo']) {
+      const model = shown[which]; if (!model) continue;
+      const effort = resolveEffort(model, '', which, state.providerId);
+      list.append(element('dt', '', t({ story: 'Story model', light: 'Light model', photo: 'Photo model' }[which])),
+        element('dd', '', parts(model).label + (effort ? ` · ${effortName(effort)}` : '')));
+    }
+    const use = element('button', 'primary-btn setup-apply', t('Use this setup')); use.type = 'button';
+    use.addEventListener('click', () => apply(shown));
+    card.append(head, list, use);
+    box.replaceChildren(card);
+  }
   function paint() {
-    paintRow('story'); paintRow('light');
+    paintSetup(); paintRow('story'); paintRow('light'); paintRow('photo');
     if (!dialog.open) return;
     if (state.models?.length) paintSheet(); else dialog.close();
   }
@@ -108,7 +157,7 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     kind = which; paintSheet(); dialog.showModal();
     (dialog.querySelector('.model-choice.on > button') || $('model-dialog-close')).focus();
   }
-  for (const which of ['story', 'light']) $(`${which}-model-open`).addEventListener('click', () => open(which));
+  for (const which of ['story', 'light', 'photo']) $(`${which}-model-open`).addEventListener('click', () => open(which));
   $('model-dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => $(`${kind}-model-open`).focus());

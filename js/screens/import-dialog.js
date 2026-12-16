@@ -3,15 +3,20 @@
 import { appLanguage, localize, t, tn } from '../core/i18n.js';
 import { languageKey, selectedLocale } from '../core/locales.js';
 import { markStoryActivity } from './library-activity.js';
+import { photoModelChoice } from '../core/photo-model.js';
+import { PHOTO_MAX_COUNT, createPhotoReader, joinPhotoTexts, preparePhoto, unclearCount } from './photo-import.js';
 import { TEXT_IMPORT_MAX_BYTES, blocksText, decodeText, detectLanguage, fitChapters, htmlDocumentBlocks, importedStory, markdownBlocks, readSource, splitChapters, splitOptions, suggestedOption, textBlocks, textFormat, wordCount } from './text-import.js';
 
-const BACK = { marker: 'chapters', chapter: 'chapters', chapters: 'details', details: 'choose' };
+const BACK = { marker: 'chapters', chapter: 'chapters', chapters: 'details', details: 'choose', photos: 'choose', text: 'choose' };
 export function createImportDialog({
-  $, LANGUAGES, LEVELS, fillLevelOptions, libraryChanged, openReader, persistStories, state, toast,
+  $, LANGUAGES, LEVELS, aiSession, ai, fillLevelOptions, libraryChanged, openReader, persistStories, state, toast,
   workspaceStorage
 }) {
   const dialog = $('import-dialog'), body = $('import-body');
   let draft = null, step = 'choose', chapterIndex = 0, listScroll = 0;
+  // Photos being read: the prepared images, one result each, and the text the learner is checking.
+  let photos = null;
+  const reader = createPhotoReader({ ai, aiSession, state });
 
   const make = (tag, className = '', text = '') => { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; if (tag === 'button') node.type = 'button'; return node; };
   const button = (className, text, action) => { const node = make('button', className, text); node.addEventListener('click', action); return node; };
@@ -36,14 +41,17 @@ export function createImportDialog({
   // The learner checks the split whenever there is one, and always for web pages, which can hold menus and ads.
   const checksChapters = () => draft.chapters.length > 1 || draft.format === 'html';
 
+  // Details of a photo import go back to its text, not to the chooser.
+  const backStep = () => step === 'details' && draft?.photos ? 'text' : BACK[step];
   function show(next) { step = next; render(); }
   function heading(title, subtitle = '') { $('import-title').textContent = title; $('import-subtitle').textContent = subtitle; $('import-subtitle').hidden = !subtitle; }
   function render() {
     $('import-choose').hidden = step !== 'choose'; body.hidden = step === 'choose';
-    $('import-back').hidden = !BACK[step]; $('import-close').hidden = Boolean(BACK[step]);
+    $('import-photos').hidden = !state.imagesSupported;
+    $('import-back').hidden = !backStep(); $('import-close').hidden = Boolean(backStep());
     body.replaceChildren();
     if (step === 'choose') heading(t('Import a story'));
-    else ({ details: renderDetails, chapters: renderChapters, marker: renderMarker, chapter: renderChapter })[step]();
+    else ({ details: renderDetails, chapters: renderChapters, marker: renderMarker, chapter: renderChapter, photos: renderPhotos, text: renderPhotoText })[step]();
     const panel = dialog.querySelector('.dialog-panel'); if (panel) panel.scrollTop = 0;
     $('import-title').focus({ preventScroll: true });
   }
@@ -61,7 +69,7 @@ export function createImportDialog({
     const summarize = () => { summary.textContent = `${amount(draft.chapters)} · ${chapterCount(included())}`; };
     summarize();
     text.append(make('b', '', draft.fileName), summary);
-    row.append(text, button('small-btn', t('Change'), pickText)); body.append(row);
+    row.append(text, button('small-btn', t('Change'), draft.photos ? () => show('text') : pickText)); body.append(row);
     const title = field('import-story-title', t('Title'), make('input')); title.type = 'text'; title.maxLength = 200; title.value = draft.title;
     title.addEventListener('input', () => { draft.title = title.value; });
     const language = make('select');
@@ -194,12 +202,90 @@ export function createImportDialog({
     const page = format === 'html' ? new DOMParser().parseFromString(text, 'text/html') : null;
     const blocks = page ? htmlDocumentBlocks(page) : format === 'markdown' ? markdownBlocks(text) : textBlocks(text);
     if (!blocks.some(block => /\p{L}/u.test(block.text))) throw Object.assign(new Error('empty'), { userMessage: t('This file has no text.') });
-    const source = readSource(blocks, { name: file.name, title: page?.title?.trim() || '' });
+    draftFromBlocks(blocks, { name: file.name, title: page?.title?.trim() || '', format, fileName: file.name });
+  }
+  function draftFromBlocks(blocks, { name, title, format, fileName, photos: fromPhotos = false }) {
+    const source = readSource(blocks, { name, title });
     if (!source.blocks.some(block => !block.level && !block.divider)) source.blocks = blocks.map(({ level, ...block }) => block);
-    draft = { ...source, format, fileName: file.name };
+    draft = { ...source, format, fileName, ...(fromPhotos ? { photos: true } : {}) };
     const guess = detectLanguage(blocksText(source.blocks));
     setLanguage(guess || state.languageOrder.find(code => state.targetLanguages[code]) || state.languageOrder[0]);
     findChapters();
+  }
+
+  // --- Photos: choose, read, check the text -------------------------------------------------------
+  const photoCount = n => tn(n, '{n} photo', '{n} photos');
+  const photoProblem = problem => ({ none: t('Choose an AI model in Settings → AI models first.'), 'text-only': t('Your Photo model cannot read photos. Choose another in Settings → AI models.'), 'story-text-only': t('Your Story model cannot read photos. Choose a Photo model in Settings → AI models.') })[problem];
+  function pickPhotos() {
+    if (reader.busy || state.importingStory) return;
+    const choice = photoModelChoice(state);
+    if (choice.problem) { toast(photoProblem(choice.problem)); return; }
+    const input = $('import-photo-input'); input.value = ''; input.click();
+  }
+  $('import-photos').addEventListener('click', pickPhotos);
+  $('import-photo-input').addEventListener('change', async () => {
+    const input = $('import-photo-input'), files = [...(input.files || [])];
+    if (!files.length || state.importingStory) return;
+    state.importingStory = true;
+    try {
+      if (files.length > PHOTO_MAX_COUNT) { toast(t('Choose at most {count} photos at a time.', { count: PHOTO_MAX_COUNT })); return; }
+      const prepared = await Promise.all(files.map(file => preparePhoto(file)));
+      if (!dialog.open) return;
+      photos = { images: prepared, results: prepared.map(() => ({ status: 'waiting' })), text: '' };
+      show('photos'); runPhotos();
+    } catch (error) { console.warn(error); toast(localize(error.userMessage || 'Could not read this photo.')); }
+    finally { state.importingStory = false; input.value = ''; }
+  });
+  async function runPhotos() {
+    const current = photos, choice = photoModelChoice(state);
+    if (!current || choice.problem) { if (choice.problem) toast(photoProblem(choice.problem)); return; }
+    const repaint = () => { if (photos === current && step === 'photos') render(); };
+    await reader.read(current.images, current.results, choice, repaint);
+    if (photos !== current || !dialog.open) return;
+    if (current.results.every(result => result.status === 'done')) { current.text = joinPhotoTexts(current.results.map(result => result.text)); if (step === 'photos') show('text'); }
+    else repaint();
+  }
+  function renderPhotos() {
+    const { images, results } = photos, busy = reader.busy;
+    heading(t('Reading photos'), photoCount(images.length));
+    const list = make('div', 'share-group');
+    const status = result => result.status === 'done' ? (result.text ? t('Done') : t('No text found')) : result.status === 'reading' ? t('Reading…') : result.status === 'failed' ? t('Could not read this photo.') : t('Waiting');
+    images.forEach((image, index) => {
+      const row = make('div', 'share-row import-chapter'), text = make('span', 'share-row-text'), sub = make('small', 'helper', status(results[index]));
+      text.append(make('b', '', t('Photo {n}', { n: index + 1 })), sub); row.append(text); list.append(row);
+      if (results[index].failure) { sub.textContent = `${status(results[index])} ${results[index].failure.message}`.slice(0, 240); }
+    });
+    body.append(list);
+    const failed = results.some(result => result.status === 'failed'), stopped = !busy && results.some(result => result.status === 'waiting');
+    if (busy) body.append(button('secondary-btn', t('Cancel'), () => { reader.cancel(); }));
+    if (!busy && (failed || stopped)) {
+      body.append(button('primary-btn', t('Try again'), runPhotos));
+      if (results.some(result => result.status === 'done' && result.text)) body.append(button('secondary-btn', t('Continue without the rest'), () => { photos.text = joinPhotoTexts(results.map(result => result.text)); show('text'); }));
+    }
+    body.append(make('p', 'usage-note', t('Photos are sent to your AI provider only to read their text. Nothing is saved until you import.')));
+  }
+  function renderPhotoText() {
+    heading(t('Check the text'), photoCount(photos.images.length));
+    const area = make('textarea'); area.rows = 14; area.value = photos.text; area.spellcheck = false;
+    const help = make('p', 'helper'); help.setAttribute('role', 'status');
+    const paint = () => {
+      const n = unclearCount(area.value);
+      help.textContent = n ? tn(n, '{n} word is marked [?] because it was hard to read. Fix it or delete the mark.', '{n} words are marked [?] because they were hard to read. Fix them or delete the marks.') : t('Fix any mistakes. The text is imported as written here.');
+    };
+    field('import-photo-text', t('Text'), area, help); paint();
+    const error = make('p', 'form-error'); error.setAttribute('role', 'alert');
+    area.addEventListener('input', () => { photos.text = area.value; error.textContent = ''; paint(); });
+    body.append(error, button('primary-btn', t('Next: details'), () => {
+      try {
+        const blocks = textBlocks(photos.text.normalize('NFC'));
+        if (!blocks.some(block => /\p{L}/u.test(block.text))) { error.textContent = t('This text has no words.'); area.focus(); return; }
+        // Coming back from the details keeps the language, level and title the learner chose.
+        const earlier = draft?.photos ? draft : null;
+        draftFromBlocks(blocks, { name: '', title: '', format: 'text', fileName: photoCount(photos.images.length), photos: true });
+        if (earlier) { draft.title = earlier.title; setLanguage(earlier.key); draft.difficulty = earlier.difficulty; findChapters(); }
+        show('details');
+      } catch (reason) { console.warn(reason); error.textContent = t('Could not read this text.'); }
+    }));
   }
   // Opening the picker must happen inside the tap. The same file can be chosen again.
   function pickText() { const input = $('import-text-input'); input.value = ''; input.click(); }
@@ -212,11 +298,11 @@ export function createImportDialog({
     catch (error) { console.warn(error); toast(localize(error.userMessage || 'Could not read this file.')); }
     finally { state.importingStory = false; input.value = ''; }
   });
-  $('import-story').addEventListener('click', () => { draft = null; step = 'choose'; dialog.showModal(); render(); });
-  const back = () => { if (BACK[step]) show(BACK[step]); else dialog.close(); };
+  $('import-story').addEventListener('click', () => { draft = null; photos = null; step = 'choose'; dialog.showModal(); render(); });
+  const back = () => { const previous = backStep(); if (previous) { if (step === 'photos') reader.cancel(); show(previous); } else dialog.close(); };
   $('import-close').addEventListener('click', back); $('import-back').addEventListener('click', back);
-  dialog.addEventListener('cancel', event => { if (event.target === dialog && BACK[step]) { event.preventDefault(); back(); } });
+  dialog.addEventListener('cancel', event => { if (event.target === dialog && backStep()) { event.preventDefault(); back(); } });
   // A stray tap outside only closes the first choice; later steps hold the learner's work.
   dialog.addEventListener('click', event => { if (event.target === dialog && step === 'choose') dialog.close(); });
-  dialog.addEventListener('close', () => { draft = null; body.replaceChildren(); $('import-story').focus({ preventScroll: true }); });
+  dialog.addEventListener('close', () => { reader.cancel(); photos = null; draft = null; body.replaceChildren(); $('import-story').focus({ preventScroll: true }); });
 }

@@ -311,3 +311,18 @@ Question: do generated stories bring back their words above the level as graded 
 **Generated stories hold too few words above the level for recycling to be compared.** Over 22 beginner stories per language (41 in Japanese) they have 10 to 30 such words in their first 100 words; a graded reader has several in each text. Twelve of the 22 beginner stories in each language, and 28 of 41 in Japanese, are shorter than 100 words and are not counted. The level edit removes words above the level, so this is expected. Readers differ widely among themselves: Pushkin's A1 texts recycle 41%, RuAdapt's A2 adaptations 9%.
 
 Limits: the first 100 words only; readers' names are left out only because no word list has them; no learner data. Open: whether recycling of words *at* the level, which the stories do use, is the better comparison.
+
+## Terra medium beside Luna high for vocabulary notes (2026-12-16)
+
+Question: can GPT-6.1 Terra at medium effort replace GPT-6 Luna at high effort as the suggested ChatGPT light model for vocabulary notes? `scripts/compare-note-density.mjs` ran the production Standard notes prompt (`2026-12-16.4`) with production splitting (3 parts), validation and merging on the eight frozen corpus chapters of the earlier density test (de, ja, ru, es-CL at A1/N5 and C1/N1), once per model, 52 requests. Judge: one anonymous GPT-6.2 Sol (low) review per chapter, as before.
+
+| | GPT-6 Luna, high | GPT-6.1 Terra, medium |
+| --- | --- | --- |
+| Chapters passing validation | 8 of 8 | 8 of 8 |
+| Notes (sum / chapter range) | 420 / 28–78 | 505 / 36–100 |
+| Judge accuracy (mean of 1–5) | 4.1 | 4.0 |
+| Judge coverage (mean of 1–5) | 3.9 | 4.4 |
+| Errors the judge listed (major) | 10 (1) | 12 (1) |
+| Mean time per chapter | 35 s | 22 s |
+
+Terra medium became the suggested ChatGPT light model: no worse in judged accuracy, better in judged coverage and about a third faster. Limits: one chapter per language and level, one judge reply per chapter from the same model family as Sol, effort settings that differ by design, wall times that vary with provider load. Terra wrote about a fifth more notes, so more of them can be wrong. Japanese readings, story memory, explanations and examples were not compared, and the earlier finding that Luna misread kanji (nine clear errors in 836 words, none for Sol) was not re-tested for Terra. Claude's recommendation (Opus 5.5 low for stories, Sonnet 5.5 medium for light tasks) follows the same tiers and was chosen without any run.
