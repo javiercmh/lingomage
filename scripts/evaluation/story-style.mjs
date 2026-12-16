@@ -2,7 +2,7 @@
 // story to story. Development only and pure: the caller passes the lists. None of them is a quality score, and none has
 // a target: they are read against earlier runs and published fiction. Evidence and limits: docs/research/story-measures.md.
 import {frequencyTokens, COMMON_ZIPF} from '../../js/analysis/word-frequency.js';
-import {sentencesOf, speechSpans} from '../../js/analysis/level-check.js';
+import {sentencesOf, speechSpans, analyzeText, levelRank} from '../../js/analysis/level-check.js';
 
 const list = text => new Set(text.split(' '));
 // Connecting words by what they signal. A rough count by form: the most ambiguous ones (English since and as, Spanish
@@ -54,6 +54,48 @@ export function styleMeasures(text, language, {words, frequency}) {
   };
 }
 export const STYLE_MEASURES = ['narrationWords', 'narrationLong', 'speechWords', 'sentenceVariation', 'speechShare', 'linkedSentences', 'cause', 'contrast', 'addition', 'pronouns'];
+
+// How often words above the level come back (recycling), in the first RECYCLING_WINDOW words, so that longer texts do
+// not recycle more by length alone. Words above the level are counted by lemma, and only if a graded word list has them:
+// names are in no list, and graded readers come without a list of their names (German capitalizes every noun, so case
+// cannot tell them apart), so without this rule their names would count as recycled words. planned: the plan's topic
+// words, which the plan repeats on purpose; the Unplanned counts leave them out. Returns counts, not shares: stories at a
+// level hold only a few such words each, so pooledRecycling sums them over a group. Null for an unknown level or a
+// shorter text. Evidence and limits: docs/evaluation/generation-tests/text-quality-measures.md (C2).
+export const RECYCLING_WINDOW = 100;
+export const RECYCLING_MEASURES = ['hardTypes', 'recycled', 'recycledUnplanned', 'returns'];
+export function recycling(text, language, level, {words, frequency}, {names = [], planned = []} = {}) {
+  if (levelRank(level) === null) return null;
+  const analysis = analyzeText(text, language, level, {words, frequency}, {names, planned});
+  if (!analysis) return null;
+  const hard = [];
+  let seen = 0;
+  for (const sentence of analysis.sentences) {
+    if (seen >= RECYCLING_WINDOW) break;
+    // The window ends inside a sentence: keep the share of its hard words that falls within it.
+    const room = Math.min(sentence.words, RECYCLING_WINDOW - seen);
+    hard.push(...sentence.hard.slice(0, Math.round(sentence.hard.length * room / sentence.words)));
+    seen += room;
+  }
+  if (seen < RECYCLING_WINDOW) return null;
+  const base = baseOf(language), own = new Set(planned.flatMap(word => frequencyTokens(word, base, frequency)).map(token => words.lookup(token.text).lemma));
+  const counts = lemmas => {
+    const times = new Map();
+    for (const lemma of lemmas) times.set(lemma, (times.get(lemma) || 0) + 1);
+    return {types: times.size, recurring: [...times.values()].filter(count => count > 1).length, tokens: lemmas.length};
+  };
+  const lemmas = hard.map(text => words.lookup(text)).filter(found => found.listed).map(found => found.lemma);
+  return {all: counts(lemmas), unplanned: counts(lemmas.filter(lemma => !own.has(lemma)))};
+}
+// A group's recycling: hardTypes, words above the level summed over its texts; recycled, the share of them that come back
+// within their text (%); returns, mean occurrences of each. Null shares below FEWEST_HARD words, too few to read.
+const FEWEST_HARD = 10;
+export function pooledRecycling(found) {
+  const items = found.filter(Boolean), total = (part, key) => sum(items.map(item => item[part][key]));
+  const share = part => total(part, 'types') >= FEWEST_HARD ? round(total(part, 'recurring') / total(part, 'types') * 100) : null;
+  return {hardTypes: total('all', 'types'), recycled: share('all'), recycledUnplanned: share('unplanned'),
+    returns: total('all', 'types') >= FEWEST_HARD ? round(total('all', 'tokens') / total('all', 'types'), 2) : null};
+}
 
 export function median(values) {
   const sorted = values.filter(Number.isFinite).sort((a, b) => a - b), last = sorted.length - 1;

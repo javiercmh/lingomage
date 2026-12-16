@@ -85,7 +85,7 @@ node scripts/story-benchmark.mjs compare --set test           # the pipeline bes
 `generate`, `score` and `style` use the validation set. Choose another with `--set test`, `stress` or `all`, and single topics with `--topics breakfast,dog`. Comparisons with runs before 2026-12-14 need `--set all`. `--run <folder>` reads another run. `generate` writes only missing stories.
 
 - `score` counts, within each language, the pairs of levels where the higher one measures as harder. C1 (N1) against C2 has its own line, because C2 is not necessarily harder by these measures; totals recorded before 2026-12-12 include those pairs. Measures and limits: [reading time and difficulty](../../../research/reading-time-difficulty.md#which-measures-follow-the-level).
-- `style` prints medians per language and level band beside published fiction and graded readers. It describes; it does not rate. Measures and limits: [story measures](../../../research/story-measures.md).
+- `style` prints medians per language and level band beside published fiction and graded readers, and recycling of words above the level pooled over each group ([C2](../text-quality-measures.md#computed-measures)). It describes; it does not rate. Measures and limits: [story measures](../../../research/story-measures.md).
 - Neither says whether a story is correct, natural or enjoyable, and levels are what the model was asked for.
 
 ## Saved files

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import {styleMeasures, median, repetition, peopleOf} from '../scripts/evaluation/story-style.mjs';
+import {styleMeasures, recycling, pooledRecycling, median, repetition, peopleOf} from '../scripts/evaluation/story-style.mjs';
 import {parseFrequencyList} from '../js/analysis/word-frequency.js';
 import {parseWordLevels} from '../js/analysis/word-levels.js';
-import {RUNS, BASELINES, BASELINE_FORMAT, baselineCases, currentBaseline, SETS, setOf, topicOf, fileOf, benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf, spread, styleTable, loadReference, loadReaders} from '../scripts/evaluation/story-benchmark.mjs';
+import {RUNS, BASELINES, BASELINE_FORMAT, baselineCases, currentBaseline, SETS, setOf, topicOf, fileOf, benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf, spread, readerLevel, styleTable, loadReference, loadReaders} from '../scripts/evaluation/story-benchmark.mjs';
 
 const cases = benchmarkCases();
 const scenes = cases.filter(item => item.input.scope === 'scene');
@@ -62,6 +62,23 @@ assert.equal(orderedPairs([story('de', 'A2', 5), {...story('de', 'B1', 4), scope
   assert.deepEqual(found.names, [{text: 'Ben', stories: 2, topics: 1}]);
   assert.deepEqual(found.phrases.map(item => item.text), ['at the old box', 'looks at the old'], 'names are left out of phrases');
   assert.deepEqual(repetition(tales, 'en', lists, () => '').phrases, [], 'one topic explains its own phrases');
+}
+
+// Recycling: words above the level that come back within the first hundred words, pooled over a group.
+{
+  const frequency = parseFrequencyList(`the a and girl sees ${'\n'.repeat(400)}box lamp kite drum`, 'en'), lists = {frequency, words: parseWordLevels({levels: 'the a and girl sees\nbox lamp kite drum', forms: '', frequency}, 'en')};
+  const scene = 'The girl sees a box and a lamp. The girl sees a kite and a drum. ';
+  const long = recycling(scene.repeat(8), 'en', 'A1', lists);
+  assert.deepEqual(long.all, {types: 4, recurring: 4, tokens: 25}, 'four words, 25 times in the first 100');
+  assert.deepEqual(recycling(scene.repeat(8), 'en', 'A1', lists, {planned: ['box', 'lamp']}).unplanned, {types: 2, recurring: 2, tokens: 12});
+  assert.equal(recycling(scene, 'en', 'A1', lists), null, 'shorter than the window');
+  assert.equal(recycling(scene.repeat(8), 'en', 'publisher level', lists), null, 'no level, no recycling');
+  assert.equal(recycling(scene.replace(/drum/g, 'Nina').repeat(8), 'en', 'A1', lists).all.types, 3, 'a name is in no list and is left out');
+  const once = recycling('The girl sees a box. The girl sees a lamp. The girl sees a kite. The girl sees a drum. ' + 'The girl sees a lamp. '.repeat(30), 'en', 'A1', lists);
+  assert.deepEqual(once.all, {types: 4, recurring: 1, tokens: 20});
+  assert.deepEqual(pooledRecycling([long, long, once, null]), {hardTypes: 12, recycled: 75, recycledUnplanned: 75, returns: 5.83});
+  assert.deepEqual(pooledRecycling([once]), {hardTypes: 4, recycled: null, recycledUnplanned: null, returns: null}, 'too few words to read');
+  assert.deepEqual(['A2-B1', 'N4', 'inicial', 'L2', '4000'].map(readerLevel), ['A2', 'N4', null, null, null]);
 }
 
 // Saved stories stay complete and tied to the prompts stored beside them.

@@ -9,7 +9,7 @@ import {textFeatures} from '../../js/analysis/text-features.js';
 import {languageKey} from '../../js/core/locales.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
 import {parseWordLevels} from '../../js/analysis/word-levels.js';
-import {STYLE_MEASURES, styleMeasures, median, repetition} from './story-style.mjs';
+import {STYLE_MEASURES, RECYCLING_MEASURES, styleMeasures, recycling, pooledRecycling, median, repetition} from './story-style.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const RUNS = path.join(ROOT, 'docs/evaluation/generation-tests/story-benchmark/runs');
@@ -167,19 +167,28 @@ function listsOf(language) {
   if (!loaded.has(base)) { const frequency = parseFrequencyList(text('word-frequency'), base); loaded.set(base, {frequency, words: parseWordLevels({levels: text('word-levels'), forms: text('word-forms'), frequency}, base)}); }
   return loaded.get(base);
 }
+// Style and recycling of one text. Recycling needs a level: the story's own, or a reader's (readerLevel). Stories leave out
+// their plan's names and count its topic words apart; readers and the published excerpts have no plan.
+const measuresOf = (text, language, level, plan = {}) => ({
+  ...styleMeasures(text, language, listsOf(language)),
+  recycling: recycling(text, language, level, listsOf(language), {names: plan.story?.names || [], planned: (plan.vocabulary || []).map(item => item.word)})
+});
+// A reader group's level for recycling: its first CEFR or JLPT level ("A2-B1" is read as A2); null for publishers' own levels.
+export const readerLevel = level => String(level).match(/^(A[12]|B[12]|C[12]|N[1-5])\b/)?.[1] || null;
 // Median of each measure by language and level band, with the published excerpts as their own row.
 export function styleTable(stories, reference = [], readers = {}) {
   const rows = [...stories.filter(story => story.scope !== 'chapter').map(story => ({...story, group: levelBand(story.level)})), ...reference.map(story => ({...story, group: 'published'}))];
   const order = ['beginner', 'intermediate', 'advanced', 'published'];
   return Object.fromEntries(Object.keys(LANGUAGES).flatMap(language => [...order.flatMap(group => {
-    const found = rows.filter(row => row.language.slice(0, 2) === language.slice(0, 2) && row.group === group).map(row => styleMeasures(row.story, row.language, listsOf(row.language)));
-    return found.length ? [[`${language.slice(0, 2)} ${group}`, {stories: found.length, ...Object.fromEntries(STYLE_MEASURES.map(key => [key, median(found.map(item => item[key]))]))}]] : [];
-  }), ...Object.entries(readers).filter(([name]) => name.startsWith(language.slice(0, 2) + ' ')).map(([name, row]) => [`${name.slice(0, 2)} readers ${name.slice(3)}`, {stories: row.texts, ...Object.fromEntries(STYLE_MEASURES.map(key => [key, row[key]?.[1] ?? null]))}])]));
+    const found = rows.filter(row => row.language.slice(0, 2) === language.slice(0, 2) && row.group === group).map(row => measuresOf(row.story, row.language, row.level, row.languagePlan)).filter(item => item.words);
+    return found.length ? [[`${language.slice(0, 2)} ${group}`, {stories: found.length, ...Object.fromEntries(STYLE_MEASURES.map(key => [key, median(found.map(item => item[key]))])), ...pooledRecycling(found.map(item => item.recycling))}]] : [];
+  }), ...Object.entries(readers).filter(([name]) => name.startsWith(language.slice(0, 2) + ' ')).map(([name, row]) => [`${name.slice(0, 2)} readers ${name.slice(3)}`, {stories: row.texts, ...Object.fromEntries(STYLE_MEASURES.map(key => [key, row[key]?.[1] ?? null])), ...Object.fromEntries(RECYCLING_MEASURES.map(key => [key, row[key] ?? null]))}])]));
 }
 export const repetitionOf = stories => Object.fromEntries(Object.keys(LANGUAGES).filter(language => stories.some(story => story.language === language)).map(language => [language, repetition(stories.filter(story => story.language === language), language, listsOf(language), topicOf)]));
 
 // Graded readers by other people, measured like the stories. The texts stay in .reference-texts/, so only numbers are kept:
-// the 10th percentile, median and 90th percentile of each measure, by language, source and the source's own level.
+// the 10th percentile, median and 90th percentile of each style measure, and recycling pooled over the group's texts, by
+// language, source and the source's own level.
 const READERS = path.join(REFERENCE, 'readers.json');
 const FEWEST_READERS = 2;
 export const spread = values => {
@@ -189,8 +198,8 @@ export const spread = values => {
 export function measureReaders(file) {
   const groups = Map.groupBy(read(file), item => `${item.language} ${item.source} ${item.level}`);
   const rows = Object.fromEntries([...groups].sort().flatMap(([name, items]) => {
-    const found = items.map(item => styleMeasures(item.text, item.language, listsOf(item.language))).filter(item => item?.words >= 40);
-    return found.length < FEWEST_READERS ? [] : [[name, {texts: found.length, ...Object.fromEntries(STYLE_MEASURES.map(key => [key, spread(found.map(item => item[key]))]))}]];
+    const found = items.map(item => measuresOf(item.text, item.language, readerLevel(item.level))).filter(item => item.words >= 40);
+    return found.length < FEWEST_READERS ? [] : [[name, {texts: found.length, ...Object.fromEntries(STYLE_MEASURES.map(key => [key, spread(found.map(item => item[key]))])), ...(readerLevel(items[0].level) ? pooledRecycling(found.map(item => item.recycling)) : {})}]];
   }));
   fs.writeFileSync(READERS, `{\n${Object.entries(rows).map(([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`).join(',\n')}\n}\n`);
   return rows;

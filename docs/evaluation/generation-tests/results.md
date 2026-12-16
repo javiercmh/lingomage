@@ -295,3 +295,19 @@ Question: which Gemini model and effort writes stories about as well as GPT-6.2 
 | GPT-6 Luna, high | 5.1 | 17 s |
 
 Neon medium became the suggested Gemini story model, and Hydrogen low the suggested Gemini light model as the counterpart of Luna high. Limits: six stories per model, no native reviewer, and Neon medium ran through the Gemini API (about 12 cents per story) while the other Gemini stories ran through Antigravity. Neon medium's German and N1 stories measure harder than Sol's. Notes, readings and other light tasks were not compared.
+
+## Recycling beside graded readers (2026-12-16)
+
+Question: do generated stories bring back their words above the level as graded readers do ([C2](text-quality-measures.md#computed-measures))? Newest GPT-6.2 Sol low story of each scene case, all sets (prompts 2026-12-13.17 to 2026-12-15.3), beside the graded readers that name a CEFR or JLPT level. First 100 words of each text; `node scripts/story-benchmark.mjs style --set all`.
+
+| Language | Generated beginner: words above the level / recycled | Graded readers, lowest levels: words / recycled |
+| --- | --- | --- |
+| German | 10 / 10% | Spaß am Lesen A1: 208 / 15% |
+| English | 14 / 29% | Open Oregon A1: 14 / 21%; A1-A2: 33 / 36% |
+| Japanese | 14 / 29% | Tadoku KC N5: 221 / 26%; N4: 121 / 28% |
+| Russian | 30 / 17% | Pushkin A1: 83 / 41%; RuAdapt A2: 81 / 9% |
+| Spanish | 16 / 31% | UNAM A1 and A2: too few texts |
+
+**Generated stories hold too few words above the level for recycling to be compared.** Over 22 beginner stories per language (41 in Japanese) they have 10 to 30 such words in their first 100 words; a graded reader has several in each text. Twelve of the 22 beginner stories in each language, and 28 of 41 in Japanese, are shorter than 100 words and are not counted. The level edit removes words above the level, so this is expected. Readers differ widely among themselves: Pushkin's A1 texts recycle 41%, RuAdapt's A2 adaptations 9%.
+
+Limits: the first 100 words only; readers' names are left out only because no word list has them; no learner data. Open: whether recycling of words *at* the level, which the stories do use, is the better comparison.
