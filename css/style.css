@@ -1155,6 +1155,37 @@ select.field.target-explanation { padding-right: 40px; }
 .import-sheet .app-generation-bar { display: none; } /* it would cover the sheet's main button */
 .import-sheet input[type="checkbox"]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
+/* Photo reading stays in a compact sheet; reviewing uses the same full-screen frame as the reader. */
+.import-sheet[data-step="photos"] .dialog-panel { gap: 12px; }
+.import-photo-list .share-row { padding: 8px 14px; border-radius: 12px; }
+.import-photo-list .share-row[data-status="reading"]::after {
+  content: ""; flex: none; width: 16px; height: 16px;
+  border: 2px solid var(--accent-border); border-top-color: var(--accent);
+  border-radius: 50%; animation: gen-spin .9s linear infinite;
+}
+.import-photo-list + button, .import-photo-list ~ .secondary-btn { margin-top: 8px; }
+.import-photo-cancel {
+  min-width: 44px; min-height: 44px; padding: 0 14px;
+  border: 0; border-radius: 10px; background: transparent; color: var(--accent-text); font-weight: 650;
+}
+.import-photo-cancel:hover { background: var(--tint-hover); }
+.import-sheet[data-step="text"] {
+  width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; inset: 0;
+  background: var(--surface-elevated);
+}
+.import-sheet[data-step="text"] .dialog-panel {
+  width: 100%; max-width: 780px; height: 100%; max-height: 100%; margin: 0 auto; gap: 16px;
+  padding-top: calc(16px + var(--sa-top)); border: 0; border-radius: 0; box-shadow: none;
+}
+.import-sheet[data-step="text"] .import-body,
+.import-sheet[data-step="text"] .create-field-group { display: flex; flex: 1; flex-direction: column; }
+.import-sheet[data-step="text"] .create-field-group { min-height: 0; margin: 0 0 12px; }
+.import-sheet[data-step="text"] #import-photo-text {
+  flex: 1 1 0; height: auto; min-height: 120px; resize: none; font-size: 16px; line-height: 1.55;
+}
+.import-sheet[data-step="text"] .form-error:empty { margin: 0; }
+.import-sheet[data-step="text"] .primary-btn { flex-shrink: 0; }
+
 /* Settings → AI models: one row per model, opening the model sheet. */
 .model-row { display: flex; width: 100%; min-height: 60px; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: none; color: var(--ink); text-align: left; }
 .model-row + .model-row { border-top: 1px solid var(--line); }
