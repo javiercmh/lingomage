@@ -9,6 +9,8 @@ jobs:
   checks:
     # Keep testing the minimum supported Python on an image that provides it.
     runs-on: ubuntu-24.04
+    # A hung test would otherwise hold the run for GitHub's six-hour default.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

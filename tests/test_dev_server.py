@@ -1,4 +1,5 @@
 import json
+import os
 import stat
 import sys
 import tempfile
@@ -57,6 +58,13 @@ class DevelopmentServerTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='lingomage-test-')
         self.root = Path(self.temp.name)
+        # A stand-in sign-in, so the tests neither need nor touch the developer's real one (CI has none).
+        codex_home = self.root / 'codex-home'
+        codex_home.mkdir()
+        (codex_home / 'auth.json').write_text('{}', encoding='utf-8')
+        environment = patch.dict(os.environ, {'CODEX_HOME': str(codex_home)})
+        environment.start()
+        self.addCleanup(environment.stop)
         self.mock_server = DevServer(('127.0.0.1', 0), self.root, 'mock')
         self.mock_thread = threading.Thread(target=self.mock_server.serve_forever, daemon=True)
         self.mock_thread.start()
@@ -76,10 +84,16 @@ class DevelopmentServerTests(unittest.TestCase):
         return str(path)
 
     def start_live(self, codex=None):
-        self.live_server = DevServer(('127.0.0.1', 0), self.root, 'chatgpt', codex or self.fake_executable())
-        self.live_server.start_chatgpt()
-        threading.Thread(target=self.live_server.serve_forever, daemon=True).start()
-        return self.live_server
+        server = DevServer(('127.0.0.1', 0), self.root, 'chatgpt', codex or self.fake_executable())
+        try:
+            server.start_chatgpt()
+        except BaseException:
+            server.server_close()
+            raise
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        # Only a serving server goes to tearDown: shutdown() blocks forever on one that never served.
+        self.live_server = server
+        return server
 
     def post(self, server, path, value, headers=None):
         request = urllib.request.Request(
