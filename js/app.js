@@ -640,6 +640,7 @@ createView.addEventListener('touchend', () => {
 async function openServicesSection() {
   window.chimeraSettingsRequested = false;
   window.app2SettingsRequested = false;
+  window.app2OpenSettingsRequested = false;
   servicesExpanded = true;
   setView('settings');
   showSettingsPage('ai');
@@ -1067,7 +1068,7 @@ if (restoredStory) {
   openReader(restoredStory);
 }
 
-if (ai.hostSettings && (window.chimeraSettingsRequested || window.app2SettingsRequested)) openServicesSection();
+if (ai.hostSettings && (window.chimeraSettingsRequested || window.app2SettingsRequested || window.app2OpenSettingsRequested)) openServicesSection();
 // Draw updates from the first load where the host exposes the review bridge.
 if (updates.available && !state.storageBlocked) {
   updates.status().then(async info => {

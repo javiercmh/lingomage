@@ -115,6 +115,7 @@ await new Promise(resolve => setTimeout(resolve, 0));
 assert.equal(app2.el('services-summary').textContent, 'No services added');
 assert.equal(app2.el('service-picker-dialog').open, true, 'app2:open-settings opens the service picker when none are added');
 assert.equal(window.app2SettingsRequested, false, 'app2:open-settings clears the boot flag');
+assert.equal(window.app2OpenSettingsRequested, false, 'the host flag for a cold start is cleared too');
 
 const create = app2.el('view-create');
 app2.el('view-settings').classList.remove('active');

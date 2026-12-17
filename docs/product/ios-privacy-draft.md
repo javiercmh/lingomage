@@ -5,8 +5,8 @@ the final release configuration before publication.
 
 LingoMage stores your stories, language settings, reading progress, learning activity and
 generation checkpoints on your device. Your device backup settings may include app data.
-The app stores AI credentials in this device’s Keychain. Disconnect the provider in App
-settings to remove its saved credential.
+The app stores AI credentials in this device’s Keychain. Disconnect the AI service in the
+app’s settings to remove its saved credential.
 
 When you choose to verify a connection, the app sends your credential to OpenRouter or
 the HTTPS endpoint you entered to check access. If you allow AI generation, the selected
@@ -14,7 +14,7 @@ service receives the instructions and relevant content needed to answer your req
 This can include text you imported or selected, story ideas, learning preferences,
 vocabulary and prior story context. OpenRouter may route requests to a model provider.
 Review your chosen service’s data retention and processing terms before sharing personal
-information. You can revoke permission in App settings. Revoking permission does not
+information. Disconnecting the AI service in the app’s settings withdraws this permission, which does not
 delete information a provider has already received.
 
 Notifications are optional and may appear on the lock screen. Sharing, saving and translation
