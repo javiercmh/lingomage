@@ -180,3 +180,13 @@ for (const locale of ['es-CL', 'de-AT', 'es-419', 'ru']) {
 }
 for (const language of ['German', 'English', 'Spanish', 'Russian', 'Japanese']) assert.equal(polishInstructions(language, '', 'A1').replaceAll(language, 'X').replace('Use kanji and kana without romaji or readings. ', ''), polishInstructions('Italian', '', 'A1').replaceAll('Italian', 'X'), 'no language-specific example phrases');
 console.log('PASS polish stage: every level, level-check findings, English story plan, saved draft, one visible writing step, length check and locale prompt');
+
+// Endings (PED-004): every part has an end, partial or not, and other things may stay open.
+{
+  const {scopeGuide, storyInstructions, planInstructions} = await import('../js/generation/prompts.js');
+  for (const level of ['A1', 'B1', 'C2']) {
+    for (const scope of ['scene', 'chapter']) assert.match(scopeGuide(scope, 'de', level), /Give it an ending.*even a partial one\. Other things may stay open/);
+    assert.match(storyInstructions('German', level, 'Guide.'), /end this part as scopeDescription says/);
+    assert.match(planInstructions('', 'en', level), /The last event is the outcome of the turn/);
+  }
+}
