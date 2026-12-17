@@ -1,6 +1,6 @@
 // AI service detail and model selection, drawn by LingoMage on top of ai.services. The host keeps credentials:
 // connect(service) opens LingoMage's key form where App² can store a key it collected, otherwise App²'s own sheet.
-export function createServiceDetail({ ai, $, t, serviceIcon, connect: connectService = service => ai.services.connect(service.id), permissionsActive = () => false, onEnabled, onChange }) {
+export function createServiceDetail({ ai, $, t, serviceIcon, connect: connectService = service => ai.services.connect(service.id), onChange }) {
   const STATUS = {
     connected: 'Connected',
     connecting: 'Connecting…',
@@ -83,7 +83,7 @@ export function createServiceDetail({ ai, $, t, serviceIcon, connect: connectSer
 
     if (service.connected) {
       content.push(switchRow(t('Use in LingoMage'), service.enabled, async (checked, input) => {
-        try { await ai.services.setEnabled(service.id, checked); if (checked) await onEnabled?.(); await onChange(); }
+        try { await ai.services.setEnabled(service.id, checked); await onChange(); }
         catch (e) { input.checked = !checked; fail(error, e); }
       }));
       const count = service.models?.length;
@@ -95,22 +95,7 @@ export function createServiceDetail({ ai, $, t, serviceIcon, connect: connectSer
           await onChange().catch(() => {});
           input.checked = !!services.find(item => item.id === 'openrouter')?.allowPaid;
         };
-        // Where LingoMage sets its own permissions App² no longer asks, so LingoMage confirms first.
-        const paidConfirm = el('div', 'service-confirm');
-        paidConfirm.hidden = true;
-        const paidRow = switchRow(t('Allow paid models'), !!service.allowPaid, (checked, input) => {
-          if (!checked || !permissionsActive()) { applyPaid(checked, input); return; }
-          input.checked = false;
-          paidConfirm.hidden = false;
-        });
-        const paidInput = paidRow.querySelector('input');
-        const allow = el('button', 'secondary-btn service-danger', t('Allow paid models'));
-        const keepFree = el('button', 'secondary-btn', t('Cancel'));
-        allow.type = keepFree.type = 'button';
-        allow.addEventListener('click', () => { paidConfirm.hidden = true; applyPaid(true, paidInput); });
-        keepFree.addEventListener('click', () => { paidConfirm.hidden = true; });
-        paidConfirm.append(el('p', 'helper', t('Paid models charge your OpenRouter account for each request. Allow them?')), allow, keepFree);
-        content.push(paidRow, paidConfirm);
+        content.push(switchRow(t('Allow paid models'), !!service.allowPaid, applyPaid));
         content.push(el('p', 'helper settings-hint', t('Paid models can spend credits on your OpenRouter account.')));
       }
     }

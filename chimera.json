@@ -11,11 +11,6 @@
     },
     "icon": "icon.png"
   },
-  "capabilities": {
-    "ai": true,
-    "notifications": true,
-    "network": false
-  },
   "ai": {
     "providers": [
       "chatgpt",

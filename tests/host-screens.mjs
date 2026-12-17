@@ -163,27 +163,4 @@ const { t } = await import('../js/core/i18n.js');
   assert.ok(byText(offline, 'Check again'));
 }
 
-// --- Permissions LingoMage sets itself ---------------------------------------------------------------------------
-{
-  const createHostPermissions = await loadFactory('js/host-permissions.js', 'createHostPermissions');
-  const sets = [];
-  let state = { network: false, ai: false, notifications: false, androidNotifications: true };
-  const permissions = {
-    state: async () => ({ ...state }),
-    set: async (capability, allowed) => { sets.push([capability, allowed]); state = { ...state, [capability]: allowed }; return { ...state, reload: false }; },
-  };
-  const older = createHostPermissions({ permissions });
-  assert.equal(await older.init({ permissions: true }), false, 'hosts without selfPermissions keep their own prompts');
-  assert.equal(older.allowed('ai'), true, 'there App² decides');
-  assert.equal(await older.set('ai', true), false);
-  assert.deepEqual(sets, []);
-
-  const own = createHostPermissions({ permissions });
-  assert.equal(await own.init({ selfPermissions: true }), true);
-  assert.deepEqual(sets, [['ai', false]], 'the first call claims consent without changing the answer');
-  assert.equal(own.allowed('ai'), false);
-  await own.set('ai', true);
-  assert.equal(own.allowed('ai'), true);
-  assert.equal(createHostPermissions({ permissions: null }).active, false);
-}
-console.log('PASS host screens: LingoMage’s key form, update review and permissions call App² without App² screens');
+console.log('PASS host screens: key form and update review');

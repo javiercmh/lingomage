@@ -94,7 +94,6 @@ function aiCall(action, extra = {}) {
       const error = new Error(response.data?.message || String(response.data));
       error.code = response.data?.code || 'service';
       // AI is off for LingoMage (it sets its own permissions): the page offers to turn it on.
-      if (error.code === 'permission' && (action === 'start' || action === 'beginSession')) window.dispatchEvent(new Event('lingomage:ai-permission'));
       throw error;
     }
     return response.data;
@@ -175,14 +174,6 @@ export const dataBackup = settingsChannel ? {
   chooseRestore: () => settingsCall('chooseRestore', {}, pickerWait),
   applyRestore: token => settingsCall('applyRestore', { token: String(token) }, pickerWait),
   restoreResult: () => settingsCall('restoreResult'),
-} : null;
-
-// Permissions LingoMage sets from its own screens (host level 14, when status().selfPermissions is true). The first
-// setPermission takes consent over from App², which then shows no prompts for this app. state() ->
-// {network, ai, notifications, androidNotifications}; set() returns the new state.
-export const permissions = settingsChannel ? {
-  state: () => settingsCall('permissionState'),
-  set: (capability, allowed) => settingsCall('setPermission', { capability: String(capability), allowed: Boolean(allowed) }),
 } : null;
 
 export const ai = {

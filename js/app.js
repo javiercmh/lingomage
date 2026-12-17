@@ -1,7 +1,7 @@
 import { localize, t } from './core/i18n.js';
 import { lightTasks } from './core/light-model.js';
 import { hasMultipleLocales, languageKey, localeLabel, selectedLocale } from './core/locales.js';
-import { ai, dataBackup, permissions, textRecognition, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, hasNotificationPermission, openNotificationSettings } from './bridge.js';
+import { ai, dataBackup, textRecognition, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, hasNotificationPermission, openNotificationSettings } from './bridge.js';
 import { createSelectionMenuRouter } from './core/selection-menu.js';
 import { SPEECH_RATES } from './reader/reader-player.js';
 import { parseContent, validateStory } from './generation/learning-validation.js';
@@ -40,7 +40,6 @@ import { createServiceDetail } from './screens/service-detail.js';
 import { createBackupSheet } from './screens/backup-sheet.js';
 import { createKeySheet } from './screens/key-sheet.js';
 import { createUpdateSheet } from './screens/update-sheet.js';
-import { createHostPermissions } from './host-permissions.js';
 import { createReaderSelection } from './reader/reader-selection.js';
 import { createReaderListen } from './reader/reader-listen.js';
 import { createHelpCards } from './reader/help-cards.js';
@@ -294,15 +293,11 @@ let lastAvailableCount = 0;
 // On hosts with ai.services the page draws service management itself; the host only keeps credentials.
 const servicesSupported = ai.services ? ai.services.supported() : Promise.resolve(false);
 let lastListing = null;
-let connectedServiceCount = 0;
-// LingoMage sets its own permissions on hosts that allow it; App² then asks nothing itself.
-const hostPermissions = createHostPermissions({ permissions });
 // LingoMage draws the key form where App² can verify and store a key it collected (host level 14).
 const keyFormSupported = ai.services?.saveKeySupported ? ai.services.saveKeySupported() : Promise.resolve(false);
 const keySheet = createKeySheet({
   ai, t, toast,
-  // Connecting a service here is the user's go-ahead for AI requests.
-  onSaved: async () => { await hostPermissions.set('ai', true).catch(() => {}); await refreshServices(); }
+  onSaved: refreshServices
 });
 async function connectService(service) {
   if (service.kind !== 'chatgpt' && await keyFormSupported) keySheet.open(service);
@@ -310,8 +305,6 @@ async function connectService(service) {
 }
 const serviceDetail = createServiceDetail({
   ai, $, t, serviceIcon, connect: connectService,
-  permissionsActive: () => hostPermissions.active,
-  onEnabled: () => hostPermissions.set('ai', true).catch(() => {}),
   onChange: () => refreshServices()
 });
 const SERVICE_STATES = {
@@ -435,14 +428,12 @@ async function refreshServices() {
       $('services-summary').textContent = t('{names} · hidden from apps', { names: connectedNames.join(', ') });
     }
     paintServicesHeader(rows.length);
-    connectedServiceCount = rows.length;
     if (!available.length && $('service-picker-dialog')?.open) $('service-picker-dialog').close();
     if (focused) [...rows, ...available].find(row => row.dataset.service === focused)?.focus({preventScroll:true});
     $('host-notifications').hidden = !status.notifications;
     if (listing && status.notifications) paintNotificationsRow();
     $('host-backup').hidden = !status.backup;
     backupSheet.setBridged(status.dataBackup === true);
-    (hostPermissions.active ? hostPermissions.refresh() : hostPermissions.init(status)).then(paintAiPermission, () => {});
     $('service-error').hidden = true;
     paintAiLinkSummary();
   } catch { if (revision === serviceRevision) { serviceError(); paintAiLinkSummary(); } }
@@ -552,37 +543,6 @@ $('host-notifications').addEventListener('click', () => {
   else openNotificationSettings();
 });
 $('host-backup').addEventListener('click', () => backupSheet.open());
-// AI requests switch and consent prompt, shown where LingoMage sets its own permissions.
-function paintAiPermission() {
-  $('ai-permission-setting').hidden = !hostPermissions.active || !connectedServiceCount;
-  if (hostPermissions.active) $('ai-permission').checked = hostPermissions.allowed('ai');
-}
-$('ai-permission').addEventListener('change', async () => {
-  const wanted = $('ai-permission').checked;
-  try { await hostPermissions.set('ai', wanted); }
-  catch { toast(t('Couldn’t change this setting. Try again.'), { error: true }); }
-  paintAiPermission();
-});
-$('ai-permission-cancel').addEventListener('click', () => $('ai-permission-dialog').close());
-$('ai-permission-confirm').addEventListener('click', async () => {
-  $('ai-permission-error').hidden = true;
-  try {
-    await hostPermissions.set('ai', true);
-    $('ai-permission-dialog').close();
-    paintAiPermission();
-    toast(t('AI requests are on. Try again.'));
-  } catch {
-    $('ai-permission-error').textContent = t('Couldn’t change this setting. Try again.');
-    $('ai-permission-error').hidden = false;
-  }
-});
-window.addEventListener('lingomage:ai-permission', async () => {
-  if (!hostPermissions.active || $('ai-permission-dialog').open) return;
-  await hostPermissions.refresh().catch(() => null);
-  if (hostPermissions.allowed('ai')) return;
-  $('ai-permission-error').hidden = true;
-  $('ai-permission-dialog').showModal?.();
-});
 // Updates drawn by LingoMage (host level 14, status().review); older hosts open App²'s review instead.
 const updateSheet = createUpdateSheet({
   updates, toast,
@@ -793,8 +753,6 @@ const {
 } = createGenerationStatusUi({
   $, generationLive: (...args) => generationLive(...args),
   onNotificationStatus: () => { if (lastListing && !$('host-notifications').hidden) paintNotificationsRow(); },
-  // Asking for notifications is the go-ahead where LingoMage sets its own permissions; Android asks next.
-  grantNotifications: () => hostPermissions.active && !hostPermissions.allowed('notifications') ? hostPermissions.set('notifications', true) : null,
   state, trySaveSettings, vocabWarmup
 });
 const {
@@ -1110,8 +1068,7 @@ if (restoredStory) {
 }
 
 if (ai.hostSettings && (window.chimeraSettingsRequested || window.app2SettingsRequested)) openServicesSection();
-// Host level 14: LingoMage sets its own permissions and draws updates from the first load.
-if (ai.hostSettings && !state.storageBlocked) ai.hostSettings('status').then(status => hostPermissions.init(status)).then(paintAiPermission, () => {});
+// Draw updates from the first load where the host exposes the review bridge.
 if (updates.available && !state.storageBlocked) {
   updates.status().then(async info => {
     if (info?.review !== true) return;

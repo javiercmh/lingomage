@@ -9,7 +9,7 @@ import { ai, hasNotificationPermission, requestNotificationPermission, openNotif
 import { continueChapterNumber } from '../core/story-model.js';
 
 export function createGenerationStatusUi({
-  $, generationLive, grantNotifications, onNotificationStatus, state, trySaveSettings, vocabWarmup
+  $, generationLive, onNotificationStatus, state, trySaveSettings, vocabWarmup
 }) {
   // Field locks that follow generation state; also reapplied after controls that share them are rebuilt.
   // Stage checklist and segmented bar for the waiting screens. Timing is in memory only: it describes this
@@ -154,11 +154,8 @@ export function createGenerationStatusUi({
     permissionTimer.unref?.(); // Node tests: never keep the process alive
   }
   function askNotificationPermission() {
-    // Where LingoMage sets its own permissions, it turns notifications on before Android's prompt.
-    const ask = () => { requestNotificationPermission(); watchPermission(); };
-    const granting = grantNotifications?.();
-    if (!granting) { ask(); return; }
-    granting.catch(() => {}).then(ask);
+    requestNotificationPermission();
+    watchPermission();
   }
   function allowNotifications() {
     if (allowAsked && openNotificationSettings()) return;
