@@ -69,7 +69,7 @@ function usageLimitReason(op, failure) {
   const saved = parts.length > 1 ? ` ${parts.filter(([, part]) => part.done).length} of ${parts.length} note parts are saved.` : SAVED;
   if (failure.phase === 'start') return `The AI service reported a rate limit, so the next step did not start.${saved} Wait a minute, then tap Resume. If it keeps happening, turn off Settings → Advanced → Allow concurrent requests.`;
   const message = failureInfo(new Error(failure.message), op.stage).message;
-  return `The AI provider reported a rate limit or usage limit: ${message}${saved} Resume ${parts.length > 1 ? 'runs the missing parts one at a time' : 'runs the unfinished step again'}; if the limit is your plan's quota, it fails again until the quota resets.`;
+  return `The AI service reported a rate limit or usage limit: ${message}${saved} Resume ${parts.length > 1 ? 'runs the missing parts one at a time' : 'runs the unfinished step again'}; if the limit is your plan's quota, it fails again until the quota resets.`;
 }
 export const recoverySummary = op => localize(englishSummary(op));
 function englishSummary(op) {

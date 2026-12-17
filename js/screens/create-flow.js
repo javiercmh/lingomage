@@ -35,7 +35,7 @@ export function createCreateFlow({
     if (!runtime.backgroundRun && (state.requestId || state.readerEditBusy || state.readerHelpBusy)) { $('form-error').textContent = t('Finish the current AI request before generating another story.'); return; }
     // A missing level is a form mistake, not a stopped generation: say so at the field and go there.
     if (!$('difficulty').value) { $('difficulty-error').textContent = t('Choose a reading level before generating.'); $('difficulty').setAttribute('aria-invalid', 'true'); $('difficulty').focus(); return; }
-    if (!ai.available) { $('form-error').textContent = t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect a provider, then return here.'); return; }
+    if (!ai.available) { $('form-error').textContent = t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect an AI service, then return here.'); return; }
     // The card answers the tap at once; providers and the model list are looked up behind it.
     $('story-form').hidden = true; $('loading-card').hidden = false; { const root = createProgressRoot(); root.hidden = true; delete root.dataset.signature; }
     runtime.creatingStory = true; setReaderGeneration({storyId:null,phase:'working',message:t('Writing your story…')});
@@ -86,7 +86,7 @@ export function createCreateFlow({
       return;
     }
     const canOpen = await canOpenAiSetup();
-    $('form-error').textContent = canOpen ? t('Connect an AI provider in App² to write stories.') : t('Open App² → Settings → AI and connect a provider, then return here.');
+    $('form-error').textContent = canOpen ? t('Connect an AI service in App² to write stories.') : t('Open App² → Settings → AI and connect an AI service, then return here.');
     $('form-ai-setup').hidden = !canOpen;
   }
   $('form-ai-setup').addEventListener('click', () => {

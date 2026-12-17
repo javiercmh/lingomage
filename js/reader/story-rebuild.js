@@ -99,7 +99,7 @@ export function createStoryRebuild({
     if (state.checkpointBlocked || runtime.pipeline?.records.length) { $('notes-rebuild-dialog').close(); if (runtime.pipeline?.records.length) showPendingRecovery(); else showStorageErrors(); return; }
     const fail = message => { if (report) report(localize(message)); else $('notes-rebuild-error').textContent = localize(message); };
     if (pendingDeletionBlocked() || state.readerEditBusy || state.readerHelpBusy) { fail(t('Another AI request is still running. Wait for it to finish.')); return; }
-    if (ai.available === false) { fail(t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect a provider, then return here.')); return; }
+    if (ai.available === false) { fail(t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect an AI service, then return here.')); return; }
     if (!String(state.model || '').trim()) { fail(t('No AI model is selected. Open Settings and choose an AI model first.')); return; }
     if (Array.isArray(state.models) && !state.models.some(item => item.id === state.model)) { fail(t('The selected AI model is not available now. Open Settings and choose an available model.')); return; }
     const difficulty = version.difficulty || story.difficulty, key = languageKey(story.language), locale = resolveLocale(story.language);
@@ -139,7 +139,7 @@ export function createStoryRebuild({
       await releaseSavedInference();
       // Check configuration before discarding the old cache.
       workspaceStorage.assertWritable();
-      if (!ai.available) throw new Error(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Connect an AI provider in App² Settings → AI first.');
+      if (!ai.available) throw new Error(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Connect an AI service in App² Settings → AI first.');
       if (!state.models.some(model => model.id === config.model)) throw new Error(String(config.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model first.');
       if (request.cancelledByUser) throw new Error('Request cancelled.');
       const rebuild = beginMemoryRebuild(story, selectedPath(story), persistReaderStory);

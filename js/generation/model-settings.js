@@ -11,9 +11,9 @@ export function createModelSettings({
 }) {
   let modelRefreshVersion = 0;
   // Host-aware wording: inside an integrated host (App² 12+ or a standalone build) services live in LingoMage Settings.
-  $('model-footer').textContent = t(ai.hostSettings ? 'Manage AI services in Settings.' : 'Connect more providers in App² → Settings → AI.');
+  $('model-footer').textContent = t(ai.hostSettings ? 'Manage AI services in Settings.' : 'Connect more AI services in App² → Settings → AI.');
   function createNote(text) { const note = $('create-ai-note'); note.textContent = text || ''; note.hidden = !text; }
-  const setupNote = () => createNote(t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect a provider, then return here.'));
+  const setupNote = () => createNote(t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect an AI service, then return here.'));
   async function refreshModels() {
     if (state.storageBlocked) return;
     const refreshVersion = ++modelRefreshVersion;
@@ -31,10 +31,10 @@ export function createModelSettings({
         const helper = $('ai-setup').querySelector('.helper');
         helper.textContent = ai.developmentLive
           ? t('ChatGPT is not connected in Codex. Run `codex login`, then restart the development server with --chatgpt.')
-          : t('Open App² → Settings → AI, then connect a provider. Return here when it’s ready.');
+          : t('Open App² → Settings → AI, then connect an AI service. Return here when it’s ready.');
         $('ai-setup-open').hidden = true;
         if (!ai.developmentLive && await canOpenAiSetup() && refreshVersion === modelRefreshVersion) {
-          helper.textContent = t('Connect an AI provider in App² to write stories.');
+          helper.textContent = t('Connect an AI service in App² to write stories.');
           $('ai-setup-open').hidden = false;
         }
         return;

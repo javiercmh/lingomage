@@ -33,7 +33,7 @@ for (const [name, supported, shown] of [['supporting host', true, true], ['older
   await api.refreshModels();
   assert.equal($('ai-setup').hidden, false, `${name}: the setup card is shown`);
   assert.equal($('ai-setup-open').hidden, !shown, `${name}: Set up AI is ${shown ? 'shown' : 'hidden'}`);
-  assert.match(helper.textContent, shown ? /^Connect an AI provider in App²/ : /^Open App² → Settings → AI/, `${name}: helper text`);
+  assert.match(helper.textContent, shown ? /^Connect an AI service in App²/ : /^Open App² → Settings → AI/, `${name}: helper text`);
   if (shown) { await $('ai-setup-open').dispatch('click'); assert.equal(fake.opened(), 1, 'the button opens App² Settings → AI'); }
 }
 
@@ -77,7 +77,7 @@ for (const [supported, shown] of [[true, true], [false, false]]) {
   createCreateFlow(deps({ $, state, runtime: {}, createProgressRoot: () => ({ dataset: {} }), setReaderGeneration() {}, renderCheckpointRecovery() {}, renderReaderGeneration() {} }));
   await $('story-form').dispatch('submit');
   assert.equal($('form-ai-setup').hidden, !shown, `Create form: Set up AI ${shown ? 'shown' : 'hidden'}`);
-  assert.match($('form-error').textContent, shown ? /^Connect an AI provider in App²/ : /^Open App² → Settings → AI/);
+  assert.match($('form-error').textContent, shown ? /^Connect an AI service in App²/ : /^Open App² → Settings → AI/);
   if (shown) { await $('form-ai-setup').dispatch('click'); assert.equal(fake.opened(), 1); }
 }
 {
