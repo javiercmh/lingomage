@@ -12,7 +12,7 @@ The full catalog, with what each file contains and when to read it, is in [`AGEN
 | [pedagogy/](pedagogy/README.md) | Pedagogical decisions (PED-NNN): why the app teaches the way it does |
 | [research/](research/README.md) | Evidence reviews and `references.bib` |
 | [languages/](languages/README.md) | Per-language rules |
-| [product/](product/features.md) | Current features and future directions |
+| [product/](product/features.md) | Current features, future directions and the [iOS privacy policy draft](product/ios-privacy-draft.md) |
 | [evaluation/](evaluation/learning-evaluation-plan.md) | Learning evaluation plan, generation tests |
 
 For a paper: decisions and rationale in `pedagogy/`, evidence in `research/`, methods and results of model and prompt tests in `evaluation/generation-tests/`, planned learning evaluation in `evaluation/learning-evaluation-plan.md`, system description in `architecture/`. Manuscripts, studies and their data are [kept elsewhere](../AGENTS.md#this-repository-or-the-research-one).
