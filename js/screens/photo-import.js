@@ -1,4 +1,4 @@
-// Library → Import story → Photos: reads the text of photographed pages with the Photo model, one request per photo.
+// Library → Import story → Photos: reads the text of photographed pages with the Photo import model, one request per photo.
 // The result is plain text the learner checks and edits (js/screens/import-dialog.js) before it becomes a story, so
 // nothing here is saved and a request is acknowledged as soon as its text is held in memory. Photos leave the device
 // only as downscaled JPEGs sent to the learner's own AI provider.

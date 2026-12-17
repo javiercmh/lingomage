@@ -1,4 +1,4 @@
-// Library → Import story → Photos: reading replies, preparing photos, the Photo model choice and the request loop.
+// Library → Import story → Photos: reading replies, preparing photos, the Photo import model choice and the request loop.
 import assert from 'node:assert/strict';
 import { PHOTO_INSTRUCTIONS, PHOTO_NO_TEXT, PHOTO_UNCLEAR } from '../js/generation/prompts.js';
 import { photoModelChoice, readsPhotos } from '../js/core/photo-model.js';
@@ -42,7 +42,7 @@ console.log('PASS photo replies are cleaned, counted and joined');
 }
 console.log('PASS photos are scaled to JPEG and unreadable ones are refused');
 
-// The Photo model: its own choice, else the story model; never a model known to be text only.
+// The Photo import model: its own choice, else the story model; never a model known to be text only.
 {
   const models = [
     { id: 'story', name: 'Story', reasoningLevels: ['low', 'high'] },
@@ -53,7 +53,7 @@ console.log('PASS photos are scaled to JPEG and unreadable ones are refused');
   const base = { providerId: 'p', models, model: 'story', photoModel: '', photoReasoning: '' };
   assert.equal(readsPhotos(models[0]), true, 'a model that does not say is tried');
   assert.equal(readsPhotos(models[2]), false);
-  assert.deepEqual(photoModelChoice({ ...base }), { providerId: 'p', model: models[0], reasoning: 'low' }, 'no Photo model: the story model at the lowest effort');
+  assert.deepEqual(photoModelChoice({ ...base }), { providerId: 'p', model: models[0], reasoning: 'low' }, 'no Photo import model: the story model at the lowest effort');
   assert.equal(photoModelChoice({ ...base, photoModel: 'eye' }).reasoning, 'minimal', 'the lowest offered effort is the default');
   assert.equal(photoModelChoice({ ...base, photoModel: 'eye', photoReasoning: 'medium' }).reasoning, 'medium', 'the learner\'s effort wins');
   assert.equal(photoModelChoice({ ...base, photoModel: 'plain' }).reasoning, '', 'no low effort offered: the provider default');
@@ -64,7 +64,7 @@ console.log('PASS photos are scaled to JPEG and unreadable ones are refused');
   assert.equal(photoModelChoice({ ...base, photoModel: 'gone' }).model, models[0], 'a model no longer offered means the story model');
   assert.equal(resolveEffort(models[1], '', 'story', 'p'), '', 'the story role keeps the provider default');
 }
-console.log('PASS the Photo model falls back to the story model and refuses text-only models');
+console.log('PASS the Photo import model falls back to the story model and refuses text-only models');
 
 // The request loop.
 {

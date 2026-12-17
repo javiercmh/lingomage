@@ -217,7 +217,7 @@ export function createImportDialog({
 
   // --- Photos: choose, read, check the text -------------------------------------------------------
   const photoCount = n => tn(n, '{n} photo', '{n} photos');
-  const photoProblem = problem => ({ none: t('Choose an AI model in Settings → AI models first.'), 'text-only': t('Your Photo model cannot read photos. Choose another in Settings → AI models.'), 'story-text-only': t('Your Story model cannot read photos. Choose a Photo model in Settings → AI models.') })[problem];
+  const photoProblem = problem => ({ none: t('Choose an AI model in Settings → AI models first.'), 'text-only': t('Your Photo import model cannot read photos. Choose another in Settings → AI models.'), 'story-text-only': t('Your Story model cannot read photos. Choose a Photo import model in Settings → AI models.') })[problem];
   function pickPhotos() {
     if (reader.busy || state.importingStory) return;
     const choice = photoModelChoice(state);

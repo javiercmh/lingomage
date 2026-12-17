@@ -955,6 +955,10 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 .light-tasks[hidden] { display: none; }
 .light-tasks > legend { padding: 0; margin-bottom: 2px; }
 .light-tasks .settings-check { min-height: 44px; }
+/* Inside the chosen light model's card, under its effort. */
+.model-choice .light-tasks { margin: 0 12px; padding: 0 4px 12px; border-top: 1px solid var(--line); }
+.model-choice .light-tasks > legend { float: left; width: 100%; margin: 12px 0 2px; }
+.model-choice .light-tasks > legend + * { clear: left; }
 .retry-broken-hint { margin-bottom: 0; }
 .settings-advanced { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line, rgba(255,255,255,.08)); }
 .settings-advanced > summary { display: flex; min-height: 44px; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }

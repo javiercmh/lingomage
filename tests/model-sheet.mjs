@@ -33,8 +33,19 @@ function fixture(given = {}) {
 }
 {
   const f = fixture({ model: 'a' });
-  await f.open('light'); assert.equal(f.$('light-tasks').hidden, true);
-  await f.press('model:b'); assert.equal(f.state.lightModel, 'b'); assert.equal(f.dialog.open, true); assert.equal(f.$('light-tasks').hidden, false);
+  const tasks = () => f.nodes().filter(n => n.className === 'light-tasks');
+  const boxes = () => f.nodes().filter(n => n.dataset?.key?.startsWith('task:'));
+  await f.open('light'); assert.equal(tasks().length, 0, 'Same as story model has no tasks');
+  await f.press('model:b'); assert.equal(f.state.lightModel, 'b'); assert.equal(f.dialog.open, true);
+  const card = f.nodes().find(n => n.className === 'model-choice on');
+  assert.equal(card.children.at(-1).className, 'light-tasks', 'the tasks sit in the chosen model\'s card, not after the list');
+  assert.deepEqual(boxes().map(n => [n.dataset.key, n.checked]), [['task:notes', false], ['task:readings', false], ['task:memory', false], ['task:explanations', false], ['task:examples', false]].map(([k]) => [k, ['task:notes', 'task:readings', 'task:memory'].includes(k)]), 'the default tasks are ticked');
+  const examples = boxes().find(n => n.dataset.key === 'task:examples'); examples.checked = true; await examples.dispatch('change');
+  assert.deepEqual(f.state.lightTasks, ['notes', 'readings', 'memory', 'examples']);
+  const notes = boxes().find(n => n.dataset.key === 'task:notes'); notes.checked = false; await notes.dispatch('change');
+  assert.deepEqual(f.state.lightTasks, ['readings', 'memory', 'examples'], 'each tick saves in the canonical order');
+  f.state.models.push({ id: 'c', name: 'Gemini · other', group: 'Gemini', label: 'other', reasoningLevels: ['low'] }); f.sheet.paint();
+  await f.press('model:c'); assert.deepEqual(boxes().filter(n => n.checked).map(n => n.dataset.key), ['task:readings', 'task:memory', 'task:examples'], 'the ticks carry over to another light model');
   await f.press('model:'); assert.equal(f.state.lightModel, ''); assert.equal(f.dialog.open, false);
 }
 {
@@ -111,17 +122,17 @@ function fixture(given = {}) {
   { // Photos: a third role once the host can send images.
     const photoCatalog = [...catalog, ...[['gpt-6-luna', 'ChatGPT'], ['gemini-3.5-flash-lite', 'Gemini'], ['claude-haiku-5-5', 'Claude']].map(([id, group]) => ({ id, name: id, group, label: id, reasoningLevels: levels }))];
     const p = fixture({ models: photoCatalog, imagesSupported: true }); p.sheet.paint();
-    assert.deepEqual(parts(p).slice(-5), ['Light model', 'gpt-6.1-terra · Medium', 'Photo model', 'gpt-6-luna · Low', 'Use this setup']);
-    key(p, 'setup:Claude').dispatch('click'); assert.deepEqual(parts(p).slice(-3), ['Photo model', 'claude-haiku-5-5 · Low', 'Use this setup'], 'Haiku low reads photos for Claude');
+    assert.deepEqual(parts(p).slice(-5), ['Light model', 'gpt-6.1-terra · Medium', 'Photo import model', 'gpt-6-luna · Low', 'Use this setup']);
+    key(p, 'setup:Claude').dispatch('click'); assert.deepEqual(parts(p).slice(-3), ['Photo import model', 'claude-haiku-5-5 · Low', 'Use this setup'], 'Haiku low reads photos for Claude');
     press(p, 'setup-apply');
     assert.deepEqual([p.state.photoModel, p.state.photoReasoning], ['claude-haiku-5-5', '']);
     assert.deepEqual(parts(p), ['Claude recommended', 'In use']);
-    p.state.photoModel = ''; p.sheet.paint(); assert.deepEqual(parts(p), ['Claude recommended', 'Photo model differs', 'Use recommended']);
+    p.state.photoModel = ''; p.sheet.paint(); assert.deepEqual(parts(p), ['Claude recommended', 'Photo import model differs', 'Use recommended']);
     p.state.lightModel = ''; p.sheet.paint(); assert.deepEqual(parts(p), ['Claude recommended', 'More than one model differs', 'Use recommended']);
     const noImages = fixture({ models: photoCatalog, imagesSupported: false }); noImages.sheet.paint();
-    assert.equal(parts(noImages).includes('Photo model'), false, 'a host that cannot send images hides the photo line');
+    assert.equal(parts(noImages).includes('Photo import model'), false, 'a host that cannot send images hides the photo line');
     const textOnly = fixture({ models: photoCatalog.map(m => m.id === 'gpt-6-luna' ? { ...m, images: false } : m), imagesSupported: true }); textOnly.sheet.paint();
-    assert.equal(parts(textOnly).includes('Photo model'), false, 'a recommended photo model that reads no images is left out');
+    assert.equal(parts(textOnly).includes('Photo import model'), false, 'a recommended photo model that reads no images is left out');
   }
 }
 console.log('PASS model rows and sheet');

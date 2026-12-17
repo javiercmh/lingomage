@@ -49,7 +49,7 @@ export function createModelSettings({
       const response = await ai.models(provider.id);
       if (refreshVersion !== modelRefreshVersion) return;
       state.models = response.models || [];
-      // Hosts that cannot send images to the AI hide the Photo model and the Photos import.
+      // Hosts that cannot send images to the AI hide the Photo import model and the Photos import.
       state.imagesSupported = await ai.imagesSupported();
       if (refreshVersion !== modelRefreshVersion) return;
       if (!state.models.some(model => model.id === state.model)) { state.model = ''; state.reasoning = ''; }

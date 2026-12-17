@@ -1,5 +1,5 @@
-// Settings → AI models: the Story model and Light model rows, and the sheet that picks a model with its reasoning
-// effort (and, for the light model, its tasks). Every choice applies immediately.
+// Settings → AI models: the Story model, Light model and Photo import model rows, and the sheet that picks a model
+// with its reasoning effort (and, for the light model, its tasks). Every choice applies immediately.
 import { t } from '../core/i18n.js';
 import { LIGHT_TASKS, lightTasks } from '../core/light-model.js';
 import { availableSetups, modelParts, resolveEffort, setupDifferences, suggestedEffort } from '../core/model-suggestions.js';
@@ -65,10 +65,27 @@ export function createModelSheet({ $, state, trySaveSettings }) {
       effort.append(helper, levels);
       card.append(effort);
     }
+    // The chosen light model carries its task checkboxes, so they sit where the learner just tapped
+    // instead of after the last model of a long list. The ticks are not per model: they carry over.
+    if (on && model && kind === 'light') card.append(taskList());
     return card;
   }
+  const TASK_LABELS = { notes: 'Vocabulary notes (including Define)', readings: 'Japanese readings', memory: 'Story context summaries', explanations: 'Explanations and follow-ups', examples: 'Examples' };
+  function taskList() {
+    const set = element('fieldset', 'light-tasks'), ticked = lightTasks(state);
+    set.append(element('legend', 'field-label', t('Use it for')));
+    LIGHT_TASKS.forEach(task => {
+      const label = element('label', 'settings-check light-task-check'), box = element('input');
+      box.type = 'checkbox'; box.checked = ticked.includes(task); box.dataset.key = `task:${task}`;
+      box.addEventListener('change', () => chooseTask(task, box.checked));
+      label.append(box, ' ' + t(TASK_LABELS[task]));
+      set.append(label);
+    });
+    set.append(element('p', 'helper settings-hint', t('Unticked tasks use the story model.')));
+    return set;
+  }
   function paintSheet() {
-    $('model-dialog-title').textContent = { story: t('Story model'), light: t('Light model'), photo: t('Photo model') }[kind];
+    $('model-dialog-title').textContent = { story: t('Story model'), light: t('Light model'), photo: t('Photo import model') }[kind];
     $('model-dialog-subtitle').textContent = { story: t('Writes stories, examples and explanations.'), light: t('An optional faster model for lighter tasks.'), photo: t('Reads the text of photos when you import a story. Models that cannot read images are not listed.') }[kind];
     const groups = new Map();
     if (kind !== 'story') groups.set(null, [null]);
@@ -82,9 +99,6 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     }));
     // Rebuilding the list must not drop keyboard focus.
     if (key) [...dialog.querySelectorAll('[data-key]')].find(node => node.dataset.key === key)?.focus({ preventScroll: true });
-    $('light-tasks').hidden = kind !== 'light' || !chosen('light');
-    const ticked = lightTasks(state);
-    document.querySelectorAll('[data-light-task]').forEach(box => { box.checked = ticked.includes(box.dataset.lightTask); });
   }
   // The recommended setup of one provider above the rows: a card that applies it, or, once its models are in use,
   // a line that says whether they still are.
@@ -102,7 +116,7 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     if (best.differences.length < (best.setup.photo ? 3 : 2)) {
       const line = element('div', 'setup-line'), text = element('span', 'share-row-text');
       text.append(element('b', '', t('{provider} recommended', { provider: best.setup.provider })),
-        element('small', 'helper', best.differences.length ? t(best.differences.length > 1 ? 'More than one model differs' : { story: 'Story model differs', light: 'Light model differs', photo: 'Photo model differs' }[best.differences[0]]) : t('In use')));
+        element('small', 'helper', best.differences.length ? t(best.differences.length > 1 ? 'More than one model differs' : { story: 'Story model differs', light: 'Light model differs', photo: 'Photo import model differs' }[best.differences[0]]) : t('In use')));
       line.append(text);
       if (best.differences.length) {
         const reset = element('button', 'link-btn', t('Use recommended')); reset.type = 'button';
@@ -125,7 +139,7 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     for (const which of ['story', 'light', 'photo']) {
       const model = shown[which]; if (!model) continue;
       const effort = resolveEffort(model, '', which, state.providerId);
-      list.append(element('dt', '', t({ story: 'Story model', light: 'Light model', photo: 'Photo model' }[which])),
+      list.append(element('dt', '', t({ story: 'Story model', light: 'Light model', photo: 'Photo import model' }[which])),
         element('dd', '', parts(model).label + (effort ? ` · ${effortName(effort)}` : '')));
     }
     const use = element('button', 'primary-btn setup-apply', t('Use this setup')); use.type = 'button';
@@ -159,6 +173,7 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     if (dialog.open && !(model && (kind === 'light' || model.reasoningLevels?.length))) dialog.close();
   }
   function chooseEffort(level) { state[FIELDS[kind][1]] = level; save(); }
+  function chooseTask(task, on) { const ticked = lightTasks(state); state.lightTasks = LIGHT_TASKS.filter(item => item === task ? on : ticked.includes(item)); save(); }
   function open(which) {
     if (!state.models?.length || state.storageBlocked) return;
     kind = which; paintSheet(); dialog.showModal();
@@ -168,8 +183,5 @@ export function createModelSheet({ $, state, trySaveSettings }) {
   $('model-dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => $(`${kind}-model-open`).focus());
-  document.querySelectorAll('[data-light-task]').forEach(box => box.addEventListener('change', () => {
-    state.lightTasks = LIGHT_TASKS.filter(task => document.querySelector(`[data-light-task="${task}"]`).checked); save();
-  }));
   return { paint, close: () => { if (dialog.open) dialog.close(); } };
 }
