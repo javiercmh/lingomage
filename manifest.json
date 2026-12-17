@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.8.1",
+  "version": "1.9.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -280,6 +280,13 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.9.0": [
+        "Import a story by photographing printed pages (needs a current App² and a model that reads images)",
+        "Check yourself: get AI feedback on your answer, plus a sample answer",
+        "Regenerate Explain further answers and example sets, with an editable question",
+        "Pick models with a recommended setup for each AI service",
+        "Create names the model that will write your story; clearer errors that stay until you close them"
+      ],
       "1.8.1": ["Choose Add AI service in Settings to connect a provider. Native connection dialogs now follow your theme."],
       "1.8.0": ["Manage AI connections and backups from Profile → Settings in the standalone app."],
       "1.7.0": [
