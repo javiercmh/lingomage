@@ -929,6 +929,8 @@ export default {
   '{count} of {total}': '{count} von {total}',
   'Reading your photos': 'Fotos werden gelesen',
   'Photo import model': 'Modell für Fotoimport',
+  'On-device text recognition': 'Texterkennung auf dem Gerät',
+  'Free and offline. Photos stay on this device.': 'Kostenlos und offline. Fotos bleiben auf diesem Gerät.',
   'Reads the text of photos when you import a story. Models that cannot read images are not listed.': 'Liest den Text von Fotos, wenn du eine Geschichte importierst. Modelle, die keine Bilder lesen können, werden nicht angezeigt.',
   'Choose an AI model in Settings → AI models first.': 'Wähle zuerst unter Einstellungen → KI-Modelle ein KI-Modell.',
   'Your Photo import model cannot read photos. Choose another in Settings → AI models.': 'Dein Modell für Fotoimport kann keine Fotos lesen. Wähle unter Einstellungen → KI-Modelle ein anderes.',

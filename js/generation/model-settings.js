@@ -2,7 +2,7 @@
 // generation preference controls. Choosing a model: js/generation/model-sheet.js.
 // The code is the former app.js section, moved verbatim; app.js calls createModelSettings where it used to be.
 import { t } from '../core/i18n.js';
-import { ai } from '../bridge.js';
+import { ai, textRecognition } from '../bridge.js';
 import { bindAiSetupButton, canOpenAiSetup } from '../core/ai-setup.js';
 
 export function createModelSettings({
@@ -18,6 +18,9 @@ export function createModelSettings({
     if (state.storageBlocked) return;
     const refreshVersion = ++modelRefreshVersion;
     $('ai-models-error').hidden = true;
+    // The device's own text recognition does not depend on an AI service: photos can be imported without one.
+    state.deviceTextRecognition = (await textRecognition.availability().catch(() => null))?.available === true;
+    if (refreshVersion !== modelRefreshVersion) return;
     if (!ai.available) { setupNote(); $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close(); return; }
     try {
       const {providers} = await ai.providers();
@@ -49,7 +52,8 @@ export function createModelSettings({
       const response = await ai.models(provider.id);
       if (refreshVersion !== modelRefreshVersion) return;
       state.models = response.models || [];
-      // Hosts that cannot send images to the AI hide the Photo import model and the Photos import.
+      // Hosts that cannot send images to the AI and have no text recognition of their own hide the Photo import model
+      // and the Photos import.
       state.imagesSupported = await ai.imagesSupported();
       if (refreshVersion !== modelRefreshVersion) return;
       if (!state.models.some(model => model.id === state.model)) { state.model = ''; state.reasoning = ''; }

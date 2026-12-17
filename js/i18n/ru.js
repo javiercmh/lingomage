@@ -929,6 +929,8 @@ export default {
   '{count} of {total}': '{count} из {total}',
   'Reading your photos': 'Чтение фотографий',
   'Photo import model': 'Модель для импорта фото',
+  'On-device text recognition': 'Распознавание текста на устройстве',
+  'Free and offline. Photos stay on this device.': 'Бесплатно и без интернета. Фото остаются на этом устройстве.',
   'Reads the text of photos when you import a story. Models that cannot read images are not listed.': 'Читает текст с фотографий при импорте истории. Модели, которые не умеют читать изображения, не показываются.',
   'Choose an AI model in Settings → AI models first.': 'Сначала выберите модель ИИ в Настройки → Модели ИИ.',
   'Your Photo import model cannot read photos. Choose another in Settings → AI models.': 'Ваша модель для импорта фото не умеет читать фотографии. Выберите другую в Настройки → Модели ИИ.',

@@ -10,14 +10,14 @@ import { TEXT_IMPORT_MAX_BYTES, blocksText, decodeText, detectLanguage, fitChapt
 
 const BACK = { marker: 'chapters', chapter: 'chapters', chapters: 'details', details: 'choose', photos: 'choose', text: 'choose' };
 export function createImportDialog({
-  $, LANGUAGES, LEVELS, aiSession, ai, fillLevelOptions, libraryChanged, openReader, persistStories, state, toast,
-  workspaceStorage
+  $, LANGUAGES, LEVELS, aiSession, ai, fillLevelOptions, libraryChanged, openReader, persistStories, state, textRecognition,
+  toast, workspaceStorage
 }) {
   const dialog = $('import-dialog'), body = $('import-body');
   let draft = null, step = 'choose', chapterIndex = 0, listScroll = 0;
   // Photos being read: the prepared images, one result each, and the text the learner is checking.
   let photos = null;
-  const reader = createPhotoReader({ ai, aiSession, state });
+  const reader = createPhotoReader({ ai, aiSession, state, textRecognition });
 
   const make = (tag, className = '', text = '') => { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; if (tag === 'button') node.type = 'button'; return node; };
   const button = (className, text, action) => { const node = make('button', className, text); node.addEventListener('click', action); return node; };
@@ -49,7 +49,7 @@ export function createImportDialog({
   function render() {
     dialog.dataset.step = step;
     $('import-choose').hidden = step !== 'choose'; body.hidden = step === 'choose';
-    $('import-photos').hidden = !state.imagesSupported;
+    $('import-photos').hidden = !state.imagesSupported && !state.deviceTextRecognition;
     $('import-back').hidden = !backStep(); $('import-close').hidden = Boolean(backStep());
     body.replaceChildren();
     if (step === 'choose') heading(t('Import a story'));
@@ -241,7 +241,7 @@ export function createImportDialog({
   async function runPhotos() {
     const current = photos, choice = photoModelChoice(state);
     if (!current || choice.problem) { if (choice.problem) toast(photoProblem(choice.problem)); return; }
-    current.modelName = modelParts(choice.model, choice.providerId).label || choice.model.id;
+    current.modelName = choice.device ? t('On-device text recognition') : modelParts(choice.model, choice.providerId).label || choice.model.id;
     const repaint = () => { if (photos === current && step === 'photos') render(); };
     await reader.read(current.images, current.results, choice, repaint);
     if (photos !== current || !dialog.open) return;

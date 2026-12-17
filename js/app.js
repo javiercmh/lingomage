@@ -1,7 +1,7 @@
 import { localize, t } from './core/i18n.js';
 import { lightTasks } from './core/light-model.js';
 import { hasMultipleLocales, languageKey, localeLabel, selectedLocale } from './core/locales.js';
-import { ai, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, hasNotificationPermission, requestNotificationPermission, openNotificationSettings } from './bridge.js';
+import { ai, textRecognition, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, hasNotificationPermission, requestNotificationPermission, openNotificationSettings } from './bridge.js';
 import { createSelectionMenuRouter } from './core/selection-menu.js';
 import { SPEECH_RATES } from './reader/reader-player.js';
 import { parseContent, validateStory } from './generation/learning-validation.js';
@@ -112,7 +112,7 @@ const state = {
   languageOrder: Object.keys(LANGUAGES), standardizedLevels: {}, targetLanguages: {}, learnerProfiles: {},
   appLanguage: 'en', explanationLanguage: 'app', explanationLanguages: {}, theme: 'dark',
   languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', reasoning: '', lightModel: '',
-  lightReasoning: '', photoModel: '', photoReasoning: '', imagesSupported: false, lightTasks: null, splitNotes: true, concurrentRequests: true,
+  lightReasoning: '', photoModel: '', photoReasoning: '', imagesSupported: false, deviceTextRecognition: false, lightTasks: null, splitNotes: true, concurrentRequests: true,
   noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true,
   shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1, followAlong: true,
   // AI models offered by the host
@@ -743,7 +743,7 @@ const {
 });
 createImportDialog({
   $, ai, aiSession, LANGUAGES: LANGUAGE_LABELS, LEVELS, fillLevelOptions, libraryChanged, openReader, persistStories,
-  state, toast, workspaceStorage
+  state, textRecognition, toast, workspaceStorage
 });
 const {
   renderChapterNotes, renderMemoryRebuild

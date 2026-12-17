@@ -3,7 +3,7 @@
 import { t } from '../core/i18n.js';
 import { LIGHT_TASKS, lightTasks } from '../core/light-model.js';
 import { availableSetups, modelParts, resolveEffort, setupDifferences, suggestedEffort } from '../core/model-suggestions.js';
-import { readsPhotos } from '../core/photo-model.js';
+import { DEVICE_READER, readsPhotos } from '../core/photo-model.js';
 
 const CHECK = '<svg class="model-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
 const STAR = '<svg class="model-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
@@ -15,7 +15,10 @@ export function createModelSheet({ $, state, trySaveSettings }) {
   const chosen = which => state.models?.find(model => model.id === state[FIELDS[which][0]]);
   const parts = model => modelParts(model, state.providerId);
   const effortName = level => level ? t(level[0].toUpperCase() + level.slice(1)) : t('Default');
-  const recommended = (model, which) => suggestedEffort(model, which, state.providerId);
+  // Where the device reads photos itself, it is the recommended photo reader and no AI model is tagged for photos.
+  const deviceReads = which => which === 'photo' && state.deviceTextRecognition;
+  const recommended = (model, which) => deviceReads(which) ? undefined : suggestedEffort(model, which, state.providerId);
+  const emptyLabel = which => t(deviceReads(which) ? 'On-device text recognition' : 'Same as story model');
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -26,11 +29,11 @@ export function createModelSheet({ $, state, trySaveSettings }) {
   function paintRow(which) {
     const row = $(`${which}-model-open`), model = chosen(which), effort = model && resolveEffort(model, state[FIELDS[which][1]], which, state.providerId);
     row.disabled = !state.models?.length || Boolean(state.storageBlocked);
-    row.hidden = which === 'photo' && !state.imagesSupported;
+    row.hidden = which === 'photo' && !state.imagesSupported && !state.deviceTextRecognition;
     row.dataset.model = model?.id || '';
     $(`${which}-model-value`).textContent = model
       ? parts(model).label + (model.reasoningLevels?.includes(effort) ? ` · ${t('{effort} effort', { effort: effortName(effort) })}` : '')
-      : which !== 'story' ? t('Same as story model') : state.models?.length ? t('Choose a model') : t('No models available');
+      : which !== 'story' ? emptyLabel(which) : state.models?.length ? t('Choose a model') : t('No models available');
   }
   function button(className, key, pressed, act) {
     const node = element('button', className);
@@ -41,9 +44,10 @@ export function createModelSheet({ $, state, trySaveSettings }) {
   function choice(model) {
     const id = model?.id || '', on = id === (chosen(kind)?.id || ''), tag = model && recommended(model, kind);
     const card = element('div', `model-choice${on ? ' on' : ''}`), row = button('share-row', `model:${id}`, on, () => chooseModel(id));
-    const text = element('span', 'share-row-text'); text.append(element('b', '', model ? parts(model).label : t('Same as story model')));
+    const text = element('span', 'share-row-text'); text.append(element('b', '', model ? parts(model).label : emptyLabel(kind)));
+    if (!model && deviceReads(kind)) text.append(element('small', 'helper', t('Free and offline. Photos stay on this device.')));
     row.append(text);
-    if (tag) row.append(element('span', 'model-tag', t('Recommended')));
+    if (tag || (!model && deviceReads(kind))) row.append(element('span', 'model-tag', t('Recommended')));
     row.insertAdjacentHTML?.('beforeend', CHECK);
     card.append(row);
     if (on && model?.reasoningLevels?.length) {
@@ -103,7 +107,8 @@ export function createModelSheet({ $, state, trySaveSettings }) {
   // The recommended setup of one provider above the rows: a card that applies it, or, once its models are in use,
   // a line that says whether they still are.
   function paintSetup() {
-    const box = $('model-setup'), setups = state.storageBlocked ? [] : availableSetups(state.models || [], state.providerId, state.imagesSupported);
+    const box = $('model-setup'), setups = (state.storageBlocked ? [] : availableSetups(state.models || [], state.providerId, state.imagesSupported))
+      .map(setup => state.deviceTextRecognition ? { ...setup, photo: DEVICE_READER } : setup);
     box.hidden = !setups.length;
     if (!setups.length) return box.replaceChildren();
     const scored = setups.map(setup => ({ setup, differences: setupDifferences(state, setup) }));
@@ -138,9 +143,9 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     }
     for (const which of ['story', 'light', 'photo']) {
       const model = shown[which]; if (!model) continue;
-      const effort = resolveEffort(model, '', which, state.providerId);
+      const effort = !model.device && resolveEffort(model, '', which, state.providerId);
       list.append(element('dt', '', t({ story: 'Story model', light: 'Light model', photo: 'Photo import model' }[which])),
-        element('dd', '', parts(model).label + (effort ? ` · ${effortName(effort)}` : '')));
+        element('dd', '', model.device ? t('On-device text recognition') : parts(model).label + (effort ? ` · ${effortName(effort)}` : '')));
     }
     const use = element('button', 'primary-btn setup-apply', t('Use this setup')); use.type = 'button';
     use.addEventListener('click', () => apply(shown));

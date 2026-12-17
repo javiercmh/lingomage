@@ -929,6 +929,8 @@ export default {
   '{count} of {total}': '{count}/{total}',
   'Reading your photos': '写真を読み取り中',
   'Photo import model': '写真読み込みモデル',
+  'On-device text recognition': '端末の文字認識',
+  'Free and offline. Photos stay on this device.': '無料・オフラインで使えます。写真はこの端末から送信されません。',
   'Reads the text of photos when you import a story. Models that cannot read images are not listed.': 'ストーリーを読み込むときに写真の文字を読み取ります。画像を読めないモデルは表示されません。',
   'Choose an AI model in Settings → AI models first.': 'まず［設定］→［AIモデル］でAIモデルを選んでください。',
   'Your Photo import model cannot read photos. Choose another in Settings → AI models.': '写真読み込みモデルは写真を読み取れません。［設定］→［AIモデル］で別のモデルを選んでください。',

@@ -78,6 +78,20 @@ function fixture(given = {}) {
   assert.equal(light.nodes().filter(n => n.className === 'model-tag').length, 0, 'a story suggestion does not apply to light tasks');
   const photo = fixture({ imagesSupported: true }); add(photo, ['l', 'ChatGPT', 'GPT-6-Luna'], ['f', 'Gemini', 'gemini-3.5-flash-lite'], ['s', 'Claude', 'claude-sonnet-5-5']); await photo.open('photo');
   assert.equal(photo.nodes().filter(n => n.className === 'model-tag').length, 2, 'each provider has its own recommended photo model; a story or light model is not one');
+  { // On a host that reads photos itself, the device is the first, recommended and default choice; AI models lose the tag.
+    const device = fixture({ imagesSupported: true, deviceTextRecognition: true }); add(device, ['l', 'ChatGPT', 'GPT-6-Luna']);
+    device.sheet.paint(); assert.equal(device.text('photo-model-value'), 'On-device text recognition'); assert.equal(device.$('photo-model-open').hidden, false);
+    await device.open('photo');
+    const first = device.nodes().find(n => n.className?.startsWith('model-choice'));
+    assert.equal(first.className, 'model-choice on', 'the device is chosen by default');
+    const texts = node => [node.textContent, ...(node.children || []).flatMap(texts)].filter(Boolean);
+    assert.ok(texts(first).includes('On-device text recognition') && texts(first).includes('Recommended'));
+    assert.equal(device.nodes().filter(n => n.className === 'model-tag').length, 1, 'only the device is recommended');
+    await device.press('model:l'); assert.equal(device.state.photoModel, 'l');
+    device.$('photo-model-open').dispatch('click'); await device.press('model:'); assert.equal(device.state.photoModel, '', 'back to the device');
+    const noImages = fixture({ imagesSupported: false, deviceTextRecognition: true }); noImages.sheet.paint();
+    assert.equal(noImages.$('photo-model-open').hidden, false, 'the device reads photos without AI images');
+  }
   await photo.press('model:l'); assert.deepEqual(starred(photo), ['Low, Recommended']); await photo.press('model:f'); assert.deepEqual(starred(photo), ['Low, Recommended']);
 }
 {
@@ -133,6 +147,10 @@ function fixture(given = {}) {
     assert.equal(parts(noImages).includes('Photo import model'), false, 'a host that cannot send images hides the photo line');
     const textOnly = fixture({ models: photoCatalog.map(m => m.id === 'gpt-6-luna' ? { ...m, images: false } : m), imagesSupported: true }); textOnly.sheet.paint();
     assert.equal(parts(textOnly).includes('Photo import model'), false, 'a recommended photo model that reads no images is left out');
+    const device = fixture({ models: photoCatalog, imagesSupported: true, deviceTextRecognition: true }); device.sheet.paint();
+    assert.deepEqual(parts(device).slice(-3), ['Photo import model', 'On-device text recognition', 'Use this setup'], 'the device is the recommended photo reader');
+    press(device, 'setup-apply'); assert.equal(device.state.photoModel, ''); assert.deepEqual(parts(device), ['ChatGPT recommended', 'In use']);
+    device.state.photoModel = 'gpt-6-luna'; device.sheet.paint(); assert.deepEqual(parts(device), ['ChatGPT recommended', 'Photo import model differs', 'Use recommended']);
   }
 }
 console.log('PASS model rows and sheet');

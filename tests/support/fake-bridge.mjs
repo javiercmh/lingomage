@@ -9,6 +9,7 @@ export const bridge = {
     start: async () => { throw new Error('ai.start is not stubbed'); }, wait: async () => '', acknowledge: async () => {}, cancel: async () => {} },
   speech: { available: false, speak: async () => ({ status: 'completed' }), stop: async () => {} },
   translation: { available: false, open: async () => ({ launched: true }), availability: async () => ({ available: false }) },
+  textRecognition: { availability: async () => ({ available: false }), recognize: async () => { throw new Error('textRecognition.recognize is not stubbed'); } },
   selectionMenu: { available: false, set() {} },
   share: { available: false, text: async () => ({ launched: true }), file: async () => ({ launched: true }) },
   save: { available: false, text: async () => ({ saved: true }) },
@@ -20,7 +21,7 @@ export const bridge = {
   files
 };
 export const isNative = false;
-export const ai = bridge.ai, speech = bridge.speech, translation = bridge.translation;
+export const ai = bridge.ai, speech = bridge.speech, translation = bridge.translation, textRecognition = bridge.textRecognition;
 export const selectionMenu = bridge.selectionMenu, share = bridge.share, save = bridge.save, updates = bridge.updates;
 export function readFile(path) { return files.get(path) ?? ''; }
 export function writeFile(path, text) { files.set(path, String(text)); return true; }

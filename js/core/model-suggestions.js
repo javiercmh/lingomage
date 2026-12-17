@@ -41,7 +41,8 @@ export const availableSetups = (models, providerId, withPhoto = false) => Object
 });
 
 // The roles of a setup that differ from the current choice, in the order story, light, photo. A role differs by
-// model or by the effort that would be sent; a light or photo model left on its default differs too.
+// model or by the effort that would be sent; a light or photo model left on its default differs too. A setup whose
+// photo reader is the device's (DEVICE_READER, js/core/photo-model.js) matches only the empty photo choice.
 export function setupDifferences(state, setup) {
   const models = state.models || [], effort = (model, saved, role) => resolveEffort(model, saved, role, state.providerId);
   const differs = (role, field, reasoningField, wanted) => {
@@ -51,6 +52,6 @@ export function setupDifferences(state, setup) {
   return [
     state.model !== setup.story.id || storyEffort(state) !== effort(setup.story, '', 'story') ? 'story' : '',
     differs('light', 'lightModel', 'lightReasoning', setup.light) ? 'light' : '',
-    setup.photo && differs('photo', 'photoModel', 'photoReasoning', setup.photo) ? 'photo' : ''
+    setup.photo && (setup.photo.device ? state.photoModel !== '' : differs('photo', 'photoModel', 'photoReasoning', setup.photo)) ? 'photo' : ''
   ].filter(Boolean);
 }
