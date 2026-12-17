@@ -59,4 +59,33 @@ app.el('available-services').children[2].handlers.click?.[0]?.();
 await settle();
 assert.deepEqual(calls.findLast(call => call.action === 'servicesConnect').data, { providerId: 'custom:new' });
 
+// The first service ever added is preceded by one notice about what gets sent.
+services = services.map(service => ({ ...service, status: 'not_connected', connected: false, enabled: false }));
+const fresh = await bootApp({
+  hostSettings, hostAi,
+  files: { 'data/stories.json': '[]', 'data/settings.json': '{}', 'data/generation-checkpoints.json': '[]' }
+});
+const notice = fresh.el('ai-notice-dialog');
+const connects = () => calls.filter(call => call.action === 'servicesConnect').length;
+fresh.dispatch('open-settings', 'click');
+for (let i = 0; i < 6; i++) await settle();
+const pick = async answer => {
+  fresh.el('available-services').children[0].handlers.click?.[0]?.();
+  await settle();
+  if (!answer) return;
+  notice.returnValue = answer;
+  notice.close();
+  // The fake dialog does not fire close by itself.
+  notice.handlers.close.at(-1)();
+  await settle();
+};
+const before = connects();
+await pick('cancel');
+assert.equal(connects(), before, 'cancelling the notice adds nothing');
+await pick('continue');
+assert.equal(connects(), before + 1);
+await pick();
+assert.equal(notice.open, false, 'the notice is shown once');
+assert.equal(connects(), before + 2);
+
 console.log('PASS AI services UI: list and picker from ai.services, connect goes to the host, no credentials in calls');

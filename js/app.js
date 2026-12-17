@@ -116,7 +116,7 @@ const state = {
   appLanguage: 'en', explanationLanguage: 'app', explanationLanguages: {}, theme: 'dark',
   languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', reasoning: '', lightModel: '',
   lightReasoning: '', photoModel: '', photoReasoning: '', imagesSupported: false, deviceTextRecognition: false, lightTasks: null, splitNotes: true, concurrentRequests: true,
-  pullToCheckUpdates: true, noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true,
+  pullToCheckUpdates: true, noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true, aiNoticeSeen: false,
   shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1, followAlong: true,
   // AI models offered by the host
   models: [],
@@ -299,7 +299,20 @@ const keySheet = createKeySheet({
   ai, t, toast,
   onSaved: refreshServices
 });
+// Adding a service is the consent to send it content, so say what is sent the first time.
+function acceptAiNotice() {
+  if (state.aiNoticeSeen || lastListing?.services.some(item => item.status !== 'not_connected')) return true;
+  const dialog = $('ai-notice-dialog');
+  dialog.returnValue = '';
+  dialog.showModal();
+  return new Promise(resolve => dialog.addEventListener('close', () => {
+    const accepted = dialog.returnValue === 'continue';
+    if (accepted) { state.aiNoticeSeen = true; trySaveSettings(); }
+    resolve(accepted);
+  }, {once: true}));
+}
 async function connectService(service) {
+  if (!await acceptAiNotice()) return;
   if (service.kind !== 'chatgpt' && await keyFormSupported) keySheet.open(service);
   else await ai.services.connect(service.id);
 }
@@ -976,7 +989,7 @@ $('reader-share').addEventListener('click', () => {
 $('reader-dialog').addEventListener('click', event => { if (event.target === $('reader-dialog')) $('reader-dialog').close(); });
 state.stories = JSON.parse(JSON.stringify(workspaceStorage.load('data/stories.json').value));
 loadReaderPositions();
-const settings = workspaceStorage.load('data/settings.json').value; state.providerId = settings.providerId || ''; state.model = settings.model || PREFERRED_MODEL; state.reasoning = settings.reasoning || ''; state.lightModel = settings.lightModel || ''; state.lightReasoning = settings.lightReasoning || ''; state.photoModel = settings.photoModel || ''; state.photoReasoning = settings.photoReasoning || ''; state.lightTasks = lightTasks(settings); state.splitNotes = settings.splitNotes !== false; state.concurrentRequests = settings.concurrentRequests !== false; state.noteDensity = NOTE_DENSITIES.includes(settings.noteDensity) ? settings.noteDensity : DEFAULT_NOTE_DENSITY; state.retryBrokenReplies = settings.retryBrokenReplies !== false; state.notifyWhenReady = settings.notifyWhenReady === true;
+const settings = workspaceStorage.load('data/settings.json').value; state.providerId = settings.providerId || ''; state.model = settings.model || PREFERRED_MODEL; state.reasoning = settings.reasoning || ''; state.lightModel = settings.lightModel || ''; state.lightReasoning = settings.lightReasoning || ''; state.photoModel = settings.photoModel || ''; state.photoReasoning = settings.photoReasoning || ''; state.lightTasks = lightTasks(settings); state.splitNotes = settings.splitNotes !== false; state.concurrentRequests = settings.concurrentRequests !== false; state.noteDensity = NOTE_DENSITIES.includes(settings.noteDensity) ? settings.noteDensity : DEFAULT_NOTE_DENSITY; state.retryBrokenReplies = settings.retryBrokenReplies !== false; state.notifyWhenReady = settings.notifyWhenReady === true; state.aiNoticeSeen = settings.aiNoticeSeen === true;
 state.appLanguage = settings.appLanguage || 'en'; state.explanationLanguage = settings.explanationLanguage || 'app';
 state.theme = normalizeTheme(settings.theme);
 state.furigana = settings.readingPreferences?.furigana !== false;

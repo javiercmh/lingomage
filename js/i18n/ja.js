@@ -1048,4 +1048,6 @@ export default {
   'Downloading App²…': 'App² をダウンロード中…',
   'Check for updates automatically': '自動でアップデートを確認',
   'Not now': '今はしない',
+  'Before you add an AI service': 'AIサービスを追加する前に',
+  'LingoMage sends your prompts, selected text and story context to the service you add. Requests can use your plan or credits there.': 'LingoMageは、入力した指示、選択したテキスト、物語の文脈を、追加するサービスに送信します。リクエストによって、そのサービスのプランやクレジットが消費されることがあります。',
 };

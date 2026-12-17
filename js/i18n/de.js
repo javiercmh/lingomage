@@ -1048,4 +1048,6 @@ export default {
   'Downloading App²…': 'App² wird heruntergeladen…',
   'Check for updates automatically': 'Automatisch nach Updates suchen',
   'Not now': 'Nicht jetzt',
+  'Before you add an AI service': 'Bevor du einen KI-Dienst hinzufügst',
+  'LingoMage sends your prompts, selected text and story context to the service you add. Requests can use your plan or credits there.': 'LingoMage sendet deine Eingaben, markierten Text und den Kontext der Geschichte an den Dienst, den du hinzufügst. Anfragen können dort dein Kontingent oder Guthaben verbrauchen.',
 };
