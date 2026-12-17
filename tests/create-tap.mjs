@@ -61,3 +61,13 @@ function harness({ background = false } = {}) {
   assert.equal(h.started.length, 1);
 }
 console.log('PASS Generate shows the card at once, ignores a second tap, and can be cancelled before the first request');
+{ // No reading level: the field says so and takes focus; nothing starts and no generation failure is reported.
+  const h = harness(); h.$('difficulty').value = '';
+  let focused = false; h.$('difficulty').focus = () => { focused = true; };
+  await h.$('story-form').dispatch('submit');
+  assert.equal(h.$('difficulty-error').textContent, 'Choose a reading level before generating.');
+  assert.equal(h.$('difficulty').getAttribute('aria-invalid'), 'true'); assert.equal(focused, true);
+  assert.equal(h.$('form-error').textContent, ''); assert.equal(h.calls(), 0); assert.deepEqual(h.card(), { card: false, form: true });
+  h.$('language').dispatch('change'); // a new language repopulates the levels, so the old error goes
+  assert.equal(h.$('difficulty-error').textContent, ''); assert.equal(h.$('difficulty').getAttribute('aria-invalid'), null);
+}

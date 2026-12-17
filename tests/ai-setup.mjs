@@ -72,7 +72,7 @@ for (const [name, supported, shown] of [['supporting host', true, true], ['older
 
 for (const [supported, shown] of [[true, true], [false, false]]) {
   const fake = host({ supported });
-  const { $ } = stubDom();
+  const { $ } = stubDom(); $('difficulty').value = 'A1';
   const state = { providerId: '', model: 'm', models: [] };
   createCreateFlow(deps({ $, state, runtime: {}, createProgressRoot: () => ({ dataset: {} }), setReaderGeneration() {}, renderCheckpointRecovery() {}, renderReaderGeneration() {} }));
   await $('story-form').dispatch('submit');

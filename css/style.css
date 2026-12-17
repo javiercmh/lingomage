@@ -235,6 +235,8 @@ button { color: inherit; cursor: pointer; -webkit-tap-highlight-color: transpare
 .tab:active { transform: scale(.95); }
 .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 body.kb .tabbar { display: none; }
+/* Wide screens: the bar stays full width but its tabs sit under the content column, not at the window's edges. */
+@media (min-width: 640px) { .tabbar { padding-left: max(var(--sa-left), calc((100% - 520px) / 2)); padding-right: max(var(--sa-right), calc((100% - 520px) / 2)); } }
 .view { display: none; }
 .view.active { display: block; animation: appear .2s ease-out; }
 @keyframes appear { from { opacity: .45; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -279,6 +281,8 @@ select.field { padding-right: 48px; appearance: none; -webkit-appearance: none; 
 .concepts-field { height: 84px; min-height: 84px; margin: 12px 0 0; padding: 13px 14px; resize: vertical; line-height: 1.45; }
 .form-error { min-height: 0; margin: 4px 0; color: var(--danger); font-size: 13px; line-height: 1.4; }
 .form-error:not(:empty) { margin: 10px 0; }
+.form-error.field-error:not(:empty) { margin: 6px 0 0; }
+.field[aria-invalid="true"] { border-color: var(--danger); }
 .ai-setup-btn { margin: 4px 0 10px; }
 .setup-instructions .ai-setup-btn { margin: 10px 0 0; }
 .primary-btn, .secondary-btn, .danger-btn { width: 100%; min-height: 50px; border: 0; border-radius: 12px; font-size: 14px; font-weight: 680; transition: transform .12s, background .16s, filter .16s; }

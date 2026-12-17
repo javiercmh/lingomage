@@ -33,7 +33,9 @@ export function createCreateFlow({
     if (state.pendingReaderResult) { $('form-error').textContent = t('Save the completed reader response before generating another story.'); return; }
     if (state.pendingGeneration) { $('form-error').textContent = t('Finish saving the completed story before generating another.'); return; }
     if (!runtime.backgroundRun && (state.requestId || state.readerEditBusy || state.readerHelpBusy)) { $('form-error').textContent = t('Finish the current AI request before generating another story.'); return; }
-    if (!ai.available) { $('form-error').textContent = t('Open App² → Settings → AI and connect a provider, then return here.'); return; }
+    // A missing level is a form mistake, not a stopped generation: say so at the field and go there.
+    if (!$('difficulty').value) { $('difficulty-error').textContent = t('Choose a reading level before generating.'); $('difficulty').setAttribute('aria-invalid', 'true'); $('difficulty').focus(); return; }
+    if (!ai.available) { $('form-error').textContent = t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect a provider, then return here.'); return; }
     // The card answers the tap at once; providers and the model list are looked up behind it.
     $('story-form').hidden = true; $('loading-card').hidden = false; { const root = createProgressRoot(); root.hidden = true; delete root.dataset.signature; }
     runtime.creatingStory = true; setReaderGeneration({storyId:null,phase:'working',message:t('Writing your story…')});
@@ -95,7 +97,8 @@ export function createCreateFlow({
     ai.openSettings().catch(error => { $('form-error').textContent = error?.message || String(error); });
   });
   $('story-form').addEventListener('submit', generate);
-  $('language').addEventListener('change', () => populateDifficulty());
+  $('language').addEventListener('change', () => { populateDifficulty(); $('difficulty-error').textContent = ''; $('difficulty').removeAttribute('aria-invalid'); });
+  $('difficulty').addEventListener('change', () => { $('difficulty-error').textContent = ''; $('difficulty').removeAttribute('aria-invalid'); });
   $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); describeScope($('reading-scope')); });
   $('cancel-generation').addEventListener('click', async () => { if (stopPreparing) { stopPreparing(); return; } try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message, { error: true }); } });
 
