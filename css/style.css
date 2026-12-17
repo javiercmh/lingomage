@@ -959,9 +959,10 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 .settings-advanced { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line, rgba(255,255,255,.08)); }
 .settings-advanced > summary { display: flex; min-height: 44px; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
 .settings-advanced > summary::-webkit-details-marker { display: none; }
-.settings-advanced > summary::after { content: '›'; margin-left: auto; color: var(--muted); font-size: 20px; transition: transform .15s; }
+.settings-advanced > summary::after { content: '›'; margin-left: auto; color: var(--muted); font-size: 20px; transform: rotate(90deg); transition: transform .15s; }
+@media (prefers-reduced-motion: reduce) { .settings-advanced > summary::after { transition: none; } }
 .settings-advanced[open] > summary { margin-bottom: 8px; }
-.settings-advanced[open] > summary::after { transform: rotate(90deg); }
+.settings-advanced[open] > summary::after { transform: rotate(-90deg); }
 .settings-footer { margin: 0 0 14px; text-align: center; }
 
 /* Storage failures stay visible and selectable without covering navigation. */
