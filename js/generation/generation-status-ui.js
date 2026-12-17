@@ -177,7 +177,7 @@ export function createGenerationStatusUi({
   function paintNotificationControls() {
     document.querySelectorAll('.gen-wait').forEach(paintWaitNote);
     $('notify-ready').checked = state.notifyWhenReady;
-    const hint = $('notify-ready-status'), text = permissionMissing() ? t(ai.hostSettings ? 'Notifications are off for LingoMage. Allow them in Settings → Device → Notification permissions.' : 'Notifications are off for LingoMage. Allow them in App²: LingoMage menu → Permissions.') : '';
+    const hint = $('notify-ready-status'), text = permissionMissing() ? t(ai.hostSettings ? 'Notifications are off for LingoMage. Use Notification permissions below to allow them.' : 'Notifications are off for LingoMage. Allow them in App²: LingoMage menu → Permissions.') : '';
     hint.textContent = text; hint.hidden = !text;
     onNotificationStatus?.();
   }

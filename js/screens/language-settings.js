@@ -103,6 +103,9 @@ export function createLanguageSettings({
   function renderTargetLanguageSettings(expanded = new Set(), focusAfter = '') {
     const container = $('target-language-options'), addList = $('target-language-add'); container.textContent = ''; addList.textContent = '';
     const enabled = enabledLanguages(), available = state.languageOrder.filter(code => !state.targetLanguages[code]);
+    $('settings-languages-link-summary').textContent = enabled.length
+      ? enabled.map(code => LANGUAGES[code]).join(', ')
+      : t('No learning languages selected yet');
     container.hidden = !enabled.length; $('language-add-heading').hidden = addList.hidden = !available.length;
     $('language-learning-heading').hidden = !enabled.length;
     $('language-order-hint').hidden = enabled.length < 2;

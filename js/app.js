@@ -169,7 +169,7 @@ function showStorageErrors() {
 }
 // Settings stay readable (disclosure toggles work) but cannot be edited while a store is unreadable.
 function applyStorageBlock() {
-  document.querySelectorAll('#view-settings input, #view-settings select, #view-settings textarea, #view-settings button:not(#settings-back), #my-languages input, #my-languages select, #my-languages textarea, #my-languages button:not(.language-toggle)').forEach(control=>{control.disabled=true;});
+  document.querySelectorAll('#view-settings input, #view-settings select, #view-settings textarea, #view-settings button:not(#settings-back, .settings-destination), #my-languages input, #my-languages select, #my-languages textarea, #my-languages button:not(.language-toggle)').forEach(control=>{control.disabled=true;});
 }
 $('storage-retry').addEventListener('click', () => {
   const reason=unsavedWorkReason({state, pipeline: runtime.pipeline, persistence:settingsPersistence});
@@ -414,8 +414,7 @@ async function refreshServices() {
     $('host-notifications').hidden = !status.notifications;
     if (listing && status.notifications) paintNotificationsRow();
     $('host-backup').hidden = !status.backup;
-    if ($('host-permissions')) $('host-permissions').hidden = !status.permissions;
-    $('host-device').hidden = !status.notifications && !status.backup && !status.permissions;
+    $('settings-ai-link-summary').textContent = $('services-summary').textContent;
     $('service-error').hidden = true;
   } catch { if (revision === serviceRevision) serviceError(); }
 }
@@ -445,10 +444,12 @@ async function refreshUpdates() {
   if (!section) return;
   if (!updates.available || state.storageBlocked) {
     section.hidden = true;
+    $('settings-updates-link').hidden = true;
     return;
   }
   const revision = ++updateRevision;
   section.hidden = false;
+  $('settings-updates-link').hidden = false;
   try {
     const info = await updates.status();
     if (revision !== updateRevision) return;
@@ -468,6 +469,13 @@ async function refreshUpdates() {
       $('host-updates-label').textContent = t('Check for updates');
       $('host-updates-detail').textContent = '';
     }
+  } finally {
+    if (revision === updateRevision) {
+      $('settings-updates-link-summary').textContent = [
+        $('host-updates-label').textContent,
+        $('host-updates-detail').textContent
+      ].filter(Boolean).join(' · ');
+    }
   }
 }
 function serviceError() {
@@ -475,8 +483,9 @@ function serviceError() {
   $('service-error').hidden = false;
 }
 async function openService(action, provider) {
+  const error = $(action === 'backup' || action === 'notifications' ? 'host-' + action + '-error' : 'service-error');
   try {
-    $('service-error').hidden = true;
+    error.hidden = true;
     if (action === 'provider' && lastListing) {
       const service = lastListing.services.find(item => item.id === provider);
       if (service && service.status !== 'not_connected') serviceDetail.open(service);
@@ -484,7 +493,11 @@ async function openService(action, provider) {
       return;
     }
     await ai.hostSettings(action, provider);
-  } catch { serviceError(); $('service-error').scrollIntoView({block:'nearest'}); }
+  } catch {
+    error.textContent = t('Could not open settings. Try again.');
+    error.hidden = false;
+    error.scrollIntoView({block:'nearest'});
+  }
 }
 $('host-notifications').addEventListener('click', () => {
   if (!lastListing) { openService('notifications'); return; }
@@ -493,7 +506,6 @@ $('host-notifications').addEventListener('click', () => {
   else openNotificationSettings();
 });
 $('host-backup').addEventListener('click', () => openService('backup'));
-$('host-permissions')?.addEventListener('click', () => openService('permissions'));
 async function openUpdates(fromCreate = false) {
   if (!updates.available || state.storageBlocked || openingUpdates) return;
   openingUpdates = true;
@@ -567,7 +579,7 @@ async function openServicesSection() {
   window.app2SettingsRequested = false;
   servicesExpanded = true;
   setView('settings');
-  $('host-services').scrollIntoView({block:'start'});
+  showSettingsPage('ai');
   await refreshServices();
   if (!$('service-list').children.length && lastAvailableCount) {
     $('service-picker-dialog')?.showModal?.();
@@ -588,8 +600,45 @@ window.addEventListener('app2:updates', () => {
   if ($('view-settings').classList.contains('active')) refreshUpdates();
 });
 
-$('open-settings').addEventListener('click', () => { setView('settings'); $('settings-back').focus({ preventScroll: true }); });
-$('settings-back').addEventListener('click', () => { setView('profile'); $('open-settings').focus({ preventScroll: true }); });
+let settingsPage = 'overview';
+let settingsOverviewScroll = 0;
+const settingsDestinations = ['ai', 'updates'];
+function showSettingsPage(page, restoreFocus = false) {
+  const previous = settingsPage;
+  if (previous === 'overview' && page !== 'overview') settingsOverviewScroll = window.scrollY;
+  settingsPage = page;
+  for (const id of ['overview', ...settingsDestinations]) {
+    $('settings-' + id).hidden = id !== page;
+  }
+  $('settings-back').textContent = t(page === 'overview' ? '‹ Back to Profile' : '‹ Back to Settings');
+  if (restoreFocus) {
+    $('settings-' + previous + '-link').focus({ preventScroll: true });
+    window.scrollTo(0, settingsOverviewScroll);
+  } else if (page !== 'overview') {
+    window.scrollTo(0, 0);
+    $('settings-' + page).querySelector('h2').focus({ preventScroll: true });
+  }
+}
+for (const page of settingsDestinations) {
+  $('settings-' + page + '-link').addEventListener('click', () => showSettingsPage(page));
+}
+$('settings-languages-link').addEventListener('click', () => {
+  setView('profile');
+  $('my-languages').focus();
+});
+$('open-settings').addEventListener('click', () => {
+  showSettingsPage('overview');
+  setView('settings');
+  $('settings-back').focus({ preventScroll: true });
+});
+$('settings-back').addEventListener('click', () => {
+  if (settingsPage !== 'overview') {
+    showSettingsPage('overview', true);
+    return;
+  }
+  setView('profile');
+  $('open-settings').focus({ preventScroll: true });
+});
 document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => setView(tab.dataset.view)));
 
 // Match the starter's bottom navigation behavior when the on-screen keyboard opens.
@@ -648,7 +697,7 @@ const {
   readingDescription, state, trySaveSettings
 });
 const {
-  noteParts, SETTINGS_ADMIT, settingsFeedback,
+  noteParts, syncNoteDensity, SETTINGS_ADMIT, settingsFeedback,
   settingsPersistence
 } = createSettingsControls({
   syncDisplayLanguage: () => displayLanguage.syncDisplayLanguage(), syncModelControls: () => modelSheet.paint(),
@@ -876,7 +925,7 @@ $('retry-broken').checked = state.retryBrokenReplies;
 $('notify-ready').checked = state.notifyWhenReady;
 $('split-notes').checked = state.splitNotes;
 $('concurrent-requests').checked = state.concurrentRequests;
-$('note-density').value = state.noteDensity;
+syncNoteDensity();
 $('background-context').checked = state.backgroundStoryContext;
 state.languageSetupDismissed = settings.languageSetupDismissed === true;
 state.languageOrder = [...new Set([...(Array.isArray(settings.languageOrder) ? settings.languageOrder : []), ...Object.keys(LANGUAGES)])].filter(code => Object.hasOwn(LANGUAGES, code));

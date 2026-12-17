@@ -72,9 +72,11 @@ assert.deepEqual(rows(app2.el('available-services')), [
   ['Custom endpoint', 'Use your own compatible server']
 ]);
 
-assert.equal(app2.el('host-permissions').hidden, false, 'App² shows Permissions row when supported');
+assert.equal(app2.el('host-backup').hidden, false, 'App² exposes Backup & restore directly');
+app2.dispatch('host-backup', 'click');
+assert.equal(hostCalls.findLast(call => call.action === 'backup')?.action, 'backup');
 app2.dispatch('host-permissions', 'click');
-assert.equal(hostCalls.findLast(call => call.action === 'permissions')?.action, 'permissions');
+assert.ok(!hostCalls.some(call => call.action === 'permissions'), 'Generic grants stay in the host library');
 
 assert.equal(app2.el('host-updates').hidden, false, 'App² shows App updates section');
 assert.equal(app2.el('host-updates-label').textContent, 'Update available');
@@ -144,4 +146,4 @@ assert.equal(JSON.parse(app2.file('data/settings.json')).pullToCheckUpdates, fal
 pull(90);
 assert.equal(openCount(), beforePull + 1);
 
-console.log('PASS host settings & updates: multi-provider status, picker sheet, permissions, AppUpdates and app2:open-settings');
+console.log('PASS host settings & updates: multi-provider status, picker sheet, backup, AppUpdates and app2:open-settings');

@@ -30,6 +30,11 @@ export function createSettingsControls({
     onError:info => settingsFeedback.show(info),
     onSaved:() => { if (!settingsPersistence.pending) settingsFeedback.clear(); }});
   const settingsFeedback = createSettingsFeedback({$, document, persistence:settingsPersistence, readerOpen:() => $('reader-dialog').open});
+  function syncNoteDensity() {
+    for (const option of document.querySelectorAll('#note-density input')) {
+      option.checked = option.value === state.noteDensity;
+    }
+  }
   // Puts every control a settings save can touch back in line with state after a rollback or a retry.
   // Re-rendered language rows keep keyboard focus and uncommitted typing.
   function syncSettingsControls() {
@@ -47,7 +52,7 @@ export function createSettingsControls({
     $('background-context').checked = state.backgroundStoryContext;
     $('split-notes').checked = state.splitNotes;
     $('concurrent-requests').checked = state.concurrentRequests;
-    $('note-density').value = state.noteDensity;
+    syncNoteDensity();
     $('pull-to-check-updates').checked = state.pullToCheckUpdates;
     $('retry-broken').checked = state.retryBrokenReplies;
     paintNotificationControls();
@@ -57,7 +62,7 @@ export function createSettingsControls({
   // up to MAX_PARALLEL at once, else one at a time), or one request.
   const noteParts = () => state.splitNotes === false ? 1 : MAX_NOTE_PARTS;
   return {
-    noteParts, SETTINGS_ADMIT, settingsFeedback,
+    noteParts, syncNoteDensity, SETTINGS_ADMIT, settingsFeedback,
     settingsPersistence
   };
 }

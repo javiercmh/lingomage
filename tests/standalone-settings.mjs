@@ -49,7 +49,7 @@ assert.equal(body.hidden, true, 'starts collapsed with connected services');
 assert.equal(addBtn.hidden, false);
 assert.deepEqual(rows(connected), [['OpenRouter', 'Active'], ['Custom endpoint', 'Connected']]);
 assert.deepEqual(rows(available), [['ChatGPT', 'Sign in with your ChatGPT account']]);
-assert.equal(app.el('host-permissions').hidden, true, 'Chimera keeps Permissions hidden');
+assert.equal(app.el('host-backup').hidden, false, 'Chimera exposes Backup & restore directly');
 assert.equal(app.el('host-updates').hidden, true, 'Chimera keeps App updates hidden');
 
 app.dispatch('services-header', 'click');

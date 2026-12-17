@@ -10,6 +10,7 @@ const settingsFile = app => JSON.parse(app.file('data/settings.json'));
 
 // Healthy and missing stores start normally.
 let app = await bootApp({files: base});
+assert.equal(app.el('settings-languages-link-summary').textContent, 'No learning languages selected yet');
 assert.equal(app.el('storage-recovery').hidden, true); assert.equal(app.el('generate').disabled, false);
 for (const name of Object.keys(base)) {
   const files = {...base}; delete files[name];
@@ -20,6 +21,7 @@ for (const name of Object.keys(base)) {
 // The line under Reading scope names the length for the language and level, and follows a change to any of the three.
 app = await bootApp({files: {...base, 'data/settings.json': '{"targetLanguages":{"de":"enabled","ja":"enabled"},"standardizedLevels":{"de":"A1","ja":"N5"}}'}});
 {
+  assert.equal(app.el('settings-languages-link-summary').textContent, 'German, Japanese');
   const helper = () => app.el('scope-description').textContent.replaceAll('\u2060', '').replaceAll('\u00a0', ' ');
   const choose = (id, value) => { app.el(id).value = value; app.dispatch(id, 'change'); };
   choose('language', 'de'); assert.match(helper(), /50–90 words/);

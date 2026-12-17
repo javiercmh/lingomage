@@ -89,7 +89,7 @@ export function createModelSettings({
   $('split-notes').addEventListener('change', () => { state.splitNotes = $('split-notes').checked; trySaveSettings(); });
   $('concurrent-requests').addEventListener('change', () => { state.concurrentRequests = $('concurrent-requests').checked; trySaveSettings(); });
   // Settings → Vocabulary notes: picks the notes prompt for chapters started from now on (PED-002).
-  $('note-density').addEventListener('change', () => { state.noteDensity = $('note-density').value; trySaveSettings(); });
+  $('note-density').addEventListener('change', event => { state.noteDensity = event.target.value; trySaveSettings(); });
   window.addEventListener('app2:ai:connection', refreshModels);
   window.addEventListener('pageshow', () => { if (document.visibilityState === 'visible') refreshModels(); });
   return {

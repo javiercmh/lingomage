@@ -277,7 +277,7 @@ select.field { padding-right: 48px; appearance: none; -webkit-appearance: none; 
 .add-btn:hover { background: var(--accent-tint-hover); }
 .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--tint-subtle); }
 .segment { min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 650; }
-.segment[aria-checked="true"] { background: var(--accent-seg-bg); color: var(--accent-seg-ink); box-shadow: inset 0 0 0 1px var(--accent); }
+.segment[aria-checked="true"], .note-density-segmented input:checked + .segment { background: var(--accent-seg-bg); color: var(--accent-seg-ink); box-shadow: inset 0 0 0 1px var(--accent); }
 .segment:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .segment:disabled { opacity: .55; }
 .theme-segmented { grid-template-columns: repeat(3, 1fr); }
@@ -1417,3 +1417,22 @@ select.field.target-explanation { padding-right: 40px; }
 .picker-empty { text-align: center; padding: 24px 0; }
 .picker-footer { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding-top: 10px; }
 .picker-save { min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: var(--accent-fill); color: white; font-size: 15px; font-weight: 600; }
+
+/* Settings overview and destinations */
+.settings-page[hidden], .settings-destination[hidden] { display: none; }
+.settings-page > h2 { margin: 12px 0 16px; }
+.settings-page > .settings-panel { margin-bottom: 12px; }
+.settings-group-title { margin: 0 0 10px; font-size: 1rem; }
+.settings-page .settings-section-label {
+  font-size: .875rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.settings-destination { min-height: 48px; }
+.settings-destination small:empty { display: none; }
+.settings-destination .share-row-text { min-width: 0; overflow-wrap: anywhere; }
+
+.note-density-segmented { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.note-density-segmented .segment { display: grid; place-items: center; padding-inline: 4px; overflow-wrap: anywhere; }
+.note-density-segmented input:focus-visible + .segment { outline: 2px solid var(--accent); outline-offset: -2px; }
+.note-density-segmented input:disabled + .segment { opacity: .6; cursor: default; }
