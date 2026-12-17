@@ -290,7 +290,8 @@
         "Backup & restore opens inside LingoMage, with clear messages when a file can't be used",
         "Add API keys and custom endpoints in LingoMage's own form, which checks the key before saving it",
         "Review and install LingoMage and App² updates inside LingoMage, with release notes and a progress bar",
-        "LingoMage asks for AI and notification permissions itself, and Settings has a switch for AI requests",
+        "Adding an AI service is all it takes to use it, with one notice the first time",
+        "Stories build to a real turn and always reach an ending",
         "These need the latest App²"
       ],
       "1.11.0": [
