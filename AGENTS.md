@@ -100,6 +100,7 @@ Say in the plan or report what goes where. Commit each repository separately, ea
 
 - All changes, including these instructions and release fixes, go through `dev`. `main` moves only on publication.
 - Release: bump `version` in `manifest.json` on `dev` and add its learner-facing notes to `app2Update.whatsNew` ([release notes](PACKAGING.md#release-notes)), then `git merge --ff-only dev` into `main` and push both, so they point to the same commit. No separate copies of a change on both branches and no release-only commits on `main`; bring any unavoidable main-only fix back into `dev` first.
+- Host requirement: when a change cannot work without a newer App² (a host API it uses without feature detection), set `app2Update.minimumHostVersionCode` in `manifest.json` to the App² `HostCompatibility.LEVEL` that introduced it, in the same commit. Older App² then refuses the update and its update sheet locks LingoMage behind the App² update; otherwise App² only warns. Feature-detected APIs (`ai.imagesSupported()`, `updates.status()` returning null) need no raise.
 - Version numbers are semantic: **minor** for a new feature, **patch** for fixes or polish only, **major** only for a change that breaks saved learner data (removing or reworking a rarely used option is not major). Docs-only or tooling-only changes don't bump.
 - Commit and push only on explicit instruction. Local changes reach App² users only once published.
 - Authorship: the human responsible for the work, with their own name and email. Never list an AI tool as author or co-author.
