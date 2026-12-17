@@ -459,7 +459,7 @@ export default {
   'Still unreadable. Repair data/learning-signals.json, then try again.': 'Файл по-прежнему не читается. Исправьте data/learning-signals.json и попробуйте снова.',
   'Still couldn\'t save.': 'Сохранить по-прежнему не удаётся.',
   'Words you look up while reading appear here.': 'Здесь появятся слова, которые вы ищете при чтении.',
-  'looked up {count}': 'просмотрено {count}',
+  'looked up {count}': 'искали {count}',
   'Clear': 'Очистить',
   'Couldn\'t clear lookups.': 'Не удалось очистить список.',
   'Clear list': 'Очистить список',

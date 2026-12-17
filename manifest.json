@@ -281,11 +281,11 @@
     },
     "whatsNew": {
       "1.9.0": [
-        "Import a story by photographing printed pages (needs a current App² and a model that reads images)",
         "Check yourself: get AI feedback on your answer, plus a sample answer",
         "Regenerate Explain further answers and example sets, with an editable question",
         "Pick models with a recommended setup for each AI service",
-        "Create names the model that will write your story; clearer errors that stay until you close them"
+        "Create names the model that will write your story; clearer errors that stay until you close them",
+        "Import printed pages from photos, with a model that reads images, on Android hosts that support it (App² Dev and the standalone app now, App² in its next release)"
       ],
       "1.8.1": ["Choose Add AI service in Settings to connect a provider. Native connection dialogs now follow your theme."],
       "1.8.0": ["Manage AI connections and backups from Profile → Settings in the standalone app."],
