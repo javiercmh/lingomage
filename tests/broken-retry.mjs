@@ -94,7 +94,7 @@ function harness({ retryBroken = true, notesParts = 1, broken = {}, unmatched = 
 }
 
 { // Provider and network errors during a request, and failed starts, are resent; in a split part only that part.
-  const h = harness({ failures: { create: ['provider'] } });
+  const h = harness({ failures: { create: ['service'] } });
   await h.pipeline.run(h.op);
   assert.deepEqual(h.starts.filter(label => label === 'create').length, 2); assert.deepEqual(h.announced, ['prose 1']);
   const part = harness({ notesParts: 3, failures: { 'notes-3': ['network', 'timeout'] } });
@@ -106,7 +106,7 @@ function harness({ retryBroken = true, notesParts = 1, broken = {}, unmatched = 
 }
 
 { // Never resent: a rate limit, cancellation, or errors a resend cannot fix.
-  for (const code of ['usage_limit', 'generation_cancelled', 'permission', 'authentication', 'models']) {
+  for (const code of ['usage_limit', 'generation_cancelled', 'permission', 'authentication', 'models', 'provider']) {
     const h = harness({ failures: { notes: [code] } });
     await assert.rejects(h.pipeline.run(h.op));
     assert.equal(h.starts.filter(label => label === 'notes').length, 1, code); assert.deepEqual(h.announced, [], code);

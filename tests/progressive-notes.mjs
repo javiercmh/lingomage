@@ -20,7 +20,7 @@ function harness({ progressive = true, language = 'de', text = prose, records = 
     async wait(id) {
       const { label, input } = kinds.get(id);
       await new Promise(resolve => setTimeout(resolve, label === 'readings' ? 2 : label.startsWith('notes') ? (slowLead && label === 'notes-1' ? 40 : 4 + Number(label.slice(6) || 0) * 3) : 1));
-      if (label === failNotes) throw Object.assign(new Error('Model failed.'), { code: 'provider' });
+      if (label === failNotes) throw Object.assign(new Error('Model failed.'), { code: 'service' });
       if (input.kind === 'language-plan') return JSON.stringify({ vocabulary: [], grammar: [], guidance: '' });
       if (input.kind === 'create') return JSON.stringify(text);
       if (input.kind === 'readings') return JSON.stringify({ readings: input.spans.map(span => ({ id: span.id, reading: 'えき' })) });
