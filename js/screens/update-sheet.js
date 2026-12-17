@@ -168,7 +168,7 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
     if (!hostInfo?.available) return [];
     const nodes = [el('h3', 'settings-section-label update-host-label', 'App²')];
     const version = hostInfo.devBuild ? `${hostInfo.version} (${hostInfo.devBuild})` : versionLabel(hostInfo.version);
-    nodes.push(card(`App² ${version}`, t('Installed: {version}', { version: versionLabel(hostInfo.installed) }), t('Update')));
+    nodes.push(card(`${hostInfo.name || 'App²'} ${version}`, t('Installed: {version}', { version: versionLabel(hostInfo.installed) }), t('Update')));
     const headed = [];
     for (const line of hostInfo.notes || []) {
       if (line.heading) headed.push(el('p', 'update-notes-version', line.text));
@@ -183,7 +183,7 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
     const error = errorLine('');
     error.hidden = true;
     const actions = el('div', 'service-sheet-actions');
-    const install = el('button', 'secondary-btn', t('Update App²'));
+    const install = el('button', 'secondary-btn', t(hostInfo.name ? 'Update' : 'Update App²'));
     install.type = 'button';
     install.addEventListener('click', () => installHost(actions, error));
     actions.append(install);
