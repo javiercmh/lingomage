@@ -1217,22 +1217,19 @@ select.field.target-explanation { padding-right: 40px; }
 .model-row svg, .model-check { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .model-row svg { color: var(--muted); }
 .model-row:disabled { opacity: .55; cursor: default; }
-/* Recommended setup: a card above the rows, or a one-line status once its models are in use. */
+/* Recommended setup above the model rows. */
 .model-setup { margin-bottom: 8px; }
 .model-setup[hidden] { display: none; }
 .setup-card { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 16px; background: var(--accent-tint); box-shadow: inset 0 0 0 1px var(--accent-border); }
 .setup-head { display: flex; flex-direction: column; gap: 10px; }
 .setup-head b { font-size: 14px; }
-.setup-head .segmented { display: flex; }
-.setup-head .segment { flex: 1 1 0; padding: 0 8px; font-size: 13px; }
+.setup-head .segmented { display: flex; flex-wrap: wrap; align-self: flex-start; max-width: 100%; }
+.setup-head .segment { flex: 1 0 auto; padding: 0 8px; font-size: 13px; }
 .setup-list { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 13px; }
 .setup-list dt { color: var(--muted); }
 .setup-list dd { margin: 0; overflow-wrap: anywhere; }
 .setup-apply { min-height: 44px; box-shadow: none; }
-.setup-line { display: flex; min-height: 56px; align-items: center; gap: 12px; padding: 6px 14px; border-radius: 16px; background: var(--tint-row); }
-.setup-line .share-row-text b { font-size: 14px; }
-.setup-line .helper { display: block; margin: 1px 0 0; font-size: 13px; }
-.link-btn { flex: none; min-height: 44px; padding: 0 4px; white-space: nowrap; border: 0; background: none; color: var(--accent-text); font-size: 13px; font-weight: 650; }
+.setup-apply[aria-disabled="true"] { background: var(--tint-row); color: var(--muted); cursor: default; }
 .model-sheet .dialog-panel { gap: 18px; }
 .model-sheet .dialog-head { position: sticky; z-index: 1; top: -21px; margin: -21px -21px -8px; padding: 21px 21px 8px; background: var(--surface-elevated); }
 .model-list { display: flex; flex-direction: column; gap: 18px; }
