@@ -215,7 +215,8 @@ const totalOf = days => Object.values(days).reduce((sum, item) => sum + item.app
   process.env.TZ = 'America/New_York';
   const spring = new Date(2026, 2, 8, 23, 59, 30).getTime(); // the 23-hour day's last minute
   const clock = {wall: spring, mono: 0, now() { return this.wall; }, monotonic() { return this.mono; }};
-  const real = createUsageTracker({clock, persistence: {load: () => ({status: 'missing', value: emptyUsage()}), save() {}}, scheduler: {every: () => () => {}}});
+  let stored = emptyUsage();
+  const real = createUsageTracker({clock, persistence: {load: () => ({status: 'valid', value: stored}), save(value) { stored = structuredClone(value); }}, scheduler: {every: () => () => {}}});
   real.setVisible(true); for (let i = 0; i < 2; i++) { clock.mono += 45000; clock.wall += 45000; real.checkpoint(); }
   assert.deepEqual(Object.entries(real.data.days).map(([key, value]) => [key, value.app]), [['2026-03-08', 30000], ['2026-03-09', 60000]]);
 }
@@ -283,6 +284,25 @@ const totalOf = days => Object.values(days).reduce((sum, item) => sum + item.app
   assert.equal(h.stored().days['2026-10-19'].app, 15000); assert.equal(h.tracker.status.saveError, null); assert.equal(h.tracker.status.dirty, false);
   const writes = h.disk.writes; assert.equal(h.tracker.retrySave(), true); assert.equal(h.disk.writes, writes, 'Retry with nothing unsaved writes nothing');
   assert.equal(h.statuses.at(-1).saveError, null);
+}
+
+// A failed session can resume against newer history without replacing it or duplicating its own time.
+{
+  const h = harness();
+  h.tracker.setVisible(true);
+  h.advance(seconds(5));
+  h.tick();
+  h.disk.fail = true;
+  h.advance(seconds(10));
+  h.tick();
+  assert.equal(day(h).app, 15000);
+  h.disk.text = JSON.stringify({version: 1, days: {'2026-10-19': {app: 8000, languages: {}}}});
+  h.disk.fail = false;
+  h.tick();
+  assert.equal(h.stored().days['2026-10-19'].app, 18000);
+  assert.equal(h.tracker.status.saveError, null);
+  h.tick();
+  assert.equal(h.stored().days['2026-10-19'].app, 18000);
 }
 
 // --- Corrupt usage is preserved with a recoverable warning and never blocks other stores -------------------------------

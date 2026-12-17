@@ -29,33 +29,37 @@ export function mergeUsage(target, source) {
     const into = target.days[key] ||= {app: 0, languages: {}};
     into.app += day.app;
     for (const [code, activities] of Object.entries(day.languages)) {
-      const language = into.languages[code] ||= {};
-      for (const [name, ms] of Object.entries(activities)) language[name] = (language[name] || 0) + ms;
+      const language = Object.hasOwn(into.languages, code) ? into.languages[code] : (into.languages[code] = {});
+      for (const [name, ms] of Object.entries(activities)) language[name] = (Object.hasOwn(language, name) ? language[name] : 0) + ms;
     }
   }
   return target;
 }
 
 export function createUsageTracker({clock = defaultClock, calendar = localCalendar, persistence, scheduler = defaultScheduler, onStatus = () => {}}) {
-  let data = emptyUsage(), blocked = false, loadError = '', saveError = null, dirty = false;
+  let data = emptyUsage(), pending = emptyUsage(), blocked = false, loadError = '', saveError = null;
   let visible = false, reader = null, playback = null, sequence = 0, stopTimer = null;
   let lastMono = clock.monotonic(), lastWall = clock.now();
 
-  const status = () => ({blocked, loadError, saveError, dirty});
+  const dirty = () => Object.keys(pending.days).length > 0;
+  const status = () => ({blocked, loadError, saveError, dirty: dirty()});
   const notify = () => onStatus(status());
   function load() {
     const entry = persistence.load();
-    if (entry.status === 'invalid') { blocked = true; loadError = entry.error || 'Usage history could not be read.'; data = emptyUsage(); }
-    else { blocked = false; loadError = ''; data = structuredClone(entry.value); }
+    blocked = entry.status === 'invalid';
+    loadError = blocked ? entry.error || 'Usage history could not be read.' : '';
+    if (!blocked) data = mergeUsage(structuredClone(entry.value), pending);
+    return !blocked;
   }
   function add(key, ms, language) {
-    const day = data.days[key] ||= {app: 0, languages: {}};
-    day.app += ms;
-    if (language && LANGUAGE_ID.test(language)) {
-      const activities = day.languages[language] ||= {};
-      activities[READING] = (activities[READING] || 0) + ms;
+    for (const usage of [data, pending]) {
+      const day = usage.days[key] ||= {app: 0, languages: {}};
+      day.app += ms;
+      if (language && LANGUAGE_ID.test(language)) {
+        const activities = Object.hasOwn(day.languages, language) ? day.languages[language] : (day.languages[language] = {});
+        activities[READING] = (activities[READING] || 0) + ms;
+      }
     }
-    dirty = true;
   }
   // Reading is the visible reader, or chapter audio that is playing (kept when the app is hidden).
   const readingLanguage = () => (visible && reader ? reader.language : playback?.language) || '';
@@ -86,11 +90,24 @@ export function createUsageTracker({clock = defaultClock, calendar = localCalend
   }
 
   function save() {
-    if (blocked || !dirty) return true;
-    try { persistence.save(data); dirty = false; saveError = null; notify(); return true; }
-    catch (error) {
-      // Counters stay in memory; the next successful whole-file write includes them exactly once.
-      saveError = {message: error.message, code: error.code || 'write_failed'}; notify(); return false;
+    if (!dirty() && !blocked) return true;
+    try {
+      // Re-read before writing so recovery uses the current history after a repair or update.
+      if (!load()) {
+        saveError = null;
+        notify();
+        return false;
+      }
+      if (dirty()) persistence.save(data);
+      pending = emptyUsage();
+      saveError = null;
+      notify();
+      return true;
+    } catch (error) {
+      // Only unsaved increments are carried into the next attempt.
+      saveError = {message: error.message, code: error.code || 'write_failed'};
+      notify();
+      return false;
     }
   }
   function heartbeat() { settle(); save(); }
@@ -129,17 +146,7 @@ export function createUsageTracker({clock = defaultClock, calendar = localCalend
     // Settles without saving so a view includes the open interval.
     observe() { settle(); return data; },
     retrySave() { settle(); return save(); },
-    // Re-reads an unreadable file after external repair and merges what was counted meanwhile.
-    retryLoad() {
-      if (!blocked) return true;
-      const counted = data;
-      load();
-      if (blocked) { data = counted; return false; }
-      mergeUsage(data, counted);
-      dirty = Object.keys(counted.days).length > 0;
-      notify();
-      return save();
-    },
+    retryLoad() { settle(); return save(); },
     get status() { return status(); },
     get data() { return data; },
     get playing() { return Boolean(playback); },
