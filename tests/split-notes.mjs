@@ -168,7 +168,7 @@ function harness({ notesParts: parts = 3, parallelLimit, startRefusals = {}, wai
   assert.equal(h.op.failure.code, 'usage_limit'); assert.equal(h.op.failure.phase, 'wait');
   assert.ok(!h.op.parallel['notes-1'].done);
   const summary = recoverySummary(h.op);
-  assert.match(summary, /AI provider reported a rate limit or usage limit/); assert.match(summary, /Resume runs the missing parts one at a time/);
+  assert.match(summary, /AI service reported a rate limit or usage limit/); assert.match(summary, /Resume runs the missing parts one at a time/);
   const resumed = harness({ records: h.pipeline.records });
   await resumed.pipeline.run(resumed.op);
   assert.equal(resumed.peak, 1, 'one part at a time after a provider limit');
