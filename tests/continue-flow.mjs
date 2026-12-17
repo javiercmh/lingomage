@@ -130,7 +130,7 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   assert.equal(requested.topic, 'A mountain mystery');
   assert.equal(requested.practice, 'Hiking vocabulary');
   assert.ok(generationInstructions.includes('requests contextual vocabulary notes'));
-  assert.ok(generationInstructions.includes('Do not close the whole story unless'));
+  assert.ok(generationInstructions.includes('Leave something open only when it matters'));
   assert.equal(story3.chapters[3].versions[0].glossary[0].word, 'four');
   assert.equal(state.readerEditBusy, false);
   assert.equal(state.activeChapterRequest, null);

@@ -126,7 +126,8 @@ for (const level of ['C1', 'C2', 'N1']) {
 }
 for (const level of ['B2', 'N2']) {
   const prompt = storyInstructions('English', level, 'Guide.', 'en-US');
-  assert.match(prompt, /give a nearby clue in simpler language/);
+  assert.match(prompt, /Allow more precise vocabulary where the context is clear/);
+  assert.doesNotMatch(prompt, /At beginner levels/);
 }
 { // C2 (PED-004): voice, register and unstated meaning at every stage, not harder words; other levels keep their prompts.
   const c2 = {plan: planInstructions('en-US', 'en', 'C2'), story: storyInstructions('English', 'C2', 'Guide.', 'en-US'), polish: polishInstructions('English', 'en-US', 'C2'), notes: notesInstructions('standard', 'en-US', 'en', 'C2')};
@@ -152,7 +153,8 @@ for (const level of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'N5', 'N4', 'N3', 'N2',
   assert.match(prompt, /Let the misunderstanding carry forward if it serves the story/);
   assert.match(prompt, /Keep established facts consistent across narration and dialogue, making changes clear/);
   assert.equal(prompt.includes('Keep the plot easy to follow at this level'), ['B1', 'B2', 'N3', 'N2'].includes(level), level);
-  if (level !== 'C2') assert.match(planInstructions('', 'en', level), /if it is corrected in this part/);
+  if (level !== 'C2') assert.match(planInstructions('', 'en', level), /enough clues to understand consequential mistakes/);
+  for (const text of [prompt, polishInstructions(language, '', level)]) assert.match(text, /Preserve the turn, its consequence/);
 }
 assert.equal(new Set(Array.from({length: 300}, (_, i) => narrativeVoice(`story-${i}`))).size, NARRATIVE_VOICES.length, 'every voice can come up');
 assert.deepEqual(planInput({difficulty: 'C1'}, 'create', 'x'), {difficulty: 'C1', kind: 'language-plan'});
@@ -186,7 +188,7 @@ console.log('PASS polish stage: every level, level-check findings, English story
   const {scopeGuide, storyInstructions, planInstructions} = await import('../js/generation/prompts.js');
   for (const level of ['A1', 'B1', 'C2']) {
     for (const scope of ['scene', 'chapter']) assert.match(scopeGuide(scope, 'de', level), /Give it an ending.*even a partial one\. Other things may stay open/);
-    assert.match(storyInstructions('German', level, 'Guide.'), /end this part as scopeDescription says/);
+    assert.match(storyInstructions('German', level, 'Guide.'), /satisfying ending as scopeDescription requires/);
     assert.match(planInstructions('', 'en', level), /The last event is the outcome of the turn/);
   }
 }

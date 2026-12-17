@@ -101,7 +101,9 @@ assert.deepEqual(japaneseSegments('行きます',[{text:'行きます',reading:'
 const legacy=[{text:'食べ物',reading:'たべべもの'}];assert.deepEqual(japaneseSegments('食べ物',legacy),legacy);assert.equal(legacy[0].text,'食べ物');tested('LANG-007');
 for (const language of ['German','Japanese','Russian','Spanish']) {
   const prompt=prompts.storyInstructions(language,'advanced','Nuanced usage.','long');
-  for (const text of ['languagePlan','languageExpectations','no numerical length is enforced','not a claim of certified CEFR, JLPT or TORFL alignment','Do not impose a fixed beginner curriculum','unless explicitly requested','German preserves noun capitalization','Spanish preserves accents']) assert.ok(prompt.includes(text),text);
+  for (const text of ['languagePlan','languageExpectations','no numerical length is enforced','not a claim of certified CEFR, JLPT or TORFL alignment','Do not impose a fixed beginner curriculum']) assert.ok(prompt.includes(text),text);
+  const script = {German:'Preserve noun capitalization',Japanese:'without romaji',Russian:'no stress marks unless explicitly requested',Spanish:'Preserve accents'};
+  for (const [other,text] of Object.entries(script)) assert.equal(prompt.includes(text), other===language, `${language}: ${text}`);
   assert.ok(!prompt.includes('return an empty array'));
 }
 {
