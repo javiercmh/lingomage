@@ -21,6 +21,7 @@ export const bridge = {
   files
 };
 export const isNative = false;
+export const dataBackup = null, permissions = null;
 export const ai = bridge.ai, speech = bridge.speech, translation = bridge.translation, textRecognition = bridge.textRecognition;
 export const selectionMenu = bridge.selectionMenu, share = bridge.share, save = bridge.save, updates = bridge.updates;
 export function readFile(path) { return files.get(path) ?? ''; }

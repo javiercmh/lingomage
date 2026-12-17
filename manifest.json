@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -78,6 +78,10 @@
     "js/generation/model-settings.js",
     "js/generation/model-sheet.js",
     "js/screens/service-detail.js",
+    "js/screens/backup-sheet.js",
+    "js/screens/key-sheet.js",
+    "js/screens/update-sheet.js",
+    "js/host-permissions.js",
     "js/generation/generation-pipeline.js",
     "js/generation/generation-progress.js",
     "js/generation/generation-timing.js",
@@ -211,6 +215,10 @@
       "js/generation/model-settings.js",
       "js/generation/model-sheet.js",
       "js/screens/service-detail.js",
+      "js/screens/backup-sheet.js",
+      "js/screens/key-sheet.js",
+      "js/screens/update-sheet.js",
+      "js/host-permissions.js",
       "js/generation/generation-pipeline.js",
       "js/generation/generation-progress.js",
       "js/generation/generation-timing.js",
@@ -280,6 +288,13 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.12.0": [
+        "Backup & restore opens inside LingoMage, with clear messages when a file can't be used",
+        "Add API keys and custom endpoints in LingoMage's own form, which checks the key before saving it",
+        "Review and install LingoMage and App² updates inside LingoMage, with release notes and a progress bar",
+        "LingoMage asks for AI and notification permissions itself, and Settings has a switch for AI requests",
+        "These need the latest App²"
+      ],
       "1.11.0": [
         "Pull down on Create to check for updates; you can turn this off in Settings",
         "A tidier Settings page, with AI services and app updates on their own pages",

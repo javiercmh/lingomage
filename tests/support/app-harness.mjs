@@ -39,7 +39,7 @@ function createElement(registry, document, id = '') {
 }
 
 // files: {'data/settings.json': '...'}; absent keys are missing files. Returns the booted app's test handles.
-export async function bootApp({files = {}, seedDefaults = true, hostSettings, hostUpdates, hostAi} = {}) {
+export async function bootApp({files = {}, seedDefaults = true, hostSettings, hostUpdates, hostAi, session = {}} = {}) {
   const store = new Map();
   const read = name => fs.readFileSync(path.join(root, name), 'utf8');
   store.set('file:data/learning-profiles.json', read('data/learning-profiles.json'));
@@ -53,7 +53,7 @@ export async function bootApp({files = {}, seedDefaults = true, hostSettings, ho
     addEventListener() {}, removeEventListener() {}
   });
   document.documentElement = createElement(registry, document); document.body = createElement(registry, document); document.head = createElement(registry, document);
-  const control = {failKeys: new Set(), reloads: 0};
+  const control = {failKeys: new Set(), reloads: 0, session: new Map(Object.entries(session))};
   const windowHandlers = [];
   const stubs = {
     document, window: globalThis, AppSettings: hostSettings, AppUpdates: hostUpdates, AppAI: hostAi,
@@ -67,6 +67,7 @@ export async function bootApp({files = {}, seedDefaults = true, hostSettings, ho
       ownKeys: () => [...store.keys()],
       getOwnPropertyDescriptor: (_, key) => store.has(key) ? {value: store.get(key), enumerable: true, configurable: true, writable: true} : undefined
     }),
+    sessionStorage: {getItem: name => control.session.get(name) ?? null, setItem: (name, value) => control.session.set(name, String(value)), removeItem: name => control.session.delete(name)},
     addEventListener: (type, handler) => windowHandlers.push([type, handler]), removeEventListener() {},
     dispatchEvent: event => { for (const [type, handler] of windowHandlers) if (type === event.type) handler(event); return true; },
     matchMedia: () => ({matches: false, addEventListener() {}}), innerWidth: 400, innerHeight: 800, scrollTo() {},

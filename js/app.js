@@ -1,7 +1,7 @@
 import { localize, t } from './core/i18n.js';
 import { lightTasks } from './core/light-model.js';
 import { hasMultipleLocales, languageKey, localeLabel, selectedLocale } from './core/locales.js';
-import { ai, textRecognition, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, hasNotificationPermission, openNotificationSettings } from './bridge.js';
+import { ai, dataBackup, permissions, textRecognition, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, hasNotificationPermission, openNotificationSettings } from './bridge.js';
 import { createSelectionMenuRouter } from './core/selection-menu.js';
 import { SPEECH_RATES } from './reader/reader-player.js';
 import { parseContent, validateStory } from './generation/learning-validation.js';
@@ -37,6 +37,10 @@ import { createStoryQuestion } from './reader/story-question.js';
 import { createModelSettings } from './generation/model-settings.js';
 import { createModelSheet } from './generation/model-sheet.js';
 import { createServiceDetail } from './screens/service-detail.js';
+import { createBackupSheet } from './screens/backup-sheet.js';
+import { createKeySheet } from './screens/key-sheet.js';
+import { createUpdateSheet } from './screens/update-sheet.js';
+import { createHostPermissions } from './host-permissions.js';
 import { createReaderSelection } from './reader/reader-selection.js';
 import { createReaderListen } from './reader/reader-listen.js';
 import { createHelpCards } from './reader/help-cards.js';
@@ -290,8 +294,24 @@ let lastAvailableCount = 0;
 // On hosts with ai.services the page draws service management itself; the host only keeps credentials.
 const servicesSupported = ai.services ? ai.services.supported() : Promise.resolve(false);
 let lastListing = null;
+let connectedServiceCount = 0;
+// LingoMage sets its own permissions on hosts that allow it; App² then asks nothing itself.
+const hostPermissions = createHostPermissions({ permissions });
+// LingoMage draws the key form where App² can verify and store a key it collected (host level 14).
+const keyFormSupported = ai.services?.saveKeySupported ? ai.services.saveKeySupported() : Promise.resolve(false);
+const keySheet = createKeySheet({
+  ai, t, toast,
+  // Connecting a service here is the user's go-ahead for AI requests.
+  onSaved: async () => { await hostPermissions.set('ai', true).catch(() => {}); await refreshServices(); }
+});
+async function connectService(service) {
+  if (service.kind !== 'chatgpt' && await keyFormSupported) keySheet.open(service);
+  else await ai.services.connect(service.id);
+}
 const serviceDetail = createServiceDetail({
-  ai, $, t, serviceIcon,
+  ai, $, t, serviceIcon, connect: connectService,
+  permissionsActive: () => hostPermissions.active,
+  onEnabled: () => hostPermissions.set('ai', true).catch(() => {}),
   onChange: () => refreshServices()
 });
 const SERVICE_STATES = {
@@ -327,6 +347,12 @@ function paintServicesHeader(connectedCount) {
   const d = !hasConnected ? 'M12 5v14M5 12h14' : open ? 'm18 15-6-6-6 6' : 'm6 9 6 6 6-6';
   $('services-header-icon').replaceChildren(iconSvg(d, false));
 }
+const backupSheet = createBackupSheet({
+  $, dataBackup, toast,
+  blockedReason: () => unsavedWorkReason({state, pipeline: runtime.pipeline, persistence: settingsPersistence}),
+  openFallback: () => openService('backup'),
+});
+backupSheet.reportRestore();
 async function refreshServices() {
   if (!ai.hostSettings || state.storageBlocked) return;
   const revision = ++serviceRevision;
@@ -409,11 +435,14 @@ async function refreshServices() {
       $('services-summary').textContent = t('{names} · hidden from apps', { names: connectedNames.join(', ') });
     }
     paintServicesHeader(rows.length);
+    connectedServiceCount = rows.length;
     if (!available.length && $('service-picker-dialog')?.open) $('service-picker-dialog').close();
     if (focused) [...rows, ...available].find(row => row.dataset.service === focused)?.focus({preventScroll:true});
     $('host-notifications').hidden = !status.notifications;
     if (listing && status.notifications) paintNotificationsRow();
     $('host-backup').hidden = !status.backup;
+    backupSheet.setBridged(status.dataBackup === true);
+    (hostPermissions.active ? hostPermissions.refresh() : hostPermissions.init(status)).then(paintAiPermission, () => {});
     $('service-error').hidden = true;
     paintAiLinkSummary();
   } catch { if (revision === serviceRevision) { serviceError(); paintAiLinkSummary(); } }
@@ -440,6 +469,7 @@ $('service-picker-dialog')?.addEventListener('click', event => {
   if (event.target === $('service-picker-dialog')) $('service-picker-dialog').close();
 });
 let updateRevision = 0;
+let updatesDrawn = false;
 function formatVersion(version) {
   const clean = String(version || '').trim();
   if (!clean) return '';
@@ -461,6 +491,8 @@ async function refreshUpdates() {
   try {
     const info = await updates.status();
     if (revision !== updateRevision) return;
+    $('update-auto-check-setting').hidden = !updatesDrawn || typeof info?.autoCheck !== 'boolean';
+    if (typeof info?.autoCheck === 'boolean') $('update-auto-check').checked = info.autoCheck;
     currentVersion = formatVersion(info?.version);
     if (info?.availableVersion) {
       update = {host: false, version: formatVersion(info.availableVersion)};
@@ -503,7 +535,7 @@ async function openService(action, provider) {
     if (action === 'provider' && lastListing) {
       const service = lastListing.services.find(item => item.id === provider);
       if (service && service.status !== 'not_connected') serviceDetail.open(service);
-      else await ai.services.connect(provider);
+      else await connectService(service || { id: provider, kind: 'custom', name: '' });
       return;
     }
     await ai.hostSettings(action, provider);
@@ -519,13 +551,70 @@ $('host-notifications').addEventListener('click', () => {
   if (!hasNotificationPermission()) askNotificationPermission();
   else openNotificationSettings();
 });
-$('host-backup').addEventListener('click', () => openService('backup'));
+$('host-backup').addEventListener('click', () => backupSheet.open());
+// AI requests switch and consent prompt, shown where LingoMage sets its own permissions.
+function paintAiPermission() {
+  $('ai-permission-setting').hidden = !hostPermissions.active || !connectedServiceCount;
+  if (hostPermissions.active) $('ai-permission').checked = hostPermissions.allowed('ai');
+}
+$('ai-permission').addEventListener('change', async () => {
+  const wanted = $('ai-permission').checked;
+  try { await hostPermissions.set('ai', wanted); }
+  catch { toast(t('Couldn’t change this setting. Try again.'), { error: true }); }
+  paintAiPermission();
+});
+$('ai-permission-cancel').addEventListener('click', () => $('ai-permission-dialog').close());
+$('ai-permission-confirm').addEventListener('click', async () => {
+  $('ai-permission-error').hidden = true;
+  try {
+    await hostPermissions.set('ai', true);
+    $('ai-permission-dialog').close();
+    paintAiPermission();
+    toast(t('AI requests are on. Try again.'));
+  } catch {
+    $('ai-permission-error').textContent = t('Couldn’t change this setting. Try again.');
+    $('ai-permission-error').hidden = false;
+  }
+});
+window.addEventListener('lingomage:ai-permission', async () => {
+  if (!hostPermissions.active || $('ai-permission-dialog').open) return;
+  await hostPermissions.refresh().catch(() => null);
+  if (hostPermissions.allowed('ai')) return;
+  $('ai-permission-error').hidden = true;
+  $('ai-permission-dialog').showModal?.();
+});
+// Updates drawn by LingoMage (host level 14, status().review); older hosts open App²'s review instead.
+const updateSheet = createUpdateSheet({
+  updates, toast,
+  blockedReason: () => unsavedWorkReason({state, pipeline: runtime.pipeline, persistence: settingsPersistence}),
+  onDone: () => refreshUpdates(),
+});
+$('update-auto-check').addEventListener('change', async () => {
+  const wanted = $('update-auto-check').checked;
+  try { await updates.setAutoCheck(wanted); }
+  catch { $('update-auto-check').checked = !wanted; toast(t('Couldn’t change this setting. Try again.'), { error: true }); }
+});
+// App² keeps checking in the background but shows no banner over LingoMage, so LingoMage says it once per version.
+async function announceUpdate() {
+  if (!updatesDrawn || state.storageBlocked) return;
+  try {
+    const info = await updates.status();
+    const version = info?.availableVersion || info?.hostAvailableVersion;
+    if (!version) return;
+    const key = `lingomage:update-announced:${info.availableVersion ? 'app' : 'host'}:${version}`;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+    toast(info.availableVersion ? t('LingoMage {version} is available. See Settings → App updates.', { version: formatVersion(version) })
+      : t('App² {version} is available. See Settings → App updates.', { version: formatVersion(version) }));
+  } catch { /* no announcement */ }
+}
 async function openUpdates(fromCreate = false) {
   if (!updates.available || state.storageBlocked || openingUpdates) return;
   openingUpdates = true;
   try {
     $('host-updates-error').hidden = true;
-    await updates.open();
+    if (updatesDrawn) updateSheet.open();
+    else await updates.open();
   } catch {
     const message = t('Could not open updates. Try again.');
     if (fromCreate) toast(message);
@@ -611,6 +700,7 @@ for (const event of ['focus', 'app2:ai:connection', 'chimera:settings', 'app2:se
   });
 }
 window.addEventListener('app2:updates', () => {
+  announceUpdate();
   if ($('view-settings').classList.contains('active')) refreshUpdates();
 });
 
@@ -703,6 +793,8 @@ const {
 } = createGenerationStatusUi({
   $, generationLive: (...args) => generationLive(...args),
   onNotificationStatus: () => { if (lastListing && !$('host-notifications').hidden) paintNotificationsRow(); },
+  // Asking for notifications is the go-ahead where LingoMage sets its own permissions; Android asks next.
+  grantNotifications: () => hostPermissions.active && !hostPermissions.allowed('notifications') ? hostPermissions.set('notifications', true) : null,
   state, trySaveSettings, vocabWarmup
 });
 const {
@@ -1018,3 +1110,14 @@ if (restoredStory) {
 }
 
 if (ai.hostSettings && (window.chimeraSettingsRequested || window.app2SettingsRequested)) openServicesSection();
+// Host level 14: LingoMage sets its own permissions and draws updates from the first load.
+if (ai.hostSettings && !state.storageBlocked) ai.hostSettings('status').then(status => hostPermissions.init(status)).then(paintAiPermission, () => {});
+if (updates.available && !state.storageBlocked) {
+  updates.status().then(async info => {
+    if (info?.review !== true) return;
+    updatesDrawn = true;
+    await updates.drawUpdates();
+    updateSheet.reportInstall();
+    announceUpdate();
+  }).catch(() => {});
+}

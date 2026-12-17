@@ -1092,6 +1092,10 @@ select.field.target-explanation { padding-right: 40px; }
 .share-row-actions { display: flex; flex: 0 0 auto; gap: 4px; }
 .share-icon-btn { display: inline-flex; width: 44px; padding: 0; align-items: center; justify-content: center; }
 .share-row-icon { flex: 0 0 auto; pointer-events: none; }
+.backup-note { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--tint-row); }
+.backup-note svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.backup-sheet .form-error { margin: -8px 0 0; }
+.backup-sheet[aria-busy="true"] .share-row-btn { opacity: .6; }
 .share-copied-icon, .share-icon-btn.copied .share-copy-icon { display: none; }
 .share-icon-btn.copied .share-copied-icon { display: block; color: var(--accent); }
 .share-notes-row { justify-content: space-between; margin-top: 4px; font-size: 14px; }
@@ -1377,6 +1381,42 @@ select.field.target-explanation { padding-right: 40px; }
 .service-sheet-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
 .service-confirm { display: flex; flex-direction: column; gap: 8px; }
 .service-confirm[hidden] { display: none; }
+.key-sheet .service-sheet-body { gap: 14px; }
+.key-sheet .field-label { margin-top: 0; }
+.key-input-row { display: flex; gap: 8px; align-items: stretch; }
+.key-input-row .field { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.key-sheet .key-field .field { margin: 0; }
+.key-input-row .key-reveal { flex: none; width: 50px; height: 50px; color: var(--muted); }
+.key-input-row .key-reveal[aria-pressed="true"] { color: var(--accent); }
+.key-link { align-self: flex-start; color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; }
+.key-link:hover, .key-link:focus-visible { text-decoration: underline; }
+.key-sheet .form-error { margin: 0; }
+.key-sheet.is-busy .key-field, .key-sheet.is-busy .key-link { opacity: .6; pointer-events: none; }
+/* Update review: LingoMage draws App²'s data (versions, notes, files) and the progress itself. */
+.update-sheet .service-sheet-body { gap: 12px; }
+.update-checking { display: flex; align-items: center; gap: 10px; margin: 8px 0; color: var(--muted); font-size: 14px; }
+.update-spinner { flex: none; width: 18px; height: 18px; border: 2px solid var(--line-field); border-top-color: var(--accent); border-radius: 50%; animation: update-spin .9s linear infinite; }
+@keyframes update-spin { to { transform: rotate(360deg); } }
+.update-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-elevated); }
+.update-card-text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
+.update-card-text b { font-size: 15px; }
+.update-card-text .helper { margin: 0; }
+.update-badge { flex: none; padding: 3px 9px; border-radius: 999px; background: var(--accent-tint); color: var(--accent-text); font-size: 12px; font-weight: 650; }
+.update-warning { padding: 10px 12px; border: 1px solid var(--warn-border); border-radius: 12px; background: var(--warn-bg); }
+.update-warning p { margin: 0; font-size: 13px; line-height: 1.45; }
+.update-warning .helper { display: block; margin-top: 4px; overflow-wrap: anywhere; }
+.update-sheet .settings-section-label { margin: 6px 0 -4px; }
+.update-notes { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+.update-notes li + li { margin-top: 3px; }
+.update-notes-version { margin: 4px 0 -6px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.update-facts { margin: 0; overflow-wrap: anywhere; }
+.update-progress .helper { margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+.update-progress-track { overflow: hidden; height: 6px; border-radius: 3px; background: var(--line-field); }
+.update-progress-bar { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent-strong); transition: width .2s; }
+.update-progress.is-indeterminate .update-progress-bar { width: 35%; animation: update-slide 1.2s ease-in-out infinite; }
+@keyframes update-slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+@media (prefers-reduced-motion: reduce) { .update-spinner, .update-progress.is-indeterminate .update-progress-bar { animation: none; } }
+.update-sheet .form-error { margin: 0; }
 .service-danger { color: var(--danger, #b3261e); border-color: currentColor; }
 
 #host-notifications .service-state { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }

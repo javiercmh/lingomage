@@ -93,6 +93,8 @@ function aiCall(action, extra = {}) {
     if (response.type === 'error') {
       const error = new Error(response.data?.message || String(response.data));
       error.code = response.data?.code || 'service';
+      // AI is off for LingoMage (it sets its own permissions): the page offers to turn it on.
+      if (error.code === 'permission' && (action === 'start' || action === 'beginSession')) window.dispatchEvent(new Event('lingomage:ai-permission'));
       throw error;
     }
     return response.data;
@@ -138,28 +140,50 @@ if (settingsChannel) settingsChannel.onmessage = event => {
   const callback = settingsCalls.get(response.id);
   if (callback) callback(response);
 };
-function hostSettings(action, provider = '') {
+// Every call carries the theme. Errors keep the host's code (busy, wrong_app …); timeout 0 waits for the user.
+function settingsCall(action, extra = {}, { timeout = 5000 } = {}) {
   return new Promise((resolve, reject) => {
     const id = 'settings-' + (++settingsSequence);
     const finish = response => {
       clearTimeout(timer);
       settingsCalls.delete(id);
-      if (response.error) reject(new Error('Settings unavailable'));
+      if (response.error) reject(Object.assign(new Error('Settings unavailable'), { code: response.error.code || 'unavailable' }));
       else resolve(response.value);
     };
-    const timer = setTimeout(() => finish({error:true}), 5000);
+    const timer = timeout ? setTimeout(() => finish({error:{code:'timeout'}}), timeout) : 0;
     settingsCalls.set(id, finish);
     const { theme, themePreference } = document.documentElement.dataset;
-    const options = { provider, theme };
+    const options = { ...extra, theme };
     if (themePreference === 'system') options.followSystem = true;
     try { settingsChannel.postMessage(JSON.stringify({id, action, options})); }
-    catch { finish({error:true}); }
+    catch { finish({error:{code:'unavailable'}}); }
   });
 }
+const hostSettings = (action, provider = '') => settingsCall(action, { provider });
 
 if (settingsChannel) {
   window.addEventListener('lingomage:theme', () => hostSettings('theme').catch(() => {}));
 }
+
+// Backup drawn by LingoMage, files handled by App² (host level 14, when status().dataBackup is true).
+// exportData() -> {saved, name} | {cancelled}; chooseRestore() -> {token, files} | {cancelled};
+// applyRestore(token) replaces the data and App² reloads the page, usually before the reply arrives, so the
+// reloaded page asks restoreResult() -> {restored} | {none}, or rejects with the failure's code.
+const pickerWait = { timeout: 0 };
+export const dataBackup = settingsChannel ? {
+  exportData: () => settingsCall('exportData', {}, pickerWait),
+  chooseRestore: () => settingsCall('chooseRestore', {}, pickerWait),
+  applyRestore: token => settingsCall('applyRestore', { token: String(token) }, pickerWait),
+  restoreResult: () => settingsCall('restoreResult'),
+} : null;
+
+// Permissions LingoMage sets from its own screens (host level 14, when status().selfPermissions is true). The first
+// setPermission takes consent over from App², which then shows no prompts for this app. state() ->
+// {network, ai, notifications, androidNotifications}; set() returns the new state.
+export const permissions = settingsChannel ? {
+  state: () => settingsCall('permissionState'),
+  set: (capability, allowed) => settingsCall('setPermission', { capability: String(capability), allowed: Boolean(allowed) }),
+} : null;
 
 export const ai = {
   hostSettings: settingsChannel ? hostSettings : null,
@@ -260,10 +284,16 @@ export const ai = {
     list: () => aiCall('servicesList'),
     // providerId is a listed id, or 'custom:new' for a new custom endpoint. Call from a user action while visible.
     connect: (providerId) => aiCall('servicesConnect', { data: { providerId } }),
+    // -> boolean: the host verifies and stores a key this page collected (host level 14, services >= 2).
+    saveKeySupported: async () => { try { return (await aiCapabilities())?.services >= 2; } catch { return false; } },
+    // Verifies the key with the provider and stores it encrypted. -> {providerId}. providerId 'custom:new' (or a
+    // custom id) also takes url and name. Errors: empty_key, invalid_url, too_many, unknown_provider, or the provider’s
+    // refusal (authentication, permission, network, timeout …).
+    saveKey: (providerId, { key, url, name } = {}) => aiCall('servicesSaveKey', { data: { providerId, key: String(key ?? ''), url, name } }),
     setEnabled: (providerId, enabled) => aiCall('servicesSetEnabled', { data: { providerId, enabled } }),
     // models: array of model ids, or null for all models.
     setModels: (providerId, models) => aiCall('servicesSetModels', { data: { providerId, models } }),
-    // Turning paid models on asks the user natively; read allowPaid from list() afterwards.
+    // Turning paid models on asks the user natively, unless LingoMage sets its own permissions (it asks first).
     setAllowPaid: (allow) => aiCall('servicesAllowPaid', { data: { allow } }),
     disconnect: (providerId) => aiCall('servicesDisconnect', { data: { providerId } }),
     // -> {models:[{id,name,reasoningLevels}]}: everything the provider offers, not only the chosen ones.
@@ -429,7 +459,7 @@ export function notify(title, message) {
   return false;
 }
 
-// Native review only: installing an update always requires a host confirmation.
+// Updates. open() shows App²'s review; from host level 14 (status().review === true) LingoMage draws it itself.
 const UPDATES = window.AppUpdates || null;
 const updateRequests = new Map();
 if (UPDATES) UPDATES.onmessage = event => {
@@ -440,33 +470,38 @@ if (UPDATES) UPDATES.onmessage = event => {
   clearTimeout(pending.timer);
   updateRequests.delete(result.id);
   if (result.error) {
-    pending.reject(new Error(result.error.message || result.error.code || 'Update request failed.'));
-    return;
-  }
-  pending.resolve(Object.hasOwn(result, 'value') ? (result.value ?? null) : Boolean(result.opened));
+    pending.reject(Object.assign(new Error(result.error.message || 'Update request failed.'), { code: result.error.code || 'failed' }));
+  } else if (pending.action === 'open') pending.resolve(Boolean(result.opened));
+  else pending.resolve(result.value ?? null);
 };
+// Network-paced commands (review, install) wait as long as GitHub and the download take.
+function updateCommand(action, options, { timeout = 10000 } = {}) {
+  if (!UPDATES) return Promise.reject(Object.assign(new Error('App updates require a supported App² host.'), { code: 'unsupported' }));
+  const id = `update-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  return new Promise((resolve, reject) => {
+    const timer = timeout ? setTimeout(() => { updateRequests.delete(id); reject(Object.assign(new Error('Update request timed out.'), { code: 'timeout' })); }, timeout) : 0;
+    updateRequests.set(id, { action, resolve, reject, timer });
+    try { UPDATES.postMessage(JSON.stringify(options ? { id, action, options } : { id, action })); }
+    catch (error) { clearTimeout(timer); updateRequests.delete(id); reject(error); }
+  });
+}
 export const updates = {
   available: Boolean(UPDATES),
-  status() {
-    if (!UPDATES || !window.AppSettings) return Promise.resolve(null);
-    const id = `update-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => { updateRequests.delete(id); reject(new Error('Update status timed out.')); }, 5000);
-      updateRequests.set(id, { resolve, reject, timer });
-      try { UPDATES.postMessage(JSON.stringify({ id, action: 'status' })); }
-      catch (error) { clearTimeout(timer); updateRequests.delete(id); reject(error); }
-    });
-  },
-  open() {
-    if (!UPDATES) return Promise.reject(new Error('App updates require a supported App² host.'));
-    const id = `update-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => { updateRequests.delete(id); reject(new Error('Update review did not open.')); }, 10000);
-      updateRequests.set(id, { resolve, reject, timer });
-      try { UPDATES.postMessage(JSON.stringify({ id, action: 'open' })); }
-      catch (error) { clearTimeout(timer); updateRequests.delete(id); reject(error); }
-    });
-  }
+  // Hosts before level 12 do not answer status; resolve null at once instead of waiting for a timeout.
+  status: () => (!UPDATES || !window.AppSettings) ? Promise.resolve(null) : updateCommand('status', null, { timeout: 5000 }),
+  open: () => updateCommand('open'),
+  // Level 14: hides App²'s update banner over LingoMage for this page load.
+  drawUpdates: () => updateCommand('drawUpdates'),
+  // -> {status:'up_to_date', version} | {status:'not_linked'} | {status:'available', token, version, …}; see App²'s
+  // starter PACKAGING.md for every field.
+  review: () => updateCommand('review', null, { timeout: 0 }),
+  // 'app2:update-progress' events report {phase:'download'|'install', fraction}. The page reloads when the files are
+  // replaced, usually before this resolves; the reloaded page reads result() once.
+  install: token => updateCommand('install', { token: String(token) }, { timeout: 0 }),
+  result: () => updateCommand('result'),
+  hostReview: () => updateCommand('hostReview', null, { timeout: 0 }),
+  installHost: () => updateCommand('installHost', null, { timeout: 0 }),
+  setAutoCheck: enabled => updateCommand('setAutoCheck', { enabled: Boolean(enabled) }),
 };
 
 // Native speech; the requested language is supplied by the workspace.
