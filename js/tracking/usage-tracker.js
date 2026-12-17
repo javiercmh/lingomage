@@ -48,7 +48,10 @@ export function createUsageTracker({clock = defaultClock, calendar = localCalend
     const entry = persistence.load();
     blocked = entry.status === 'invalid';
     loadError = blocked ? entry.error || 'Usage history could not be read.' : '';
-    if (!blocked) data = mergeUsage(structuredClone(entry.value), pending);
+    // A missing file never replaces what this session holds: `data` already includes the history read
+    // earlier and every unsaved increment, so a transient "not found" (or a deleted file) is rewritten
+    // from memory instead of being replaced by the unsaved increments alone.
+    if (entry.status === 'valid') data = mergeUsage(structuredClone(entry.value), pending);
     return !blocked;
   }
   function add(key, ms, language) {

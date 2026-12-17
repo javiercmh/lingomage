@@ -55,6 +55,7 @@ export function createServiceDetail({ ai, $, t, serviceIcon, onChange }) {
     const text = el('span', 'share-row-text');
     text.append(el('b', '', label), el('small', 'helper', detail));
     row.append(text);
+    row.append(icon('chevron', 'service-row-chevron'));
     row.addEventListener('click', onClick);
     return row;
   }

@@ -317,7 +317,7 @@ function paintNotificationsRow() {
   detail.className = `service-state${allowed ? ' is-connected' : ''}`;
   detail.textContent = allowed ? t('Allowed') : t('Off. Tap to allow.');
   text.append(title, detail);
-  row.replaceChildren(text);
+  row.replaceChildren(text, chevronSvg());
 }
 function paintServicesHeader(connectedCount) {
   const hasConnected = connectedCount > 0;
@@ -404,7 +404,7 @@ async function refreshServices() {
     if (!rows.length) {
       $('services-summary').textContent = t('No services added');
     } else if (enabledNames.length) {
-      $('services-summary').textContent = t('{names} · available', { names: enabledNames.join(', ') });
+      $('services-summary').textContent = t('{names} · available to apps', { names: enabledNames.join(', ') });
     } else {
       $('services-summary').textContent = t('{names} · hidden from apps', { names: connectedNames.join(', ') });
     }
@@ -414,9 +414,15 @@ async function refreshServices() {
     $('host-notifications').hidden = !status.notifications;
     if (listing && status.notifications) paintNotificationsRow();
     $('host-backup').hidden = !status.backup;
-    $('settings-ai-link-summary').textContent = $('services-summary').textContent;
     $('service-error').hidden = true;
-  } catch { if (revision === serviceRevision) serviceError(); }
+    paintAiLinkSummary();
+  } catch { if (revision === serviceRevision) { serviceError(); paintAiLinkSummary(); } }
+}
+// The overview row names the connected services where the host lists them, otherwise the story model.
+function paintAiLinkSummary() {
+  const services = !$('host-services').hidden && $('service-error').hidden;
+  const model = !$('story-model-open').disabled ? $('story-model-value').textContent : '';
+  $('settings-ai-link-summary').textContent = services ? $('services-summary').textContent : model;
 }
 $('services-header')?.addEventListener('click', () => {
   if (!$('service-list').children.length) {
@@ -451,18 +457,19 @@ async function refreshUpdates() {
   section.hidden = false;
   $('settings-updates-link').hidden = false;
   let currentVersion = '';
-  let updateAvailable = false;
+  let update = null;
   try {
     const info = await updates.status();
     if (revision !== updateRevision) return;
     currentVersion = formatVersion(info?.version);
-    updateAvailable = Boolean(info?.availableVersion || info?.hostAvailableVersion);
     if (info?.availableVersion) {
-      $('host-updates-label').textContent = t('Update available');
-      $('host-updates-detail').textContent = formatVersion(info.availableVersion);
+      update = {host: false, version: formatVersion(info.availableVersion)};
+      $('host-updates-label').textContent = t('LingoMage update available');
+      $('host-updates-detail').textContent = update.version;
     } else if (info?.hostAvailableVersion) {
-      $('host-updates-label').textContent = t('App update available');
-      $('host-updates-detail').textContent = formatVersion(info.hostAvailableVersion);
+      update = {host: true, version: formatVersion(info.hostAvailableVersion)};
+      $('host-updates-label').textContent = t('App² update available');
+      $('host-updates-detail').textContent = update.version;
     } else {
       $('host-updates-label').textContent = t('Check for updates');
       $('host-updates-detail').textContent = currentVersion;
@@ -475,12 +482,13 @@ async function refreshUpdates() {
     }
   } finally {
     if (revision === updateRevision) {
-      const installed = currentVersion ? t('Current version: {version}', {version: currentVersion}) : '';
-      const available = updateAvailable ? [
-        $('host-updates-label').textContent, $('host-updates-detail').textContent
-      ].filter(Boolean).join(' ') : '';
-      $('settings-updates-link-summary').textContent = [installed, available].filter(Boolean).join(' · ')
-        || $('host-updates-label').textContent;
+      // One template per state, so each language can order the versions itself.
+      const versions = {version: currentVersion, available: update?.version};
+      const summary = $('settings-updates-link-summary');
+      summary.textContent = !update ? (currentVersion ? t('Current version: {version}', versions) : t('Check for updates'))
+        : update.host ? t(currentVersion ? 'Current version: {version} · App² {available} available' : 'App² {available} available', versions)
+          : t(currentVersion ? 'Current version: {version} · LingoMage {available} available' : 'LingoMage {available} available', versions);
+      summary.classList.toggle('is-update', Boolean(update));
     }
   }
 }
@@ -534,7 +542,7 @@ $('host-updates-open').addEventListener('click', () => openUpdates());
 $('pull-to-check-updates-label').textContent = t('Pull down on Create to check for updates');
 $('pull-to-check-updates').addEventListener('change', () => {
   state.pullToCheckUpdates = $('pull-to-check-updates').checked;
-  persistSettings();
+  trySaveSettings();
 });
 
 const createView = $('view-create');
@@ -616,7 +624,8 @@ function showSettingsPage(page, restoreFocus = false) {
   for (const id of ['overview', ...settingsDestinations]) {
     $('settings-' + id).hidden = id !== page;
   }
-  $('settings-back').textContent = t(page === 'overview' ? '‹ Back to Profile' : '‹ Back to Settings');
+  $('settings-back-label').textContent = t(page === 'overview' ? 'Back to Profile' : 'Back to Settings');
+  if (page === 'overview') paintAiLinkSummary();
   if (restoreFocus) {
     $('settings-' + previous + '-link').focus({ preventScroll: true });
     window.scrollTo(0, settingsOverviewScroll);

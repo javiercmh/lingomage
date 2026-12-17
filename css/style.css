@@ -969,10 +969,10 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 .settings-advanced { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line, rgba(255,255,255,.08)); }
 .settings-advanced > summary { display: flex; min-height: 44px; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
 .settings-advanced > summary::-webkit-details-marker { display: none; }
-.settings-advanced > summary::after { content: '›'; margin-left: auto; color: var(--muted); font-size: 20px; transform: rotate(90deg); transition: transform .15s; }
-@media (prefers-reduced-motion: reduce) { .settings-advanced > summary::after { transition: none; } }
+.settings-advanced > summary svg { flex: none; width: 20px; height: 20px; margin-left: auto; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
+@media (prefers-reduced-motion: reduce) { .settings-advanced > summary svg { transition: none; } }
 .settings-advanced[open] > summary { margin-bottom: 8px; }
-.settings-advanced[open] > summary::after { transform: rotate(-90deg); }
+.settings-advanced[open] > summary svg { transform: rotate(180deg); }
 .settings-footer { margin: 0 0 14px; text-align: center; }
 
 /* Storage failures stay visible and selectable without covering navigation. */
@@ -1020,7 +1020,8 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 /* Room for the bracketed language name at 320px. */
 select.field.target-explanation { padding-right: 40px; }
 .language-order-hint { margin: -4px 2px 10px; }
-.back-btn { display: inline-flex; width: auto; min-height: 44px; align-items: center; margin: 0 0 14px -2px; padding: 0 14px; }
+.back-btn { display: inline-flex; width: auto; min-height: 44px; align-items: center; gap: 4px; margin: 0 0 14px -2px; padding: 0 14px 0 8px; }
+.back-btn svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .stats-list li.stats-language { display: block; padding: 0; }
 .stats-language-toggle { display: flex; width: calc(100% + 12px); min-height: 44px; align-items: center; gap: 12px; margin: 0 -6px; padding: 8px 6px; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .stats-language-toggle > span:first-child { flex: 1; min-width: min-content; overflow-wrap: break-word; }
@@ -1362,9 +1363,9 @@ select.field.target-explanation { padding-right: 40px; }
 .service-icon svg.icon-fill, .service-picker-icon svg.icon-fill { fill: currentColor; stroke: none; }
 .service-icon svg.icon-stroke, .service-picker-icon svg.icon-stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .service-row { min-height: 48px; font-size: 14px; font-weight: 600; }
-.service-row::after { content: ''; width: 7px; height: 7px; flex: none; border: solid var(--muted); border-width: 2px 2px 0 0; transform: rotate(45deg); margin: 0 6px 0 auto; }
 .service-row .helper { margin: 0 0 0 auto; font-weight: 400; }
-.service-row:has(.helper)::after { margin-left: 0; }
+.service-row .helper:empty + svg { margin-left: auto; }
+.service-row-chevron { display: grid; flex: none; margin-left: auto; }
 #host-device .settings-section-label, #host-services .settings-section-label, #host-updates .settings-section-label { margin-bottom: 4px; }
 .service-sheet-body { display: flex; flex-direction: column; gap: 10px; }
 .service-sheet-head { display: flex; align-items: center; gap: 12px; }
@@ -1436,11 +1437,15 @@ select.field.target-explanation { padding-right: 40px; }
   letter-spacing: .06em;
   text-transform: uppercase;
 }
-.settings-destination { min-height: 48px; }
 .settings-maintenance .model-row + .model-row,
 #story-model-open + #light-model-open { border-top: 0; }
 .settings-destination small:empty { display: none; }
-.settings-destination .share-row-text { min-width: 0; overflow-wrap: anywhere; }
+.settings-destination .share-row-text { min-width: 0; overflow-wrap: break-word; }
+.settings-destination .helper.is-update { color: var(--accent); }
+/* Fallback for WebViews without :nth-child(of): the first group, or the one after a hidden first group. */
+.settings-page > .settings-panel > .memory-settings:first-child,
+.settings-page > .settings-panel > [hidden]:first-child + .memory-settings,
+.settings-page > .settings-panel > .settings-group-title + .memory-settings { margin-top: 0; padding-top: 0; border-top: 0; }
 
 .note-density-segmented { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .note-density-segmented .segment { display: grid; place-items: center; padding-inline: 4px; overflow-wrap: anywhere; }

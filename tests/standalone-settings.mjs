@@ -44,7 +44,7 @@ app.dispatch('open-settings', 'click');
 await Promise.resolve();
 await Promise.resolve();
 
-assert.equal(app.el('services-summary').textContent, 'OpenRouter, Custom endpoint · available');
+assert.equal(app.el('services-summary').textContent, 'OpenRouter, Custom endpoint · available to apps');
 assert.equal(body.hidden, true, 'starts collapsed with connected services');
 assert.equal(addBtn.hidden, false);
 assert.deepEqual(rows(connected), [['OpenRouter', 'Active'], ['Custom endpoint', 'Connected']]);

@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -280,6 +280,12 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.11.0": [
+        "Pull down on Create to check for updates; you can turn this off in Settings",
+        "A tidier Settings page, with AI services and app updates on their own pages",
+        "Settings shows your current version and whether an update is for LingoMage or App²",
+        "Time tracking keeps your earlier history when the device briefly cannot save or read it"
+      ],
       "1.10.0": [
         "Settings calls the model that reads your photos the Photo import model",
         "Choose the light model's tasks right under the model you picked",

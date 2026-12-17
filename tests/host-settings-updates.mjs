@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { bootApp } from './support/app-harness.mjs';
 
 const hostCalls = [];
@@ -61,7 +62,7 @@ app2.dispatch('open-settings', 'click');
 await Promise.resolve();
 await Promise.resolve();
 
-assert.equal(app2.el('services-summary').textContent, 'Gemini, DFKI Server · available');
+assert.equal(app2.el('services-summary').textContent, 'Gemini, DFKI Server · available to apps');
 assert.deepEqual(rows(app2.el('service-list')), [
   ['ChatGPT', 'Hidden'],
   ['Gemini', 'Active'],
@@ -75,13 +76,15 @@ assert.deepEqual(rows(app2.el('available-services')), [
 assert.equal(app2.el('host-backup').hidden, false, 'App² exposes Backup & restore directly');
 app2.dispatch('host-backup', 'click');
 assert.equal(hostCalls.findLast(call => call.action === 'backup')?.action, 'backup');
-app2.dispatch('host-permissions', 'click');
-assert.ok(!hostCalls.some(call => call.action === 'permissions'), 'Generic grants stay in the host library');
+assert.ok(!readFileSync(new URL('../index.html', import.meta.url), 'utf8').includes('id="host-permissions"'), 'Generic grants stay in the host library');
+assert.ok(!hostCalls.some(call => call.action === 'permissions'));
+assert.equal(app2.el('settings-ai-link-summary').textContent, 'Gemini, DFKI Server · available to apps');
 
 assert.equal(app2.el('host-updates').hidden, false, 'App² shows App updates section');
-assert.equal(app2.el('host-updates-label').textContent, 'Update available');
+assert.equal(app2.el('host-updates-label').textContent, 'LingoMage update available');
 assert.equal(app2.el('host-updates-detail').textContent, 'v2.1.0');
-assert.equal(app2.el('settings-updates-link-summary').textContent, 'Current version: v2.0.0 · Update available v2.1.0');
+assert.equal(app2.el('settings-updates-link-summary').textContent, 'Current version: v2.0.0 · LingoMage v2.1.0 available');
+assert.ok(app2.el('settings-updates-link-summary').classList.contains('is-update'));
 
 app2.dispatch('host-updates-open', 'click');
 await Promise.resolve();
@@ -91,9 +94,9 @@ updateStatus.availableVersion = null;
 updateStatus.hostAvailableVersion = '1.17.0';
 window.dispatchEvent(new Event('app2:updates'));
 await new Promise(resolve => setTimeout(resolve, 0));
-assert.equal(app2.el('host-updates-label').textContent, 'App update available');
+assert.equal(app2.el('host-updates-label').textContent, 'App² update available');
 assert.equal(app2.el('host-updates-detail').textContent, 'v1.17.0');
-assert.equal(app2.el('settings-updates-link-summary').textContent, 'Current version: v2.0.0 · App update available v1.17.0');
+assert.equal(app2.el('settings-updates-link-summary').textContent, 'Current version: v2.0.0 · App² v1.17.0 available');
 
 updateStatus.hostAvailableVersion = null;
 window.dispatchEvent(new Event('app2:updates'));
@@ -101,6 +104,7 @@ await new Promise(resolve => setTimeout(resolve, 0));
 assert.equal(app2.el('host-updates-label').textContent, 'Check for updates');
 assert.equal(app2.el('host-updates-detail').textContent, 'v2.0.0');
 assert.equal(app2.el('settings-updates-link-summary').textContent, 'Current version: v2.0.0');
+assert.equal(app2.el('settings-updates-link-summary').classList.contains('is-update'), false);
 
 app2Status.providers = [
   { id: 'claude', name: 'Claude', connected: false, enabled: false }
@@ -149,4 +153,41 @@ assert.equal(JSON.parse(app2.file('data/settings.json')).pullToCheckUpdates, fal
 pull(90);
 assert.equal(openCount(), beforePull + 1);
 
+
+// A failed save of the pull preference is rolled back and reported, never thrown out of the listener.
+app2.failWrites('data/settings.json');
+checkbox.checked = true;
+assert.doesNotThrow(() => app2.dispatch('pull-to-check-updates', 'change'));
+assert.equal(JSON.parse(app2.file('data/settings.json')).pullToCheckUpdates, false);
+assert.equal(checkbox.checked, false, 'the checkbox returns to the saved value');
+app2.failWrites('data/settings.json', false);
+
+// Notes per chapter radios save the choice; a failed save keeps the saved value.
+app2.dispatch('note-density', 'change', {target: {value: 'more'}});
+assert.equal(JSON.parse(app2.file('data/settings.json')).noteDensity, 'more');
+app2.failWrites('data/settings.json');
+assert.doesNotThrow(() => app2.dispatch('note-density', 'change', {target: {value: 'fewer'}}));
+assert.equal(JSON.parse(app2.file('data/settings.json')).noteDensity, 'more');
+app2.failWrites('data/settings.json', false);
+
+// Settings sub-pages: the overview links open one page at a time, Back returns to the link that opened it.
+create.classList.remove('active');
+app2.dispatch('open-settings', 'click');
+assert.equal(app2.el('settings-back-label').textContent, 'Back to Profile');
+assert.equal(app2.document.activeElement, app2.el('settings-back'));
+for (const page of ['ai', 'updates']) {
+  app2.dispatch(`settings-${page}-link`, 'click');
+  assert.equal(app2.el(`settings-${page}`).hidden, false, page);
+  assert.equal(app2.el('settings-overview').hidden, true, page);
+  assert.equal(app2.el('settings-back-label').textContent, 'Back to Settings');
+  app2.dispatch('settings-back', 'click');
+  assert.equal(app2.el('settings-overview').hidden, false);
+  assert.equal(app2.el(`settings-${page}`).hidden, true);
+  assert.equal(app2.document.activeElement, app2.el(`settings-${page}-link`), `Back focuses the ${page} link`);
+  assert.equal(app2.el('settings-back-label').textContent, 'Back to Profile');
+}
+app2.dispatch('settings-back', 'click');
+assert.equal(app2.document.activeElement, app2.el('open-settings'), 'Back from the overview returns to the gear');
+
 console.log('PASS host settings & updates: multi-provider status, picker sheet, backup, AppUpdates and app2:open-settings');
+process.exit(0); // Profile's Stats refresh interval would keep the process alive

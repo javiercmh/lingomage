@@ -305,6 +305,27 @@ const totalOf = days => Object.values(days).reduce((sum, item) => sum + item.app
   assert.equal(h.stored().days['2026-10-19'].app, 18000);
 }
 
+// A file that reads as missing mid-session never replaces saved history with the unsaved increments.
+{
+  const h = harness({stored: {version: 1, days: {'2026-10-18': {app: 7000, languages: {de: {reading: 5000}}}}}});
+  h.tracker.setVisible(true);
+  h.advance(seconds(5));
+  h.tick();
+  assert.equal(h.stored().days['2026-10-19'].app, 5000);
+  const saved = h.disk.text;
+  h.disk.text = null; // the host briefly reports not_found
+  h.advance(seconds(10));
+  h.tick();
+  assert.deepEqual(h.stored().days['2026-10-18'], {app: 7000, languages: {de: {reading: 5000}}}, 'earlier days survive a missing read');
+  assert.equal(h.stored().days['2026-10-19'].app, 15000);
+  assert.equal(day(h, '2026-10-18').app, 7000, 'Stats keeps earlier days');
+  h.disk.text = saved; // an older copy reappears (as after a restore): it becomes the base again
+  h.advance(seconds(5));
+  h.tick();
+  assert.equal(h.stored().days['2026-10-19'].app, 10000, 'a reappearing older file is the base again');
+  assert.equal(h.stored().days['2026-10-18'].app, 7000);
+}
+
 // --- Corrupt usage is preserved with a recoverable warning and never blocks other stores -------------------------------
 {
   const files = new Map([[USAGE_PATH, '{"version":1,"days":{"2026-13-40":{}}}'], ['data/stories.json', '[]']]);

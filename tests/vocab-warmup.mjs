@@ -215,6 +215,12 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   const permissionUpdates = [];
   const dom = stubDom();
   const original = { ...bridge };
+  // Fake interval: the permission poll runs on demand instead of after a real second.
+  const realSetInterval = globalThis.setInterval, realClearInterval = globalThis.clearInterval, intervals = new Map();
+  let nextInterval = 0;
+  globalThis.setInterval = (fn, ms) => { const id = ++nextInterval; intervals.set(id, {fn, ms}); return id; };
+  globalThis.clearInterval = id => intervals.delete(id);
+  const runIntervals = ms => [...intervals.values()].filter(timer => timer.ms === ms).forEach(timer => timer.fn());
   bridge.hasNotificationPermission = () => granted;
   bridge.requestNotificationPermission = async () => { asked.push(true); return false; };
   bridge.openNotificationSettings = () => { opened.push(true); return true; };
@@ -243,9 +249,9 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
     assert.equal(state.notifyWhenReady, false);
     assert.equal(dom.$('notify-ready').checked, false);
     granted = true;
-    await new Promise(resolve => setTimeout(resolve, 1100));
+    runIntervals(1000);
     assert.equal(permissionUpdates.at(-1), true, 'the Device row refreshes even without a host permission event');
-  } finally { Object.assign(bridge, original); }
+  } finally { Object.assign(bridge, original); globalThis.setInterval = realSetInterval; globalThis.clearInterval = realClearInterval; }
 }
 
 // 8. Lookup history (PED-005): a reveal counts as a 'warmup' lookup and a listen as 'listen', each once per card

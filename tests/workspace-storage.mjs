@@ -221,6 +221,7 @@ console.log('PASS glossary alias migration: term/text normalized once, conflicts
 
 { // Settings → Vocabulary notes: optional fewer/standard/more, absent means standard; rollback restores it.
   for(const value of ['fewer','standard','more'])assert.equal(validSettings({noteDensity:value}),true,value);
+  assert.equal(validSettings({pullToCheckUpdates:false}),true);assert.equal(validSettings({pullToCheckUpdates:'no'}),false);assert.equal(validSettings({pullToCheckUpdates:null}),false);
   for(const value of ['most','',1,null])assert.equal(validSettings({noteDensity:value}),false,String(value));
   const base={readingPreferences:{},readerFontSize:19};
   assert.equal(settingsSnapshot(base).noteDensity,'standard');
