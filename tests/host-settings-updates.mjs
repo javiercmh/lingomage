@@ -81,6 +81,7 @@ assert.ok(!hostCalls.some(call => call.action === 'permissions'), 'Generic grant
 assert.equal(app2.el('host-updates').hidden, false, 'App² shows App updates section');
 assert.equal(app2.el('host-updates-label').textContent, 'Update available');
 assert.equal(app2.el('host-updates-detail').textContent, 'v2.1.0');
+assert.equal(app2.el('settings-updates-link-summary').textContent, 'Current version: v2.0.0 · Update available v2.1.0');
 
 app2.dispatch('host-updates-open', 'click');
 await Promise.resolve();
@@ -92,12 +93,14 @@ window.dispatchEvent(new Event('app2:updates'));
 await new Promise(resolve => setTimeout(resolve, 0));
 assert.equal(app2.el('host-updates-label').textContent, 'App update available');
 assert.equal(app2.el('host-updates-detail').textContent, 'v1.17.0');
+assert.equal(app2.el('settings-updates-link-summary').textContent, 'Current version: v2.0.0 · App update available v1.17.0');
 
 updateStatus.hostAvailableVersion = null;
 window.dispatchEvent(new Event('app2:updates'));
 await new Promise(resolve => setTimeout(resolve, 0));
 assert.equal(app2.el('host-updates-label').textContent, 'Check for updates');
 assert.equal(app2.el('host-updates-detail').textContent, 'v2.0.0');
+assert.equal(app2.el('settings-updates-link-summary').textContent, 'Current version: v2.0.0');
 
 app2Status.providers = [
   { id: 'claude', name: 'Claude', connected: false, enabled: false }

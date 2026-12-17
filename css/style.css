@@ -1422,13 +1422,23 @@ select.field.target-explanation { padding-right: 40px; }
 .settings-page[hidden], .settings-destination[hidden] { display: none; }
 .settings-page > h2 { margin: 12px 0 16px; }
 .settings-page > .settings-panel { margin-bottom: 12px; }
-.settings-group-title { margin: 0 0 10px; font-size: 1rem; }
+.settings-page > .settings-panel > .memory-settings:nth-child(1 of :not([hidden])) {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.settings-group-title { margin: 0 0 10px; }
+.settings-group-title,
 .settings-page .settings-section-label {
-  font-size: .875rem;
-  letter-spacing: normal;
-  text-transform: none;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
 }
 .settings-destination { min-height: 48px; }
+.settings-maintenance .model-row + .model-row,
+#story-model-open + #light-model-open { border-top: 0; }
 .settings-destination small:empty { display: none; }
 .settings-destination .share-row-text { min-width: 0; overflow-wrap: anywhere; }
 

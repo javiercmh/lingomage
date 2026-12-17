@@ -450,9 +450,13 @@ async function refreshUpdates() {
   const revision = ++updateRevision;
   section.hidden = false;
   $('settings-updates-link').hidden = false;
+  let currentVersion = '';
+  let updateAvailable = false;
   try {
     const info = await updates.status();
     if (revision !== updateRevision) return;
+    currentVersion = formatVersion(info?.version);
+    updateAvailable = Boolean(info?.availableVersion || info?.hostAvailableVersion);
     if (info?.availableVersion) {
       $('host-updates-label').textContent = t('Update available');
       $('host-updates-detail').textContent = formatVersion(info.availableVersion);
@@ -461,7 +465,7 @@ async function refreshUpdates() {
       $('host-updates-detail').textContent = formatVersion(info.hostAvailableVersion);
     } else {
       $('host-updates-label').textContent = t('Check for updates');
-      $('host-updates-detail').textContent = formatVersion(info?.version);
+      $('host-updates-detail').textContent = currentVersion;
     }
     $('host-updates-error').hidden = true;
   } catch {
@@ -471,10 +475,12 @@ async function refreshUpdates() {
     }
   } finally {
     if (revision === updateRevision) {
-      $('settings-updates-link-summary').textContent = [
-        $('host-updates-label').textContent,
-        $('host-updates-detail').textContent
-      ].filter(Boolean).join(' · ');
+      const installed = currentVersion ? t('Current version: {version}', {version: currentVersion}) : '';
+      const available = updateAvailable ? [
+        $('host-updates-label').textContent, $('host-updates-detail').textContent
+      ].filter(Boolean).join(' ') : '';
+      $('settings-updates-link-summary').textContent = [installed, available].filter(Boolean).join(' · ')
+        || $('host-updates-label').textContent;
     }
   }
 }

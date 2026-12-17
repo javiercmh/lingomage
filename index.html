@@ -106,12 +106,12 @@
           </div><p id="note-density-hint" class="helper settings-hint">Fewer: harder words. Standard: words you may not know yet. More: every word except grammar words. Applies to new chapters.</p></section>
           <section id="memory-settings" class="memory-settings"><p class="settings-section-label">While you read</p><label class="settings-check" for="background-context"><input id="background-context" type="checkbox" checked aria-describedby="background-context-hint"> Prepare story context in the background</label><p id="background-context-hint" class="helper settings-hint">Continue starts sooner. Uses one AI request per new chapter, only while LingoMage is open.</p><label class="settings-check" for="notify-ready"><input id="notify-ready" type="checkbox" aria-describedby="notify-ready-hint notify-ready-status"> Notify me when a story or chapter is ready</label><p id="notify-ready-hint" class="helper settings-hint">Only while LingoMage is in the background, also when a generation stops.</p><p id="notify-ready-status" class="helper settings-hint" hidden></p><button id="host-notifications" class="model-row service-row" type="button" hidden>Notification permissions</button><p id="host-notifications-error" class="helper" role="alert" hidden></p></section>
         </div>
-        <div class="panel settings-panel">
+        <div class="panel settings-panel settings-maintenance">
           <h3 class="settings-group-title">Services and maintenance</h3>
           <button type="button" class="model-row settings-destination" id="settings-ai-link"><span class="share-row-text"><b>AI services and models</b><small class="helper" id="settings-ai-link-summary"></small></span><span aria-hidden="true">›</span></button>
-          <button id="host-backup" class="model-row service-row" type="button" hidden>Backup &amp; restore</button>
-          <p id="host-backup-error" class="helper" role="alert" hidden></p>
           <button type="button" class="model-row settings-destination" id="settings-updates-link" hidden><span class="share-row-text"><b>App updates</b><small class="helper" id="settings-updates-link-summary"></small></span><span aria-hidden="true">›</span></button>
+          <button id="host-backup" class="model-row settings-destination" type="button" hidden><span class="share-row-text"><b>Backup &amp; restore</b><small class="helper">Back up or restore your app data</small></span><span aria-hidden="true">›</span></button>
+          <p id="host-backup-error" class="helper" role="alert" hidden></p>
         </div>
         <p class="helper settings-footer">Saved on this device automatically.</p>
       </div>
