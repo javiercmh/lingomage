@@ -3,6 +3,9 @@
   --accent: #7aa7ff;
   --accent-strong: #3b82f6;
   --accent-hover: #6594f4;
+  /* Fills behind white text: #2563eb keeps 14px labels at WCAG AA (5.2:1) in both themes. */
+  --accent-fill: #2563eb;
+  --accent-fill-hover: #1d4ed8;
   --accent-text: #a9c5ff;
   --accent-ink: #c8d8ff;
   --accent-pill-ink: #d9e5ff;
@@ -286,8 +289,8 @@ select.field { padding-right: 48px; appearance: none; -webkit-appearance: none; 
 .ai-setup-btn { margin: 4px 0 10px; }
 .setup-instructions .ai-setup-btn { margin: 10px 0 0; }
 .primary-btn, .secondary-btn, .danger-btn { width: 100%; min-height: 50px; border: 0; border-radius: 12px; font-size: 14px; font-weight: 680; transition: transform .12s, background .16s, filter .16s; }
-.primary-btn { background: var(--accent-strong); color: white; box-shadow: 0 6px 16px rgba(45,93,190,.25); }
-.primary-btn:hover { background: var(--accent-hover); }
+.primary-btn { background: var(--accent-fill); color: white; box-shadow: 0 6px 16px rgba(45,93,190,.25); }
+.primary-btn:hover { background: var(--accent-fill-hover); }
 .secondary-btn { border: 1px solid var(--line); background: var(--tint); color: var(--ink-secondary); }
 .danger-btn { background: var(--danger-bg); color: var(--danger-soft); }
 .primary-btn:active, .secondary-btn:active, .danger-btn:active, .add-btn:active, .round-btn:active { transform: scale(.98); }
@@ -422,7 +425,7 @@ html:lang(ja) { word-break: auto-phrase; }
 .story-hero { border-color: rgba(96,165,250,.32); }
 .hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 14px; }
 .hero-foot .story-date { min-width: 0; }
-.hero-read { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 96px; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent-strong); color: #fff; font-size: 14px; font-weight: 700; }
+.hero-read { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 96px; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent-fill); color: #fff; font-size: 14px; font-weight: 700; }
 .story-card.selecting .hero-read { display: none; }
 .story-row .story-open { padding-top: 12px; padding-bottom: 12px; }
 .story-row h3 { font-size: 16px; margin-bottom: 3px; }
@@ -698,7 +701,7 @@ button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px
 .reader-edit-target.is-danger .helper { color: var(--danger-text); }
 .reader-edit-target button { flex-shrink: 0; color: var(--accent); }
 .primary-btn.is-danger { background: #dc2626; box-shadow: 0 6px 16px rgba(185,28,28,.28); }
-.primary-btn.is-danger:hover { background: #ef4444; }
+.primary-btn.is-danger:hover { background: #b91c1c; }
 .continue-choice-sheet .dialog-panel { gap: 16px; }
 .continue-choice-danger { background: rgba(248,113,113,.1); }
 .continue-choice-danger:hover { background: rgba(248,113,113,.16); }
@@ -1401,4 +1404,4 @@ select.field.target-explanation { padding-right: 40px; }
 .picker-grip { color: var(--muted); touch-action: none; cursor: grab; min-width: 32px; }
 .picker-empty { text-align: center; padding: 24px 0; }
 .picker-footer { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding-top: 10px; }
-.picker-save { min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: var(--accent-strong); color: white; font-size: 15px; font-weight: 600; }
+.picker-save { min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: var(--accent-fill); color: white; font-size: 15px; font-weight: 600; }
