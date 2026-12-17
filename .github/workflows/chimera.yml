@@ -22,7 +22,7 @@ jobs:
     if: startsWith(github.ref_name, 'v')
     permissions:
       contents: write
-    uses: javiercmh/appapp/.github/workflows/chimera.yml@b5e14cde5c5a22cc4e7f3bb1d7d4c0ac2d6ab5a8
+    uses: javiercmh/appapp/.github/workflows/chimera.yml@0c363d63e1e3d5079ebb16dbd7258349472322b4
     with:
       app2-revision: ${{ vars.APP2_STABLE_SHA }}
       subapp-revision: ${{ needs.source.outputs.revision }}
@@ -40,7 +40,7 @@ jobs:
     if: startsWith(github.ref_name, 'chimera-dev-')
     permissions:
       contents: write
-    uses: javiercmh/appapp/.github/workflows/chimera.yml@b5e14cde5c5a22cc4e7f3bb1d7d4c0ac2d6ab5a8
+    uses: javiercmh/appapp/.github/workflows/chimera.yml@0c363d63e1e3d5079ebb16dbd7258349472322b4
     with:
       app2-revision: ${{ vars.APP2_DEV_SHA }}
       subapp-revision: ${{ needs.source.outputs.revision }}

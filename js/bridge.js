@@ -284,7 +284,7 @@ export const ai = {
     setEnabled: (providerId, enabled) => aiCall('servicesSetEnabled', { data: { providerId, enabled } }),
     // models: array of model ids, or null for all models.
     setModels: (providerId, models) => aiCall('servicesSetModels', { data: { providerId, models } }),
-    // Turning paid models on asks the user natively, unless LingoMage sets its own permissions (it asks first).
+    // Applies at once: the host shows no confirmation, so LingoMage asks the user first.
     setAllowPaid: (allow) => aiCall('servicesAllowPaid', { data: { allow } }),
     disconnect: (providerId) => aiCall('servicesDisconnect', { data: { providerId } }),
     // -> {models:[{id,name,reasoningLevels}]}: everything the provider offers, not only the chosen ones.
