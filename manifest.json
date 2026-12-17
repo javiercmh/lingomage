@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -280,6 +280,11 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.10.0": [
+        "Settings calls the model that reads your photos the Photo import model",
+        "Choose the light model's tasks right under the model you picked",
+        "iPhone app: photos are read on the device by default, free and offline, with no AI service needed"
+      ],
       "1.9.0": [
         "Check yourself: get AI feedback on your answer, plus a sample answer",
         "Regenerate Explain further answers and example sets, with an editable question",
