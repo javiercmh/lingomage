@@ -142,7 +142,7 @@ for (const prompt of [
   ...['continue', 'rewrite'].map(mode => prompts.chapterInstructions('Spanish', 'A1', 'Use connected simple clauses.', mode)),
 ]) {
   assert.doesNotMatch(prompt, /even when they are less frequent|Priority focuses/);
-  for (const text of ['one idea per short sentence', 'Reuse key words', 'show its meaning immediately', 'Reading difficulty takes priority']) {
+  for (const text of ['one idea per short sentence', 'Reuse key words', 'show its meaning immediately', 'reading difficulty takes priority over language gaps', 'is kept, even where it is harder than this level']) {
     assert.ok(prompt.includes(text), text);
   }
 }

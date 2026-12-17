@@ -206,6 +206,6 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
     assert.ok(chapterInstructions('German', level, 'Guide', 'continue').includes('without naming it, turning the story into a lesson'), level);
   }
   assert.ok(PLAN_INSTRUCTIONS.includes('After anything the learner explicitly asks to practise, planned first'));
-  assert.ok(polishInstructions('German', 'de-DE', 'A1').includes('past forms included'));
+  for (const level of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'N5', 'N3', 'N1']) assert.ok(polishInstructions('German', 'de-DE', level).includes('every requested word, form, tense, situation, event and wish stays, even where it is harder than the level'), level);
   console.log('PASS a practice wish in the idea or request reaches the story at every level');
 }
