@@ -211,12 +211,15 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   const { stubDom } = await import('./support/factory-harness.mjs');
   const createGenerationStatusUi = await loadFactory('js/generation/generation-status-ui.js', 'createGenerationStatusUi');
   const state = { stories: [], notifyWhenReady: false }, saves = [], asked = [], opened = [];
+  let saveWorks = true, granted = false;
+  const permissionUpdates = [];
   const dom = stubDom();
   const original = { ...bridge };
+  bridge.hasNotificationPermission = () => granted;
   bridge.requestNotificationPermission = async () => { asked.push(true); return false; };
   bridge.openNotificationSettings = () => { opened.push(true); return true; };
   try {
-    const ui = createGenerationStatusUi(deps({ $: dom.$, generationLive: () => true, state, vocabWarmup: createVocabWarmup(deps({ SPEECH_LANGUAGES, state })), trySaveSettings: () => { saves.push(state.notifyWhenReady); return true; } }));
+    const ui = createGenerationStatusUi(deps({ $: dom.$, generationLive: () => true, state, onNotificationStatus: () => permissionUpdates.push(granted), vocabWarmup: createVocabWarmup(deps({ SPEECH_LANGUAGES, state })), trySaveSettings: () => { saves.push(state.notifyWhenReady); return saveWorks; } }));
     const root = ui.createProgressView(), note = root.children.find(child => child.className === 'gen-wait');
     const [row, status] = note.children, toggle = row.children[2], allow = status.children[1];
     assert.equal(row.tagName, 'LABEL', 'the whole row toggles the switch');
@@ -234,6 +237,14 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
     toggle.checked = false; await toggle.dispatch('change');
     assert.equal(state.notifyWhenReady, false);
     assert.deepEqual(saves, [true, false]);
+    saveWorks = false;
+    ui.setReadyNotifications(true);
+    assert.equal(asked.length, 3, 'enabling asks even when the preference cannot be saved');
+    assert.equal(state.notifyWhenReady, false);
+    assert.equal(dom.$('notify-ready').checked, false);
+    granted = true;
+    await new Promise(resolve => setTimeout(resolve, 1100));
+    assert.equal(permissionUpdates.at(-1), true, 'the Device row refreshes even without a host permission event');
   } finally { Object.assign(bridge, original); }
 }
 

@@ -97,9 +97,13 @@ export function createStatsView({
     $('usage-retry').textContent = status.blocked ? t('Retry loading') : t('Retry save');
   }
   $('usage-retry').addEventListener('click', () => {
-    const blocked = usage.status.blocked, ok = blocked ? usage.retryLoad() : usage.retrySave();
-    $('usage-retry-note').textContent = ok ? '' : blocked ? t('Still unreadable. Repair data/usage.json, then try again.') : t('Still could not save. Your counted time is kept.');
-    if (ok) { statsSignature = ''; renderStats(); $('usage-ranges').querySelector('[tabindex="0"]')?.focus(); }
+    const ok = usage.status.blocked ? usage.retryLoad() : usage.retrySave();
+    if (!ok) {
+      toast(usage.status.blocked ? t('Still unreadable. Repair data/usage.json, then try again.') : t('Still could not save. Your counted time is kept.'));
+      return;
+    }
+    toast(t('Time tracking saved.'));
+    statsSignature = ''; renderStats(); $('usage-ranges').querySelector('[tabindex="0"]')?.focus();
   });
   renderUsageStatus(usage.status);
   // "Most looked up" (PED-005): per-language disclosure with the top items and an in-app clear confirmation.

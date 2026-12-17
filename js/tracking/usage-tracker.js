@@ -137,8 +137,8 @@ export function createUsageTracker({clock = defaultClock, calendar = localCalend
       if (blocked) { data = counted; return false; }
       mergeUsage(data, counted);
       dirty = Object.keys(counted.days).length > 0;
-      notify(); save();
-      return true;
+      notify();
+      return save();
     },
     get status() { return status(); },
     get data() { return data; },

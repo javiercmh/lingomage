@@ -300,7 +300,13 @@ const totalOf = days => Object.values(days).reduce((sum, item) => sum + item.app
   assert.equal(tracker.retryLoad(), false); assert.equal(files.get(USAGE_PATH), corrupt);
   assert.equal(tracker.data.days['2026-10-19'].app, 20000, 'time is still counted in memory');
   files.set(USAGE_PATH, JSON.stringify({version: 1, days: {'2026-10-18': {app: 5000, languages: {de: {reading: 4000}}}}}));
-  assert.equal(tracker.retryLoad(), true);
+  const write = storage.save;
+  storage.save = () => { throw Object.assign(new Error('Write failed'), {code: 'write_failed'}); };
+  assert.equal(tracker.retryLoad(), false, 'a successful reload with a failed save reports failure');
+  assert.equal(tracker.status.blocked, false);
+  assert.equal(tracker.status.saveError.code, 'write_failed');
+  storage.save = write;
+  assert.equal(tracker.retrySave(), true);
   const merged = JSON.parse(files.get(USAGE_PATH));
   assert.equal(merged.days['2026-10-18'].app, 5000); assert.equal(merged.days['2026-10-19'].app, 20000);
   assert.equal(tracker.status.blocked, false);
@@ -418,7 +424,7 @@ const totalOf = days => Object.values(days).reduce((sum, item) => sum + item.app
   assert.equal(app.el('generate').disabled, false, 'generation is not blocked');
   assert.equal(app.el('usage-notice').hidden, false); assert.match(app.el('usage-notice-message').textContent, /data\/usage\.json.*preserved/);
   assert.equal(app.el('usage-retry').textContent, 'Retry loading'); assert.equal(app.file(USAGE_PATH), '{broken');
-  app.dispatch('usage-retry', 'click'); assert.equal(app.file(USAGE_PATH), '{broken'); assert.match(app.el('usage-retry-note').textContent, /Still unreadable/);
+  app.dispatch('usage-retry', 'click'); assert.equal(app.file(USAGE_PATH), '{broken'); assert.match(app.el('toast').textContent, /Still unreadable/);
   app = await bootApp({files: {...base, [USAGE_PATH]: history}});
   assert.equal(app.el('usage-notice').hidden, true); assert.equal(app.file(USAGE_PATH), history, 'startup rewrites nothing');
   app = await bootApp({files: base});

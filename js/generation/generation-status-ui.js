@@ -9,7 +9,7 @@ import { ai, hasNotificationPermission, requestNotificationPermission, openNotif
 import { continueChapterNumber } from '../core/story-model.js';
 
 export function createGenerationStatusUi({
-  $, generationLive, state, trySaveSettings, vocabWarmup
+  $, generationLive, onNotificationStatus, state, trySaveSettings, vocabWarmup
 }) {
   // Field locks that follow generation state; also reapplied after controls that share them are rebuilt.
   // Stage checklist and segmented bar for the waiting screens. Timing is in memory only: it describes this
@@ -146,19 +146,24 @@ export function createGenerationStatusUi({
     clearInterval(permissionTimer);
     let checks = 0;
     permissionTimer = setInterval(() => {
-      if (hasNotificationPermission() || ++checks >= 30) clearInterval(permissionTimer);
-      paintNotificationControls();
+      if (hasNotificationPermission()) {
+        clearInterval(permissionTimer);
+        paintNotificationControls();
+      } else if (++checks >= 30) clearInterval(permissionTimer);
     }, 1000);
     permissionTimer.unref?.(); // Node tests: never keep the process alive
+  }
+  function askNotificationPermission() {
+    requestNotificationPermission();
+    watchPermission();
   }
   function allowNotifications() {
     if (allowAsked && openNotificationSettings()) return;
     allowAsked = true;
-    requestNotificationPermission();
-    watchPermission();
+    askNotificationPermission();
     paintNotificationControls();
   }
-  document.addEventListener?.('visibilitychange', () => { if (document.visibilityState === 'visible' && state.notifyWhenReady) paintNotificationControls(); });
+  document.addEventListener?.('visibilitychange', () => { if (document.visibilityState === 'visible') paintNotificationControls(); });
   function permissionMissing() { return state.notifyWhenReady && !hasNotificationPermission(); }
   function paintWaitNote(note) {
     const toggle = note.querySelector('.gen-notify-switch'); if (toggle) toggle.checked = state.notifyWhenReady;
@@ -174,11 +179,13 @@ export function createGenerationStatusUi({
     $('notify-ready').checked = state.notifyWhenReady;
     const hint = $('notify-ready-status'), text = permissionMissing() ? t(ai.hostSettings ? 'Notifications are off for LingoMage. Allow them in Settings → Device → Notification permissions.' : 'Notifications are off for LingoMage. Allow them in App²: LingoMage menu → Permissions.') : '';
     hint.textContent = text; hint.hidden = !text;
+    onNotificationStatus?.();
   }
   function setReadyNotifications(on) {
+    if (on && !hasNotificationPermission()) askNotificationPermission();
+    const previous = state.notifyWhenReady;
     state.notifyWhenReady = on;
-    if (!trySaveSettings()) { state.notifyWhenReady = !on; paintNotificationControls(); return; }
-    if (on && !hasNotificationPermission()) { requestNotificationPermission(); watchPermission(); }
+    if (!trySaveSettings()) state.notifyWhenReady = previous;
     paintNotificationControls();
   }
   // Browsers (and hosts that send it) report the outcome of the permission prompt here.
@@ -197,7 +204,7 @@ export function createGenerationStatusUi({
     if (['create', 'continue', 'rewrite'].includes(kind)) notifyWhileAway(t('Generation stopped'), t('Open LingoMage to see what happened. Finished steps are kept.'));
   }
   return {
-    createProgressView, estimateFor, notifyResult, notifyStopped, operationPlan, paintNotificationControls,
+    askNotificationPermission, createProgressView, estimateFor, notifyResult, notifyStopped, operationPlan, paintNotificationControls,
     paintProgress, setReadyNotifications
   };
 }
