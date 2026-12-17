@@ -28,6 +28,7 @@ Stories can be shared from the reader or Library: canonical chapter or selected-
 
 - Target languages English, German, Japanese, Russian and Spanish. Interface and explanations in English, German, Spanish, Japanese or Russian, chosen separately, explanations also per language being learned ([display languages](../architecture/display-languages.md)).
 - Language-specific presentation rather than one template ([languages](../languages/README.md)): Japanese furigana above kanji by default and no romaji; Russian Cyrillic without transliteration; per-language regional locales (`de-DE`, `en-US`, `es-CL`, `ja-JP`, `ru-RU` defaults) with matching text-to-speech voices when installed. No full-story translation.
+- Pulling down from the top of Create opens the host update check when App² updates are supported. The gesture is enabled by default and can be disabled under Settings → App updates.
 - AI only through App²'s managed connection; providers and accounts belong to the App² library.
 - Everything is saved locally on the device in inspectable JSON.
 - No learning languages are enabled at first. Create then shows a dismissible prompt (Open Profile) and still allows generation, but always requires an explicit level. Dismissal persists as `languageSetupDismissed`.

@@ -48,6 +48,7 @@ export function createSettingsControls({
     $('split-notes').checked = state.splitNotes;
     $('concurrent-requests').checked = state.concurrentRequests;
     $('note-density').value = state.noteDensity;
+    $('pull-to-check-updates').checked = state.pullToCheckUpdates;
     $('retry-broken').checked = state.retryBrokenReplies;
     paintNotificationControls();
     syncModelControls();

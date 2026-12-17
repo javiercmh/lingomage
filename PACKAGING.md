@@ -21,7 +21,7 @@ How LingoMage ships through App². Branch and release rules are in [`AGENTS.md`]
 
 - App² follows `javiercmh/lingomage` branch `main` by default, pinned to one commit during download, and offers any change to managed files (a version bump is not required for App² to notice, but every published release increments `version`).
 - App² Dev build 11+ keeps a source branch per installation: Library → LingoMage menu → Update app → Change source → `dev` to try unreleased work, `main` to return. Each switch shows as a source change and needs Update.
-- `updates.available` and `updates.open()` (App² version code 4+) open native review; installation always needs confirmation. Browser previews hide the control. The control belongs in Settings when added.
+- `updates.available` and `updates.open()` (App² version code 4+) open native review; installation always needs confirmation. Browser previews hide the control. The Settings control and the Create pull gesture both open this review. The host checks the linked source when review opens.
 
 ### Release notes
 

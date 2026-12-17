@@ -1,7 +1,7 @@
 import { localize, t } from './core/i18n.js';
 import { lightTasks } from './core/light-model.js';
 import { hasMultipleLocales, languageKey, localeLabel, selectedLocale } from './core/locales.js';
-import { ai, textRecognition, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, hasNotificationPermission, requestNotificationPermission, openNotificationSettings } from './bridge.js';
+import { ai, textRecognition, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, hasNotificationPermission, openNotificationSettings } from './bridge.js';
 import { createSelectionMenuRouter } from './core/selection-menu.js';
 import { SPEECH_RATES } from './reader/reader-player.js';
 import { parseContent, validateStory } from './generation/learning-validation.js';
@@ -113,7 +113,7 @@ const state = {
   appLanguage: 'en', explanationLanguage: 'app', explanationLanguages: {}, theme: 'dark',
   languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', reasoning: '', lightModel: '',
   lightReasoning: '', photoModel: '', photoReasoning: '', imagesSupported: false, deviceTextRecognition: false, lightTasks: null, splitNotes: true, concurrentRequests: true,
-  noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true,
+  pullToCheckUpdates: true, noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true,
   shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1, followAlong: true,
   // AI models offered by the host
   models: [],
@@ -489,20 +489,78 @@ async function openService(action, provider) {
 $('host-notifications').addEventListener('click', () => {
   if (!lastListing) { openService('notifications'); return; }
   // Allow first; once Android stops asking, the way back is the app's notification settings.
-  if (!hasNotificationPermission()) requestNotificationPermission();
+  if (!hasNotificationPermission()) askNotificationPermission();
   else openNotificationSettings();
 });
-window.addEventListener('app2:notifperm', () => { if (lastListing) paintNotificationsRow(); });
 $('host-backup').addEventListener('click', () => openService('backup'));
 $('host-permissions')?.addEventListener('click', () => openService('permissions'));
-$('host-updates-open')?.addEventListener('click', async () => {
+async function openUpdates(fromCreate = false) {
+  if (!updates.available || state.storageBlocked || openingUpdates) return;
+  openingUpdates = true;
   try {
     $('host-updates-error').hidden = true;
     await updates.open();
   } catch {
-    $('host-updates-error').textContent = t('Could not open updates. Try again.');
-    $('host-updates-error').hidden = false;
+    const message = t('Could not open updates. Try again.');
+    if (fromCreate) toast(message);
+    else {
+      $('host-updates-error').textContent = message;
+      $('host-updates-error').hidden = false;
+    }
+  } finally {
+    openingUpdates = false;
   }
+}
+let openingUpdates = false;
+$('host-updates-open').addEventListener('click', () => openUpdates());
+$('pull-to-check-updates-label').textContent = t('Pull down on Create to check for updates');
+$('pull-to-check-updates').addEventListener('change', () => {
+  state.pullToCheckUpdates = $('pull-to-check-updates').checked;
+  persistSettings();
+});
+
+const createView = $('view-create');
+const pullIndicator = $('pull-update-indicator');
+const updatePullThreshold = 72;
+let updatePullStart = null;
+let updatePullDistance = 0;
+const canPullForUpdates = () => updates.available && state.pullToCheckUpdates && !state.storageBlocked
+  && !openingUpdates && createView.classList.contains('active') && window.scrollY <= 0;
+function resetUpdatePull() {
+  updatePullStart = null;
+  updatePullDistance = 0;
+  pullIndicator.hidden = true;
+}
+createView.addEventListener('touchstart', event => {
+  resetUpdatePull();
+  if (event.touches.length !== 1 || !canPullForUpdates()
+      || event.target.closest('input, textarea, select, [contenteditable]')) return;
+  const {clientX, clientY} = event.touches[0];
+  updatePullStart = {clientX, clientY};
+}, {passive: true});
+createView.addEventListener('touchmove', event => {
+  if (!updatePullStart) return;
+  if (event.touches.length !== 1 || !canPullForUpdates() || !event.cancelable) {
+    resetUpdatePull();
+    return;
+  }
+  const {clientX, clientY} = event.touches[0];
+  const distance = clientY - updatePullStart.clientY;
+  if (distance <= 0 || Math.abs(clientX - updatePullStart.clientX) > distance) {
+    resetUpdatePull();
+    return;
+  }
+  event.preventDefault();
+  updatePullDistance = distance;
+  const progress = Math.min(distance / updatePullThreshold, 1);
+  pullIndicator.hidden = false;
+  pullIndicator.style.transform = `translateY(${progress * 36}px) rotate(${progress * 360}deg)`;
+}, {passive: false});
+createView.addEventListener('touchcancel', resetUpdatePull);
+createView.addEventListener('touchend', () => {
+  const ready = updatePullDistance >= updatePullThreshold && canPullForUpdates();
+  resetUpdatePull();
+  if (ready) openUpdates(true);
 });
 async function openServicesSection() {
   window.chimeraSettingsRequested = false;
@@ -576,10 +634,12 @@ const {
 });
 const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast });
 const {
-  createProgressView, estimateFor, notifyResult, notifyStopped, operationPlan, paintNotificationControls,
+  askNotificationPermission, createProgressView, estimateFor, notifyResult, notifyStopped, operationPlan, paintNotificationControls,
   paintProgress, setReadyNotifications
 } = createGenerationStatusUi({
-  $, generationLive: (...args) => generationLive(...args), state, trySaveSettings, vocabWarmup
+  $, generationLive: (...args) => generationLive(...args),
+  onNotificationStatus: () => { if (lastListing && !$('host-notifications').hidden) paintNotificationsRow(); },
+  state, trySaveSettings, vocabWarmup
 });
 const {
   enabledLanguages, renderTargetLanguageSettings, syncLanguageSettings
@@ -810,6 +870,8 @@ state.speechRate = SPEECH_RATES.includes(Number(settings.readingPreferences?.spe
 state.followAlong = settings.readingPreferences?.followAlong !== false;
 state.backgroundStoryContext = settings.backgroundStoryContext !== false;
 state.shareVocabularyNotes = settings.shareVocabularyNotes === true;
+state.pullToCheckUpdates = settings.pullToCheckUpdates !== false;
+$('pull-to-check-updates').checked = state.pullToCheckUpdates;
 $('retry-broken').checked = state.retryBrokenReplies;
 $('notify-ready').checked = state.notifyWhenReady;
 $('split-notes').checked = state.splitNotes;

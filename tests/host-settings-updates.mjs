@@ -107,4 +107,41 @@ assert.equal(app2.el('services-summary').textContent, 'No services added');
 assert.equal(app2.el('service-picker-dialog').open, true, 'app2:open-settings opens the service picker when none are added');
 assert.equal(window.app2SettingsRequested, false, 'app2:open-settings clears the boot flag');
 
+const create = app2.el('view-create');
+app2.el('view-settings').classList.remove('active');
+create.classList.add('active');
+window.scrollY = 0;
+const checkbox = app2.el('pull-to-check-updates');
+const openCount = () => updateCalls.filter(action => action === 'open').length;
+const touch = (type, y) => app2.dispatch('view-create', type, {
+  target: { closest: () => null }, cancelable: true, touches: [{ clientX: 100, clientY: y }]
+});
+const pull = (distance, end = 'touchend') => {
+  touch('touchstart', 100);
+  touch('touchmove', 100 + distance);
+  touch(end);
+};
+assert.equal(checkbox.checked, true);
+const beforePull = openCount();
+pull(40);
+pull(90, 'touchcancel');
+assert.equal(openCount(), beforePull);
+touch('touchstart', 100);
+touch('touchmove', 190);
+assert.equal(app2.el('pull-update-indicator').hidden, false);
+assert.equal(openCount(), beforePull);
+touch('touchend');
+assert.equal(app2.el('pull-update-indicator').hidden, true);
+assert.equal(openCount(), beforePull + 1);
+await Promise.resolve();
+window.scrollY = 50;
+pull(90);
+window.scrollY = 0;
+assert.equal(openCount(), beforePull + 1);
+checkbox.checked = false;
+app2.dispatch('pull-to-check-updates', 'change');
+assert.equal(JSON.parse(app2.file('data/settings.json')).pullToCheckUpdates, false);
+pull(90);
+assert.equal(openCount(), beforePull + 1);
+
 console.log('PASS host settings & updates: multi-provider status, picker sheet, permissions, AppUpdates and app2:open-settings');
