@@ -49,3 +49,4 @@ docs/evaluation/generation-tests/story-benchmark/experiments/*
 
 # Published texts downloaded for comparison: kept on this computer, never committed
 .reference-texts/
+docs/evaluation/generation-tests/story-benchmark/variants/
