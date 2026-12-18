@@ -79,8 +79,10 @@ Who judges matters as much as what is judged: lay readers and LLM judges reward 
 
 Two layers are kept apart:
 
-- **Reader outcomes** are what a reader experiences. Only readers can report them; a judge does not.
+- **Reader outcomes** are what a reader experiences. Readers are the reference for them; whether a judge can stand in is to be tested.
 - **Text sources** are what is in the story and is thought to cause an outcome. A judge can find them and a person can check the judge.
+
+Published statements to rate, by dimension: [rating items](../evaluation/generation-tests/text-quality-measures.md#published-rating-items).
 
 ### Reader outcomes
 
@@ -104,7 +106,7 @@ Two layers are kept apart:
 | | Identification and empathy | A character the reader can follow from inside | Liking: empathy (`brewerOhtsuka1986Structure`); absorption | Moderate | Pronouns only (C7) |
 | **Tension** | Open question (suspense, curiosity) | The reader wants to know something | Liking, interest | Moderate to strong | J4 |
 | | Surprise that fits | Unexpected, yet prepared | Enjoyment (`wagnerEtAl2025FairPlay`, preprint) | Partly | J5 |
-| **Vividness** | Concrete, picturable detail | Details a reader can see or hear | Interest (with ease of comprehension, 45% of variance in `schrawEtAl1995Sources`); imagery in absorption | Moderate; the one second-language study found no vividness factor (`brantmeier2006Interest`) | **Not asked** |
+| **Vividness** | Concrete, picturable detail | Details a reader can see or hear | Interest (with ease of comprehension, 45% of variance in `schrawEtAl1995Sources`); imagery in absorption | Moderate; for second-language readers vividness formed no factor of its own, but its items belonged to factors that predicted interest (`brantmeier2006Interest`) | **Not asked** |
 | **Emotion** | Range and change of feeling | Which feelings, and where they turn | Success of long works | Moderate; not short texts | J7, C12 |
 | | Amusement and beauty | Funny or beautifully written | Liking (`makEtAl2022Routes`) | One study; reader ratings | **Not asked**; left to people |
 | **Meaning** | Thought-provoking theme | Something to think about afterwards | Interest (engagement, thematic complexity) | Weak: engagement added 3% in `schrawEtAl1995Sources`, which the authors did not call practically significant | **Not asked** |
@@ -119,10 +121,10 @@ Sameness across stories (C8, C9) is a property of a set, not of a story, and bel
 | --- | --- | --- |
 | `schrawEtAl1995Sources` | excerpt | Six sources of interest: ease of comprehension, cohesion, vividness, engagement, emotiveness, prior knowledge. Ease of comprehension and vividness explained about 45% of perceived interest, engagement 3% more. A magazine article, not fiction. [DOI](https://doi.org/10.1080/10862969509547866) |
 | `schraw1997LiteraryInterest` | abstract | Literary text: of six text characteristics, suspense, coherence and thematic complexity explained 54% of interest. The other three are not named in the abstract. [DOI](https://doi.org/10.1006/ceps.1997.0944) |
-| `brantmeier2006Interest` | excerpt | 104 advanced second-language readers: five sources (cohesion, prior knowledge, engagement, ease of recollection, emotiveness); cohesion, engagement and ease of recollection were related to perceived interest. No vividness factor. Not beginners. [Record](https://consensus.app/papers/details/w:45b20ae1-d733-456a-a946-a0e55383a27c/) |
+| `brantmeier2006Interest` | excerpt | 104 advanced second-language readers: five sources (cohesion, prior knowledge, engagement, ease of recollection, emotiveness); cohesion (β .23), engagement (β .56) and ease of recollection (β .24) predicted perceived interest. No separate vividness factor: "vivid and exciting details" loaded on engagement (.85) and "easy to picture in my head" on ease of recollection. Not beginners. [Record](https://consensus.app/papers/details/w:45b20ae1-d733-456a-a946-a0e55383a27c/) |
 | `makEtAl2022Routes` | excerpt | Liking went with interest, beauty, amusement and suspense, but not reliably with sadness; how much each mattered differed between readers. [DOI](https://doi.org/10.1186/s41235-022-00419-0) |
 | `brewerOhtsuka1988Structure` | abstract | American and Hungarian short stories: suspense and just-world beliefs played a large part in liking. [DOI](https://doi.org/10.1016/0304-422x(88)90043-5) |
-| `brewerOhtsuka1986Structure` | abstract | Report: suspense and empathy were the best predictors of liking for American and Hungarian short stories (48 students). [Record](https://consensus.app/papers/details/w:a4038709-25c4-4eab-99f4-22f49cc6fd25/) |
+| `brewerOhtsuka1986Structure` | abstract; method and rating scales | Report: suspense and empathy were the best predictors of liking for American and Hungarian short stories (48 students). [Record](https://consensus.app/papers/details/w:a4038709-25c4-4eab-99f4-22f49cc6fd25/) |
 | `jose1988Goals` | abstract | Children and adults: an important goal and difficulty in reaching it raised story liking. [DOI](https://doi.org/10.1080/01638538809544703) |
 | `baronBluck2011Quality` | abstract | Lay ratings of 129 stories on several quality dimensions formed one factor (16 raters). People's overall judgements may not separate the dimensions, even where the text features can be told apart. [DOI](https://doi.org/10.1080/01638531003702109) |
 

@@ -37,7 +37,7 @@ The measures are used to compare generated stories with the one-prompt control, 
 
 ## Judge questions
 
-Each question asks for one construct. Its answers are fixed and defined below, and every answer quotes the passage it rests on: code checks that the quote is in the text (`leeEtAl2025CheckEval`, `parkYan2019BinaryScale`, `hongEtAl2026Rulers`). There is no 1–5 scale. Before the pilot, each answer gets one worked example taken from a saved benchmark story (`jonssonSvingby2007Rubrics`, `thieffryMartinc2026ReadabilityLLM`). Published texts are never used as examples, because of their rights.
+Each question asks for one construct. Its answers are fixed and defined below, and every answer quotes the passage it rests on: code checks that the quote is in the text (`leeEtAl2025CheckEval`, `parkYan2019BinaryScale`, `hongEtAl2026Rulers`). There is no 1–5 scale; [published rating items](#published-rating-items) are the exception and keep their source's scale. Before the pilot, each answer gets one worked example taken from a saved benchmark story (`jonssonSvingby2007Rubrics`, `thieffryMartinc2026ReadabilityLLM`). Published texts are never used as examples, because of their rights.
 
 J3 to J10 and J12 are the benchmark's [reading questions](story-benchmark/README.md#reading-the-stories) (Ending is in J10, Tone is J7, Language is J12), with their answers now fixed. J1, J2, J11 and the second parts of J4 and J5 are new: the reviews found support for these constructs, but no question asked about them.
 
@@ -146,6 +146,67 @@ The judge does not ask these questions:
 - **Literary qualities**, such as originality, whether an ending is earned, and subtext. The 14 binary tests of creative writing (`chakrabartyEtAl2024ArtOrArtifice`) are the reference here: experts agreed on them at a Fleiss κ of 0.41 on average, while LLM judges did not correlate positively with experts. These tests can serve a later expert rating. They are not judge questions.
 - **Degree of suspense** (`matlinEtAl2025Suspense`).
 - **Holistic 1–5 criteria** such as HANNA's coherence or engagement (`chhunEtAl2022HANNA`): people agreed on them with an ICC of only 0.28 to 0.56.
+
+## Published rating items
+
+**Added 2026-12-18, not yet tried.** Statements and questions that readers have answered in published studies, to be asked of judges and people in place of questions we wrote ourselves. They were written for readers rating their own experience. A judge answering them is untested; an item stays only if judges agree with themselves, with each other or with people ([validation](#validation)).
+
+- **Wording** is copied as read. Do not reword it. Where an item has to change, for example to name a character, record the change.
+- **Answers** use the source's own scale, with one quote from the story. Ask one item at a time or in mixed order, without the source's factor names.
+- **Sources:**
+  - **S**: Schraw et al. 1995, items with their loadings, 5-point agreement; university students, an 800-word magazine article (`schrawEtAl1995Sources`, excerpts).
+  - **B**: Brantmeier 2006, Schraw's items, some slightly changed, 5-point; 104 advanced learners of Spanish, one story of 1,218 words (`brantmeier2006Interest`, excerpts).
+  - **O**: Brewer and Ohtsuka 1986, Appendices B and C, 7-point with labelled ends; 48 students, American and Hungarian short stories (`brewerOhtsuka1986Structure`, method and appendices read).
+  - **I**: Huang and Fung 2024, identification scale, Table 1; adults, short stories; X is the character; response format not seen (`huangFung2024Identification`, full text).
+  - **P**: wording as recommended by Pianzola 2021, "with minimal adaptation", from the Narrative Engagement Scale (NES), Story World Absorption Scale (SWAS) or Transportation Scale; the original wording has not been checked against it (`pianzola2021Questionnaires`, excerpts).
+  - **M**: Mak et al. 2022, adjectives, 7-point agreement (`makEtAl2022Routes`, excerpts).
+
+| Dimension ([map](../../research/story-quality.md#dimensions-of-story-quality-draft)) | Item | Source and note |
+| --- | --- | --- |
+| Comprehensibility | "The story was easy to understand." | S, B |
+| | "The story was easy to remember." / "The story was easy to concentrate on." | S, B |
+| | "To what extent could the information and events in the passage be understood?" | O: Not Understandable to Clearly Understandable |
+| | "At points, I had a hard time making sense of what was going on in the story." (reversed) | P, NES |
+| Coherence | "The information in the story was well organized." | S, B |
+| | "The story's main ideas were presented clearly." | S, B |
+| | "The story had a polished style." | S, B |
+| | "Was the information in the passage correctly arranged? That is, was the information given at the best possible times to produce as effective a story as would be possible from this material?" | O |
+| | "To what extent did the passage seem complete?" | O |
+| Vividness | "The story included vivid and exciting details." | S, B (B: engagement factor, .85) |
+| | "The story was easy to picture in my head." | S, B (B: ease of recollection, .59) |
+| | "When I was reading the story, I had an image of the main character in mind." | P, SWAS |
+| | "When I was reading the story, I could see the situations happening in the story being played out before my eyes." | P, SWAS |
+| | "I could imagine what the world in which the story took place looked like." | P, SWAS |
+| Characters: identification and empathy | "To what extent did you empathize or identify with the character(s) in the passage?" | O: Not at All to A Great Deal |
+| | "While reading, I felt as if I were X." / "I had the feeling I went through what X went through." / "While I was reading, I thought like X." | I, merging |
+| | "During reading, I imagined what it would be like to be in the position of X." / "I imagined how I would act if I were X." / "While I was reading, I pictured what it would be like for X to experience what was described." | I, perspective-taking |
+| | "While I was reading, I understood what X was thinking." / "I tend to understand the reasons why X does what he/she does." / "I understood X's feelings or emotions." | I, understanding |
+| | "I was concerned about what was happening to X." / "When good things happened to X, I felt happy, but when negative things happened to X, I felt sad." / "While reading the story, I wanted X to succeed in achieving his/her goals." | I, emotional involvement |
+| Tension | "At this point, to what extent do you now feel anticipation, excitement, or anxiety about event yet to come in the passage?" | O, suspense; asked after each fifth of a story |
+| | "At this point, to what extent do you now want to learn more about past events (events which already occurred in the passage up to this point, or which occurred before the passage began)?" | O, curiosity about the past |
+| | "At this point, to what extent do you want to learn more about events yet to come in the passage?" | O, curiosity about the future |
+| | "In the portion just read, to what extent did you feel surprised by any information or events in the passage?" | O, surprise |
+| | "In the portion just read, to what extent did you feel irony in relation to information or events in the passage?" | O, irony |
+| | "I wanted to learn how the story ended." | P, Transportation Scale |
+| Emotion | "The story made me happy." / "The story made me upset." / "The story had certain eeriness to it." | B; "eeriness" comes from a war article |
+| | "Beautiful", "Funny", "Witty", "Sad", "Tragic", "Ominous", "Suspenseful", "Deeply moving" | M |
+| Meaning | "The story was thought provoking." | S, B |
+| | "The story dealt with highly relevant issues." / "The story contained some unforgettable information." | S, B; wording suits an article better than a scene |
+| | "To what extent did you think that this passage had a point, moral, or message (aside from the point of entertaining the reader)?" | O |
+| | "To what extent did you think that the author was trying to express an insight about human nature, or a truth about the \"human condition\"?" | O |
+| Interest and liking (outcome) | "I thought the story was very interesting." / "I'd like to discuss this story with others at some point." / "I would read this story again if I had the chance." / "I got caught-up in the story without trying to." / "I'll probably think about the implications of this story for some time to come." / "I thought the story's topic was fascinating." / "I think others would find this story interesting." / "I would like to read more about this topic in the future." / "The story really grabbed my attention." | S, Perceived Interest Questionnaire |
+| | "Overall, how much did you enjoy, appreciate, or like the passage?" | O |
+| | "During your reading, to what extent did you feel either bored or interested while reading the passage?" | O |
+| | "Interesting", "Captivating", "Boring" (reversed) | M |
+| | "To what extent is this story entertaining?" | Perceived Story Quality Index (`baronBluck2011Quality`), as quoted in `berksWilliams2026ConflictualDialogue`; the other five items have not been read |
+
+**Left out:** items about the reader's own past (the prior-knowledge items, "one of the most interesting things I've read in a long time", whether the story was read before), which a judge cannot answer; and O's items on violence, eroticism, romance, being literary or typical, being a story at all and satisfaction with the outcome.
+
+**No published item yet:**
+
+- **Goal importance and difficulty**, and **causal links** as a rating. J1 and J2 already follow published coding methods (`trabassoSperry1985CausalRelatedness`, `gagarinaEtAl2019MAIN`) and stay.
+- **Change, conflict, said or shown** (J3, J6, J8), **clarity of reference** (J9), **assumed knowledge** (J11), **language flags** (J12) and **sameness**. These remain our own questions.
+- **Known scales whose wording has not been read:** Schraw 1997's literary-text items, the appreciation, fun and suspense scales of Oliver and Bartsch, the Transportation Scale–Short Form, most of SWAS and NES, and five items of the Perceived Story Quality Index.
 
 ## Pairwise preference
 
