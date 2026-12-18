@@ -49,7 +49,7 @@ This is the counterfactual test that Trabasso and Sperry used to build causal ne
 
 Warning sign: more than one event in a story is isolated.
 
-A [pilot](https://github.com/javiercmh/lingomage-research/blob/main/benchmarks/causal-rule-pilot-2026-12-18/README.md) gave the judge a fixed event list from story memory and asked only for the links: one AI judge asked twice agreed on them (α .81). No person has labelled any.
+A [pilot](https://github.com/javiercmh/lingomage-research/blob/main/benchmarks/causal-rule-pilot-2026-12-18/README.md) gave the judge a fixed event list from story memory and asked only for the links: one AI judge asked twice agreed on them (α .81). A second model agreed with it much less (α .52, English B1) and often gave no links at all. No person has labelled any.
 
 ### J2 Episode elements
 
