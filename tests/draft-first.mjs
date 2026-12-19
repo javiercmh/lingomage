@@ -187,6 +187,8 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.deepEqual(used('ru-RU', ['рынок', 'купить', 'хлеб'], 'Она была на рынке. Он купил рыбу.'), ['рынок', 'купить']);
   assert.deepEqual(used('en-GB', ['to pick up', 'umbrella'], 'She picked the box up.'), ['to pick up']);
   assert.deepEqual(used('ja-JP', ['買う', '食べる', '友達'], '公園でパンを買いました。食べません。'), ['買う', '食べる']);
+  assert.deepEqual(used('ja-JP', ['会う', '行く', '食べる'], '銀行と会社で働きます。食事は楽しいです。'), [], 'a shared kanji inside another word is not the verb');
+  assert.deepEqual(used('ja-JP', ['会う', '行く'], '会社に行きました。'), ['行く']);
   const broken = createLevelAnalysis({ readFile: () => { throw Error('missing'); } });
   assert.deepEqual(broken.plannedWordsUsed({ language: 'de', plan }, { title: '', story: 'Der Koffer ist weg.' }), ['Koffer']);
 }

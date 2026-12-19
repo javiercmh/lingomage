@@ -22,7 +22,9 @@ export function wordsInStory(planned, { title = '', story = '' }, language, { wo
   const base = baseLanguage(language);
   if (base === 'ja') {
     const text = `${title}\n${story}`;
-    return planned.filter(word => text.includes(word) || KANA_ENDING.test(word) && text.includes(word.replace(KANA_ENDING, '')));
+    // An inflected word keeps its kanji and goes on in kana (買う: 買いました). Kanji on either side make another word (会社 is not 会う).
+    const stemIn = stem => /\p{Script=Han}$/u.test(stem) && new RegExp(`(?<!\\p{Script=Han})${stem}(?=[ぁ-ゖ])`, 'u').test(text);
+    return planned.filter(word => text.includes(word) || KANA_ENDING.test(word) && stemIn(word.replace(KANA_ENDING, '')));
   }
   const skipped = new Set((ENTRY_PARTS[base] || '').split(' ')), tokensOf = text => frequencyTokens(text, base, frequency).map(token => token.text);
   const sentences = [title, ...sentencesOf(story, base).map(part => part.text)].map(text => ({ text, forms: new Set(tokensOf(text).flatMap(token => words.lemmasOf(token))) }));

@@ -71,3 +71,7 @@ Register version 2026-12-06.1 retains every active safeguard ID and narrows LANG
 ## Occurrence anchors — 2026-12-05
 
 Register version 2026-12-05.1 adds LANG-010 and retains every active safeguard ID. The learner reported one tap showing two explanations of one word: notes named spellings, and two parts of a split chapter explained *drehte* (*umdrehen*) in different words. Generated notes now name numbered occurrences inside the part they were requested for, and the validator gives each chapter range at most one generated note, so homographs keep separate notes while one word never gets two. LANG-003's exact-form rule still applies to every occurrence's form; LANG-004 adds a per-note occurrence bound. A live comparison chose word numbers over quoted context and over numbering only repeated words ([results](../evaluation/generation-tests/results.md#note-anchoring-comparison-2026-12-05)).
+
+## Draft-first stories — 2026-12-19
+
+New stories at A1–B1 and N5–N3 are drafted beside the language plan and then edited ([PED-004](../pedagogy/PED-004-level-guided-generation.md)), so they do not receive the plan-first story instructions that `tests/learning-safeguards.mjs` checks. Every active safeguard ID still applies: the draft and each edit pass the same script and bound validation before they are saved, and GEN-001–004 cover the added stages. `tests/draft-first.mjs` covers this method's prompts, order, recovery and cancellation.
