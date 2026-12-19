@@ -51,3 +51,4 @@ Revisit if learners find the warm-up distracting or misleading (for example, pla
 - 2026-12-06: the speaker moved from the bottom row into each card's corner, and the dots light only the current card, at the learner's request.
 - 2026-12-13: on Create the form stays hidden while the ready card is shown, at the learner's request: with the form reappearing below it, the card seemed to jump to the top.
 - 2026-12-19: draft-first stories (PED-004) show the warm-up after the language edit, with only the planned words the text uses.
+- 2026-12-19: the search for planned words in a draft-first story follows how Japanese verbs and adjectives inflect, so 急に is no longer found in 急いで, and knows regular German verb endings.

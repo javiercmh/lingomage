@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-19.5';
+export const PROMPT_VERSION = '2026-12-19.6';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -195,7 +195,7 @@ const storyPlan = difficulty => {
 };
 const PLAN_ALONE = ' The story is written separately, from the same brief, and you do not see it: plan words and grammar only, never what happens.';
 // PED-005: words from the learner's own lookup history; a lookup shows interest or difficulty, never that a word is unknown.
-const LOOKED_UP = ' lookedUpWords are the words this learner has looked up most while reading, as they stood in the text, with a meaning where one is known. When filling vocabulary, after explicit practice wishes and gaps, prefer those that belong naturally in a story on this topic at this level over other useful words, within the same limit, and give each in its dictionary form with the meaning it would have there. Leave out every one that would have to be forced in; using none is fine.';
+const LOOKED_UP = ' lookedUpWords are the words this learner has looked up most while reading, as they stood in the text, with a meaning where one is known. Choose vocabulary as you would without this list. Then, where one of these words belongs just as naturally in a story on this topic at this level, let it take the place of a word you chose, never of an explicit practice wish or a gap, and within the same limit; give it in its dictionary form with the meaning it would have there. Most of them usually have nothing to do with the topic: ignore every one that a story on it would not need anyway, and every one that would have to be forced in. An unfitting list is never a reason to plan fewer words or none, and vocabulary never holds more than five.';
 // story: false for a draft-first story, whose plan holds language only; lookedUp: its input carries lookedUpWords.
 export const planInstructions = (locale = '', explanation = 'en', difficulty = '', { story = true, lookedUp = false } = {}) => {
   const base = SIMPLIFY_LEVELS.has(difficulty)

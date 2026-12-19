@@ -142,7 +142,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
 { // Looked-up words (PED-005) reach the planner only: the draft and both editors never see where a word comes from.
   const lookedUpWords = [{ word: 'verspätet', meaning: 'late' }], h = harness({ lookedUpWords }); await h.pipeline.run(h.op);
   const [first, ...others] = h.starts;
-  assert.deepEqual(JSON.parse(first.input).lookedUpWords, lookedUpWords); assert.match(first.instructions, /lookedUpWords are the words this learner has looked up most.*Leave out every one that would have to be forced in/);
+  assert.deepEqual(JSON.parse(first.input).lookedUpWords, lookedUpWords); assert.match(first.instructions, /lookedUpWords are the words this learner has looked up most.*ignore every one that a story on it would not need anyway.*never a reason to plan fewer words or none/);
   for (const item of others) assert.doesNotMatch(item.input + item.instructions, /lookedUpWords|verspätet/);
   for (const level of ['A1', 'B1']) assert.match(planInstructions('', 'en', level, { story: false, lookedUp: true }), /within the same limit/);
   assert.doesNotMatch(planInstructions('', 'en', 'B1'), /lookedUpWords|you do not see it/, 'plan-first requests stay as they were');
@@ -209,6 +209,9 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.deepEqual(used('ja-JP', ['買う', '食べる', '友達'], '公園でパンを買いました。食べません。'), ['買う', '食べる']);
   assert.deepEqual(used('ja-JP', ['会う', '行く', '食べる'], '銀行と会社で働きます。食事は楽しいです。'), [], 'a shared kanji inside another word is not the verb');
   assert.deepEqual(used('ja-JP', ['会う', '行く'], '会社に行きました。'), ['行く']);
+  assert.deepEqual(used('ja-JP', ['急に', '落とす', '気がつく', '安心する', '高い', '濡れる'], '急いで歩いて、かぎを落としました。気がついて、安心しました。'), ['落とす', '気がつく', '安心する'], '急に does not inflect');
+  assert.deepEqual(used('ja-JP', ['急に', '高い', '見る', '安心する'], '急に高くなった山を見た。安心が大切。'), ['急に', '高い', '見る']);
+  assert.deepEqual(used('de-DE', ['miauen'], 'Die Katze miaut.'), ['miauen']);
   const broken = createLevelAnalysis({ readFile: () => { throw Error('missing'); } });
   assert.deepEqual(broken.plannedWordsUsed({ language: 'de', plan }, { title: '', story: 'Der Koffer ist weg.' }), ['Koffer']);
 }

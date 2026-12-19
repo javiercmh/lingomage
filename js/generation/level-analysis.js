@@ -15,23 +15,31 @@ const GERMAN_PREFIX = /^(ab|an|auf|aus|bei|ein|fest|fort|her|hin|los|mit|nach|vo
 const SPANISH_REFLEXIVE = /(?<=[aeií]r)se$/;
 // Regular endings, for words the form lists lack (des Absenders).
 const ENDINGS = { de: /^(?:e?s|e?n|e|er)$/, en: /^(?:e?s|e?d|ing)$/, es: /^e?s$/ };
-const KANA_ENDING = /(?<=[\p{Script=Han}\p{Script=Katakana}ー])[ぁ-ゖ]+$/u;
+const GERMAN_VERB = /^(?:e|s?t|te(?:n|st|t)?|end)$/; // after the stem of a regular verb (miauen: miaut)
+// What can follow a Japanese verb or adjective once its last kana is gone (買う: 買い, 買っ; 高い: 高く). A word that ends
+// otherwise does not inflect, so 急に is not in 急いで.
+const KANA_ROWS = { う: 'わいうえおっ', く: 'かきくけこいっ', ぐ: 'がぎぐげごい', す: 'さしすせそ', つ: 'たちつてとっ', ぬ: 'なにぬねのん', ぶ: 'ばびぶべぼん', む: 'まみむめもん', い: 'いかくけさ' };
+function japaneseForm(word) {
+  if (!/[\p{Script=Han}\p{Script=Katakana}ー][ぁ-ゖ]+$/u.test(word)) return null;
+  const last = word.at(-1), stem = word.slice(0, -1), next = word.endsWith('する') ? 'さしすせ' : last === 'る' ? 'ぁ-ゖ' : KANA_ROWS[last];
+  // Kanji before it would make another word (会社 is not 会う, 銀行 is not 行く).
+  return next ? new RegExp(`(?<!\\p{Script=Han})${word.endsWith('する') ? word.slice(0, -2) : stem}[${next}]`, 'u') : null;
+}
 // The planned words (as the plan spells them) that the story uses in any form (PED-006). All parts of an entry must stand
 // in one sentence. A form the word lists do not know is missed, never invented: the warm-up then leaves that word out.
 export function wordsInStory(planned, { title = '', story = '' }, language, { words, frequency }) {
   const base = baseLanguage(language);
   if (base === 'ja') {
     const text = `${title}\n${story}`;
-    // An inflected word keeps its kanji and goes on in kana (買う: 買いました). Kanji on either side make another word (会社 is not 会う).
-    const stemIn = stem => /\p{Script=Han}$/u.test(stem) && new RegExp(`(?<!\\p{Script=Han})${stem}(?=[ぁ-ゖ])`, 'u').test(text);
-    return planned.filter(word => text.includes(word) || KANA_ENDING.test(word) && stemIn(word.replace(KANA_ENDING, '')));
+    return planned.filter(word => text.includes(word) || Boolean(japaneseForm(word)?.test(text)));
   }
   const skipped = new Set((ENTRY_PARTS[base] || '').split(' ')), tokensOf = text => frequencyTokens(text, base, frequency).map(token => token.text);
   const sentences = [title, ...sentencesOf(story, base).map(part => part.text)].map(text => ({ text, forms: new Set(tokensOf(text).flatMap(token => words.lemmasOf(token))) }));
   const uses = (sentence, part) => {
     const forms = words.lemmasOf(base === 'es' ? part.replace(SPANISH_REFLEXIVE, '') : part);
     return forms.some(form => sentence.forms.has(form))
-      || forms.length === 1 && forms[0].length > 3 && [...sentence.forms].some(token => token.startsWith(forms[0]) && ENDINGS[base]?.test(token.slice(forms[0].length)));
+      || forms.length === 1 && forms[0].length > 3 && [...sentence.forms].some(token => token.startsWith(forms[0]) && ENDINGS[base]?.test(token.slice(forms[0].length)))
+      || base === 'de' && forms.length === 1 && /^.{3,}en$/.test(forms[0]) && [...sentence.forms].some(token => token.startsWith(forms[0].slice(0, -2)) && GERMAN_VERB.test(token.slice(forms[0].length - 2)));
   };
   return planned.filter(word => {
     const all = tokensOf(word), parts = all.filter(part => !skipped.has(part.toLocaleLowerCase(base)));
