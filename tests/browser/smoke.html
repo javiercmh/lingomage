@@ -164,7 +164,8 @@ document.querySelector('#run').addEventListener('click',async event=>{
    await write('data/stories.json','[null]');await write('data/settings.json',JSON.stringify({targetLanguages:{de:'enabled'},standardizedLevels:{de:'A1'}}));await reload();await until(()=>!field('storage-recovery').hidden,'No persistent storage error');
    tab('profile');const toggle=doc().querySelector('.language-toggle');assert(toggle && !toggle.disabled,'Settings cannot be read while a store is unreadable');
    toggle.click();assert(doc().querySelector('.target-language-settings').hidden===false,'The language disclosure did not expand');
-   assert([...doc().querySelectorAll('#view-settings select, #view-settings .model-row, #my-languages select, #my-languages textarea, .language-remove')].every(item=>item.disabled),'Settings stay editable while a store is unreadable');
+   assert([...doc().querySelectorAll('#view-settings select, #view-settings .model-row:not(.settings-destination), #my-languages select, #my-languages textarea, .language-remove')].every(item=>item.disabled),'Settings stay editable while a store is unreadable');
+   assert([...doc().querySelectorAll('.settings-destination')].every(item=>!item.disabled),'Settings pages cannot be opened while a store is unreadable');
    await write('data/stories.json',storiesBefore);await write('data/settings.json','{}');await retryLoading();
    pass('Stories stay readable while settings are unreadable; preference edits are blocked with an in-modal explanation; Settings are read-only');
   }
