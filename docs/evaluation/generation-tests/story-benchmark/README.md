@@ -69,7 +69,7 @@ A control for the whole method: the same scenes, asked for in one request that n
 
 ## Variant: draft and vocabulary
 
-A shorter pipeline to compare with the two above, not used by the app: the one-prompt story and a key vocabulary request that does not see it (the two can run in parallel), then one edit that works the words in and, where the level check finds the draft harder or easier than its level, corrects that. No story plan. `scripts/evaluation/draft-vocabulary.mjs` holds its prompts, and takes case ids. `--version` picks its edit prompt: `draft-vocab-2` (default) uses a word only where it can replace or join something the draft says and keeps the tense; `draft-vocab-1` was looser and added sentences to carry words.
+A shorter pipeline to compare with the two above, not used by the app: the one-prompt story and a key vocabulary request that does not see it (the two can run in parallel), then one edit that works the words in and, where the level check finds the draft harder or easier than its level, corrects that. No story plan. `scripts/evaluation/draft-vocabulary.mjs` holds its prompts, and takes case ids. `--version` picks its edit prompt: `draft-vocab-2` (default) uses a word only where it can replace or join something the draft says and keeps the tense; `draft-vocab-1` was looser and added sentences to carry words; `draft-vocab-3` edits with the app’s own level editor and the same word rule, on the vocabulary `draft-vocab-2` saved.
 
 ```sh
 node scripts/evaluation/draft-vocabulary.mjs --model gpt-6.2-sol --effort low de-B1-rain en-B1-rain
