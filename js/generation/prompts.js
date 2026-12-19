@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-19.1';
+export const PROMPT_VERSION = '2026-12-19.2';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -136,7 +136,7 @@ export const polishInput = (input, languagePlan, prose, findings = null) => ({ki
 // Draft-first stories (PED-004, docs/architecture/generation-pipeline.md): at these levels a new story starts as a
 // plain request that knows nothing of the language plan, which is made at the same time. A language edit then places the
 // plan's words where the draft has room for them, and a level edit follows only when the level check finds the text outside
-// its level. The wording is the one compared in blind rounds (2026-12-19); what only some learners set is sent only then.
+// its level. The core wording is the one compared in blind rounds (2026-12-19); the ending and the names were added after them. What only some learners set is sent only then.
 export const DRAFT_FIRST = 'draft-first';
 const DRAFT_FIRST_LEVELS = new Set(['A1', 'A2', 'B1', 'N5', 'N4', 'N3']);
 export const storyMethod = (kind, difficulty) => kind === 'create' && DRAFT_FIRST_LEVELS.has(difficulty) ? DRAFT_FIRST : '';
@@ -147,14 +147,17 @@ export function needsLevelEdit(difficulty, check = null) {
   if (!['inside', 'harder', 'easier'].includes(reads)) return SIMPLIFY_LEVELS.has(difficulty);
   return reads === 'harder' || (reads === 'easier' && !SIMPLIFY_LEVELS.has(difficulty));
 }
-export const DRAFT_INSTRUCTIONS = 'Reply only with a JSON object with the keys "title" (string), "story" (string) and "names" (the names of the people in the story, as an array of strings). The story holds the story text alone, without translations, readings, glossary or notes.';
+export const DRAFT_INSTRUCTIONS = 'Reply only with a JSON object with the keys "title" (string), "story" (string) and "names" (every name used in the story, of people, animals and places, spelled as in the story, as an array of strings). The story holds the story text alone, without translations, readings, glossary or notes.';
 export function draftInput(input, recentNames = []) {
   const { avoidNames } = planInput(input, 'create', '', recentNames), chapter = scopeKey(input.scope) === 'chapter';
   return [`Write a story for a learner of ${input.language} at ${/^N[1-5]$/.test(input.difficulty) ? 'JLPT' : 'CEFR'} level ${input.difficulty}.`,
     input.topic ? `Topic: ${input.topic}` : '',
     input.languageExpectations ? `Wishes about language and style: ${input.languageExpectations}` : '',
     chapter ? input.scopeDescription : '',
-    avoidNames ? `Do not give these names to characters the topic does not name: ${avoidNames.join(', ')}.` : ''].filter(Boolean).join(input.languageExpectations || chapter || avoidNames ? '\n' : ' ');
+    // A chapter outline brings its own ending rule.
+    chapter ? '' : 'Give the story an ending, even a partial one, unless the topic says how it should end; other things may stay open.',
+    'Choose fresh, varied everyday names rather than textbook defaults, and keep any name the topic gives.',
+    avoidNames ? `Do not use these names for people, animals or invented places the topic does not name: ${avoidNames.join(', ')}.` : ''].filter(Boolean).join('\n');
 }
 const PLACE_WORDS = 'Use a word in languagePlan.vocabulary only where it can replace or join something the draft already says; otherwise leave it out. Never add a sentence, action, event, character or remark to carry a word. Keep the draft’s tense, unless a simpler one is needed to reach the level.';
 const PLACE_GRAMMAR = 'Use a construction in languagePlan.grammar only where something the draft already says can take it naturally; never add a sentence, action or remark for it. Follow languagePlan.guidance only as far as these rules allow.';

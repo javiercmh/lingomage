@@ -65,7 +65,9 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   const [first, , edit, level, notes] = h.starts;
   assert.equal(first.instructions, planInstructions('de-DE', undefined, 'A2', { story: false }));
   assert.doesNotMatch(first.instructions, /story holds the facts|an object described at the end/);
-  assert.equal(h.started('draft').input, 'Write a story for a learner of German at CEFR level A2. Topic: a late train', 'a plain request that does not mention the plan');
+  assert.equal(h.started('draft').input, ['Write a story for a learner of German at CEFR level A2.', 'Topic: a late train',
+    'Give the story an ending, even a partial one, unless the topic says how it should end; other things may stay open.',
+    'Choose fresh, varied everyday names rather than textbook defaults, and keep any name the topic gives.'].join('\n'), 'a plain request that does not mention the plan');
   assert.equal(h.started('draft').instructions, DRAFT_INSTRUCTIONS);
   const asked = JSON.parse(edit.input);
   assert.deepEqual(asked.languagePlan, plan, 'the editor gets the words, not the names'); assert.equal(asked.story, draft.story); assert.equal(asked.difficulty, undefined, 'the language edit does not know the level');
@@ -126,9 +128,12 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
 
 { // What only some learners set is added to the plain request, and nothing else is.
   const base = { language: 'Japanese', difficulty: 'N4', topic: '', scope: 'scene', scopeDescription: 'Scene: guide' };
-  assert.equal(draftInput(base), 'Write a story for a learner of Japanese at JLPT level N4.', 'no topic, no empty label');
+  assert.match(draftInput(base), /^Write a story for a learner of Japanese at JLPT level N4\.\nGive the story an ending/, 'no topic, no empty label');
+  assert.match(draftInput(base), /fresh, varied everyday names/); assert.doesNotMatch(draftInput(base), /Do not use these names/);
+  assert.match(DRAFT_INSTRUCTIONS, /people, animals and places/, 'the saved names cover all that a plan with story facts lists');
   const full = draftInput({ ...base, topic: 'Mia at sea', scope: 'chapter', scopeDescription: 'Chapter: guide', languageExpectations: 'polite speech' }, ['Mia', 'Ken']);
   assert.ok(full.includes('Topic: Mia at sea') && full.includes('polite speech') && full.includes('Chapter: guide'));
+  assert.doesNotMatch(full, /Give the story an ending/, 'the chapter outline has its own ending rule');
   assert.match(full, /: Ken\.$/, 'recent names are avoided, except one the learner asks for');
 }
 { // The language edit: learner wishes and gaps in the learner's own writing outlive the rule that nothing is added.
