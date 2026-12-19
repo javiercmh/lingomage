@@ -17,7 +17,7 @@ What LingoMage does now, its confirmed requirements and its defaults. Interactio
 | Reader | Check yourself: optional, unscored questions about the chapter, written on request, beside New chapter, with words to use, a hint from the story, and Check, which gives AI feedback on a typed answer (whether it fits the story, up to two corrections; never saved) beside a sample answer | [PED-007](../pedagogy/PED-007-story-question.md) |
 | Story growth | Continue, Rewrite as alternate paths, each with its own request, delete single chapters, a chapter and its successors, or paths, rebuild derived story memory from saved chapters | [PED-003](../pedagogy/PED-003-story-memory-and-paths.md) |
 | Library | Local stories, latest-activity hero, sort, language filter, rename, bulk delete | `DESIGN.md` (navigation only) |
-| Profile | Time in LingoMage, Most looked up with detail sheet, language list and levels | [PED-005](../pedagogy/PED-005-consultation-signals.md) |
+| Profile | Time in LingoMage, Most looked up with detail sheet (its top words are preferred in new stories up to B1 and N3), language list and levels | [PED-005](../pedagogy/PED-005-consultation-signals.md) |
 | Recovery | Checkpointed generation with explicit Resume, Retry, Discard | [runtime](../architecture/generation-pipeline.md#generation) |
 | Waiting | Time left while running, estimated from earlier chapters on this device; opt-in ready notification | [runtime](../architecture/generation-pipeline.md#timing-and-estimates) |
 | Waiting | Vocabulary warm-up: the plan's words as flip cards (furigana for Japanese, listen, swipe); reveals and listens count as lookups, nothing scored | [PED-006](../pedagogy/PED-006-vocabulary-warm-up.md) |

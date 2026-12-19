@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createWorkspaceStorage, emptySignals, validSignals, optionalStore, SIGNALS_PATH} from '../js/core/workspace-storage.js';
-import {createSignalsTracker, storyReadingTime, rankItems, itemScore, itemKey, mergeSignals, DEDUPE_MS, HALF_LIFE_DAYS} from '../js/tracking/consultation-signals.js';
+import {lookedUpWords, createSignalsTracker, storyReadingTime, rankItems, itemScore, itemKey, mergeSignals, DEDUPE_MS, HALF_LIFE_DAYS} from '../js/tracking/consultation-signals.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 const calendar = {dateKey: ms => new Date(ms).toISOString().slice(0, 10)};
@@ -309,6 +309,14 @@ const note = (extra = {}) => ({language: 'de', kind: 'note', word: 'kaufen', mea
   tracker.record(note({word: 'Salz'})); assert.match(pending[5].value, /Ei/); pending[5].resolve(); await settle();
   assert.equal(tracker.status.saveError, null); assert.equal(tracker.status.dirty, false);
   assert.equal(tracker.clearLanguage('de'), true); assert.equal(disk.sync, 2, 'clearing is synchronous');
+}
+
+// --- The word planner gets the top words, never a looked-up sentence ---------------------------------------
+{
+  const ranked = [{word: 'Er kommt nie, sagt sie.', score: 9}, {word: 'sich freuen auf', meaning: 'to look forward to', score: 8}, {word: 'このバスは公園に行きますか', score: 7}, {word: '間に合う', meaning: 'to be in time', score: 6}, {word: 'one two three four five', score: 5}, ...Array.from({length: 12}, (_, i) => ({word: `Wort${i}`, score: 1}))];
+  const words = lookedUpWords(ranked);
+  assert.equal(words.length, 10); assert.deepEqual(words.slice(0, 3), [{word: 'sich freuen auf', meaning: 'to look forward to'}, {word: '間に合う', meaning: 'to be in time'}, {word: 'Wort0'}]);
+  assert.deepEqual(lookedUpWords([]), []);
 }
 
 // --- Story deletion does not touch signals: the tracker never reads stories ------------------------------

@@ -888,7 +888,7 @@ const {
   $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeScope, guideFor, noteParts, notifyStopped, openReader,
   persistReaderStory, populateDifficulty, readingDescription, renderCheckpointRecovery, renderReaderGeneration,
   revealRecovery, runContentOperation, runtime, setReaderGeneration, showOperationResult, showPendingRecovery,
-  showStorageErrors, state, stopBackgroundContext, storyInput, toast
+  showStorageErrors, signals, state, stopBackgroundContext, storyInput, toast
 });
 const {
   renderPlayerFollow, runReaderPlayer

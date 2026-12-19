@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {decodePlan} from '../../js/generation/story-generation.js';
-import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, languageEditInput, languageEditInstructions, needsLevelEdit, needsPolish, planInput, planInstructions, polishFindings, polishInput, polishInstructions} from '../../js/generation/prompts.js';
+import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, editorPlan, languageEditInput, languageEditInstructions, languageGuidance, needsLevelEdit, needsPolish, planInput, planInstructions, polishFindings, polishInput, polishInstructions} from '../../js/generation/prompts.js';
 import {levelCheck} from './level-check.mjs';
 import {parseProseContent, validatePolish, validateProse} from '../../js/generation/learning-validation.js';
 
@@ -63,7 +63,7 @@ async function writeDraftFirst(ask, edit, {id, language, input}, trace) {
     ask(planInstructions('', 'en', level, {story: false}), planInput(input, 'create', id)).then(raw => decodePlan(trace.raw = raw, language)),
     writeBaseline(ask, {language, level, instructions: DRAFT_INSTRUCTIONS, request: draftInput(input)}, trace)
   ]);
-  const {vocabulary, grammar, guidance} = plan, planned = {vocabulary, grammar, guidance}, languagePlan = {...planned, story: {names}}, first = pick(draft);
+  const planned = editorPlan(plan), languagePlan = {...plan, guidance: languageGuidance(plan), story: {names}}, first = pick(draft);
   const check = prose => levelCheck({language, input, plan: languagePlan}, prose);
   const edited = pick(validatePolish(parseProseContent(trace.raw = await edit(languageEditInstructions(input, planned), languageEditInput(input, planned, first))), first, language, level));
   const before = check(edited), steps = {languagePlan, draft: first, languageEdit: edited};

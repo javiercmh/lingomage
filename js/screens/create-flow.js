@@ -5,6 +5,7 @@
 // app.js calls createCreateFlow where the section used to be.
 import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
+import { lookedUpWords } from '../tracking/consultation-signals.js';
 import { recentStoryNames, storyInstructions, storyMethod } from '../generation/prompts.js';
 import { lightModelChoice } from '../core/light-model.js';
 import { editEffort, storyEffort } from '../core/model-suggestions.js';
@@ -18,13 +19,17 @@ export function createCreateFlow({
   $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeScope, guideFor, noteParts, notifyStopped, openReader, persistReaderStory,
   populateDifficulty, readingDescription, renderCheckpointRecovery, renderReaderGeneration, revealRecovery,
   runContentOperation, runtime, setReaderGeneration, showOperationResult, showPendingRecovery,
-  showStorageErrors, state, stopBackgroundContext, storyInput, toast
+  showStorageErrors, signals, state, stopBackgroundContext, storyInput, toast
 }) {
   let stopPreparing = null; // set while the card is shown but no saved operation exists yet
   // Settles with the task, or rejects as soon as Cancel is tapped: the model list comes from the network.
   function orCancelled(task) {
     const cancelled = new Promise((resolve, reject) => { stopPreparing = () => reject(Object.assign(new Error('Generation cancelled.'), {code:'generation_cancelled'})); });
     return Promise.race([task, cancelled]).finally(() => { stopPreparing = null; });
+  }
+  // Optional data: a lookup history that cannot be read never stops a story.
+  function plannerLookups(languageCode) {
+    try { return lookedUpWords(signals.ranked(languageCode)); } catch (error) { console.error('Could not read lookups', error); return []; }
   }
   async function generate(event) {
     event.preventDefault(); if (runtime.creatingStory) return;
@@ -62,7 +67,8 @@ export function createCreateFlow({
       const requestProfile = JSON.parse(requestInput);
       const recentNames = recentStoryNames(state.stories, languageCode);
       const method = storyMethod('create', difficulty);
-      const op = await runContentOperation({kind:'create', ...(method ? {method} : {instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale)}), language:locale, input:requestProfile, ...(recentNames.length ? {recentNames} : {}), profileVersion:PROFILE_DEFINITIONS.version, config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,...(method ? {editReasoning:editEffort(state)} : {}),light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false,...explanationField(state, locale)}});
+      const lookedUp = method ? plannerLookups(languageCode) : [];
+      const op = await runContentOperation({kind:'create', ...(method ? {method} : {instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale)}), language:locale, input:requestProfile, ...(recentNames.length ? {recentNames} : {}), ...(lookedUp.length ? {lookedUpWords:lookedUp} : {}), profileVersion:PROFILE_DEFINITIONS.version, config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,...(method ? {editReasoning:editEffort(state)} : {}),light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false,...explanationField(state, locale)}});
       showOperationResult(op);
     } catch (error) {
       if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast(t('Generation cancelled')); return; }

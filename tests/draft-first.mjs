@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createPipeline, parallelLimitFor, stageModel } from '../js/generation/generation-pipeline.js';
-import { DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, languageEditInput, languageEditInstructions, localeGuide, needsLevelEdit, planInstructions, polishInstructions, recentStoryNames, storyMethod } from '../js/generation/prompts.js';
+import { DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, editorPlan, languageEditInput, languageEditInstructions, localeGuide, needsLevelEdit, planInstructions, polishInstructions, recentStoryNames, storyMethod } from '../js/generation/prompts.js';
 import { createLevelAnalysis } from '../js/generation/level-analysis.js';
 import { createGenerationController } from '../js/generation/generation-controller.js';
 import { progressSteps } from '../js/generation/generation-progress.js';
@@ -22,7 +22,7 @@ const levelled = { title: 'Der Zug', story: 'Anna wartet. Der Zug kommt heute ni
 const kindOf = input => { try { return JSON.parse(input).kind; } catch { return 'draft'; } };
 
 // reads: what the level check says about the language edit. fail: {kind: times} start failures. answers: replies by kind.
-function harness({ difficulty = 'A2', reads = 'harder', config = {}, fail = {}, answers = {}, input = {}, recentNames, hold } = {}) {
+function harness({ difficulty = 'A2', reads = 'harder', config = {}, fail = {}, answers = {}, input = {}, recentNames, lookedUpWords, hold } = {}) {
   const h = { starts: [], acks: [], cancels: [], result: null, durable: [], records: [], open: 0, most: 0, resent: [] };
   const replies = { 'language-plan': plan, draft, 'language-edit': edited, polish: levelled, notes: { glossary: [{ word: 'Zug', meaning: 'train', at: [5, 'Zug'] }] }, ...answers };
   const summary = value => ({ reads: value, outside: [], measures: { words: 9 } });
@@ -45,7 +45,7 @@ function harness({ difficulty = 'A2', reads = 'harder', config = {}, fail = {}, 
     apply(op) { h.result = op.result; h.applied = structuredClone(op); }
   };
   h.pipeline = createPipeline({ ...h.io, records: h.records });
-  h.op = h.pipeline.create({ planned: true, kind: 'create', method: DRAFT_FIRST, language: 'de-DE', ...(recentNames ? { recentNames } : {}), promptVersion: 'p',
+  h.op = h.pipeline.create({ planned: true, kind: 'create', method: DRAFT_FIRST, language: 'de-DE', ...(recentNames ? { recentNames } : {}), ...(lookedUpWords ? { lookedUpWords } : {}), promptVersion: 'p',
     input: { language: 'German', languageCode: 'de-DE', difficulty, scope: 'scene', levelDescription: 'Level guide', scopeDescription: 'Scene: guide', topic: 'a late train', languageExpectations: '', practice: '', ...input },
     config: { providerId: 'p', model: 'main', reasoning: 'low', editReasoning: 'high', light: { model: 'fast', reasoning: 'minimal' }, parallelLimit: 6, ...config } });
   h.kinds = () => h.starts.map(item => item.kind);
@@ -65,17 +65,19 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   const [first, , edit, level, notes] = h.starts;
   assert.equal(first.instructions, planInstructions('de-DE', undefined, 'A2', { story: false }));
   assert.doesNotMatch(first.instructions, /story holds the facts|an object described at the end/);
-  assert.equal(h.started('draft').input, ['Write a story for a learner of German at CEFR level A2.', 'Topic: a late train',
-    'Give the story an ending, even a partial one, unless the topic says how it should end; other things may stay open.',
-    'Choose fresh, varied everyday names rather than textbook defaults, and keep any name the topic gives.'].join('\n'), 'a plain request that does not mention the plan');
+  assert.equal(h.started('draft').input, ['Write a story for a learner of German at CEFR level A2.', 'Prompt: a late train', 'Follow the prompt, also where it differs from the lines below.',
+    'Give the story an ending, even a partial one; other things may stay open.',
+    'Choose fresh, varied everyday names rather than textbook defaults.'].join('\n'), 'a plain request that does not mention the plan');
   assert.equal(h.started('draft').instructions, DRAFT_INSTRUCTIONS);
   const asked = JSON.parse(edit.input);
-  assert.deepEqual(asked.languagePlan, plan, 'the editor gets the words, not the names'); assert.equal(asked.story, draft.story); assert.equal(asked.difficulty, undefined, 'the language edit does not know the level');
-  assert.equal(JSON.parse(level.input).story, edited.story); assert.deepEqual(JSON.parse(level.input).languagePlan, plan);
+  const words = { vocabulary: plan.vocabulary, grammar: plan.grammar };
+  assert.deepEqual(asked.languagePlan, words, 'the editor gets the words, not the names or a note about a story the plan never saw'); assert.equal(asked.story, draft.story); assert.equal(asked.difficulty, undefined, 'the language edit does not know the level');
+  assert.equal(JSON.parse(level.input).story, edited.story); assert.deepEqual(JSON.parse(level.input).languagePlan, words);
+  assert.equal(JSON.parse(first.input).lookedUpWords, undefined); assert.doesNotMatch(first.instructions, /lookedUpWords|In guidance suggest|plan events/);
   assert.equal(level.instructions, polishInstructions('German', 'de-DE', 'A2', h.applied.levelFindings, { storyFirst: true }));
   assert.ok(notes.input.includes('heute'), 'notes explain the final text');
   assert.equal(h.result.story, levelled.story);
-  assert.deepEqual(h.applied.plan, { ...plan, story: { names: ['Anna'] } }); assert.deepEqual(h.checked, ['Anna'], 'the level check knows the names');
+  assert.deepEqual(h.applied.plan, { ...plan, guidance: '', story: { names: ['Anna'] } }); assert.deepEqual(h.checked, ['Anna'], 'the level check knows the names');
   assert.deepEqual([h.applied.levelCheck.draft.reads, h.applied.levelCheck.final.reads], ['harder', 'inside']);
   assert.deepEqual(h.applied.usedWords, ['warten'], 'only the planned words in the text reach the warm-up');
   assert.deepEqual(h.acks.sort(), ['draft', 'language-edit', 'language-plan', 'notes', 'polish'], 'every request is released');
@@ -127,14 +129,26 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
 }
 
 { // What only some learners set is added to the plain request, and nothing else is.
-  const base = { language: 'Japanese', difficulty: 'N4', topic: '', scope: 'scene', scopeDescription: 'Scene: guide' };
+  const base = { language: 'Japanese', languageCode: 'ja-JP', difficulty: 'N4', topic: '', scope: 'scene', scopeDescription: 'Scene: guide' };
   assert.match(draftInput(base), /^Write a story for a learner of Japanese at JLPT level N4\.\nGive the story an ending/, 'no topic, no empty label');
   assert.match(draftInput(base), /fresh, varied everyday names/); assert.doesNotMatch(draftInput(base), /Do not use these names/);
   assert.match(DRAFT_INSTRUCTIONS, /people, animals and places/, 'the saved names cover all that a plan with story facts lists');
   const full = draftInput({ ...base, topic: 'Mia at sea', scope: 'chapter', scopeDescription: 'Chapter: guide', languageExpectations: 'polite speech' }, ['Mia', 'Ken']);
-  assert.ok(full.includes('Topic: Mia at sea') && full.includes('polite speech') && full.includes('Chapter: guide'));
-  assert.doesNotMatch(full, /Give the story an ending/, 'the chapter outline has its own ending rule');
+  assert.ok(full.includes('Prompt: Mia at sea') && full.includes('polite speech'));
+  assert.match(full, /Write a chapter of up to 3 short connected scenes, roughly \d+–\d+ characters in all\./); assert.doesNotMatch(full, /Chapter: guide/, 'one line instead of the outline'); assert.match(full, /Give the story an ending/);
+  assert.match(draftInput({ ...base, languageCode: 'de-DE', difficulty: 'B1', scope: 'chapter' }), /up to 5 short connected scenes, roughly 600–1000 words/);
   assert.match(full, /: Ken\.$/, 'recent names are avoided, except one the learner asks for');
+}
+{ // Looked-up words (PED-005) reach the planner only: the draft and both editors never see where a word comes from.
+  const lookedUpWords = [{ word: 'verspätet', meaning: 'late' }], h = harness({ lookedUpWords }); await h.pipeline.run(h.op);
+  const [first, ...others] = h.starts;
+  assert.deepEqual(JSON.parse(first.input).lookedUpWords, lookedUpWords); assert.match(first.instructions, /lookedUpWords are the words this learner has looked up most.*Leave out every one that would have to be forced in/);
+  for (const item of others) assert.doesNotMatch(item.input + item.instructions, /lookedUpWords|verspätet/);
+  for (const level of ['A1', 'B1']) assert.match(planInstructions('', 'en', level, { story: false, lookedUp: true }), /within the same limit/);
+  assert.doesNotMatch(planInstructions('', 'en', 'B1'), /lookedUpWords|you do not see it/, 'plan-first requests stay as they were');
+  // What to practise after gaps in the learner's own writing is the one note that counts.
+  assert.deepEqual(editorPlan({ vocabulary: [], grammar: [], guidance: 'Priority focuses: x' }), { vocabulary: [], grammar: [], guidance: 'Priority focuses: x' });
+  assert.match(planInstructions('', 'en', 'B1', { story: false }), /guidance must begin with “Priority focuses:”.*Without gaps, leave guidance empty/); assert.doesNotMatch(planInstructions('', 'en', 'B1', { story: false }), /Use guidance to flag/);
 }
 { // The language edit: learner wishes and gaps in the learner's own writing outlive the rule that nothing is added.
   const input = { language: 'German', languageCode: 'de-DE', topic: 't', languageExpectations: '' }, text = languageEditInstructions(input, plan, 'de-DE');

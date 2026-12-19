@@ -3,7 +3,7 @@ import { timingEntry } from './generation-timing.js';
 import { aiNotification } from '../core/ai-notification.js';
 import { decodePlan } from './story-generation.js';
 import { baseLanguage, resolveLocale } from '../core/locales.js';
-import { DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, languageEditInput, languageEditInstructions, needsLevelEdit, planInput, planInstructions, needsPolish, notesInstructions, polishFindings, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
+import { DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, editorPlan, languageEditInput, languageGuidance, languageEditInstructions, needsLevelEdit, planInput, planInstructions, needsPolish, notesInstructions, polishFindings, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
 import { parseContent, parseProseContent, validateContentSize, validatePolish, validateProse, validateNotes, validateStory, validateExamples, readingPlan, attachReadings, attachReadingMap, validateReadings, readingSpansFor, notesParts, noteMinUnits, noteTargetUnits, mergeNoteParts, numberedText, SAFEGUARD_VERSION } from './learning-validation.js';
 
 // A saved operation can hold several requests: the main one and one per parallel part (the plan and the draft of a
@@ -184,7 +184,8 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
   // of each other; notes and Japanese readings both need only the saved prose. null: nothing to ask, part.content is set.
   function partRequest(op, name) {
     const part = op.parallel[name], locale = resolveLocale(op.input?.languageCode || op.language);
-    if (name === 'plan') return {stage:'plan', instructions:planInstructions(locale, op.config.explanationLanguage, op.input?.difficulty, {story:false}), input:() => JSON.stringify(planInput(op.input, op.kind, op.id)),
+    if (name === 'plan') return {stage:'plan', instructions:planInstructions(locale, op.config.explanationLanguage, op.input?.difficulty, {story:false, lookedUp:Boolean(op.lookedUpWords?.length)}),
+      input:() => JSON.stringify({...planInput(op.input, op.kind, op.id), ...(op.lookedUpWords?.length ? {lookedUpWords:op.lookedUpWords} : {})}),
       parse:raw => decodePlan(raw, op.language), validate:response => response};
     if (name === 'draft') return {stage:'draft', instructions:DRAFT_INSTRUCTIONS, input:() => draftInput(op.input, op.recentNames), parse:parseProseContent,
       validate:response => ({...validateProse(response, op.language), names:(Array.isArray(response.names) ? response.names : []).filter(item => typeof item === 'string' && item.trim()).map(item => item.trim().slice(0, 100)).slice(0, 20)})};
@@ -275,9 +276,9 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
     }
     if (failure) throw failure;
     if (op.stage === 'draft') {
-      const {names, ...prose} = op.parallel.draft.content, {vocabulary, grammar, guidance} = op.parallel.plan.content;
+      const {names, ...prose} = op.parallel.draft.content, {vocabulary, grammar} = op.parallel.plan.content;
       // The names take the place they have in a plan with story facts: the level check and later stories read them there.
-      op.plan={vocabulary, grammar, guidance, story:{names}}; op.prose=prose;
+      op.plan={vocabulary, grammar, guidance:languageGuidance(op.parallel.plan.content), story:{names}}; op.prose=prose;
       op.stage='edit'; op.parallel=null; delete op.partsOneAtATime; save(); return;
     }
     const parts = op.parallel, names = Object.keys(parts), noteNames = names.filter(isNotesPart);
@@ -325,7 +326,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
             op.result=attachReadings(validate(op),readingPlan(op.prose,op.kind),{readings:[]},op.kind); op.stage='ready'; save(); break;
           }
           const locale = resolveLocale(op.input?.languageCode || op.language);
-          const planned = draftFirst(op) && op.plan ? {vocabulary:op.plan.vocabulary, grammar:op.plan.grammar, guidance:op.plan.guidance} : op.plan; // its names are not for the editors
+          const planned = draftFirst(op) && op.plan ? editorPlan(op.plan) : op.plan; // its names are not for the editors
           const input = stage === 'edit' ? languageEditInput(op.input, planned, op.prose) : stage === 'plan' ? planInput(op.input, op.kind, op.id, op.recentNames) : stage === 'prose' ? {...op.input,kind:op.kind,languagePlan:op.plan} : stage === 'polish' ? polishInput(op.input, planned, op.prose, op.levelFindings) : stage === 'notes' ? notesInput(op, canonicalProse(op)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
           const instructions = stage === 'edit' ? languageEditInstructions(op.input, planned, locale) : stage === 'plan' ? planInstructions(locale, op.config.explanationLanguage, op.input?.difficulty) : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language, locale, op.input.difficulty, op.levelFindings, {storyFirst:draftFirst(op)}) : stage === 'notes' ? notesInstructions(op.config.noteDensity, locale, op.config.explanationLanguage, op.input?.difficulty) : READING_INSTRUCTIONS;
           if (!op.request) {

@@ -1,7 +1,7 @@
 # PED-005: Lookup history and probable-reading exposure
 
 - Date: 2026-11-08
-- Status: implemented (Level 1 lookup ranking and exposure); proposed (Level 2 LLM analysis)
+- Status: implemented (Level 1 lookup ranking and exposure; looked-up words in new stories); proposed (Level 2 LLM analysis)
 - Scope: all target languages; reader help (word notes, Explain, follow-ups, examples, Translate, Listen) and reading time on chapters
 - Evidence basis: evidence-informed extrapolation; weights and thresholds are product assumptions; no direct evaluation
 
@@ -38,7 +38,16 @@ The profile shows the top 10 items per language with their lookup count. A row o
 
 **Product assumptions:** the weights, the 14-day half-life, the damping constant, the 400 wpm ceiling, the idle limit, the visibility rule and the word-weighted time split are all unvalidated product choices.
 
-The record means **"looked up" and "probably read"**. It never means *unknown*, *known* or *understood*. It does not change the self-selected level, generation, prompts or `PROMPT_VERSION`.
+The record means **"looked up" and "probably read"**. It never means *unknown*, *known* or *understood*. It does not change the self-selected level.
+
+**Use in new stories (implemented 2026-12-19, owner decision).** The word planner of a draft-first story ([PED-004](PED-004-level-guided-generation.md): new stories at A1–B1 and N5–N3) receives the first 10 words of the same ranking for that language, each with its latest meaning:
+- Looked-up sentences are left out: only words and short expressions without punctuation count.
+- The planner prefers those that belong in a story on the topic at that level, after explicit practice wishes and gaps, within the usual number of words, and may use none. They get no other privilege: the language edit places every planned word only where the draft has room for it, and is not told which ones were looked up.
+- The words go to the AI service with the plan request. They are kept in the checkpoint, not on the saved story, and no other request holds them.
+- An unreadable history means no such words; it never stops a story.
+- Continue, Rewrite and the plan-first levels do not use them, since there the plan also makes the plot.
+- First live check (2026-12-19, gpt-6-luna, one German A2 scene and one Spanish B1 chapter): the planner took fitting words and left out those far from the topic, but the language edit added none. The only planned words in the final texts were already in the drafts, so the preference changed the plan and not yet the story.
+- Basis: repeated encounters support learning (below), but whether this reuse helps has not been tested. Watch for the same words returning in every story: a warm-up reveal counts as a lookup and can keep a planned word near the top, while recency and encounters push it down.
 
 **Level 2 (proposed, not built)** is a learner-initiated analysis:
 - **Trigger:** an "Analyse my reading" action in the profile, after enough items. It sends one AI request with a task notification and never retries silently.
@@ -108,7 +117,8 @@ Full notes are in the [consultation signals review](../research/consultation-sig
   - title selections are excluded
   - exposure starts with each rendered chapter
 - **Interface:** "Most looked up" in the profile; see `DESIGN.md`.
-- **Provenance:** no prompt changes. Selected text is stored canonically, without furigana.
+- **Word planner:** `lookedUpWords` in `js/tracking/consultation-signals.js`, captured as `op.lookedUpWords` when a story starts; `planInstructions(…, {lookedUp: true})`.
+- **Provenance:** prompt changes are listed in PED-004. Selected text is stored canonically, without furigana.
 - **Tests:** `tests/consultation-signals.mjs` and `tests/reading-exposure.mjs`.
 
 ## Alternatives and revisit conditions
@@ -133,3 +143,4 @@ Evaluation is pending.
 - 2026-11-08: items keyed by text alone (meanings are written per chapter); every meaning kept per item to allow later homograph splitting; read-only detail sheet in Profile.
 - 2026-12-05: vocabulary warm-up reveals (`warmup`, weight 1) and listens count as lookups ([PED-006](PED-006-vocabulary-warm-up.md)), at the learner's request.
 - 2026-12-06: reading time per paragraph recorded, story reading time derived from it, at the learner's request; paused while a vocabulary note or other layer covers the story; chapter audio counts as activity and its time is kept apart from silent reading; first-read time is kept apart from rereading; lookups per paragraph and the first reading day are collected for later difficulty analysis; re-renders of the same version keep progress.
+- 2026-12-19: the 10 most looked-up words reach the word planner of new stories at A1–B1 and N5–N3, at the owner's request; until then lookups changed no generation.
