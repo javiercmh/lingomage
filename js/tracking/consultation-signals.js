@@ -43,13 +43,13 @@ export function rankItems(signals, language, today, limit = Infinity) {
     .slice(0, limit);
 }
 
-// The top of the same list for the word planner of a new story (PED-005): words and short expressions, not looked-up sentences.
+// The top of the same list, words and phrases alike, for the word planner of a new story (PED-005). A long passage is
+// cut: the planner takes an expression from it, never the passage.
 export const PLANNED_LOOKUPS = 10;
-const SENTENCE_MARK = /[.!?,;:…。！？、，；：«»„“”"「」\n]/u;
-export const isShortExpression = word => !SENTENCE_MARK.test(word) && word.split(/\s+/).length <= 4 && word.length <= (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(word) ? 12 : 60);
+const MAX_PLANNED_TEXT = 200;
+const clip = text => [...text].slice(0, MAX_PLANNED_TEXT).join('');
 export function lookedUpWords(ranked, limit = PLANNED_LOOKUPS) {
-  return ranked.filter(item => isShortExpression(item.word)).slice(0, limit)
-    .map(item => ({word:item.word, ...(item.meaning ? {meaning:item.meaning.slice(0, 200)} : {})}));
+  return ranked.slice(0, limit).map(item => ({word:clip(item.word), ...(item.meaning ? {meaning:clip(item.meaning)} : {})}));
 }
 
 // Non-overlapping occurrences of `needle` in `haystack` (both already normalized).

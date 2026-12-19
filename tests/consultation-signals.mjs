@@ -311,11 +311,12 @@ const note = (extra = {}) => ({language: 'de', kind: 'note', word: 'kaufen', mea
   assert.equal(tracker.clearLanguage('de'), true); assert.equal(disk.sync, 2, 'clearing is synchronous');
 }
 
-// --- The word planner gets the top words, never a looked-up sentence ---------------------------------------
+// --- The word planner gets the top of the list: words, phrases and passages alike ---------------------------
 {
-  const ranked = [{word: 'Er kommt nie, sagt sie.', score: 9}, {word: 'sich freuen auf', meaning: 'to look forward to', score: 8}, {word: 'このバスは公園に行きますか', score: 7}, {word: '間に合う', meaning: 'to be in time', score: 6}, {word: 'one two three four five', score: 5}, ...Array.from({length: 12}, (_, i) => ({word: `Wort${i}`, score: 1}))];
+  const ranked = [{word: 'Er kommt nie, sagt sie.', score: 9}, {word: 'sich freuen auf', meaning: 'to look forward to', score: 8}, {word: 'このバスは公園に行きますか', score: 7}, {word: '𠮷'.repeat(300), score: 6}, ...Array.from({length: 12}, (_, i) => ({word: `Wort${i}`, score: 1}))];
   const words = lookedUpWords(ranked);
-  assert.equal(words.length, 10); assert.deepEqual(words.slice(0, 3), [{word: 'sich freuen auf', meaning: 'to look forward to'}, {word: '間に合う', meaning: 'to be in time'}, {word: 'Wort0'}]);
+  assert.equal(words.length, 10); assert.deepEqual(words.slice(0, 3), [{word: 'Er kommt nie, sagt sie.'}, {word: 'sich freuen auf', meaning: 'to look forward to'}, {word: 'このバスは公園に行きますか'}]);
+  assert.equal(words[3].word, '𠮷'.repeat(200), 'a long passage is cut between characters');
   assert.deepEqual(lookedUpWords([]), []);
 }
 

@@ -142,7 +142,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
 { // Looked-up words (PED-005) reach the planner only: the draft and both editors never see where a word comes from.
   const lookedUpWords = [{ word: 'verspätet', meaning: 'late' }], h = harness({ lookedUpWords }); await h.pipeline.run(h.op);
   const [first, ...others] = h.starts;
-  assert.deepEqual(JSON.parse(first.input).lookedUpWords, lookedUpWords); assert.match(first.instructions, /lookedUpWords are the words this learner has looked up most.*ignore every one that a story on it would not need anyway.*never a reason to plan fewer words or none/);
+  assert.deepEqual(JSON.parse(first.input).lookedUpWords, lookedUpWords); assert.match(first.instructions, /lookedUpWords are the words and phrases this learner has looked up most.*never plan a whole sentence.*ignore every one that a story on it would not need anyway.*never a reason to plan fewer words or none/);
   for (const item of others) assert.doesNotMatch(item.input + item.instructions, /lookedUpWords|verspätet/);
   for (const level of ['A1', 'B1']) assert.match(planInstructions('', 'en', level, { story: false, lookedUp: true }), /within the same limit/);
   assert.doesNotMatch(planInstructions('', 'en', 'B1'), /lookedUpWords|you do not see it/, 'plan-first requests stay as they were');
