@@ -114,8 +114,8 @@ const state = {
   // Settings (saved in data/settings.json; SETTINGS_ADMIT in js/core/settings-controls.js limits what loads)
   languageOrder: Object.keys(LANGUAGES), standardizedLevels: {}, targetLanguages: {}, learnerProfiles: {},
   appLanguage: 'en', explanationLanguage: 'app', explanationLanguages: {}, theme: 'dark',
-  languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', reasoning: '', lightModel: '',
-  lightReasoning: '', photoModel: '', photoReasoning: '', imagesSupported: false, deviceTextRecognition: false, lightTasks: null, splitNotes: true, concurrentRequests: true,
+  languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', lightModel: '',
+  photoModel: '', imagesSupported: false, deviceTextRecognition: false, lightTasks: null, splitNotes: true, concurrentRequests: true,
   pullToCheckUpdates: true, noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true, aiNoticeSeen: false,
   shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1, followAlong: true,
   // AI models offered by the host
@@ -989,7 +989,7 @@ $('reader-share').addEventListener('click', () => {
 $('reader-dialog').addEventListener('click', event => { if (event.target === $('reader-dialog')) $('reader-dialog').close(); });
 state.stories = JSON.parse(JSON.stringify(workspaceStorage.load('data/stories.json').value));
 loadReaderPositions();
-const settings = workspaceStorage.load('data/settings.json').value; state.providerId = settings.providerId || ''; state.model = settings.model || PREFERRED_MODEL; state.reasoning = settings.reasoning || ''; state.lightModel = settings.lightModel || ''; state.lightReasoning = settings.lightReasoning || ''; state.photoModel = settings.photoModel || ''; state.photoReasoning = settings.photoReasoning || ''; state.lightTasks = lightTasks(settings); state.splitNotes = settings.splitNotes !== false; state.concurrentRequests = settings.concurrentRequests !== false; state.noteDensity = NOTE_DENSITIES.includes(settings.noteDensity) ? settings.noteDensity : DEFAULT_NOTE_DENSITY; state.retryBrokenReplies = settings.retryBrokenReplies !== false; state.notifyWhenReady = settings.notifyWhenReady === true; state.aiNoticeSeen = settings.aiNoticeSeen === true;
+const settings = workspaceStorage.load('data/settings.json').value; state.providerId = settings.providerId || ''; state.model = settings.model || PREFERRED_MODEL; state.lightModel = settings.lightModel || ''; state.photoModel = settings.photoModel || ''; state.lightTasks = lightTasks(settings); state.splitNotes = settings.splitNotes !== false; state.concurrentRequests = settings.concurrentRequests !== false; state.noteDensity = NOTE_DENSITIES.includes(settings.noteDensity) ? settings.noteDensity : DEFAULT_NOTE_DENSITY; state.retryBrokenReplies = settings.retryBrokenReplies !== false; state.notifyWhenReady = settings.notifyWhenReady === true; state.aiNoticeSeen = settings.aiNoticeSeen === true;
 state.appLanguage = settings.appLanguage || 'en'; state.explanationLanguage = settings.explanationLanguage || 'app';
 state.theme = normalizeTheme(settings.theme);
 state.furigana = settings.readingPreferences?.furigana !== false;

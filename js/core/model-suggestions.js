@@ -8,8 +8,8 @@ export const SUGGESTED_SETUPS = {
 // Role → model id → effort, at most one model per provider.
 export const SUGGESTED_MODELS = Object.fromEntries(['story', 'light', 'photo'].map(role =>
   [role, Object.fromEntries(Object.values(SUGGESTED_SETUPS).map(setup => setup[role]))]));
-// Reading a photo is perception, not reasoning: without a choice the lowest effort the model offers is sent.
-const PHOTO_EFFORTS = ['none', 'minimal', 'low'];
+// Other models: the first of these the model offers. Reading a photo is perception, not reasoning.
+const OTHER_EFFORTS = { story: ['low'], photo: ['none', 'minimal', 'low'] };
 const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 // The provider heading and short name of a model. Hosts without group/label put both in a Combined name.
@@ -23,14 +23,17 @@ export function modelParts(model, providerId) {
 const isModel = (model, id, providerId) => [model.id, model.name, modelParts(model, providerId).label].some(name => normalize(name) === normalize(id));
 export const suggestedEffort = (model, role, providerId) => Object.entries(SUGGESTED_MODELS[role]).find(([id]) => isModel(model, id, providerId))?.[1];
 
-// The effort to send: the learner's choice, else the recommended one, else '' (provider default).
-export function resolveEffort(model, saved, role, providerId) {
+// The effort to send. The learner picks models only: the app uses the recommended effort of a recommended model and
+// otherwise low for stories and the lowest one for photos. '' means the provider default; a level the model does not
+// offer is never sent. Efforts saved by earlier versions stay in the settings file unused.
+export function resolveEffort(model, role, providerId) {
   const offered = level => model.reasoningLevels?.includes(level), recommended = suggestedEffort(model, role, providerId);
-  return offered(saved) ? saved : offered(recommended) ? recommended : role === 'photo' ? PHOTO_EFFORTS.find(offered) || '' : '';
+  return offered(recommended) ? recommended : (OTHER_EFFORTS[role] || []).find(offered) || '';
 }
+const storyModel = state => (state.models || []).find(item => item.id === state.model);
 export function storyEffort(state) {
-  const model = (state.models || []).find(item => item.id === state.model);
-  return model ? resolveEffort(model, state.reasoning, 'story', state.providerId) : state.reasoning;
+  const model = storyModel(state);
+  return model ? resolveEffort(model, 'story', state.providerId) : '';
 }
 
 // The providers whose recommended story and light models are both offered, as { provider, story, light, photo }
@@ -40,18 +43,13 @@ export const availableSetups = (models, providerId, withPhoto = false) => Object
   return story && light ? [{ provider, story, light, ...(withPhoto && photo && photo.images !== false ? { photo } : {}) }] : [];
 });
 
-// The roles of a setup that differ from the current choice, in the order story, light, photo. A role differs by
-// model or by the effort that would be sent; a light or photo model left on its default differs too. A setup whose
-// photo reader is the device's (DEVICE_READER, js/core/photo-model.js) matches only the empty photo choice.
+// The roles of a setup whose model differs from the current choice, in the order story, light, photo; a light or photo
+// model left on its default differs too. A setup whose photo reader is the device's (DEVICE_READER,
+// js/core/photo-model.js) matches only the empty photo choice.
 export function setupDifferences(state, setup) {
-  const models = state.models || [], effort = (model, saved, role) => resolveEffort(model, saved, role, state.providerId);
-  const differs = (role, field, reasoningField, wanted) => {
-    const chosen = models.find(item => item.id === state[field]);
-    return state[field] !== wanted.id || !chosen || effort(chosen, state[reasoningField], role) !== effort(wanted, '', role);
-  };
-  return [
-    state.model !== setup.story.id || storyEffort(state) !== effort(setup.story, '', 'story') ? 'story' : '',
-    differs('light', 'lightModel', 'lightReasoning', setup.light) ? 'light' : '',
-    setup.photo && (setup.photo.device ? state.photoModel !== '' : differs('photo', 'photoModel', 'photoReasoning', setup.photo)) ? 'photo' : ''
-  ].filter(Boolean);
+  const offered = id => (state.models || []).some(item => item.id === id);
+  return [['story', 'model'], ['light', 'lightModel'], ['photo', 'photoModel']].filter(([role, field]) => {
+    const wanted = setup[role];
+    return wanted && (wanted.device ? state[field] !== '' : state[field] !== wanted.id || !offered(wanted.id));
+  }).map(([role]) => role);
 }

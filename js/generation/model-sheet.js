@@ -1,23 +1,21 @@
 // Settings → AI models: the Story model, Light model and Photo import model rows, and the sheet that picks a model
-// with its reasoning effort (and, for the light model, its tasks). Every choice applies immediately.
+// (and, for the light model, its tasks). Every choice applies immediately.
 import { t } from '../core/i18n.js';
 import { LIGHT_TASKS, lightTasks } from '../core/light-model.js';
-import { availableSetups, modelParts, resolveEffort, setupDifferences, suggestedEffort } from '../core/model-suggestions.js';
+import { availableSetups, modelParts, setupDifferences, suggestedEffort } from '../core/model-suggestions.js';
 import { DEVICE_READER, readsPhotos } from '../core/photo-model.js';
 
 const CHECK = '<svg class="model-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
-const STAR = '<svg class="model-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
 
 export function createModelSheet({ $, state, trySaveSettings }) {
   const dialog = $('model-dialog');
-  const FIELDS = { story: ['model', 'reasoning'], light: ['lightModel', 'lightReasoning'], photo: ['photoModel', 'photoReasoning'] };
+  const FIELDS = { story: 'model', light: 'lightModel', photo: 'photoModel' };
   let kind = 'story', setupProvider = '';
-  const chosen = which => state.models?.find(model => model.id === state[FIELDS[which][0]]);
+  const chosen = which => state.models?.find(model => model.id === state[FIELDS[which]]);
   const parts = model => modelParts(model, state.providerId);
-  const effortName = level => level ? t(level[0].toUpperCase() + level.slice(1)) : t('Default');
   // Where the device reads photos itself, it is the recommended photo reader and no AI model is tagged for photos.
   const deviceReads = which => which === 'photo' && state.deviceTextRecognition;
-  const recommended = (model, which) => deviceReads(which) ? undefined : suggestedEffort(model, which, state.providerId);
+  const recommended = (model, which) => !deviceReads(which) && Boolean(suggestedEffort(model, which, state.providerId));
   const emptyLabel = which => t(deviceReads(which) ? 'On-device text recognition' : 'Same as story model');
 
   function element(tag, className, text) {
@@ -27,12 +25,12 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     return node;
   }
   function paintRow(which) {
-    const row = $(`${which}-model-open`), model = chosen(which), effort = model && resolveEffort(model, state[FIELDS[which][1]], which, state.providerId);
+    const row = $(`${which}-model-open`), model = chosen(which);
     row.disabled = !state.models?.length || Boolean(state.storageBlocked);
     row.hidden = which === 'photo' && !state.imagesSupported && !state.deviceTextRecognition;
     row.dataset.model = model?.id || '';
     $(`${which}-model-value`).textContent = model
-      ? parts(model).label + (model.reasoningLevels?.includes(effort) ? ` · ${t('{effort} effort', { effort: effortName(effort) })}` : '')
+      ? parts(model).label
       : which !== 'story' ? emptyLabel(which) : state.models?.length ? t('Choose a model') : t('No models available');
   }
   function button(className, key, pressed, act) {
@@ -50,25 +48,6 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     if (tag || (!model && deviceReads(kind))) row.append(element('span', 'model-tag', t('Recommended')));
     row.insertAdjacentHTML?.('beforeend', CHECK);
     card.append(row);
-    if (on && model?.reasoningLevels?.length) {
-      const effort = element('div', 'model-effort'), levels = element('div', 'segmented');
-      // A recommended model stars its recommended level, preselected until another is chosen, and offers no provider default.
-      const starred = model.reasoningLevels.includes(tag), current = resolveEffort(model, state[FIELDS[kind][1]], kind, state.providerId);
-      levels.setAttribute('role', 'group'); levels.setAttribute('aria-label', t('Reasoning effort'));
-      [...(starred || kind === 'photo' ? [] : ['']), ...model.reasoningLevels].forEach(level => {
-        const segment = button('segment', `effort:${level}`, level === current, () => chooseEffort(level));
-        segment.textContent = effortName(level);
-        if (starred && level === tag) { segment.insertAdjacentHTML?.('afterbegin', STAR); segment.setAttribute('aria-label', `${effortName(level)}, ${t('Recommended')}`); }
-        levels.append(segment);
-      });
-      const helper = element('p', 'helper', t('Reasoning effort') + (starred ? ' ·' : ''));
-      if (starred) {
-        const legend = element('span', 'model-legend', t('Recommended').toLowerCase());
-        legend.insertAdjacentHTML?.('afterbegin', STAR); helper.append(' ', legend);
-      }
-      effort.append(helper, levels);
-      card.append(effort);
-    }
     // The chosen light model carries its task checkboxes, so they sit where the learner just tapped
     // instead of after the last model of a long list. The ticks are not per model: they carry over.
     if (on && model && kind === 'light') card.append(taskList());
@@ -127,9 +106,8 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     }
     for (const which of ['story', 'light', 'photo']) {
       const model = shown[which]; if (!model) continue;
-      const effort = !model.device && resolveEffort(model, '', which, state.providerId);
       list.append(element('dt', '', t({ story: 'Story model', light: 'Light model', photo: 'Photo import model' }[which])),
-        element('dd', '', model.device ? t('On-device text recognition') : parts(model).label + (effort ? ` · ${effortName(effort)}` : '')));
+        element('dd', '', model.device ? t('On-device text recognition') : parts(model).label));
     }
     const use = element('button', 'primary-btn setup-apply', t(inUse ? 'In use' : 'Use this setup'));
     use.type = 'button';
@@ -137,9 +115,9 @@ export function createModelSheet({ $, state, trySaveSettings }) {
     use.setAttribute('aria-disabled', String(inUse));
     use.addEventListener('click', () => {
       if (inUse) return;
-      state.model = shown.story.id; state.reasoning = '';
-      state.lightModel = shown.light.id; state.lightReasoning = '';
-      if (shown.photo) { state.photoModel = shown.photo.id; state.photoReasoning = ''; }
+      state.model = shown.story.id;
+      state.lightModel = shown.light.id;
+      if (shown.photo) state.photoModel = shown.photo.id;
       save();
     });
     card.append(head, list, use);
@@ -161,17 +139,10 @@ export function createModelSheet({ $, state, trySaveSettings }) {
   // The failed-save notice is on the page, so the sheet must not cover it.
   function save() { if (trySaveSettings()) paint(); else if (dialog.open) dialog.close(); }
   function chooseModel(id) {
-    const [modelField, effortField] = FIELDS[kind], model = state.models.find(item => item.id === id);
-    if (state[modelField] !== id) {
-      state[modelField] = id;
-      // A recommended model starts at its recommended effort.
-      if (kind === 'light' || (model && recommended(model, kind)) || !model?.reasoningLevels?.includes(state[effortField])) state[effortField] = '';
-      save();
-    }
-    // Stay open only while there is something more to choose.
-    if (dialog.open && !(model && (kind === 'light' || model.reasoningLevels?.length))) dialog.close();
+    if (state[FIELDS[kind]] !== id) { state[FIELDS[kind]] = id; save(); }
+    // Stay open only while there is something more to choose: the tasks of a light model.
+    if (dialog.open && !(id && kind === 'light')) dialog.close();
   }
-  function chooseEffort(level) { state[FIELDS[kind][1]] = level; save(); }
   function chooseTask(task, on) { const ticked = lightTasks(state); state.lightTasks = LIGHT_TASKS.filter(item => item === task ? on : ticked.includes(item)); save(); }
   function open(which) {
     if (!state.models?.length || state.storageBlocked) return;

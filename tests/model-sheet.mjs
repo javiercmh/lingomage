@@ -1,4 +1,4 @@
-// Settings → AI models: the model rows and the sheet that picks a model with its effort (js/generation/model-sheet.js).
+// Settings → AI models: the model rows and the sheet that picks a model (js/generation/model-sheet.js).
 import assert from 'node:assert/strict';
 import { loadFactory, stubDom } from './support/factory-harness.mjs';
 
@@ -10,7 +10,7 @@ assert.deepEqual(modelParts({ name: 'a · b' }, 'openrouter'), { group: '', labe
 const create = await loadFactory('js/generation/model-sheet.js', 'createModelSheet');
 function fixture(given = {}) {
   const dom = stubDom(); globalThis.document = dom.document;
-  const state = { providerId: 'combined', model: '', reasoning: '', lightModel: '', lightReasoning: '', models: [
+  const state = { providerId: 'combined', model: '', lightModel: '', models: [
     { id: 'a', name: 'ChatGPT · GPT-6.2-Sol', group: 'ChatGPT', label: 'GPT-6.2-Sol', reasoningLevels: ['low', 'high'] },
     { id: 'b', name: 'Gemini · plain', group: 'Gemini', label: 'plain', reasoningLevels: [] }], ...given };
   const saved = { count: 0, ok: true };
@@ -26,10 +26,9 @@ function fixture(given = {}) {
   await f.open('story'); assert.equal(f.dialog.open, true);
   assert.deepEqual(f.nodes().filter(n => n.className === 'settings-section-label').map(n => n.textContent), ['ChatGPT', 'Gemini']);
   assert.equal(f.nodes().filter(n => n.className === 'model-tag').length, 1, 'a Combined model is recognized as suggested by its label');
-  await f.press('model:a'); assert.equal(f.state.model, 'a'); assert.equal(f.dialog.open, true, 'stays open for the effort');
-  await f.press('effort:low'); assert.equal(f.state.reasoning, 'low'); assert.equal(f.text('story-model-value'), 'GPT-6.2-Sol · Low effort');
-  await f.press('model:b'); assert.equal(f.state.reasoning, '', 'an effort the model lacks is cleared'); assert.equal(f.dialog.open, false, 'nothing more to choose');
-  assert.equal(f.saved.count, 3);
+  await f.press('model:a'); assert.equal(f.state.model, 'a'); assert.equal(f.dialog.open, false, 'nothing more to choose');
+  assert.equal(f.text('story-model-value'), 'GPT-6.2-Sol'); assert.equal(f.saved.count, 1);
+  await f.open('story'); assert.equal(f.nodes().filter(n => n.className === 'segment').length, 0, 'the app chooses the effort');
 }
 {
   const f = fixture({ model: 'a' });
@@ -58,22 +57,12 @@ function fixture(given = {}) {
 }
 {
   const add = (f, ...models) => f.state.models.push(...models.map(([id, group, label]) => ({ id, name: label, group, label, reasoningLevels: ['low', 'medium', 'high'] })));
-  const efforts = f => f.nodes().filter(n => n.className === 'segment').map(n => n.dataset.key.slice(7));
-  const starred = f => f.nodes().filter(n => n.className === 'segment' && n.getAttribute('aria-label')).map(n => n.getAttribute('aria-label'));
-  const pressed = f => f.nodes().filter(n => n.className === 'segment' && n.getAttribute('aria-pressed') === 'true').map(n => n.dataset.key);
   const f = fixture({ model: 'n' }); add(f, ['n', 'Gemini', 'gemini-4-neon'], ['x', 'ChatGPT', 'other']);
   await f.open('story');
   assert.equal(f.nodes().filter(n => n.className === 'model-tag').length, 2, 'each provider has its own recommended story model');
-  assert.deepEqual(efforts(f), ['low', 'medium', 'high'], 'a recommended model offers no provider default');
-  assert.deepEqual(starred(f), ['Medium, Recommended']); assert.deepEqual(pressed(f), ['effort:medium'], 'preselected'); assert.equal(f.state.reasoning, '');
-  f.sheet.paint(); assert.equal(f.text('story-model-value'), 'gemini-4-neon · Medium effort', 'the row names the effort that is sent');
-  await f.press('effort:high'); assert.deepEqual(pressed(f), ['effort:high']); assert.deepEqual(starred(f), ['Medium, Recommended'], 'the star stays on the recommended level');
-  await f.press('model:a'); assert.equal(f.state.reasoning, '', 'a newly chosen recommended model starts at its recommended level'); assert.deepEqual(starred(f), ['Low, Recommended']);
-  await f.press('model:x'); assert.deepEqual(efforts(f), ['', 'low', 'medium', 'high'], 'other models keep the provider default'); assert.deepEqual(starred(f), []); assert.deepEqual(pressed(f), ['effort:']);
   const terra = fixture({ model: 'a', lightModel: 'l' }); add(terra, ['l', 'ChatGPT', 'GPT-6.1-Terra'], ['h', 'Gemini', 'gemini-4-hydrogen']);
   await terra.open('light');
   assert.equal(terra.nodes().filter(n => n.className === 'model-tag').length, 2, 'each provider has its own recommended light model');
-  assert.deepEqual(starred(terra), ['Medium, Recommended']); await terra.press('model:h'); assert.deepEqual(starred(terra), ['Low, Recommended']);
   const light = fixture(); light.state.models.push({ id: 'gemini-4-neon', name: 'gemini-4-neon', reasoningLevels: ['medium'] }); await light.open('light');
   assert.equal(light.nodes().filter(n => n.className === 'model-tag').length, 0, 'a story suggestion does not apply to light tasks');
   const photo = fixture({ imagesSupported: true }); add(photo, ['l', 'ChatGPT', 'GPT-6-Luna'], ['f', 'Gemini', 'gemini-3.5-flash-lite'], ['s', 'Claude', 'claude-sonnet-5-5']); await photo.open('photo');
@@ -92,7 +81,6 @@ function fixture(given = {}) {
     const noImages = fixture({ imagesSupported: false, deviceTextRecognition: true }); noImages.sheet.paint();
     assert.equal(noImages.$('photo-model-open').hidden, false, 'the device reads photos without AI images');
   }
-  await photo.press('model:l'); assert.deepEqual(starred(photo), ['Low, Recommended']); await photo.press('model:f'); assert.deepEqual(starred(photo), ['Low, Recommended']);
 }
 {
   const levels = ['low', 'medium', 'high'];
@@ -108,13 +96,13 @@ function fixture(given = {}) {
   assert.equal(box(f).hidden, false);
   assert.deepEqual(parts(f).slice(0, 5), ['Recommended setup', 'ChatGPT', 'Gemini', 'Claude', 'Story model'], 'one card offers every provider whose recommended models are connected');
   assert.deepEqual(pressed(f), ['ChatGPT']);
-  assert.deepEqual(parts(f).slice(5), ['gpt-6.2-sol · Low', 'Light model', 'gpt-6.1-terra · Medium', 'Use this setup']);
+  assert.deepEqual(parts(f).slice(5), ['gpt-6.2-sol', 'Light model', 'gpt-6.1-terra', 'Use this setup']);
   key(f, 'setup:Claude').dispatch('click');
-  assert.deepEqual(pressed(f), ['Claude']); assert.deepEqual(parts(f).slice(-4), ['claude-opus-5-5 · Low', 'Light model', 'claude-sonnet-5-5 · Medium', 'Use this setup'], 'Claude: Opus low for stories, Sonnet medium for light tasks');
+  assert.deepEqual(pressed(f), ['Claude']); assert.deepEqual(parts(f).slice(-4), ['claude-opus-5-5', 'Light model', 'claude-sonnet-5-5', 'Use this setup'], 'Claude: Opus for stories, Sonnet for light tasks');
   assert.equal(f.state.model, '', 'looking does not choose');
   press(f, 'setup-apply');
-  assert.deepEqual([f.state.model, f.state.reasoning, f.state.lightModel, f.state.lightReasoning], ['claude-opus-5-5', '', 'claude-sonnet-5-5', ''], 'the recommended efforts stay unset so they remain preselected');
-  assert.equal(f.saved.count, 1); assert.equal(f.text('story-model-value'), 'claude-opus-5-5 · Low effort'); assert.equal(f.text('light-model-value'), 'claude-sonnet-5-5 · Medium effort');
+  assert.deepEqual([f.state.model, f.state.lightModel], ['claude-opus-5-5', 'claude-sonnet-5-5']);
+  assert.equal(f.saved.count, 1); assert.equal(f.text('story-model-value'), 'claude-opus-5-5'); assert.equal(f.text('light-model-value'), 'claude-sonnet-5-5');
   assert.deepEqual(pressed(f), ['Claude'], 'applying keeps the selected provider visible');
   assert.equal(parts(f).at(-1), 'In use');
   assert.equal(key(f, 'setup:apply').getAttribute('aria-disabled'), 'true');
@@ -127,26 +115,24 @@ function fixture(given = {}) {
   press(f, 'setup-apply');
   assert.equal(f.state.model, 'gemini-4-neon');
   assert.equal(parts(f).at(-1), 'In use');
-  f.state.lightReasoning = 'high'; f.sheet.paint();
-  assert.equal(parts(f).at(-1), 'Use this setup', 'changing one effort makes the setup available again');
+  f.state.lightModel = ''; f.sheet.paint();
+  assert.equal(parts(f).at(-1), 'Use this setup', 'changing one model makes the setup available again');
   const current = fixture({ models: catalog, model: 'gemini-4-neon', lightModel: 'gemini-4-hydrogen' }); current.sheet.paint();
   assert.deepEqual(pressed(current), ['Gemini'], 'initially preview the setup in use');
   assert.equal(parts(current).at(-1), 'In use');
   const few = fixture({ models: catalog.slice(0, 2) }); few.sheet.paint();
-  assert.deepEqual(parts(few), ['Recommended setup', 'Story model', 'gpt-6.2-sol · Low', 'Light model', 'gpt-6.1-terra · Medium', 'Use this setup'], 'a single provider needs no switch');
+  assert.deepEqual(parts(few), ['Recommended setup', 'Story model', 'gpt-6.2-sol', 'Light model', 'gpt-6.1-terra', 'Use this setup'], 'a single provider needs no switch');
   const half = fixture({ models: [catalog[0], catalog[2], catalog[3]] }); half.sheet.paint();
-  assert.deepEqual(parts(half), ['Recommended setup', 'Story model', 'gemini-4-neon · Medium', 'Light model', 'gemini-4-hydrogen · Low', 'Use this setup'], 'a provider missing its light model is not offered');
-  const noEffort = fixture({ models: catalog.map(model => ({ ...model, reasoningLevels: [] })) }); noEffort.sheet.paint(); key(noEffort, 'setup:Gemini').dispatch('click');
-  assert.equal(parts(noEffort).includes('gemini-4-neon'), true, 'a model without effort levels shows no effort');
+  assert.deepEqual(parts(half), ['Recommended setup', 'Story model', 'gemini-4-neon', 'Light model', 'gemini-4-hydrogen', 'Use this setup'], 'a provider missing its light model is not offered');
   const blocked = fixture({ models: catalog, storageBlocked: true }); blocked.sheet.paint(); assert.equal(box(blocked).hidden, true);
   const other = fixture(); other.sheet.paint(); assert.equal(box(other).hidden, true, 'nothing to recommend');
   { // Photos: a third role once the host can send images.
     const photoCatalog = [...catalog, ...[['gpt-6-luna', 'ChatGPT'], ['gemini-3.5-flash-lite', 'Gemini'], ['claude-haiku-5-5', 'Claude']].map(([id, group]) => ({ id, name: id, group, label: id, reasoningLevels: levels }))];
     const p = fixture({ models: photoCatalog, imagesSupported: true }); p.sheet.paint();
-    assert.deepEqual(parts(p).slice(-5), ['Light model', 'gpt-6.1-terra · Medium', 'Photo import model', 'gpt-6-luna · Low', 'Use this setup']);
-    key(p, 'setup:Claude').dispatch('click'); assert.deepEqual(parts(p).slice(-3), ['Photo import model', 'claude-haiku-5-5 · Low', 'Use this setup'], 'Haiku low reads photos for Claude');
+    assert.deepEqual(parts(p).slice(-5), ['Light model', 'gpt-6.1-terra', 'Photo import model', 'gpt-6-luna', 'Use this setup']);
+    key(p, 'setup:Claude').dispatch('click'); assert.deepEqual(parts(p).slice(-3), ['Photo import model', 'claude-haiku-5-5', 'Use this setup'], 'Haiku reads photos for Claude');
     press(p, 'setup-apply');
-    assert.deepEqual([p.state.photoModel, p.state.photoReasoning], ['claude-haiku-5-5', '']);
+    assert.equal(p.state.photoModel, 'claude-haiku-5-5');
     assert.equal(parts(p).at(-1), 'In use');
     p.state.photoModel = ''; p.sheet.paint(); assert.equal(parts(p).at(-1), 'Use this setup');
     const noImages = fixture({ models: photoCatalog, imagesSupported: false }); noImages.sheet.paint();

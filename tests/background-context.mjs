@@ -15,7 +15,7 @@ function harness({ ready = false, enabled = true } = {}) {
   const calls = [], toasts = [];
   const runtime = { pipeline: { records: [] }, readerGeneration: null, backgroundRun: null };
   // Story context summaries use the light tasks model (js/core/light-model.js) when one is chosen.
-  const state = { backgroundStoryContext: enabled, stories: [story], providerId: 'p', model: 'mock', reasoning: '', lightModel: 'light-mock', lightReasoning: 'low', models: [{ id: 'mock' }, { id: 'light-mock', reasoningLevels: ['low'] }] };
+  const state = { backgroundStoryContext: enabled, stories: [story], providerId: 'p', model: 'mock', lightModel: 'light-mock', models: [{ id: 'mock' }, { id: 'light-mock', reasoningLevels: ['low'] }] };
   const h = { calls, toasts, story, state, runtime, run: () => runtime.backgroundRun };
   Object.defineProperty(h, 'readerGeneration', { get: () => runtime.readerGeneration, set: value => { runtime.readerGeneration = value; } });
   h.setReaderGeneration = value => { runtime.readerGeneration = value; h.maybeStartBackgroundContext(); };
@@ -46,7 +46,7 @@ function harness({ ready = false, enabled = true } = {}) {
   assert.equal(h.readerGeneration.message, 'Preparing story context in the background…');
   assert.equal(h.calls[0].config.signal, h.run(), 'requests carry the run so a stop is honoured between requests');
   assert.equal(h.calls[0].config.model, 'light-mock', 'story context summaries use the light tasks model');
-  assert.equal(h.calls[0].config.reasoning, 'low');
+  assert.equal(h.calls[0].config.reasoning, '');
   h.pending.resolve({});
   await h.run().promise;
   assert.equal(h.run(), null); assert.equal(h.readerGeneration, null); assert.deepEqual(h.toasts, []);

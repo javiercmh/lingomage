@@ -48,7 +48,7 @@ export function createCreateFlow({
       const provider = connected.find(item => item.id === state.providerId) || connected[0];
       if (!provider) { setReaderGeneration(null); await showAiSetup(); return; }
       if (state.providerId && state.providerId !== provider.id) {
-        state.model = ''; state.reasoning = ''; state.models = [];
+        state.model = ''; state.models = [];
       }
       state.providerId = provider.id;
       const modelsResult = await orCancelled(ai.models(provider.id));

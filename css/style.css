@@ -57,7 +57,6 @@
   --tint-strong: rgba(255, 255, 255, .1);
   --tint-row: rgba(255, 255, 255, .07);
   --dot-off: rgba(255, 255, 255, .15);
-  --effort-bg: rgba(9, 13, 22, .4);
   --switch-quiet-track: rgba(255, 255, 255, .12);
   --switch-quiet-thumb: #cbd5e1;
   --switch-quiet-on-track: rgba(122, 167, 255, .35);
@@ -156,7 +155,6 @@
   --tint-strong: rgba(15, 23, 42, .11);
   --tint-row: rgba(15, 23, 42, .05);
   --dot-off: rgba(15, 23, 42, .18);
-  --effort-bg: rgba(15, 23, 42, .06);
   --switch-quiet-track: rgba(15, 23, 42, .18);
   --switch-quiet-thumb: #ffffff;
   --switch-quiet-on-track: rgba(37, 99, 235, .42);
@@ -1240,13 +1238,6 @@ select.field.target-explanation { padding-right: 40px; }
 .model-choice .model-check { color: var(--accent); visibility: hidden; }
 .model-choice.on .model-check { visibility: visible; }
 .model-tag { flex: none; padding: 3px 8px; border-radius: 99px; background: var(--accent-tint); color: var(--accent-pill-ink); font-size: 11px; font-weight: 650; }
-.model-effort { padding: 0 12px 12px; }
-.model-effort .helper { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 0 4px 6px; }
-.model-effort .segmented { display: flex; flex-wrap: wrap; background: var(--effort-bg); }
-.model-effort .segment { display: inline-flex; flex: 1 1 0; min-width: max-content; align-items: center; justify-content: center; gap: 5px; padding: 0 5px; font-size: 13px; }
-.model-effort .model-star { flex: none; width: 13px; height: 13px; margin: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; overflow: visible; }
-.model-effort .segment[aria-pressed="true"] .model-star { fill: var(--accent); stroke: var(--accent); }
-.model-legend { display: inline-flex; align-items: center; gap: 4px; }
 .segment[aria-pressed="true"] { background: var(--accent-seg-bg); color: var(--accent-seg-ink); box-shadow: inset 0 0 0 1px var(--accent); }
 .model-footer { margin: 0; text-align: center; }
 .model-sheet .model-choice > .share-row:focus-visible { border-radius: 18px; outline-offset: -4px; }

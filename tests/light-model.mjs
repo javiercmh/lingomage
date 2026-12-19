@@ -4,27 +4,27 @@ import { lightModelChoice, lightTaskConfig, lightTasks, DEFAULT_LIGHT_TASKS } fr
 import { storyEffort } from '../js/core/model-suggestions.js';
 import { stageModel, createPipeline } from '../js/generation/generation-pipeline.js';
 import { createGenerationController } from '../js/generation/generation-controller.js';
-import { validSettings, settingsSnapshot } from '../js/core/workspace-storage.js';
+import { validSettings, settingsSnapshot, mergeSettings } from '../js/core/workspace-storage.js';
 
 const models = [{ id: 'main', reasoningLevels: ['low', 'high'] }, { id: 'fast', reasoningLevels: ['low', 'medium'] }, { id: 'plain' }];
 
 { // Empty, unavailable or effort-less choices fall back cleanly.
   assert.equal(lightModelChoice({ models, lightModel: '' }), null, 'empty means the story model');
   assert.equal(lightModelChoice({ models, lightModel: 'gone' }), null, 'a model the provider no longer offers is not used');
-  assert.deepEqual(lightModelChoice({ models, lightModel: 'fast', lightReasoning: 'medium' }), { model: 'fast', reasoning: 'medium', tasks: ['notes', 'readings', 'memory'] });
-  assert.deepEqual(lightModelChoice({ models, lightModel: 'fast', lightReasoning: 'high' }), { model: 'fast', reasoning: '', tasks: ['notes', 'readings', 'memory'] }, 'an effort the model lacks becomes the provider default');
-  assert.deepEqual(lightModelChoice({ models, lightModel: 'plain', lightReasoning: 'low' }), { model: 'plain', reasoning: '', tasks: ['notes', 'readings', 'memory'] });
-  const state = { models, providerId: 'p', model: 'main', reasoning: 'high' };
-  assert.deepEqual(lightTaskConfig(state), { providerId: 'p', model: 'main', reasoning: 'high' }, 'story memory falls back to the story model');
-  assert.deepEqual(lightTaskConfig({ ...state, lightModel: 'fast', lightReasoning: 'low' }), { providerId: 'p', model: 'fast', reasoning: 'low' });
+  assert.deepEqual(lightModelChoice({ models, lightModel: 'fast' }), { model: 'fast', reasoning: '', tasks: ['notes', 'readings', 'memory'] });
+  assert.deepEqual(lightModelChoice({ models, lightModel: 'plain' }), { model: 'plain', reasoning: '', tasks: ['notes', 'readings', 'memory'] });
+  const state = { models, providerId: 'p', model: 'main' };
+  assert.deepEqual(lightTaskConfig(state), { providerId: 'p', model: 'main', reasoning: 'low' }, 'story memory falls back to the story model');
+  assert.deepEqual(lightTaskConfig({ ...state, lightModel: 'fast' }), { providerId: 'p', model: 'fast', reasoning: '' });
 }
 
-{ // Recommended models use their recommended effort until the learner picks one; others use the provider default.
+{ // The app picks the effort: the recommended one of a recommended model, else low for stories and the provider default.
   const offered = [{ id: 'gpt-6.2-sol', reasoningLevels: ['low', 'high'] }, { id: 'models-1', name: 'Gemini · gemini-4-neon', reasoningLevels: ['low', 'medium'] }, { id: 'gpt-6.1-terra', reasoningLevels: ['low', 'medium', 'high'] }, { id: 'gemini-4-hydrogen', reasoningLevels: [] }];
-  const state = { models: offered, providerId: 'combined', model: 'gpt-6.2-sol', reasoning: '' };
-  assert.equal(storyEffort(state), 'low'); assert.equal(storyEffort({ ...state, reasoning: 'high' }), 'high', 'a choice wins');
+  const state = { models: offered, providerId: 'combined', model: 'gpt-6.2-sol' };
+  assert.equal(storyEffort(state), 'low'); assert.equal(storyEffort({ ...state, reasoning: 'high' }), 'low', 'an effort saved by an earlier version is not used');
   assert.equal(storyEffort({ ...state, model: 'models-1' }), 'medium'); assert.equal(lightTaskConfig(state).reasoning, 'low');
-  assert.equal(storyEffort({ ...state, model: 'gpt-6.1-terra' }), '', 'a light recommendation does not apply to stories');
+  assert.equal(storyEffort({ ...state, model: 'gpt-6.1-terra' }), 'low', 'a light recommendation does not apply to stories');
+  assert.equal(storyEffort({ ...state, model: 'gemini-4-hydrogen' }), '', 'no level offered: the provider default'); assert.equal(storyEffort({ ...state, model: 'gone' }), '');
   assert.equal(lightModelChoice({ ...state, lightModel: 'gpt-6.1-terra' }).reasoning, 'medium');
   assert.equal(lightModelChoice({ ...state, lightModel: 'gemini-4-hydrogen' }).reasoning, '', 'an effort the host does not offer is never sent');
 }
@@ -34,7 +34,7 @@ const models = [{ id: 'main', reasoningLevels: ['low', 'high'] }, { id: 'fast', 
   assert.deepEqual(lightTasks({}), DEFAULT_LIGHT_TASKS, 'absent means the default tasks');
   assert.deepEqual(lightTasks({ lightTasks: ['examples', 'bogus', 'notes'] }), ['notes', 'examples'], 'unknown names are ignored, order is canonical');
   assert.deepEqual(lightTasks({ lightTasks: [] }), [], 'an empty list means no task uses the light model');
-  const state = { models, providerId: 'p', model: 'main', reasoning: 'high', lightModel: 'fast', lightReasoning: 'low' };
+  const state = { models, providerId: 'p', model: 'main', lightModel: 'fast' };
   assert.equal(lightTaskConfig(state, 'explanations').model, 'main', 'explanations keep the story model by default');
   assert.equal(lightTaskConfig({ ...state, lightTasks: ['explanations'] }, 'explanations').model, 'fast');
   assert.equal(lightTaskConfig({ ...state, lightTasks: ['explanations'] }, 'notes').model, 'main', 'an unticked Define keeps the story model');
@@ -103,8 +103,11 @@ const models = [{ id: 'main', reasoningLevels: ['low', 'high'] }, { id: 'fast', 
   assert.equal(validSettings({ lightModel: 'fast', lightReasoning: 'low' }), true);
   assert.equal(validSettings({ lightModel: 3 }), false);
   assert.equal(validSettings({ lightReasoning: null }), false);
-  const snapshot = settingsSnapshot({ providerId: 'p', model: 'main', reasoning: '', lightModel: 'fast', lightReasoning: 'low', readerFontSize: 19 });
-  assert.equal(snapshot.lightModel, 'fast'); assert.equal(snapshot.lightReasoning, 'low');
+  const snapshot = settingsSnapshot({ providerId: 'p', model: 'main', lightModel: 'fast', readerFontSize: 19 });
+  assert.equal(snapshot.lightModel, 'fast'); assert.equal('reasoning' in snapshot, false);
+  const stored = { model: 'main', reasoning: 'high', lightReasoning: 'low', photoReasoning: 'low' };
+  const merged = mergeSettings(stored, snapshot, undefined);
+  assert.deepEqual([merged.reasoning, merged.lightReasoning, merged.photoReasoning], ['high', 'low', 'low'], 'retired effort choices stay in the file');
   assert.equal(settingsSnapshot({ readerFontSize: 19 }).lightModel, '', 'absent means the story model');
 }
 

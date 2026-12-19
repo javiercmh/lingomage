@@ -70,19 +70,17 @@ console.log('PASS photos are scaled to JPEG and unreadable ones are refused');
     { id: 'text', name: 'Text', reasoningLevels: [], images: false },
     { id: 'plain', name: 'Plain', reasoningLevels: ['medium', 'high'] }
   ];
-  const base = { providerId: 'p', models, model: 'story', photoModel: '', photoReasoning: '' };
+  const base = { providerId: 'p', models, model: 'story', photoModel: '' };
   assert.equal(readsPhotos(models[0]), true, 'a model that does not say is tried');
   assert.equal(readsPhotos(models[2]), false);
   assert.deepEqual(photoModelChoice({ ...base }), { providerId: 'p', model: models[0], reasoning: 'low' }, 'no Photo import model: the story model at the lowest effort');
   assert.equal(photoModelChoice({ ...base, photoModel: 'eye' }).reasoning, 'minimal', 'the lowest offered effort is the default');
-  assert.equal(photoModelChoice({ ...base, photoModel: 'eye', photoReasoning: 'medium' }).reasoning, 'medium', 'the learner\'s effort wins');
   assert.equal(photoModelChoice({ ...base, photoModel: 'plain' }).reasoning, '', 'no low effort offered: the provider default');
-  assert.equal(photoModelChoice({ ...base, photoModel: 'eye', photoReasoning: 'xhigh' }).reasoning, 'minimal', 'an effort the model lacks is ignored');
   assert.deepEqual(photoModelChoice({ ...base, photoModel: 'text' }), { problem: 'text-only' });
   assert.deepEqual(photoModelChoice({ ...base, model: 'text' }), { problem: 'story-text-only' });
   assert.deepEqual(photoModelChoice({ ...base, models: [] }), { problem: 'none' });
   assert.equal(photoModelChoice({ ...base, photoModel: 'gone' }).model, models[0], 'a model no longer offered means the story model');
-  assert.equal(resolveEffort(models[1], '', 'story', 'p'), '', 'the story role keeps the provider default');
+  assert.equal(resolveEffort(models[1], 'story', 'p'), '', 'no low effort for stories: the provider default');
   // Where the device reads photos itself, it is the empty choice: the default, before the story model and its problems.
   assert.deepEqual(photoModelChoice({ ...base, deviceTextRecognition: true }), { device: true });
   assert.deepEqual(photoModelChoice({ ...base, models: [], deviceTextRecognition: true }), { device: true }, 'no AI service needed');
