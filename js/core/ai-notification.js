@@ -26,6 +26,6 @@ const OTHER = {
 };
 
 export function aiNotification(kind, stage = 'prose') {
-  const title = stage === 'prose' || stage === 'polish' ? (PROSE[kind] || OTHER[kind]) : (STAGES[stage] || OTHER[kind]);
+  const title = ['draft', 'prose', 'edit', 'polish'].includes(stage) ? (PROSE[kind] || OTHER[kind]) : (STAGES[stage] || OTHER[kind]);
   return { title: title || t('Working on your story'), body: BODY };
 }

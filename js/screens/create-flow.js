@@ -5,9 +5,9 @@
 // app.js calls createCreateFlow where the section used to be.
 import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
-import { recentStoryNames, storyInstructions } from '../generation/prompts.js';
+import { recentStoryNames, storyInstructions, storyMethod } from '../generation/prompts.js';
 import { lightModelChoice } from '../core/light-model.js';
-import { storyEffort } from '../core/model-suggestions.js';
+import { editEffort, storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
 import { recoverySummary, failureInfo, appendFailureDetails, discardFailureMessage } from '../generation/generation-errors.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
@@ -61,7 +61,8 @@ export function createCreateFlow({
       const requestInput = storyInput();
       const requestProfile = JSON.parse(requestInput);
       const recentNames = recentStoryNames(state.stories, languageCode);
-      const op = await runContentOperation({kind:'create', language:locale, input:requestProfile, ...(recentNames.length ? {recentNames} : {}), profileVersion:PROFILE_DEFINITIONS.version, instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale), config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false,...explanationField(state, locale)}});
+      const method = storyMethod('create', difficulty);
+      const op = await runContentOperation({kind:'create', ...(method ? {method} : {instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale)}), language:locale, input:requestProfile, ...(recentNames.length ? {recentNames} : {}), profileVersion:PROFILE_DEFINITIONS.version, config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,...(method ? {editReasoning:editEffort(state)} : {}),light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false,...explanationField(state, locale)}});
       showOperationResult(op);
     } catch (error) {
       if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast(t('Generation cancelled')); return; }

@@ -14,10 +14,11 @@ assert.deepEqual([fileOf('de-A1'), fileOf('de-A1', 2)], ['de-A1.json', 'de-A1.2.
 const chapters = cases.filter(item => item.input.scope === 'chapter');
 assert.equal(chapters.length, 10, 'one chapter per language at A2 or N4 and at B1 or N3');
 assert.ok(chapters.every(item => item.id.endsWith('-chapter') && item.input.scopeDescription.startsWith('Chapter:')));
-assert.ok(cases.every(item => rankOf(item.level) >= 0 && item.input.levelDescription && item.instructions.includes(item.level)));
+assert.ok(cases.every(item => rankOf(item.level) >= 0 && item.input.levelDescription && (item.method ? !item.instructions && item.draft && item.languageEdit && !item.plan.includes('story holds the facts') : item.instructions.includes(item.level))));
+assert.deepEqual([...new Set(cases.filter(item => item.method).map(item => item.level))].sort(), ['A1', 'A2', 'B1', 'N3', 'N4', 'N5']);
 const current = currentPrompts();
 assert.ok(matchesCurrent({...current, cases: cases.slice(0, 12)}, current), 'added cases leave a run current');
-assert.ok(!matchesCurrent({...current, plan: 'other'}, current) && !matchesCurrent({...current, cases: [{...cases[0], instructions: 'other'}]}, current), 'a changed prompt does not match');
+assert.ok(!matchesCurrent({...current, plan: 'other'}, current) && !matchesCurrent({...current, cases: [{...cases[0], draft: 'other'}]}, current), 'a changed prompt does not match');
 
 // The one-prompt control: one case per scene, with the same id, and nothing in the request but language, level and topic.
 {

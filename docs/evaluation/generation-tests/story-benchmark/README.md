@@ -32,7 +32,7 @@ Why two sets: prompts tuned and judged on the same topics may suit only those. U
 4. If a test story leads to another prompt change, move its topic to validation. Keep at least six test topics; add new ones if needed.
 5. Before a release, test three topics at every level, others than last time.
 
-Live runs use ChatGPT plan allowance: ask first, and say how many stories. Each needs two or three requests.
+Live runs use ChatGPT plan allowance: ask first, and say how many stories. Each needs two or three requests; from A1 to B1 and N5 to N3, three or four, where `--effort` is that of the plan and the draft and the edits run at high effort, as in the app.
 
 ## Reading the stories
 
@@ -102,7 +102,7 @@ node scripts/story-benchmark.mjs compare --set test           # the pipeline bes
 
 `runs/<prompt version>/` holds `prompts.json` (the plan prompt, the prompt and input of each case it wrote, and a hash that names the run), `judgements.json` if the run was judged, and one folder per model and effort:
 
-- `<case>.json`, `<case>.2.json` …: plan, draft, what the editor was told, story and level check;
+- `<case>.json`, `<case>.2.json` …: plan, draft, language edit (draft-first stories), what the editor was told, story and level check;
 - `readings/`: Japanese stories with kana readings;
 - `failures.jsonl`: unusable replies.
 

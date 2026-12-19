@@ -30,6 +30,12 @@ export function resolveEffort(model, role, providerId) {
   const offered = level => model.reasoningLevels?.includes(level), recommended = suggestedEffort(model, role, providerId);
   return offered(recommended) ? recommended : (OTHER_EFFORTS[role] || []).find(offered) || '';
 }
+// The edits of a draft-first story (js/generation/prompts.js) think longer, whatever the model's story effort.
+const EDIT_EFFORTS = ['high', 'medium'];
+export function editEffort(state) {
+  const model = storyModel(state);
+  return EDIT_EFFORTS.find(level => model?.reasoningLevels?.includes(level)) || '';
+}
 const storyModel = state => (state.models || []).find(item => item.id === state.model);
 export function storyEffort(state) {
   const model = storyModel(state);

@@ -40,7 +40,7 @@ export function chapterLoadingCopy(kind, target) {
 // first because they usually finish first, so the unfinished step stays at the bottom of the list.
 // A provisional record with stage "context" describes the story-memory step before the operation is created.
 export function progressSteps(op) {
-  if (op.stage === 'polish') op = { ...op, stage: 'prose' }; // the second writing pass is part of the writing step
+  if (op.stage === 'polish' || op.stage === 'edit') op = { ...op, stage: 'prose' }; // the editing passes are part of the writing step
   const steps = [];
   if (hasStoryContext(op)) steps.push({ key: 'context', label: t('Story context') });
   // A notes rebuild (kind "notes") runs only the vocabulary notes step.
@@ -60,6 +60,8 @@ export function progressSteps(op) {
     if (noteParts.length && noteParts.every(([, part]) => part.done)) done.add('notes');
     // Split notes show how many parts are saved: "Vocabulary notes · 1 of 3 parts".
     if (noteParts.length > 1) { const step = steps.find(item => item.key === 'notes'); if (step) step.label += localize(` · ${noteParts.filter(([, part]) => part.done).length} of ${noteParts.length} parts`); }
+  } else if (op.stage === 'draft') { // the plan and the first draft are written side by side
+    if (op.parallel?.plan?.done) done.add('plan');
   } else {
     const at = ORDER.indexOf(op.stage);
     ORDER.forEach((key, index) => { if (index < at) done.add(key); });
@@ -68,12 +70,13 @@ export function progressSteps(op) {
   // sequential checkpoints run notes before readings, against display order), else the first unfinished step.
   let activeAssigned = op.stage !== 'enrich' && steps.some(step => step.key === op.stage && !done.has(step.key));
   // A broken reply resent automatically shows on its unfinished step until that step finishes.
-  const resends = key => Math.max(0, ...Object.entries(op.retried || {}).filter(([name]) => name === key || name.startsWith(`${key}-`) || (key === 'prose' && name === 'polish')).map(([, count]) => Number(count) || 0));
+  const resends = key => Math.max(0, ...Object.entries(op.retried || {}).filter(([name]) => name === key || name.startsWith(`${key}-`) || (key === 'prose' && ['draft', 'edit', 'polish'].includes(name))).map(([, count]) => Number(count) || 0));
   return steps.map(step => {
     if (done.has(step.key)) return { ...step, state: 'done' };
     if (resends(step.key)) step = { ...step, label: localize(`${step.label} · retry ${resends(step.key)} of ${MAX_RESENDS}`) };
     const parallelPart = op.stage === 'enrich' && (step.key === 'notes' || (step.key === 'readings' && Object.keys(op.parallel || {}).some(name => name === 'readings' || name.startsWith('readings-'))));
-    if (parallelPart || step.key === op.stage || !activeAssigned) { activeAssigned = true; return { ...step, state: 'active' }; }
+    const drafting = op.stage === 'draft' && (step.key === 'plan' || step.key === 'prose' && (done.has('plan') || op.config?.parallelLimit !== 1));
+    if (parallelPart || drafting || step.key === op.stage || !activeAssigned) { activeAssigned = true; return { ...step, state: 'active' }; }
     return { ...step, state: 'pending' };
   });
 }

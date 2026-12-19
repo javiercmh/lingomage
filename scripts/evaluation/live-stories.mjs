@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {decodePlan} from '../../js/generation/story-generation.js';
-import {needsPolish, planInput, planInstructions, polishFindings, polishInput, polishInstructions} from '../../js/generation/prompts.js';
+import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, languageEditInput, languageEditInstructions, needsLevelEdit, needsPolish, planInput, planInstructions, polishFindings, polishInput, polishInstructions} from '../../js/generation/prompts.js';
 import {levelCheck} from './level-check.mjs';
 import {parseProseContent, validatePolish, validateProse} from '../../js/generation/learning-validation.js';
 
@@ -53,9 +53,29 @@ export async function runAll(items, folder, work) {
   if (failed) { console.log(`${failed} failed; run again to retry them.`); process.exitCode = 1; }
 }
 
-// The app's story requests: language plan, prose and, where the level or its check asks for it, the edit. The check runs
+// The app's story requests (PED-004). `edit` asks with the effort of the two edits of a draft-first story (A1 to B1, N5 to N3).
+export const writeStory = (ask, item, trace, edit = ask) => item.method === DRAFT_FIRST ? writeDraftFirst(ask, edit, item, trace) : writePlanFirst(ask, item, trace);
+
+// Plan and draft side by side, the language edit, and a level edit only for a text outside its level.
+async function writeDraftFirst(ask, edit, {id, language, input}, trace) {
+  const level = input.difficulty, pick = ({title, story}) => ({title, story});
+  const [plan, {names, ...draft}] = await Promise.all([
+    ask(planInstructions('', 'en', level, {story: false}), planInput(input, 'create', id)).then(raw => decodePlan(trace.raw = raw, language)),
+    writeBaseline(ask, {language, level, instructions: DRAFT_INSTRUCTIONS, request: draftInput(input)}, trace)
+  ]);
+  const {vocabulary, grammar, guidance} = plan, planned = {vocabulary, grammar, guidance}, languagePlan = {...planned, story: {names}}, first = pick(draft);
+  const check = prose => levelCheck({language, input, plan: languagePlan}, prose);
+  const edited = pick(validatePolish(parseProseContent(trace.raw = await edit(languageEditInstructions(input, planned), languageEditInput(input, planned, first))), first, language, level));
+  const before = check(edited), steps = {languagePlan, draft: first, languageEdit: edited};
+  if (!needsLevelEdit(level, before)) return {...steps, ...edited, levelCheck: {draft: before?.summary}};
+  const findings = polishFindings(level, before);
+  const final = pick(validatePolish(parseProseContent(trace.raw = await edit(polishInstructions(input.language, '', level, findings, {storyFirst: true}), polishInput(input, planned, edited, findings))), edited, language, level));
+  return {...steps, findings, ...final, levelCheck: {draft: before?.summary, final: check(final)?.summary}};
+}
+
+// Language plan, prose and, where the level or its check asks for it, the edit. The check runs
 // on this computer and is saved with the story, as in the app. `trace.raw` keeps the last reply for failure logs.
-export async function writeStory(ask, {id, language, plan, instructions, input}, trace) {
+async function writePlanFirst(ask, {id, language, plan, instructions, input}, trace) {
   const level = input.difficulty, languagePlan = decodePlan(trace.raw = await ask(plan || planInstructions('', 'en', level), planInput(input, 'create', id)), language);
   const draft = validateProse(parseProseContent(trace.raw = await ask(instructions, {...input, kind: 'create', languagePlan})), language);
   const check = prose => levelCheck({language, input, plan: languagePlan}, prose);

@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {PROMPT_VERSION, READING_INSTRUCTIONS, CALIBRATE_LEVELS, levelBand, planInstructions, polishInstructions, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
+import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, languageEditInstructions, storyMethod, PROMPT_VERSION, READING_INSTRUCTIONS, CALIBRATE_LEVELS, levelBand, planInstructions, polishInstructions, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
 import {textFeatures} from '../../js/analysis/text-features.js';
 import {languageKey} from '../../js/core/locales.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
@@ -63,12 +63,13 @@ export function benchmarkCases() {
     const {framework, levels} = profiles.standardizedLevels[languageKey(language)], guide = levels.find(item => item.id === level);
     const stories = Object.values(TOPIC_SETS).flatMap(Object.entries).map(([suffix, topic]) => [suffix, topic, 'scene']);
     if (CHAPTER_LEVELS.includes(level)) stories.push(['-chapter', CHAPTER_TOPIC, 'chapter']);
+    const method = storyMethod('create', level), drafted = method === DRAFT_FIRST;
     return stories.map(([suffix, topic, scope]) => ({
       id: `${language}-${level}${suffix}`, language, level,
-      instructions: storyInstructions(LANGUAGES[language], level, guide.guide),
-      plan: planInstructions('', 'en', level),
+      ...(drafted ? {method, draft: DRAFT_INSTRUCTIONS, languageEdit: languageEditInstructions({language: LANGUAGES[language]}, {})} : {instructions: storyInstructions(LANGUAGES[language], level, guide.guide)}),
+      plan: planInstructions('', 'en', level, {story: !drafted}),
       // Recorded to tell whether a run is current; the request itself depends on the draft's level check (live-stories.mjs).
-      polish: [null, {reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check'}, {reads: 'easier'}, ...(rankOf(level) <= 2 ? [{reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check', sentenceLength: {average: 2, atMost: 1}}] : [])].map(findings => polishInstructions(LANGUAGES[language], '', level, findings)),
+      polish: [null, {reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check'}, {reads: 'easier'}, ...(rankOf(level) <= 2 ? [{reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check', sentenceLength: {average: 2, atMost: 1}}] : [])].map(findings => polishInstructions(LANGUAGES[language], '', level, findings, {storyFirst: drafted})),
       input: {language: LANGUAGES[language], languageCode: language, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope, scopeDescription: scopeGuide(scope, language, level), profileVersion: profiles.version, topic, practice: ''}
     }));
   }));

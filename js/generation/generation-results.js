@@ -231,7 +231,7 @@ export function createGenerationResults({
   function resendStepName(key) {
     if (key.startsWith('notes-')) return localize(`vocabulary notes (part ${key.slice(6)})`);
     if (key.startsWith('readings-')) return localize(`kanji readings (part ${key.slice(9)})`);
-    return {plan:'language plan',prose:'story text',notes:'vocabulary notes',readings:'kanji readings'}[key] || 'AI';
+    return {plan:'language plan',prose:'story text',draft:'story text',edit:'story text',polish:'story text',notes:'vocabulary notes',readings:'kanji readings'}[key] || 'AI';
   }
   function announceResend(op, key, count, error) {
     const what = error?.code === 'invalid_json' ? 'reply was unreadable' : failureInfo(error, key).category === 'validation' ? 'reply did not pass the checks' : 'request failed';
@@ -241,7 +241,8 @@ export function createGenerationResults({
     const entry=workspaceStorage.load('data/generation-checkpoints.json');
     if (entry.status === 'invalid') { state.checkpointBlocked=true; showStorageErrors(); return; }
     const records=entry.value;
-    runtime.pipeline=createPipeline({records,persist:value=>workspaceStorage.save('data/generation-checkpoints.json',value),apply:applyContentOperation,applyPartial:(op,content,{first})=>{applyContentOperation(op,{content}); showEarlyResult(op,first);},discarded:op=>{clearNotesPending(op); const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target?.storyId); if(story) refreshReaderInPlace(story.id);},parallel:true,levelCheck:createLevelAnalysis({readFile}),onResend:announceResend,changed:()=>{if(runtime.pipeline && !runtime.pipeline.busy) state.requestId=null; renderCheckpointRecovery();},ai:{
+    const levelAnalysis=createLevelAnalysis({readFile});
+    runtime.pipeline=createPipeline({records,persist:value=>workspaceStorage.save('data/generation-checkpoints.json',value),apply:applyContentOperation,applyPartial:(op,content,{first})=>{applyContentOperation(op,{content}); showEarlyResult(op,first);},discarded:op=>{clearNotesPending(op); const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target?.storyId); if(story) refreshReaderInPlace(story.id);},parallel:true,levelCheck:levelAnalysis,plannedWordsUsed:levelAnalysis.plannedWordsUsed,onResend:announceResend,changed:()=>{if(runtime.pipeline && !runtime.pipeline.busy) state.requestId=null; renderCheckpointRecovery();},ai:{
       start:async args=>{workspaceStorage.assertWritable(); if (!String(args?.model || '').trim()) throw new Error('No AI model is selected. Open Settings and choose an AI model before generating.'); state.requestId='starting'; try {const id=await aiSession.start(args); state.requestId=id; return id;} catch(error){state.requestId=null;throw error;}},
       wait:async id=>{state.requestId=id; try {const text=await ai.wait(id); return text;} finally {if(state.requestId===id) state.requestId=null;}},
       acknowledge:id=>ai.acknowledge(id), cancel:id=>ai.cancel(id)

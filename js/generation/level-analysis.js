@@ -1,7 +1,46 @@
 import { baseLanguage } from '../core/locales.js';
-import { parseFrequencyList } from '../analysis/word-frequency.js';
+import { frequencyTokens, parseFrequencyList } from '../analysis/word-frequency.js';
 import { parseWordLevels } from '../analysis/word-levels.js';
-import { analyzeText, compareWithRange, levelFindings } from '../analysis/level-check.js';
+import { analyzeText, compareWithRange, levelFindings, sentencesOf } from '../analysis/level-check.js';
+
+// Parts of a dictionary entry that its use in a story need not repeat: articles, reflexive pronouns, the infinitive
+// particle and the usual placeholders for an object.
+const ENTRY_PARTS = {
+  de: 'der die das ein eine einen einem einer sich etwas etw jemand jemanden jemandem jdn jdm zu',
+  en: 'the a an to something someone somebody sth sb',
+  es: 'el la los las un una unos unas se algo alguien',
+  ru: 'что-то кто-то кого-то что-либо'
+};
+const GERMAN_PREFIX = /^(ab|an|auf|aus|bei|ein|fest|fort|her|hin|los|mit|nach|vor|weg|weiter|zu|zurück|zusammen)(?=.{3})/;
+const SPANISH_REFLEXIVE = /(?<=[aeií]r)se$/;
+// Regular endings, for words the form lists lack (des Absenders).
+const ENDINGS = { de: /^(?:e?s|e?n|e|er)$/, en: /^(?:e?s|e?d|ing)$/, es: /^e?s$/ };
+const KANA_ENDING = /(?<=[\p{Script=Han}\p{Script=Katakana}ー])[ぁ-ゖ]+$/u;
+// The planned words (as the plan spells them) that the story uses in any form (PED-006). All parts of an entry must stand
+// in one sentence. A form the word lists do not know is missed, never invented: the warm-up then leaves that word out.
+export function wordsInStory(planned, { title = '', story = '' }, language, { words, frequency }) {
+  const base = baseLanguage(language);
+  if (base === 'ja') {
+    const text = `${title}\n${story}`;
+    return planned.filter(word => text.includes(word) || KANA_ENDING.test(word) && text.includes(word.replace(KANA_ENDING, '')));
+  }
+  const skipped = new Set((ENTRY_PARTS[base] || '').split(' ')), tokensOf = text => frequencyTokens(text, base, frequency).map(token => token.text);
+  const sentences = [title, ...sentencesOf(story, base).map(part => part.text)].map(text => ({ text, forms: new Set(tokensOf(text).flatMap(token => words.lemmasOf(token))) }));
+  const uses = (sentence, part) => {
+    const forms = words.lemmasOf(base === 'es' ? part.replace(SPANISH_REFLEXIVE, '') : part);
+    return forms.some(form => sentence.forms.has(form))
+      || forms.length === 1 && forms[0].length > 3 && [...sentence.forms].some(token => token.startsWith(forms[0]) && ENDINGS[base]?.test(token.slice(forms[0].length)));
+  };
+  return planned.filter(word => {
+    const all = tokensOf(word), parts = all.filter(part => !skipped.has(part.toLocaleLowerCase(base)));
+    return all.length > 0 && sentences.some(sentence => (parts.length ? parts : all).every(part => {
+      if (uses(sentence, part)) return true;
+      // A separable verb in two parts, its prefix closing the clause: einkaufen in "Sie kauft heute ein.", not in "Sie kauft ein Brot."
+      const prefix = base === 'de' && part.toLocaleLowerCase('de').match(GERMAN_PREFIX)?.[1];
+      return Boolean(prefix) && new RegExp(`(?<!\\p{L})${prefix}(?=\\P{L}*$|[^\\p{L}\\s]|\\s+(?:und|oder|aber|denn)(?!\\p{L}))`, 'iu').test(sentence.text) && uses(sentence, part.slice(prefix.length));
+    }));
+  });
+}
 
 // The pipeline's level check (PED-004): reads the packaged lists of one language at a time and measures a draft on
 // the device. `check` returns null whenever a list is missing or unreadable, so a story never depends on it.
@@ -15,7 +54,7 @@ export function createLevelAnalysis({ readFile }) {
     return cached;
   }
   // summary is saved with the story; findings go to the editor only and quote this draft.
-  return function check(op, prose) {
+  const check = (op, prose) => {
     try {
       const language = baseLanguage(op.language), level = op.input?.difficulty;
       ranges ||= JSON.parse(readFile('data/level-ranges.json'));
@@ -28,4 +67,11 @@ export function createLevelAnalysis({ readFile }) {
       };
     } catch { return null; }
   };
+  // Without readable lists only words that stand in the story as planned are known to be there.
+  check.plannedWordsUsed = (op, prose) => {
+    const planned = (op.plan?.vocabulary || []).map(item => item.word);
+    try { return wordsInStory(planned, prose, op.language, listsFor(baseLanguage(op.language))); }
+    catch { return planned.filter(word => `${prose.title}\n${prose.story}`.includes(word)); }
+  };
+  return check;
 }

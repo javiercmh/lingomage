@@ -491,6 +491,8 @@ class Handler(SimpleHTTPRequestHandler):
                 request_data = json.loads(data.get('input', '{}'))
             except (TypeError, ValueError):
                 request_data = {}
+            if not isinstance(request_data, dict) or not request_data:
+                request_data = draft_request(data.get('input'))
             if isinstance(request_data.get('languageCode'), str):
                 request_data['languageCode'] = fixture_language(request_data['languageCode'])
             if images:
@@ -524,7 +526,7 @@ class Handler(SimpleHTTPRequestHandler):
                 words, (focus, explanation) = plans.get(code, plans['de'])
                 vocabulary = [{'word': item[0], 'meaning': item[1], **({'reading': item[2]} if len(item) > 2 else {})} for item in words]
                 response_text = json.dumps({'vocabulary': vocabulary, 'grammar': [{'focus': focus, 'explanation': explanation}], 'guidance': 'Offline fixture: clear references and contextual support.'}, ensure_ascii=False)
-            elif request_data.get('kind') == 'polish':
+            elif request_data.get('kind') in {'polish', 'language-edit'}:
                 response_text = json.dumps({'title': request_data.get('title', ''), 'story': request_data.get('story', '')}, ensure_ascii=False)
             elif request_data.get('kind') == 'readings':
                 response_text = self.mock_readings(request_data)
@@ -551,7 +553,7 @@ class Handler(SimpleHTTPRequestHandler):
             elif request_data.get('kind') in {'explain', 'translate', 'examples'}:
                 response_text = self.mock_help(request_data)
             else:
-                response_text = self.mock_story(data.get('input', ''))
+                response_text = self.mock_story(json.dumps(request_data))
             request['ready'] = time.monotonic() + 1.5
             request['text'] = response_text
             return self.reply(request_id)
@@ -799,6 +801,15 @@ class Handler(SimpleHTTPRequestHandler):
                     for word, meaning, form in notes.get(fixture_language(data.get('languageCode')), []) if form in text]
         return json.dumps({'glossary': glossary}, ensure_ascii=False)
 
+
+
+def draft_request(text):
+    """The first draft of a new story (A1 to B1, N5 to N3) is asked for in plain words, not JSON: read its language and scope."""
+    match = re.match(r'Write a story for a learner of (\w+) at ', str(text or ''))
+    if not match:
+        return {}
+    codes = {'German': 'de', 'English': 'en', 'Japanese': 'ja', 'Russian': 'ru', 'Spanish': 'es-CL'}
+    return {'languageCode': codes.get(match[1], 'de'), 'scope': 'chapter' if '\nChapter: ' in text else 'scene'}
 
 
 def fixture_language(code):

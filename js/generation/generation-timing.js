@@ -11,7 +11,7 @@ const TIMED_STEPS = ['context', 'plan', 'prose', 'notes', 'readings'];
 
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 const text = value => typeof value === 'string' ? value : '';
-export const stepOf = name => String(name).startsWith('notes') ? 'notes' : String(name).startsWith('readings') ? 'readings' : name === 'polish' ? 'prose' : String(name);
+export const stepOf = name => String(name).startsWith('notes') ? 'notes' : String(name).startsWith('readings') ? 'readings' : ['draft', 'edit', 'polish'].includes(name) ? 'prose' : String(name);
 
 // One finished request attempt, appended to op.timings by the pipeline (and, for story context, by the app).
 export function timingEntry({stage, part, model, reasoning, startedAt, completedAt, outcome, approximate}) {
@@ -47,6 +47,7 @@ export function summarizeTimings(op) {
     intervals.push(...spans);
     const last = own[own.length - 1];
     const step = {ms: busyTime(spans), attempts: own.length, model: text(last.model), reasoning: text(last.reasoning)};
+    if (key === 'prose' && op.method) step.method = text(op.method);
     if (key === 'context') step.requests = own.length;
     if (key === 'notes') step.parts = new Set(own.map(entry => entry.part || entry.stage)).size;
     steps[key] = step;
@@ -71,7 +72,7 @@ export function timingSamples(stories) {
           if (!step || !finite(step.ms) || step.ms <= 0) continue;
           const requests = key === 'context' ? Number(step.requests) : 1;
           if (!(requests >= 1)) continue;
-          samples.push({step: key, ms: step.ms / requests, ...(key === 'notes' && finite(step.openMs) && step.openMs > 0 ? {openMs: step.openMs} : {}), model: text(step.model), reasoning: text(step.reasoning), language: text(story.language), scope: text(version.scope) === 'longer' ? 'chapter' : text(version.scope), parts: Number(step.parts) || 1, at: Date.parse(version.createdAt || '') || 0});
+          samples.push({step: key, ms: step.ms / requests, ...(key === 'notes' && finite(step.openMs) && step.openMs > 0 ? {openMs: step.openMs} : {}), model: text(step.model), reasoning: text(step.reasoning), ...(step.method ? {method: text(step.method)} : {}), language: text(story.language), scope: text(version.scope) === 'longer' ? 'chapter' : text(version.scope), parts: Number(step.parts) || 1, at: Date.parse(version.createdAt || '') || 0});
         }
       }
     }
@@ -83,6 +84,7 @@ function quantile(sorted, q) {
   const position = (sorted.length - 1) * q, low = Math.floor(position), high = Math.ceil(position);
   return sorted[low] + (sorted[high] - sorted[low]) * (position - low);
 }
+// Writing times count only for the same method (a draft-first story or a plan first).
 // Median of the most similar past runs: first the same model, reasoning effort, language,
 // scope (and, for notes, whether they were split: the part count depends on chapter length, which is unknown
 // before the prose exists), then the same model and effort, then the same model only.
@@ -90,7 +92,7 @@ function quantile(sorted, q) {
 // from runs that recorded it; otherwise the whole step.
 export function stepStats(samples, step) {
   if (step.opens) { const opened = stepStats(samples.filter(sample => sample.openMs).map(sample => ({...sample, ms: sample.openMs})), {...step, opens: false}); if (opened) return opened; }
-  const own = samples.filter(sample => sample.step === step.key && sample.model === step.model);
+  const own = samples.filter(sample => sample.step === step.key && sample.model === step.model && (sample.method || '') === (step.method || ''));
   const levels = [
     sample => sample.reasoning === step.reasoning && sample.language === step.language && (step.key === 'context' || step.key === 'readings' || sample.scope === step.scope) && (step.key !== 'notes' || (sample.parts > 1) === (step.parts > 1)),
     sample => sample.reasoning === step.reasoning,
@@ -106,7 +108,7 @@ export function stepStats(samples, step) {
 }
 
 // The steps a new generation will run, mirroring the pipeline and progressSteps. `plan` describes the
-// request: kind, language, scope, notesParts, model and reasoning, light ({model, reasoning, tasks} or null),
+// request: kind, method, language, scope, notesParts, parallelLimit, model, reasoning and editReasoning, light ({model, reasoning, tasks} or null),
 // and for Continue/Rewrite the number of story-context summaries still to make and their model.
 export function plannedSteps(plan) {
   const main = {model: text(plan.model), reasoning: text(plan.reasoning)};
@@ -118,8 +120,10 @@ export function plannedSteps(plan) {
   const common = {language: text(plan.language), scope: text(plan.scope) === 'longer' ? 'chapter' : text(plan.scope)};
   const steps = [];
   if (plan.contextRequests > 0) steps.push({key: 'context', ...common, ...(plan.context || modelFor('memory')), requests: plan.contextRequests});
-  if (plan.kind !== 'examples' && plan.kind !== 'notes') steps.push({key: 'plan', ...common, ...main});
-  if (plan.kind !== 'notes') steps.push({key: 'prose', ...common, ...(plan.kind === 'examples' ? modelFor('examples') : main)});
+  // A draft-first story plans while it drafts, so its plan adds no time unless requests run one at a time.
+  const overlaps = text(plan.method) && plan.parallelLimit !== 1;
+  if (plan.kind !== 'examples' && plan.kind !== 'notes' && !overlaps) steps.push({key: 'plan', ...common, ...main});
+  if (plan.kind !== 'notes') steps.push({key: 'prose', ...common, ...(plan.kind === 'examples' ? modelFor('examples') : main), ...(text(plan.method) ? {method: plan.method, reasoning: text(plan.editReasoning)} : {})});
   const parts = Math.max(1, Number(plan.notesParts) || 1), opens = plan.progressive === true && parts > 1 && ['create', 'continue', 'rewrite'].includes(plan.kind);
   if (plan.kind !== 'examples') steps.push({key: 'notes', ...common, ...light, parts, ...(opens ? {opens: true} : {})});
   if (String(plan.language || '').split('-')[0].toLowerCase() === 'ja' && plan.kind !== 'notes') steps.push({key: 'readings', ...common, ...modelFor('readings')});

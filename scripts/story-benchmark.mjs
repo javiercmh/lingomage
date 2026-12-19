@@ -13,7 +13,8 @@
 // --copies 2 writes each case twice.
 // --baseline makes generate and readings work on the one-prompt control (baselines/): one request per scene, no plan, no edit.
 // compare sets the pipeline's stories beside the control's of the same case, model, effort and copy.
-// Live through `dev_server.py --chatgpt`: generate sends two requests per missing story (language plan, prose) and a third where the level or its check asks for an edit,
+// Live through `dev_server.py --chatgpt`: generate sends two requests per missing story (language plan, prose) and a third where the level or its check asks for an edit;
+// from A1 to B1 and N5 to N3 it sends three (plan and draft together, language edit) and a fourth where the check asks for a level edit.
 // readings sends one per Japanese story of that model without saved readings.
 // Each story is saved as soon as it validates; a rerun requests only missing ones. Failed attempts are kept in
 // failures.jsonl beside the stories, because how often a model's reply is unusable is part of the result.
@@ -28,6 +29,8 @@ import {parseContent, readingPlan, attachReadings} from '../js/generation/learni
 const [command, ...args] = process.argv.slice(2);
 const option = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args[i + 1]; };
 const connect = () => connectTo({model: option('--model'), effort: option('--effort'), endpoint: option('--endpoint', 'http://localhost:8889')});
+// --effort is that of the plan and the first text; the edits of a draft-first story think longer, as in the app.
+const EDIT_EFFORT = 'high';
 const set = option('--set', 'validation'), topics = option('--topics')?.split(',');
 if (set !== 'all' && !SETS.includes(set)) throw Error(`Unknown set: ${set}`);
 const inSet = item => (set === 'all' || setOf(item) === set) && (!topics || topics.includes(topicOf(item)));
@@ -93,7 +96,7 @@ async function generate() {
   if (only && !currentPrompts().cases.some(item => item.language === only)) throw Error(`Unknown language: ${only}`);
   const copies = Number(option('--copies', 1));
   if (!Number.isInteger(copies) || copies < 1) throw Error('--copies needs a whole number.');
-  const {model, effort, ask} = await connect(), current = baseline ? currentBaseline() : currentPrompts();
+  const {model, effort, ask} = await connect(), {ask: edit} = baseline ? {} : await connectTo({model, effort: EDIT_EFFORT, endpoint: option('--endpoint', 'http://localhost:8889')}), current = baseline ? currentBaseline() : currentPrompts();
   const saved = (baseline ? loadBaselines() : loadRuns()).findLast(run => matchesCurrent(run.prompts, current));
   const dir = saved?.dir || path.join(baseline ? BASELINES : RUNS, current.promptVersion);
   if (!saved && fs.existsSync(dir)) throw Error(`${current.promptVersion} already has stories from different prompts; raise ${baseline ? 'BASELINE_VERSION' : 'PROMPT_VERSION'}.`);
@@ -111,8 +114,8 @@ async function generate() {
   });
   await runAll(stories.filter(item => !fs.existsSync(file(item))), folder, async (item, trace) => {
     const started = Date.now();
-    const {languagePlan, draft, findings, title, story, levelCheck} = await writeStory(ask, item, trace);
-    write(file(item), {id: item.id, ...(item.copy ? {copy: item.copy} : {}), language: item.language, level: item.level, scope: item.input.scope, model, effort, promptVersion: current.promptVersion, storyPromptHash: prompts.storyPromptHash, createdAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), languagePlan, ...(draft ? {draft} : {}), ...(findings ? {findings} : {}), title, story, levelCheck});
+    const {languagePlan, draft, languageEdit, findings, title, story, levelCheck} = await writeStory(ask, item, trace, edit);
+    write(file(item), {id: item.id, ...(item.copy ? {copy: item.copy} : {}), language: item.language, level: item.level, scope: item.input.scope, ...(item.method ? {method: item.method, editEffort: EDIT_EFFORT} : {}), model, effort, promptVersion: current.promptVersion, storyPromptHash: prompts.storyPromptHash, createdAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), languagePlan, ...(draft ? {draft} : {}), ...(languageEdit ? {languageEdit} : {}), ...(findings ? {findings} : {}), title, story, levelCheck});
     return `saved (${story.length} characters)`;
   });
 }

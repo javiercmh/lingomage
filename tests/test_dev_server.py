@@ -232,6 +232,22 @@ class DevelopmentServerTests(unittest.TestCase):
             for output in outputs:
                 self.assertNotIn('storySegments',output)
 
+    def test_mock_draft_and_language_edit(self):
+        def ask(text):
+            status, request_id = self.ai(self.mock_server, 'start', data={'providerId': 'chatgpt', 'model': 'development-mock', 'input': text})
+            self.assertEqual(status, 200)
+            self.mock_server.requests[request_id]['ready'] = 0
+            reply = json.loads(self.ai(self.mock_server, 'result', requestId=request_id)[1])
+            self.ai(self.mock_server, 'acknowledge', requestId=request_id)
+            return reply
+        # A first draft is asked for in plain words; the mock still answers in the story's language and scope.
+        scene = ask('Write a story for a learner of Japanese at JLPT level N5.')
+        self.assertEqual(scene['title'], '小さな一日')
+        chapter = ask('Write a story for a learner of Japanese at JLPT level N5.\nChapter: three short connected scenes.')
+        self.assertGreater(len(chapter['story']), len(scene['story']))
+        edited = ask(json.dumps({'kind': 'language-edit', 'title': 'Titel', 'story': 'Text.'}))
+        self.assertEqual(edited, {'title': 'Titel', 'story': 'Text.'})
+
     def test_live_account_and_model_discovery(self):
         server = self.start_live()
         status, providers = self.ai(server, 'providers')

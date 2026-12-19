@@ -12,19 +12,22 @@ const KINDS = new Set(['create', 'continue', 'rewrite']);
 
 // The plan's words in plan order; grammar focuses are left out. Malformed entries are skipped (the plan validator
 // already rejects them; older checkpoints are read defensively).
-export function warmupCards(plan) {
+export function warmupCards(plan, used = null) {
   const text = value => typeof value === 'string' ? value.trim() : '';
   return (Array.isArray(plan?.vocabulary) ? plan.vocabulary : [])
-    .filter(item => text(item?.word) && text(item?.meaning))
+    .filter(item => text(item?.word) && text(item?.meaning) && (!used || used.includes(item.word)))
     .map(item => ({ front: text(item.word), back: text(item.meaning), reading: text(item.reading) }));
 }
 
+// A draft-first story (op.method) is written before its words are placed: only the planned words its language edit used
+// (op.usedWords) are cards, so it shows none before that edit.
+const operationCards = op => warmupCards(op.plan, op.method ? op.usedWords || [] : null);
 // Shown from the saved plan until the chapter can be read (an early-opened chapter or the final result), and
 // never for a run being cancelled. Examples and notes rebuilds have no plan.
 // A held run (its chapter became readable while the warm-up was on screen) keeps the warm-up until the learner opens it.
 export function warmupVisible(op, held = false) {
   return Boolean(op && KINDS.has(op.kind) && (!op.earlyApplied || held) && !op.discardRequested
-    && !['ready', 'applied'].includes(op.stage) && warmupCards(op.plan).length);
+    && !['ready', 'applied'].includes(op.stage) && operationCards(op).length);
 }
 
 function headwordReading(word, reading, language) {
@@ -146,7 +149,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     if (!visible) return;
     shown.add(op.id); views.set(op.id, root);
     const view = root.warmup;
-    if (view.opId !== op.id) Object.assign(view, { opId: op.id, cards: warmupCards(op.plan), index: 0, revealed: false, language: op.language || '' });
+    if (view.opId !== op.id) Object.assign(view, { opId: op.id, cards: operationCards(op), index: 0, revealed: false, language: op.language || '' });
     build(root);
     update(root);
   }

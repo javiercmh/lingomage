@@ -63,5 +63,7 @@ export function parseWordLevels({levels, forms, frequency = null}, language) {
     cache.set(key, result);
     return result;
   };
-  return {language, size: graded.size, lookup};
+  // Every dictionary form a written form can belong to, itself included.
+  const lemmasOf = word => { const key = fold(normalizeWord(word, language)); return [key, ...(lemmas.get(key) || [])]; };
+  return {language, size: graded.size, lookup, lemmasOf};
 }

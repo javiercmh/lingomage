@@ -115,7 +115,7 @@ export function createGenerationStatusUi({
   function estimateFor(plan) { return estimateGeneration(plan, timingSamples(state.stories)); }
   function operationPlan(op, contextRequests = 0) {
     const memory = lightTaskConfig(state);
-    return { kind: op.kind, language: op.language, scope: op.input?.scope, notesParts: op.config?.notesParts, progressive: op.config?.progressive === true, model: op.config?.model, reasoning: op.config?.reasoning, light: op.config?.light, contextRequests, context: { model: memory.model, reasoning: memory.reasoning } };
+    return { kind: op.kind, language: op.language, scope: op.input?.scope, notesParts: op.config?.notesParts, progressive: op.config?.progressive === true, model: op.config?.model, reasoning: op.config?.reasoning, method: op.method, editReasoning: op.config?.editReasoning, parallelLimit: op.config?.parallelLimit, light: op.config?.light, contextRequests, context: { model: memory.model, reasoning: memory.reasoning } };
   }
   // Ready notifications are opt-in: the waiting card offers them, Settings can turn them off. They are sent
   // only while LingoMage is in the background and Android allows notifications.
