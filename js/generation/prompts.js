@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-19.3';
+export const PROMPT_VERSION = '2026-12-19.4';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -209,8 +209,9 @@ export const NARRATIVE_VOICES = [
   'a letter to someone who knows half of it already'
 ];
 export const narrativeVoice = seed => NARRATIVE_VOICES[[...String(seed)].reduce((hash, char) => (hash * 31 + char.codePointAt(0)) >>> 0, 7) % NARRATIVE_VOICES.length];
+export const MAX_AVOIDED_NAMES = 10;
 // Collects up to `limit` recently planned character names from saved stories in the same language.
-export function recentStoryNames(stories, languageCode, limit = 20) {
+export function recentStoryNames(stories, languageCode, limit = MAX_AVOIDED_NAMES) {
   const target = baseLanguage(languageCode), seen = new Set(), names = [];
   const sorted = [...(Array.isArray(stories) ? stories : [])].filter(story => baseLanguage(story?.language) === target)
     .sort((a, b) => String(b?.updatedAt || b?.createdAt || '').localeCompare(String(a?.updatedAt || a?.createdAt || '')));
@@ -236,7 +237,7 @@ export function planInput(input, kind, seed, recentNames = []) {
       const name = String(raw || '').trim(), key = name.toLowerCase();
       if (!name || seen.has(key) || brief.includes(key)) continue;
       seen.add(key); avoidNames.push(name);
-      if (avoidNames.length >= 20) break;
+      if (avoidNames.length >= MAX_AVOIDED_NAMES) break;
     }
   }
   return {

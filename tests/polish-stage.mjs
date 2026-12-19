@@ -161,6 +161,8 @@ assert.deepEqual(planInput({difficulty: 'C1'}, 'create', 'x'), {difficulty: 'C1'
 // avoidNames: create only, skips names already requested in the brief, and collects newest same-language names first.
 assert.deepEqual(planInput({difficulty: 'B1', topic: 'Анна находит письмо'}, 'create', 'x', ['Анна', 'Вера', 'вера', 'Лида']), {difficulty: 'B1', topic: 'Анна находит письмо', kind: 'language-plan', avoidNames: ['Вера', 'Лида']});
 assert.deepEqual(planInput({difficulty: 'B1', topic: 'letter'}, 'continue', 'x', ['Вера', 'Лида']), {difficulty: 'B1', topic: 'letter', kind: 'language-plan'});
+assert.equal(planInput({topic: ''}, 'create', 'x', Array.from({length: 15}, (_, i) => `Name${i}`)).avoidNames.length, 10);
+assert.equal(recentStoryNames([{language: 'ru', chapters: [{versions: [{languagePlan: {story: {names: Array.from({length: 15}, (_, i) => `Name${i}`)}}}]}]}], 'ru').length, 10);
 assert.deepEqual(recentStoryNames([
   {language: 'es-CL', updatedAt: '2026-12-10', chapters: [{versions: [{languagePlan: {story: {names: ['Ana', 'Diego']}}}]}]},
   {language: 'ru', updatedAt: '2026-12-12', chapters: [{versions: [{languagePlan: {story: {names: ['Вера']}}}]}]},
