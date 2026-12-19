@@ -809,7 +809,7 @@ def draft_request(text):
     if not match:
         return {}
     codes = {'German': 'de', 'English': 'en', 'Japanese': 'ja', 'Russian': 'ru', 'Spanish': 'es-CL'}
-    return {'languageCode': codes.get(match[1], 'de'), 'scope': 'chapter' if '\nChapter: ' in text else 'scene'}
+    return {'languageCode': codes.get(match[1], 'de'), 'scope': 'chapter' if '\nWrite a chapter ' in text else 'scene'}
 
 
 def fixture_language(code):

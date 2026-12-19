@@ -43,8 +43,8 @@ export function rankItems(signals, language, today, limit = Infinity) {
     .slice(0, limit);
 }
 
-// The top of the same list, words and phrases alike, for the word planner of a new story (PED-005). A long passage is
-// cut: the planner takes an expression from it, never the passage.
+// The top of the same list, words and phrases alike, for the word planner of a new story (PED-005). A very long
+// passage is cut.
 export const PLANNED_LOOKUPS = 10;
 const MAX_PLANNED_TEXT = 200;
 const clip = text => [...text].slice(0, MAX_PLANNED_TEXT).join('');

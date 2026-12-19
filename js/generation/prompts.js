@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-19.7';
+export const PROMPT_VERSION = '2026-12-19.8';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -164,7 +164,7 @@ export function draftInput(input, recentNames = []) {
 // gaps in the learner's own writing; other notes described a scene of their own.
 export const languageGuidance = plan => /^\s*Priority focuses/i.test(plan?.guidance || '') ? plan.guidance : '';
 export const editorPlan = plan => ({ vocabulary: plan.vocabulary, grammar: plan.grammar, ...(languageGuidance(plan) ? { guidance: plan.guidance } : {}) });
-const PLACE_WORDS = 'Use a word in languagePlan.vocabulary only where it can replace or join something the draft already says; otherwise leave it out. Never add a sentence, action, event, character or remark to carry a word. Keep the draft’s tense, unless a simpler one is needed to reach the level.';
+const PLACE_WORDS = 'Use a word, phrase or sentence in languagePlan.vocabulary only where it can replace or join something the draft already says; otherwise leave it out. Never add a sentence, action, event, character or remark to carry a word. Keep the draft’s tense, unless a simpler one is needed to reach the level.';
 const PLACE_GRAMMAR = 'Use a construction in languagePlan.grammar only where something the draft already says can take it naturally; never add a sentence, action or remark for it.';
 const FIX_CONTRADICTIONS = 'One exception to every rule above about keeping the draft or adding nothing: where the draft contradicts itself, or tells something that could not happen as told, change what is needed to make it consistent, in as few words as possible, and nothing else. A surprise, a joke, a motive left unsaid or a misunderstanding that makes sense in the scene is not a contradiction.';
 const KEEP_LAST_SENTENCE = 'Leave the last sentence of the story exactly as it is, and place no planned word or construction in it; change it only to correct a language mistake or where it contradicts the story itself. The draft was written for topic and may tell it freely: never change or add anything only to match topic more exactly.';
@@ -195,7 +195,7 @@ const storyPlan = difficulty => {
 };
 const PLAN_ALONE = ' The story is written separately, from the same brief, and you do not see it: plan words and grammar only, never what happens.';
 // PED-005: words from the learner's own lookup history; a lookup shows interest or difficulty, never that a word is unknown.
-const LOOKED_UP = ' lookedUpWords are the words and phrases this learner has looked up most while reading, as they stood in the text, with a meaning where one is known. From a longer phrase or a sentence, consider only the expression in it most worth meeting again, such as a fixed phrase, a verb with its preposition or a single word; never plan a whole sentence or a part that means little on its own. Choose vocabulary as you would without this list. Then, where one of these words or expressions belongs just as naturally in a story on this topic at this level, let it take the place of a word you chose, never of an explicit practice wish or a gap, and within the same limit; give it in its dictionary form with the meaning it would have there. Most of them usually have nothing to do with the topic: ignore every one that a story on it would not need anyway, and every one that would have to be forced in. An unfitting list is never a reason to plan fewer words or none, and vocabulary never holds more than five.';
+const LOOKED_UP = ' lookedUpWords are the words, phrases and sentences this learner has looked up most while reading, as they stood in the text, with a meaning where one is known. Choose vocabulary as you would without this list. Then, where one of these belongs just as naturally in a story on this topic at this level, let it take the place of a word you chose, never of an explicit practice wish or a gap, and within the same limit; give a word in its dictionary form and a phrase or sentence as it stands, with the meaning it would have there. Most of them usually have nothing to do with the topic: ignore every one that a story on it would not need anyway, and every one that would have to be forced in. An unfitting list is never a reason to plan fewer words or none, and vocabulary never holds more than five.';
 // story: false for a draft-first story, whose plan holds language only; lookedUp: its input carries lookedUpWords.
 export const planInstructions = (locale = '', explanation = 'en', difficulty = '', { story = true, lookedUp = false } = {}) => {
   const base = SIMPLIFY_LEVELS.has(difficulty)

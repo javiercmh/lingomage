@@ -393,6 +393,7 @@ html:lang(ja) { word-break: auto-phrase; }
 .warmup-card:hover { background: var(--accent-tint-hover); }
 .warmup-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -3px; } /* inside the track, which clips outside outlines */
 .warmup-front { font-size: 28px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.warmup-front.is-long { font-size: 17px; }
 .warmup-front ruby rt { color: var(--accent-text); font: 500 11px sans-serif; }
 .warmup-front.hide-furigana rt { display: none; }
 .warmup-back { color: var(--ink-story); font-size: 14px; line-height: 1.45; }

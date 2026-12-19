@@ -142,7 +142,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
 { // Looked-up words (PED-005) reach the planner only: the draft and both editors never see where a word comes from.
   const lookedUpWords = [{ word: 'verspätet', meaning: 'late' }], h = harness({ lookedUpWords }); await h.pipeline.run(h.op);
   const [first, ...others] = h.starts;
-  assert.deepEqual(JSON.parse(first.input).lookedUpWords, lookedUpWords); assert.match(first.instructions, /lookedUpWords are the words and phrases this learner has looked up most.*never plan a whole sentence.*ignore every one that a story on it would not need anyway.*never a reason to plan fewer words or none/);
+  assert.deepEqual(JSON.parse(first.input).lookedUpWords, lookedUpWords); assert.match(first.instructions, /lookedUpWords are the words, phrases and sentences this learner has looked up most.*a phrase or sentence as it stands.*ignore every one that a story on it would not need anyway.*never a reason to plan fewer words or none/);
   for (const item of others) assert.doesNotMatch(item.input + item.instructions, /lookedUpWords|verspätet/);
   for (const level of ['A1', 'B1']) assert.match(planInstructions('', 'en', level, { story: false, lookedUp: true }), /within the same limit/);
   assert.doesNotMatch(planInstructions('', 'en', 'B1'), /lookedUpWords|you do not see it/, 'plan-first requests stay as they were');
@@ -212,6 +212,8 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.deepEqual(used('ja-JP', ['急に', '落とす', '気がつく', '安心する', '高い', '濡れる'], '急いで歩いて、かぎを落としました。気がついて、安心しました。'), ['落とす', '気がつく', '安心する'], '急に does not inflect');
   assert.deepEqual(used('ja-JP', ['急に', '高い', '見る', '安心する'], '急に高くなった山を見た。安心が大切。'), ['急に', '高い', '見る']);
   assert.deepEqual(used('de-DE', ['miauen'], 'Die Katze miaut.'), ['miauen']);
+  assert.deepEqual(used('de-DE', ['Er kommt nie, sagt sie.'], 'Anna wartet. Er kommt nie, sagt sie.'), ['Er kommt nie, sagt sie.'], 'a planned sentence is found too');
+  assert.deepEqual(used('ja-JP', ['道がわかりません。'], '駅にいます。道がわかりません。'), ['道がわかりません。']);
   const broken = createLevelAnalysis({ readFile: () => { throw Error('missing'); } });
   assert.deepEqual(broken.plannedWordsUsed({ language: 'de', plan }, { title: '', story: 'Der Koffer ist weg.' }), ['Koffer']);
 }

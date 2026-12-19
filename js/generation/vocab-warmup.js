@@ -180,6 +180,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
         ruby.append(document.createTextNode(segment.text)); rt.textContent = segment.reading; ruby.append(rt); front.append(ruby);
       }
       front.classList.toggle('hide-furigana', state.furigana === false);
+      front.classList.toggle('is-long', [...item.front].length > (baseLanguage(view.language) === 'ja' ? 14 : 40)); // a planned phrase or sentence
       front.lang = resolveLocale(view.language) || SPEECH_LANGUAGES[view.language] || '';
       const back = document.createElement('span'); back.className = 'warmup-back';
       card.append(front, back);

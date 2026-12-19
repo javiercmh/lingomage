@@ -41,7 +41,7 @@ The profile shows the top 10 items per language with their lookup count. A row o
 The record means **"looked up" and "probably read"**. It never means *unknown*, *known* or *understood*. It does not change the self-selected level.
 
 **Use in new stories (implemented 2026-12-19, owner decision).** The word planner of a draft-first story ([PED-004](PED-004-level-guided-generation.md): new stories at A1–B1 and N5–N3) receives the first 10 items of the same ranking for that language, each with its latest meaning:
-- Words, phrases and sentences all count, cut at 200 characters. From a longer one the planner considers only the expression most worth meeting again, never the whole sentence. The app cannot tell which part of a passage the learner looked it up for.
+- Words, phrases and sentences all count, cut at 200 characters. A phrase or sentence that fits is planned and used as it stands.
 - The planner prefers those that belong in a story on the topic at that level, after explicit practice wishes and gaps, within the usual number of words, and may use none. They get no other privilege: the language edit places every planned word only where the draft has room for it, and is not told which ones were looked up.
 - The words go to the AI service with the plan request. They are kept in the checkpoint, not on the saved story, and no other request holds them.
 - An unreadable history means no such words; it never stops a story.
@@ -144,4 +144,4 @@ Evaluation is pending.
 - 2026-12-05: vocabulary warm-up reveals (`warmup`, weight 1) and listens count as lookups ([PED-006](PED-006-vocabulary-warm-up.md)), at the learner's request.
 - 2026-12-06: reading time per paragraph recorded, story reading time derived from it, at the learner's request; paused while a vocabulary note or other layer covers the story; chapter audio counts as activity and its time is kept apart from silent reading; first-read time is kept apart from rereading; lookups per paragraph and the first reading day are collected for later difficulty analysis; re-renders of the same version keep progress.
 - 2026-12-19: the 10 most looked-up words reach the word planner of new stories at A1–B1 and N5–N3, at the owner's request; until then lookups changed no generation.
-- 2026-12-19: looked-up phrases and sentences count too, at the owner's request (prompt 2026-12-19.7); the first version sent only words and short expressions. Untested with a live model.
+- 2026-12-19: looked-up phrases and sentences count too, at the owner's request (prompt 2026-12-19.7); the first version sent only words and short expressions. A whole sentence may be used as it stands when it fits (prompt 2026-12-19.8). Untested with a live model.

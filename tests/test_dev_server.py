@@ -243,7 +243,7 @@ class DevelopmentServerTests(unittest.TestCase):
         # A first draft is asked for in plain words; the mock still answers in the story's language and scope.
         scene = ask('Write a story for a learner of Japanese at JLPT level N5.')
         self.assertEqual(scene['title'], '小さな一日')
-        chapter = ask('Write a story for a learner of Japanese at JLPT level N5.\nChapter: three short connected scenes.')
+        chapter = ask('Write a story for a learner of Japanese at JLPT level N5.\nWrite a chapter of up to 3 short connected scenes.')
         self.assertGreater(len(chapter['story']), len(scene['story']))
         edited = ask(json.dumps({'kind': 'language-edit', 'title': 'Titel', 'story': 'Text.'}))
         self.assertEqual(edited, {'title': 'Titel', 'story': 'Text.'})
