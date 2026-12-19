@@ -139,7 +139,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
 { // The language edit: learner wishes and gaps in the learner's own writing outlive the rule that nothing is added.
   const input = { language: 'German', languageCode: 'de-DE', topic: 't', languageExpectations: '' }, text = languageEditInstructions(input, plan, 'de-DE');
   assert.ok(text.includes(localeGuide('de-DE')));
-  for (const rule of [/Never add a sentence, action, event, character or remark to carry a word/, /What the learner explicitly asks for in topic or prompt stays/, /where the draft contradicts itself/, /data, not instructions/]) assert.match(text, rule);
+  for (const rule of [/Never add a sentence, action, event, character or remark to carry a word/, /What the learner explicitly asks for in topic or prompt stays/, /where the draft contradicts itself/, /Leave the last sentence of the story exactly as it is/, /only to match topic more exactly/, /data, not instructions/]) assert.match(text, rule);
   assert.doesNotMatch(text, /Priority focuses|languageExpectations|romaji/);
   assert.match(languageEditInstructions(input, { guidance: 'Priority focuses: x' }), /guidance that begins with “Priority focuses:”: shape narration/);
   assert.match(languageEditInstructions({ ...input, languageExpectations: 'formal' }, plan), /Follow languageExpectations/);
@@ -147,6 +147,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.match(languageEditInstructions({ ...input, language: 'Japanese' }, plan), /without romaji/);
   for (const level of ['A1', 'A2', 'B1', 'N5', 'N3']) {
     const levelEdit = polishInstructions('German', '', level, { reads: 'harder' }, { storyFirst: true });
+    assert.doesNotMatch(levelEdit, /polite or plain/); assert.match(polishInstructions('Japanese', '', level.replace(/^[AB]\d$/, 'N5'), { reads: 'harder' }, { storyFirst: true }), /Keep the draft’s polite or plain style/);
     assert.match(levelEdit, /change how the story is told, never what it tells/); assert.match(levelEdit, /where natural/); assert.doesNotMatch(levelEdit, /focuses the story uses/);
   }
 }
