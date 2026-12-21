@@ -2,7 +2,7 @@
 // docs/evaluation/generation-tests/results.md. The recommended setup of each provider names one model and effort per role.
 export const SUGGESTED_SETUPS = {
   ChatGPT: { story: ['gpt-6.2-sol', 'low'], light: ['gpt-6.1-terra', 'medium'], photo: ['gpt-6-luna', 'low'] },
-  Gemini: { story: ['gemini-4-neon', 'medium'], light: ['gemini-4-hydrogen', 'low'], photo: ['gemini-3.5-flash-lite', 'low'] },
+  Gemini: { story: ['gemini-4-neon', 'medium'], light: ['gemini-4-helium', 'medium'], photo: ['gemini-3.5-flash-lite', 'low'] },
   Claude: { story: ['claude-opus-5-5', 'low'], light: ['claude-sonnet-5-5', 'medium'], photo: ['claude-haiku-5-5', 'low'] }
 };
 // Role → model id → effort, at most one model per provider.

@@ -19,14 +19,15 @@ const models = [{ id: 'main', reasoningLevels: ['low', 'high'] }, { id: 'fast', 
 }
 
 { // The app picks the effort: the recommended one of a recommended model, else low for stories and the provider default.
-  const offered = [{ id: 'gpt-6.2-sol', reasoningLevels: ['low', 'high'] }, { id: 'models-1', name: 'Gemini · gemini-4-neon', reasoningLevels: ['low', 'medium'] }, { id: 'gpt-6.1-terra', reasoningLevels: ['low', 'medium', 'high'] }, { id: 'gemini-4-hydrogen', reasoningLevels: [] }];
+  const offered = [{ id: 'gpt-6.2-sol', reasoningLevels: ['low', 'high'] }, { id: 'models-1', name: 'Gemini · gemini-4-neon', reasoningLevels: ['low', 'medium'] }, { id: 'gpt-6.1-terra', reasoningLevels: ['low', 'medium', 'high'] }, { id: 'gemini-4-helium', reasoningLevels: [] }];
   const state = { models: offered, providerId: 'combined', model: 'gpt-6.2-sol' };
   assert.equal(storyEffort(state), 'low'); assert.equal(storyEffort({ ...state, reasoning: 'high' }), 'low', 'an effort saved by an earlier version is not used');
   assert.equal(storyEffort({ ...state, model: 'models-1' }), 'medium'); assert.equal(lightTaskConfig(state).reasoning, 'low');
   assert.equal(storyEffort({ ...state, model: 'gpt-6.1-terra' }), 'low', 'a light recommendation does not apply to stories');
-  assert.equal(storyEffort({ ...state, model: 'gemini-4-hydrogen' }), '', 'no level offered: the provider default'); assert.equal(storyEffort({ ...state, model: 'gone' }), '');
+  assert.equal(storyEffort({ ...state, model: 'gemini-4-helium' }), '', 'no level offered: the provider default'); assert.equal(storyEffort({ ...state, model: 'gone' }), '');
   assert.equal(lightModelChoice({ ...state, lightModel: 'gpt-6.1-terra' }).reasoning, 'medium');
-  assert.equal(lightModelChoice({ ...state, lightModel: 'gemini-4-hydrogen' }).reasoning, '', 'an effort the host does not offer is never sent');
+  assert.equal(lightModelChoice({ ...state, lightModel: 'gemini-4-helium' }).reasoning, '', 'an effort the host does not offer is never sent');
+  assert.equal(lightModelChoice({ ...state, models: [...offered, { id: 'helium-full', name: 'gemini-4-helium', reasoningLevels: ['low', 'medium', 'high'] }], lightModel: 'helium-full' }).reasoning, 'medium');
 }
 
 { // Settings → Advanced → Use the light model for: defaults, saved choices and per-task configs.

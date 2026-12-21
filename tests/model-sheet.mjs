@@ -60,7 +60,7 @@ function fixture(given = {}) {
   const f = fixture({ model: 'n' }); add(f, ['n', 'Gemini', 'gemini-4-neon'], ['x', 'ChatGPT', 'other']);
   await f.open('story');
   assert.equal(f.nodes().filter(n => n.className === 'model-tag').length, 2, 'each provider has its own recommended story model');
-  const terra = fixture({ model: 'a', lightModel: 'l' }); add(terra, ['l', 'ChatGPT', 'GPT-6.1-Terra'], ['h', 'Gemini', 'gemini-4-hydrogen']);
+  const terra = fixture({ model: 'a', lightModel: 'l' }); add(terra, ['l', 'ChatGPT', 'GPT-6.1-Terra'], ['h', 'Gemini', 'gemini-4-helium']);
   await terra.open('light');
   assert.equal(terra.nodes().filter(n => n.className === 'model-tag').length, 2, 'each provider has its own recommended light model');
   const light = fixture(); light.state.models.push({ id: 'gemini-4-neon', name: 'gemini-4-neon', reasoningLevels: ['medium'] }); await light.open('light');
@@ -84,7 +84,7 @@ function fixture(given = {}) {
 }
 {
   const levels = ['low', 'medium', 'high'];
-  const catalog = [['gpt-6.2-sol', 'ChatGPT'], ['gpt-6.1-terra', 'ChatGPT'], ['gemini-4-neon', 'Gemini'], ['gemini-4-hydrogen', 'Gemini'], ['claude-opus-5-5', 'Claude'], ['claude-sonnet-5-5', 'Claude']]
+  const catalog = [['gpt-6.2-sol', 'ChatGPT'], ['gpt-6.1-terra', 'ChatGPT'], ['gemini-4-neon', 'Gemini'], ['gemini-4-helium', 'Gemini'], ['claude-opus-5-5', 'Claude'], ['claude-sonnet-5-5', 'Claude']]
     .map(([id, group]) => ({ id, name: id, group, label: id, reasoningLevels: levels }));
   const box = f => f.$('model-setup');
   const walk = node => [node, ...(node.children || []).flatMap(walk)];
@@ -117,13 +117,13 @@ function fixture(given = {}) {
   assert.equal(parts(f).at(-1), 'In use');
   f.state.lightModel = ''; f.sheet.paint();
   assert.equal(parts(f).at(-1), 'Use this setup', 'changing one model makes the setup available again');
-  const current = fixture({ models: catalog, model: 'gemini-4-neon', lightModel: 'gemini-4-hydrogen' }); current.sheet.paint();
+  const current = fixture({ models: catalog, model: 'gemini-4-neon', lightModel: 'gemini-4-helium' }); current.sheet.paint();
   assert.deepEqual(pressed(current), ['Gemini'], 'initially preview the setup in use');
   assert.equal(parts(current).at(-1), 'In use');
   const few = fixture({ models: catalog.slice(0, 2) }); few.sheet.paint();
   assert.deepEqual(parts(few), ['Recommended setup', 'Story model', 'gpt-6.2-sol', 'Light model', 'gpt-6.1-terra', 'Use this setup'], 'a single provider needs no switch');
   const half = fixture({ models: [catalog[0], catalog[2], catalog[3]] }); half.sheet.paint();
-  assert.deepEqual(parts(half), ['Recommended setup', 'Story model', 'gemini-4-neon', 'Light model', 'gemini-4-hydrogen', 'Use this setup'], 'a provider missing its light model is not offered');
+  assert.deepEqual(parts(half), ['Recommended setup', 'Story model', 'gemini-4-neon', 'Light model', 'gemini-4-helium', 'Use this setup'], 'a provider missing its light model is not offered');
   const blocked = fixture({ models: catalog, storageBlocked: true }); blocked.sheet.paint(); assert.equal(box(blocked).hidden, true);
   const other = fixture(); other.sheet.paint(); assert.equal(box(other).hidden, true, 'nothing to recommend');
   { // Photos: a third role once the host can send images.
