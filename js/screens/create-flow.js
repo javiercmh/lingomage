@@ -42,7 +42,7 @@ export function createCreateFlow({
     if (!$('difficulty').value) { const details = $('create-story-settings'); if (details) details.open = true; $('difficulty-error').textContent = t('Choose a reading level before generating.'); $('difficulty').setAttribute('aria-invalid', 'true'); $('difficulty').focus(); return; }
     if (!ai.available) { $('form-error').textContent = t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect an AI service, then return here.'); return; }
     // The card answers the tap at once; providers and the model list are looked up behind it.
-    $('story-form').hidden = true; $('loading-card').hidden = false; { const root = createProgressRoot(); root.hidden = true; delete root.dataset.signature; }
+    $('story-form').hidden = true; $('import-story').hidden = true; $('loading-card').hidden = false; { const root = createProgressRoot(); root.hidden = true; delete root.dataset.signature; }
     runtime.creatingStory = true; setReaderGeneration({storyId:null,phase:'working',message:t('Writing your story…')});
     $('generation-status').textContent = ai.developmentMock ? t('Using the offline development response.') : t('Weaving your ideas into a story.');
     try {
@@ -83,7 +83,7 @@ export function createCreateFlow({
       else requestAnimationFrame(()=>revealRecovery(op));
       // A deliberate cancel leaves no status; a failure with saved progress points to its recovery.
       if (runtime.readerGeneration?.storyId == null) setReaderGeneration(op ? {storyId:null,phase:'error',message:op.discardRequested ? discardFailureMessage(op) : t('Story generation stopped.')} : null);
-    } finally { runtime.creatingStory = false; $('loading-card').hidden = true; $('story-form').hidden = false; renderCheckpointRecovery(); renderReaderGeneration(); }
+    } finally { runtime.creatingStory = false; $('loading-card').hidden = true; $('story-form').hidden = false; $('import-story').hidden = false; renderCheckpointRecovery(); renderReaderGeneration(); }
   }
   // No connected provider: a "Set up AI" button where App² can open its AI settings, written directions elsewhere.
   async function showAiSetup() {

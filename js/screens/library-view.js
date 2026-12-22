@@ -6,8 +6,8 @@ import { dateSegments, describeDates, planLibrary } from './library-activity.js'
 import { languageKey, languageName } from '../core/locales.js';
 
 export function createLibraryView({
-  $, LANGUAGES, beginStorySelection, finishDeletedStoryReader, leaveStorySelection, normalizeChapters, openReader,
-  openShareDialog, pendingDeletionBlocked, persistStories, removeSelectedStories, state, syncStorySelection, toast, toggleStorySelection
+  $, LANGUAGES, beginStorySelection, finishDeletedStoryReader, leaveStorySelection, normalizeChapters, openImportDialog, openReader,
+  openShareDialog, pendingDeletionBlocked, persistStories, removeSelectedStories, setView, state, syncStorySelection, toast, toggleStorySelection
 }) {
   // Story Actions popover: a labelled group of native buttons beside the open control; no drag gesture.
   function closeStoryMenu(restoreFocus = false) {
@@ -180,7 +180,17 @@ export function createLibraryView({
     });
     const sort = $('library-sort'); sort.value = state.librarySort; sort.disabled = state.storySelectionMode; $('library-sort-field').hidden = plan.rows.length < 2;
     if (!total) {
-      const empty = document.createElement('div'); empty.className = 'empty-state'; empty.innerHTML = `<b>${t('No stories yet')}</b>${t('Stories you create will appear here for offline reading.')}`; list.append(empty); syncStorySelection(); return;
+      const empty = document.createElement('div'); empty.className = 'empty-state';
+      const title = document.createElement('b'); title.textContent = t('No stories yet');
+      const copy = document.createElement('p'); copy.textContent = t('Stories you generate or import appear here for offline reading.');
+      const actions = document.createElement('div'); actions.className = 'empty-state-actions';
+      const createBtn = document.createElement('button'); createBtn.type = 'button'; createBtn.className = 'primary-btn'; createBtn.textContent = t('Create a story');
+      createBtn.addEventListener('click', () => setView?.('create'));
+      const importBtn = document.createElement('button'); importBtn.type = 'button'; importBtn.className = 'secondary-btn'; importBtn.textContent = t('Import a story');
+      importBtn.addEventListener('click', () => openImportDialog?.(importBtn));
+      actions.append(createBtn, importBtn);
+      empty.append(title, copy, actions);
+      list.append(empty); syncStorySelection(); return;
     }
     list.append(storyCard(plan.hero, 'hero'));
     if (plan.rows.length) {

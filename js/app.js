@@ -134,7 +134,7 @@ const state = {
   // Library
   libraryLanguage: 'all', librarySort: 'recent', storyMenu: null, libraryStale: false, libraryPlainHero: false,
   deleteTrigger: null, deleteStoryIds: new Set(), storySelectionMode: false, selectedStoryIds: new Set(),
-  storySelectionFocusId: '', importingStory: false, shareDialog: null, shareCopiedTimer: null,
+  storySelectionFocusId: '', importingStory: false, importTrigger: null, importFromCreate: false, shareDialog: null, shareCopiedTimer: null,
   // Profile
   statsRange: 'today',
   // Page
@@ -205,6 +205,8 @@ function setView(name) {
     if (active) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
   });
   document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === `view-${name}`));
+  const topbar = document.querySelector('.topbar');
+  if (topbar) topbar.hidden = name !== 'create';
   if (name === 'library') renderLibrary();
   if (name === 'settings') { refreshServices(); refreshUpdates(); }
   if (name === 'profile') { renderStats(); renderLookups(); startStatsRefresh(); } else stopStatsRefresh();
@@ -741,7 +743,7 @@ for (const event of ['focus', 'app2:ai:connection', 'chimera:settings', 'app2:se
       refreshServices();
       refreshUpdates();
     }
-    if (event === 'app2:settings') refreshModels();
+    if (event === 'app2:settings') refreshModels().finally(() => syncImportSubtitle());
   });
 }
 window.addEventListener('app2:updates', () => {
@@ -766,7 +768,7 @@ function showSettingsPage(page, restoreFocus = false) {
     window.scrollTo(0, settingsOverviewScroll);
   } else if (page !== 'overview') {
     window.scrollTo(0, 0);
-    $('settings-' + page).querySelector('h2').focus({ preventScroll: true });
+    $('settings-' + page).querySelector('h1, h2').focus({ preventScroll: true });
   }
 }
 for (const page of settingsDestinations) {
@@ -867,9 +869,9 @@ const {
   closeStoryMenu, confirmStoryDeletion, libraryChanged, renderLibrary, wireLongPress
 } = createLibraryView({
   $, LANGUAGES: LANGUAGE_LABELS, beginStorySelection, finishDeletedStoryReader: (...args) => finishDeletedStoryReader(...args),
-  leaveStorySelection, normalizeChapters: (...args) => normalizeChapters(...args), openReader: (...args) => openReader(...args),
-  openShareDialog: (...args) => openShareDialog(...args), pendingDeletionBlocked, persistStories, removeSelectedStories,
-  state, syncStorySelection, toast, toggleStorySelection
+  leaveStorySelection, normalizeChapters: (...args) => normalizeChapters(...args), openImportDialog: (...args) => openImportDialog(...args),
+  openReader: (...args) => openReader(...args), openShareDialog: (...args) => openShareDialog(...args), pendingDeletionBlocked,
+  persistStories, removeSelectedStories, setView, state, syncStorySelection, toast, toggleStorySelection
 });
 const {
   activeChapter, activeVersion, closeReaderActions, closeReaderPanels, closeWordNote, confirmReaderRemoval,
@@ -997,10 +999,10 @@ createReaderSelection({
 const {
   openShareDialog
 } = createShareDialog({
-  $, activeVersion, libraryChanged, normalizeChapters, pathChapters, persistStories, readJson, renderLibrary,
+  $, activeVersion, libraryChanged, normalizeChapters, openReader, pathChapters, persistStories, readJson, renderLibrary,
   selectedPath, state, toast, trySaveSettings, workspaceStorage
 });
-createImportDialog({
+const { openImportDialog, syncImportSubtitle } = createImportDialog({
   $, ai, aiSession, LANGUAGES: LANGUAGE_LABELS, LEVELS, fillLevelOptions, libraryChanged, openReader, persistStories,
   state, textRecognition, toast, workspaceStorage
 });
@@ -1120,7 +1122,7 @@ document.addEventListener('toggle',scheduleRecoveryVisibility,true);
 window.visualViewport?.addEventListener('resize',scheduleRecoveryVisibility);
 initializePipeline();
 showStorageErrors();
-refreshModels();
+refreshModels().finally(() => syncImportSubtitle());
 paintNotificationControls();
 
 // What Android Back closes, topmost first. The reader asks for its own layers; the rest is guarded by backNavigation.

@@ -14,10 +14,22 @@ export function createImportDialog({
   toast, workspaceStorage
 }) {
   const dialog = $('import-dialog'), body = $('import-body');
-  let draft = null, step = 'choose', chapterIndex = 0, listScroll = 0;
+  let draft = null, step = 'choose', chapterIndex = 0, listScroll = 0, lastTrigger = null;
   // Photos being read: the prepared images, one result each, and the text the learner is checking.
   let photos = null;
   const reader = createPhotoReader({ ai, aiSession, state, textRecognition });
+  const hasPhotos = () => Boolean(state.imagesSupported || state.deviceTextRecognition);
+  function syncImportSubtitle() {
+    const subtitle = $('import-story-subtitle');
+    if (subtitle) subtitle.textContent = t(hasPhotos() ? 'Text file, photos of pages, or a LingoMage file' : 'Text file or a LingoMage file');
+  }
+  function openImportDialog(trigger = $('import-story')) {
+    lastTrigger = trigger || null;
+    state.importTrigger = trigger || null;
+    state.importFromCreate = trigger?.id === 'import-story';
+    draft = null; photos = null; step = 'choose';
+    dialog.showModal(); render();
+  }
 
   const make = (tag, className = '', text = '') => { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; if (tag === 'button') node.type = 'button'; return node; };
   const button = (className, text, action) => { const node = make('button', className, text); node.addEventListener('click', action); return node; };
@@ -306,11 +318,18 @@ export function createImportDialog({
     catch (error) { console.warn(error); toast(localize(error.userMessage || 'Could not read this file.')); }
     finally { state.importingStory = false; input.value = ''; }
   });
-  $('import-story').addEventListener('click', () => { draft = null; photos = null; step = 'choose'; dialog.showModal(); render(); });
+  $('import-story').addEventListener('click', () => openImportDialog($('import-story')));
   const back = () => { const previous = backStep(); if (previous) { if (step === 'photos') reader.cancel(); show(previous); } else dialog.close(); };
   $('import-close').addEventListener('click', back); $('import-back').addEventListener('click', back);
   dialog.addEventListener('cancel', event => { if (event.target === dialog && backStep()) { event.preventDefault(); back(); } });
   // A stray tap outside only closes the first choice; later steps hold the learner's work.
   dialog.addEventListener('click', event => { if (event.target === dialog && step === 'choose') dialog.close(); });
-  dialog.addEventListener('close', () => { reader.cancel(); photos = null; draft = null; body.replaceChildren(); $('import-story').focus({ preventScroll: true }); });
+  dialog.addEventListener('close', () => {
+    reader.cancel(); photos = null; draft = null; body.replaceChildren();
+    const target = lastTrigger?.isConnected ? lastTrigger : $('import-story');
+    lastTrigger = null; state.importTrigger = null;
+    target?.focus?.({ preventScroll: true });
+  });
+  syncImportSubtitle();
+  return { openImportDialog, syncImportSubtitle };
 }

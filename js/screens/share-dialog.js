@@ -8,7 +8,7 @@ import { save, isNative, share } from '../bridge.js';
 import { markStoryActivity } from './library-activity.js';
 
 export function createShareDialog({
-  $, activeVersion, libraryChanged, normalizeChapters, pathChapters, persistStories, readJson, renderLibrary,
+  $, activeVersion, libraryChanged, normalizeChapters, openReader, pathChapters, persistStories, readJson, renderLibrary,
   selectedPath, state, toast, trySaveSettings, workspaceStorage
 }) {
   // Row summaries state which text each row holds; the notes switch is shown once, above the rows.
@@ -100,14 +100,23 @@ export function createShareDialog({
   $('import-story-input').addEventListener('change', async () => {
     const input = $('import-story-input'), file = input.files?.[0];
     if (!file || state.importingStory) return; // cancelled: nothing changes, no message
-    state.importingStory = true; $('import-story').disabled = true;
+    const trigger = state.importTrigger?.isConnected ? state.importTrigger : $('import-story');
+    const fromCreate = Boolean(state.importFromCreate);
+    state.importingStory = true; if (trigger) trigger.disabled = true;
     try {
       const story = await importStoryFromFile(file);
-      $('import-dialog').close(); libraryChanged(); toast(localize(`Imported “${story.title || 'Untitled story'}”`));
+      $('import-dialog').close(); libraryChanged();
+      if (openReader && fromCreate) openReader(story);
+      else toast(localize(`Imported “${story.title || 'Untitled story'}”`));
     } catch (error) {
       console.warn(error);
       toast(error.userMessage || (['store_invalid', 'write_failed'].includes(error.code) ? error.message : t('Could not import the story. Your stories are unchanged.')), { error: true });
-    } finally { state.importingStory = false; $('import-story').disabled = false; input.value = ''; $('import-story').focus({preventScroll:true}); }
+    } finally {
+      state.importingStory = false; state.importFromCreate = false;
+      if (trigger) trigger.disabled = false;
+      input.value = '';
+      if (!openReader || !fromCreate) trigger?.focus?.({preventScroll:true});
+    }
   });
   function openShareDialog(story, {chapterIndex = null, trigger}) {
     const saved = workspaceStorage.entries.get('data/stories.json')?.value.find(item => item.id === story.id);
