@@ -1068,4 +1068,9 @@ export default {
   'Not now': 'Nicht jetzt',
   'Before you add an AI service': 'Bevor du einen KI-Dienst hinzufügst',
   'LingoMage sends your prompts, selected text and story context to the service you add. Requests can use your plan or credits there.': 'LingoMage sendet deine Eingaben, markierten Text und den Kontext der Geschichte an den Dienst, den du hinzufügst. Anfragen können dort dein Kontingent oder Guthaben verbrauchen.',
+  'Jump here': 'Hierher springen',
+  'Listen from this sentence': 'Ab diesem Satz vorlesen',
+  'Speak selected text (hold to jump here)': 'Markierten Text vorlesen (halten, um hierher zu springen)',
+  'Speak selected text (hold to listen from here)': 'Markierten Text vorlesen (halten, um ab hier vorzulesen)',
+  'Tip: Hold the speaker button on any word or phrase to listen from here.': 'Tipp: Halte die Lautsprecher-Taste bei einem Wort oder Ausdruck gedrückt, um ab hier vorzulesen.',
 };

@@ -1068,4 +1068,9 @@ export default {
   'Not now': 'Не сейчас',
   'Before you add an AI service': 'Прежде чем добавить сервис ИИ',
   'LingoMage sends your prompts, selected text and story context to the service you add. Requests can use your plan or credits there.': 'LingoMage отправляет ваши запросы, выделенный текст и контекст истории в добавляемый сервис. Запросы могут расходовать ваш тариф или кредиты этого сервиса.',
+  'Jump here': 'Перейти сюда',
+  'Listen from this sentence': 'Слушать с этого предложения',
+  'Speak selected text (hold to jump here)': 'Озвучить выделенный текст (удерживайте для перехода сюда)',
+  'Speak selected text (hold to listen from here)': 'Озвучить выделенный текст (удерживайте, чтобы слушать отсюда)',
+  'Tip: Hold the speaker button on any word or phrase to listen from here.': 'Совет: удерживайте кнопку динамика на любом слове или фразе, чтобы слушать отсюда.',
 };

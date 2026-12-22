@@ -6,6 +6,7 @@ import { localize, t } from '../core/i18n.js';
 import { getCanonicalSelection } from './reader-text.js';
 import { helpContext, renderHighlightedText, validTextRange } from './help-context.js';
 import { speakSelection } from './reader-speech.js';
+import { shouldShowListenFromHereChip, speechUnits, unitIndexForOffset } from './reader-player.js';
 import { languageKey, resolveLocale } from '../core/locales.js';
 import { speech, translation } from '../bridge.js';
 
@@ -17,7 +18,7 @@ export function explainChipsFor(language) {
 
 export function createReaderSelection({
   $, activeChapter, activeVersion, closeWordNote, defineSelection, explainSelection, profileSnapshot,
-  readerStory, recordSelectionLookup, sentenceContext, SPEECH_LANGUAGES, state, toast
+  readerStory, recordSelectionLookup, sentenceContext, SPEECH_LANGUAGES, startListening, state, toast
 }) {
   function selectedTitle() {
     const value = getCanonicalSelection($('reader-title')); if (!value || !value.text.trim()) return null;
@@ -48,17 +49,42 @@ export function createReaderSelection({
     toolbar.classList.toggle('below-selection', above < topLimit);
     toolbar.classList.toggle('title-selection', state.readerSelection?.kind === 'title');
   }
+  function hideListenChip() {
+    const chip = $('selection-listen-chip');
+    if (chip) chip.hidden = true;
+  }
+  function updateListenChip(passage) {
+    const chip = $('selection-listen-chip');
+    if (!chip) return;
+    const show = Boolean(
+      passage &&
+      passage.kind !== 'title' &&
+      speech.available &&
+      state.playerEnabled &&
+      shouldShowListenFromHereChip(passage.text, passage.languageTag || passage.language)
+    );
+    chip.hidden = !show;
+    if (!show) return;
+    const label = $('selection-listen-chip-label');
+    if (label) label.textContent = state.player ? t('Jump here') : t('Listen from this sentence');
+  }
   function showSelectionToolbar() {
     const passage = selectedPassage(); const toolbar = $('selection-toolbar');
-    if (!passage) { toolbar.hidden = true; state.readerSelection = null; return; }
+    if (!passage) { toolbar.hidden = true; hideListenChip(); state.readerSelection = null; return; }
     const translationSelectionChanged = toolbar.hidden || !state.readerSelection ||
       ['storyId', 'chapterId', 'versionId', 'start', 'end', 'text'].some(key => passage[key] !== state.readerSelection[key]);
     if (!state.readerSelection || passage.text !== state.readerSelection.text) closeWordNote();
     state.readerSelection = passage; toolbar.hidden = false;
+    speakLongPressFired = false;
     if (translationSelectionChanged) refreshTranslationAvailability();
     $('selection-speak').disabled = !speech.available;
-    $('selection-speak').title = speech.available ? t('Speak selected text') : t('Speech is available in App².');
+    $('selection-speak').title = !speech.available
+      ? t('Speech is available in App².')
+      : state.playerEnabled && passage.kind !== 'title'
+        ? (state.player ? t('Speak selected text (hold to jump here)') : t('Speak selected text (hold to listen from here)'))
+        : t('Speak selected text');
     positionSelectionToolbar(passage.rect);
+    updateListenChip(passage);
   }
   let translationAvailability = 'unknown';
   let translationLaunching = false;
@@ -101,8 +127,50 @@ export function createReaderSelection({
   window.addEventListener('resize', () => { if (!$('selection-toolbar').hidden) showSelectionToolbar(); });
   document.addEventListener('scroll', () => { if (!$('selection-toolbar').hidden) showSelectionToolbar(); }, true);
   window.visualViewport?.addEventListener('resize', () => { if (!$('selection-toolbar').hidden) showSelectionToolbar(); });
+  const HOLD_RING_DELAY_MS = 120;
+  const HOLD_FIRE_MS = 450;
+  const SPEAK_HOLD_TIP_KEY = 'lingomage:tip-speak-hold';
+  function markSpeakHoldTipSeen() {
+    try { localStorage.setItem(SPEAK_HOLD_TIP_KEY, '1'); } catch {}
+  }
+  function maybeShowSpeakHoldTip() {
+    try {
+      if (localStorage.getItem(SPEAK_HOLD_TIP_KEY)) return;
+      localStorage.setItem(SPEAK_HOLD_TIP_KEY, '1');
+    } catch {
+      return;
+    }
+    toast(t('Tip: Hold the speaker button on any word or phrase to listen from here.'));
+  }
+  let speakHoldDelayTimer = 0;
+  let speakHoldTimer = 0;
+  let speakHoldOrigin = null;
+  let speakLongPressFired = false;
+  function cancelSpeakHold() {
+    clearTimeout(speakHoldDelayTimer);
+    clearTimeout(speakHoldTimer);
+    speakHoldDelayTimer = 0;
+    speakHoldTimer = 0;
+    speakHoldOrigin = null;
+    $('selection-speak')?.classList.remove('is-holding');
+  }
+  function listenFromSelection(passage = state.readerSelection) {
+    if (!passage || passage.kind === 'title' || !speech.available || !startListening) return;
+    const story = readerStory(), chapter = story && activeChapter(story), version = chapter && activeVersion(chapter);
+    if (!story || !version) return;
+    const language = resolveLocale(story.language) || SPEECH_LANGUAGES[story.language];
+    const units = state.player && state.playerUnits?.length ? state.playerUnits : speechUnits(version.title || story.title, version.story, language);
+    const startIndex = unitIndexForOffset(units, passage.start);
+    window.getSelection()?.removeAllRanges();
+    clearTimeout(selectionTimer);
+    state.readerSelection = null;
+    $('selection-toolbar').hidden = true;
+    hideListenChip();
+    if (startIndex >= 0) void startListening({ startIndex });
+    else void startListening();
+  }
   let selectionTimer;
-  document.addEventListener('selectionchange', () => { clearTimeout(selectionTimer); selectionTimer = setTimeout(showSelectionToolbar, 180); });
+  document.addEventListener('selectionchange', () => { cancelSpeakHold(); clearTimeout(selectionTimer); selectionTimer = setTimeout(showSelectionToolbar, 180); });
   let selectionPressedButton = null;
   let selectionPressOrigin = null;
   let selectionPressCancelled = false;
@@ -111,18 +179,43 @@ export function createReaderSelection({
     selectionPressedButton = null;
   }
   $('selection-toolbar').addEventListener('pointerdown', event => {
-    event.preventDefault(); clearTimeout(selectionTimer); clearSelectionPress();
-    selectionPressOrigin = null; selectionPressCancelled = false;
+    event.preventDefault(); clearTimeout(selectionTimer); clearSelectionPress(); cancelSpeakHold();
+    selectionPressOrigin = null; selectionPressCancelled = false; speakLongPressFired = false;
     const button = event.target.closest('button');
     if (event.button !== 0 || !button || button.disabled) return;
     selectionPressOrigin = selectionPressedButton = button;
     button.classList.add('selection-action-pressed');
+    const passage = state.readerSelection;
+    if (button.id === 'selection-speak' && passage && passage.kind !== 'title' && speech.available && state.playerEnabled && startListening) {
+      speakHoldOrigin = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+      speakHoldDelayTimer = setTimeout(() => {
+        if (!speakHoldOrigin) return;
+        $('selection-speak').classList.add('is-holding');
+      }, HOLD_RING_DELAY_MS);
+      speakHoldTimer = setTimeout(() => {
+        const current = state.readerSelection;
+        speakLongPressFired = true;
+        markSpeakHoldTipSeen();
+        cancelSpeakHold();
+        clearSelectionPress();
+        selectionPressOrigin = null;
+        navigator.vibrate?.(12);
+        listenFromSelection(current);
+      }, HOLD_FIRE_MS);
+    }
   });
-  $('selection-toolbar').addEventListener('pointerleave', clearSelectionPress);
+  $('selection-toolbar').addEventListener('pointermove', event => {
+    if (!speakHoldOrigin || event.pointerId !== speakHoldOrigin.pointerId) return;
+    const dx = event.clientX - speakHoldOrigin.x, dy = event.clientY - speakHoldOrigin.y;
+    if (dx * dx + dy * dy > 100) cancelSpeakHold();
+  });
+  $('selection-toolbar').addEventListener('pointerleave', () => { clearSelectionPress(); cancelSpeakHold(); });
   $('selection-toolbar').addEventListener('click', event => {
     if (event.detail && selectionPressCancelled) { event.preventDefault(); event.stopPropagation(); }
   }, true);
+  $('selection-speak').addEventListener('contextmenu', event => event.preventDefault());
   document.addEventListener('pointerup', event => {
+    if (!speakHoldOrigin || event.pointerId === speakHoldOrigin.pointerId) cancelSpeakHold();
     if (selectionPressOrigin) {
       const rect = selectionPressOrigin.getBoundingClientRect();
       selectionPressCancelled = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
@@ -131,11 +224,13 @@ export function createReaderSelection({
     clearSelectionPress();
   });
   function cancelSelectionPress() {
+    cancelSpeakHold();
     if (selectionPressOrigin) selectionPressCancelled = true;
     selectionPressOrigin = null; clearSelectionPress();
   }
   document.addEventListener('pointercancel', cancelSelectionPress);
   window.addEventListener('blur', cancelSelectionPress);
+  document.addEventListener('scroll', cancelSpeakHold, true);
   function runSelectionAction(button, action) {
     if (button.getAttribute('aria-busy') === 'true') return Promise.resolve();
     button.classList.add('selection-action-active');
@@ -161,7 +256,17 @@ export function createReaderSelection({
       if (opened) recordSelectionLookup(passage, 'translate');
     });
   });
-  $('selection-speak').addEventListener('click', () => {
+  $('selection-listen-chip')?.addEventListener('pointerdown', event => {
+    event.preventDefault(); clearTimeout(selectionTimer);
+  });
+  $('selection-listen-chip')?.addEventListener('click', () => {
+    const passage = state.readerSelection;
+    listenFromSelection(passage);
+    if (passage && passage.kind !== 'title' && speech.available && startListening) maybeShowSpeakHoldTip();
+  });
+  $('selection-speak').addEventListener('click', event => {
+    if (event.detail && speakLongPressFired) { speakLongPressFired = false; return; }
+    speakLongPressFired = false;
     void runSelectionAction($('selection-speak'), async () => {
       const passage = state.readerSelection; if (!passage || !speech.available) return;
       try { await speakSelection(speech, passage.text, passage.languageTag); }
@@ -218,6 +323,7 @@ export function createReaderSelection({
     clearTimeout(selectionTimer);
     state.readerSelection = null;
     $('selection-toolbar').hidden = true;
+    hideListenChip();
     const quote = $('explain-quote');
     quote.lang = passage.languageTag || 'en';
     const story = readerStory?.();
@@ -275,6 +381,7 @@ export function createReaderSelection({
         clearTimeout(selectionTimer);
         state.readerSelection = null;
         $('selection-toolbar').hidden = true;
+        hideListenChip();
       }
       catch { toast(t('Could not copy the selection.'), { error: true }); }
     });

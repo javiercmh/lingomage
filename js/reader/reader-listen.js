@@ -58,9 +58,13 @@ export function createReaderListen({
     renderReaderListen();
     return readerSpeechStop;
   }
-  $('reader-listen').addEventListener('click', async () => {
+  async function startListening(options = {}) {
     const story = readerStory(); if (!story || !speech.available || readerSpeechStop) return;
-    if (readerSpeechKey && readerSpeechKey === state.speechVersionKey) { await stopSpeech(true); return; }
+    if (state.player) {
+      state.player.seek(typeof options.startIndex === 'number' ? options.startIndex : 0);
+      if (state.player.snapshot.state === 'paused') state.player.resume();
+      return;
+    }
     const version = activeVersion(activeChapter(story));
     const key = state.speechVersionKey, run = ++readerSpeechRun;
     runtime.playbackContext = { storyId: story.id, language: languageKey(story.language) };
@@ -69,7 +73,7 @@ export function createReaderListen({
     const isCurrent = () => run === readerSpeechRun && key === state.speechVersionKey && $('reader-dialog').open;
     const text = chapterSpeechText(version, story.title);
     try {
-      if (state.playerEnabled) await runReaderPlayer(story, version, isCurrent);
+      if (state.playerEnabled) await runReaderPlayer(story, version, isCurrent, options);
       else await speakChapter(trackedSpeech, text, resolveLocale(story.language) || SPEECH_LANGUAGES[story.language], isCurrent);
     }
     catch (error) { if (isCurrent()) toast(localize(`Could not play audio: ${error.message}`)); }
@@ -78,8 +82,13 @@ export function createReaderListen({
       if (run === readerSpeechOwner) { readerSpeechKey = ''; renderReaderListen(); }
       usage.checkpoint();
     }
+  }
+  $('reader-listen').addEventListener('click', async () => {
+    const story = readerStory(); if (!story || !speech.available || readerSpeechStop) return;
+    if (readerSpeechKey && readerSpeechKey === state.speechVersionKey) { await stopSpeech(true); return; }
+    await startListening();
   });
   return {
-    fitReaderTitle, renderReaderListen, stopSpeech
+    fitReaderTitle, renderReaderListen, startListening, stopSpeech
   };
 }

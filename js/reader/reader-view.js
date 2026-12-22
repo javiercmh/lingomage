@@ -266,7 +266,9 @@ export function createReaderView({
     $('furigana-control').hidden = !isJa; $('furigana-toggle').checked = state.furigana;
     renderSavedHelp(chapter, version);
     startExposure(story, version);
-    $('selection-toolbar').hidden = true; state.readerSelection = null;
+    $('selection-toolbar').hidden = true;
+    if ($('selection-listen-chip')) $('selection-listen-chip').hidden = true;
+    state.readerSelection = null;
     renderPendingReaderResult();
     renderMemoryRebuild(); renderChapterRequest(); renderReaderActions(); renderReaderGeneration();
     renderChapterNotes();

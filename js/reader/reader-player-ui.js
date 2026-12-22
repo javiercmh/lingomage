@@ -2,7 +2,7 @@
 // The code is the former app.js section, moved verbatim; app.js calls createReaderPlayerUi where it used to be.
 // Playback itself is js/reader/reader-player.js.
 import { localize, t } from '../core/i18n.js';
-import { speechUnits, createReaderPlayer, canonicalRange } from './reader-player.js';
+import { speechUnits, createReaderPlayer, canonicalRange, canonicalOffsetFromPoint, unitIndexForOffset } from './reader-player.js';
 import { speech } from '../bridge.js';
 import { resolveLocale } from '../core/locales.js';
 
@@ -13,14 +13,14 @@ export function createReaderPlayerUi({
   // Sentence-level listening player: floating controls, spoken-sentence highlight and Follow.
   let playerCollapseTimer = 0, playerScrubbing = false;
   const PLAYER_ICON_LABELS = { paused: [t('Resume'), t('Resume listening')], playing: [t('Pause'), t('Pause listening')] };
-  async function runReaderPlayer(story, version, isCurrent) {
+  async function runReaderPlayer(story, version, isCurrent, options = {}) {
     const language = resolveLocale(story.language) || SPEECH_LANGUAGES[story.language];
     const units = speechUnits(version.title || story.title, version.story, language);
     const player = createReaderPlayer({ speech: trackedSpeech, units, language, rate: state.speechRate, onChange: renderPlayer,
       onError: error => { if (isCurrent()) toast(localize(`Could not play audio: ${error.message}`)); } });
     state.player = player; state.playerUnits = units; state.playerRate = state.speechRate; state.following = state.followAlong;
     $('player-rate').value = String(state.speechRate); renderPlayerFollow(); setPlayerExpanded(false);
-    player.play(0);
+    player.play(options.startIndex ?? 0);
     await player.done;
     if (state.player === player) { state.player = null; state.playerUnits = []; renderPlayer({ state: 'idle' }); }
   }
@@ -81,7 +81,34 @@ export function createReaderPlayerUi({
     if (state.following && state.player) { const unit = state.playerUnits[state.player.snapshot.index], range = unit && speechRange(unit); if (range) followSpeech(range); }
   });
   $('reader-player').addEventListener('pointerdown', () => { if (!$('player-more').hidden) setPlayerExpanded(true); });
-  $('reader-story').addEventListener('pointerdown', () => { if (!$('player-more').hidden) setPlayerExpanded(false); });
+  let suppressStoryJump = false;
+  $('reader-story').addEventListener('pointerdown', () => {
+    if (!$('player-more').hidden) setPlayerExpanded(false);
+    suppressStoryJump = Boolean(
+      !window.getSelection()?.isCollapsed ||
+      !$('selection-toolbar').hidden ||
+      !$('word-note-popover').hidden ||
+      !$('player-more').hidden ||
+      !$('reader-actions-menu').hidden ||
+      !$('reader-navigation-panel').hidden ||
+      !$('reader-preferences-panel').hidden
+    );
+  });
+  $('reader-story').addEventListener('click', event => {
+    const skip = suppressStoryJump;
+    suppressStoryJump = false;
+    const mode = state.player?.snapshot.state;
+    if (skip || (mode !== 'playing' && mode !== 'paused') || !state.playerUnits?.length) return;
+    if (event.defaultPrevented || !window.getSelection()?.isCollapsed) return;
+    const target = event.target?.nodeType === 3 ? event.target.parentElement : event.target;
+    if (!target || target.closest('.gloss-note-trigger, mark.explained-expression, button, a, input, textarea, select')) return;
+    const offset = canonicalOffsetFromPoint($('reader-story'), event.clientX, event.clientY);
+    if (offset < 0) return;
+    const index = unitIndexForOffset(state.playerUnits, offset);
+    if (index < 0 || index === state.player.snapshot.index) return;
+    state.player.seek(index);
+    announceSentence();
+  });
   // Scrolling by hand takes over from Follow for this playback; the saved preference is unchanged.
   const stopFollowing = event => {
     if (!state.player || !state.following || event.target.closest?.('#reader-player')) return;

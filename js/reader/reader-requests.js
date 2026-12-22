@@ -185,7 +185,10 @@ export function createReaderRequests({
     try {
       try { persistReaderStory(story); await releaseSavedInference(); }
       catch (error) { toast(error.message, { error: true }); renderPendingReaderResult(); return; }
-      if (!onTaskStarted) $('selection-toolbar').hidden = true;
+      if (!onTaskStarted) {
+        $('selection-toolbar').hidden = true;
+        if ($('selection-listen-chip')) $('selection-listen-chip').hidden = true;
+      }
       const box = $('reader-help');
       const helpRequest = { storyId: story.id, chapterId: chapter.id, versionId: version.id, helpId: existingHelp?.id || '', action, loading: createHelpLoading(action, followUp) };
       state.activeHelpRequest = helpRequest;

@@ -273,34 +273,37 @@ export function selectCanonicalText(root) {
   range.selectNodeContents(root); selection.removeAllRanges(); selection.addRange(range);
 }
 
+export function canonicalOffsetForNode(root, node, offset) {
+  if (!node || !root.contains(node)) return null;
+  const reading = node.nodeType === Node.ELEMENT_NODE ? node.closest('rt') : node.parentElement?.closest('rt');
+  if (reading) { node = reading; offset = 0; }
+  if (node.nodeType !== Node.TEXT_NODE && (offset < 0 || offset > node.childNodes.length)) return null;
+  let total = 0, found = false;
+  const count = current => {
+    if (current.nodeType === Node.ELEMENT_NODE && current.matches('rt')) return;
+    if (current.nodeType === Node.TEXT_NODE) total += current.nodeValue.length;
+    else for (const child of current.childNodes) count(child);
+  };
+  const visit = current => {
+    if (found) return;
+    if (current === node) {
+      if (current.nodeType === Node.TEXT_NODE) total += offset;
+      else for (const child of [...current.childNodes].slice(0, offset)) count(child);
+      found = true; return;
+    }
+    if (current.nodeType === Node.ELEMENT_NODE && current.matches('rt')) return;
+    if (current.nodeType === Node.TEXT_NODE) total += current.nodeValue.length;
+    else for (const child of current.childNodes) visit(child);
+  };
+  visit(root);
+  return found ? total : null;
+}
+
 export function getCanonicalSelection(root) {
   const selection = window.getSelection();
   if (!selection || selection.isCollapsed || !root.contains(selection.anchorNode) || !root.contains(selection.focusNode)) return null;
   const range = selection.getRangeAt(0);
-  const offsetFor = (node, offset) => {
-    const reading = node.nodeType === Node.ELEMENT_NODE ? node.closest('rt') : node.parentElement?.closest('rt');
-    if (reading) { node = reading; offset = 0; }
-    if (node.nodeType !== Node.TEXT_NODE && (offset < 0 || offset > node.childNodes.length)) return null;
-    let total = 0, found = false;
-    const count = current => {
-      if (current.nodeType === Node.ELEMENT_NODE && current.matches('rt')) return;
-      if (current.nodeType === Node.TEXT_NODE) total += current.nodeValue.length;
-      else for (const child of current.childNodes) count(child);
-    };
-    const visit = current => {
-      if (found) return;
-      if (current === node) {
-        if (current.nodeType === Node.TEXT_NODE) total += offset;
-        else for (const child of [...current.childNodes].slice(0, offset)) count(child);
-        found = true; return;
-      }
-      if (current.nodeType === Node.ELEMENT_NODE && current.matches('rt')) return;
-      if (current.nodeType === Node.TEXT_NODE) total += current.nodeValue.length;
-      else for (const child of current.childNodes) visit(child);
-    };
-    visit(root); return found ? total : null;
-  };
-  const start = offsetFor(range.startContainer, range.startOffset), end = offsetFor(range.endContainer, range.endOffset);
+  const start = canonicalOffsetForNode(root, range.startContainer, range.startOffset), end = canonicalOffsetForNode(root, range.endContainer, range.endOffset);
   if (start === null || end === null || end <= start) return null;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(node) { return node.parentElement?.closest('rt') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
   let canonical = '', node;

@@ -970,7 +970,7 @@ const {
   stopSpeech: (...args) => stopSpeech(...args), toast, trackedSpeech, trySaveSettings
 });
 const {
-  fitReaderTitle, renderReaderListen, stopSpeech
+  fitReaderTitle, renderReaderListen, startListening, stopSpeech
 } = createReaderListen({
   $, activeChapter, activeVersion, readerStory, runReaderPlayer, runtime, SPEECH_LANGUAGES, state, toast,
   trackedSpeech, usage
@@ -994,7 +994,7 @@ const {
 });
 createReaderSelection({
   $, activeChapter, activeVersion, closeWordNote, defineSelection, explainSelection, profileSnapshot,
-  readerStory, recordSelectionLookup, sentenceContext, SPEECH_LANGUAGES, state, toast
+  readerStory, recordSelectionLookup, sentenceContext, SPEECH_LANGUAGES, startListening, state, toast
 });
 const {
   openShareDialog

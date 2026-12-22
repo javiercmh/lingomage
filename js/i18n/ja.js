@@ -1068,4 +1068,9 @@ export default {
   'Not now': '今はしない',
   'Before you add an AI service': 'AIサービスを追加する前に',
   'LingoMage sends your prompts, selected text and story context to the service you add. Requests can use your plan or credits there.': 'LingoMageは、入力した指示、選択したテキスト、物語の文脈を、追加するサービスに送信します。リクエストによって、そのサービスのプランやクレジットが消費されることがあります。',
+  'Jump here': 'ここに移動',
+  'Listen from this sentence': 'この文から聴く',
+  'Speak selected text (hold to jump here)': '選択したテキストを読み上げる（長押しでここに移動）',
+  'Speak selected text (hold to listen from here)': '選択したテキストを読み上げる（長押しでここから聴く）',
+  'Tip: Hold the speaker button on any word or phrase to listen from here.': 'ヒント：単語やフレーズでスピーカーボタンを長押しすると、そこから聴けます。',
 };

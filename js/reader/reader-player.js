@@ -1,8 +1,56 @@
 import { prepareSpeechOptions } from './reader-speech.js';
+import { baseLanguage, resolveLocale } from '../core/locales.js';
+import { canonicalOffsetForNode } from './reader-text.js';
 
 // Keep each utterance below Android's input limit; whole sentences are the normal unit.
 const MAX_UNIT = 2000;
 export const SPEECH_RATES = [0.75, 1, 1.25, 1.5];
+export const JAPANESE_LISTEN_CHIP_MIN_CHARS = 5;
+
+export function shouldShowListenFromHereChip(text, language) {
+  const value = String(text || '').trim();
+  if (!value) return false;
+  const locale = resolveLocale(language) || language || 'en';
+  if (baseLanguage(locale) === 'ja') {
+    const chars = value.replace(/[\s\p{P}\p{S}]+/gu, '');
+    return Array.from(chars).length >= JAPANESE_LISTEN_CHIP_MIN_CHARS;
+  }
+  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+    let words = 0;
+    for (const { isWordLike } of new Intl.Segmenter(locale, { granularity: 'word' }).segment(value)) {
+      if (isWordLike && ++words >= 2) return true;
+    }
+    return false;
+  }
+  return value.split(/\s+/u).filter(Boolean).length >= 2;
+}
+
+export function unitIndexForOffset(units, offset) {
+  let best = -1, bestDistance = Infinity;
+  for (let i = 0; i < units.length; i++) {
+    const unit = units[i];
+    if (unit.source !== 'story') continue;
+    if (offset >= unit.start && offset < unit.end) return i;
+    const distance = offset < unit.start ? unit.start - offset : offset - unit.end;
+    if (distance < bestDistance) { bestDistance = distance; best = i; }
+  }
+  return best;
+}
+
+// Convert a viewport point into a canonical story offset, skipping furigana (<rt>).
+export function canonicalOffsetFromPoint(root, x, y) {
+  let node = null, nodeOffset = 0;
+  if (typeof document.caretPositionFromPoint === 'function') {
+    const pos = document.caretPositionFromPoint(x, y);
+    if (pos) { node = pos.offsetNode; nodeOffset = pos.offset; }
+  } else if (typeof document.caretRangeFromPoint === 'function') {
+    const range = document.caretRangeFromPoint(x, y);
+    if (range) { node = range.startContainer; nodeOffset = range.startOffset; }
+  }
+  if (!node || !root.contains(node)) return -1;
+  const offset = canonicalOffsetForNode(root, node, nodeOffset);
+  return offset === null ? -1 : offset;
+}
 
 export function sentenceRanges(text, locale) {
   const ranges = [];

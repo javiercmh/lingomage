@@ -1068,4 +1068,9 @@ export default {
   'Not now': 'Ahora no',
   'Before you add an AI service': 'Antes de añadir un servicio de IA',
   'LingoMage sends your prompts, selected text and story context to the service you add. Requests can use your plan or credits there.': 'LingoMage envía tus instrucciones, el texto seleccionado y el contexto de la historia al servicio que añadas. Las solicitudes pueden consumir tu plan o tus créditos allí.',
+  'Jump here': 'Saltar aquí',
+  'Listen from this sentence': 'Escuchar desde esta frase',
+  'Speak selected text (hold to jump here)': 'Leer texto seleccionado (mantén para saltar aquí)',
+  'Speak selected text (hold to listen from here)': 'Leer texto seleccionado (mantén para escuchar desde aquí)',
+  'Tip: Hold the speaker button on any word or phrase to listen from here.': 'Consejo: Mantén pulsado el altavoz en cualquier palabra o frase para escuchar desde aquí.',
 };
