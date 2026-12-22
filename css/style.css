@@ -1253,22 +1253,43 @@ select.field.target-explanation { padding-right: 40px; }
   border: 0; border-radius: 10px; background: transparent; color: var(--accent-text); font-weight: 650;
 }
 .import-photo-cancel:hover { background: var(--tint-hover); }
-.import-sheet[data-step="text"] {
+.import-sheet[data-step="text"],
+.import-sheet[data-step="paste"] {
   width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; inset: 0;
   background: var(--surface-elevated);
 }
-.import-sheet[data-step="text"] .dialog-panel {
+.import-sheet[data-step="text"] .dialog-panel,
+.import-sheet[data-step="paste"] .dialog-panel {
   width: 100%; max-width: 780px; height: 100%; max-height: 100%; margin: 0 auto; gap: 16px;
   padding-top: calc(16px + var(--sa-top)); border: 0; border-radius: 0; box-shadow: none;
 }
 .import-sheet[data-step="text"] .import-body,
-.import-sheet[data-step="text"] .create-field-group { display: flex; flex: 1; flex-direction: column; }
-.import-sheet[data-step="text"] .create-field-group { min-height: 0; margin: 0 0 12px; }
-.import-sheet[data-step="text"] #import-photo-text {
+.import-sheet[data-step="text"] .create-field-group,
+.import-sheet[data-step="paste"] .import-body,
+.import-sheet[data-step="paste"] .create-field-group { display: flex; flex: 1; flex-direction: column; }
+.import-sheet[data-step="text"] .create-field-group,
+.import-sheet[data-step="paste"] .create-field-group { min-height: 0; margin: 0 0 12px; }
+.import-sheet[data-step="text"] #import-photo-text,
+.import-sheet[data-step="paste"] #import-paste-text {
   flex: 1 1 0; height: auto; min-height: 120px; resize: none; font-size: 16px; line-height: 1.55;
 }
-.import-sheet[data-step="text"] .form-error:empty { margin: 0; }
-.import-sheet[data-step="text"] .primary-btn { flex-shrink: 0; }
+.import-sheet[data-step="text"] .form-error:empty,
+.import-sheet[data-step="paste"] .form-error:empty { margin: 0; }
+.import-sheet[data-step="text"] .primary-btn,
+.import-sheet[data-step="paste"] .primary-btn { flex-shrink: 0; }
+.import-paste-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.import-paste-head .field-label { margin: 0; }
+.import-paste-btn {
+  display: inline-flex; min-height: 36px; align-items: center; gap: 6px; padding: 0 12px;
+  border: 1px solid var(--accent-border); border-radius: 10px;
+  background: var(--accent-tint); color: var(--accent-pill-ink);
+  font-size: 12px; font-weight: 650;
+}
+.import-paste-btn:hover { background: var(--accent-tint-hover); }
+.import-paste-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.import-paste-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.import-paste-file-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0; }
+.import-paste-file-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Settings → AI models: one row per model, opening the model sheet. */
 .model-row { display: flex; width: 100%; min-height: 60px; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: none; color: var(--ink); text-align: left; }

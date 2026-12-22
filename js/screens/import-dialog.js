@@ -8,13 +8,13 @@ import { modelParts } from '../core/model-suggestions.js';
 import { PHOTO_MAX_COUNT, createPhotoReader, joinPhotoTexts, preparePhoto, unclearCount } from './photo-import.js';
 import { TEXT_IMPORT_MAX_BYTES, blocksText, decodeText, detectLanguage, fitChapters, htmlDocumentBlocks, importedStory, markdownBlocks, readSource, splitChapters, splitOptions, suggestedOption, textBlocks, textFormat, wordCount } from './text-import.js';
 
-const BACK = { marker: 'chapters', chapter: 'chapters', chapters: 'details', details: 'choose', photos: 'choose', text: 'choose' };
+const BACK = { marker: 'chapters', chapter: 'chapters', chapters: 'details', details: 'choose', photos: 'choose', text: 'choose', paste: 'choose' };
 export function createImportDialog({
   $, LANGUAGES, LEVELS, aiSession, ai, fillLevelOptions, libraryChanged, openReader, persistStories, state, textRecognition,
   toast, workspaceStorage
 }) {
   const dialog = $('import-dialog'), body = $('import-body');
-  let draft = null, step = 'choose', chapterIndex = 0, listScroll = 0, lastTrigger = null;
+  let draft = null, step = 'choose', chapterIndex = 0, listScroll = 0, lastTrigger = null, pastedText = '';
   // Photos being read: the prepared images, one result each, and the text the learner is checking.
   let photos = null;
   const reader = createPhotoReader({ ai, aiSession, state, textRecognition });
@@ -27,7 +27,7 @@ export function createImportDialog({
     lastTrigger = trigger || null;
     state.importTrigger = trigger || null;
     state.importFromCreate = trigger?.id === 'import-story';
-    draft = null; photos = null; step = 'choose';
+    draft = null; photos = null; pastedText = ''; step = 'choose';
     dialog.showModal(); render();
   }
 
@@ -54,8 +54,8 @@ export function createImportDialog({
   // The learner checks the split whenever there is one, and always for web pages, which can hold menus and ads.
   const checksChapters = () => draft.chapters.length > 1 || draft.format === 'html';
 
-  // Details of a photo import go back to its text, not to the chooser.
-  const backStep = () => step === 'details' && draft?.photos ? 'text' : BACK[step];
+  // Details of a photo or pasted-text import go back to their text step, not to the chooser.
+  const backStep = () => step === 'details' && draft?.photos ? 'text' : step === 'details' && draft?.pasted ? 'paste' : BACK[step];
   function show(next) { step = next; render(); }
   function heading(title, subtitle = '') { $('import-title').textContent = title; $('import-subtitle').textContent = subtitle; $('import-subtitle').hidden = !subtitle; }
   function render() {
@@ -65,7 +65,7 @@ export function createImportDialog({
     $('import-back').hidden = !backStep(); $('import-close').hidden = Boolean(backStep());
     body.replaceChildren();
     if (step === 'choose') heading(t('Import a story'));
-    else ({ details: renderDetails, chapters: renderChapters, marker: renderMarker, chapter: renderChapter, photos: renderPhotos, text: renderPhotoText })[step]();
+    else ({ details: renderDetails, chapters: renderChapters, marker: renderMarker, chapter: renderChapter, photos: renderPhotos, text: renderPhotoText, paste: renderPasteText })[step]();
     const panel = dialog.querySelector('.dialog-panel'); if (panel) panel.scrollTop = 0;
     $('import-title').focus({ preventScroll: true });
   }
@@ -83,7 +83,7 @@ export function createImportDialog({
     const summarize = () => { summary.textContent = `${amount(draft.chapters)} · ${chapterCount(included())}`; };
     summarize();
     text.append(make('b', '', draft.fileName), summary);
-    row.append(text, button('small-btn', t('Change'), draft.photos ? () => show('text') : pickText)); body.append(row);
+    row.append(text, button('small-btn', t('Change'), draft.photos ? () => show('text') : draft.pasted ? () => show('paste') : pickText)); body.append(row);
     const title = field('import-story-title', t('Title'), make('input')); title.type = 'text'; title.maxLength = 200; title.value = draft.title;
     title.addEventListener('input', () => { draft.title = title.value; });
     const language = make('select');
@@ -218,10 +218,10 @@ export function createImportDialog({
     if (!blocks.some(block => /\p{L}/u.test(block.text))) throw Object.assign(new Error('empty'), { userMessage: t('This file has no text.') });
     draftFromBlocks(blocks, { name: file.name, title: page?.title?.trim() || '', format, fileName: file.name });
   }
-  function draftFromBlocks(blocks, { name, title, format, fileName, photos: fromPhotos = false }) {
+  function draftFromBlocks(blocks, { name, title, format, fileName, photos: fromPhotos = false, pasted: fromPaste = false }) {
     const source = readSource(blocks, { name, title });
     if (!source.blocks.some(block => !block.level && !block.divider)) source.blocks = blocks.map(({ level, ...block }) => block);
-    draft = { ...source, format, fileName, ...(fromPhotos ? { photos: true } : {}) };
+    draft = { ...source, format, fileName, ...(fromPhotos ? { photos: true } : {}), ...(fromPaste ? { pasted: true } : {}) };
     const guess = detectLanguage(blocksText(source.blocks));
     setLanguage(guess || state.languageOrder.find(code => state.targetLanguages[code]) || state.languageOrder[0]);
     findChapters();
@@ -307,9 +307,61 @@ export function createImportDialog({
       } catch (reason) { console.warn(reason); error.textContent = t('Could not read this text.'); }
     }));
   }
+  function renderPasteText() {
+    const summarize = value => {
+      const normalized = value.normalize('NFC');
+      const blocks = textBlocks(normalized);
+      const hasWords = blocks.some(block => /\p{L}/u.test(block.text));
+      if (!hasWords) { heading(t('From text'), t('Paste, type, or pick a file')); return; }
+      const lang = detectLanguage(blocksText(blocks)) || state.languageOrder[0];
+      const count = blocks.reduce((sum, block) => sum + wordCount(block.text, lang), 0);
+      const size = languageKey(lang) === 'ja' ? t('{count} characters', { count: number(count) }) : count === 1 ? t('1 word') : t('{count} words', { count: number(count) });
+      heading(t('From text'), `${size} · ${tn(blocks.length, '{n} paragraph', '{n} paragraphs')}`);
+    };
+    summarize(pastedText);
+    const group = make('div', 'create-field-group');
+    const head = make('div', 'import-paste-head');
+    const label = make('label', 'field-label', t('Text')); label.htmlFor = 'import-paste-text';
+    const pasteBtn = make('button', 'import-paste-btn');
+    pasteBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>`;
+    pasteBtn.append(document.createTextNode(t('Paste from clipboard')));
+    head.append(label, pasteBtn);
+    const area = make('textarea', 'field'); area.id = 'import-paste-text'; area.rows = 5; area.value = pastedText;
+    area.placeholder = t('Paste or type your story text here…');
+    group.append(head, area);
+    const error = make('p', 'form-error'); error.setAttribute('role', 'alert');
+    const next = button('primary-btn', t('Next: details'), () => {
+      try {
+        const blocks = textBlocks(pastedText.normalize('NFC'));
+        if (!blocks.some(block => /\p{L}/u.test(block.text))) { error.textContent = t('This text has no words.'); area.focus(); return; }
+        const earlier = draft?.pasted ? draft : null;
+        draftFromBlocks(blocks, { name: '', title: '', format: 'text', fileName: t('Pasted text'), pasted: true });
+        if (earlier) { draft.title = earlier.title; setLanguage(earlier.key); draft.difficulty = earlier.difficulty; findChapters(); }
+        show('details');
+      } catch (reason) { console.warn(reason); error.textContent = t('Could not read this text.'); }
+    });
+    const update = value => { pastedText = value; error.textContent = ''; summarize(value); next.disabled = !value.trim(); };
+    pasteBtn.addEventListener('click', async () => {
+      if (!navigator.clipboard?.readText) { toast(t('Long-press the text box to paste.')); area.focus(); return; }
+      try {
+        const clip = await navigator.clipboard.readText();
+        if (!clip.trim()) { toast(t('Your clipboard is empty.')); return; }
+        area.value = clip; update(clip); area.focus();
+      } catch {
+        toast(t('Long-press the text box to paste.')); area.focus();
+      }
+    });
+    area.addEventListener('input', () => update(area.value));
+    const divider = make('p', 'explain-divider', t('or choose a file'));
+    const fileBtn = button('secondary-btn import-paste-file-btn', '', pickText);
+    fileBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5"/></svg>`;
+    fileBtn.append(document.createTextNode(t('Choose TXT, Markdown or HTML')));
+    body.append(group, error, next, divider, fileBtn);
+    next.disabled = !pastedText.trim();
+  }
   // Opening the picker must happen inside the tap. The same file can be chosen again.
   function pickText() { const input = $('import-text-input'); input.value = ''; input.click(); }
-  $('import-text').addEventListener('click', pickText);
+  $('import-text').addEventListener('click', () => show('paste'));
   $('import-text-input').addEventListener('change', async () => {
     const input = $('import-text-input'), file = input.files?.[0];
     if (!file || state.importingStory) return;
@@ -325,7 +377,7 @@ export function createImportDialog({
   // A stray tap outside only closes the first choice; later steps hold the learner's work.
   dialog.addEventListener('click', event => { if (event.target === dialog && step === 'choose') dialog.close(); });
   dialog.addEventListener('close', () => {
-    reader.cancel(); photos = null; draft = null; body.replaceChildren();
+    reader.cancel(); photos = null; draft = null; pastedText = ''; body.replaceChildren();
     const target = lastTrigger?.isConnected ? lastTrigger : $('import-story');
     lastTrigger = null; state.importTrigger = null;
     target?.focus?.({ preventScroll: true });
