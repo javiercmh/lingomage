@@ -38,17 +38,17 @@ assert.deepEqual(Object.keys(defs.scopes),['scene','chapter']);
 })().catch(error=>{console.error(error);process.exitCode=1;});
 {
   const html = fs.readFileSync('index.html', 'utf8'), form = html.slice(html.indexOf('id="story-form"'), html.indexOf('</form>'));
-  assert.ok(form.indexOf('id="topic"') < form.indexOf('id="reading-scope"') && form.indexOf('id="reading-scope"') < form.indexOf('id="language-setup"'), 'Story idea leads Create; Reading scope follows it');
-  const topicGroup = form.slice(form.indexOf('<label class="field-label" for="topic"'), form.indexOf('id="reading-scope"'));
+  assert.ok(form.indexOf('id="topic"') < form.indexOf('id="language-setup"') && form.indexOf('id="language-setup"') < form.indexOf('id="create-story-settings"'), 'Story idea leads Create; Story settings disclosure follows setup notice');
+  const topicGroup = form.slice(form.indexOf('<label class="field-label" for="topic"'), form.indexOf('id="language-setup"'));
   assert.ok(topicGroup.includes('id="input-language-note"'), 'language-input note stays inside the story idea group');
   assert.ok(!html.includes('practice-input') && !html.includes('Topics to explore'), 'topics merged into the story idea field');
   assert.equal((html.match(/id="form-error"/g) || []).length, 1);
-  assert.ok(form.includes('id="reading-scope-group"') && form.includes('role="radiogroup"') && !form.includes('<select id="reading-scope"'), 'Reading scope is a segmented radio group');
+  assert.ok(form.includes('id="reading-scope-group"') && form.includes('role="radiogroup"') && !form.includes('<select id="reading-scope"'), 'Story length is a segmented radio group inside Story settings');
   assert.ok(!/longer/i.test(html), 'no Longer passage option');
   const app = fs.readFileSync('js/app.js', 'utf8');
   const fn = name => app.slice(app.indexOf('function ' + name), app.indexOf('\n}', app.indexOf('function ' + name)) + 2);
   const scopeCtx = { SCOPES: defs.scopes, LEGACY_SCOPES: { longer: 'chapter' } };
   vm.createContext(scopeCtx); vm.runInContext(app.slice(app.indexOf('const LEGACY_SCOPES'), app.indexOf('function normalizeScope')) + app.slice(app.indexOf('function normalizeScope'), app.indexOf('\n', app.indexOf('function normalizeScope'))), scopeCtx);
   assert.deepEqual(['scene','chapter','longer','bogus',undefined].map(scopeCtx.normalizeScope), ['scene','chapter','chapter','scene','scene']);
-  console.log('PASS Create form: story idea first, Reading scope second, single story idea and topics field');
+  console.log('PASS Create form: story idea first, Story settings disclosure with Story length inside, single story idea and topics field');
 }

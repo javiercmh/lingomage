@@ -28,8 +28,11 @@ export function createCheckpointRecovery({
     const op = runtime.pipeline?.records[0], busy = Boolean(runtime.pipeline?.busy);
     $('generate').disabled = Boolean(state.storageBlocked || state.checkpointBlocked || op || busy);
     if (!runtime.pipeline) return;
-    for (const id of ['topic','language','difficulty','reading-scope']) $(id).disabled = Boolean(op?.kind === 'create' || busy);
-    setScopeDisabled($('reading-scope'), Boolean(op?.kind === 'create' || busy));
+    const createFrozen = Boolean(op?.kind === 'create' || busy);
+    for (const id of ['topic','language','difficulty','reading-scope']) $(id).disabled = createFrozen;
+    setScopeDisabled($('reading-scope'), createFrozen);
+    $('create-language-chips')?.querySelectorAll?.('button').forEach(button => { button.disabled = createFrozen; });
+    if ($('create-save-default')) $('create-save-default').disabled = createFrozen;
     const readerFrozen = !!(state.readerEditBusy || op && op.target?.storyId === state.readerId && ['continue','rewrite'].includes(op.kind));
     for (const id of ['reader-prompt','reader-level','reader-edit-submit','continue-story','reader-menu-continue','reader-menu-rewrite']) $(id).disabled=readerFrozen;
     const pathList=$('path-list');

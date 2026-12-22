@@ -79,6 +79,7 @@ const SCOPE_CONTROLS = {
 function describeScope(input) {
   const { helper, level, language } = SCOPE_CONTROLS[input.id], scope = normalizeScope(input.value);
   $(helper).textContent = scopeHelper({ description: SCOPES[scope].description, scope, language: languageKey(language()), difficulty: $(level).value });
+  if (input.id === 'reading-scope') syncCreateSettingsSummary();
 }
 function setScope(input, value) {
   const scope = normalizeScope(value); input.value = scope;
@@ -229,11 +230,80 @@ function updateCreateRegionNote() {
   note.hidden = !region;
   note.textContent = region ? t('Region: {region} (change in Profile).', { region }) : '';
 }
+function syncCreateSettingsSummary() {
+  const summaryEl = $('create-settings-summary');
+  if (!summaryEl) return;
+  const language = $('language').value;
+  const difficulty = $('difficulty').value;
+  const scope = normalizeScope($('reading-scope').value);
+  const langName = LANGUAGE_LABELS[language] || '';
+  const levelLabel = difficulty ? t(levelDefinition(language, difficulty)?.label || difficulty) : t('No level set');
+  const scopeLabel = t(SCOPES[scope]?.label || 'Scene');
+  summaryEl.textContent = [langName, difficulty || levelLabel, scopeLabel].filter(Boolean).join(' · ');
+  const profileLevel = state.standardizedLevels[language] || '';
+  const isOverride = Boolean(difficulty && profileLevel && difficulty !== profileLevel);
+  const isChapter = scope === 'chapter';
+  const badge = $('create-settings-badge');
+  if (badge) {
+    const parts = [];
+    if (isOverride) parts.push(difficulty);
+    if (isChapter) parts.push(scopeLabel);
+    badge.textContent = parts.length === 2 ? parts.join(' · ') : isOverride ? t('{level} override', { level: difficulty }) : isChapter ? scopeLabel : '';
+    badge.hidden = !badge.textContent;
+  }
+  const saveRow = $('create-save-default-row'), saveInput = $('create-save-default'), saveLabel = $('create-save-default-label');
+  if (saveRow && saveInput && saveLabel) {
+    saveRow.hidden = !isOverride;
+    saveInput.checked = false;
+    if (isOverride) saveLabel.textContent = t('Save {level} as default for {language}', { level: difficulty, language: langName });
+  }
+  const chips = $('create-language-chips');
+  if (chips?.querySelectorAll) {
+    chips.querySelectorAll('.create-language-chip').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.code === language)));
+  }
+}
+function renderCreateLanguageChips(enabledLanguages) {
+  const zone = $('create-language-chips-zone'), chips = $('create-language-chips');
+  const selectGroup = $('create-language-select-group'), thisStoryLabel = $('create-this-story-label'), footerLink = $('create-languages-footer-link');
+  if (!zone || !chips || !selectGroup) return;
+  const multi = enabledLanguages.length > 1;
+  const single = enabledLanguages.length === 1;
+  zone.hidden = !multi;
+  if (thisStoryLabel) thisStoryLabel.hidden = !multi;
+  selectGroup.hidden = multi || single;
+  if (footerLink) footerLink.hidden = !single;
+  chips.textContent = '';
+  if (!multi) return;
+  const current = $('language').value;
+  enabledLanguages.forEach(code => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'create-language-chip';
+    btn.dataset.code = code;
+    btn.setAttribute('aria-pressed', String(code === current));
+    const name = document.createElement('span');
+    name.textContent = LANGUAGE_LABELS[code];
+    btn.append(name);
+    const lvl = state.standardizedLevels[code];
+    if (lvl) {
+      const lvlSpan = document.createElement('span');
+      lvlSpan.className = 'create-chip-level';
+      lvlSpan.textContent = lvl;
+      btn.append(lvlSpan);
+    }
+    btn.addEventListener('click', () => {
+      if (btn.disabled || $('language').value === code) return;
+      $('language').value = code;
+      $('language').dispatchEvent(new Event('change'));
+    });
+    chips.append(btn);
+  });
+}
 function populateDifficulty(selected = '') {
   const language = $('language').value, select = $('difficulty');
   fillLevelOptions(select, language, selected || state.standardizedLevels[language]);
   $('difficulty-description').textContent = t(readingDescription(language, select.value) || 'Select the description closest to what you can comfortably read.');
-  describeScope($('reading-scope')); updateCreateRegionNote();
+  describeScope($('reading-scope')); updateCreateRegionNote(); syncCreateSettingsSummary();
 }
 function populateTargetPicker(preferred = '') {
   const select = $('language'), previous = preferred || select.value;
@@ -245,6 +315,7 @@ function populateTargetPicker(preferred = '') {
   availableLanguages.forEach(code => { const option = document.createElement('option'); option.value = code; option.textContent = LANGUAGE_LABELS[code]; select.append(option); });
   select.value = availableLanguages.includes(previous) ? previous : (select.options[0]?.value || '');
   select.disabled = false;
+  renderCreateLanguageChips(selectedLanguages);
   populateDifficulty();
   applyGenerationLocks();
 }
@@ -888,7 +959,7 @@ const {
   $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeScope, guideFor, noteParts, notifyStopped, openReader,
   persistReaderStory, populateDifficulty, readingDescription, renderCheckpointRecovery, renderReaderGeneration,
   revealRecovery, runContentOperation, runtime, setReaderGeneration, showOperationResult, showPendingRecovery,
-  showStorageErrors, signals, state, stopBackgroundContext, storyInput, toast
+  showStorageErrors, signals, state, stopBackgroundContext, storyInput, syncCreateSettingsSummary, toast
 });
 const {
   renderPlayerFollow, runReaderPlayer
@@ -1020,6 +1091,16 @@ displayLanguage.syncDisplayLanguage();
 themeControl.syncTheme();
 settingsPersistence.remember();
 renderTargetLanguageSettings(); populateTargetPicker();
+$('create-save-default')?.addEventListener('change', () => {
+  if (!$('create-save-default').checked) return;
+  const code = $('language').value, level = $('difficulty').value;
+  if (!code || !level) return;
+  state.standardizedLevels[code] = level;
+  if (!trySaveSettings()) { $('create-save-default').checked = false; return; }
+  renderTargetLanguageSettings();
+  renderCreateLanguageChips(state.languageOrder.filter(item => state.targetLanguages[item]));
+  syncCreateSettingsSummary();
+});
 // Positions update in memory while scrolling; write them when the reader closes or the page is hidden.
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') restartReadyCountdown();
