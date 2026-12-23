@@ -11,6 +11,8 @@ Read before changing levels, prompts, reading support or learner tracking. Decis
 | [PED-005](PED-005-consultation-signals.md) | Lookup history, probable-reading exposure, recency/repetition ranking; LLM analysis proposed | Level 1 implemented; ranking unvalidated | [Consultation signals](../research/consultation-signals.md) |
 | [PED-006](PED-006-vocabulary-warm-up.md) | Flip-card warm-up from the language plan while a chapter is written | Implemented; no learning benefit claimed | [Measuring learning](../research/measuring-learning.md) (pretesting); pre-reading evidence not reviewed |
 | [PED-007](PED-007-story-question.md) | Optional questions about the story after reading, written on request; no learning goal | Implemented; learning benefit untested | [Tasks around reading](../research/instruction-feedback-listening-production.md#tasks-around-reading) |
+| [PED-008](PED-008-weekly-reading-rhythm.md) | Weekly reading days and an optional goal in Profile | Implemented; effect on use untested; no learning claim | [Learner motivation](../research/learner-motivation.md) |
+| [PED-009](PED-009-revisit-cards.md) | Optional revisit cards for looked-up words | Implemented; learning benefit untested | [Spaced retrieval](../research/spaced-review.md), [learner motivation](../research/learner-motivation.md) |
 
 Not pedagogical decisions (no record needed): Library ordering and dates, and other navigation conventions in `DESIGN.md`.
 

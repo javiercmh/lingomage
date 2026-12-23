@@ -268,7 +268,7 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
     await next.dispatch('click'); await previous.dispatch('click');
     assert.deepEqual(recorded, [], 'skipping records nothing');
     await card.dispatch('click');
-    assert.deepEqual(recorded, [{ language: 'ja', kind: 'note', word: '買う', meaning: 'to buy', action: 'warmup' }]);
+    assert.deepEqual(recorded, [{ language: 'ja', kind: 'note', word: '買う', meaning: 'to buy', action: 'warmup', ruby: [{ text: '買', reading: 'か' }, { text: 'う' }] }]);
     await card.dispatch('click'); await card.dispatch('click'); // hide and reveal again
     await next.dispatch('click'); await previous.dispatch('click'); await card.dispatch('click');
     assert.equal(recorded.length, 1, 'once per card and run');

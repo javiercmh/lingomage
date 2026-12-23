@@ -56,12 +56,14 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     if (!item) return;
     if (counted.has(key) || !signals?.record) return;
     counted.add(key);
-    try { signals.record({ language: languageKey(view.language), kind: 'note', word: item.front, meaning: item.back, action }); }
+    const ruby = headwordReading(item.front, item.reading, view.language) ? headwordSegments(item.front, item.reading, view.language) : undefined;
+    try { signals.record({ language: languageKey(view.language), kind: 'note', word: item.front, meaning: item.back, action, ...(ruby ? { ruby } : {}) }); }
     catch (error) { console.error('Could not record lookup', error); }
   }
-  function createView() {
+  // Profile's revisit cards (PED-009) reuse this view with their own heading and a Close button.
+  function createView({ label = t('Vocabulary warm-up'), heading = t('Warm up with this story’s words'), onClose, onAnswer } = {}) {
     const root = document.createElement('section'); root.className = 'vocab-warmup'; root.hidden = true;
-    root.setAttribute('aria-label', t('Vocabulary warm-up'));
+    root.setAttribute('aria-label', label);
     // Shown once the chapter can be read: the ready message with Read and Close beside it (learner decision, 2026-12-05).
     const ready = document.createElement('div'); ready.className = 'warmup-ready'; ready.hidden = true;
     const readyText = document.createElement('p'); readyText.className = 'warmup-ready-text'; readyText.setAttribute('role', 'status');
@@ -72,9 +74,13 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     read.addEventListener('click', () => { const opId = root.warmup.opId, offer = offers.get(opId); release(held.get(opId)); offer?.onRead?.(); });
     close.addEventListener('click', () => release(held.get(root.warmup.opId)));
     const head = document.createElement('div'); head.className = 'warmup-head';
-    const title = document.createElement('h3'); title.textContent = t('Warm up with this story’s words');
+    const title = document.createElement('h3'); title.textContent = heading;
     const count = document.createElement('span'); count.className = 'warmup-count sr-only'; // the dots show position visually
     head.append(title, count);
+    if (onClose) {
+      const done = document.createElement('button'); done.type = 'button'; done.className = 'small-btn small-btn-quiet warmup-done'; done.textContent = t('Close');
+      done.addEventListener('click', onClose); head.append(done);
+    }
     // A native scroll-snap carousel (learner decision, 2026-12-05): the phone's own scrolling, with the next card
     // peeking in slightly; each card is a button that reveals its meaning.
     const track = document.createElement('div'); track.className = 'warmup-track';
@@ -88,7 +94,19 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     next.innerHTML = '<svg class="reader-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
     nav.append(previous, dots, next);
     root.append(ready, head, track, live, nav);
-    Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '' }, parts: { ready, readyText, read, close, count, track, live, previous, dots, next } });
+    // Revisit cards only: once a meaning is shown, the learner says whether they remembered it (learner decision,
+    // 2026-12-23). The row keeps its space while hidden so nothing below moves.
+    let answers = null;
+    if (onAnswer) {
+      answers = document.createElement('div'); answers.className = 'warmup-answers is-waiting';
+      for (const [knew, text] of [[false, t('Didn’t know')], [true, t('Knew it')]]) {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'small-btn warmup-answer'; button.textContent = text;
+        button.addEventListener('click', () => answer(root, knew, onAnswer));
+        answers.append(button);
+      }
+      root.append(answers);
+    }
+    Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '', answered: new Map() }, parts: { ready, readyText, read, close, count, track, live, previous, dots, next, answers } });
     // Buttons and arrow keys scroll to the neighbouring card (the last wraps to the first); revealing is never needed.
     const step = delta => {
       const view = root.warmup, index = view.index + delta;
@@ -154,6 +172,25 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     update(root);
   }
 
+  // Records the answer and brings in the next unanswered card; `done` follows the last one.
+  function answer(root, knew, onAnswer) {
+    const view = root.warmup, index = view.index;
+    if (!view.revealed) return;
+    view.answered.set(index, knew);
+    const count = view.cards.length, next = view.cards.map((_, step) => (index + 1 + step) % count).find(item => !view.answered.has(item));
+    onAnswer({ card: view.cards[index], knew, done: next === undefined });
+    if (next === undefined) return;
+    goTo(root, next);
+    root.parts.track.children[next]?.children[0].focus?.({ preventScroll: true });
+  }
+
+  // Cards that belong to no generation run.
+  function show(root, { id, language, cards }) {
+    Object.assign(root.warmup, { opId: id, cards, index: 0, revealed: false, language, answered: new Map() });
+    root.hidden = false;
+    build(root); update(root);
+  }
+
   // Listening plays that card's word without flipping it or moving the carousel.
   async function listen(root, index) {
     const view = root.warmup, item = view.cards[index];
@@ -184,6 +221,17 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
       front.lang = resolveLocale(view.language) || SPEECH_LANGUAGES[view.language] || '';
       const back = document.createElement('span'); back.className = 'warmup-back';
       card.append(front, back);
+      // Revisit cards: a word read in another form than the headword is shown as it stood, with its reading.
+      if (item.form) {
+        const form = document.createElement('span'); form.className = 'warmup-form is-waiting'; form.lang = front.lang;
+        for (const segment of item.form) {
+          if (!segment.reading) { form.append(document.createTextNode(segment.text)); continue; }
+          const ruby = document.createElement('ruby'), rt = document.createElement('rt');
+          ruby.append(document.createTextNode(segment.text)); rt.textContent = segment.reading; ruby.append(rt); form.append(ruby);
+        }
+        form.classList.toggle('hide-furigana', state.furigana === false);
+        card.append(form);
+      }
       card.addEventListener('click', () => flip(root, index));
       const speaker = document.createElement('button'); speaker.type = 'button'; speaker.className = 'icon-btn inline-listen warmup-listen';
       speaker.title = t('Listen'); speaker.setAttribute('aria-label', localize(`Listen to ${item.front}`));
@@ -196,12 +244,18 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     delete root.dataset.signature;
   }
 
+  // What a revealed card says to a screen reader; revisit cards add the reading.
+  function spoken(word) {
+    const reading = word.form ? word.form.map(part => part.reading || part.text).join('') : word.answerReading ? word.reading : '';
+    return `${word.front}${reading && state.furigana !== false ? ` (${reading})` : ''}: ${word.back}`;
+  }
+
   function update(root) {
-    const view = root.warmup, { ready, readyText, read, count, track, live, previous, dots, next } = root.parts;
+    const view = root.warmup, { ready, readyText, read, count, track, live, previous, dots, next, answers } = root.parts;
     const item = view.cards[view.index];
     if (!item) return;
     const offer = offers.get(view.opId);
-    const signature = JSON.stringify([view.opId, view.index, view.revealed, revealedOnce, speech.available, offer?.message || '', track.dataset.signature]);
+    const signature = JSON.stringify([view.opId, view.index, view.revealed, revealedOnce, speech.available, offer?.message || '', track.dataset.signature, view.answered.get(view.index)]);
     if (root.dataset.signature === signature) return;
     root.dataset.signature = signature;
     ready.hidden = !offer; root.classList.toggle('is-ready', Boolean(offer));
@@ -214,9 +268,16 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
       back.textContent = revealed ? word.back : current && !revealedOnce ? t('Tap to reveal meaning') : '';
       back.classList.toggle('warmup-hint', !revealed);
       card.dataset.revealed = String(revealed);
-      card.setAttribute('aria-label', revealed ? `${word.front}: ${word.back}` : localize(`${word.front}. Show the meaning`));
+      // A reading kept for the answer side shows, and is read out, only once revealed.
+      card.children[0].classList.toggle('is-unrevealed', Boolean(word.answerReading) && !revealed);
+      card.children[2]?.classList.toggle('is-waiting', !revealed);
+      card.setAttribute('aria-label', revealed ? spoken(word) : localize(`${word.front}. Show the meaning`));
     });
-    live.textContent = view.revealed ? `${item.front}: ${item.back}` : '';
+    live.textContent = view.revealed ? spoken(item) : '';
+    if (answers) {
+      answers.classList.toggle('is-waiting', !view.revealed);
+      [...answers.children].forEach((button, index) => button.setAttribute('aria-pressed', String(view.answered.get(view.index) === Boolean(index))));
+    }
     previous.disabled = view.index === 0;
     dots.replaceChildren();
     view.cards.forEach((_, index) => { const dot = document.createElement('i'); if (index === view.index) dot.className = 'on'; dots.append(dot); });
@@ -248,5 +309,5 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
       if (root.kept) { const host = root.kept; root.remove?.(); host.hidden = true; delete host.dataset?.storyId; }
     }
   }
-  return { createView, paint, wasShown, offer, keep, release };
+  return { createView, paint, show, wasShown, offer, keep, release };
 }

@@ -1,94 +1,96 @@
-// Profile → Stats: time totals from data/usage.json and "Most looked up" (PED-005) with its detail sheet.
+// Profile → Stats: the week's reading from data/usage.json and "Most looked up" (PED-005) with its detail sheet.
 // The code is the former app.js section, moved verbatim; app.js calls createStatsView where it used to be.
 import { appLanguage, localize, t, tn } from '../core/i18n.js';
-import { summarize, hasUsage, ACTIVITY_LABELS, formatDuration, RANGES } from '../tracking/usage-stats.js';
+import { weekSummary, formatDuration } from '../tracking/usage-stats.js';
 import { speech } from '../bridge.js';
 import { prepareSpeechOptions } from '../reader/reader-speech.js';
 import { selectedLocale } from '../core/locales.js';
 
 export function createStatsView({
-  $, LANGUAGES, SPEECH_LANGUAGES, signals, state, toast, usage
+  $, LANGUAGES, SPEECH_LANGUAGES, openStory, revisitCards, signals, state, toast, trySaveSettings, usage
 }) {
-  // Stats: totals from data/usage.json. The content region is not live and is replaced only when the
-  // formatted figures change, so focus on the period buttons and screen readers are undisturbed.
-  state.statsRange = 'today';
-  let statsTimer = 0, statsSignature = '';
+  // The week card is replaced only when its figures change, so focus and screen readers are undisturbed.
+  let statsTimer = 0;
   function startStatsRefresh() { stopStatsRefresh(); statsTimer = setInterval(renderStats, 10000); }
   function stopStatsRefresh() { clearInterval(statsTimer); statsTimer = 0; }
-  function statsList(rows) {
-    const list = document.createElement('ul'); list.className = 'stats-list';
-    for (const row of rows) {
-      const item = document.createElement('li'), label = document.createElement('span'), value = document.createElement('span');
-      label.textContent = row.label; value.textContent = row.value; item.append(label, value);
-      if (row.children) { item.classList.add('stats-group'); item.append(statsList(row.children)); }
-      list.append(item);
+  // Weekly rhythm (PED-008): reading days of this week (or last week after a break), an optional goal and the story
+  // read last. Days are usage facts, never a claim about learning. The card has its own signature so the ten-second
+  // refresh leaves an open goal chooser alone.
+  let weekSignature = '', choosingGoal = false;
+  const element = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value ?? '' });
+  const readingDays = n => tn(n, '{n} reading day', '{n} reading days');
+  const weekday = (key, width) => new Date(`${key}T12:00:00Z`).toLocaleDateString(appLanguage() === 'en' ? 'en' : appLanguage(), { weekday: width, timeZone: 'UTC' });
+  function weekChart(week, today) {
+    const chart = element('div', 'week-bars'), most = Math.max(...week.days.map(day => day.ms), 1);
+    chart.setAttribute('role', 'img');
+    chart.setAttribute('aria-label', localize(week.days.filter(day => day.date <= today).map(day => `${weekday(day.date, 'long')}: ${day.ms ? formatDuration(day.ms) : t('no reading')}`).join(', ')));
+    let labelled = false;
+    for (const day of week.days) {
+      const column = element('div', day.date === today ? 'week-day is-today' : 'week-day'), plot = element('div', 'week-plot');
+      if (day.ms) {
+        // Only the longest day is labelled, once.
+        if (day.ms === most && !labelled) { labelled = true; plot.append(element('span', 'week-value', t('{n} min', { n: Math.floor(day.ms / 60000) }))); }
+        const bar = element('span', 'week-bar'); bar.style.height = `${Math.max(3, Math.round(day.ms / most * 76))}px`; plot.append(bar);
+      }
+      column.append(plot, element('span', 'week-name', weekday(day.date, 'short'))); chart.append(column);
     }
-    return list;
+    return chart;
   }
-  // Language and activity rows are disclosures; the open keys survive re-renders so a refresh or period change never collapses a row.
-  const openPractice = new Set();
-  function disclosureRow(key, label, value, rows) {
-    const item = document.createElement('li'); item.className = 'stats-group stats-language';
-    const toggle = document.createElement('button'), name = document.createElement('span'), amount = document.createElement('span'), chevron = document.createElement('span');
-    const children = statsList(rows); children.id = `practice-${key}`; children.hidden = !openPractice.has(key);
-    toggle.type = 'button'; toggle.className = 'stats-language-toggle'; toggle.dataset.key = key; toggle.setAttribute('aria-controls', children.id);
-    name.textContent = label; amount.textContent = value; chevron.className = 'stats-chevron'; chevron.setAttribute('aria-hidden', 'true');
-    toggle.append(name, amount, chevron);
-    const sync = () => { toggle.setAttribute('aria-expanded', String(!children.hidden)); toggle.setAttribute('aria-label', localize(`${label}${value ? `, ${value}` : ''}. ${children.hidden ? 'Show' : 'Hide'} details`)); };
-    toggle.addEventListener('click', () => { children.hidden = !children.hidden; if (children.hidden) openPractice.delete(key); else openPractice.add(key); sync(); });
-    sync(); item.append(toggle, children);
-    return item;
+  function saveGoal(value) {
+    state.weeklyReadingDays = value;
+    trySaveSettings(); // a failed save restores the old goal and shows the settings notice
+    weekSignature = ''; renderWeek(); // the chooser stays open, so arrow keys can pass through values; the button closes it
+  }
+  function renderWeek() {
+    const content = $('week-content'), today = usage.today();
+    const week = weekSummary(usage.data, today), goal = Math.min(7, Math.max(0, Math.trunc(state.weeklyReadingDays || 0)));
+    const story = state.stories.find(item => item.id === state.lastReadStoryId);
+    const signature = JSON.stringify([today, week.view, week.days.map(day => Math.floor(day.ms / 60000)), week.run, goal, choosingGoal, story?.id || '', story?.title || '']);
+    if (signature === weekSignature) return;
+    weekSignature = signature;
+    const focusedKey = content.contains(document.activeElement) ? document.activeElement.dataset?.key : '';
+    content.textContent = '';
+    const card = element('section', 'panel stats-section week-section'); content.append(card);
+    card.append(element('h4', 'settings-section-label', week.view === 'last' ? t('Last week') : t('This week')));
+    if (week.view === 'none') card.append(element('p', 'helper', t('Your reading days for the week appear here.')));
+    else {
+      const open = week.view === 'current' && goal > week.count;
+      card.append(element('p', 'stats-total', open ? tn(goal, '{count} of {n} reading day', '{count} of {n} reading days', { count: week.count }) : readingDays(week.count)));
+      if (week.view === 'last') card.append(element('p', 'helper', tn(week.daysLeft, '{n} day left in this week.', '{n} days left in this week.')));
+      else if (open) card.append(element('p', 'helper', t('Your goal for the week ending Sunday.')));
+      else if (goal) card.append(element('p', 'helper', tn(goal, 'You reached your goal of {n} reading day.', 'You reached your goal of {n} reading days.')));
+      card.append(weekChart(week, today));
+      if (week.run >= 3) card.append(element('p', 'helper week-run', tn(week.run, '{n} day in a row so far.', '{n} days in a row so far.')));
+    }
+    const change = element('button', 'small-btn small-btn-quiet week-goal-btn', goal ? t('Change goal') : t('Set a weekly goal'));
+    change.type = 'button'; change.dataset.key = 'week-goal'; change.setAttribute('aria-expanded', String(choosingGoal));
+    change.addEventListener('click', () => { choosingGoal = !choosingGoal; renderWeek(); content.querySelector(choosingGoal ? '[data-key="week-goal-select"]' : '[data-key="week-goal"]')?.focus({ preventScroll: true }); });
+    card.append(change);
+    if (choosingGoal) {
+      const label = element('label', 'field-label week-goal-label', t('Weekly goal')), select = element('select', 'field week-goal-select');
+      select.id = label.htmlFor = 'week-goal-select'; select.dataset.key = 'week-goal-select';
+      for (let n = 0; n <= 7; n++) select.append(Object.assign(document.createElement('option'), { value: String(n), textContent: n ? readingDays(n) : t('No goal') }));
+      select.value = String(goal);
+      select.addEventListener('change', () => saveGoal(Number(select.value)));
+      card.append(label, select);
+    }
+    if (story) {
+      const next = element('button', 'model-row settings-destination week-continue'); next.type = 'button'; next.dataset.key = 'week-continue';
+      const text = element('span', 'share-row-text'), title = element('small', 'helper', story.title);
+      title.lang = selectedLocale(story.language, state.languageLocales) || SPEECH_LANGUAGES[story.language] || '';
+      text.append(element('b', '', t('Continue reading')), title);
+      next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+      next.prepend(text);
+      next.addEventListener('click', () => openStory(story));
+      card.append(next);
+    }
+    if (focusedKey) content.querySelector(`[data-key="${focusedKey}"]`)?.focus({ preventScroll: true });
   }
   function renderStats() {
     if (!$('view-profile').classList.contains('active')) return;
     usage.observe();
-    const summary = summarize(usage.data, state.statsRange, usage.today(), state.languageOrder);
-    // The empty state is for no recorded time at all; any positive total shows as at least "Less than 1 minute".
-    const empty = !hasUsage(usage.data);
-    const activity = id => t(ACTIVITY_LABELS[id] || id);
-    const model = empty ? { empty } : {
-      total: formatDuration(summary.app),
-      languages: summary.languages.map(item => ({ id: item.id, label: LANGUAGES[item.id] || item.id, value: formatDuration(item.total), children: item.activities.map(entry => ({ label: activity(entry.id), value: formatDuration(entry.ms) })) })),
-      activities: summary.activities.map(entry => ({ label: activity(entry.id), value: formatDuration(entry.ms) }))
-    };
-    const signature = JSON.stringify([state.statsRange, model]);
-    if (signature === statsSignature) return;
-    statsSignature = signature;
-    const content = $('usage-content'), focusedKey = content.contains(document.activeElement) ? document.activeElement.dataset?.key : '';
-    content.textContent = '';
-    const text = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value });
-    const card = document.createElement('section'); card.className = 'panel stats-section'; content.append(card);
-    if (empty) card.append(text('h4', 'settings-section-label', t('No time tracked yet')), text('p', 'helper', t('Time appears here after you use LingoMage. Earlier use is not counted.')));
-    else {
-      card.append(text('h4', 'settings-section-label', t('Time in LingoMage')), text('p', 'stats-total', model.total));
-      if (!model.languages.length) card.append(text('p', 'helper', t('No reading time in this period.')));
-      else {
-        const list = document.createElement('ul'); list.className = 'stats-list';
-        model.languages.forEach(row => list.append(disclosureRow(`language-${row.id}`, row.label, row.value, row.children)));
-        const activities = document.createElement('ul'); activities.className = 'stats-list stats-activities';
-        activities.append(disclosureRow('activity', t('By activity'), '', model.activities));
-        card.append(text('h5', 'stats-subtitle', t('By language')), list, activities);
-      }
-    }
-    // A row that is gone for this period hands focus to the selected period so it is never lost to the page.
-    if (focusedKey) (content.querySelector(`.stats-language-toggle[data-key="${CSS.escape(focusedKey)}"]`) || $('usage-ranges').querySelector('[tabindex="0"]'))?.focus({ preventScroll: true });
+    renderWeek();
   }
-  function setStatsRange(range, focus = false) {
-    state.statsRange = range;
-    document.querySelectorAll('#usage-ranges [role="radio"]').forEach(button => { const on = button.dataset.value === range; button.setAttribute('aria-checked', String(on)); button.tabIndex = on ? 0 : -1; if (on && focus) button.focus(); });
-    renderStats();
-  }
-  RANGES.forEach(range => {
-    const button = document.createElement('button'); button.type = 'button'; button.className = 'segment'; button.setAttribute('role', 'radio'); button.dataset.value = range.id; button.textContent = t(range.label);
-    button.addEventListener('click', () => setStatsRange(range.id));
-    button.addEventListener('keydown', event => {
-      const step = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 0;
-      if (!step) return; event.preventDefault();
-      setStatsRange(RANGES[(RANGES.findIndex(item => item.id === state.statsRange) + step + RANGES.length) % RANGES.length].id, true);
-    });
-    $('usage-ranges').append(button);
-  });
-  setStatsRange('today');
   function renderUsageStatus(status) {
     const message = status.blocked ? localize(`${status.loadError} Time is still counted for this session but is not saved until the file loads.`)
       : status.saveError ? t('Time tracking could not be saved. Counted time is kept in memory and saved together once writing works.') : '';
@@ -103,7 +105,7 @@ export function createStatsView({
       return;
     }
     toast(t('Time tracking saved.'));
-    statsSignature = ''; renderStats(); $('usage-ranges').querySelector('[tabindex="0"]')?.focus();
+    weekSignature = ''; renderStats(); $('week-content').querySelector('button')?.focus();
   });
   renderUsageStatus(usage.status);
   // "Most looked up" (PED-005): per-language disclosure with the top items and an in-app clear confirmation.
@@ -123,11 +125,53 @@ export function createStatsView({
     if (ok) renderLookups();
   });
   renderLookupStatus(signals.status);
+  // Revisit cards (PED-009). While they are open the whole list is hidden, since its meanings would give the answers away.
+  // Due cards open by themselves in place of the list (learner decision, 2026-12-23). Closing or finishing them
+  // shows the list until the learner leaves Profile.
+  let revisiting = null, revisitSessions = 0, revisitView = null, revisitCardsFor = null;
+  const revisitPassed = new Set();
+  // The card for one due word. The reading is the one of the context its meaning comes from, for the answer side only:
+  // on the headword itself when it stood in that form, else beside the form it had.
+  function revisitCard(item) {
+    const ruby = item.meanings?.find(entry => entry.text === item.meaning)?.ruby;
+    const stood = ruby?.map(part => part.text).join('');
+    const reading = stood === item.word ? ruby.map(part => part.reading || part.text).join('') : '';
+    return { front: item.word, back: item.meaning, reading, answerReading: Boolean(reading), ...(ruby && !reading ? { form: ruby } : {}), run: item.knew || 0 };
+  }
+  function openRevisit(code) {
+    const items = signals.revisitQueue(code);
+    if (!items.length) return;
+    revisiting = code; lookupOpen.set(code, true); revisitCardsFor = items.map(revisitCard);
+    revisitView = revisitCards.createView({ label: t('Revisit words'), heading: t('Revisit words'), onClose: closeRevisit,
+      // The run before this session travels with the card, so changing an answer never counts twice.
+      onAnswer: ({ card, knew, done }) => {
+        signals.revisit(code, card.front, knew ? card.run + 1 : 0);
+        if (done) { closeRevisit(); toast(t('All cards answered.')); }
+      } });
+  }
+  function startRevisit(code) {
+    revisitPassed.delete(code); openRevisit(code); renderLookups();
+    revisitView?.querySelector('.warmup-card')?.focus({ preventScroll: true });
+  }
+  function closeRevisit() {
+    const code = revisiting; revisitPassed.add(code); revisiting = null; revisitView = null; renderLookups();
+    const content = $('lookups-content');
+    (content.querySelector(`[data-revisit="${code}"]`) || content.querySelector(`[data-key="lookups-${code}"]`))?.focus({ preventScroll: true });
+  }
+  // Leaving Profile ends the cards.
+  function endRevisit() { revisiting = null; revisitView = null; revisitCardsFor = null; revisitPassed.clear(); }
   function renderLookups() {
     const content = $('lookups-content'); content.textContent = '';
     const text = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value });
     const card = document.createElement('section'); card.className = 'panel stats-section lookup-section'; content.append(card);
     const codes = [...new Set([...state.languageOrder, ...Object.keys(signals.data.languages)])].filter(code => signals.ranked(code, 1).length);
+    if (!revisiting) { const due = codes.find(code => !revisitPassed.has(code) && signals.revisitQueue(code).length); if (due) openRevisit(due); }
+    if (revisiting) {
+      card.classList.add('is-revisiting'); card.append(revisitView); $('lookups-footer').hidden = true;
+      // Shown once attached, so the carousel can be placed.
+      if (revisitCardsFor) { revisitCards.show(revisitView, { id: `revisit-${++revisitSessions}`, language: revisiting, cards: revisitCardsFor }); revisitCardsFor = null; }
+      return;
+    }
     $('lookups-footer').hidden = !codes.length;
     if (!codes.length) { card.append(text('p', 'helper lookup-empty', t('Words you look up while reading appear here.'))); return; }
     const list = document.createElement('ul'); list.className = 'stats-list'; card.append(list);
@@ -156,6 +200,12 @@ export function createStatsView({
         open.addEventListener('click', () => openLookupDetail(code, entry.key, open));
         row.append(open);
         entries.append(row);
+      }
+      const due = signals.revisitQueue(code).length;
+      if (due) {
+        const revisit = text('div', 'revisit-start', ''), button = text('button', 'small-btn small-btn-strong', tn(due, 'Revisit {n} word', 'Revisit {n} words'));
+        button.type = 'button'; button.dataset.revisit = code; button.addEventListener('click', () => startRevisit(code));
+        revisit.append(button, text('p', 'helper', t('Recall each meaning, then tap to check.'))); body.append(revisit);
       }
       body.append(entries);
       const clear = document.createElement('div'); clear.className = 'lookup-clear';
@@ -237,6 +287,6 @@ export function createStatsView({
     if (opener?.isConnected) opener.focus();
   });
   return {
-    renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startStatsRefresh, stopStatsRefresh
+    endRevisit, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startStatsRefresh, stopStatsRefresh
   };
 }

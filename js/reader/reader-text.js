@@ -43,6 +43,24 @@ export function japaneseSegments(canonical, segments, strict = false) {
   });
 }
 
+// The furigana of canonical[start, end), as segments, for saving with a lookup. Undefined when the range has no
+// kanji, or any of its kanji has no reading or only part of one: a reading is never guessed.
+export function rubyRange(canonical, segments, start, end) {
+  if (!segments || !(start >= 0 && end > start && end <= canonical.length)) return undefined;
+  const parts = [];
+  let at = 0, readings = 0;
+  for (const part of japaneseSegments(canonical, segments)) {
+    const from = at; at += part.text.length;
+    if (at <= start || from >= end) continue;
+    const text = part.text.slice(Math.max(0, start - from), end - from);
+    if (/\p{Script=Han}/u.test(text)) {
+      if (!part.reading || text !== part.text) return undefined;
+      parts.push({ text, reading: part.reading }); readings++;
+    } else parts.push({ text });
+  }
+  return readings ? parts : undefined;
+}
+
 export function glossaryRanges(canonical, form, firstOnly = false) {
   const ranges=[];
   const wordCharacter = value => Boolean(value && /[\p{L}\p{N}\p{M}_]/u.test(value));

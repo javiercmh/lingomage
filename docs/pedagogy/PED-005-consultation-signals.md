@@ -89,7 +89,7 @@ Full notes are in the [consultation signals review](../research/consultation-sig
 - **Practice later.**
   - Reprocessing looked-up words after reading ("input plus") improves retention (`petersEtAl2009InputPlus`, [doi](https://doi.org/10.1111/j.1467-9922.2009.00502.x); `eckerthTavakoli2012Elaboration`, [doi](https://doi.org/10.1177/1362168811431377)).
   - Cumulative, spaced retrieval with feedback is supported (`nakataEtAl2021CumulativeTests`, `kimWebb2022SpacedPractice`, `liEtAl2024RetrievalFeedbackL3`).
-  - None of this is implemented here.
+  - Optional recall cards for looked-up words are [PED-009](PED-009-revisit-cards.md); no schedule is fitted.
 - **Grammar questions.**
   - Metalinguistic explanations during reading can aid incidental grammar learning (`ryuChoi2024Metalinguistic`, [doi](https://doi.org/10.1177/13621688241286668)). The role of conscious noticing is contested (`truscott1998Noticing`, [doi](https://doi.org/10.1191/026765898674803209)).
   - Classifying free selections as grammar is left to Level 2.

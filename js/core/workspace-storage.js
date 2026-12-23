@@ -64,10 +64,11 @@ export function validStories(value) {
 export function validSettings(value) {
   if (!object(value)) return false;
   // reasoning, lightReasoning and photoReasoning: retired effort choices, kept in the file by mergeSettings.
-  const strings = ['providerId','model','reasoning','lightModel','lightReasoning','photoModel','photoReasoning','theme','appLanguage','explanationLanguage'];
+  const strings = ['providerId','model','reasoning','lightModel','lightReasoning','photoModel','photoReasoning','theme','appLanguage','explanationLanguage','lastReadStoryId'];
   if (strings.some(key => value[key] !== undefined && typeof value[key] !== 'string')) return false;
   if (value.languageOrder !== undefined && !list(value.languageOrder, item => typeof item === 'string')) return false;
   if (value.languageSetupDismissed !== undefined && typeof value.languageSetupDismissed !== 'boolean') return false;
+  if (value.weeklyReadingDays !== undefined && typeof value.weeklyReadingDays !== 'number') return false;
   if (value.shareVocabularyNotes !== undefined && typeof value.shareVocabularyNotes !== 'boolean') return false;
   if (['splitNotes','concurrentRequests','retryBrokenReplies','pullToCheckUpdates','notifyWhenReady','aiNoticeSeen'].some(key => value[key] !== undefined && typeof value[key] !== 'boolean')) return false;
   if (value.noteDensity !== undefined && !['fewer','standard','more'].includes(value.noteDensity)) return false;
@@ -121,15 +122,16 @@ export const SIGNALS_PATH = 'data/learning-signals.json';
 export const emptySignals = () => ({version:SIGNALS_VERSION, languages:{}});
 const count = value => Number.isSafeInteger(value) && value >= 0;
 const dateOrAbsent = value => absent(value) || typeof value === 'string' && dateKey(value);
+const validRuby = value => absent(value) || list(value, part => object(part) && typeof part.text === 'string' && (absent(part.reading) || typeof part.reading === 'string'));
 function validSignalItem(item) {
   return object(item) && ['note','selection'].includes(item.kind) && typeof item.word === 'string'
     && (absent(item.meaning) || typeof item.meaning === 'string')
     && (absent(item.meanings) || list(item.meanings, entry => object(entry) && typeof entry.text === 'string' && count(entry.count)
-      && dateOrAbsent(entry.first) && dateOrAbsent(entry.last) && (absent(entry.sentence) || typeof entry.sentence === 'string')))
+      && dateOrAbsent(entry.first) && dateOrAbsent(entry.last) && (absent(entry.sentence) || typeof entry.sentence === 'string') && validRuby(entry.ruby)))
     && object(item.counts) && Object.entries(item.counts).every(([name, value]) => /^[a-z][a-z0-9-]{0,31}$/.test(name) && count(value))
     && list(item.days, day => typeof day === 'string' && dateKey(day))
-    && dateOrAbsent(item.first) && dateOrAbsent(item.last) && dateOrAbsent(item.lastExposure)
-    && (absent(item.contexts) || list(item.contexts, context => object(context) && typeof context.sentence === 'string'))
+    && dateOrAbsent(item.first) && dateOrAbsent(item.last) && dateOrAbsent(item.lastExposure) && dateOrAbsent(item.revisited) && (absent(item.knew) || count(item.knew))
+    && (absent(item.contexts) || list(item.contexts, context => object(context) && typeof context.sentence === 'string' && validRuby(context.ruby)))
     && (absent(item.exposures) || count(item.exposures)) && (absent(item.seenSinceLookup) || count(item.seenSinceLookup));
 }
 export function validSignals(value) {
@@ -213,12 +215,12 @@ export function createWorkspaceStorage({read, write, writeAsync = write, exists}
 }
 
 const SETTINGS_PATH = 'data/settings.json';
-const SCALARS = ['providerId','model','lightModel','photoModel','lightTasks','splitNotes','concurrentRequests','noteDensity','retryBrokenReplies','pullToCheckUpdates','notifyWhenReady','languageSetupDismissed','backgroundStoryContext','shareVocabularyNotes','aiNoticeSeen','theme','appLanguage','explanationLanguage'];
+const SCALARS = ['providerId','model','lightModel','photoModel','lightTasks','splitNotes','concurrentRequests','noteDensity','retryBrokenReplies','pullToCheckUpdates','notifyWhenReady','languageSetupDismissed','backgroundStoryContext','shareVocabularyNotes','aiNoticeSeen','theme','appLanguage','explanationLanguage','weeklyReadingDays','lastReadStoryId'];
 const MAPS = ['targetLanguages','standardizedLevels','learnerProfiles','languageExpectations','languageLocales','explanationLanguages'];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 export function settingsSnapshot(state) {
-  return clone({providerId:state.providerId,model:state.model,lightModel:state.lightModel || '',photoModel:state.photoModel || '',lightTasks:Array.isArray(state.lightTasks) ? [...state.lightTasks] : ['notes','readings','memory'],splitNotes:state.splitNotes !== false,concurrentRequests:state.concurrentRequests !== false,noteDensity:state.noteDensity || 'standard',retryBrokenReplies:state.retryBrokenReplies !== false,pullToCheckUpdates:state.pullToCheckUpdates !== false,notifyWhenReady:state.notifyWhenReady === true,aiNoticeSeen:state.aiNoticeSeen === true,targetLanguages:state.targetLanguages,languageOrder:state.languageOrder,learnerProfiles:state.learnerProfiles,languageExpectations:state.languageExpectations,languageLocales:state.languageLocales || {},explanationLanguages:state.explanationLanguages || {},languageSetupDismissed:state.languageSetupDismissed,backgroundStoryContext:state.backgroundStoryContext !== false,shareVocabularyNotes:state.shareVocabularyNotes === true,standardizedLevels:state.standardizedLevels,readingPreferences:{furigana:state.furigana,fontSize:state.readerFontSize,speechRate:state.speechRate,followAlong:state.followAlong},theme:state.theme || 'dark',appLanguage:state.appLanguage || 'en',explanationLanguage:state.explanationLanguage || 'app'});
+  return clone({providerId:state.providerId,model:state.model,lightModel:state.lightModel || '',photoModel:state.photoModel || '',lightTasks:Array.isArray(state.lightTasks) ? [...state.lightTasks] : ['notes','readings','memory'],splitNotes:state.splitNotes !== false,concurrentRequests:state.concurrentRequests !== false,noteDensity:state.noteDensity || 'standard',retryBrokenReplies:state.retryBrokenReplies !== false,pullToCheckUpdates:state.pullToCheckUpdates !== false,notifyWhenReady:state.notifyWhenReady === true,aiNoticeSeen:state.aiNoticeSeen === true,targetLanguages:state.targetLanguages,languageOrder:state.languageOrder,learnerProfiles:state.learnerProfiles,languageExpectations:state.languageExpectations,languageLocales:state.languageLocales || {},explanationLanguages:state.explanationLanguages || {},languageSetupDismissed:state.languageSetupDismissed,backgroundStoryContext:state.backgroundStoryContext !== false,shareVocabularyNotes:state.shareVocabularyNotes === true,standardizedLevels:state.standardizedLevels,readingPreferences:{furigana:state.furigana,fontSize:state.readerFontSize,speechRate:state.speechRate,followAlong:state.followAlong},theme:state.theme || 'dark',appLanguage:state.appLanguage || 'en',explanationLanguage:state.explanationLanguage || 'app',weeklyReadingDays:state.weeklyReadingDays || 0,lastReadStoryId:state.lastReadStoryId || ''});
 }
 export function restoreSettingsSnapshot(state, value) {
   const {readingPreferences, ...fields} = clone(value);

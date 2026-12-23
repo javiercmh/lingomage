@@ -515,7 +515,7 @@ function harness(paragraphs, visible = () => 1) {
         SPEECH_LANGUAGES: { de: 'de-DE' },
         state: { languageOrder: ['de'] },
         usage: { status: {} },
-        signals: { status: {}, data: { languages: { de: {} } }, ranked: () => [entry] },
+        signals: { status: {}, data: { languages: { de: {} } }, ranked: () => [entry], revisitQueue: () => [] },
         toast() {}
       }, { strict: true }));
 

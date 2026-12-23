@@ -1,0 +1,246 @@
+// Profile's weekly rhythm (PED-008) and revisit cards (PED-009): week summary, goal setting, revisit queue and what
+// the screen shows.
+import assert from 'node:assert/strict';
+import { loadFactory, deps } from './support/factory-harness.mjs';
+import { createTreeDom } from './support/tree-dom.mjs';
+import { weekSummary } from '../js/tracking/usage-stats.js';
+import { createSignalsTracker, rankItems, lookedUpWords, revisitItems, mergeSignals, REVISIT_LIMIT } from '../js/tracking/consultation-signals.js';
+import { rubyRange } from '../js/reader/reader-text.js';
+import { validSignals, validSettings, emptySignals, settingsSnapshot, mergeSettings } from '../js/core/workspace-storage.js';
+
+const usageOf = minutes => ({ version: 1, days: Object.fromEntries(Object.entries(minutes).map(([date, n]) => [date, { app: n * 60000, languages: { de: { reading: n * 60000 } } }])) });
+
+// 1. Weeks run Monday to Sunday; 2026-12-23 is a Wednesday.
+{
+  const week = weekSummary(usageOf({ '2026-12-20': 9, '2026-12-21': 5, '2026-12-22': 7, '2026-12-25': 30 }), '2026-12-23');
+  assert.equal(week.view, 'current');
+  assert.deepEqual(week.days.map(day => day.date), ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27']);
+  assert.equal(week.count, 2, 'Sunday belongs to last week and a future date counts nowhere');
+  assert.equal(week.daysLeft, 5);
+  assert.equal(week.run, 3, 'a day not yet read today does not end the run');
+}
+// Under a minute is not a reading day; a break shows last week, a longer one shows no figure.
+{
+  const usage = usageOf({ '2026-12-14': 4, '2026-12-17': 6 });
+  usage.days['2026-12-22'] = { app: 59999, languages: { de: { reading: 59999 } } };
+  const last = weekSummary(usage, '2026-12-23');
+  assert.deepEqual([last.view, last.count, last.run], ['last', 2, 0]);
+  assert.equal(weekSummary(usage, '2027-01-06').view, 'none');
+}
+// Languages are summed within a day.
+assert.equal(weekSummary({ version: 1, days: { '2026-12-23': { app: 80000, languages: { de: { reading: 40000 }, ja: { reading: 40000 } } } } }, '2026-12-23').count, 1);
+
+// 2. The goal and the last read story are ordinary settings; other versions' values are not rejected.
+assert.equal(validSettings({ weeklyReadingDays: 4, lastReadStoryId: 's1' }), true);
+assert.equal(validSettings({ weeklyReadingDays: 99 }), true, 'out of range is clamped on screen, never blocks the app');
+assert.equal(validSettings({ weeklyReadingDays: '4' }), false);
+{
+  const state = { targetLanguages: {}, languageOrder: [], learnerProfiles: {}, languageExpectations: {}, standardizedLevels: {} };
+  const snapshot = settingsSnapshot(state);
+  assert.deepEqual([snapshot.weeklyReadingDays, snapshot.lastReadStoryId], [0, '']);
+  const saved = settingsSnapshot({ ...state, weeklyReadingDays: 3 });
+  assert.equal(mergeSettings({ weeklyReadingDays: 3 }, settingsSnapshot({ ...state, weeklyReadingDays: 5 }), saved).weeklyReadingDays, 5);
+}
+
+// 3. Revisit queue: a saved meaning, not looked up or revisited today, longest since revisited first.
+const item = (word, extra = {}) => ({ kind: 'note', word, meaning: `${word}-meaning`, counts: { note: 1 }, days: ['2026-12-20'], first: '2026-12-20', last: '2026-12-20', contexts: [], ...extra });
+const signalsOf = items => ({ version: 1, languages: { de: { items: Object.fromEntries(items.map(entry => [entry.word, entry])) } } });
+{
+  const signals = signalsOf([item('a', { counts: { explain: 3 } }), item('b', { revisited: '2026-12-21' }), item('c', { meaning: '' }), item('d', { last: '2026-12-23' }), item('e', { revisited: '2026-12-23' }), item('f', { revisited: '2026-12-22' }), item('g')]);
+  assert.deepEqual(revisitItems(signals, 'de', '2026-12-23').map(entry => entry.word), ['a', 'g', 'b', 'f']);
+  assert.equal(revisitItems(signalsOf([...'abcdefgh'].map(word => item(word))), 'de', '2026-12-23').length, REVISIT_LIMIT);
+  assert.equal(validSignals(signals), true);
+  assert.equal(validSignals(signalsOf([item('a', { revisited: 'soon' })])), false);
+}
+// Revisiting stores a date only: ranking and the words sent to new stories stay as they were.
+{
+  const signals = signalsOf([item('a', { counts: { explain: 2 }, seenSinceLookup: 3 }), item('b')]);
+  let disk = signals;
+  const tracker = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, 23, 12) }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) },
+    persistence: { load: () => ({ status: 'valid', value: disk }), save: value => { disk = structuredClone(value); } } });
+  const before = structuredClone(tracker.data.languages.de.items.a), ranked = lookedUpWords(rankItems(tracker.data, 'de', '2026-12-23'));
+  assert.equal(tracker.revisit('de', 'a'), true);
+  assert.deepEqual(disk.languages.de.items.a, { ...before, revisited: '2026-12-23' });
+  assert.deepEqual(lookedUpWords(rankItems(tracker.data, 'de', '2026-12-23')), ranked);
+  assert.deepEqual(tracker.revisitQueue('de').map(entry => entry.word), ['b']);
+  assert.equal(tracker.revisit('de', 'missing'), false);
+}
+// Remembered words rest 7 days, doubling; a miss, a bare reveal or a later lookup does not rest.
+{
+  const due = extra => revisitItems(signalsOf([item('a', { last: '2026-10-01', ...extra })]), 'de', '2026-12-23').length;
+  assert.equal(due({ revisited: '2026-12-17', knew: 1 }), 0);
+  assert.equal(due({ revisited: '2026-12-16', knew: 1 }), 1);
+  assert.equal(due({ revisited: '2026-12-10', knew: 2 }), 0);
+  assert.equal(due({ revisited: '2026-12-09', knew: 2 }), 1);
+  assert.equal(due({ revisited: '2026-10-28', knew: 9 }), 1, 'the rest stops growing at 56 days');
+  assert.equal(due({ revisited: '2026-12-22', knew: 0 }), 1);
+  assert.equal(due({ revisited: '2026-12-22', knew: 3, last: '2026-12-22' }), 0, 'looked up the same day as the answer');
+  assert.equal(due({ revisited: '2026-12-21', knew: 3, last: '2026-12-22' }), 1, 'looked up again after it');
+  assert.equal(validSignals(signalsOf([item('a', { knew: -1 })])), false);
+}
+// Merging after a repaired file keeps the later revisit date and adds no empty field.
+{
+  const target = signalsOf([item('a', { revisited: '2026-12-21' }), item('b')]), source = signalsOf([item('a', { revisited: '2026-12-22' }), item('b')]);
+  mergeSignals(target, source);
+  assert.equal(target.languages.de.items.a.revisited, '2026-12-22');
+  assert.equal(Object.hasOwn(target.languages.de.items.b, 'revisited'), false);
+  assert.equal(validSignals(mergeSignals(emptySignals(), source)), true);
+}
+
+// 4. The screen.
+const dom = createTreeDom();
+Object.assign(globalThis, dom.globals);
+dom.window.matchMedia = () => ({ matches: false });
+const createStatsView = await loadFactory('js/screens/stats-view.js', 'createStatsView');
+const createVocabWarmup = await loadFactory('js/generation/vocab-warmup.js', 'createVocabWarmup');
+
+const elements = new Map();
+const $ = id => {
+  if (!elements.has(id)) { const node = dom.document.createElement(id.endsWith('dialog') ? 'dialog' : 'div'); node.id = id; dom.document.body.append(node); elements.set(id, node); }
+  return elements.get(id);
+};
+$('view-profile').className = 'view active';
+dom.document.querySelectorAll = selector => dom.document.body.querySelectorAll(selector.split(' ').at(-1));
+
+let today = '2026-12-23';
+const usage = { data: usageOf({ '2026-12-21': 5, '2026-12-22': 7 }), status: {}, observe() {}, today: () => today };
+let disk = signalsOf([item('Werkstatt'), item('Fluss')]);
+const signals = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, 23, 12) }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) },
+  persistence: { load: () => ({ status: 'valid', value: disk }), save: value => { disk = structuredClone(value); } } });
+const state = { languageOrder: ['de'], languageLocales: {}, stories: [{ id: 's1', title: 'Die Werkstatt', language: 'de' }], lastReadStoryId: 's1', weeklyReadingDays: 0 };
+const opened = [], toasts = [];
+let saves = 0;
+const revisitCards = createVocabWarmup({ SPEECH_LANGUAGES: { de: 'de-DE' }, state, toast() {},
+  signals: { record: ({ language, word, action }) => { if (action === 'warmup') signals.revisit(language, word); } } });
+const view = createStatsView(deps({ $, LANGUAGES: { de: 'German' }, SPEECH_LANGUAGES: { de: 'de-DE' }, state, usage, signals, revisitCards, toast: message => toasts.push(message),
+  openStory: story => opened.push(story.id), trySaveSettings: () => { saves++; return true; } }));
+
+const week = () => $('week-content');
+const words = () => week().textContent;
+view.renderStats();
+assert.match(words(), /This week2 reading days/);
+assert.equal(week().querySelector('.week-bars').getAttribute('role'), 'img');
+assert.match(week().querySelector('.week-bars').getAttribute('aria-label'), /^Monday: 5 minutes, Tuesday: 7 minutes, Wednesday: no reading$/);
+assert.doesNotMatch(words(), /in a row/, 'a run shows from three days');
+dom.dispatch(week().querySelector('.week-continue'), 'click');
+assert.deepEqual(opened, ['s1']);
+
+// The goal chooser survives a refresh; choosing saves once and leaves it open.
+dom.dispatch(week().querySelector('.week-goal-btn'), 'click');
+const select = week().querySelector('.week-goal-select');
+assert.equal(select.children.length, 8, 'no goal and one to seven days');
+view.renderStats();
+assert.equal(week().querySelector('.week-goal-select'), select, 'an unchanged refresh leaves the open chooser alone');
+select.value = '4'; dom.dispatch(select, 'change');
+assert.deepEqual([state.weeklyReadingDays, saves], [4, 1]);
+assert.equal(dom.document.activeElement, week().querySelector('.week-goal-select'), 'the chooser stays open and focused');
+assert.match(words(), /2 of 4 reading days/);
+dom.dispatch(week().querySelector('.week-goal-btn'), 'click');
+assert.equal(week().querySelector('.week-goal-select'), null);
+assert.equal(dom.document.activeElement, week().querySelector('.week-goal-btn'));
+
+// After a break the card shows last week and no zero or unmet goal; after a longer one no figure at all.
+today = '2026-12-28'; view.renderStats();
+assert.match(words(), /Last week2 reading days7 days left in this week\./);
+assert.doesNotMatch(words(), /of 4/);
+today = '2027-01-13'; view.renderStats();
+assert.equal(week().querySelector('.week-bars'), null);
+assert.doesNotMatch(words(), /\d/);
+// Without recorded time the card says where reading days will appear.
+today = '2026-12-23'; const recorded = usage.data; usage.data = { version: 1, days: {} }; view.renderStats();
+assert.match(words(), /Your reading days for the week appear here\./);
+usage.data = recorded;
+
+// Open cards hide the whole list, so nothing on screen or in a label gives a meaning away before it is revealed.
+const lookups = () => $('lookups-content');
+const spoken = node => [node.textContent, ...node.querySelectorAll('button').map(button => button.getAttribute('aria-label') || '')].join(' ');
+view.renderLookups();
+assert.equal(lookups().querySelector('.lookup-list'), null, 'due cards are open instead of the list');
+assert.equal($('lookups-footer').hidden, true);
+assert.doesNotMatch(spoken(lookups()), /-meaning/);
+const card = lookups().querySelector('.warmup-card'), word = card.children[0].textContent;
+dom.dispatch(card, 'click');
+assert.ok(spoken(card).includes(`${word}-meaning`));
+assert.equal(disk.languages.de.items[word.toLowerCase()].revisited, '2026-12-23');
+assert.deepEqual(disk.languages.de.items[word.toLowerCase()].counts, { note: 1 });
+view.renderLookups();
+assert.ok(lookups().querySelector('.vocab-warmup'), 'a repaint keeps the cards');
+// Answers appear with the meaning; changing one does not count twice; the last one closes the cards.
+const answers = () => lookups().querySelector('.warmup-answers');
+const [missed, knew] = answers().children;
+assert.equal(answers().classList.contains('is-waiting'), false);
+dom.dispatch(knew, 'click');
+assert.equal(disk.languages.de.items[word.toLowerCase()].knew, 1);
+assert.equal(answers().classList.contains('is-waiting'), true, 'the next card starts unanswered');
+dom.dispatch(lookups().querySelectorAll('.warmup-card')[0], 'click'); // back to the first card
+dom.dispatch(lookups().querySelectorAll('.warmup-card')[0], 'click');
+assert.equal(knew.getAttribute('aria-pressed'), 'true');
+dom.dispatch(knew, 'click');
+assert.equal(disk.languages.de.items[word.toLowerCase()].knew, 1);
+const other = lookups().querySelectorAll('.warmup-card')[1], second = other.children[0].textContent;
+dom.dispatch(other, 'click');
+dom.dispatch(missed, 'click');
+assert.equal(disk.languages.de.items[second.toLowerCase()].knew, 0);
+assert.ok(lookups().querySelector('.lookup-list'), 'all answered: the list is back');
+assert.deepEqual(toasts, ['All cards answered.']);
+// Nothing is due again today, so put the words back for the close and leave checks.
+for (const entry of Object.values(signals.data.languages.de.items)) { delete entry.revisited; delete entry.knew; }
+view.renderLookups();
+dom.dispatch(lookups().querySelector('[data-revisit="de"]'), 'click');
+dom.dispatch(lookups().querySelector('.warmup-done'), 'click');
+assert.match(lookups().textContent, /Fluss-meaning/);
+assert.equal($('lookups-footer').hidden, false);
+assert.equal(dom.document.activeElement, lookups().querySelector('[data-revisit="de"]'));
+// Closed cards stay closed through a repaint, and open again on the next visit to Profile.
+view.renderLookups();
+assert.ok(lookups().querySelector('.lookup-list'));
+view.endRevisit(); view.renderLookups();
+assert.ok(lookups().querySelector('.vocab-warmup'));
+
+// 5. Readings are saved as they stood in the text and show on the answer side only.
+{
+  const story = '彼は食べました。今日は勉強。';
+  const segments = [{ text: '彼', reading: 'かれ' }, { text: 'は' }, { text: '食べました', reading: 'たべました' }, { text: '。' }, { text: '今日', reading: 'きょう' }, { text: 'は' }, { text: '勉強', reading: 'べんきょう' }, { text: '。' }];
+  const at = text => [story.indexOf(text), story.indexOf(text) + text.length];
+  assert.deepEqual(rubyRange(story, segments, ...at('食べました')), [{ text: '食', reading: 'た' }, { text: 'べました' }]);
+  assert.deepEqual(rubyRange(story, segments, ...at('今日')), [{ text: '今日', reading: 'きょう' }]);
+  assert.equal(rubyRange(story, segments, ...at('勉')), undefined, 'part of a compound is never guessed');
+  assert.equal(rubyRange(story, segments, ...at('ました')), undefined, 'no kanji');
+  assert.equal(rubyRange(story, null, ...at('今日')), undefined);
+
+  disk = emptySignals();
+  signals.retryLoad(); signals.clearLanguage('de');
+  let now = Date.UTC(2026, 11, 1, 12), store = emptySignals();
+  const tracker = createSignalsTracker({ clock: { now: () => now }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) },
+    persistence: { load: () => ({ status: 'valid', value: store }), save: value => { store = structuredClone(value); } } });
+  const look = (extra, sentence) => { now += 86400000; tracker.record({ language: 'ja', kind: 'note', word: '今日', meaning: 'today', action: 'note', sentence, where: 's/v', ...extra }); };
+  look({ ruby: [{ text: '今日', reading: 'きょう' }] }, 'a');
+  look({ ruby: [{ text: '今日', reading: 'こんにち' }] }, 'b');
+  const saved = store.languages.ja.items['今日'];
+  assert.equal(saved.meanings[0].ruby[0].reading, 'こんにち', 'the reading of the latest context');
+  assert.deepEqual(saved.contexts.map(context => context.ruby[0].reading), ['こんにち', 'きょう'], 'each sentence keeps its own');
+  tracker.record({ language: 'ja', kind: 'note', word: '今日', meaning: 'today', action: 'warmup' });
+  assert.equal(store.languages.ja.items['今日'].meanings[0].ruby[0].reading, 'こんにち', 'a card without a place in the text keeps it');
+  assert.equal(validSignals(store), true);
+  store.languages.ja.items['今日'].meanings[0].ruby = [{ reading: 'x' }];
+  assert.equal(validSignals(store), false);
+
+  const ja = emptySignals();
+  const noted = (word, ruby) => ({ ...item(word), meanings: [{ text: `${word}-meaning`, count: 1, ruby }] });
+  ja.languages.ja = { items: { 今日: noted('今日', [{ text: '今日', reading: 'きょう' }]), 食べる: noted('食べる', [{ text: '食', reading: 'た' }, { text: 'べました' }]) } };
+  const jaSignals = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, 23, 12) }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) },
+    persistence: { load: () => ({ status: 'valid', value: ja }), save() {} } });
+  const jaView = createStatsView(deps({ $, LANGUAGES: { ja: 'Japanese' }, SPEECH_LANGUAGES: { ja: 'ja-JP' }, state: { ...state, languageOrder: ['ja'] }, usage, signals: jaSignals, revisitCards, toast() {}, trySaveSettings: () => true }));
+  jaView.renderLookups();
+  const cardFor = word => lookups().querySelectorAll('.warmup-card').find(node => node.textContent.includes(word));
+  const same = cardFor('今日'), inflected = cardFor('食べる');
+  assert.equal(same.children[0].classList.contains('is-unrevealed'), true);
+  assert.doesNotMatch(same.getAttribute('aria-label'), /きょう/);
+  assert.equal(inflected.querySelector('.warmup-form').classList.contains('is-waiting'), true);
+  assert.equal(inflected.children[0].textContent, '食べる', 'no reading on the front');
+  const first = lookups().querySelectorAll('.warmup-card')[0];
+  dom.dispatch(first, 'click');
+  if (first === same) { assert.equal(first.children[0].classList.contains('is-unrevealed'), false); assert.match(first.getAttribute('aria-label'), /今日 \(きょう\)/); }
+  else { assert.equal(first.querySelector('.warmup-form').classList.contains('is-waiting'), false); assert.match(first.getAttribute('aria-label'), /食べる \(たべました\)/); }
+}
+console.log('profile rhythm: ok');

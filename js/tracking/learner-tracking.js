@@ -6,7 +6,7 @@ import { SIGNALS_PATH, USAGE_PATH } from '../core/workspace-storage.js';
 import { canonicalRange } from '../reader/reader-player.js';
 import { createSignalsTracker } from './consultation-signals.js';
 import { createUsageTracker } from './usage-tracker.js';
-import { findGlossaryMatches } from '../reader/reader-text.js';
+import { findGlossaryMatches, rubyRange } from '../reader/reader-text.js';
 import { speech } from '../bridge.js';
 import { baseLanguage, languageKey, resolveLocale } from '../core/locales.js';
 
@@ -36,7 +36,9 @@ export function createLearnerTracking({
     const story = readerStory(), version = story && activeVersion(activeChapter(story)); if (!version) return;
     const sentence = info && Number.isInteger(info.start) ? sentenceContext(version.story, info.start, info.end) : '';
     const paragraphIndex = paragraphIndexAt(version.story, info?.start);
-    for (const note of notes) if (note?.word && note.meaning) recordLookup({language:languageKey(story.language), kind:'note', word:note.word, meaning:note.meaning, ...(note.lang ? {lang:note.lang} : {}), action, sentence, where:`${story.id}/${version.id}`, paragraphIndex});
+    // The reading of the word as it stands there (the offsets of a title lookup do not match the story).
+    const ruby = info && version.story.slice(info.start, info.end) === info.surface ? rubyRange(version.story, version.storySegments, info.start, info.end) : undefined;
+    for (const note of notes) if (note?.word && note.meaning) recordLookup({language:languageKey(story.language), kind:'note', word:note.word, meaning:note.meaning, ...(note.lang ? {lang:note.lang} : {}), action, sentence, where:`${story.id}/${version.id}`, paragraphIndex, ruby});
   }
   // Paragraphs on screen long enough to read count as exposure for tracked items (PED-005).
   const exposure = createExposureTracker({onRead:(paragraph, context) => {
@@ -84,7 +86,8 @@ export function createLearnerTracking({
     const version = story?.chapters?.find(item => item.id === passage.chapterId)?.versions.find(item => item.id === passage.versionId);
     const sentence = passage.sentence || (version && Number.isInteger(passage.start) ? sentenceContext(version.story, passage.start, passage.end) : '');
     const paragraphIndex = version ? paragraphIndexAt(version.story, passage.start) : undefined;
-    recordLookup({language:languageKey(passage.language || story?.language), kind:'selection', word:passage.text, action, sentence, where:`${passage.storyId}/${passage.versionId}`, paragraphIndex});
+    const ruby = version && version.story.slice(passage.start, passage.end) === passage.text ? rubyRange(version.story, version.storySegments, passage.start, passage.end) : undefined;
+    recordLookup({language:languageKey(passage.language || story?.language), kind:'selection', word:passage.text, action, sentence, where:`${passage.storyId}/${passage.versionId}`, paragraphIndex, ruby});
   }
   return {
     recordNoteLookup, recordSelectionLookup, signals, startExposure, stopExposure, trackedSpeech, usage

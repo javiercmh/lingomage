@@ -18,7 +18,7 @@ const profile = html.slice(html.indexOf('id="view-profile"'), html.indexOf('id="
 const settings = html.slice(html.indexOf('id="view-settings"'), html.indexOf('</main>'));
 const at = (text, needle) => { const index = text.indexOf(needle); assert.ok(index >= 0, `missing ${needle}`); return index; };
 assert.ok(at(profile, 'id="my-lookups"') < at(profile, 'id="profile-languages-link"'), 'progress precedes the My languages row');
-for (const id of ['open-settings', 'usage-notice', 'usage-ranges', 'usage-content']) at(profile, `id="${id}"`);
+for (const id of ['open-settings', 'usage-notice', 'week-content']) at(profile, `id="${id}"`);
 for (const id of ['target-language-options', 'target-language-add', 'language-order-status', 'explanation-language']) at(settings, `id="${id}"`);
 assert.match(profile, /id="open-settings"[^>]*aria-label="Settings"/, 'gear has an accessible name');
 for (const id of ['settings-back', 'story-model-open', 'light-model-open', 'ai-setup']) at(settings, `id="${id}"`);

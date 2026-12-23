@@ -79,7 +79,8 @@ not systematic, unless a review says otherwise.
 | Story memory: rolling summaries, compaction, event importance and graph structure | [Story memory](story-memory.md) | [PED-003](../pedagogy/PED-003-story-memory-and-paths.md) |
 | Lookups, probable-reading exposure and learner modelling | [Consultation signals](consultation-signals.md) | [PED-005](../pedagogy/PED-005-consultation-signals.md) |
 | Reading time as a sign of text difficulty | [Reading time and difficulty](reading-time-difficulty.md) | [PED-005](../pedagogy/PED-005-consultation-signals.md) (data collection only) |
-| Spaced retrieval and review (not implemented) | [Spaced review](spaced-review.md) | [Future directions](../product/future-directions.md) |
+| Spaced retrieval and review (only optional revisit cards) | [Spaced review](spaced-review.md) | [PED-009](../pedagogy/PED-009-revisit-cards.md), [future directions](../product/future-directions.md) |
+| Progress displays, goals, streaks and returning | [Learner motivation](learner-motivation.md) | [PED-008](../pedagogy/PED-008-weekly-reading-rhythm.md), [PED-009](../pedagogy/PED-009-revisit-cards.md) |
 | Explicit instruction, corrective feedback, listening and production (not implemented) | [Instruction, feedback, listening and production](instruction-feedback-listening-production.md) | [Future directions](../product/future-directions.md) |
 | Retention, transfer, spontaneous production and measurement (not implemented) | [Measuring learning](measuring-learning.md) | [Learning evaluation plan](../evaluation/learning-evaluation-plan.md) |
 | Long-term product direction | [Future directions](../product/future-directions.md) | Horizons |

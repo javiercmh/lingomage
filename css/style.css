@@ -1085,8 +1085,6 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 .reader-panel.has-settings-notice.has-generation-status { padding-bottom: calc(var(--settings-notice-height, 220px) + 56px + var(--generation-bar-height, 64px) + var(--sa-bottom)); }
 .reader-panel.has-generation-status .settings-notice-reader { bottom: calc(20px + var(--generation-bar-height, 64px) + var(--sa-bottom)); }
 
-.stats-ranges { grid-template-columns: repeat(3, 1fr); margin: 0 0 10px; }
-.stats-ranges .segment { padding: 0 4px; font-size: 13px; }
 .stats-total { margin: 4px 0 0; font-size: 28px; font-weight: 720; letter-spacing: -.02em; }
 .stats-list, .stats-list ul { margin: 0; padding: 0; list-style: none; }
 .stats-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
@@ -1101,8 +1099,6 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 .stats-section { padding: 14px 16px 6px; margin-bottom: 0; }
 .stats-section .settings-section-label { margin-bottom: 2px; }
 .stats-section .stats-total { margin: 0 0 8px; font-size: 26px; }
-.stats-subtitle { margin: 0; color: var(--muted); font-size: 12px; font-weight: 650; }
-.stats-activities { margin-top: 4px; border-top: 1px solid var(--line); }
 .profile-heading .icon-btn { flex: none; color: var(--ink); }
 .profile-heading .gear-icon { fill: currentColor; stroke: none; }
 .profile-section-title { margin: 0 2px 10px; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
@@ -1142,6 +1138,34 @@ select.field.target-explanation { padding-right: 40px; }
 .stats-list .lookup-item .lookup-meaning { color: var(--muted); font-size: 14px; font-weight: 400; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stats-list .lookup-list .lookup-row > .lookup-count { color: var(--muted); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .lookup-empty { margin: 0; }
+.week-section { margin-bottom: 10px; padding-bottom: 12px; }
+.week-section .helper { margin: 0; }
+.week-bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin-top: 12px; }
+.week-day { display: grid; grid-template-rows: 96px auto; justify-items: center; text-align: center; }
+.week-plot { display: flex; width: 100%; flex-direction: column; align-items: center; justify-content: flex-end; border-bottom: 1px solid var(--line); }
+.week-bar { width: min(22px, 70%); border-radius: 4px 4px 0 0; background: var(--accent); }
+.week-value { margin-bottom: 3px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.week-name { margin-top: 6px; color: var(--muted); font-size: 11px; }
+.week-day.is-today .week-name { color: var(--ink); font-weight: 700; }
+.week-section .week-run { margin-top: 10px; }
+.week-goal-btn { width: auto; min-height: 44px; margin: 4px 0 0 -14px; }
+.week-goal-select { margin-bottom: 4px; }
+.week-continue { margin-top: 6px; border-top: 1px solid var(--line); }
+.revisit-start { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 4px 0 8px 14px; }
+.revisit-start .small-btn { min-height: 44px; }
+.revisit-start .helper { margin: 0; }
+.lookup-section.is-revisiting { padding-bottom: 14px; }
+/* Readings on the answer side only: both keep their space until the card is revealed. */
+.warmup-front.is-unrevealed rt, .warmup-form.is-waiting { visibility: hidden; }
+.warmup-form { color: var(--ink); font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }
+.warmup-form ruby rt { color: var(--accent-text); font: 500 10px sans-serif; }
+.warmup-form.hide-furigana rt { display: none; }
+.lookup-section .vocab-warmup { margin: 0; }
+.warmup-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.warmup-answers.is-waiting { visibility: hidden; }
+.warmup-answer { min-height: 44px; }
+.warmup-answer[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); }
+.warmup-head .warmup-done { width: auto; min-height: 44px; margin: -10px -8px -8px auto; }
 .lookup-dialog .dialog-head { gap: 8px; margin-bottom: 6px; }
 .lookup-dialog .dialog-head .round-btn { margin-left: 0; }
 .lookup-dialog .dialog-head .icon-btn { flex: none; width: 44px; height: 44px; color: var(--ink); }

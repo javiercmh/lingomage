@@ -68,6 +68,7 @@ export function createTreeDom() {
     getAttribute(name) {
       if (name === 'class') return this.className || null; if (name === 'id') return this.id || null;
       if (name === 'tabindex' && this.tabIndex >= 0) return String(this.tabIndex);
+      if (name.startsWith('data-')) { const key = name.slice(5).replace(/-(\w)/g, (_, letter) => letter.toUpperCase()); if (Object.hasOwn(this.dataset, key)) return String(this.dataset[key]); }
       return this.attributes.has(name) ? this.attributes.get(name) : null;
     }
     removeAttribute(name) { this.attributes.delete(name); }
@@ -86,6 +87,14 @@ export function createTreeDom() {
       }
       this.childNodes = merged;
     }
+    get children() { return this.childNodes.filter(node => node.nodeType === 1); }
+    get classList() {
+      const names = () => this.className.split(/\s+/).filter(Boolean), set = list => { this.className = list.join(' '); };
+      return { contains: name => names().includes(name), add: (...add) => set([...new Set([...names(), ...add])]), remove: (...drop) => set(names().filter(name => !drop.includes(name))),
+        toggle: (name, force) => { const on = force ?? !names().includes(name); set(on ? [...new Set([...names(), name])] : names().filter(item => item !== name)); return on; } };
+    }
+    prepend(...nodes) { const rest = [...this.childNodes]; rest.forEach(node => node.remove()); this.append(...nodes, ...rest); }
+    replaceChildren(...nodes) { [...this.childNodes].forEach(node => node.remove()); this.append(...nodes); }
     focus() { document.activeElement = this; }
     getBoundingClientRect() { return this.rect; }
     get nodeName() { return this.tagName.toUpperCase(); }

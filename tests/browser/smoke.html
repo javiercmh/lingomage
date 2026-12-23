@@ -184,8 +184,9 @@ document.querySelector('#run').addEventListener('click',async event=>{
   {
    // A failed settings write: every control, focus and unrelated typing are restored; Retry repeats the intended change.
    await write('data/settings.json',JSON.stringify({targetLanguages:{de:'enabled',ja:'enabled'},standardizedLevels:{de:'A1',ja:'N5'},readingPreferences:{followAlong:false}}));await reload();
-   const stored=await read('data/settings.json');
    tab('library');doc().querySelector('.story-open').click();await until(()=>field('reader-dialog').open && field('reader-story').textContent.trim(),'The saved story did not open');
+   // Opening saves which story was read last, so the file to compare with is the one after it.
+   const stored=await read('data/settings.json');
    field('reader-preferences-toggle').click();const slider=field('reader-text-size'),furigana=field('furigana-toggle');slider.focus();
    const startSize=slider.value,startFurigana=furigana.checked,typing=field('expectations-ja');typing.value='informal tone';fire(typing,'input');
    failSettingsWrites(true);
@@ -233,7 +234,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
    pass('Unknown and legacy nested settings survive ordinary saves; Stop learning still removes only the chosen language');
   }
   {
-   // Profile: navigation, period changes, language disclosures and focus. The page is parked on about:blank first so
+   // Profile: navigation, the week card and focus. The page is parked on about:blank first so
    // its own usage save cannot overwrite the disposable fixture, which uses past dates so counts are deterministic.
    const key=days=>{const date=new Date();date.setDate(date.getDate()-days);return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');};
    const min=60000;
@@ -260,32 +261,9 @@ document.querySelector('#run').addEventListener('click',async event=>{
    assert(doc().activeElement===field('settings-back') && /Back to Profile/.test(field('settings-back').textContent),'Settings did not focus Back to Profile');
    field('settings-back').click();
    assert(field('view-profile').classList.contains('active') && doc().activeElement===gear,'Back to Profile did not return focus to the gear');
-   // Periods: the radiogroup moves and selects with arrow keys, keeping focus on the group.
-   const radios=[...field('usage-ranges').querySelectorAll('[role="radio"]')];
-   assert(radios.length===3 && radios.every(item=>item.getBoundingClientRect().height>=44),'Time period options are missing or under 44px');
-   const key_=(control,name)=>control.dispatchEvent(new KeyboardEvent('keydown',{key:name,bubbles:true,cancelable:true}));
-   const rows=()=>[...field('usage-content').querySelectorAll('.stats-language-toggle')];
-   const row=name=>rows().find(item=>item.dataset.key===name);
-   radios[0].focus();key_(radios[0],'ArrowRight');
-   assert(radios[1].getAttribute('aria-checked')==='true' && doc().activeElement===radios[1],'ArrowRight did not select and focus Last 7 days');
-   assert(row('language-de') && row('language-ja') && !row('language-ru') && /1 hour 30 minutes/.test(row('language-de').textContent) && /30 minutes/.test(row('language-ja').textContent),'Last 7 days figures are wrong');
-   // Disclosures: native buttons (Enter/Space activate), 44px, aria-expanded/controls, hidden until opened.
-   const de=row('language-de'), panel=field(de.getAttribute('aria-controls'));
-   assert(de.tagName==='BUTTON' && de.getBoundingClientRect().height>=44 && de.getAttribute('aria-expanded')==='false' && panel.hidden,'German row is not a collapsed 44px disclosure');
-   de.focus();de.click();
-   assert(de.getAttribute('aria-expanded')==='true' && !panel.hidden && /Reading/.test(panel.textContent) && /90|1 hour 30/.test(panel.textContent),'German disclosure did not reveal its Reading breakdown');
-   const activity=row('activity');assert(activity.getAttribute('aria-expanded')==='false' && field(activity.getAttribute('aria-controls')).hidden,'By activity is not a collapsed disclosure');
-   activity.click();assert(!field(activity.getAttribute('aria-controls')).hidden && /Reading/.test(field(activity.getAttribute('aria-controls')).textContent),'By activity did not reveal Reading');
-   // A period change rebuilds the content: focus on a still-present row and every open state are kept.
-   de.focus();radios[2].click();
-   const deAll=row('language-de');
-   assert(deAll!==de && doc().activeElement===deAll && deAll.getAttribute('aria-expanded')==='true' && row('activity').getAttribute('aria-expanded')==='true','Period change lost focus or expanded state');
-   assert(/2 hours 30 minutes/.test(deAll.textContent) && row('language-ru') && /10 minutes/.test(row('language-ru').textContent),'All time keeps disabled-language history');
-   // A focused row that does not exist in the new period hands focus to the selected period.
-   row('language-ru').focus();radios[1].click();
-   assert(!row('language-ru') && doc().activeElement===radios[1],'Focus was lost when the focused language row left the view');
-   radios[1].focus();key_(radios[1],'ArrowLeft');assert(radios[0].getAttribute('aria-checked')==='true' && doc().activeElement===radios[0],'ArrowLeft did not return to Today');
-   pass('Profile: three-tab navigation, gear/Back focus, period keys, language and activity disclosures, and focus/expanded state across rebuilds');
+   // Practice is the week card alone: no period tabs or time totals.
+   assert(field('week-content').querySelector('.week-section') && !field('usage-ranges') && !field('usage-content'),'My practice is not the week card alone');
+   pass('Profile: three-tab navigation, gear/Back focus and the week card');
   }
   {
    // My languages opened from Create: a level picked for one story survives edits there; a changed saved level applies.

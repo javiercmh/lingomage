@@ -52,6 +52,26 @@ export function lookedUpWords(ranked, limit = PLANNED_LOOKUPS) {
   return ranked.slice(0, limit).map(item => ({word:clip(item.word), ...(item.meaning ? {meaning:clip(item.meaning)} : {})}));
 }
 
+// Revisit cards in Profile (PED-009): ranked words with a saved meaning that are due, the longest since revisited
+// first. A word not remembered, or only revealed, is due the next day; each remembered answer in a row (`knew`) rests
+// it twice as long as the one before. A lookup after the revisit ends the rest. The limit and gaps are product
+// assumptions, not a fitted schedule.
+export const REVISIT_LIMIT = 5;
+export const REVISIT_REST_DAYS = [7, 14, 28, 56];
+function revisitDue(item, today) {
+  if (item.last >= today) return false;
+  if (!item.revisited) return true;
+  if (item.revisited >= today) return false;
+  if (!item.knew || item.last > item.revisited) return true;
+  return daysBetween(item.revisited, today) >= REVISIT_REST_DAYS[Math.min(item.knew, REVISIT_REST_DAYS.length) - 1];
+}
+export function revisitItems(signals, language, today, limit = REVISIT_LIMIT) {
+  return rankItems(signals, language, today)
+    .filter(item => item.meaning && revisitDue(item, today))
+    .sort((a, b) => (a.revisited || '').localeCompare(b.revisited || ''))
+    .slice(0, limit);
+}
+
 // Non-overlapping occurrences of `needle` in `haystack` (both already normalized).
 function occurrences(haystack, needle) {
   if (!needle) return 0;
@@ -71,7 +91,7 @@ function combineMeanings(newer, older) {
     if (!same) { merged.push({...entry}); continue; }
     same.count += entry.count;
     same.first = [same.first, entry.first].filter(Boolean).sort()[0];
-    if ((entry.last || '') > (same.last || '')) { same.last = entry.last; if (entry.sentence) same.sentence = entry.sentence; }
+    if ((entry.last || '') > (same.last || '')) { same.last = entry.last; if (entry.sentence) same.sentence = entry.sentence; if (entry.ruby) same.ruby = entry.ruby; }
     else if (!same.sentence && entry.sentence) same.sentence = entry.sentence;
   }
   return merged.sort((a, b) => (b.last || '').localeCompare(a.last || ''));
@@ -89,6 +109,11 @@ function mergeItem(old, item) {
   const contexts = newer ? [...(item.contexts || []), ...(old.contexts || [])] : [...(old.contexts || []), ...(item.contexts || [])];
   old.contexts = contexts.filter((c, i) => contexts.findIndex(o => o.sentence === c.sentence) === i).slice(0, CONTEXTS_KEPT);
   old.exposures = (old.exposures || 0) + (item.exposures || 0);
+  // The answer goes with the later revisit.
+  if (item.revisited && !(old.revisited > item.revisited)) {
+    old.revisited = item.revisited;
+    if (item.knew === undefined) delete old.knew; else old.knew = item.knew;
+  }
   if (newer) old.seenSinceLookup = item.seenSinceLookup ?? old.seenSinceLookup;
   if (item.kind === 'note' && (old.kind !== 'note' || newer)) old.word = item.word;
   if (item.kind === 'note') old.kind = 'note';
@@ -220,7 +245,8 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
     // meaning) or 'selection' (canonical selected text, without readings); both are keyed by text.
     // `where` is "storyId/versionId" and `paragraphIndex` the paragraph the lookup came from, when known; the
     // pair is counted per action in paragraphLookups so lookups can be set against reading time.
-    record({language, kind, word, meaning = '', lang = '', action, sentence = '', where = '', paragraphIndex}) {
+    // `ruby` is the furigana of the word as it stood there, kept with that meaning and sentence.
+    record({language, kind, word, meaning = '', lang = '', action, sentence = '', where = '', paragraphIndex, ruby}) {
       if (!LANGUAGE_ID.test(language || '') || !['note', 'selection'].includes(kind) || !/^[a-z][a-z0-9-]{0,31}$/.test(action || '')) return false;
       const text = lexicalText(kind === 'note' ? nfc(word).trim() : selectionText(word), language);
       if (!text) return false;
@@ -238,6 +264,8 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
         if (gloss) {
           const list = meaningsOf(item), entry = list.find(m => m.text === gloss) || {text:gloss, ...(lang ? {lang} : {}), count:0, first:date};
           entry.count += 1; entry.last = date; if (context) entry.sentence = context;
+          // A lookup in the text replaces the earlier reading; one without a place in the text leaves it.
+          if (ruby) entry.ruby = ruby; else if (where) delete entry.ruby;
           item.meanings = [entry, ...list.filter(m => m !== entry)];
           item.meaning = gloss;
         }
@@ -250,7 +278,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
         const counts = ((languageData(language).paragraphLookups ||= {})[where] ||= {})[paragraphIndex] ||= {};
         counts[action] = (counts[action] || 0) + 1;
       }
-      if (context && item.contexts?.[0]?.sentence !== context) item.contexts = [{sentence:context, date}, ...(item.contexts || []).filter(old => old.sentence !== context)].slice(0, CONTEXTS_KEPT);
+      if (context && (item.contexts?.[0]?.sentence !== context || ruby)) item.contexts = [{sentence:context, date, ...(ruby ? {ruby} : {})}, ...(item.contexts || []).filter(old => old.sentence !== context)].slice(0, CONTEXTS_KEPT);
       recorded();
       return true;
     },
@@ -304,6 +332,18 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
     },
     storyReadingTime(language, storyId) { return storyReadingTime(data, language, storyId); },
     ranked(language, limit) { return rankItems(data, language, today(), limit); },
+    revisitQueue(language) { return blocked ? [] : revisitItems(data, language, today()); },
+    // A revealed revisit card stores its date, an answered one also the run of remembered answers. Neither is a
+    // lookup, so counts, ranking and new stories stay as they were.
+    revisit(language, word, knew) {
+      const item = data.languages[language]?.items?.[itemKey(word, language)];
+      if (blocked || !item) return false;
+      if (item.revisited === today() && (knew === undefined || item.knew === knew)) return true;
+      item.revisited = today();
+      if (knew !== undefined) item.knew = knew;
+      recorded();
+      return true;
+    },
     readingTotals(language) { return data.languages[language]?.reading || {}; },
     clearLanguage(language) {
       if (blocked || !data.languages[language]) return false;

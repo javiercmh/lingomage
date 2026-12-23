@@ -1,0 +1,40 @@
+# PED-009: Optional revisit cards for looked-up words
+
+- Date: 2026-12-23
+- Status: implemented; learning benefit untested
+- Scope: all learners and target languages; Profile → Most looked up
+- Evidence basis: evidence-informed extrapolation; selection rules are product assumptions
+
+## Decision and learner need
+
+Looked-up words are a record of what was hard. The learner asked for a way to meet them again. When a language has eligible words, its cards are already open in place of the list (learner decision, 2026-12-23): the word, the learner recalls the meaning, a tap shows it. After the reveal the learner can answer whether they remembered it (learner decision, 2026-12-23). It is optional and nothing is scored: the answer describes that one attempt, is used only to decide when the word returns, and is never shown as a word's state (`DESIGN.md` principle "Never label learning state").
+
+- **Cards replace the list**, because its meanings would give the answers away. Closing or finishing them shows the list, with a button for eligible words, until the learner leaves Profile; then the next language with eligible words opens.
+- **Japanese readings show on the answer side only** (learner decision, 2026-12-23): the reading in the context the shown meaning comes from, on the headword when it stood in that form, otherwise on the form it had. The furigana setting applies. A lookup saved without a reading shows none until the word is looked up again.
+- **Eligible:** words and passages with a saved meaning, neither looked up nor revisited today, and not resting. At most five, longest since revisited first, then in [PED-005](PED-005-consultation-signals.md) order.
+- **Resting:** not remembered, or revealed without an answer, returns the next day. Remembered rests 7 days, doubling with each remembered answer in a row up to 56. A lookup after the revisit ends the rest.
+- **A reveal stores its date, an answer also the run of remembered answers.** Neither is a lookup: counts, ranking and the words sent to new stories are unchanged, so revisiting cannot keep a word on top. Listening stores nothing. A card passed without a reveal stays eligible. The cards close after the last answer.
+
+## Evidence and limits
+
+- Reprocessing looked-up words after reading improved retention (`petersEtAl2009InputPlus`, [DOI](https://doi.org/10.1111/j.1467-9922.2009.00502.x); `eckerthTavakoli2012Elaboration`, [DOI](https://doi.org/10.1177/1362168811431377)). Their tasks were richer than a flip card.
+- Spaced practice has a medium-to-large effect overall (`kimWebb2022SpacedPractice`, [DOI](https://doi.org/10.1111/lang.12479); [spaced review](../research/spaced-review.md)). That review says no interval or daily dose should be taken from it; the gaps, their doubling and the limit of five are product assumptions.
+- Self-rating after a reveal is not a test: learners can misjudge what they recalled. Its accuracy here was not reviewed.
+- Retrieval during reading raised learning after one gloss (`barcroft2015RetrievalReading`, [DOI](https://doi.org/10.1111/flan.12139)), but was no better than inference in small laboratory studies (`vanDenBroekEtAl2022RetrievalContext`, [DOI](https://doi.org/10.1111/cogs.13135)).
+- Meanings are model-written and unchecked against a dictionary. Readings are the chapter's model-written furigana, unchecked.
+
+## Implementation
+
+- `revisitItems` and `revisit` in `js/tracking/consultation-signals.js` (optional item fields `revisited`, a local date, and `knew`, the run of remembered answers).
+- Cards reuse the warm-up carousel (`js/generation/vocab-warmup.js`, [PED-006](PED-006-vocabulary-warm-up.md)); entry and hiding in `js/screens/stats-view.js`. No request and no prompt change.
+- Tests: `tests/profile-rhythm.mjs`.
+
+## Alternatives and revisit conditions
+
+A fitted schedule was left out: it needs a recall history and a validated model. Revisit if self-ratings or the gaps prove misleading, or once a delayed comparison with re-reading exists ([evaluation gates](../evaluation/learning-evaluation-plan.md#evaluation-gates)). Evaluation pending.
+
+## Decision history
+
+- 2026-12-23: implemented.
+- 2026-12-23: answer buttons added at the learner's request; remembered words rest longer.
+- 2026-12-23: cards open by default instead of the list, and readings saved with lookups, at the learner's request.

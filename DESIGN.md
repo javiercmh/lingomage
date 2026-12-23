@@ -14,7 +14,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 - **Shared components:** use the shared classes, never feature-specific replacements: `small-btn` for row actions (`small-btn-quiet` borderless for a secondary text action, `small-btn-strong` accent-tinted for a row's main action), `round-btn` for close, `icon-btn` for icon-only actions, and the shared fields, `switch` and `settings-check` (see [Switch or checkbox](#switch-or-checkbox)).
 - **Icons:** one stroked SVG set: the shared speaker for every listen action, the reader's chevrons for previous, next, disclosure, back and navigation rows, the app's share glyph for every share action, × for close and cancel. No emoji. Every icon-only button has an English accessible name that states its scope; an icon never carries an action, error cause, destructive consequence or unavailable feature alone.
 - **Copy:** say what learners need to decide or recover: what happened, what is kept, what an action does, consequences they cannot infer. Prefer a clearer label, visible state or familiar symbol over instructions. Short, plain and calm; no exclamation marks or blame. Never promise what the platform cannot guarantee (background work finishing, nothing lost). Interface and glossary text are English.
-- **Never label learning state:** no wording that calls the learner's progress started, completed, known, unknown, learned, correct or mastered, and no "last studied". Time and lookup figures are factual counts.
+- **Never label learning state:** no wording that calls the learner's progress started, completed, known, unknown, learned, correct or mastered, and no "last studied". Time and lookup figures are factual counts. The one exception is the learner's own answer after revealing a revisit card: it rates that attempt and never appears as a word's state.
 - **Don't move the learner:** results, background updates and repaints keep the learner's scroll position, focus, selection and open layer. Navigate only when the learner asked for it or is visibly watching the thing that finished. Never auto-scroll to loading content, and never rebuild under an open note, menu or selection: defer the update until it closes.
 - **Controls:** at least 44px touch targets (also at 320px width and enlarged text), visible keyboard focus, accessible labels in the App language, reduced motion respected (instant scrolls, no pulses or shimmer). No system `alert()`/`confirm()`. Render learner and model text with `textContent` or text nodes.
 - **Layout:** mobile first. Combine host and browser safe-area insets, reserve space for the bottom bar and any floating bar so the last content stays reachable, never cause horizontal page scrolling. Browser pinch zoom works everywhere; reader text size is a separate preference.
@@ -40,7 +40,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 ### Disclosure
 
 - A full-width header button (44px) with `aria-expanded` and a chevron: down when collapsed, up when expanded (or the shared 30px round tinted chevron, accent while open). Collapsed by default unless it holds the only content.
-- Open state persists across refreshes and filter or period changes; after a rebuild focus returns to the same header.
+- Open state persists across refreshes and filter changes; after a rebuild focus returns to the same header.
 - Technical details are always a collapsed disclosure.
 
 ### Switch or checkbox
@@ -234,8 +234,12 @@ Every rule here is a product assumption, not evidence of usability or learning e
 ### Profile
 
 - One scrollable page: a plain Profile heading with a 48px gear for Settings, then checkpoint recovery (when present), My practice, Most looked up and one My languages destination row. Profile shows the learner's progress first; settings come after it.
-- **My practice:** a period radiogroup (today, 7 days, all time) above one card with total time, rows by language and by activity, each a [disclosure](#disclosure). Durations in hours and minutes; no charts, goals or reset. An empty state says time appears after use. An unreadable file shows an amber notice with Retry, never blocking other screens.
+- **This week** ([PED-008](docs/pedagogy/PED-008-weekly-reading-rhythm.md)), alone under My practice: reading days this week with one bar per weekday, today's name emphasized and only the longest bar labelled; then a quiet goal button (the goal is chosen from a select that includes none) and a row that continues the story read last.
+  - Never show a zero, a broken streak or a goal missed in a week that is over: a week without reading yet shows last week and the days left, without a goal count, and a longer break shows no figure. A run of days is one helper line, only while intact.
+  - Figures describe use, never learning, and nothing celebrates or scolds.
+- There are no time totals, period tabs or explanatory footer (learner decision, 2026-12-23): the chart is the record of time. An unreadable usage file shows an amber notice with Retry, never blocking other screens.
 - **Most looked up** (PED-005): one [disclosure](#disclosure) per language (a single language starts open) with the top 10 rows: the word, its latest meaning on one line and a count. A row opens a detail sheet with Listen, the lookup summary and every meaning with its last sentence; opening it records nothing.
+  - **Revisit** ([PED-009](docs/pedagogy/PED-009-revisit-cards.md)): eligible words are open when the learner arrives, as [reveal cards](#reveal-card) in a [carousel](#carousel) with Close, in place of the whole list and its footer, since the list shows the answers. After Close or the last answer the list shows, offering eligible words above it. Japanese readings appear only once a card is revealed. After a reveal, two equal quiet buttons record whether the learner remembered; answering moves on and the last answer closes the cards with a toast. Nothing is scored.
   - Clear (per language) swaps in an inline confirmation. A footer explains the ordering; the empty state says looked-up words appear here.
 
 ### Settings
