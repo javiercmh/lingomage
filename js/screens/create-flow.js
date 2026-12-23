@@ -10,12 +10,14 @@ import { recentStoryNames, storyInstructions, storyMethod } from '../generation/
 import { lightModelChoice } from '../core/light-model.js';
 import { editEffort, storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
+import { languageKey } from '../core/locales.js';
 import { recoverySummary, failureInfo, appendFailureDetails, discardFailureMessage } from '../generation/generation-errors.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { selectedLocale } from '../core/locales.js';
 import { canOpenAiSetup } from '../core/ai-setup.js';
 
 export function createCreateFlow({
+  closeReader, fillScopeOptions, setView,
   $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeScope, guideFor, noteParts, notifyStopped, openReader, persistReaderStory,
   populateDifficulty, readingDescription, renderCheckpointRecovery, renderReaderGeneration, revealRecovery,
   runContentOperation, runtime, setReaderGeneration, showOperationResult, showPendingRecovery,
@@ -109,6 +111,15 @@ export function createCreateFlow({
   $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); describeScope($('reading-scope')); syncCreateSettingsSummary?.(); });
   $('cancel-generation').addEventListener('click', async () => { if (stopPreparing) { stopPreparing(); return; } try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message, { error: true }); } });
 
+  // The Create form filled from a saved request, so it can be changed and sent again, also after a restart.
+  async function editCreateRequest(request) {
+    await closeReader(); setView('create');
+    $('language').value = languageKey(request.languageCode); populateDifficulty(request.difficulty);
+    fillScopeOptions($('reading-scope'), request.scope);
+    $('topic').value = request.topic || '';
+    $('form-error').textContent = '';
+    $('topic').focus();
+  }
   function renderRecoveryPanel(container, pending, savedLabel) {
     container.textContent = ''; container.hidden = !pending;
     if (!pending) return;
@@ -166,6 +177,6 @@ export function createCreateFlow({
     return !state.pendingGeneration;
   }
   return {
-    finishGeneratedRequest, renderGenerationRecovery
+    editCreateRequest, finishGeneratedRequest, renderGenerationRecovery
   };
 }

@@ -950,15 +950,15 @@ const {
   applyGenerationLocks, createProgressRoot, paintChapterProgress, renderCheckpointRecovery, revealRecovery,
   runContentOperation, showPendingRecovery
 } = createCheckpointRecovery({
-  $, aiSession, closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
+  $, aiSession, editRequest: op => op.kind === 'create' ? editCreateRequest(op.input) : editChapterRequest(op), closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
   isViewingChapter, LANGUAGES: LANGUAGE_LABELS, notesProgressMessage, notifyStopped, paintProgress, PROFILE_DEFINITIONS,
   renderChapterNotes: (...args) => renderChapterNotes(...args), renderChapterRequest, renderReaderGeneration, revealCard, runtime, setReaderGeneration, setScopeDisabled,
   setView, showOperationResult, state, stopBackgroundContext, toast, workspaceStorage
 });
 const {
-  finishGeneratedRequest, renderGenerationRecovery
+  editCreateRequest, finishGeneratedRequest, renderGenerationRecovery
 } = createCreateFlow({
-  $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeScope, guideFor, noteParts, notifyStopped, openReader,
+  $, closeReader, fillScopeOptions, setView, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeScope, guideFor, noteParts, notifyStopped, openReader,
   persistReaderStory, populateDifficulty, readingDescription, renderCheckpointRecovery, renderReaderGeneration,
   revealRecovery, runContentOperation, runtime, setReaderGeneration, showOperationResult, showPendingRecovery,
   showStorageErrors, signals, state, stopBackgroundContext, storyInput, syncCreateSettingsSummary, toast
@@ -1025,9 +1025,9 @@ createReaderControls({
   updateReader, updateReaderNavigation
 });
 const {
-  restoreEditDraft, showEditPanel
+  editChapterRequest, restoreEditDraft, showEditPanel
 } = createContinueFlow({
-  $, activeVersion, aiSession, closeReaderActions, createChapterLoading, elementInView, estimateFor,
+  $, ensureReaderOpen, activeVersion, aiSession, closeReaderActions, createChapterLoading, elementInView, estimateFor,
   fillLevelOptions, fillScopeOptions, guideFor, LANGUAGES, levelDefinition, LEVELS, normalizeChapters,
   noteParts, notifyStopped, operationPlan, paintChapterProgress, pathChapters, pendingSummaryCount,
   persistReaderStory, prepareStoryMemory, profileSnapshot, readerStory, readingDescription, recentProse,

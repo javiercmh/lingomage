@@ -29,12 +29,12 @@ export const parallelLimitFor = allowConcurrent => allowConcurrent === false ? 1
 // Failed steps are resent automatically, up to MAX_BROKEN_RESENDS times per stage or part, when the operation
 // captured config.retryBroken (Settings → Advanced → Retry failed steps automatically, on by default): unreadable
 // or invalid replies, provider and network errors, timeouts and failed starts. Never after a rate limit
-// (usage_limit), and never for errors a resend cannot fix or the learner chose (cancellation, permission, sign-in,
+// (usage_limit) or a refusal (refused), and never for errors a resend cannot fix or the learner chose (cancellation, permission, sign-in,
 // background or session limits, model or request configuration). Never silent: every resend calls onResend so the
 // app tells the learner, progress shows "retry N of 3", and op.retried counts them. After the limit the operation
 // stops for explicit recovery. (The names keep "broken" from when only non-JSON replies were resent.)
 export const MAX_BROKEN_RESENDS = 3;
-const NO_RESEND = new Set(['usage_limit','generation_cancelled','permission','authentication','background_paused','background_service','request_in_progress','session_ended','session_cancelled','session_idle','session_timeout','models','invalid_request','provider']);
+const NO_RESEND = new Set(['usage_limit','refused','generation_cancelled','permission','authentication','background_paused','background_service','request_in_progress','session_ended','session_cancelled','session_idle','session_timeout','models','invalid_request','provider']);
 export const resendable = error => !NO_RESEND.has(error?.code);
 export const canResendBroken = (op, key, error) => resendable(error) && !op.cancelRequested && !op.discardRequested && op.config.retryBroken === true && (op.retried?.[key] || 0) < MAX_BROKEN_RESENDS;
 const markResent = (op, key) => { op.retried = { ...(op.retried || {}), [key]: (op.retried?.[key] || 0) + 1 }; return op.retried[key]; };

@@ -4,6 +4,9 @@ import { pathLabel, continueChapterNumber } from '../core/story-model.js';
 // (background_paused) means the page was hidden and no session was held, so no host call was made.
 const BACKGROUND_CODES = new Set(['background_service', 'background_paused', 'session_idle', 'session_timeout', 'session_ended']);
 const HOST_REASON_CODES = new Set(['response_too_large', 'incomplete', 'timeout']);
+export const REFUSED_MESSAGE = 'The AI service declined this request. Try again, or change the request.';
+// Where the learner typed nothing that could be changed.
+export const REFUSED_RETRY_MESSAGE = 'The AI service declined this request. Try again.';
 const SAVED = ' Steps that finished earlier are saved.';
 const BACKGROUND_REASONS = {
   background_service: `Android could not keep background work running.${SAVED}`,
@@ -18,7 +21,9 @@ export function failureInfo(error, stage, phase = '') {
   const message = String(error?.message || 'Unknown error').replace(/https?:\/\/\S+|Bearer\s+\S+|(?:token|api[_-]?key|authorization|request[_ -]?id|session[_ -]?id|account[_ -]?id)\s*[:=]\s*\S+/gi, '').replace(/\[redacted\]/gi, '').replace(/[ \t]+/g, ' ').trim().slice(0, 1500) || 'The request could not complete.';
   const code = /^[a-z_]{1,40}$/.test(error?.code || '') ? error.code : '';
   let category = 'internal';
-  if (code === 'session_cancelled' || (!HOST_REASON_CODES.has(code) && /cancel/i.test(message))) category='cancelled';
+  // Before the message patterns: a provider's own words must not decide what a refusal is.
+  if (code === 'refused') category='refused';
+  else if (code === 'session_cancelled' || (!HOST_REASON_CODES.has(code) && /cancel/i.test(message))) category='cancelled';
   else if (BACKGROUND_CODES.has(code)) category='background';
   else if (phase === 'release' || phase === 'cancel') category='release';
   else if (phase === 'checkpoint' || (!HOST_REASON_CODES.has(code) && /save|persist|storage|write/i.test(message))) category='storage';
@@ -30,6 +35,10 @@ export function failureInfo(error, stage, phase = '') {
   else if (code || /service|network|timeout|fetch/i.test(message)) category='service';
   return {category,stage,phase,code,message};
 }
+// Whether the learner can change what was asked: a story or chapter request that was refused or answered unusably,
+// while no chapter text has been shown to the learner yet.
+export const editableRequest = (op, failure) => ['create','continue','rewrite'].includes(op?.kind) && !op.earlyApplied && !op.discardRequested
+  && ['plan','prose','draft','edit','polish'].includes(op.stage) && (['refused','validation'].includes(failure?.category) || ['invalid_json','invalid_response'].includes(failure?.code));
 // Identify the captured destination, rather than whichever chapter the learner is now viewing.
 export function operationLabel(op, stories = [], languageName = '') {
   if (!op) return '';
@@ -85,7 +94,7 @@ function englishSummary(op) {
       : op.config && !String(op.config.model || '').trim() ? 'No AI model is selected. Open Settings and choose an AI model, then tap Retry.'
       : 'The AI request was rejected as invalid.')
     : '';
-  const reason=(failure.category === 'background' && BACKGROUND_REASONS[failure.code]) || (failure.code === 'usage_limit' && usageLimitReason(op, failure)) || invalidRequestReason || {background:`Background work could not continue.${SAVED}`,unavailable:`The request or background session is no longer available. Earlier steps remain saved; Retry runs the unfinished step again.`,service:HOST_REASON_CODES.has(failure.code) ? message : 'The AI service could not complete the request.',validation:'The AI response did not meet the required format or language checks.',storage:'The response or progress could not be saved.',release:'The response is preserved, but the AI request could not be finished.',configuration:message,cancelled:'The request was cancelled.',internal:'An unexpected app error stopped the request.'}[failure.category] || 'The request stopped.';
+  const reason=(failure.category === 'background' && BACKGROUND_REASONS[failure.code]) || (failure.code === 'usage_limit' && usageLimitReason(op, failure)) || invalidRequestReason || {refused:['detail','check'].includes(op.kind) || editableRequest(op, failure) ? REFUSED_MESSAGE : REFUSED_RETRY_MESSAGE,background:`Background work could not continue.${SAVED}`,unavailable:`The request or background session is no longer available. Earlier steps remain saved; Retry runs the unfinished step again.`,service:HOST_REASON_CODES.has(failure.code) ? message : 'The AI service could not complete the request.',validation:'The AI response did not meet the required format or language checks.',storage:'The response or progress could not be saved.',release:'The response is preserved, but the AI request could not be finished.',configuration:message,cancelled:'The request was cancelled.',internal:'An unexpected app error stopped the request.'}[failure.category] || 'The request stopped.';
   const preserved=op.prose ? ' Completed prose is preserved.' : op.result ? ' Completed content is preserved.' : '';
   const resends=failure.code !== 'usage_limit' ? Number(op.retried?.[failure.stage]) || 0 : 0;
   const resent=resends ? ` LingoMage already retried this step automatically ${resends === 1 ? 'once' : `${resends} times`}${failure.code === 'invalid_json' ? ', and every reply was unreadable' : ''}.` : '';

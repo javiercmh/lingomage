@@ -69,6 +69,9 @@ if (AI) {
   });
 }
 
+// A refusal is its own outcome: the provider declined, so it is never resent automatically. App² versions without the
+// `refused` code report it as an invalid response whose message says the request was declined.
+const aiErrorCode = (code, message) => code === 'invalid_response' && /declined this request/i.test(String(message)) ? 'refused' : code;
 function aiCall(action, extra = {}) {
   if (!AI && (DEV?.mockAi || DEV?.liveAi)) {
     return fetch('/__bridge/ai', {
@@ -92,7 +95,7 @@ function aiCall(action, extra = {}) {
   }).then((response) => {
     if (response.type === 'error') {
       const error = new Error(response.data?.message || String(response.data));
-      error.code = response.data?.code || 'service';
+      error.code = aiErrorCode(response.data?.code || 'service', error.message);
       // AI is off for LingoMage (it sets its own permissions): the page offers to turn it on.
       throw error;
     }
@@ -234,7 +237,7 @@ export const ai = {
     };
     const onDone = (result) => {
       if (!result?.done) return;
-      if (result.error) finish(Object.assign(new Error(result.error.message), { code: result.error.code }));
+      if (result.error) finish(Object.assign(new Error(result.error.message), { code: aiErrorCode(result.error.code, result.error.message) }));
       else finish(null, result.value);
     };
     if (request?.done) { onDone(request); return; }

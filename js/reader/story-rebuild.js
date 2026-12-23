@@ -2,7 +2,7 @@
 // The code is the former app.js section, moved verbatim; app.js calls createStoryRebuild where it used to be.
 import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
-import { appendFailureDetails, discardFailureMessage, failureInfo } from '../generation/generation-errors.js';
+import { appendFailureDetails, discardFailureMessage, failureInfo, REFUSED_RETRY_MESSAGE } from '../generation/generation-errors.js';
 import { beginMemoryRebuild, finishMemoryRebuild } from '../generation/story-memory.js';
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
 import { storyEffort } from '../core/model-suggestions.js';
@@ -123,7 +123,7 @@ export function createStoryRebuild({
       if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(cancelled ? null : { ...runtime.readerGeneration, phase: 'error', message: runtime.pipeline?.records[0]?.discardRequested ? discardFailureMessage(runtime.pipeline.records[0]) : t('Vocabulary notes stopped.') });
       if (cancelled && !runtime.pipeline?.records.length) toast(t('Generation cancelled'));
       else if (runtime.pipeline?.records.length) { renderCheckpointRecovery(); revealRecovery(runtime.pipeline.records[0]); }
-      else toast(failureInfo(error, 'notes').message);
+      else toast(error.code === 'refused' ? t(REFUSED_RETRY_MESSAGE) : failureInfo(error, 'notes').message);
     } finally { state.readerEditBusy = false; renderReaderActions(); renderCheckpointRecovery(); renderChapterNotes(); }
   }
   async function runMemoryRebuild(story) {
@@ -154,6 +154,7 @@ export function createStoryRebuild({
       try { await releaseInvalidReaderResponse(); } catch {}
       // Host text is shown only in its bounded, redacted form.
       const failure = failureInfo(error, 'context', 'request');
+      if (failure.category === 'refused') failure.message = t(REFUSED_RETRY_MESSAGE);
       state.memoryRebuildFailure = { storyId: story.id, failure };
       if ($('memory-rebuild-dialog').open) $('memory-rebuild-error').textContent = localize(failure.message);
       else {

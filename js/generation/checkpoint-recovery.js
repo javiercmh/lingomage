@@ -4,7 +4,7 @@
 import { localize, t } from '../core/i18n.js';
 import { PROMPT_VERSION } from './prompts.js';
 import { SAFEGUARD_VERSION } from './learning-validation.js';
-import { appendFailureDetails, discardFailureMessage, failureInfo, operationLabel, recoverySummary } from './generation-errors.js';
+import { appendFailureDetails, discardFailureMessage, failureInfo, operationLabel, recoverySummary, editableRequest } from './generation-errors.js';
 import { chapterLoadingCopy, progressSummary } from './generation-progress.js';
 import { continueChapterNumber, continueResultPathId } from '../core/story-model.js';
 import { pendingRequests } from './generation-pipeline.js';
@@ -12,7 +12,7 @@ import { languageKey, languageName } from '../core/locales.js';
 import { editEffort, storyEffort } from '../core/model-suggestions.js';
 
 export function createCheckpointRecovery({
-  $, aiSession, closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
+  $, aiSession, editRequest, closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
   isViewingChapter, LANGUAGES, notesProgressMessage, notifyStopped, paintProgress, PROFILE_DEFINITIONS,
   renderChapterNotes = () => {}, renderChapterRequest, renderReaderGeneration, revealCard, runtime, setReaderGeneration, setScopeDisabled,
   setView, showOperationResult, state, stopBackgroundContext, toast, workspaceStorage
@@ -158,10 +158,24 @@ export function createCheckpointRecovery({
       box.append(message);
       if (op.error) appendFailureDetails(box, op.failure || failureInfo(new Error(op.error), op.stage));
       // While the operation runs, Resume has nothing to do; only Cancel request is offered.
-      const actions = document.createElement('div'); actions.className='recovery-actions'; actions.append(...(runtime.pipeline.busy ? [discard] : op.discardRequested ? [resume] : [resume, discard])); box.append(actions);
+      const actions = document.createElement('div'); actions.className='recovery-actions'; actions.append(...(runtime.pipeline.busy ? [discard] : op.discardRequested ? [resume] : [resume, discard]));
+      if (!runtime.pipeline.busy && editableRequest(op, failure)) {
+        const edit = document.createElement('button'); edit.type='button'; edit.className='secondary-btn recovery-edit'; edit.textContent=t('Edit request');
+        edit.addEventListener('click', () => editCheckpoint(op));
+        actions.append(edit, discard); // Discard stays last
+      }
+      box.append(actions);
     }
     renderChapterNotes();
     renderReaderGeneration(); // Re-evaluate visibility after the recovery panels have been updated.
+  }
+  // Drops the failed attempt and reopens what was asked, filled in. The attempt stays if it cannot be dropped.
+  async function editCheckpoint(op) {
+    if (state.storageBlocked || runtime.pipeline.busy || !runtime.pipeline.records.includes(op)) return;
+    try { await runtime.pipeline.discard(op); }
+    catch (error) { op.failure=failureInfo(error,op.stage); op.error=op.failure.message; renderCheckpointRecovery(); return; }
+    setReaderGeneration(null); renderCheckpointRecovery();
+    await editRequest(op);
   }
   async function resumeCheckpoint(op) {
     if (state.storageBlocked) { toast(t('Retry loading your workspace before resuming generation.')); return; }

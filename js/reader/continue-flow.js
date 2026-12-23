@@ -4,7 +4,7 @@ import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
 import { chapterInstructions, scopeGuide } from '../generation/prompts.js';
 import { chapterLoadingCopy, hasStoryContext, progressSummary } from '../generation/generation-progress.js';
-import { discardFailureMessage, failureInfo } from '../generation/generation-errors.js';
+import { discardFailureMessage, failureInfo, REFUSED_MESSAGE } from '../generation/generation-errors.js';
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
 import { storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
@@ -12,7 +12,7 @@ import { chapterRequest, pathLabel, withoutStoryIdea } from '../core/story-model
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
 
 export function createContinueFlow({
-  $, activeVersion, aiSession, closeReaderActions, createChapterLoading, elementInView, estimateFor,
+  $, ensureReaderOpen, activeVersion, aiSession, closeReaderActions, createChapterLoading, elementInView, estimateFor,
   fillLevelOptions, fillScopeOptions, guideFor, LANGUAGES, levelDefinition, LEVELS, normalizeChapters,
   noteParts, notifyStopped, operationPlan, paintChapterProgress, pathChapters, pendingSummaryCount,
   persistReaderStory, prepareStoryMemory, profileSnapshot, readerStory, readingDescription, recentProse,
@@ -60,6 +60,18 @@ export function createContinueFlow({
     if (index !== state.readerChapter) { state.readerChapter = index; updateReader(); }
     showEditPanel(draft.mode, draft.continueMode || 'append', draft);
     return true;
+  }
+  // The sheet of a discarded request, filled from what it saved.
+  async function editChapterRequest(op) {
+    const { storyId, pathId, chapterId, index, continueMode } = op.target || {};
+    const story = state.stories.find(item => item.id === storyId); if (!story) return;
+    await ensureReaderOpen(story);
+    if (story.paths?.some(path => path.id === pathId)) story.activePathId = pathId;
+    const { prompt, topic, difficulty, scope } = op.input;
+    state.readerEditDraft = { storyId, pathId, chapterId, mode: op.kind, continueMode: op.kind === 'continue' ? continueMode || 'append' : '',
+      prompt: prompt || (op.kind === 'rewrite' && index === 0 ? topic : '') || '', difficulty, scope, error: '', dismissed: true };
+    updateReader();
+    restoreEditDraft();
   }
   // The main button is disabled while another request is unfinished; its own notice is behind the sheet.
   function blockedReason() {
@@ -228,7 +240,7 @@ export function createContinueFlow({
       if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(error.code === 'generation_cancelled' || request.cancelledByUser ? null : { ...runtime.readerGeneration, phase: 'error', message: runtime.pipeline?.records[0]?.discardRequested ? discardFailureMessage(runtime.pipeline.records[0]) : t('Generation stopped.') });
       if ((error.code === 'generation_cancelled' || request.cancelledByUser) && !runtime.pipeline?.records.length) toast(t('Generation cancelled'));
       else if (error.code !== 'generation_cancelled' && !request.cancelledByUser) notifyStopped(mode);
-      const message = error.code === 'generation_cancelled' || request.cancelledByUser ? '' : runtime.pipeline?.records.length ? '' : localize(`${failureInfo(error, 'context').message} Submit again to retry.`);
+      const message = error.code === 'generation_cancelled' || request.cancelledByUser ? '' : runtime.pipeline?.records.length ? '' : error.code === 'refused' ? t(REFUSED_MESSAGE) : localize(`${failureInfo(error, 'context').message} Submit again to retry.`);
       state.readerEditDraft = { storyId: story.id, pathId: path.id, chapterId: chapter.id, mode, continueMode, prompt, difficulty, scope, error: message, dismissed: !message };
       if (state.readerId === story.id) {
         state.readerChapter = chapters.indexOf(chapter); updateReader();
@@ -253,6 +265,6 @@ export function createContinueFlow({
 
   });
   return {
-    restoreEditDraft, showEditPanel
+    editChapterRequest, restoreEditDraft, showEditPanel
   };
 }
