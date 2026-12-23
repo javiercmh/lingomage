@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-23.2';
+export const PROMPT_VERSION = '2026-12-23.3';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -40,7 +40,7 @@ export function inLanguage(instructions, explanation = 'en', locale = '') {
 // C2 (PED-004): the same language as C1 in any voice and register, with meaning left unsaid; never rarer words or longer sentences.
 // The evidence for each rule is in docs/research/level-descriptors.md (C1 and C2).
 export const LITERARY_LEVELS = new Set(['C2']);
-const LITERARY_WRITER = 'Write for an educated adult native reader, who should enjoy the story without a dictionary: the challenge is voice, register and unstated meaning, never obscure words, sentences stretched for effect or a confusing plot. Whatever the voice, keep the vocabulary at least as rich and precise as in a C1 story: a casual, young or spoken narrator also has exact verbs, idioms, set phrases and vivid comparisons of their own, so do not tell the story mostly in the commonest words. Follow the voice, registers and unstated meaning in languagePlan.guidance, adapting them when the prose needs it. Give the narrator a distinct voice and keep it up. Make the speakers sound different from one another and from the narrator, and let at least one shift of register (formality, forms of address, warmth, officialese, trade talk, an older or younger way of speaking) change what is going on between them. Leave the most important motive, feeling or fact unsaid: let it show in what people avoid, answer instead, notice or call things, with enough concrete evidence for an attentive reader to work it out. Never state or explain it, in narration, thought, dialogue or the last lines. What physically happens stays easy to follow and picture at first reading: few objects, no puzzle over who has what. Let most narrative sentences develop, with subordinate clauses and asides in that voice, and keep short ones for effect; never clipped like notes. Keep heavy slang and phonetic spelling out unless the learner asks for them. The learner’s wishes about style or tone come first.';
+const LITERARY_WRITER = 'Write for an educated adult native reader, who should enjoy the story without a dictionary: the challenge is voice, register and unstated meaning, never obscure words, sentences stretched for effect or a confusing plot. Whatever the voice, keep the vocabulary at least as rich and precise as in a C1 story: a casual, young or spoken narrator also has exact verbs, idioms, set phrases and vivid comparisons of their own, so do not tell the story mostly in the commonest words. Follow the voice, registers and unstated meaning in languagePlan.guidance, adapting them when the prose needs it. Give the narrator a distinct voice and keep it up. Make the speakers sound different from one another and from the narrator, and use a shift of register (formality, forms of address, warmth, officialese, trade talk, an older or younger way of speaking) where it naturally sharpens what is going on between them. Leave the most important motive, feeling or fact unsaid: let it show in what people avoid, answer instead, notice or call things, with enough concrete evidence for an attentive reader to work it out. Never state or explain it, in narration, thought, dialogue or the last lines. What physically happens stays easy to follow and picture at first reading: few objects, no puzzle over who has what. Let sentences match the voice — developed with subordinate clauses and asides, or deliberately elliptical or irregular when that voice calls for it — without obscure words or confusing action. Keep heavy slang and phonetic spelling out unless the learner asks for them. The learner’s wishes about style or tone come first.';
 
 export const SIMPLIFY_LEVELS = new Set(['A1', 'A2', 'N5', 'N4']);
 // Told how long their sentences run when the narration is over the limit; above B1 and N3 the ranges are too rough.
@@ -186,7 +186,7 @@ const planStart = story => `Plan language for a reading story using the supplied
 const FLAG_TERMS = ' Use guidance to flag any potentially unfamiliar scene terms that matter to understanding what happens and suggest a nearby clue in simpler language, such as an action or concrete detail, especially at beginner levels.';
 const PLAN_PRACTICE = 'After anything the learner explicitly asks to practise, planned first and within the limits given, these gaps come before any other focus, the most useful first, always in the correct form and within the limits given: put each construction in grammar, named by the rule that was broken, no broader and no narrower (the auxiliary, case, particle, preposition or word order, not a broad topic such as past tense, and without the tense, modal or other details that merely stood beside it: for a verb wrongly placed after a conjunction, verb-final order in that clause, in whatever tense fits), and each word, with the preposition or case it needs, in vocabulary. Whenever there are gaps, guidance must begin with “Priority focuses:” and list every gap as the exact construction with two or three correct forms that suit this story, asking for each construction in about three natural sentences with different verbs or nouns, spread over the text, and, where a tense or form is commoner in speech, in dialogue. Without gaps, do not write “Priority focuses”. The app discards gaps. Never mention a mistake, a correction or the learner’s wording in any other field, and never let a gap change the plot, make a character speak wrongly or turn the story into a lesson. For the remaining places, choose useful narrative-compatible practice focuses; fewer or none are allowed. Do not list every permitted word, infer individual known words, claim measured lexical coverage, or invent official exam lists. Prefer familiar surrounding language and clear references. Keep everyday terms and expressions that naturally fit the scene, even when they are less frequent in general.' + FLAG_TERMS + ' The writer may omit candidates that would sound forced. The length range in scopeDescription is a soft guide for the writer; plan no story word or sentence quotas.';
 export const PLAN_INSTRUCTIONS = planStart(true) + PLAN_PRACTICE;
-const LITERARY_PLAN = ' For this level, set aside the advice above about familiar surrounding language, clear references and nearby clues, but not the check of the learner’s writing: gaps still come first, and guidance still begins with “Priority focuses:” when there are any. Then use guidance to give the writer, in at most five short sentences: the narrative voice: that of the earlier prose when there is any, else one the learner asks for, else suggestedVoice fitted to the brief, without falling back on a dry or wry narrator; which speakers differ in register, how, and where a shift of register changes something between them, not always from official to familiar; and the one important motive, feeling or fact that nobody states, with two or three concrete details that together point a first-time reader to it and to nothing else. Choose vocabulary whose tone, register or connotation matters here, not rare words. The learner sees vocabulary and grammar before reading, so these must not give away what stays unstated.';
+const LITERARY_PLAN = ' For this level, set aside the advice above about familiar surrounding language, clear references and nearby clues, but not the check of the learner’s writing: gaps still come first, and guidance still begins with “Priority focuses:” when there are any. Then use guidance to give the writer, in at most five short sentences: the narrative voice: that of the earlier prose when there is any, else one the learner asks for, else either the voice in suggestedVoices that fits the brief best or an equally distinctive voice you invent in suggestedPerspective that fits the brief even better (never fall back on a plain, neutral, or dry/wry default narrator); where natural, how speakers differ in register or where a shift of register adds nuance (optional — use only when the scene invites it); and the one important motive, feeling or fact that nobody states, with two or three concrete details that together point a first-time reader to it and to nothing else. Choose vocabulary whose tone, register or connotation matters here, not rare words. The learner sees vocabulary and grammar before reading, so these must not give away what stays unstated.';
 // The story plan (PED-004): facts only, in English for every language, so that invention and language are separate
 // steps and nothing in it can be translated sentence by sentence. Limits keep easy levels to few people and events.
 const STORY_LIMITS = {introductory: [2, 3, 5], beginner: [3, 4, 6], intermediate: [4, 6, 8], advanced: [5, 8, 10]};
@@ -268,19 +268,28 @@ export const storyTones = (difficulty, seed, count = 3) => {
   const pool = difficulty === 'B2' || difficulty === 'N2' ? B2_TONES : difficulty === 'C1' || difficulty === 'N1' ? C1_TONES : null;
   return pool ? pickItems(pool, count, `${seed}:tone`) : [];
 };
-// The app picks the voice of a new C2 story: left to choose, the model gave eight of eight stories the same one.
-export const NARRATIVE_VOICES = [
+// The app pins C2 grammatical POV (60% third / 40% first, matching the graded-reader range) and offers a 3-voice
+// shortlist with a bounded creative escape hatch, because left unseeded the model gave eight of eight stories the same voice.
+export const C2_THIRD_VOICES = [
   'third person, close to the character who understands least of what is going on',
   'third person, slow and lyrical, attentive to light, sound and hands',
   'third person, mock-heroic and ceremonious about small matters',
   'third person, almost only dialogue, the narrator nearly silent',
+  'third person, cool and precise, noting what people avoid saying',
+  'third person, shifting quietly between two characters’ blind spots'
+];
+export const C2_FIRST_VOICES = [
   'first person plural, the “we” of bystanders or neighbours who talk about everyone',
   'first person, indignant and sure of being right',
   'first person, tender and not quite reliable, looking back after many years',
-  'first person, a teenager who notices everything and draws the wrong conclusions',
-  'a letter to someone who knows half of it already'
+  'first person, a sharp young observer who notices everything and draws the wrong conclusions'
 ];
-export const narrativeVoice = seed => NARRATIVE_VOICES[[...String(seed)].reduce((hash, char) => (hash * 31 + char.codePointAt(0)) >>> 0, 7) % NARRATIVE_VOICES.length];
+export const NARRATIVE_VOICES = [...C2_THIRD_VOICES, ...C2_FIRST_VOICES];
+export const narrativeVoice = seed => NARRATIVE_VOICES[hashSeed(seed) % NARRATIVE_VOICES.length];
+export function literaryVoices(seed) {
+  const perspective = hashSeed(`${seed}:pov`) % 5 < 2 ? 'first person' : 'third person';
+  return { perspective, voices: pickItems(perspective === 'first person' ? C2_FIRST_VOICES : C2_THIRD_VOICES, 3, `${seed}:c2`) };
+}
 export const MAX_AVOIDED_NAMES = 10;
 // Collects up to `limit` recently planned character names from saved stories in the same language.
 export function recentStoryNames(stories, languageCode, limit = MAX_AVOIDED_NAMES) {
@@ -312,11 +321,12 @@ export function planInput(input, kind, seed, recentNames = []) {
       if (avoidNames.length >= MAX_AVOIDED_NAMES) break;
     }
   }
-  const perspective = kind === 'create' && seed ? storyPerspective(input?.difficulty, seed) : '';
+  const literary = kind === 'create' && LITERARY_LEVELS.has(input?.difficulty) ? literaryVoices(seed) : null;
+  const perspective = literary ? literary.perspective : kind === 'create' && seed ? storyPerspective(input?.difficulty, seed) : '';
   const tones = kind === 'create' && seed ? storyTones(input?.difficulty, seed) : [];
   return {
     ...input, kind: 'language-plan',
-    ...(kind === 'create' && LITERARY_LEVELS.has(input.difficulty) ? {suggestedVoice: narrativeVoice(seed)} : {}),
+    ...(literary ? {suggestedVoices: literary.voices} : {}),
     ...(perspective ? {suggestedPerspective: perspective} : {}),
     ...(tones.length ? {suggestedTones: tones} : {}),
     ...(avoidNames.length ? {avoidNames} : {})

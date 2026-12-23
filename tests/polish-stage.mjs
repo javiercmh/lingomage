@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
-import {B2_PERSPECTIVES, B2_TONES, C1_PERSPECTIVES, C1_TONES, NARRATIVE_VOICES, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, polishInstructions, recentStoryNames, storyInstructions, storyPerspective, storyTones} from '../js/generation/prompts.js';
+import {B2_PERSPECTIVES, B2_TONES, C1_PERSPECTIVES, C1_TONES, C2_FIRST_VOICES, C2_THIRD_VOICES, NARRATIVE_VOICES, literaryVoices, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, polishInstructions, recentStoryNames, storyInstructions, storyPerspective, storyTones} from '../js/generation/prompts.js';
 import {decodePlan} from '../js/generation/story-generation.js';
 import {validatePolish} from '../js/generation/learning-validation.js';
 import {progressSteps} from '../js/generation/generation-progress.js';
@@ -33,7 +33,8 @@ async function run({difficulty = 'C1', kind = 'create', reply = polished, retryB
 for (const kind of ['create', 'continue', 'rewrite']) for (const difficulty of ['C1', 'C2', 'N1']) {
   const {op, inputs, kinds, durable} = await run({kind, difficulty});
   assert.deepEqual(kinds, ['language-plan', kind, 'polish', 'notes'], `${kind} ${difficulty}`);
-  assert.equal(inputs[0].suggestedVoice, kind === 'create' && difficulty === 'C2' ? narrativeVoice(op.id) : undefined, 'a new C2 story gets a voice; later chapters keep theirs');
+  assert.deepEqual(inputs[0].suggestedVoices, kind === 'create' && difficulty === 'C2' ? literaryVoices(op.id).voices : undefined, 'a new C2 story gets a voice shortlist; later chapters keep theirs');
+  assert.equal(inputs[0].suggestedPerspective, kind === 'create' ? (difficulty === 'C2' ? literaryVoices(op.id).perspective : storyPerspective(difficulty, op.id)) : undefined);
   assert.equal(inputs[2].story, draft.story);
   assert.equal(inputs[2].languageExpectations, 'Austrian German');
   assert.deepEqual(inputs[2].languagePlan, plan);
@@ -131,8 +132,8 @@ for (const level of ['B2', 'N2']) {
 }
 { // C2 (PED-004): voice, register and unstated meaning at every stage, not harder words; other levels keep their prompts.
   const c2 = {plan: planInstructions('en-US', 'en', 'C2'), story: storyInstructions('English', 'C2', 'Guide.', 'en-US'), polish: polishInstructions('English', 'en-US', 'C2'), notes: notesInstructions('standard', 'en-US', 'en', 'C2')};
-  for (const text of ['the narrative voice', 'that of the earlier prose', 'suggestedVoice', 'differ in register', 'that nobody states', 'must not give away']) assert.ok(c2.plan.includes(text), text);
-  for (const text of ['distinct voice', 'shift of register', 'Never state or explain it', 'without a dictionary', 'never obscure words', 'wishes about style or tone come first']) assert.ok(c2.story.includes(text), text);
+  for (const text of ['the narrative voice', 'that of the earlier prose', 'suggestedVoices', 'suggestedPerspective', 'equally distinctive voice', 'differ in register', 'that nobody states', 'must not give away']) assert.ok(c2.plan.includes(text), text);
+  for (const text of ['distinct voice', 'shift of register', 'Never state or explain it', 'without a dictionary', 'never obscure words', 'deliberately elliptical or irregular', 'wishes about style or tone come first']) assert.ok(c2.story.includes(text), text);
   assert.doesNotMatch(c2.story, /Prefer clear references/);
   assert.match(c2.story, /at least as rich and precise as in a C1 story/);
   for (const text of ['Protect what the story leaves unsaid', 'only where it belongs to that voice', 'Keep the plot', 'no pile-up of idioms']) assert.ok(c2.polish.includes(text), text);
@@ -178,7 +179,19 @@ for (const level of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'N5', 'N4', 'N3', 'N2',
   for (const text of [prompt, polishInstructions(language, '', level)]) assert.match(text, /Preserve the turn, its consequence/);
 }
 assert.equal(new Set(Array.from({length: 300}, (_, i) => narrativeVoice(`story-${i}`))).size, NARRATIVE_VOICES.length, 'every voice can come up');
-assert.equal(planInput({difficulty: 'C1'}, 'create', 'x').suggestedVoice, undefined, 'C1 gets suggestedPerspective, not C2 suggestedVoice');
+{ // C2 60/40 POV + 3 POV-matched voices with uniform coverage.
+  const firstC2 = Array.from({length: 400}, (_, i) => literaryVoices(`c2-${i}`).perspective).filter(v => v === 'first person').length / 400;
+  assert.ok(firstC2 > 0.33 && firstC2 < 0.47, 'C2 ~40% first person');
+  const seen = new Set();
+  for (let i = 0; i < 200; i++) {
+    const {perspective, voices} = literaryVoices(`c2-${i}`);
+    assert.equal(voices.length, 3); assert.equal(new Set(voices).size, 3);
+    const pool = perspective === 'first person' ? C2_FIRST_VOICES : C2_THIRD_VOICES;
+    for (const v of voices) { assert.ok(pool.includes(v)); seen.add(v); }
+  }
+  assert.equal(seen.size, NARRATIVE_VOICES.length, 'every C2 voice appears in shortlists');
+}
+assert.equal(planInput({difficulty: 'C1'}, 'create', 'x').suggestedVoices, undefined, 'C1 gets suggestedTones, not C2 suggestedVoices');
 // avoidNames: create only, skips names already requested in the brief, and collects newest same-language names first.
 assert.deepEqual(planInput({difficulty: 'B1', topic: 'Анна находит письмо'}, 'create', 'x', ['Анна', 'Вера', 'вера', 'Лида']), {difficulty: 'B1', topic: 'Анна находит письмо', kind: 'language-plan', avoidNames: ['Вера', 'Лида']});
 assert.deepEqual(planInput({difficulty: 'B1', topic: 'letter'}, 'continue', 'x', ['Вера', 'Лида']), {difficulty: 'B1', topic: 'letter', kind: 'language-plan'});
