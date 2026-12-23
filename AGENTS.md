@@ -51,7 +51,7 @@ Research lives in a separate private repository, `../lingomage-research`. Before
 
 Say in the plan or report what goes where. Commit each repository separately, each under its own rules. Downloaded texts still under copyright go in neither. Without access to the research repository, name what belongs there instead of adding it here.
 
-Manuals, papers and other sources kept for reference go in `../private-library/`, outside every repository; its README lists them. Search it before fetching a source again, and never commit its files.
+Manuals, papers and other sources kept for reference go in the gitignored `.private-library/` at the repository root; its README lists them. A worktree does not have it, so look in the main checkout. Search it before fetching a source again, and never commit its files.
 
 ## Product and content
 
