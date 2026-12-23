@@ -10,7 +10,7 @@ const settingsFile = app => JSON.parse(app.file('data/settings.json'));
 
 // Healthy and missing stores start normally.
 let app = await bootApp({files: base});
-assert.equal(app.el('settings-languages-link-summary').textContent, 'No learning languages selected yet');
+assert.equal(app.el('settings-languages-link-summary').textContent, 'Add a language to start');
 assert.equal(app.el('storage-recovery').hidden, true); assert.equal(app.el('generate').disabled, false);
 for (const name of Object.keys(base)) {
   const files = {...base}; delete files[name];

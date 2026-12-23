@@ -16,7 +16,7 @@ Supports **English, German, Japanese, Russian and Spanish**. LingoMage runs insi
 1. Install [App²](https://github.com/javiercmh/appapp/releases/latest).
 2. In App², tap **New app** and paste `https://github.com/javiercmh/lingomage`.
 3. Connect an AI provider in App² under **Settings → AI**.
-4. Open LingoMage, set your languages and levels in **Profile**, and create your first story.
+4. Open LingoMage, set your languages and levels in **Profile → My languages**, and create your first story.
 
 ## What you can do
 

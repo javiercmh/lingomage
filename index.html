@@ -31,11 +31,11 @@
         </div>
         <aside id="language-setup" class="language-setup" aria-label="Learning preferences" hidden>
           <p class="field-label">Make stories fit your practice</p>
-          <p class="helper">Choose your learning languages and reading levels in Profile to help tailor new stories.</p>
-          <div class="language-setup-actions"><button id="language-setup-dismiss" class="secondary-btn" type="button">Dismiss</button><button id="language-settings-open" class="primary-btn" type="button">Open Profile</button></div>
+          <p class="helper">Choose your learning languages and reading levels in My languages to help tailor new stories.</p>
+          <div class="language-setup-actions"><button id="language-setup-dismiss" class="secondary-btn" type="button">Dismiss</button><button id="language-settings-open" class="primary-btn" type="button">Open My languages</button></div>
         </aside>
         <details id="create-story-settings" class="create-story-settings">
-          <summary class="create-settings-summary">
+          <summary id="create-settings-summary-row" class="create-settings-summary">
             <svg class="create-settings-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
             <span class="create-settings-text"><b>Story settings</b><small id="create-settings-summary" class="helper"></small></span>
             <span id="create-settings-badge" class="create-settings-badge" hidden></span>
@@ -44,7 +44,7 @@
           <div class="create-settings-body">
             <div id="create-language-chips-zone" class="create-language-chips-zone" hidden>
               <div class="create-label-row">
-                <span class="create-zone-eyebrow">From Profile</span>
+                <span class="create-zone-eyebrow">From My languages</span>
                 <button id="create-languages-manage" type="button" class="create-mini-link">Manage</button>
               </div>
               <div id="create-language-chips" class="create-language-chips" role="group" aria-label="Learning languages"></div>
@@ -99,13 +99,7 @@
       <div id="lookups-content" class="stats-content"></div>
       <p id="lookups-footer" class="helper stats-footer">What you look up most often and most recently comes first.</p>
       </section>
-      <section id="my-languages" tabindex="-1" aria-labelledby="my-languages-title">
-        <h3 id="my-languages-title" class="profile-section-title">My languages</h3>
-        <div class="panel settings-panel">
-          <fieldset class="language-preferences"><legend class="sr-only">My languages</legend><label class="field-label" for="explanation-language">Explanation language</label><select id="explanation-language" class="field target-level" aria-describedby="explanation-language-hint"></select><p id="explanation-language-hint" class="helper">For notes, explanations and translations. Each language below can have its own.</p><p id="language-learning-heading" class="language-group-label">Learning</p><p id="language-order-hint" class="helper language-order-hint">Drag to reorder. The first is preselected for new stories.</p><p id="language-empty" class="helper" hidden>Add a language below to start.</p><div id="target-language-options" class="target-language-options"></div><p id="language-add-heading" class="language-group-label">Add a language</p><div id="target-language-add" class="target-language-add"></div><p id="language-order-status" class="sr-only" role="status" aria-live="polite"></p></fieldset>
-        </div>
-      </section>
-      <p class="helper settings-footer">Saved on this device automatically.</p>
+      <div class="panel settings-panel profile-languages"><button type="button" class="model-row settings-destination" id="profile-languages-link"><span class="share-row-text"><b>My languages</b><small class="helper" id="profile-languages-link-summary"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
     </section>
 
     <section id="view-settings" class="view">
@@ -134,6 +128,15 @@
           <button type="button" class="model-row settings-destination" id="settings-updates-link" hidden><span class="share-row-text"><b>App updates</b><small class="helper" id="settings-updates-link-summary"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
           <button id="host-backup" class="model-row settings-destination" type="button" hidden><span class="share-row-text"><b>Backup &amp; restore</b><small class="helper">Back up or restore your app data</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
           <p id="host-backup-error" class="helper" role="alert" hidden></p>
+        </div>
+      </div>
+      <div id="settings-languages" class="settings-page" hidden>
+        <h1 tabindex="-1">My languages</h1>
+        <div class="panel settings-panel">
+          <h3 id="language-learning-heading" class="settings-group-title">Learning</h3><p id="language-order-hint" class="helper language-order-hint">Drag to reorder. The first is preselected for new stories.</p><p id="language-empty" class="helper" hidden>Add a language below to start.</p><div id="target-language-options" class="target-language-options"></div><h3 id="language-add-heading" class="settings-group-title">Add a language</h3><div id="target-language-add" class="target-language-add"></div><p id="language-order-status" class="sr-only" role="status" aria-live="polite"></p>
+        </div>
+        <div class="panel settings-panel">
+          <label class="field-label" for="explanation-language">Default explanation language</label><select id="explanation-language" class="field target-level" aria-describedby="explanation-language-hint"></select><p id="explanation-language-hint" class="helper settings-hint">For notes, explanations and translations, unless a language has its own.</p>
         </div>
       </div>
       <div id="settings-ai" class="settings-page" hidden>

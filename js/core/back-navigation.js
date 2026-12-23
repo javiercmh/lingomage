@@ -3,6 +3,8 @@
 // topmost layer closes or steps back, and a new guard is added if another layer is still open. The reader has its own
 // entry (js/reader/reader-view.js) and takes over a guard when it opens from a sheet.
 export function createBackNavigation({ isOpen, closeTop, readerOpen, currentView }) {
+  // The app restores positions itself; the browser's restoring would undo them after history.back().
+  history.scrollRestoration = 'manual';
   let guarded = Boolean(history.state?.lingomageGuard) && !readerOpen(), removing = null, scheduled = false;
   function sync() {
     if (removing || readerOpen()) return;

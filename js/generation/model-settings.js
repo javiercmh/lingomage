@@ -6,7 +6,7 @@ import { ai, textRecognition } from '../bridge.js';
 import { bindAiSetupButton, canOpenAiSetup } from '../core/ai-setup.js';
 
 export function createModelSettings({
-  $, modelSheet, PREFERRED_MODEL, setReadyNotifications, setView, state,
+  $, modelSheet, PREFERRED_MODEL, setReadyNotifications, openLanguages, state,
   trySaveSettings
 }) {
   let modelRefreshVersion = 0;
@@ -77,10 +77,9 @@ export function createModelSettings({
   }
   $('ai-models-retry').addEventListener('click', () => refreshModels());
   bindAiSetupButton($('ai-setup-open'), message => { $('ai-setup').querySelector('.helper').textContent = message; });
-  const openMyLanguages = () => { setView('profile'); $('my-languages').scrollIntoView({ block: 'start' }); };
-  $('language-settings-open').addEventListener('click', openMyLanguages);
-  $('create-languages-manage')?.addEventListener('click', openMyLanguages);
-  $('create-languages-footer-link')?.addEventListener('click', openMyLanguages);
+  for (const id of ['language-settings-open', 'create-languages-manage', 'create-languages-footer-link']) {
+    $(id)?.addEventListener('click', () => openLanguages('create', $(id)));
+  }
   $('language-setup-dismiss').addEventListener('click', () => {
     state.languageSetupDismissed = true;
     $('language-setup').hidden = true;

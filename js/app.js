@@ -14,6 +14,7 @@ import { createThemeControl, normalizeTheme } from './core/theme.js';
 import { unsavedWorkReason } from './core/settings-feedback.js';
 import { createStatsView } from './screens/stats-view.js';
 import { createLanguageSettings } from './screens/language-settings.js';
+import { createLanguagesPage } from './screens/languages-page.js';
 import { createImportDialog } from './screens/import-dialog.js';
 import { createShareDialog } from './screens/share-dialog.js';
 import { createReaderPlayerUi } from './reader/reader-player-ui.js';
@@ -173,7 +174,7 @@ function showStorageErrors() {
 }
 // Settings stay readable (disclosure toggles work) but cannot be edited while a store is unreadable.
 function applyStorageBlock() {
-  document.querySelectorAll('#view-settings input, #view-settings select, #view-settings textarea, #view-settings button:not(#settings-back, .settings-destination), #my-languages input, #my-languages select, #my-languages textarea, #my-languages button:not(.language-toggle)').forEach(control=>{control.disabled=true;});
+  document.querySelectorAll('#view-settings input, #view-settings select, #view-settings textarea, #view-settings button:not(#settings-back, .settings-destination, .language-toggle)').forEach(control=>{control.disabled=true;});
 }
 $('storage-retry').addEventListener('click', () => {
   const reason=unsavedWorkReason({state, pipeline: runtime.pipeline, persistence:settingsPersistence});
@@ -210,7 +211,7 @@ function setView(name) {
   if (name === 'library') renderLibrary();
   if (name === 'settings') { refreshServices(); refreshUpdates(); }
   if (name === 'profile') { renderStats(); renderLookups(); startStatsRefresh(); } else stopStatsRefresh();
-  if (name === 'profile' || name === 'settings') { if (name === 'profile') renderTargetLanguageSettings(); if (state.storageBlocked) showStorageErrors(); }
+  if (name === 'profile' || name === 'settings') { renderTargetLanguageSettings(); if (state.storageBlocked) showStorageErrors(); }
   window.scrollTo(0, 0);
   history.replaceState?.({ ...history.state, lingomageView: name }, '');
   renderReaderGeneration();
@@ -230,7 +231,7 @@ function updateCreateRegionNote() {
   if (!hasMultipleLocales(language)) { note.hidden = true; note.textContent = ''; return; }
   const region = localeLabel(selectedLocale(language, state.languageLocales));
   note.hidden = !region;
-  note.textContent = region ? t('Region: {region} (change in Profile).', { region }) : '';
+  note.textContent = region ? t('Region: {region} (change in My languages).', { region }) : '';
 }
 function syncCreateSettingsSummary() {
   const summaryEl = $('create-settings-summary');
@@ -304,11 +305,14 @@ function renderCreateLanguageChips(enabledLanguages) {
 function populateDifficulty(selected = '') {
   const language = $('language').value, select = $('difficulty');
   fillLevelOptions(select, language, selected || state.standardizedLevels[language]);
+  select.dataset.saved = state.standardizedLevels[language] || ''; // Tells a level picked for this story apart.
   $('difficulty-description').textContent = t(readingDescription(language, select.value) || 'Select the description closest to what you can comfortably read.');
   describeScope($('reading-scope')); updateCreateRegionNote(); syncCreateSettingsSummary();
 }
 function populateTargetPicker(preferred = '') {
   const select = $('language'), previous = preferred || select.value;
+  // Editing My languages keeps a level picked only for this story, while its language stays selected.
+  const level = $('difficulty'), storyLevel = level.value !== level.dataset.saved ? level.value : '', storyLanguage = select.value;
   select.textContent = '';
   const allLanguages = state.languageOrder;
   const selectedLanguages = allLanguages.filter(code => state.targetLanguages[code]);
@@ -318,7 +322,7 @@ function populateTargetPicker(preferred = '') {
   select.value = availableLanguages.includes(previous) ? previous : (select.options[0]?.value || '');
   select.disabled = false;
   renderCreateLanguageChips(selectedLanguages);
-  populateDifficulty();
+  populateDifficulty(select.value === storyLanguage ? storyLevel : '');
   applyGenerationLocks();
 }
 function decodeResponse(text, languageCode) { return validateStory(parseContent(text),languageCode); }
@@ -751,17 +755,22 @@ window.addEventListener('app2:updates', () => {
   if ($('view-settings').classList.contains('active')) refreshUpdates();
 });
 
+const languagesPage = createLanguagesPage({ $, setView, showSettingsPage });
 let settingsPage = 'overview';
 let settingsOverviewScroll = 0;
-const settingsDestinations = ['ai', 'updates'];
+const settingsDestinations = ['languages', 'ai', 'updates'];
 function showSettingsPage(page, restoreFocus = false) {
   const previous = settingsPage;
   if (previous === 'overview' && page !== 'overview') settingsOverviewScroll = window.scrollY;
   settingsPage = page;
+  if (page !== 'languages') languagesPage.forgetOrigin();
+  // Hiding a field does not commit it; leaving it does.
+  if (previous === 'languages' && page !== previous && $('settings-languages').contains(document.activeElement)) document.activeElement.blur();
   for (const id of ['overview', ...settingsDestinations]) {
     $('settings-' + id).hidden = id !== page;
   }
-  $('settings-back-label').textContent = t(page === 'overview' ? 'Back to Profile' : 'Back to Settings');
+  const origin = languagesPage.originView();
+  $('settings-back-label').textContent = t(page === 'overview' || origin === 'profile' ? 'Back to Profile' : origin === 'create' ? 'Back to Create' : 'Back to Settings');
   if (page === 'overview') paintAiLinkSummary();
   if (restoreFocus) {
     $('settings-' + previous + '-link').focus({ preventScroll: true });
@@ -774,16 +783,14 @@ function showSettingsPage(page, restoreFocus = false) {
 for (const page of settingsDestinations) {
   $('settings-' + page + '-link').addEventListener('click', () => showSettingsPage(page));
 }
-$('settings-languages-link').addEventListener('click', () => {
-  setView('profile');
-  $('my-languages').focus();
-});
+$('profile-languages-link').addEventListener('click', () => languagesPage.openLanguages('profile', $('profile-languages-link')));
 $('open-settings').addEventListener('click', () => {
   showSettingsPage('overview');
   setView('settings');
   $('settings-back').focus({ preventScroll: true });
 });
 $('settings-back').addEventListener('click', () => {
+  if (languagesPage.returnToOrigin()) return;
   if (settingsPage !== 'overview') {
     showSettingsPage('overview', true);
     return;
@@ -1049,7 +1056,7 @@ const modelSheet = createModelSheet({
 const {
   refreshModels
 } = createModelSettings({
-  $, modelSheet, PREFERRED_MODEL, setReadyNotifications, setView, state,
+  $, modelSheet, openLanguages: languagesPage.openLanguages, PREFERRED_MODEL, setReadyNotifications, setView, state,
   trySaveSettings
 });
 const displayLanguage = createDisplayLanguage({
@@ -1102,6 +1109,7 @@ $('create-save-default')?.addEventListener('change', () => {
   if (!code || !level) return;
   state.standardizedLevels[code] = level;
   if (!trySaveSettings()) { $('create-save-default').checked = false; return; }
+  $('difficulty').dataset.saved = level; // No longer a level for this story only.
   renderTargetLanguageSettings();
   renderCreateLanguageChips(state.languageOrder.filter(item => state.targetLanguages[item]));
   syncCreateSettingsSummary();

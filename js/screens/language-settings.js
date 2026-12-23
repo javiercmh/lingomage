@@ -1,4 +1,4 @@
-// Profile → Learning languages: the reorderable language rows with level, regional variety and preferences.
+// Settings → My languages: the reorderable language rows with level, regional variety and preferences.
 // The code is the former app.js section, moved verbatim; app.js calls createLanguageSettings where it used to be.
 import { DISPLAY_LANGUAGES, defaultExplanationLanguage, explanationLanguage, isDisplayLanguage, localize, t } from '../core/i18n.js';
 import { baseLanguage, defaultLocaleFor, hasMultipleLocales, localeLabel, localesFor, selectedLocale } from '../core/locales.js';
@@ -17,11 +17,24 @@ export function createLanguageSettings({
   const GRIP_SHAPES = [[6, 4], [12, 4], [6, 9], [12, 9], [6, 14], [12, 14]].map(([cx, cy]) => ['circle', { cx, cy, r: 1.6 }]);
   function enabledLanguages() { return state.languageOrder.filter(code => state.targetLanguages[code]); }
   function setLanguageOrder(enabledOrder) { state.languageOrder = [...enabledOrder, ...state.languageOrder.filter(code => !enabledOrder.includes(code))]; }
-  function levelSummary(code) {
+  function levelAndRegion(code) {
     const level = t(levelDefinition(code, state.standardizedLevels[code])?.label || 'Choose a reading level');
     const region = hasMultipleLocales(code) ? localeLabel(selectedLocale(code, state.languageLocales)) : '';
-    const explained = t('Explained in {language}', { language: DISPLAY_LANGUAGES[explanationLanguage(state, code)] });
-    return [level, region, explained].filter(Boolean).join(' · ');
+    return [level, region];
+  }
+  // The explanation language is named only where it differs from the default on the same page.
+  function levelSummary(code) {
+    const language = explanationLanguage(state, code);
+    const explained = language === defaultExplanationLanguage(state) ? '' : t('Explained in {language}', { language: DISPLAY_LANGUAGES[language] });
+    return [...levelAndRegion(code), explained].filter(Boolean).join(' · ');
+  }
+  // The "My languages" rows on Profile and in Settings.
+  function paintEntrySummaries() {
+    const enabled = enabledLanguages();
+    const summary = !enabled.length ? t('Add a language to start')
+      : enabled.length === 1 ? [LANGUAGES[enabled[0]], ...levelAndRegion(enabled[0])].filter(Boolean).join(' · ')
+      : enabled.map(code => LANGUAGES[code]).join(', ');
+    for (const id of ['profile-languages-link-summary', 'settings-languages-link-summary']) $(id).textContent = summary;
   }
   function openLanguagePanels() { return new Set([...document.querySelectorAll('.target-language-settings')].filter(panel => !panel.hidden).map(panel => panel.id.slice('language-settings-'.length))); }
   const savePreferences = trySaveSettings;
@@ -103,9 +116,7 @@ export function createLanguageSettings({
   function renderTargetLanguageSettings(expanded = new Set(), focusAfter = '') {
     const container = $('target-language-options'), addList = $('target-language-add'); container.textContent = ''; addList.textContent = '';
     const enabled = enabledLanguages(), available = state.languageOrder.filter(code => !state.targetLanguages[code]);
-    $('settings-languages-link-summary').textContent = enabled.length
-      ? enabled.map(code => LANGUAGES[code]).join(', ')
-      : t('No learning languages selected yet');
+    paintEntrySummaries();
     container.hidden = !enabled.length; $('language-add-heading').hidden = addList.hidden = !available.length;
     $('language-learning-heading').hidden = !enabled.length;
     $('language-order-hint').hidden = enabled.length < 2;
@@ -146,7 +157,7 @@ export function createLanguageSettings({
         if (level.value) state.standardizedLevels[code] = level.value; else delete state.standardizedLevels[code];
         // A failed save has already restored the saved level and re-rendered this row.
         if (!savePreferences()) return;
-        updateDescription(); summary.textContent = levelSummary(code); updateToggle();
+        updateDescription(); summary.textContent = levelSummary(code); updateToggle(); paintEntrySummaries();
         if ($('language').value === code) populateDifficulty(level.value);
       });
       const multiLocale = hasMultipleLocales(code);
@@ -164,14 +175,14 @@ export function createLanguageSettings({
           if (localeSelect.value === defaultLocaleFor(base)) delete state.languageLocales[base];
           else state.languageLocales[base] = localeSelect.value;
           if (!savePreferences()) return;
-          summary.textContent = levelSummary(code); updateToggle();
+          summary.textContent = levelSummary(code); updateToggle(); paintEntrySummaries();
           populateTargetPicker();
         });
         localeNodes.push(localeLabelEl, localeSelect, localeHint);
       }
       const explanationLabel = document.createElement('label'); explanationLabel.className = 'field-label explanation-label'; explanationLabel.htmlFor = `explanation-${code}`; explanationLabel.textContent = t('Explanation language');
       const explanation = document.createElement('select'); explanation.id = `explanation-${code}`; explanation.className = 'field target-level target-explanation'; explanation.setAttribute('aria-label', t('{language} explanation language', { language: LANGUAGES[code] }));
-      const explanationHint = document.createElement('p'); explanationHint.className = 'helper'; explanationHint.id = `explanation-hint-${code}`; explanationHint.textContent = t('Notes, explanations and translations. Applies to new ones.');
+      const explanationHint = document.createElement('p'); explanationHint.className = 'helper'; explanationHint.id = `explanation-hint-${code}`; explanationHint.textContent = t('Applies to new notes and explanations.');
       explanation.setAttribute('aria-describedby', explanationHint.id);
       // Absent: the default above, named after the App language only while that default follows it.
       const inherit = document.createElement('option'); inherit.value = ''; inherit.textContent = t(isDisplayLanguage(state.explanationLanguage) ? 'Default ({language})' : 'Same as app ({language})', { language: DISPLAY_LANGUAGES[defaultExplanationLanguage(state)] }); explanation.append(inherit);

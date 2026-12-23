@@ -24,7 +24,7 @@ export const localeGuide = locale => `Write for the locale ${locale}. Where ever
 
 export const localeInterpretGuide = locale => `Interpret vocabulary, spelling, forms of address and grammar according to the locale ${locale}, noting regional usage in the English explanation when helpful.`;
 
-// Profile → My languages → Explanation language (PED-002): the language of notes, explanations, plan meanings and translations. English
+// Settings → My languages → Explanation language (PED-002): the language of notes, explanations, plan meanings and translations. English
 // requests keep their exact wording (adding the monolingual rule when learning English); other languages replace it.
 // The plan's guidance is for the writer and stays English.
 const INTERNAL = 'a short English string';

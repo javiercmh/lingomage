@@ -1,6 +1,6 @@
 # Display languages
 
-The interface is available in English, German, Spanish, Japanese and Russian (`DISPLAY_LANGUAGES` in `js/core/i18n.js`). The preferences are App language (Settings → Language) and Explanation language (Profile → My languages), a default plus an optional choice in each language:
+The interface is available in English, German, Spanish, Japanese and Russian (`DISPLAY_LANGUAGES` in `js/core/i18n.js`). The preferences are App language (Settings → Language) and Explanation language (Settings → My languages), a default plus an optional choice in each language:
 
 | Preference | Field in `data/settings.json` | Covers | Absent means |
 | --- | --- | --- | --- |

@@ -1,4 +1,4 @@
-// Settings → Language (interface) and the Explanation language default of Profile → My languages (AI-written notes,
+// Settings → Language (interface) and the Explanation language default of Settings → My languages (AI-written notes,
 // explanations, translations). Each language's own choice is in js/screens/language-settings.js.
 import { DISPLAY_LANGUAGES, defaultExplanationLanguage, isDisplayLanguage, localize, t } from './i18n.js';
 

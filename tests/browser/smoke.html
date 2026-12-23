@@ -162,9 +162,9 @@ document.querySelector('#run').addEventListener('click',async event=>{
    await write('data/settings.json','{}');await retryLoading();
    // With a different store unreadable, Settings stay readable but cannot be edited.
    await write('data/stories.json','[null]');await write('data/settings.json',JSON.stringify({targetLanguages:{de:'enabled'},standardizedLevels:{de:'A1'}}));await reload();await until(()=>!field('storage-recovery').hidden,'No persistent storage error');
-   tab('profile');const toggle=doc().querySelector('.language-toggle');assert(toggle && !toggle.disabled,'Settings cannot be read while a store is unreadable');
+   tab('profile');field('profile-languages-link').click();const toggle=doc().querySelector('.language-toggle');assert(toggle && !toggle.disabled,'Settings cannot be read while a store is unreadable');
    toggle.click();assert(doc().querySelector('.target-language-settings').hidden===false,'The language disclosure did not expand');
-   assert([...doc().querySelectorAll('#view-settings select, #view-settings .model-row:not(.settings-destination), #my-languages select, #my-languages textarea, .language-remove')].every(item=>item.disabled),'Settings stay editable while a store is unreadable');
+   assert([...doc().querySelectorAll('#view-settings select, #view-settings .model-row:not(.settings-destination), #settings-languages select, #settings-languages textarea, .language-remove')].every(item=>item.disabled),'Settings stay editable while a store is unreadable');
    assert([...doc().querySelectorAll('.settings-destination')].every(item=>!item.disabled),'Settings pages cannot be opened while a store is unreadable');
    await write('data/stories.json',storiesBefore);await write('data/settings.json','{}');await retryLoading();
    pass('Stories stay readable while settings are unreadable; preference edits are blocked with an in-modal explanation; Settings are read-only');
@@ -195,7 +195,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
    assert(slider.value==='27' && furigana.checked===!startFurigana && field('player-rate').value==='1.5','Retry save did not apply the intended changes to the controls');
    await closeReader();
    // Page-level failures: Add and Stop learning keep focus and report in the page; one Retry repeats both.
-   tab('profile');const add=doc().querySelector('.language-add[data-code="ru"]');add.focus();failSettingsWrites(true);add.click();
+   tab('profile');field('profile-languages-link').click();const add=doc().querySelector('.language-add[data-code="ru"]');add.focus();failSettingsWrites(true);add.click();
    const pageNotice=field('settings-write-error');
    assert(!pageNotice.hidden && pageNotice.getAttribute('role')==='alert' && pageNotice.querySelector('button'),'No announced page error with Retry save');
    assert(!doc().querySelector('.target-language-row[data-code="ru"]') && doc().activeElement===doc().querySelector('.language-add[data-code="ru"]'),'A failed Add was not rolled back with focus kept');
@@ -215,7 +215,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
    assert(saved.futureTop.keep && saved.targetLanguages.fr==='enabled' && saved.standardizedLevels.fr==='B1' && saved.standardizedLevels.ja==='N0','Unknown nested settings were dropped');
    // The stored order is kept as it was; languages it doesn't list yet (such as en) are added after it.
    assert(future.languageOrder.every((code,index)=>saved.languageOrder[index]===code) && saved.learnerProfiles.de.length===900 && saved.readingPreferences.fontSize===14 && saved.readingPreferences.futurePreference===7,'Legacy values were rewritten by an ordinary save');
-   tab('profile');doc().querySelector('.target-language-row[data-code="de"] .language-toggle').click();doc().querySelector('.target-language-row[data-code="de"] .language-remove').click();
+   tab('profile');field('profile-languages-link').click();doc().querySelector('.target-language-row[data-code="de"] .language-toggle').click();doc().querySelector('.target-language-row[data-code="de"] .language-remove').click();
    saved=JSON.parse(await read('data/settings.json'));
    assert(!saved.targetLanguages.de && saved.targetLanguages.fr==='enabled','Stop learning was not honoured, or removed the future language');
    pass('Unknown and legacy nested settings survive ordinary saves; Stop learning still removes only the chosen language');
@@ -234,8 +234,14 @@ document.querySelector('#run').addEventListener('click',async event=>{
    assert(tabs.map(item=>item.dataset.view).join()==='create,library,profile','Bottom navigation is not Create, Library, Profile');
    tab('profile');
    assert(field('view-profile').classList.contains('active') && doc().querySelector('.tab[data-view="profile"]').getAttribute('aria-current')==='page','Profile tab is not current');
-   assert(field('my-practice').compareDocumentPosition(field('my-languages')) & Node.DOCUMENT_POSITION_FOLLOWING,'My practice does not precede My languages');
-   assert(field('my-languages').querySelector('.target-language-row[data-code="de"]'),'My languages lost the enabled language row');
+   const entry=field('profile-languages-link');
+   assert(field('my-lookups').compareDocumentPosition(entry) & Node.DOCUMENT_POSITION_FOLLOWING,'Progress does not precede the My languages row');
+   assert(/A1/.test(entry.textContent),'The My languages row does not show the only language and its level');
+   entry.click();
+   assert(field('view-settings').classList.contains('active') && !field('settings-languages').hidden && field('settings-languages').querySelector('.target-language-row[data-code="de"]'),'My languages did not open with the enabled language');
+   assert(/Back to Profile/.test(field('settings-back').textContent),'My languages opened from Profile does not offer Back to Profile');
+   field('settings-back').click();
+   assert(field('view-profile').classList.contains('active') && doc().activeElement===entry,'Back did not return to the My languages row');
    const gear=field('open-settings');assert(gear.getAttribute('aria-label')==='Settings' && gear.getBoundingClientRect().width>=44 && gear.getBoundingClientRect().height>=44,'Gear is not an accessible 44px button');
    gear.click();
    assert(field('view-settings').classList.contains('active') && !field('view-profile').classList.contains('active') && field('story-model-open') && doc().querySelector('.tab[data-view="profile"]').getAttribute('aria-current')==='page','Gear did not open Settings under the Profile tab');
@@ -268,6 +274,29 @@ document.querySelector('#run').addEventListener('click',async event=>{
    assert(!row('language-ru') && doc().activeElement===radios[1],'Focus was lost when the focused language row left the view');
    radios[1].focus();key_(radios[1],'ArrowLeft');assert(radios[0].getAttribute('aria-checked')==='true' && doc().activeElement===radios[0],'ArrowLeft did not return to Today');
    pass('Profile: three-tab navigation, gear/Back focus, period keys, language and activity disclosures, and focus/expanded state across rebuilds');
+  }
+  {
+   // My languages opened from Create: a level picked for one story survives edits there; a changed saved level applies.
+   await write('data/settings.json',{targetLanguages:{de:'enabled',ja:'enabled'},languageOrder:['de','ja'],standardizedLevels:{de:'A1',ja:'N5'}});await reload();
+   const open=()=>{tab('create');field('create-languages-manage').click();},back=()=>field('settings-back').click();
+   const row=code=>doc().querySelector(`.target-language-row[data-code="${code}"]`);
+   const kept=(level,step)=>assert(field('language').value==='de' && field('difficulty').value===level,`The level picked for this story was lost: ${step}`);
+   tab('create');change('difficulty','A2');
+   open();assert(/Back to Create/.test(field('settings-back').textContent),'My languages opened from Create does not offer Back to Create');
+   doc().querySelector('.language-add[data-code="ru"]').click();back();kept('A2','add');
+   open();row('de').querySelector('.language-grip').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true,cancelable:true}));back();kept('A2','reorder');
+   open();row('ru').querySelector('.language-remove').click();back();kept('A2','remove');
+   const region=()=>row('de').querySelector('.target-locale');
+   open();region().value=[...region().options].find(option=>option.value!==region().value).value;fire(region(),'change');back();kept('A2','region');
+   // Saving the story's level as default makes it the saved one, so a later pick is again for this story only.
+   field('create-save-default').checked=true;fire(field('create-save-default'),'change');change('difficulty','A1');
+   open();row('ja').querySelector('.language-remove').click();back();kept('A1','after Save as default');
+   open();const level=row('de').querySelector('[id^="starting-point-"]');level.value='B1';fire(level,'change');
+   assert(!/Explained in/.test(row('de').querySelector('.language-toggle').textContent),'The default explanation language is repeated in a row');
+   const own=row('de').querySelector('.target-explanation');own.value='es';fire(own,'change');
+   assert(/Explained in/.test(row('de').querySelector('.language-toggle').textContent),'A different explanation language is not named in its row');
+   back();assert(field('difficulty').value==='B1','A changed saved level did not reach Create');
+   pass('My languages keeps a one-story level, applies a changed saved level and names only a different explanation language');
   }
   status.textContent='PASS — all offline browser smoke checks completed.';document.documentElement.dataset.result='passed';
  }catch(error){status.textContent=`FAIL — ${error.message}`;document.documentElement.dataset.result='failed';}

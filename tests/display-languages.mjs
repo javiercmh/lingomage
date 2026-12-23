@@ -91,7 +91,7 @@ assert.throws(() => explanationField(own), /being learned/);
 for (const file of walk(join(root, 'js')).filter(file => !file.endsWith('core/i18n.js')))
   assert.doesNotMatch(readFileSync(file, 'utf8'), /explanation(Language|Field)\(state\)/, file);
 const page = readFileSync(join(root, 'index.html'), 'utf8');
-assert(page.indexOf('id="explanation-language"') > page.indexOf('id="my-languages"') && page.indexOf('id="explanation-language"') < page.indexOf('id="view-settings"'));
+assert(page.indexOf('id="explanation-language"') > page.indexOf('id="settings-languages"') && page.indexOf('id="explanation-language"') < page.indexOf('id="settings-ai"'));
 // The choices persist; entries this version does not know survive a save, and a removed one goes.
 assert.equal(validSettings({ explanationLanguages: { de: 'en' } }), true);
 assert.equal(validSettings({ explanationLanguages: 'en' }), false);
