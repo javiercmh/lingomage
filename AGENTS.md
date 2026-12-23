@@ -51,6 +51,8 @@ Research lives in a separate private repository, `../lingomage-research`. Before
 
 Say in the plan or report what goes where. Commit each repository separately, each under its own rules. Downloaded texts still under copyright go in neither. Without access to the research repository, name what belongs there instead of adding it here.
 
+Manuals, papers and other sources kept for reference go in `../private-library/`, outside every repository; its README lists them. Search it before fetching a source again, and never commit its files.
+
 ## Product and content
 
 - The interface and AI-written explanations are available in English, German, Spanish, Japanese and Russian. Write interface text in English, wrap it in `t()`/`tn()`, and add it to every `js/i18n/` catalog ([display languages](docs/architecture/display-languages.md)). Targets: English, German, Japanese, Russian, Spanish; learners request regional varieties in language preferences.
