@@ -22,7 +22,7 @@ export function createImportDialog({
   const hasPhotos = () => Boolean(state.imagesSupported || state.deviceTextRecognition);
   function syncImportSubtitle() {
     const subtitle = $('import-story-subtitle');
-    if (subtitle) subtitle.textContent = t(hasPhotos() ? 'Text file, photos of pages, or a LingoMage file' : 'Text file or a LingoMage file');
+    if (subtitle) subtitle.textContent = t(hasPhotos() ? 'Text, photos or a LingoMage file' : 'Text or a LingoMage file');
   }
   function openImportDialog(trigger = $('import-story')) {
     lastTrigger = trigger || null;

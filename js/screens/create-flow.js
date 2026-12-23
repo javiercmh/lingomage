@@ -41,7 +41,7 @@ export function createCreateFlow({
     if (state.pendingGeneration) { $('form-error').textContent = t('Finish saving the completed story before generating another.'); return; }
     if (!runtime.backgroundRun && (state.requestId || state.readerEditBusy || state.readerHelpBusy)) { $('form-error').textContent = t('Finish the current AI request before generating another story.'); return; }
     // A missing level is a form mistake, not a stopped generation: open Story settings calmly and flag only the field.
-    if (!$('difficulty').value) { const details = $('create-story-settings'); if (details) details.open = true; $('difficulty-error').textContent = t('Choose a reading level before generating.'); $('difficulty').setAttribute('aria-invalid', 'true'); $('difficulty').focus(); return; }
+    if (!$('difficulty').value) { openSettings(); $('difficulty-error').textContent = t('Choose a reading level before generating.'); $('difficulty').setAttribute('aria-invalid', 'true'); $('difficulty').focus(); return; }
     if (!ai.available) { $('form-error').textContent = t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect an AI service, then return here.'); return; }
     // The card answers the tap at once; providers and the model list are looked up behind it.
     $('story-form').hidden = true; $('import-story').hidden = true; $('loading-card').hidden = false; { const root = createProgressRoot(); root.hidden = true; delete root.dataset.signature; }
@@ -106,6 +106,10 @@ export function createCreateFlow({
     ai.openSettings().catch(error => { $('form-error').textContent = error?.message || String(error); });
   });
   $('story-form').addEventListener('submit', generate);
+  function openSettings() { const sheet = $('create-settings-dialog'); if (!sheet.open) sheet.showModal(); }
+  $('create-story-settings').addEventListener('click', openSettings);
+  for (const id of ['create-settings-close', 'create-settings-done']) $(id).addEventListener('click', () => $('create-settings-dialog').close());
+  $('create-settings-dialog').addEventListener('click', event => { if (event.target === $('create-settings-dialog')) $('create-settings-dialog').close(); });
   $('language').addEventListener('change', () => { populateDifficulty(); $('difficulty-error').textContent = ''; $('difficulty').removeAttribute('aria-invalid'); });
   $('difficulty').addEventListener('change', () => { $('difficulty-error').textContent = ''; $('difficulty').removeAttribute('aria-invalid'); });
   $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); describeScope($('reading-scope')); syncCreateSettingsSummary?.(); });

@@ -49,7 +49,7 @@ assert.match(appJs, /name === 'settings' \? 'profile'/, 'Settings keeps the Prof
   const trigger = dom.$('profile-languages-link');
   trigger.getClientRects = () => [{}];
   let focused = null;
-  for (const id of ['profile-languages-link', 'create-settings-summary-row']) dom.$(id).focus = () => { focused = id; };
+  for (const id of ['profile-languages-link', 'create-story-settings']) dom.$(id).focus = () => { focused = id; };
   page.openLanguages('profile', trigger);
   assert.equal(page.originView(), 'profile');
   calls.length = 0;
@@ -58,7 +58,7 @@ assert.match(appJs, /name === 'settings' \? 'profile'/, 'Settings keeps the Prof
   assert.equal(focused, 'profile-languages-link', 'focus returns to the link');
   page.openLanguages('create', dom.$('create-languages-footer-link'));
   page.returnToOrigin();
-  assert.equal(focused, 'create-settings-summary-row', 'a link that is gone hands focus to Story settings');
+  assert.equal(focused, 'create-story-settings', 'a link that is gone hands focus to Story settings');
   page.openLanguages('profile', trigger);
   page.forgetOrigin();
   assert.equal(page.returnToOrigin(), false);

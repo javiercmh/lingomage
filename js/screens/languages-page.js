@@ -15,7 +15,7 @@ export function createLanguagesPage({ $, setView, showSettingsPage }) {
     setView(view);
     window.scrollTo(0, scrollY);
     // A Create link can be gone by now (it depends on how many languages are enabled).
-    const target = trigger.getClientRects().length ? trigger : $('create-settings-summary-row');
+    const target = trigger.getClientRects().length ? trigger : $('create-story-settings');
     target.focus({ preventScroll: true });
     return true;
   }

@@ -78,7 +78,7 @@ export function createModelSettings({
   $('ai-models-retry').addEventListener('click', () => refreshModels());
   bindAiSetupButton($('ai-setup-open'), message => { $('ai-setup').querySelector('.helper').textContent = message; });
   for (const id of ['language-settings-open', 'create-languages-manage', 'create-languages-footer-link']) {
-    $(id)?.addEventListener('click', () => openLanguages('create', $(id)));
+    $(id)?.addEventListener('click', () => { $('create-settings-dialog').close?.(); openLanguages('create', $(id)); });
   }
   $('language-setup-dismiss').addEventListener('click', () => {
     state.languageSetupDismissed = true;
