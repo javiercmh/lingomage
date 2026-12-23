@@ -52,6 +52,18 @@ document.querySelector('#run').addEventListener('click',async event=>{
    const trigger=doc().querySelector('.gloss-note-trigger');assert(trigger,'Missing contextual note');trigger.click();assert(!field('word-note-popover').hidden,'Note did not open');
    await closeReader();pass(`${language}: generation, reader and contextual note`);
   }
+  {
+   // Closing a story leaves a scrolled Library where it was.
+   const stories=await read('data/stories.json'),first=JSON.parse(stories)[0];
+   await write('data/stories.json',Array.from({length:30},(_,index)=>({...first,id:`scroll-${index}`,title:`Scroll ${index}`})));await reload();
+   tab('library');await until(()=>doc().querySelectorAll('.story-open').length>=30,'Scroll fixture stories are missing');
+   frame.contentWindow.scrollTo(0,400);const before=frame.contentWindow.scrollY;assert(before>0,'The Library fixture does not scroll');
+   doc().querySelectorAll('.story-open')[4].click();await until(()=>field('reader-dialog').open,'A story did not open from the scrolled Library');
+   await closeReader();await delay(100);
+   assert(frame.contentWindow.scrollY===before,`Closing a story moved the Library from ${before} to ${frame.contentWindow.scrollY}`);
+   await write('data/stories.json',stories);await reload();
+   pass('Closing a story keeps the Library scroll position');
+  }
   tab('library');doc().querySelector('.story-open').click();await until(()=>field('reader-dialog').open,'Saved story did not reopen');pass('Saved story reopens from the library');
   const walker=doc().createTreeWalker(field('reader-story'),4);let node;
   while((node=walker.nextNode()) && (!node.textContent.trim() || node.parentElement.closest('rt'))){}

@@ -312,7 +312,10 @@ export function createReaderView({
     if ($('continue-choice-dialog')?.open) $('continue-choice-dialog').close();
     if ($('reader-edit-dialog')?.open) $('reader-edit-dialog').close();
     if ($('reader-brief-dialog')?.open) $('reader-brief-dialog').close();
-    closeReaderPanels(); closeReaderActions(); stopSpeech(); state.speechVersionKey = ''; closeWordNote(); rememberReaderPosition(); persistReaderPosition(); clearExplanationSelection(); setView('library');
+    closeReaderPanels(); closeReaderActions(); stopSpeech(); state.speechVersionKey = ''; closeWordNote(); rememberReaderPosition(); persistReaderPosition(); clearExplanationSelection();
+    // setView starts every screen at the top; a Library that was already underneath keeps its place.
+    const libraryScroll = $('view-library').classList.contains('active') ? window.scrollY : 0;
+    setView('library'); window.scrollTo?.(0, libraryScroll);
   });
   window.addEventListener('popstate', () => {
     if (!$('reader-dialog').open) return;

@@ -102,7 +102,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 - Standalone Settings lists connected AI services as model rows. A single “Add AI service” disclosure reveals available providers and disappears when all are connected. Device controls use the same row style.
 - Before the first AI service is added, one [confirmation](#dialogs-sheets-popovers-and-menus) says what is sent to it and that requests can cost money there. It never appears again once accepted, and not to someone who already has a service.
 - Bottom tab bar: Create, Library, Profile, icons above labels. Settings is a separate view reached from the Profile gear.
-- Android Back closes the topmost layer: a dialog or sheet (one step at a time where it has steps), an open note, then a menu or panel, then the reader (returning to Library). Outside the reader it also closes the story menu, selection mode and Settings (one page up; My languages opened from Profile or Create returns there). Only with nothing open does it leave the app.
+- Android Back closes the topmost layer: a dialog or sheet (one step at a time where it has steps), an open note, then a menu or panel, then the reader (returning to Library; closing it any way keeps the Library where it was scrolled). Outside the reader it also closes the story menu, selection mode and Settings (one page up; My languages opened from Profile or Create returns there). Only with nothing open does it leave the app.
 - Rotation keeps the active view, reader and open reader panels; page recreation restores the current tab and reader.
 
 ### Create
