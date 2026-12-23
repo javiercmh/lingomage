@@ -67,7 +67,7 @@ export function createCreateFlow({
       const requestProfile = JSON.parse(requestInput);
       const recentNames = recentStoryNames(state.stories, languageCode);
       const method = storyMethod('create', difficulty);
-      const lookedUp = method ? plannerLookups(languageCode) : [];
+      const lookedUp = plannerLookups(languageCode);
       const op = await runContentOperation({kind:'create', ...(method ? {method} : {instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale)}), language:locale, input:requestProfile, ...(recentNames.length ? {recentNames} : {}), ...(lookedUp.length ? {lookedUpWords:lookedUp} : {}), profileVersion:PROFILE_DEFINITIONS.version, config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,...(method ? {editReasoning:editEffort(state)} : {}),light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false,...explanationField(state, locale)}});
       showOperationResult(op);
     } catch (error) {

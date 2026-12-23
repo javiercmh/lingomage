@@ -12,7 +12,7 @@ import {validCheckpoints} from '../js/core/workspace-storage.js';
 const draft = {title: 'Der Zug', story: 'Anna wartet am Bahnhof. Der Zug kommt nicht.'};
 const polished = {title: 'Der Zug', story: 'Anna tritt am Bahnhof auf der Stelle. Vom Zug keine Spur.'};
 const plan = {vocabulary: [], grammar: [], guidance: ''};
-async function run({difficulty = 'C1', kind = 'create', reply = polished, retryBroken = false, levelCheck} = {}) {
+async function run({difficulty = 'C1', kind = 'create', reply = polished, retryBroken = false, levelCheck, lookedUpWords} = {}) {
   const inputs = []; let durable = [], time = 0, result = null;
   const replies = {'language-plan': plan, [kind]: draft, polish: reply, notes: {glossary: [{word: 'Zug', meaning: 'train', at: [1, 'Zug']}]}};
   const records = [];
@@ -25,7 +25,7 @@ async function run({difficulty = 'C1', kind = 'create', reply = polished, retryB
     },
     apply(op) { result = op.result; }
   });
-  const op = pipeline.create({planned: kind !== 'examples', kind, language: 'de', ...(kind === 'create' ? {} : {target: {}}), input: {language: 'German', languageCode: 'de', difficulty, levelDescription:'Level guide', scopeDescription:'Scene guide', languageExpectations: 'Austrian German', topic: 'A train'}, config: {providerId: 'p', model: 'main', light: {model: 'light', reasoning: ''}, retryBroken}, instructions: 'Story'});
+  const op = pipeline.create({planned: kind !== 'examples', kind, language: 'de', ...(kind === 'create' ? {} : {target: {}}), ...(lookedUpWords ? {lookedUpWords} : {}), input: {language: 'German', languageCode: 'de', difficulty, levelDescription:'Level guide', scopeDescription:'Scene guide', languageExpectations: 'Austrian German', topic: 'A train'}, config: {providerId: 'p', model: 'main', light: {model: 'light', reasoning: ''}, retryBroken}, instructions: 'Story'});
   let error; try { await pipeline.run(op); } catch (e) { error = e; }
   return {op, inputs, error, durable, result, kinds: inputs.map(item => item.kind)};
 }
@@ -183,6 +183,19 @@ for (const locale of ['es-CL', 'de-AT', 'es-419', 'ru']) {
   for (const story of [undefined, null, 'text', {events: 'one'}, []]) assert.equal(decodePlan(JSON.stringify({...plan, story}), 'de').story, undefined, 'a missing or misshapen story plan never fails the plan');
 }
 for (const language of ['German', 'English', 'Spanish', 'Russian', 'Japanese']) assert.equal(polishInstructions(language, '', 'A1').replaceAll(language, 'X').replace('Use kanji and kana without romaji or readings. ', ''), polishInstructions('Italian', '', 'A1').replaceAll('Italian', 'X'), 'no language-specific example phrases');
+{ // Looked-up words (PED-005) reach the planner of plan-first new stories (B2+) too, and no other stage.
+  const lookedUpWords = [{word: 'verspätet', meaning: 'late'}];
+  for (const difficulty of ['B2', 'C1', 'C2']) {
+    const {inputs} = await run({difficulty, lookedUpWords});
+    assert.deepEqual(inputs[0].lookedUpWords, lookedUpWords, `${difficulty} plan receives lookedUpWords`);
+    assert.equal(inputs[0].instructions, planInstructions('de-DE', 'en', difficulty, {lookedUp: true}));
+    assert.match(inputs[0].instructions, /lookedUpWords are the words, phrases and sentences/);
+    for (const later of inputs.slice(1)) {
+      assert.equal(later.lookedUpWords, undefined, `${difficulty} ${later.kind} never receives lookedUpWords`);
+      assert.doesNotMatch(later.instructions, /lookedUpWords/);
+    }
+  }
+}
 console.log('PASS polish stage: every level, level-check findings, English story plan, saved draft, one visible writing step, length check and locale prompt');
 
 // Endings (PED-004): every part has an end, partial or not, and other things may stay open.
