@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13.5",
+  "version": "2026-12-23.1",
   "basis": "Self-selected reading levels. Descriptions are adapted orientation aids; generation guides are app-authored and unvalidated.",
   "languages": {
     "de": {
@@ -235,7 +235,7 @@
           "id": "B2",
           "label": "TORFL-II (B2)",
           "description": "I can follow detailed stories and viewpoints, including some implied meaning.",
-          "guide": "Carry the story with a strong plot in straightforward prose: varied clauses, precise everyday vocabulary and common fixed expressions, without rare idioms or ornate description. Show viewpoints, and let some feelings be inferred from clear clues; keep references and narrative connections clear. Participial and gerund phrases may appear where natural, without stacking them. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
+          "guide": "Carry the story with a strong plot in straightforward prose: varied clauses, precise everyday vocabulary and common fixed expressions, without rare idioms or ornate description. Show viewpoints, and state the main attitude openly; keep references and narrative connections clear. Participial and gerund phrases may appear where natural, without stacking them. Use correct case, aspect and agreement. Cyrillic only, without Latin transliteration or added stress marks."
         },
         {
           "id": "C1",

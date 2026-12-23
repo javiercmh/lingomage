@@ -61,7 +61,7 @@ async function writeDraftFirst(ask, edit, {id, language, input}, trace) {
   const level = input.difficulty, pick = ({title, story}) => ({title, story});
   const [plan, {names, ...draft}] = await Promise.all([
     ask(planInstructions('', 'en', level, {story: false}), planInput(input, 'create', id)).then(raw => decodePlan(trace.raw = raw, language)),
-    writeBaseline(ask, {language, level, instructions: DRAFT_INSTRUCTIONS, request: draftInput(input)}, trace)
+    writeBaseline(ask, {language, level, instructions: DRAFT_INSTRUCTIONS, request: draftInput(input, [], id)}, trace)
   ]);
   const planned = editorPlan(plan), languagePlan = {...plan, guidance: languageGuidance(plan), story: {names}}, first = pick(draft);
   const check = prose => levelCheck({language, input, plan: languagePlan}, prose);

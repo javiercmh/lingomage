@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createPipeline, parallelLimitFor, stageModel } from '../js/generation/generation-pipeline.js';
-import { DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, editorPlan, languageEditInput, languageEditInstructions, localeGuide, needsLevelEdit, planInstructions, polishInstructions, recentStoryNames, storyMethod } from '../js/generation/prompts.js';
+import { DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, draftPerspective, editorPlan, languageEditInput, languageEditInstructions, localeGuide, needsLevelEdit, planInstructions, polishInstructions, recentStoryNames, storyMethod } from '../js/generation/prompts.js';
 import { createLevelAnalysis } from '../js/generation/level-analysis.js';
 import { createGenerationController } from '../js/generation/generation-controller.js';
 import { progressSteps } from '../js/generation/generation-progress.js';
@@ -66,6 +66,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.equal(first.instructions, planInstructions('de-DE', undefined, 'A2', { story: false }));
   assert.doesNotMatch(first.instructions, /story holds the facts|an object described at the end/);
   assert.equal(h.started('draft').input, ['Write a story for a learner of German at CEFR level A2.', 'Prompt: a late train', 'Follow the prompt, also where it differs from the lines below.',
+    `Tell the story in ${draftPerspective('A2', h.applied.id)}, unless the prompt asks for another perspective.`,
     'Give the story an ending, even a partial one; other things may stay open.',
     'Choose fresh, varied everyday names rather than textbook defaults.'].join('\n'), 'a plain request that does not mention the plan');
   assert.equal(h.started('draft').instructions, DRAFT_INSTRUCTIONS);
@@ -138,6 +139,11 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.match(full, /Write a chapter of up to 3 short connected scenes, roughly \d+–\d+ characters in all\./); assert.doesNotMatch(full, /Chapter: guide/, 'one line instead of the outline'); assert.match(full, /Give the story an ending/);
   assert.match(draftInput({ ...base, languageCode: 'de-DE', difficulty: 'B1', scope: 'chapter' }), /up to 5 short connected scenes, roughly 600–1000 words/);
   assert.match(full, /: Ken\.$/, 'recent names are avoided, except one the learner asks for');
+  // Seeded POV distribution: ~25% first person at A1/N5, ~40% at A2-B1/N4-N3.
+  const firstRate = level => Array.from({ length: 400 }, (_, i) => draftPerspective(level, `seed-${i}`)).filter(v => v === 'first person').length / 400;
+  assert.ok(firstRate('A1') > 0.18 && firstRate('A1') < 0.32, 'A1 ~25% first person');
+  assert.ok(firstRate('A2') > 0.33 && firstRate('A2') < 0.47, 'A2 ~40% first person');
+  assert.match(draftInput(base, [], 'seed-1'), /Tell the story in (first|third) person, unless the prompt asks for another perspective\./);
 }
 { // Looked-up words (PED-005) reach the planner only: the draft and both editors never see where a word comes from.
   const lookedUpWords = [{ word: 'verspätet', meaning: 'late' }], h = harness({ lookedUpWords }); await h.pipeline.run(h.op);

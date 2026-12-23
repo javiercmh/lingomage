@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
-import {NARRATIVE_VOICES, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, polishInstructions, recentStoryNames, storyInstructions} from '../js/generation/prompts.js';
+import {B2_PERSPECTIVES, B2_TONES, C1_PERSPECTIVES, C1_TONES, NARRATIVE_VOICES, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, polishInstructions, recentStoryNames, storyInstructions, storyPerspective, storyTones} from '../js/generation/prompts.js';
 import {decodePlan} from '../js/generation/story-generation.js';
 import {validatePolish} from '../js/generation/learning-validation.js';
 import {progressSteps} from '../js/generation/generation-progress.js';
@@ -139,11 +139,32 @@ for (const level of ['B2', 'N2']) {
   assert.doesNotMatch(c2.polish, /less common verb|no archaic/);
   assert.match(c2.notes, /never reveal what the story leaves unstated/);
   for (const level of ['B2', 'C1', 'N1', '']) {
-    assert.equal(planInstructions('en-US', 'en', level).split(' story holds ')[0], planInstructions('en-US').split(' story holds ')[0], 'only the story limits differ');
+    if (!level) assert.equal(planInstructions('en-US', 'en', level).split(' story holds ')[0], planInstructions('en-US').split(' story holds ')[0]);
+    if (level === 'B2') assert.match(planInstructions('en-US', 'en', level), /suggestedPerspective and suggestedTones.*formal and an informal side/);
+    if (level === 'C1' || level === 'N1') assert.match(planInstructions('en-US', 'en', level), /suggestedPerspective and suggestedTones.*mild register shift/);
     if (level !== 'B2') assert.equal(polishInstructions('English', 'en-US', level), polishInstructions('English', 'en-US'));
     assert.equal(notesInstructions('standard', 'en-US', 'en', level), notesInstructions('standard', 'en-US'));
     assert.match(storyInstructions('English', level, 'Guide.', 'en-US'), /Prefer clear references/);
   }
+}
+// Perspective and tone seeding at B2/N2 and C1/N1 (PED-004): Create only, uniform 60/40 POV and 3 distinct tones.
+{
+  const c1Plan = planInput({difficulty: 'C1'}, 'create', 'x');
+  assert.ok(C1_PERSPECTIVES.includes(c1Plan.suggestedPerspective));
+  assert.equal(c1Plan.suggestedTones.length, 3); assert.equal(new Set(c1Plan.suggestedTones).size, 3);
+  const b2Plan = planInput({difficulty: 'B2'}, 'create', 'x');
+  assert.ok(B2_PERSPECTIVES.includes(b2Plan.suggestedPerspective));
+  assert.equal(b2Plan.suggestedTones.length, 3); assert.equal(new Set(b2Plan.suggestedTones).size, 3);
+  assert.equal(planInput({difficulty: 'C1'}, 'continue', 'x').suggestedPerspective, undefined, 'Continue keeps story perspective');
+  assert.equal(planInput({difficulty: 'B2'}, 'rewrite', 'x').suggestedTones, undefined, 'Rewrite keeps story tone');
+  assert.equal(new Set(Array.from({length: 300}, (_, i) => storyPerspective('C1', `s-${i}`))).size, C1_PERSPECTIVES.length, 'every C1 perspective appears');
+  assert.equal(new Set(Array.from({length: 300}, (_, i) => storyPerspective('B2', `s-${i}`))).size, B2_PERSPECTIVES.length, 'every B2 perspective appears');
+  assert.equal(new Set(Array.from({length: 200}, (_, i) => storyTones('C1', `s-${i}`)).flat()).size, C1_TONES.length, 'every C1 tone appears');
+  assert.equal(new Set(Array.from({length: 200}, (_, i) => storyTones('B2', `s-${i}`)).flat()).size, B2_TONES.length, 'every B2 tone appears');
+  const firstC1 = Array.from({length: 400}, (_, i) => storyPerspective('C1', `s-${i}`)).filter(v => v.startsWith('first person')).length / 400;
+  assert.ok(firstC1 > 0.33 && firstC1 < 0.47, 'C1 ~40% first person');
+  assert.match(polishInstructions('German', 'de-DE', 'C1'), /perspective, tone/);
+  assert.match(polishInstructions('German', 'de-DE', 'B2', {reads: 'harder'}), /perspective, tone/);
 }
 for (const level of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'N5', 'N4', 'N3', 'N2', 'N1']) {
   const language = level.startsWith('N') ? 'Japanese' : 'English';
@@ -157,7 +178,7 @@ for (const level of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'N5', 'N4', 'N3', 'N2',
   for (const text of [prompt, polishInstructions(language, '', level)]) assert.match(text, /Preserve the turn, its consequence/);
 }
 assert.equal(new Set(Array.from({length: 300}, (_, i) => narrativeVoice(`story-${i}`))).size, NARRATIVE_VOICES.length, 'every voice can come up');
-assert.deepEqual(planInput({difficulty: 'C1'}, 'create', 'x'), {difficulty: 'C1', kind: 'language-plan'});
+assert.equal(planInput({difficulty: 'C1'}, 'create', 'x').suggestedVoice, undefined, 'C1 gets suggestedPerspective, not C2 suggestedVoice');
 // avoidNames: create only, skips names already requested in the brief, and collects newest same-language names first.
 assert.deepEqual(planInput({difficulty: 'B1', topic: 'Анна находит письмо'}, 'create', 'x', ['Анна', 'Вера', 'вера', 'Лида']), {difficulty: 'B1', topic: 'Анна находит письмо', kind: 'language-plan', avoidNames: ['Вера', 'Лида']});
 assert.deepEqual(planInput({difficulty: 'B1', topic: 'letter'}, 'continue', 'x', ['Вера', 'Лида']), {difficulty: 'B1', topic: 'letter', kind: 'language-plan'});

@@ -187,7 +187,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
     if (name === 'plan') return {stage:'plan', instructions:planInstructions(locale, op.config.explanationLanguage, op.input?.difficulty, {story:false, lookedUp:Boolean(op.lookedUpWords?.length)}),
       input:() => JSON.stringify({...planInput(op.input, op.kind, op.id), ...(op.lookedUpWords?.length ? {lookedUpWords:op.lookedUpWords} : {})}),
       parse:raw => decodePlan(raw, op.language), validate:response => response};
-    if (name === 'draft') return {stage:'draft', instructions:DRAFT_INSTRUCTIONS, input:() => draftInput(op.input, op.recentNames), parse:parseProseContent,
+    if (name === 'draft') return {stage:'draft', instructions:DRAFT_INSTRUCTIONS, input:() => draftInput(op.input, op.recentNames, op.id), parse:parseProseContent,
       validate:response => ({...validateProse(response, op.language), names:(Array.isArray(response.names) ? response.names : []).filter(item => typeof item === 'string' && item.trim()).map(item => item.trim().slice(0, 100)).slice(0, 20)})};
     const canonical = canonicalProse(op), plan = readingPlan(canonical, op.kind);
     if (isNotesPart(name)) {
