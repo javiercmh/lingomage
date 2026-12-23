@@ -135,12 +135,14 @@ export function createCheckpointRecovery({
       const signature = JSON.stringify([hidden, op?.id, messageText, resumeText, resumeBlocked, runtime.pipeline.busy, op?.error, op?.failure, taskLabel, neutral]);
       if (box.dataset.rendered === signature) continue;
       box.dataset.rendered = signature; box.textContent=''; box.hidden = hidden;
-      box.className=neutral ? 'recovery-panel recovery-neutral' : 'recovery-panel';
+      // The amber surface is for a save or a cleanup that failed; every other stop keeps the card surface and an icon.
+      const problem=Boolean(op?.discardRequested || ['storage','release'].includes(failure?.category));
+      box.className=['recovery-panel recovery-card', neutral && 'recovery-neutral', problem && 'recovery-problem', runtime.pipeline.busy && 'recovery-running'].filter(Boolean).join(' ');
       if (hidden) continue;
       const message = document.createElement('p'); message.className='helper'; message.setAttribute('role','status');
       const heading=document.createElement('strong'); heading.className='recovery-heading'; heading.textContent=runtime.pipeline.busy ? t('Generation in progress') : op.discardRequested ? t('Generation needs attention') : t('Unfinished generation');
       const task=document.createElement('span'); task.className='recovery-task'; task.textContent=taskLabel;
-      const explanation=document.createElement('span'); explanation.textContent=localize(messageText);
+      const explanation=document.createElement('span'); explanation.className='recovery-reason'; explanation.textContent=localize(messageText);
       message.append(heading,task,explanation);
       if (op.error) message.setAttribute('role', 'alert');
       const resume = document.createElement('button'); resume.type='button'; resume.className='secondary-btn'; resume.textContent=resumeText; resume.disabled=resumeBlocked;
@@ -156,15 +158,27 @@ export function createCheckpointRecovery({
         finally { discard.disabled=Boolean(runtime.pipeline.busy && op.discardRequested); renderCheckpointRecovery(); }
       });
       box.append(message);
-      if (op.error) appendFailureDetails(box, op.failure || failureInfo(new Error(op.error), op.stage));
       // While the operation runs, Resume has nothing to do; only Cancel request is offered.
-      const actions = document.createElement('div'); actions.className='recovery-actions'; actions.append(...(runtime.pipeline.busy ? [discard] : op.discardRequested ? [resume] : [resume, discard]));
+      const actions = document.createElement('div'); actions.className='recovery-actions';
+      if (!runtime.pipeline.busy) actions.append(resume);
       if (!runtime.pipeline.busy && editableRequest(op, failure)) {
         const edit = document.createElement('button'); edit.type='button'; edit.className='secondary-btn recovery-edit'; edit.textContent=t('Edit request');
         edit.addEventListener('click', () => editCheckpoint(op));
-        actions.append(edit, discard); // Discard stays last
+        actions.append(edit);
       }
       box.append(actions);
+      const leave = runtime.pipeline.busy || !op.discardRequested;
+      if (leave) discard.className += runtime.pipeline.busy ? ' recovery-discard' : ' recovery-discard small-btn-quiet';
+      // With Technical details, Discard sits under the second action, in the same column.
+      if (op.error && !runtime.pipeline.busy) {
+        const foot = document.createElement('div'); foot.className='recovery-foot';
+        appendFailureDetails(foot, op.failure || failureInfo(new Error(op.error), op.stage));
+        if (leave) foot.append(discard);
+        box.append(foot);
+      } else {
+        if (leave) actions.append(discard);
+        if (op.error) appendFailureDetails(box, op.failure || failureInfo(new Error(op.error), op.stage));
+      }
     }
     renderChapterNotes();
     renderReaderGeneration(); // Re-evaluate visibility after the recovery panels have been updated.

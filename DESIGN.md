@@ -71,8 +71,9 @@ Every rule here is a product assumption, not evidence of usability or learning e
 
 ### Recovery panel
 
-- Unfinished or failed work gets one panel at the place it belongs, with a summary naming the action, the failed stage when known and what is kept, then a wrapping action row (12px gap, 44px targets) and a collapsed Technical details disclosure with bounded error text and the host error code.
-- Neutral card surface for unfinished work and interruptions; the amber warning surface only for actionable errors (save failures, failed cleanup). Colour supplements the reason and actions.
+- Unfinished or failed work gets one panel at the place it belongs, with a summary naming the action, the failed stage when known and what is kept, then its actions (44px targets) and a collapsed Technical details disclosure with bounded error text and the host error code.
+- The unfinished-generation card has a 16px radius, a leading icon (warning after a failure, pause otherwise) and two equal action columns (8px gap). Technical details and a quiet Discard share the last row, Discard in the second column under the second action.
+- Neutral card surface for unfinished work, interruptions and failed requests; the amber warning surface only for save failures and failed cleanup. Colour supplements the reason and actions.
 - Actions say exactly what they do: Retry requests the failed stage again, Resume continues saved progress, Save keeps completed content, Discard removes it, Edit request drops the failed attempt and reopens what was asked, filled in. Never infer a cause, a cancellation or a time limit the host did not report; an unidentified failure stays unidentified.
 - A refused request says that the service declined it and offers Retry and a way to change it; nothing is resent on its own. Edit request appears only when changing the request can help (refused or unusable reply) and no text the learner has seen would be lost. Where nothing was typed, the message offers only trying again.
 - One way to reach recovery per screen: never add a second warning or shortcut when the panel is already on that screen, even below the fold.

@@ -969,6 +969,25 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 .failure-details summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -4px; }
 .failure-details[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
 .failure-details pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; user-select: text; }
+/* The unfinished-generation card: two equal columns, so Discard lines up under the second action. */
+.recovery-card, .recovery-card.recovery-neutral { padding: 16px; border-color: var(--line); border-radius: 16px; background: var(--tint-subtle); }
+.recovery-card.recovery-problem { border-color: var(--warn-border); background: var(--warn-bg); }
+.recovery-card > p { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px; margin: 0; }
+.recovery-card > p > * { grid-column: 2; }
+.recovery-card > p::before { content: ''; grid-column: 1; grid-row: 1 / span 2; width: 20px; height: 20px; background: var(--warn-ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 2.8 19.5h18.4zM12 10v4M12 17v.01'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 2.8 19.5h18.4zM12 10v4M12 17v.01'/%3E%3C/svg%3E") center / contain no-repeat; }
+.recovery-card.recovery-neutral > p::before { background: var(--muted); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M10 9v6M14 9v6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M10 9v6M14 9v6'/%3E%3C/svg%3E"); }
+.recovery-card.recovery-running > p::before { visibility: hidden; }
+.recovery-card .recovery-task { margin: 0; color: var(--muted); }
+.recovery-card .failure-details pre { margin: 0 0 4px; color: var(--muted); }
+.recovery-card .recovery-reason { margin-top: 10px; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+.recovery-card .recovery-actions, .recovery-card .recovery-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.recovery-card .recovery-actions { margin-top: 14px; align-items: stretch; }
+.recovery-card .recovery-actions > :only-child { grid-column: 1 / -1; }
+.recovery-card button { width: 100%; margin: 0; padding: 8px; border-radius: 12px; font-size: 13px; }
+.recovery-card .recovery-foot { margin-top: 4px; }
+.recovery-card .recovery-foot .failure-details { grid-column: 1; margin: 0; color: var(--muted); }
+.recovery-card .recovery-foot .failure-details[open] { grid-column: 1 / -1; }
+.recovery-card .recovery-foot .recovery-discard { grid-column: 2; }
 .recovery-panel:focus-visible, .failure-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .recovery-panel { scroll-margin-bottom: calc(100px + var(--sa-bottom, 0px)); }

@@ -260,23 +260,24 @@ recovery.pipeline.records[0]={kind:'create',stage:'notes',promptVersion:prompts.
 recovery.pipeline.busy=false;
 recovery.pipeline.records[0].error='The AI included a vocabulary note for a word or phrase that does not appear in the chapter. Explicitly retry or discard this request.';
 recovery.renderCheckpointRecovery();
-assert.equal(box('checkpoint-recovery-create').children.at(-1).children[0].textContent,'Retry');
+const actionsOf = () => box('checkpoint-recovery-create').children.find(node=>node.className==='recovery-actions');
+assert.equal(actionsOf().children[0].textContent,'Retry');
 assert.ok(box('checkpoint-recovery-create').children[0].textContent.includes('Story generation stopped during vocabulary notes'));
-{ const panel=box('checkpoint-recovery-create').children, details=panel.filter(node=>node.className==='failure-details');
+{ const panel=box('checkpoint-recovery-create').children.flatMap(node=>node.className==='recovery-foot' ? node.children : [node]), details=panel.filter(node=>node.className==='failure-details');
   assert.ok(!panel.filter(node=>node.className!=='failure-details').some(node=>node.textContent.includes('Explicitly retry')),'visible recovery copy omits the raw instruction');
   assert.equal(details.length,1);assert.ok(details[0].textContent.includes('Explicitly retry'),'Technical details keep the full diagnostic message'); }
 // An unchanged panel is not rebuilt: focus survives and an existing alert is not announced again.
-const renderedActions=box('checkpoint-recovery-create').children.at(-1);recovery.renderCheckpointRecovery();assert.equal(box('checkpoint-recovery-create').children.at(-1),renderedActions,'unchanged recovery panel was rebuilt');
+const renderedActions=actionsOf();recovery.renderCheckpointRecovery();assert.equal(actionsOf(),renderedActions,'unchanged recovery panel was rebuilt');
 recovery.pipeline.records[0].stage='ready';recovery.renderCheckpointRecovery();
-assert.equal(box('checkpoint-recovery-create').children.at(-1).children[0].textContent,'Save response');
+assert.equal(actionsOf().children[0].textContent,'Save response');
 recovery.pipeline.records[0].promptVersion='old';recovery.renderCheckpointRecovery();
-assert.equal(box('checkpoint-recovery-create').children.at(-1).children[0].disabled,true);
+assert.equal(actionsOf().children[0].disabled,true);
 assert.match(box('checkpoint-recovery-create').children[0].textContent,/older app definition/);
 assert.equal(box('generate').disabled,true);
 assert.equal(box('reader-edit-submit').disabled,true,'another unfinished generation blocks submit in any reader');
 recovery.pipeline.records[0].discardRequested=true;recovery.renderCheckpointRecovery();
 assert.match(box('checkpoint-recovery-create').children[0].textContent,/still needs to be cleared/);
-const cleanupActions=box('checkpoint-recovery-create').children.at(-1).children;
+const cleanupActions=actionsOf().children;
 assert.equal(cleanupActions.length,1);assert.equal(cleanupActions[0].textContent,'Try again');
 assert.equal(cleanupActions[0].disabled,false,'old prompt definitions do not block cleanup-only cancellation');
 assert.equal(JSON.parse(fs.readFileSync(new URL('../data/language-safeguards.json',import.meta.url))).version,SAFEGUARD_VERSION);
