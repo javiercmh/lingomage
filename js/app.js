@@ -1042,7 +1042,10 @@ const { renderStoryQuestion } = createStoryQuestion({
   savePendingReaderResult, showWordNote, state, stopBackgroundContext, toast
 });
 const { renderChapterBrief } = createChapterBrief({ $, pathChapters, readerStory, showEditPanel, state });
-const modelSheet = createModelSheet({ $, state, trySaveSettings });
+const modelSheet = createModelSheet({
+  $, state, trySaveSettings, services: ai.services, servicesSupported,
+  reloadModels: () => { refreshServices(); return refreshModels(); }
+});
 const {
   refreshModels
 } = createModelSettings({
