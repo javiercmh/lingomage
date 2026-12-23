@@ -131,7 +131,7 @@ globalThis.document = harnessDocument;
 {
   const { readFile } = await import('node:fs/promises');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8'), css = await readFile(new URL('../css/style.css', import.meta.url), 'utf8');
-  assert.match(css, /#warmup-ready-create:not\(\[hidden\]\) ~ #story-form \{ display: none; \}/);
+  assert.match(css, /#warmup-ready-create:not\(\[hidden\]\) ~ #story-form, #warmup-ready-create:not\(\[hidden\]\) ~ #import-story \{ display: none; \}/);
   assert.match(html, /<div id="warmup-ready-create"[^>]* hidden><\/div>\s*<form id="story-form"/);
 }
 // 7. Reused progress card (Create): keeping the first run's warm-up moves its element out into the ready host;

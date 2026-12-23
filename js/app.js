@@ -1,7 +1,7 @@
 import { localize, t } from './core/i18n.js';
 import { lightTasks } from './core/light-model.js';
 import { hasMultipleLocales, languageKey, localeLabel, selectedLocale } from './core/locales.js';
-import { ai, dataBackup, textRecognition, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, hasNotificationPermission, openNotificationSettings } from './bridge.js';
+import { ai, dataBackup, textRecognition, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, clipboard, hasNotificationPermission, openNotificationSettings } from './bridge.js';
 import { createSelectionMenuRouter } from './core/selection-menu.js';
 import { SPEECH_RATES } from './reader/reader-player.js';
 import { parseContent, validateStory } from './generation/learning-validation.js';
@@ -1003,7 +1003,7 @@ const {
   selectedPath, state, toast, trySaveSettings, workspaceStorage
 });
 const { openImportDialog, syncImportSubtitle } = createImportDialog({
-  $, ai, aiSession, LANGUAGES: LANGUAGE_LABELS, LEVELS, fillLevelOptions, libraryChanged, openReader, persistStories,
+  $, ai, aiSession, clipboard, LANGUAGES: LANGUAGE_LABELS, LEVELS, fillLevelOptions, libraryChanged, openReader, persistStories,
   state, textRecognition, toast, workspaceStorage
 });
 const {

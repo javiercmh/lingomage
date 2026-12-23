@@ -1273,34 +1273,35 @@ select.field.target-explanation { padding-right: 40px; }
   border: 0; border-radius: 10px; background: transparent; color: var(--accent-text); font-weight: 650;
 }
 .import-photo-cancel:hover { background: var(--tint-hover); }
-.import-sheet[data-step="text"],
-.import-sheet[data-step="paste"] {
-  width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; inset: 0;
-  background: var(--surface-elevated);
-}
 .import-sheet[data-step="text"] .dialog-panel,
-.import-sheet[data-step="paste"] .dialog-panel {
-  width: 100%; max-width: 780px; height: 100%; max-height: 100%; margin: 0 auto; gap: 16px;
-  padding-top: calc(16px + var(--sa-top)); border: 0; border-radius: 0; box-shadow: none;
-}
-.import-sheet[data-step="text"] .import-body,
+.import-sheet[data-step="paste"] .dialog-panel { gap: 16px; }
 .import-sheet[data-step="text"] .create-field-group,
-.import-sheet[data-step="paste"] .import-body,
-.import-sheet[data-step="paste"] .create-field-group { display: flex; flex: 1; flex-direction: column; }
-.import-sheet[data-step="text"] .create-field-group,
-.import-sheet[data-step="paste"] .create-field-group { min-height: 0; margin: 0 0 12px; }
+.import-sheet[data-step="paste"] .create-field-group { margin-bottom: 12px; }
 .import-sheet[data-step="text"] #import-photo-text,
 .import-sheet[data-step="paste"] #import-paste-text {
-  flex: 1 1 0; height: auto; min-height: 120px; resize: none; font-size: 16px; line-height: 1.55;
+  display: block; height: min(34dvh, 280px); min-height: 96px; resize: none; font-size: 16px; line-height: 1.55;
 }
 .import-sheet[data-step="text"] .form-error:empty,
 .import-sheet[data-step="paste"] .form-error:empty { margin: 0; }
-.import-sheet[data-step="text"] .primary-btn,
-.import-sheet[data-step="paste"] .primary-btn { flex-shrink: 0; }
+.import-sheet .import-expand { display: grid; flex: 0 0 44px; place-items: center; align-self: flex-start; height: 44px; margin: -7px -12px -7px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); }
+.import-sheet .import-expand[hidden] { display: none; }
+.import-sheet .import-expand svg { width: 22px; height: 22px; }
+.import-sheet .import-expand:active { background: var(--tint-hover); }
+.import-sheet[data-expanded] { width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; inset: 0; background: var(--surface-elevated); }
+.import-sheet[data-expanded] .dialog-panel {
+  width: 100%; max-width: 780px; height: 100%; max-height: 100%; margin: 0 auto;
+  padding-top: calc(21px + var(--sa-top)); border: 0; border-radius: 0; box-shadow: none;
+}
+.import-sheet[data-expanded] .import-body,
+.import-sheet[data-expanded] .create-field-group { display: flex; flex: 1; flex-direction: column; }
+.import-sheet[data-expanded] .create-field-group { min-height: 0; }
+.import-sheet[data-expanded] .primary-btn { flex-shrink: 0; }
+.import-sheet[data-expanded] #import-photo-text,
+.import-sheet[data-expanded] #import-paste-text { flex: 1 1 0; height: auto; min-height: 120px; }
 .import-paste-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .import-paste-head .field-label { margin: 0; }
 .import-paste-btn {
-  display: inline-flex; min-height: 36px; align-items: center; gap: 6px; padding: 0 12px;
+  display: inline-flex; min-height: 44px; align-items: center; gap: 6px; padding: 0 12px;
   border: 1px solid var(--accent-border); border-radius: 10px;
   background: var(--accent-tint); color: var(--accent-pill-ink);
   font-size: 12px; font-weight: 650;

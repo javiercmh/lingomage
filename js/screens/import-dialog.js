@@ -10,11 +10,11 @@ import { TEXT_IMPORT_MAX_BYTES, blocksText, decodeText, detectLanguage, fitChapt
 
 const BACK = { marker: 'chapters', chapter: 'chapters', chapters: 'details', details: 'choose', photos: 'choose', text: 'choose', paste: 'choose' };
 export function createImportDialog({
-  $, LANGUAGES, LEVELS, aiSession, ai, fillLevelOptions, libraryChanged, openReader, persistStories, state, textRecognition,
+  $, LANGUAGES, LEVELS, aiSession, ai, clipboard, fillLevelOptions, libraryChanged, openReader, persistStories, state, textRecognition,
   toast, workspaceStorage
 }) {
   const dialog = $('import-dialog'), body = $('import-body');
-  let draft = null, step = 'choose', chapterIndex = 0, listScroll = 0, lastTrigger = null, pastedText = '';
+  let draft = null, expanded = false, step = 'choose', chapterIndex = 0, listScroll = 0, lastTrigger = null, pastedText = '';
   // Photos being read: the prepared images, one result each, and the text the learner is checking.
   let photos = null;
   const reader = createPhotoReader({ ai, aiSession, state, textRecognition });
@@ -27,7 +27,7 @@ export function createImportDialog({
     lastTrigger = trigger || null;
     state.importTrigger = trigger || null;
     state.importFromCreate = trigger?.id === 'import-story';
-    draft = null; photos = null; pastedText = ''; step = 'choose';
+    draft = null; photos = null; pastedText = ''; step = 'choose'; expanded = false;
     dialog.showModal(); render();
   }
 
@@ -56,10 +56,18 @@ export function createImportDialog({
 
   // Details of a photo or pasted-text import go back to their text step, not to the chooser.
   const backStep = () => step === 'details' && draft?.photos ? 'text' : step === 'details' && draft?.pasted ? 'paste' : BACK[step];
-  function show(next) { step = next; render(); }
+  function show(next) { step = next; expanded = false; render(); }
+  // The two screens with a text box can fill the screen. Each visit starts as a sheet.
+  function paintExpand() {
+    const button = $('import-expand'), label = expanded ? t('Shrink') : t('Expand to full screen');
+    button.hidden = step !== 'text' && step !== 'paste';
+    button.setAttribute('aria-label', label); button.title = label;
+    button.querySelector('path')?.setAttribute('d', expanded ? 'M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7' : 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7');
+    if (expanded) dialog.dataset.expanded = 'true'; else delete dialog.dataset.expanded;
+  }
   function heading(title, subtitle = '') { $('import-title').textContent = title; $('import-subtitle').textContent = subtitle; $('import-subtitle').hidden = !subtitle; }
   function render() {
-    dialog.dataset.step = step;
+    dialog.dataset.step = step; paintExpand();
     $('import-choose').hidden = step !== 'choose'; body.hidden = step === 'choose';
     $('import-photos').hidden = !state.imagesSupported && !state.deviceTextRecognition;
     $('import-back').hidden = !backStep(); $('import-close').hidden = Boolean(backStep());
@@ -325,7 +333,8 @@ export function createImportDialog({
     const pasteBtn = make('button', 'import-paste-btn');
     pasteBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>`;
     pasteBtn.append(document.createTextNode(t('Paste from clipboard')));
-    head.append(label, pasteBtn);
+    head.append(label);
+    if (clipboard.available) head.append(pasteBtn);
     const area = make('textarea', 'field'); area.id = 'import-paste-text'; area.rows = 5; area.value = pastedText;
     area.placeholder = t('Paste or type your story text here…');
     group.append(head, area);
@@ -342,13 +351,16 @@ export function createImportDialog({
     });
     const update = value => { pastedText = value; error.textContent = ''; summarize(value); next.disabled = !value.trim(); };
     pasteBtn.addEventListener('click', async () => {
-      if (!navigator.clipboard?.readText) { toast(t('Long-press the text box to paste.')); area.focus(); return; }
       try {
-        const clip = await navigator.clipboard.readText();
+        const clip = await clipboard.readText();
         if (!clip.trim()) { toast(t('Your clipboard is empty.')); return; }
-        area.value = clip; update(clip); area.focus();
-      } catch {
-        toast(t('Long-press the text box to paste.')); area.focus();
+        // Pasting goes where the cursor is, and keeps what the learner already has.
+        const start = area.selectionStart ?? area.value.length, end = area.selectionEnd ?? start;
+        area.value = area.value.slice(0, start) + clip + area.value.slice(end);
+        area.selectionStart = area.selectionEnd = start + clip.length;
+        update(area.value);
+      } catch (error) {
+        toast(error?.code === 'too_large' ? t('The copied text is too long to import.') : t('Long-press the text box to paste.'));
       }
     });
     area.addEventListener('input', () => update(area.value));
@@ -370,6 +382,9 @@ export function createImportDialog({
     catch (error) { console.warn(error); toast(localize(error.userMessage || 'Could not read this file.')); }
     finally { state.importingStory = false; input.value = ''; }
   });
+  // Keeping focus where it is leaves the keyboard as it was, open or closed.
+  $('import-expand').addEventListener('pointerdown', event => event.preventDefault());
+  $('import-expand').addEventListener('click', () => { expanded = !expanded; paintExpand(); });
   $('import-story').addEventListener('click', () => openImportDialog($('import-story')));
   const back = () => { const previous = backStep(); if (previous) { if (step === 'photos') reader.cancel(); show(previous); } else dialog.close(); };
   $('import-close').addEventListener('click', back); $('import-back').addEventListener('click', back);
