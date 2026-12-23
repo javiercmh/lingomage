@@ -108,13 +108,41 @@ No study found compares C1 and C2 texts in German, Russian or Japanese, or tests
 
 ### Narrator variety below C2
 
-Not adopted. No study found tests narrator variety for adult learners.
+Not adopted. No study found tests narrator variety for adult learners. Later: the [CEFR expectations from B2](#tone-register-and-point-of-view-from-b2), and a six-scene C1 pilot of seeded perspective and tone, judged by one AI reader, kept in the research repository.
 
 - Oikawa & Uchihara (2026, `oikawaUchihara2026ContextualDiversity`, [DOI](https://doi.org/10.1017/s0272263126101818)): 124 Japanese learners of English; varied genres and topics helped delayed meaning recognition, more so with larger vocabularies, and may harm weaker learners. Narrators were not varied.
 - Panchal (2026, `panchal2026PointOfView`, [DOI](https://doi.org/10.3389/flang.2026.1813257)): 115 primary-school learners of English; third person had a modest overall advantage, first person helped inference.
 - Hartung et al. (2016, `hartungEtAl2016Pronouns`, [DOI](https://doi.org/10.1371/journal.pone.0154732), *provisional*): first person increased readers' immersion in fiction. Not language learners.
 
 Learners can already ask for a voice in the story brief.
+
+## Tone, register and point of view from B2
+
+Follow-up on 2026-12-23. Access: the [CEFR Companion Volume](https://cdn.anadolu.edu.tr/files/anadolu-cms/3geBBOeb/uploads/cefr-companion-volume-eng-320ee803fab44860.pdf) (2020 text, a university copy) read for the scales below; abstracts only for the studies, found with three Consensus searches.
+
+### What a reader is expected to do
+
+| CEFR scale | B2 | C1 | C2 |
+| --- | --- | --- | --- |
+| Overall reading comprehension | Reads with much independence; some trouble with rare idioms | Long, complex texts, rereading hard parts | Virtually all texts, also abstract, structurally complex or highly colloquial; subtle style |
+| Reading as a leisure activity | Plot-driven novels in plain language | Contemporary standard-language literature, implicit meanings | Classical or colloquial, any genre, subtle style |
+| Identifying cues and inferring | Checks understanding with context clues | Infers attitude, mood and intentions; anticipates | No separate descriptor |
+| Personal response to creative texts | Interprets plot, characters and themes; comments on form and style | Explains a character's state, motives and consequences | No separate descriptor |
+| Analysis and criticism of creative texts | Themes, structure, how a work invites identification | Irony, genre conventions, expectations built and subverted | Ambiguity, unusual syntax, rhetorical effect, deliberate breaches |
+| Sociolinguistic appropriateness | Some formal and informal contrast, not always right | Recognises register shifts; humour, irony, implicit cultural references | Virtually all social implications of language |
+
+The two creative-text scales describe what a learner can say about a work, not only understand, so using them for story design is an inference. No spoken or written scale names narrator point of view as a level threshold; observer and narrator perspectives appear only in the signing-competence scales, which are not evidence for written stories.
+
+### Studies
+
+- **Irony, late:** 112 first- and second-year Chinese students of English scored markedly lower than native speakers on ironic items, not on literal ones; the authors conclude that even advanced learners rely on explicit strategies (`ellisEtAl2020Irony`). Among 30 learners, proficiency raised speed and daily use mattered more for accuracy (Li & Jung 2023, `liJung2023Irony`, [DOI](https://doi.org/10.1080/09658416.2023.2277777)).
+- **Irony, no clear level:** after a lesson on irony, intermediate and advanced learners of Spanish (87 and 82) did not differ significantly in recognising it (Martín-Gascón 2023, `martinGascon2023Irony`, [DOI](https://doi.org/10.30827/portalin.vi39.24084)). Eleven B2.2 learners generally identified irony in sitcom clips, helped by non-verbal cues (Utrera Ramírez 2026, `utreraRamirez2026Irony`, [record](https://consensus.app/papers/details/w:2417c18f-c561-463a-8abb-938682254a82/)). Reading Russian humour, proficiency showed in the accuracy of recognition, not its frequency (Shardakova 2016, `shardakova2016Humor`, [DOI](https://doi.org/10.1111/modl.12329)).
+- **First or third person:** third person had a modest overall advantage for primary-school readers, first person helped inference (`panchal2026PointOfView`). In writing, switching from first to third person hurt low-proficiency students most (Kamimura & Oi 2001, `kamimuraOi2001PointOfView`, [DOI](https://doi.org/10.1111/j.1944-9720.2001.tb02817.x)). Neither sets a level.
+- **Register from a level label:** text generated for a CEFR level varied register less than learner writing, most at C1 (Carlo & Takeuchi 2026, `carloTakeuchi2026Register`, [DOI](https://doi.org/10.1111/ijal.70284)). Writing tasks, not stories.
+
+### Conclusion
+
+Expect tone and register variation from C1, a plain formal and informal contrast from B2, and any voice at C2. This is a reading of the sources, not an official threshold. Irony studies do not support a firm level threshold. Nothing found tests whether such variation in stories helps learners.
 
 ## Past forms at A2 and N4
 
@@ -168,7 +196,7 @@ Rules in the level guides that no source here supports directly. They are produc
 | LA-7 | The CEFR scale for reading fiction fits all five languages equally, so B1 to C1 share nearly the same wording | B1–C1 | Partly contradicted: rarer words mark harder texts in both English and German, but grammar features differ by language (Weiss et al. 2021). Language-specific rules are therefore added where a source supports them | Levelled fiction compared between languages |
 | LA-8 | N3, N2 and N1 may follow the B1, B2 and C1 guides, including openly said feelings and idioms | N3–N1 | Supported for the levels: a higher pass counts as B1, B2 and C1, a lower one as the level below ([JLPT](#japanese-n3-to-n1)). Nothing on feelings or idioms | Japanese graded readers or fiction with both JLPT and CEFR levels |
 | LA-9 | Fuller phrases and exact words carry C1 better than longer sentences, outside English too | C1, N1 | Conflicting: in 700 graded Chinese texts, word combinations, sentence length and noun-phrase length all marked the level (Wu et al. 2025, [DOI](https://doi.org/10.1111/modl.12994)); in Russian textbooks sentence length rises with level too (0.59), after vocabulary. Neither compares B2 with C1 alone | B2 and C1 texts compared in German, Spanish, Russian and Japanese |
-| LA-10 | The listed means of register mark C2 | C2 | Nothing found that separates C1 from C2 readers; see [register by language](#register-by-language) | C1 and C2 texts compared in each language |
+| LA-10 | The listed means of register mark C2 | C2 | The CEFR already puts recognising register shifts at [C1](#tone-register-and-point-of-view-from-b2). No study found separates C1 from C2 readers; see [register by language](#register-by-language) | C1 and C2 texts compared in each language |
 | LA-11 | Participial and gerund phrases should be occasional at B1 and not stacked at B2 | Russian B1, B2 | [Counts in contemporary prose](#constructions-that-hinder-readers) fit; how many a reader can handle is unknown | Comprehension by number of phrases |
 | LA-12 | For people who start from zero, a story no harder than the middle published A1 or N5 text, with three or four returning words, is easier to follow | A1, N5 | Nothing on these limits; repetition helps vocabulary, but no number of encounters is established | Beginners reading stories under the old and new limits |
 
