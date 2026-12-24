@@ -3,15 +3,22 @@ import { stripRussianStress } from '../reader/reader-text.js';
 import { emptySignals } from '../core/workspace-storage.js';
 
 // Learning signals (PED-005). Records what the learner looked up and which tracked items they later met
-// while reading, then ranks items for the "Most looked up" list. The file is written whole after each
+// while reading, keeps every counter apart and orders items by how much repeating them would help. The file is written whole after each
 // change; like usage history it is optional, and an unreadable file is never overwritten.
 //
-// Weights, half-life, damping and the dedupe window are product assumptions documented in PED-005.
-export const ACTION_WEIGHTS = {detail:3, explain:2, examples:2, translate:1.5, note:1, warmup:1, listen:0.5}; // warmup: a revealed warm-up card (PED-006)
-export const ACTIONS = Object.keys(ACTION_WEIGHTS);
-export const HALF_LIFE_DAYS = 14;
-export const DAMPING_ENCOUNTERS = 4;
+// The ordering formula's parameters and the dedupe window are product assumptions documented in PED-005.
+// Everything the ordering formula can be tuned with. One weight per counter, a product assumption. `warmup` is only in records saved before warm-up cards stopped counting (PED-006).
+export const NEED_PARAMS = {
+  weights: {detail:3, explain:2, examples:2, translate:1.5, note:1, warmup:1, listen:0.5},
+  miss: 1, // each "didn't know" since the last "knew it", weighted like a note
+  dayGrowth: 1, // how much looking a word up on several days adds (times log2 of the days)
+  encounters: 8 // sightings without a lookup, or remembered answers, that halve the need
+};
+export const ACTIONS = Object.keys(NEED_PARAMS.weights);
 export const DEDUPE_MS = 2 * 60 * 1000;
+// Lookups and sightings share one rule: a word met in another text, or in the same text after this long without
+// it, starts a new session.
+export const SESSION_GAP_MS = 60 * 60 * 1000;
 export const CONTEXTS_KEPT = 3;
 const MAX_WORD = 200, MAX_SENTENCE = 400;
 const LANGUAGE_ID = /^[A-Za-z][A-Za-z0-9-]{0,15}$/;
@@ -26,18 +33,53 @@ const dayNumber = key => { const [y, m, d] = key.split('-').map(Number); return 
 export const daysBetween = (from, to) => Math.max(0, dayNumber(to) - dayNumber(from));
 const lookups = item => Object.values(item.counts).reduce((sum, value) => sum + value, 0);
 
-export function itemScore(item, today) {
-  const weighted = Object.entries(item.counts).reduce((sum, [action, value]) => sum + (ACTION_WEIGHTS[action] ?? 1) * value, 0);
-  if (!weighted) return 0;
-  const recency = item.last ? 0.5 ** (daysBetween(item.last, today) / HALF_LIFE_DAYS) : 1;
-  const repetition = 1 + Math.log2(Math.max(1, item.days.length));
-  const damping = 1 / (1 + (item.seenSinceLookup || 0) / DAMPING_ENCOUNTERS);
-  return weighted * recency * repetition * damping;
+// Revisit answers "didn't know" since the last "knew it".
+function missesSince(item) {
+  const answers = item.answers || [];
+  return answers.length - 1 - answers.findLastIndex(answer => answer.knew);
 }
-export function rankItems(signals, language, today, limit = Infinity) {
+
+// The strongest kind of help of each session, added up. Lookups saved before sessions were kept are taken as one
+// session per day without a record, using the heaviest of them: an estimate.
+function helpStrength(item) {
+  const weight = action => NEED_PARAMS.weights[action] ?? 1, sessions = item.sessions || [];
+  const rest = {...item.counts};
+  let total = 0;
+  for (const session of sessions) {
+    total += Math.max(0, ...Object.keys(session.actions).map(weight));
+    for (const [action, n] of Object.entries(session.actions)) rest[action] = (rest[action] || 0) - n;
+  }
+  let days = item.days.filter(day => !sessions.some(session => session.date === day)).length;
+  for (const [action, n] of Object.entries(rest).sort((a, b) => weight(b[0]) - weight(a[0]))) {
+    const taken = Math.max(0, Math.min(n, days));
+    total += weight(action) * taken; days -= taken;
+  }
+  return total;
+}
+
+// Notes that the item was met in `where` now. Returns the visit there, {from, last, seen (its sighting was
+// counted)}, and whether it starts now.
+function touch(item, where, now) {
+  const recent = Object.entries(item.touched || {}).filter(([, visit]) => now - visit.last < SESSION_GAP_MS);
+  const known = recent.find(([key]) => key === where)?.[1], visit = known || {from:now};
+  visit.last = now;
+  item.touched = Object.fromEntries([...recent.filter(([key]) => key !== where), [where, visit]]);
+  return {visit, fresh:!known};
+}
+
+// How much repeating an item would help, used only to order items and never shown. Time alone does not change it.
+// A remembered answer counts like a sighting until the word is looked up again (same day included).
+export function itemScore(item) {
+  const {miss, dayGrowth, encounters} = NEED_PARAMS;
+  const asked = helpStrength(item);
+  const repetition = 1 + dayGrowth * Math.log2(Math.max(1, item.days.length));
+  const remembered = item.knew && item.revisited > item.last ? item.knew : 0;
+  return (asked + miss * missesSince(item)) * repetition / (1 + ((item.seenSinceLookup || 0) + remembered) / encounters);
+}
+export function rankItems(signals, language, limit = Infinity) {
   const items = signals?.languages?.[language]?.items || {};
   return Object.entries(items)
-    .map(([key, item]) => ({key, ...item, lookups:lookups(item), score:itemScore(item, today)}))
+    .map(([key, item]) => ({key, ...item, score:itemScore(item)}))
     .filter(item => item.score > 0)
     .sort((a, b) => b.score - a.score || (b.last || '').localeCompare(a.last || '') || a.word.localeCompare(b.word))
     .slice(0, limit);
@@ -62,11 +104,13 @@ function revisitDue(item, today) {
   if (item.last >= today) return false;
   if (!item.revisited) return true;
   if (item.revisited >= today) return false;
-  if (!item.knew || item.last > item.revisited) return true;
-  return daysBetween(item.revisited, today) >= REVISIT_REST_DAYS[Math.min(item.knew, REVISIT_REST_DAYS.length) - 1];
+  if (!item.knew || item.peeked || item.last > item.revisited) return true;
+  // Reading past a remembered word restarts its wait.
+  const since = item.lastExposure > item.revisited ? item.lastExposure : item.revisited;
+  return daysBetween(since, today) >= REVISIT_REST_DAYS[Math.min(item.knew, REVISIT_REST_DAYS.length) - 1];
 }
 export function revisitItems(signals, language, today, limit = REVISIT_LIMIT) {
-  return rankItems(signals, language, today)
+  return rankItems(signals, language)
     .filter(item => item.meaning && revisitDue(item, today))
     .sort((a, b) => (a.revisited || '').localeCompare(b.revisited || ''))
     .slice(0, limit);
@@ -109,11 +153,22 @@ function mergeItem(old, item) {
   const contexts = newer ? [...(item.contexts || []), ...(old.contexts || [])] : [...(old.contexts || []), ...(item.contexts || [])];
   old.contexts = contexts.filter((c, i) => contexts.findIndex(o => o.sentence === c.sentence) === i).slice(0, CONTEXTS_KEPT);
   old.exposures = (old.exposures || 0) + (item.exposures || 0);
+  if (item.answers) old.answers = [...new Map([...(old.answers || []), ...item.answers].map(entry => [entry.date, entry])).values()]
+    .sort((a, b) => a.date.localeCompare(b.date));
   // The answer goes with the later revisit.
   if (item.revisited && !(old.revisited > item.revisited)) {
     old.revisited = item.revisited;
     if (item.knew === undefined) delete old.knew; else old.knew = item.knew;
+    if (item.peeked) old.peeked = true; else delete old.peeked;
+    if (item.revisitedBefore) old.revisitedBefore = item.revisitedBefore; else delete old.revisitedBefore;
   }
+  if (item.relookups) old.relookups = [...new Map([...(old.relookups || []), ...item.relookups].map(entry => [entry.date, entry])).values()]
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (item.sessions) old.sessions = [...new Map([...(old.sessions || []), ...item.sessions].map(entry => [`${entry.at}\u0000${entry.where}`, entry])).values()]
+    .sort((a, b) => a.at - b.at);
+  for (const [where, visit] of Object.entries(item.touched || {})) if (!(old.touched?.[where]?.last > visit.last)) (old.touched ||= {})[where] = {...visit};
+  // A lookup after the latest revisit ends the run of remembered answers.
+  if (old.last > old.revisited) delete old.knew;
   // Saved explanations and examples: the later one of each.
   for (const [kind, value] of Object.entries(item.help || {})) if (!((old.help ||= {})[kind]?.createdAt > value.createdAt)) old.help[kind] = value;
   if (newer) old.seenSinceLookup = item.seenSinceLookup ?? old.seenSinceLookup;
@@ -203,9 +258,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
   // Each change is a revision; asynchronous saves may finish after later changes, so compare revisions.
   let revision = 0, savedRevision = 0, failedRevision = 0;
   const dirty = () => revision > savedRevision;
-  // In-memory only: where each item was last looked up, so reading the very chapter version the lookup came
-  // from that day still counts as exposure but not as a later encounter since the lookup.
-  const recent = new Map(), lookedUpIn = new Map();
+  const recent = new Map();
   const status = () => ({blocked, loadError, saveError, dirty:dirty()});
   const notify = () => onStatus(status());
   const today = () => calendar.dateKey(clock.now());
@@ -252,7 +305,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       if (!LANGUAGE_ID.test(language || '') || !['note', 'selection'].includes(kind) || !/^[a-z][a-z0-9-]{0,31}$/.test(action || '')) return false;
       const text = lexicalText(kind === 'note' ? nfc(word).trim() : selectionText(word), language);
       if (!text) return false;
-      const key = itemKey(text, language), now = clock.now(), tag = `${language}\u0000${key}\u0000${action}`;
+      const key = itemKey(text, language), now = clock.now(), tag = `${language}\u0000${key}\u0000${action}\u0000${where}`;
       if (now - (recent.get(tag) ?? -Infinity) < DEDUPE_MS) return false;
       recent.set(tag, now);
       const date = today(), items = languageData(language).items ||= {};
@@ -272,10 +325,24 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
           item.meaning = gloss;
         }
       }
+      // A paragraph counts as read before a word in it is tapped: the lookup's own visit is no sighting after all.
+      const {visit} = touch(item, where, now);
+      if (visit.seen) {
+        delete visit.seen;
+        item.exposures = Math.max(0, (item.exposures || 0) - 1);
+        item.seenSinceLookup = Math.max(0, (item.seenSinceLookup || 0) - 1);
+      }
+      // What a first lookup on a new day is about to reset is kept: needing a word again after meeting it is a
+      // natural sign that it was forgotten.
+      if (item.days.length && !item.days.includes(date)) item.relookups = [...(item.relookups || []),
+        {date, last:item.last, seen:item.seenSinceLookup || 0, run:item.knew || 0}];
+      delete item.knew;
       item.counts[action] = (item.counts[action] || 0) + 1;
       if (!item.days.includes(date)) item.days.push(date);
       item.last = date; item.seenSinceLookup = 0;
-      lookedUpIn.set(`${language}\u0000${key}`, {where, date});
+      let session = item.sessions?.findLast(entry => entry.where === where && entry.at >= visit.from);
+      if (!session) item.sessions = [...(item.sessions || []), session = {at:now, date, where, actions:{}}];
+      session.actions[action] = (session.actions[action] || 0) + 1;
       if (where && Number.isInteger(paragraphIndex) && paragraphIndex >= 0) {
         const counts = ((languageData(language).paragraphLookups ||= {})[where] ||= {})[paragraphIndex] ||= {};
         counts[action] = (counts[action] || 0) + 1;
@@ -284,30 +351,37 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       recorded();
       return true;
     },
-    // Records a paragraph the learner probably read. Counts once per paragraph, version and local day.
+    // Records a paragraph the learner probably read. Reading totals count it once per paragraph, version and local
+    // day; each tracked item in it counts one sighting per session, and the session of its lookup counts as none.
     // `notes` are glossary notes matched in the paragraph: [{word, meaning, count}].
     recordExposure({language, storyId, versionId, paragraphIndex, text, words, notes = []}) {
       if (!LANGUAGE_ID.test(language || '') || !storyId || !versionId || !Number.isInteger(paragraphIndex)) return false;
-      const date = today(), lang = languageData(language), mark = `${storyId}/${versionId}`;
+      const date = today(), now = clock.now(), lang = languageData(language), mark = `${storyId}/${versionId}`;
       const marks = (lang.readMarks ||= {})[mark] ||= {};
-      if (marks[paragraphIndex] === date) return false;
-      marks[paragraphIndex] = date;
-      const day = (lang.reading ||= {})[date] ||= {words:0, paragraphs:0};
-      day.words += Math.max(0, Math.round(words || 0)); day.paragraphs += 1;
-      const items = lang.items || {}, paragraph = itemKey(text, language);
-      const seen = new Map();
-      // Note items are seen through glossary matches (any inflected form); selection items as literal text.
-      for (const note of notes) { const key = itemKey(note.word, language); if (items[key]?.kind === 'note') seen.set(key, (seen.get(key) || 0) + (note.count || 1)); }
-      for (const [key, item] of Object.entries(items)) if (item.kind === 'selection') { const found = occurrences(paragraph, key); if (found) seen.set(key, found); }
-      for (const [key, found] of seen) {
-        const item = items[key];
-        item.exposures = (item.exposures || 0) + found;
-        const origin = lookedUpIn.get(`${language}\u0000${key}`);
-        if (!(origin && origin.where === mark && origin.date === date)) item.seenSinceLookup = (item.seenSinceLookup || 0) + found;
-        item.lastExposure = date;
+      let changed = false;
+      if (marks[paragraphIndex] !== date) {
+        marks[paragraphIndex] = date;
+        const day = (lang.reading ||= {})[date] ||= {words:0, paragraphs:0};
+        day.words += Math.max(0, Math.round(words || 0)); day.paragraphs += 1;
+        changed = true;
       }
-      recorded();
-      return true;
+      const items = lang.items || {}, paragraph = itemKey(text, language);
+      const seen = new Set();
+      // Note items are seen through glossary matches (any inflected form); selection items as literal text.
+      for (const note of notes) { const key = itemKey(note.word, language); if (items[key]?.kind === 'note') seen.add(key); }
+      for (const [key, item] of Object.entries(items)) if (item.kind === 'selection' && occurrences(paragraph, key)) seen.add(key);
+      for (const key of seen) {
+        const item = items[key];
+        const {visit, fresh} = touch(item, mark, now);
+        if (!fresh) continue;
+        visit.seen = true;
+        item.exposures = (item.exposures || 0) + 1;
+        item.seenSinceLookup = (item.seenSinceLookup || 0) + 1;
+        item.lastExposure = date;
+        changed = true;
+      }
+      if (changed) recorded();
+      return changed;
     },
     // Adds reading time per paragraph for one chapter version: `silent`, `audio`, `first` (the first-read part
     // of silent), `shown` and `firstShown` (their parts with furigana shown) are {paragraphIndex: wholeMs}.
@@ -333,16 +407,43 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       return new Set(Object.keys(data.languages[language]?.readMarks?.[`${storyId}/${versionId}`] || {}).map(Number));
     },
     storyReadingTime(language, storyId) { return storyReadingTime(data, language, storyId); },
-    ranked(language, limit) { return rankItems(data, language, today(), limit); },
+    ranked(language, limit) { return rankItems(data, language, limit); },
     revisitQueue(language) { return blocked ? [] : revisitItems(data, language, today()); },
     // A revealed revisit card stores its date, an answered one also the run of remembered answers. Neither is a
-    // lookup, so counts, ranking and new stories stay as they were.
+    // lookup, so the counters stay as they were. Each answer is kept, one per day, with the counters it was given on,
+    // so that the ordering formula can later be fitted to what was remembered.
     revisit(language, word, knew) {
       const item = data.languages[language]?.items?.[itemKey(word, language)];
       if (blocked || !item) return false;
-      if (item.revisited === today() && (knew === undefined || item.knew === knew)) return true;
-      item.revisited = today();
-      if (knew !== undefined) item.knew = knew;
+      const date = today(), answered = item.answers?.find(entry => entry.date === date);
+      if (item.revisited === date && (knew === undefined || (item.knew === knew && answered?.knew === knew > 0))) return true;
+      // A reveal comes before the answer, so the earlier revisit date is set aside before today replaces it.
+      if (item.revisited !== date) { if (item.revisited) item.revisitedBefore = item.revisited; else delete item.revisitedBefore; }
+      if (knew !== undefined) {
+        // Looked up again while the cards were open: the run starts over.
+        if (item.last >= date) knew = Math.min(knew, 1);
+        const entry = {date, knew:knew > 0, run:answered ? answered.run : item.knew || 0,
+          counts:{...item.counts}, days:item.days.length, seen:item.seenSinceLookup || 0, last:item.last,
+          exposures:item.exposures || 0, ...(item.lastExposure ? {lastExposure:item.lastExposure} : {}),
+          ...(item.revisitedBefore ? {revisited:item.revisitedBefore} : {})};
+        item.answers = [...(item.answers || []).filter(other => other !== answered), entry];
+        item.knew = knew;
+      }
+      item.revisited = date;
+      // Revealed but not answered: due again the next day, with the run kept.
+      if (knew === undefined) item.peeked = true; else delete item.peeked;
+      recorded();
+      return true;
+    },
+    // Takes today's answer back and restores the run from before it.
+    undoRevisit(language, word, run) {
+      const item = data.languages[language]?.items?.[itemKey(word, language)];
+      if (blocked || !item) return false;
+      const date = today();
+      item.answers = (item.answers || []).filter(entry => entry.date !== date);
+      if (!item.answers.length) delete item.answers;
+      item.knew = item.last >= date ? 0 : run;
+      item.peeked = true;
       recorded();
       return true;
     },

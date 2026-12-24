@@ -1,4 +1,4 @@
-// Profile → Stats: the week's reading from data/usage.json and "Most looked up" (PED-005) with its detail sheet.
+// Profile → Stats: the week's reading from data/usage.json and "Worth another look" (PED-005) with its detail sheet.
 // The code is the former app.js section, moved verbatim; app.js calls createStatsView where it used to be.
 import { appLanguage, localize, t, tn } from '../core/i18n.js';
 import { weekSummary, formatDuration } from '../tracking/usage-stats.js';
@@ -190,7 +190,7 @@ export function createStatsView({
     weekSignature = ''; renderStats(); $('week-content').querySelector('button')?.focus();
   });
   renderUsageStatus(usage.status);
-  // "Most looked up" (PED-005): per-language disclosure with the top items and an in-app clear confirmation.
+  // "Worth another look" (PED-005): per-language disclosure with the top items and an in-app clear confirmation.
   const LOOKUP_LIMIT = 10;
   const lookupOpen = new Map(); // language → open; a single language starts open.
   let confirmingLookupClear = '';
@@ -227,7 +227,7 @@ export function createStatsView({
     revisitView = revisitCards.createView({ label: t('Revisit words'), heading: t('Revisit words'), onClose: closeRevisit,
       helpFor: card => wordHelp.panel({ language: code, word: card.front }),
       onDone: () => { closeRevisit(); toast(t('All cards answered.')); },
-      onUndo: ({ card }) => signals.revisit(code, card.front, card.run),
+      onUndo: ({ card }) => signals.undoRevisit(code, card.front, card.run),
       // The run before this session travels with the card, so changing an answer never counts twice.
       onAnswer: ({ card, knew, done }) => {
         signals.revisit(code, card.front, knew ? card.run + 1 : 0);
@@ -279,9 +279,7 @@ export function createStatsView({
         const word = text('span', 'lookup-word', entry.word); word.lang = selectedLocale(code, state.languageLocales) || SPEECH_LANGUAGES[code] || code;
         words.append(word);
         if (entry.meaning) { const meaning = text('span', 'lookup-meaning', entry.meaning); meaning.lang = entry.meanings?.find(item => item.text === entry.meaning)?.lang || 'en'; words.append(meaning); }
-        const times = text('span', 'lookup-count', `${entry.lookups}×`);
-        times.setAttribute('aria-label', t('looked up {count}', { count: plural(entry.lookups, 'time') })); times.setAttribute('role', 'img');
-        open.append(words, times);
+        open.append(words);
         open.addEventListener('click', () => openLookupDetail(code, entry.key, open));
         row.append(open);
         entries.append(row);
@@ -312,9 +310,8 @@ export function createStatsView({
       item.append(toggle, body); list.append(item);
     }
   }
-  // Detail for one row of "Most looked up": every meaning with its own count and sentence, recent context
+  // Detail for one row of "Worth another look": every meaning with its sentence, recent context
   // sentences for selections, and when it was looked up. Read-only; opening it or listening records nothing.
-  const plural = (n, word) => tn(n, `{n} ${word}`, `{n} ${word}s`);
   function lookupDate(key) {
     const [y, m, d] = key.split('-').map(Number), date = new Date(y, m - 1, d);
     return date.toLocaleDateString(appLanguage() === 'en' ? undefined : appLanguage(), {day:'numeric', month:'short', ...(y !== new Date().getFullYear() && {year:'numeric'})});
@@ -327,19 +324,16 @@ export function createStatsView({
     const text = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value });
     lookupDetail = {code, word:entry.word, opener};
     $('lookup-detail-word').textContent = entry.word; $('lookup-detail-word').lang = lang;
-    const summary = [entry.days.length > 1 ? t('Looked up {count} on {days}', { count: plural(entry.lookups, 'time'), days: plural(entry.days.length, 'day') }) : t('Looked up {count}', { count: plural(entry.lookups, 'time') })];
-    if (entry.last) summary.push(t('last {date}', { date: lookupDate(entry.last) }));
-    if (entry.seenSinceLookup) summary.push(t('seen {count} since', { count: plural(entry.seenSinceLookup, 'time') }));
-    $('lookup-detail-summary').textContent = summary.join(' · ');
+    $('lookup-detail-summary').textContent = entry.last ? t('Last looked up {date}', { date: lookupDate(entry.last) }) : '';
+    $('lookup-detail-summary').hidden = !entry.last;
     body.textContent = '';
-    const meanings = entry.meanings || (entry.meaning ? [{text:entry.meaning, count:entry.lookups}] : []);
+    const meanings = entry.meanings || (entry.meaning ? [{text:entry.meaning}] : []);
     const sentence = value => { const p = text('p', 'lookup-detail-sentence', value); p.lang = lang; return p; };
     if (meanings.length) {
       body.append(text('h3', 'lookup-detail-heading', meanings.length === 1 ? t('Meaning') : t('Meanings')));
       const list = document.createElement('ul'); list.className = 'lookup-detail-list';
       for (const meaning of meanings) {
         const li = document.createElement('li'), head = text('p', 'lookup-detail-meaning', meaning.text); head.lang = meaning.lang || 'en';
-        if (meanings.length > 1) { const n = text('span', 'lookup-count', `${meaning.count}×`); n.setAttribute('role', 'img'); n.setAttribute('aria-label', t('looked up {count}', { count: plural(meaning.count, 'time') })); head.append(' ', n); }
         li.append(head);
         if (meaning.sentence) li.append(sentence(meaning.sentence));
         list.append(li);

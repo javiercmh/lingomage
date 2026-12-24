@@ -5,6 +5,7 @@
 // the learner interacted within IDLE_MS, and at least VISIBLE_FRACTION of the paragraph (or of the
 // viewport, for a paragraph taller than it) is visible. Thresholds are product assumptions; reading speed
 // evidence is in docs/research/consultation-signals.md. It means "probably read", never "understood".
+// After a pause as long as a reading session (SESSION_GAP_MS), a chapter left open can be read again.
 //
 // Reading time per paragraph uses the same accrual conditions, but each sample's time is shared among the
 // visible paragraphs (read or not) in proportion to their visible words, so paragraph times add up to the
@@ -17,6 +18,8 @@
 // it was first marked probably read (now, or on an earlier day: `previouslyRead`), so rereading never slows
 // the first read. With `furigana` passed to sample() (Japanese readings shown), silent and first-read time
 // also go to `shown` and `firstShown`, so time with and without readings can be told apart.
+import { SESSION_GAP_MS } from './consultation-signals.js';
+
 export const READ_WPM = 400;
 export const MIN_DWELL_MS = 1500;
 export const IDLE_MS = 60000;
@@ -73,8 +76,9 @@ export function trackSpeechActivity(speech) {
   return {speech:{...speech, speak: async options => { count++; try { return await speech.speak(options); } finally { count--; } }}, inFlight: () => count > 0};
 }
 
-export function createExposureTracker({clock = {monotonic: () => performance.now()}, onRead = () => {}, onTime = () => {}}) {
-  let session = null, lastSample = 0, lastInteraction = -Infinity;
+export function createExposureTracker({clock = {monotonic: () => performance.now(), now: () => Date.now()}, onRead = () => {}, onTime = () => {}}) {
+  const wallTime = () => clock.now ? clock.now() : clock.monotonic();
+  let session = null, lastSample = 0, lastInteraction = -Infinity, lastActive = 0;
   // Hands whole milliseconds per paragraph to onTime as {silent, audio, first, shown, firstShown} (each {index: ms}, omitted when
   // empty) and keeps the fractional rest.
   function flush() {
@@ -99,7 +103,7 @@ export function createExposureTracker({clock = {monotonic: () => performance.now
       if (same) { session = {...session, context, measure, paragraphs:paragraphs.map((item, i) => ({...session.paragraphs[i], ...item}))}; return; }
       flush();
       session = {context, measure, paragraphs:paragraphs.map(item => ({...item, dwell:0, silent:0, audio:0, first:0, shown:0, firstShown:0, firstOpen:!item.previouslyRead, done:false}))};
-      lastSample = clock.monotonic(); lastInteraction = lastSample;
+      lastSample = clock.monotonic(); lastInteraction = lastSample; lastActive = wallTime();
     },
     stop() { flush(); session = null; },
     flush,
@@ -108,6 +112,10 @@ export function createExposureTracker({clock = {monotonic: () => performance.now
       const now = clock.monotonic(), delta = now - lastSample;
       lastSample = now;
       if (!session || !pageVisible || delta <= 0 || delta > MAX_SAMPLE_GAP_MS || now - lastInteraction > IDLE_MS) return [];
+      // Wall clock: a monotonic clock may stand still while the device sleeps.
+      const wall = wallTime();
+      if (wall - lastActive >= SESSION_GAP_MS) for (const paragraph of session.paragraphs) { paragraph.done = false; paragraph.dwell = 0; }
+      lastActive = wall;
       const read = [], shown = [];
       for (const paragraph of session.paragraphs) {
         const fraction = session.measure(paragraph);

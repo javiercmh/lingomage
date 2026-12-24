@@ -132,6 +132,14 @@ function validSignalItem(item) {
     && object(item.counts) && Object.entries(item.counts).every(([name, value]) => /^[a-z][a-z0-9-]{0,31}$/.test(name) && count(value))
     && list(item.days, day => typeof day === 'string' && dateKey(day))
     && dateOrAbsent(item.first) && dateOrAbsent(item.last) && dateOrAbsent(item.lastExposure) && dateOrAbsent(item.revisited) && (absent(item.knew) || count(item.knew))
+    && (absent(item.answers) || list(item.answers, answer => object(answer) && typeof answer.date === 'string' && dateKey(answer.date) && typeof answer.knew === 'boolean'
+      && count(answer.run) && count(answer.days) && count(answer.seen) && dateOrAbsent(answer.last) && object(answer.counts) && Object.values(answer.counts).every(count)
+      && (absent(answer.exposures) || count(answer.exposures)) && dateOrAbsent(answer.lastExposure) && dateOrAbsent(answer.revisited)))
+    && dateOrAbsent(item.revisitedBefore) && (absent(item.peeked) || typeof item.peeked === 'boolean')
+    && (absent(item.sessions) || list(item.sessions, session => object(session) && count(session.at) && typeof session.date === 'string' && dateKey(session.date)
+      && typeof session.where === 'string' && object(session.actions) && Object.values(session.actions).every(count)))
+    && (absent(item.touched) || object(item.touched) && Object.values(item.touched).every(visit => object(visit) && count(visit.from) && count(visit.last) && (absent(visit.seen) || typeof visit.seen === 'boolean')))
+    && (absent(item.relookups) || list(item.relookups, again => object(again) && typeof again.date === 'string' && dateKey(again.date) && dateOrAbsent(again.last) && count(again.seen) && count(again.run)))
     && (absent(item.contexts) || list(item.contexts, context => object(context) && typeof context.sentence === 'string' && (absent(context.where) || typeof context.where === 'string') && validRuby(context.ruby)))
     && (absent(item.help) || object(item.help) && Object.values(item.help).every(object))
     && (absent(item.exposures) || count(item.exposures)) && (absent(item.seenSinceLookup) || count(item.seenSinceLookup));

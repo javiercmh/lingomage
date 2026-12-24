@@ -560,4 +560,19 @@ function harness(paragraphs, visible = () => 1) {
   }
 }
 
+// --- A chapter left open can be read again after a session's pause; the first read does not grow -----------
+{
+  const clock = {mono: 1000, wall: 0, monotonic() { return this.mono; }, now() { return this.wall; }};
+  const reads = [], flushed = [];
+  const tracker = createExposureTracker({clock, onRead: p => reads.push(p.index), onTime: times => flushed.push(times)});
+  tracker.start({paragraphs: [{index: 0, words: 10}], measure: () => 1, context: {storyId: 's1', versionId: 'v1'}});
+  const step = (ms = SAMPLE_MS) => { clock.mono += ms; clock.wall += ms; tracker.interacted(); tracker.sample(); };
+  for (let i = 0; i < 2; i++) step();
+  assert.deepEqual(reads, [0]);
+  clock.wall += 60 * 60 * 1000; // asleep: the monotonic clock stands still
+  for (let i = 0; i < 2; i++) step();
+  assert.deepEqual(reads, [0, 0]);
+  assert.equal(tracker.flush().first[0], 2 * SAMPLE_MS, 'only the first read counts as first-read time');
+}
+
 console.log('PASS reading exposure: paragraphs, word counts, dwell rules and app wiring');

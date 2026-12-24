@@ -848,7 +848,7 @@ const {
 });
 // Revisit cards (PED-009) store when a word was revisited instead of recording a lookup; listening stores nothing.
 const revisitCards = createVocabWarmup({ SPEECH_LANGUAGES, state, toast,
-  signals: { record: ({ language, word, action }) => { if (action === 'warmup') signals.revisit(language, word); } } });
+  onReveal: ({ language, word }) => signals.revisit(language, word) });
 const readingReminders = createReadingReminders({ state, usage });
 const {
   endRevisit, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startStatsRefresh, stopStatsRefresh
@@ -856,7 +856,7 @@ const {
   $, LANGUAGES: LANGUAGE_LABELS, SPEECH_LANGUAGES, revisitCards, signals, state, toast,
   trySaveSettings: () => trySaveSettings(), syncReminders: () => readingReminders.sync(), usage, wordHelp: { panel: card => wordHelp.panel(card) }
 });
-const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast });
+const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, state, toast });
 const {
   askNotificationPermission, createProgressView, estimateFor, notifyResult, notifyStopped, operationPlan, paintNotificationControls,
   paintProgress, setReadyNotifications

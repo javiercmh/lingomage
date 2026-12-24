@@ -254,32 +254,22 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   } finally { Object.assign(bridge, original); globalThis.setInterval = realSetInterval; globalThis.clearInterval = realClearInterval; }
 }
 
-// 8. Lookup history (PED-005): a reveal counts as a 'warmup' lookup and a listen as 'listen', each once per card
-// and run; skipping a card or hiding it again records nothing.
+// 8. A reveal is reported to the host of the cards (the revisit cards store the date); listening and skipping
+// report nothing. The warm-up has no such host, so it records nothing (PED-006).
 {
-  const recorded = [];
+  const revealed = [];
   bridge.speech.available = true;
   try {
-    const warmup = createVocabWarmup(deps({ SPEECH_LANGUAGES, signals: { record: entry => recorded.push(entry) }, state: { furigana: true } }));
+    const warmup = createVocabWarmup(deps({ SPEECH_LANGUAGES, onReveal: entry => revealed.push(entry), state: { furigana: true } }));
     const root = warmup.createView(), { track, next, previous } = root.parts;
     const card = { dispatch: (...args) => track.children[root.warmup.index].children[0].dispatch(...args) };
     const listen = { dispatch: (...args) => track.children[root.warmup.index].children[1].dispatch(...args) };
     warmup.paint(root, op());
-    await next.dispatch('click'); await previous.dispatch('click');
-    assert.deepEqual(recorded, [], 'skipping records nothing');
+    await next.dispatch('click'); await previous.dispatch('click'); await listen.dispatch('click');
+    assert.deepEqual(revealed, [], 'skipping and listening report nothing');
     await card.dispatch('click');
-    assert.deepEqual(recorded, [{ language: 'ja', kind: 'note', word: '買う', meaning: 'to buy', action: 'warmup', ruby: [{ text: '買', reading: 'か' }, { text: 'う' }] }]);
-    await card.dispatch('click'); await card.dispatch('click'); // hide and reveal again
-    await next.dispatch('click'); await previous.dispatch('click'); await card.dispatch('click');
-    assert.equal(recorded.length, 1, 'once per card and run');
-    await listen.dispatch('click'); await listen.dispatch('click');
-    assert.deepEqual(recorded.slice(1).map(entry => [entry.word, entry.action]), [['買う', 'listen']]);
-    warmup.paint(root, op({ id: 'op-2' }));
-    await card.dispatch('click');
-    assert.equal(recorded.length, 3, 'a new run counts again');
+    assert.deepEqual(revealed, [{ language: 'ja', word: '買う' }]);
   } finally { bridge.speech.available = false; }
-  const { ACTION_WEIGHTS } = await import('../js/tracking/consultation-signals.js');
-  assert.equal(ACTION_WEIGHTS.warmup, ACTION_WEIGHTS.note, 'a warm-up reveal weighs like a note (learner decision)');
 }
 
 console.log('vocab-warmup: ok');

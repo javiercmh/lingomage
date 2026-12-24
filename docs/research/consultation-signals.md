@@ -17,6 +17,17 @@ Sources were found through the Consensus paper search on 2026-11-08. All DOIs re
 
 **Implication:** record lookups and label them as lookups. Do not infer knowledge from the absence of a lookup.
 
+## How much help, and how often
+
+Searched 2026-12-24 (two Consensus searches on repeated lookups, type of consultation and retention); abstracts and search excerpts only. No study found gives weights for kinds of help, a definition of a study session in reading, or a number of sightings that should halve a review priority.
+
+| Key | Design | Finding relevant to LingoMage | Limit |
+| --- | --- | --- | --- |
+| `lauferHill2000LookupInformation` | EFL students, computer dictionary, 12 words | Using several kinds of information reinforced retention | Laboratory task; so more kinds of help in one go need not mean more difficulty |
+| `wuEtAl2025MultimodalGlosses` | 96 Chinese high-school students | More gloss lookups went with lower recall and recognition; the authors read lookup counts as ambiguous | Read as search excerpts |
+| `karpickeKaminske2011AbsoluteSpacing` | Laboratory retrieval practice | Total spacing between retrievals mattered much more than the pattern | Retrieval tests, not lookups; says nothing about an hour |
+| `kornellBjork2008DroppingFlashcards` | Flashcard experiments | Letting learners drop cards they thought they knew had small, consistent negative effects | So one remembered answer must not remove a word |
+
 ## Repetition, exposure and recency
 
 | Key | Design | Finding | Limit |
@@ -28,7 +39,7 @@ Sources were found through the Consensus paper search on 2026-11-08. All DOIs re
 | `tabibianEtAl2019Memorize` | Optimal-control scheduling | Review timing tied to recall probability improves memorisation in Duolingo data | Same as above |
 | `schuetzeEtAl2025KnowledgeTracing` | Longitudinal evaluation | Common knowledge-tracing models fail at predicting future sessions and the spacing effect | A caution against overclaiming |
 
-**Implication:** a fixed half-life and the repetition and damping factors are a transparent ordering heuristic. They are not a calibrated memory model.
+**Implication:** the repetition and damping factors are a transparent ordering heuristic. They are not a calibrated memory model, and they use no forgetting curve.
 
 ## Inferring reading
 

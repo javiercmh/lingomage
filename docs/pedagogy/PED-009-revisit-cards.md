@@ -2,7 +2,7 @@
 
 - Date: 2026-12-23
 - Status: implemented; learning benefit untested
-- Scope: all learners and target languages; Profile → Most looked up
+- Scope: all learners and target languages; Profile → Worth another look
 - Evidence basis: evidence-informed extrapolation; selection rules are product assumptions
 
 ## Decision and learner need
@@ -13,10 +13,12 @@ Looked-up words are a record of what was hard. The learner asked for a way to me
 - **Japanese readings show on the answer side only** (learner decision, 2026-12-23): the reading in the context the shown meaning comes from, on the headword when it stood in that form, otherwise on the form it had. The furigana setting applies. A lookup saved without a reading shows none until the word is looked up again.
 - **Help after a miss** (learner decision, 2026-12-24): after “not remembered” the card stays, with the sentence the word was looked up in and a way to read on from there, and on request a longer explanation or three examples of the word there. It is offered, never required, and shows again whenever the learner pages back to that card in the same round (learner decision, 2026-12-24); the answer buttons return only through undo, an icon on an answered card that restores the word's saved run to what it was before the answer (learner decision, 2026-12-24). The sentence is shown because it needs no request and is the learner's own context; a word without a saved sentence (a warm-up card) has only the two requests. Both reuse the reader's help prompts (PED-002) and are saved with the word, asked again only when its meaning or the explanation language changed.
 - **Eligible:** words and passages with a saved meaning, neither looked up nor revisited today, and not resting. At most five, longest since revisited first, then in [PED-005](PED-005-consultation-signals.md) order.
-- **Resting:** not remembered, or revealed without an answer, returns the next day. Remembered rests 7 days, doubling with each remembered answer in a row up to 56. A lookup after the revisit ends the rest.
-- **A reveal stores its date, an answer also the run of remembered answers.** Neither is a lookup: counts, ranking and the words sent to new stories are unchanged, so revisiting cannot keep a word on top. Listening stores nothing. A card passed without a reveal stays eligible. The cards close after the last answer.
+- **Resting:** not remembered, or revealed without an answer, returns the next day. Remembered rests 7 days, doubling with each remembered answer in a row up to 56, counted from the last answer or the last time the word was read past, whichever is later (owner decision, 2026-12-24). A lookup ends the rest and the run of remembered answers.
+- **A reveal stores its date, an answer also the run of remembered answers.** Neither is a lookup, so no counter rises and revisiting cannot keep a word on top. A remembered answer moves the word down in the [PED-005](PED-005-consultation-signals.md) order, and so in the list and the words sent to new stories, until it is looked up again (owner decision, 2026-12-24). Each answer is also saved, one per day, with the counters it was given on, when the word was last met and the earlier revisit date; undo removes it. A miss moves the word up in that order until it is remembered (owner decision, 2026-12-24). Listening stores nothing. A card passed without a reveal stays eligible. The cards close after the last answer.
 
 ## Evidence and limits
+
+- Repeated encounters in reading support learning (`uchiharaEtAl2019Repetition`, [DOI](https://doi.org/10.1111/lang.12343)). No reviewed study postpones a review because a word was read past, and the encounter is inferred from time on screen, so a common word may rarely return as a card.
 
 - Reprocessing looked-up words after reading improved retention (`petersEtAl2009InputPlus`, [DOI](https://doi.org/10.1111/j.1467-9922.2009.00502.x); `eckerthTavakoli2012Elaboration`, [DOI](https://doi.org/10.1177/1362168811431377)). Their tasks were richer than a flip card.
 - Spaced practice has a medium-to-large effect overall (`kimWebb2022SpacedPractice`, [DOI](https://doi.org/10.1111/lang.12479); [spaced review](../research/spaced-review.md)). That review says no interval or daily dose should be taken from it; the gaps, their doubling and the limit of five are product assumptions.
@@ -27,14 +29,14 @@ Looked-up words are a record of what was hard. The learner asked for a way to me
 
 ## Implementation
 
-- `revisitItems` and `revisit` in `js/tracking/consultation-signals.js` (optional item fields `revisited`, a local date, and `knew`, the run of remembered answers).
+- `revisitItems` and `revisit` in `js/tracking/consultation-signals.js` (optional item fields `revisited`, a local date, `knew`, the run of remembered answers, and `answers`).
 - Cards reuse the warm-up carousel (`js/generation/vocab-warmup.js`, [PED-006](PED-006-vocabulary-warm-up.md)); entry and hiding in `js/screens/stats-view.js`. The card itself makes no request.
 - Help under a missed card: `js/screens/word-help.js`; saved in the item's optional `help`. No prompt change.
 - Tests: `tests/profile-rhythm.mjs`, `tests/word-help.mjs`.
 
 ## Alternatives and revisit conditions
 
-A fitted schedule was left out: it needs a recall history and a validated model. Revisit if self-ratings or the gaps prove misleading, or once a delayed comparison with re-reading exists ([evaluation gates](../evaluation/learning-evaluation-plan.md#evaluation-gates)). Evaluation pending.
+A fitted schedule was left out: it needs a recall history and a validated model. Anki's [FSRS](https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm) ships default parameters and could set due dates from the saved answers, but takes no account of words met while reading, and how its defaults suit these cards is untested; which FSRS version Anki currently ships was not confirmed (documentation checked 2026-12-24, source code not read). Revisit if self-ratings or the gaps prove misleading, or once a delayed comparison with re-reading exists ([evaluation gates](../evaluation/learning-evaluation-plan.md#evaluation-gates)). Evaluation pending.
 
 ## Decision history
 
@@ -45,3 +47,6 @@ A fitted schedule was left out: it needs a recall history and a validated model.
 - 2026-12-24: the sentence is shown as a piece of its story page, to make reading on from there the obvious step, at the learner's request.
 - 2026-12-24: paging back to a missed card shows its help again instead of the pressed answer, which read as something to press once more.
 - 2026-12-24: undo added on answered cards, at the learner's request.
+- 2026-12-24: remembered answers lower the lookup order and answers are saved, at the owner's request.
+- 2026-12-24: fixed: a remembered word revealed without an answer now returns the next day, as decided; the heading is now Worth another look.
+- 2026-12-24: reading past a remembered word restarts its wait, at the owner's request.

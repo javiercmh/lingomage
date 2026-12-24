@@ -1,7 +1,7 @@
 // Vocabulary warm-up (PED-006): while a chapter is written, the waiting card shows the saved language plan's words
 // as flip cards, one at a time with the meaning hidden until the learner taps (grammar focuses are not shown, learner
-// decision 2026-12-05). It reads the checkpoint and never changes it and makes no request. Nothing is scored; a
-// revealed or listened-to word counts as a lookup in the lookup history (PED-005), once per card and run.
+// decision 2026-12-05). It reads the checkpoint and never changes it and makes no request. Nothing is scored, and
+// revealing or listening is not a lookup (PED-006).
 import { localize, t } from '../core/i18n.js';
 import { japaneseSegments } from '../reader/reader-text.js';
 import { speakSelection } from '../reader/reader-speech.js';
@@ -43,23 +43,12 @@ export function headwordSegments(word, reading, language) {
   return kana ? japaneseSegments(word, [{ text: word, reading: kana }]) : [{ text: word }];
 }
 
-export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
+export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) {
   // The reveal hint is shown until the learner has revealed one card in this session (learner decision, 2026-12-05).
   let revealedOnce = false;
   // Runs whose warm-up was on screen; runs held open after their chapter became readable (storyId by op id), with
   // their offer (message, Read action) and their view. In memory only: a reload shows the reader as before.
   const shown = new Set(), held = new Map(), offers = new Map(), views = new Map();
-  // Lookup history (PED-005): a reveal ('warmup', weighted like a note) and a listen each count once per card and run.
-  const counted = new Set();
-  function recordLookup(view, index, action) {
-    const item = view.cards[index], key = `${view.opId}\u0000${index}\u0000${action}`;
-    if (!item) return;
-    if (counted.has(key) || !signals?.record) return;
-    counted.add(key);
-    const ruby = headwordReading(item.front, item.reading, view.language) ? headwordSegments(item.front, item.reading, view.language) : undefined;
-    try { signals.record({ language: languageKey(view.language), kind: 'note', word: item.front, meaning: item.back, action, ...(ruby ? { ruby } : {}) }); }
-    catch (error) { console.error('Could not record lookup', error); }
-  }
   // Profile's revisit cards (PED-009) reuse this view with their own heading and a Close button.
   function createView({ label = t('Vocabulary warm-up'), heading = t('Warm up with this story’s words'), onClose, onAnswer, onUndo, helpFor, onDone } = {}) {
     const root = document.createElement('section'); root.className = 'vocab-warmup'; root.hidden = true;
@@ -165,7 +154,10 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     if (index !== view.index) { goTo(root, index); return; } // tapping the peeking card brings it in
     if (view.helping !== null) return; // the meaning stays while its help is open
     view.revealed = !view.revealed;
-    if (view.revealed) { revealedOnce = true; recordLookup(view, index, 'warmup'); }
+    if (view.revealed) {
+      revealedOnce = true;
+      onReveal?.({ language: languageKey(view.language), word: view.cards[index].front });
+    }
     update(root);
   }
 
@@ -246,7 +238,6 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
   async function listen(root, index) {
     const view = root.warmup, item = view.cards[index];
     if (!item || !speech.available) return;
-    recordLookup(view, index, 'listen');
     const spokenText = headwordReading(item.front, item.reading, view.language) || item.front;
     try { await speakSelection(speech, spokenText, resolveLocale(view.language) || SPEECH_LANGUAGES[view.language] || 'en'); }
     catch (error) { toast(localize(`Could not play audio: ${error.message}`)); }

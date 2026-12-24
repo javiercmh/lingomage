@@ -55,12 +55,76 @@ const signalsOf = items => ({ version: 1, languages: { de: { items: Object.fromE
   let disk = signals;
   const tracker = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, 23, 12) }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) },
     persistence: { load: () => ({ status: 'valid', value: disk }), save: value => { disk = structuredClone(value); } } });
-  const before = structuredClone(tracker.data.languages.de.items.a), ranked = lookedUpWords(rankItems(tracker.data, 'de', '2026-12-23'));
+  const before = structuredClone(tracker.data.languages.de.items.a), ranked = lookedUpWords(rankItems(tracker.data, 'de'));
   assert.equal(tracker.revisit('de', 'a'), true);
-  assert.deepEqual(disk.languages.de.items.a, { ...before, revisited: '2026-12-23' });
-  assert.deepEqual(lookedUpWords(rankItems(tracker.data, 'de', '2026-12-23')), ranked);
+  assert.deepEqual(disk.languages.de.items.a, { ...before, revisited: '2026-12-23', peeked: true });
+  assert.deepEqual(lookedUpWords(rankItems(tracker.data, 'de')), ranked);
   assert.deepEqual(tracker.revisitQueue('de').map(entry => entry.word), ['b']);
   assert.equal(tracker.revisit('de', 'missing'), false);
+}
+// Answers are kept with the counters they were given on; a remembered word moves down, undo restores it.
+{
+  let disk = signalsOf([item('a', { counts: { note: 2 } }), item('b', { counts: { note: 2 } })]), day = 23;
+  const tracker = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, day, 12) }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) },
+    persistence: { load: () => ({ status: 'valid', value: disk }), save: value => { disk = structuredClone(value); } } });
+  const order = () => tracker.ranked('de').map(entry => entry.word), stored = () => disk.languages.de.items.a;
+  tracker.revisit('de', 'a'); assert.equal(stored().answers, undefined, 'a reveal alone is no answer');
+  tracker.revisit('de', 'a', 0);
+  assert.equal(stored().answers.length, 1, 'a miss at run 0 is kept');
+  assert.equal(stored().answers[0].knew, false);
+  tracker.revisit('de', 'a', 1);
+  assert.deepEqual(stored().answers.map(answer => [answer.date, answer.knew, answer.run, answer.counts.note]), [['2026-12-23', true, 0, 2]], 'a changed answer replaces the day’s entry');
+  assert.deepEqual(order(), ['b', 'a']);
+  assert.deepEqual(stored().counts, { note: 2 });
+  tracker.undoRevisit('de', 'a', 0);
+  assert.equal(stored().answers, undefined);
+  assert.deepEqual(order(), ['a', 'b']);
+  assert.ok(validSignals(disk));
+  tracker.revisit('de', 'a', 1); day = 24; tracker.revisit('de', 'a', 2);
+  assert.deepEqual(stored().answers.map(answer => [answer.date, answer.run]), [['2026-12-23', 0], ['2026-12-24', 1]]);
+  assert.ok(validSignals(disk));
+  const merged = mergeSignals(structuredClone(disk), disk);
+  assert.equal(merged.languages.de.items.a.answers.length, 2, 'merging keeps one answer per day');
+}
+// A miss raises a word until it is remembered; a new lookup ends the run and keeps what it reset; each answer
+// keeps when the word was last met and revisited.
+{
+  let disk = signalsOf([item('a', { exposures: 4, seenSinceLookup: 4, lastExposure: '2026-12-20', revisited: '2026-12-01', knew: 2 }), item('b')]), day = 23;
+  const tracker = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, day, 12) }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) },
+    persistence: { load: () => ({ status: 'valid', value: disk }), save: value => { disk = structuredClone(value); } } });
+  const stored = () => disk.languages.de.items.a, score = () => tracker.ranked('de').find(entry => entry.word === 'a').score;
+  tracker.revisit('de', 'a'); tracker.revisit('de', 'a', 0);
+  const [first] = stored().answers;
+  assert.deepEqual([first.exposures, first.lastExposure, first.revisited, first.run], [4, '2026-12-20', '2026-12-01', 2]);
+  assert.equal(score(), 2 / 1.5, 'one note and one miss over four sightings');
+  day = 24; tracker.revisit('de', 'a', 0); assert.equal(score(), 2, 'misses add up');
+  day = 25; tracker.revisit('de', 'a', 1); assert.equal(score(), 1 / (1 + 5 / 8), 'remembering clears the misses');
+  day = 26; tracker.record({ language: 'de', kind: 'note', word: 'a', meaning: 'a-meaning', action: 'note' });
+  assert.equal(stored().knew, undefined);
+  assert.deepEqual(stored().relookups, [{ date: '2026-12-26', last: '2026-12-20', seen: 4, run: 1 }]);
+  tracker.revisit('de', 'a', 3); assert.equal(stored().knew, 1, 'a run from before the lookup does not come back');
+  tracker.undoRevisit('de', 'a', 2); assert.equal(stored().knew, 0);
+  assert.ok(validSignals(disk));
+  assert.equal(mergeSignals(structuredClone(disk), disk).languages.de.items.a.relookups.length, 1);
+}
+// A reveal without an answer brings a remembered word back the next day and keeps its run; so does an undo.
+{
+  let disk = signalsOf([item('a', { revisited: '2026-12-01', knew: 2 })]), day = 23;
+  const tracker = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, day, 12) }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) },
+    persistence: { load: () => ({ status: 'valid', value: disk }), save: value => { disk = structuredClone(value); } } });
+  const due = () => tracker.revisitQueue('de').length;
+  tracker.revisit('de', 'a'); assert.equal(due(), 0, 'not again the same day');
+  day = 24; assert.equal(due(), 1);
+  assert.equal(disk.languages.de.items.a.knew, 2);
+  tracker.revisit('de', 'a', 3); day = 25; assert.equal(due(), 0, 'an answer rests it');
+  day = 23 + 40; tracker.revisit('de', 'a', 4); tracker.undoRevisit('de', 'a', 3); day += 1; assert.equal(due(), 1);
+}
+// Reading past a remembered word restarts its wait; a word never remembered stays due.
+{
+  const due = extra => revisitItems(signalsOf([item('a', { last: '2026-10-01', revisited: '2026-12-10', ...extra })]), 'de', '2026-12-23').length;
+  assert.equal(due({ knew: 1 }), 1);
+  assert.equal(due({ knew: 1, lastExposure: '2026-12-20' }), 0);
+  assert.equal(due({ knew: 0, lastExposure: '2026-12-20' }), 1);
 }
 // Remembered words rest 7 days, doubling; a miss, a bare reveal or a later lookup does not rest.
 {
@@ -109,7 +173,7 @@ const state = { languageOrder: ['de'], languageLocales: {}, stories: [], weeklyR
 const toasts = [];
 let saves = 0;
 const revisitCards = createVocabWarmup({ SPEECH_LANGUAGES: { de: 'de-DE' }, state, toast() {},
-  signals: { record: ({ language, word, action }) => { if (action === 'warmup') signals.revisit(language, word); } } });
+  onReveal: ({ language, word }) => signals.revisit(language, word) });
 const helped = [];
 const wordHelp = { panel: card => { helped.push(card.word); return dom.document.createElement('div'); } };
 const view = createStatsView(deps({ wordHelp, $, LANGUAGES: { de: 'German' }, SPEECH_LANGUAGES: { de: 'de-DE' }, state, usage, signals, revisitCards, toast: message => toasts.push(message),

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createWorkspaceStorage, emptySignals, validSignals, optionalStore, SIGNALS_PATH} from '../js/core/workspace-storage.js';
-import {lookedUpWords, createSignalsTracker, storyReadingTime, rankItems, itemScore, itemKey, mergeSignals, DEDUPE_MS, HALF_LIFE_DAYS} from '../js/tracking/consultation-signals.js';
+import {lookedUpWords, createSignalsTracker, storyReadingTime, rankItems, itemScore, itemKey, mergeSignals, DEDUPE_MS} from '../js/tracking/consultation-signals.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 const calendar = {dateKey: ms => new Date(ms).toISOString().slice(0, 10)};
@@ -115,23 +115,28 @@ const note = (extra = {}) => ({language: 'de', kind: 'note', word: 'kaufen', mea
   assert.equal(disk.writes, 0, 'loading alone does not rewrite the file');
 }
 
-// --- Ranking: weights, recency half-life, repetition across days, exposure damping ------------------------
+// --- Ordering: counter weights, repetition across days, sightings and remembered answers, no time decay ----
 {
   const base = {kind: 'note', word: 'a', counts: {note: 1}, days: ['2026-11-08'], first: '2026-11-08', last: '2026-11-08', exposures: 0, seenSinceLookup: 0};
-  const today = '2026-11-08';
-  assert.equal(itemScore(base, today), 1);
-  assert.equal(itemScore({...base, counts: {detail: 1}}, today), 3, 'a follow-up weighs more than a tap');
-  assert.equal(itemScore({...base, last: '2026-10-25'}, today), 0.5, `halves after ${HALF_LIFE_DAYS} days`);
-  assert.equal(itemScore({...base, days: ['2026-11-06', '2026-11-07', '2026-11-08', '2026-11-05']}, today), 3, 'repetition across days: 1 + log2(4)');
-  assert.equal(itemScore({...base, seenSinceLookup: 4}, today), 0.5, 'seen 4 times since the lookup halves the score');
+  assert.equal(itemScore(base), 1);
+  assert.equal(itemScore({...base, counts: {detail: 1}}), 3, 'a follow-up weighs more than a tap');
+  assert.equal(itemScore({...base, counts: {note: 2, listen: 1}}), 1, 'without session records, one day counts its heaviest lookup');
+  const session = (date, actions, where = 's/v') => ({at: Date.parse(date), date, where, actions});
+  assert.equal(itemScore({...base, counts: {note: 1, explain: 1, detail: 1, listen: 1}, sessions: [session('2026-11-08', {note: 1, explain: 1, detail: 1, listen: 1})]}), 3, 'a session counts its strongest help');
+  assert.equal(itemScore({...base, counts: {note: 2}, sessions: [session('2026-11-08', {note: 1}), session('2026-11-08', {note: 1}, 't/v')]}), 2, 'two sessions on one day add up');
+  assert.equal(itemScore({...base, last: '2026-01-01'}), 1, 'time alone changes nothing');
+  assert.equal(itemScore({...base, days: ['2026-11-06', '2026-11-07', '2026-11-08', '2026-11-05']}), 3, 'repetition across days: 1 + log2(4)');
+  assert.equal(itemScore({...base, seenSinceLookup: 8}), 0.5, 'seen in 8 sessions since the lookup halves the need');
+  assert.equal(itemScore({...base, knew: 8, revisited: '2026-11-09'}), 0.5, 'a run of remembered answers counts like sightings');
+  assert.equal(itemScore({...base, knew: 8, revisited: '2026-11-08'}), 1, 'a lookup on the revisit day cancels it');
   const signals = {version: 1, languages: {de: {items: {
-    old: {...base, word: 'old', last: '2026-09-01'},
-    fresh: {...base, word: 'fresh', counts: {explain: 1}},
+    seen: {...base, word: 'seen', seenSinceLookup: 4},
+    twice: {...base, word: 'twice', counts: {note: 2}},
     repeated: {...base, word: 'repeated', days: ['2026-11-01', '2026-11-04', '2026-11-08']}
   }}}};
-  assert.deepEqual(rankItems(signals, 'de', today).map(item => item.word), ['repeated', 'fresh', 'old']);
-  assert.equal(rankItems(signals, 'de', today, 1).length, 1);
-  assert.deepEqual(rankItems(signals, 'ru', today), []);
+  assert.deepEqual(rankItems(signals, 'de').map(item => item.word), ['repeated', 'twice', 'seen']);
+  assert.equal(rankItems(signals, 'de', 1).length, 1);
+  assert.deepEqual(rankItems(signals, 'ru'), []);
 }
 
 // --- Exposure: once per paragraph per day, increments seen counts, resets on new lookup --------------------
@@ -144,7 +149,7 @@ const note = (extra = {}) => ({language: 'de', kind: 'note', word: 'kaufen', mea
   assert.equal(h.tracker.recordExposure(paragraph), false, 'same paragraph, same day counts once');
   let items = h.stored().languages.de.items;
   assert.equal(items[itemKey('kaufen')].exposures, 1);
-  assert.equal(items['auf jeden fall'].exposures, 2, 'selection matched case-insensitively, every occurrence');
+  assert.equal(items['auf jeden fall'].exposures, 1, 'selection matched case-insensitively, one sighting however often');
   assert.equal(items[itemKey('Brot')], undefined, 'untracked notes are not created by exposure');
   assert.deepEqual(h.stored().languages.de.reading, {'2026-11-08': {words: 9, paragraphs: 1}});
   h.clock.wall += DAY;
@@ -157,17 +162,61 @@ const note = (extra = {}) => ({language: 'de', kind: 'note', word: 'kaufen', mea
   assert.equal(h.stored().languages.de.items[itemKey('kaufen')].exposures, 2, 'total exposures are kept');
 }
 
-// --- Reading the chapter a word was looked up in that day is exposure, not an encounter since the lookup ------
+// --- The session of a lookup is no sighting; another chapter is one -------------------------------------------
 {
   const h = harness();
   h.tracker.record(note({where: 's1/v1'}));
   const paragraph = {language: 'de', storyId: 's1', versionId: 'v1', paragraphIndex: 0, text: 'Sie kauft Brot.', words: 3, notes: [{word: 'kaufen', meaning: 'buy', count: 1}]};
   h.tracker.recordExposure(paragraph);
   let item = h.tracker.data.languages.de.items[itemKey('kaufen')];
-  assert.equal(item.exposures, 1); assert.equal(item.seenSinceLookup, 0);
+  assert.equal(item.exposures, 0); assert.equal(item.seenSinceLookup, 0);
   h.tracker.recordExposure({...paragraph, versionId: 'v2'});
   item = h.tracker.data.languages.de.items[itemKey('kaufen')];
   assert.equal(item.seenSinceLookup, 1, 'another chapter the same day is a later encounter');
+}
+
+// --- Sessions: another text, or the same one an hour later; lookups and sightings alike ----------------------
+{
+  const h = harness(), MINUTE = 60 * 1000;
+  const item = () => h.tracker.data.languages.de.items[itemKey('kaufen')];
+  const paragraph = (versionId, paragraphIndex = 0) => ({language: 'de', storyId: 's1', versionId, paragraphIndex, text: 'Sie kauft Brot.', words: 3, notes: [{word: 'kaufen', meaning: 'buy', count: 1}]});
+  h.tracker.record(note({where: 's1/v1'}));
+  h.clock.wall += 10 * MINUTE; h.tracker.record(note({where: 's1/v1', action: 'explain'}));
+  assert.equal(item().sessions.length, 1);
+  assert.equal(itemScore(item()), 2, 'the explanation is the strongest help of the session');
+  h.clock.wall += 10 * MINUTE; h.tracker.record(note({where: 's1/v2'}));
+  assert.equal(item().sessions.length, 2, 'another text is another session, even with the same help minutes later');
+  assert.equal(itemScore(item()), 3);
+  h.clock.wall += 60 * MINUTE; h.tracker.record(note({where: 's1/v2'}));
+  assert.equal(item().sessions.length, 3, 'the same text an hour later is a new session');
+  assert.deepEqual(item().counts, {note: 3, explain: 1});
+  h.tracker.recordExposure(paragraph('v2'));
+  assert.equal(item().seenSinceLookup, 0, 'the lookup’s own session is no sighting');
+  h.clock.wall += 60 * MINUTE;
+  assert.equal(h.tracker.recordExposure(paragraph('v2')), true, 'a reread the same day is a new sighting');
+  h.tracker.recordExposure(paragraph('v2', 1));
+  assert.equal(item().seenSinceLookup, 1, 'once per session');
+  h.tracker.recordExposure(paragraph('v3'));
+  assert.equal(item().seenSinceLookup, 2);
+  assert.deepEqual(h.stored().languages.de.reading['2026-11-08'], {words: 9, paragraphs: 3}, 'reading totals still count a paragraph once a day');
+  assert.ok(validSignals(h.stored()));
+}
+
+// --- A paragraph is read before its word is tapped: a later visit is still a new session -------------------
+for (const [gap, score] of [[DAY, 4], [2 * 60 * 60 * 1000, 2]]) {
+  const h = harness();
+  const item = () => h.tracker.data.languages.de.items[itemKey('kaufen')];
+  const paragraph = {language: 'de', storyId: 's1', versionId: 'v1', paragraphIndex: 0, text: 'Sie kauft Brot.', words: 3, notes: [{word: 'kaufen', meaning: 'buy', count: 1}]};
+  h.tracker.record(note({where: 's1/v1'}));
+  h.clock.wall += gap;
+  h.tracker.recordExposure(paragraph);
+  h.tracker.record(note({where: 's1/v1'}));
+  assert.equal(item().sessions.length, 2);
+  assert.equal(itemScore(item()), score);
+  assert.equal(item().exposures, 0, 'the visit of a lookup is no sighting');
+  assert.equal(item().seenSinceLookup, 0);
+  assert.equal(item().relookups?.[0].seen ?? 0, 0, 'nor is it kept as seen before the lookup');
+  assert.ok(validSignals(h.stored()));
 }
 
 // --- Reading time: added per paragraph and version; story time is their sum ------------------------------

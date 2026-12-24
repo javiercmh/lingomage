@@ -12,31 +12,36 @@ Learners need practice and level suggestions that reflect what *they* found hard
 The app now keeps a local **lookup history** and a **probable-reading record** for each language in `data/learning-signals.json`.
 
 **What is recorded:**
-- Each word note opened, Listen on a note, revealed or listened-to vocabulary warm-up card ([PED-006](PED-006-vocabulary-warm-up.md); once per card and generation run, recorded as a note without a context sentence), saved explanation, saved follow-up, generated example set, and opened device translation. Each word or passage is one item, keyed by its text (NFC, collapsed spaces, case-insensitive), with up to three recent context sentences. Glossary meanings are written per chapter, so they are not part of the identity; a selection of a noted word merges with the note.
+- Each word note opened, Listen on a note, saved explanation, saved follow-up, generated example set, and opened device translation. Vocabulary warm-up cards are not recorded ([PED-006](PED-006-vocabulary-warm-up.md)). Each word or passage is one item, keyed by its text (NFC, collapsed spaces, case-insensitive), with up to three recent context sentences. Glossary meanings are written per chapter, so they are not part of the identity; a selection of a noted word merges with the note.
 - Every glossary meaning an item was looked up with, most recent first, each with its own lookup count, first and last date, and latest sentence. The profile shows only the latest. Keeping them all preserves the evidence needed to split homographs later (see Level 2).
-- Paragraphs that stayed on screen long enough to read. Each one adds to the day's words read and to the "seen" count of the items already in the history that it contains.
+- Paragraphs that stayed on screen long enough to read. Each one adds to the day's words read and, once per session, counts a sighting of each item already in the history that it contains. A chapter left open for an hour without reading activity can be read, and counted, again.
 
-**Level 1 (implemented)** ranks items with:
+**Level 1 (implemented)** keeps each kind of lookup as its own counter and orders items by how much repeating them would help (owner decision, 2026-12-24):
 
 ```text
-weighted lookups × recency × repetition × exposure damping
+(strongest help of each session, added up + misses) × repetition ÷ (1 + (sightings + remembered) / 8)
 ```
 
 The terms are:
-- **Weights:** follow-up 3, explain 2, examples 2, translate 1.5, note 1, warm-up reveal 1 (learner decision, 2026-12-05), listen 0.5.
-- **Recency:** the score halves every 14 days since the last lookup.
+- **Counters:** follow-up, explain, examples, translate, note, listen, and warm-up reveals saved before 2026-12-24, each stored apart. Weights: follow-up 3, explain 2, examples 2, translate 1.5, note 1, warm-up reveal 1, listen 0.5 (owner decision, 2026-12-24).
+- **Session:** a word met in another chapter version, or in the same one an hour or more after it was last met there, starts a new session. Lookups and sightings use the same rule.
+- **Strongest help:** each session counts only its heaviest kind of help, so trying several in one go counts once. Lookups saved without session records count as one session per day, using the heaviest of them (an estimate).
+- **Misses:** revisit answers of not remembered since the last remembered one, each weighted like a note.
 - **Repetition:** `1 + log2(distinct days looked up)`.
-- **Exposure damping:** `1 / (1 + encounters since the last lookup / 4)`.
+- **Sightings:** sessions in which the word stood in a probably-read paragraph, since the last lookup; the lookup's own session is none (a sighting counted just before the word was tapped is taken back), and several occurrences in one session count once.
+- **Remembered:** the current run of remembered revisit answers ([PED-009](PED-009-revisit-cards.md)); a later lookup ends the run, and one on the same day cancels its credit.
 
-The profile shows the top 10 items per language with their lookup count. A row opens a read-only detail sheet with every meaning, its count and sentence, the days and last date looked up, and encounters since the last lookup ("seen N times since"). Viewing records nothing.
+Time alone changes nothing; when a word returns as a card is decided separately (PED-009). The parameters are `NEED_PARAMS` in `js/tracking/consultation-signals.js`. So that the formula can later be fitted, each revisit answer is kept with the counters and dates it was given on, and each first lookup on a new day keeps the sightings and run it resets. No fitting exists yet.
+
+The same order serves the list, revisit cards and new stories. The profile shows the top 10 items per language without any count or score. A row opens a read-only detail sheet with the date of the last lookup and every meaning with its sentence. Viewing records nothing.
 
 **Probable reading (implemented)** follows these rules:
 - A paragraph counts once its on-screen time reaches its word count at 400 words per minute, and never less than 1.5 s.
 - Time accrues only while the page is visible, at least half the paragraph (or half the viewport) is shown, and the learner interacted within the last 60 s or chapter audio is playing.
-- Each paragraph counts at most once per chapter version and local day.
+- Each paragraph adds to the reading totals at most once per chapter version and local day; sightings follow sessions instead.
 - Reading time per paragraph is recorded under the same conditions, with each second shared among the visible paragraphs by visible words and paused while a vocabulary note, dialog, reader menu or panel, or the Continue form covers the story; time while chapter audio plays is kept apart as audio time, and the silent time before a paragraph is first marked probably read is kept as first-read time; for Japanese, the parts read with furigana shown are kept too; story reading time is the sum of each. Lookups are also counted per chapter paragraph, and the first day each chapter version was read is kept. These are collected for later analysis of reading speed and difficulty ([reading time and difficulty](../research/reading-time-difficulty.md)); nothing uses them yet. It is a record only and changes no ranking, level or generation.
 
-**Product assumptions:** the weights, the 14-day half-life, the damping constant, the 400 wpm ceiling, the idle limit, the visibility rule and the word-weighted time split are all unvalidated product choices.
+**Product assumptions:** the weights, counting the strongest help only, the one-hour session gap, the repetition term, halving at 8 sightings, the miss weight, counting a remembered answer like a sighting, the 400 wpm ceiling, the idle limit, the visibility rule and the word-weighted time split are all unvalidated product choices.
 
 The record means **"looked up" and "probably read"**. It never means *unknown*, *known* or *understood*. It does not change the self-selected level.
 
@@ -47,7 +52,7 @@ The record means **"looked up" and "probably read"**. It never means *unknown*, 
 - An unreadable history means no such words; it never stops a story.
 - Continue and Rewrite do not use them.
 - Pilot of 2026-12-19 (gpt-6-luna, one draft each in German A2, Spanish B1 and Japanese N4; the same draft edited with three lists): words from a list close to the topic or of everyday words were planned five of five, unrelated ones never. The edit added no sentence for any of them. With the six lists that fitted, it put one or two planned words in place of the draft's wording four times, only changed kana to kanji once and changed nothing with them once; most planned words stayed out. The wording then also left the plan empty when nothing in the list fitted; the planner now chooses as if there were no list and lets fitting words take places (prompt 2026-12-19.6: 15 further plans, none empty and none with a word foreign to the topic).
-- Basis: repeated encounters support learning (below), but whether this reuse helps has not been tested. Watch for the same words returning in every story: a warm-up reveal counts as a lookup and can keep a planned word near the top, while recency and encounters push it down.
+- Basis: repeated encounters support learning (below), but whether this reuse helps has not been tested. Watch for the same words returning in every story: a new lookup can keep a planned word near the top, while encounters and remembered answers push it down.
 
 **Level 2 (proposed, not built)** is a learner-initiated analysis:
 - **Trigger:** an "Analyse my reading" action in the profile, after enough items. It sends one AI request with a task notification and never retries silently.
@@ -76,13 +81,23 @@ Full notes are in the [consultation signals review](../research/consultation-sig
   - Word difficulty is idiosyncratic (`goodingTragut2022PersonalComplexity`, preprint, [doi](https://doi.org/10.48550/arxiv.2205.02564)).
   - Dictionary look-up is usable as a word-complexity signal (`strohmaierEtAl2025DLU`, [doi](https://doi.org/10.18653/v1/2025.conll-1.32)).
   - So the interface says "looked up". Not looking something up is never treated as knowing it.
+- **How much help.**
+  - Using several kinds of dictionary information went with better retention (`lauferHill2000LookupInformation`, [doi](https://doi.org/10.64152/10125/25073)), and more gloss lookups with worse (`wuEtAl2025MultimodalGlosses`, [doi](https://doi.org/10.64152/10125/73649)). The evidence on whether more help means more need is mixed, and it supports no weight. Counting the strongest per session is the owner's choice.
+- **Sessions.**
+  - Time between retrievals matters for retention (`karpickeKaminske2011AbsoluteSpacing`, [doi](https://doi.org/10.1037/a0023436)), which supports treating separate occasions apart. No source sets the one-hour gap.
+- **Halving at 8 sightings.**
+  - After eight exposures learners recalled the meaning of 55% of new words (`pellicerSanchez2015Incidental`, [doi](https://doi.org/10.1017/s0272263115000224)). This is an analogy, not a fit: one story with invented words, and it counted every occurrence, while LingoMage counts one per session.
+- **Misses.**
+  - Half-life regression uses wrong answers as an input (`settlesMeeder2016HLR`, [doi](https://doi.org/10.18653/v1/p16-1174)). The weight of one note per miss is assumed.
+- **Remembered answers.**
+  - Self-rating is not a test, and dropping cards that seemed known hurt learning slightly (`kornellBjork2008DroppingFlashcards`, [doi](https://doi.org/10.1080/09658210701763899)), so an answer only lowers a word.
+- **Not from evidence:** hiding counts, not counting warm-up cards, and ending the remembered run at a new lookup are product decisions.
 - **Repetition and spacing.**
   - Encounter frequency predicts incidental learning (`uchiharaEtAl2019Repetition`). Form and meaning recognition grow over roughly 6–10 encounters (`pellicerSanchez2015Incidental`, [doi](https://doi.org/10.1017/s0272263115000224); `rott1999ExposureFrequency`, [doi](https://doi.org/10.1017/s0272263199004039)).
-  - This motivates the repetition factor and the exposure damping. Our encounters are inferred, not observed.
-- **Recency decay.**
-  - Exponential forgetting models are standard in spaced-repetition systems (`settlesMeeder2016HLR`, [doi](https://doi.org/10.18653/v1/p16-1174); `tabibianEtAl2019Memorize`, [doi](https://doi.org/10.1073/pnas.1815156116)).
-  - Our fixed half-life is not fitted to recall data, which we do not collect.
-  - Simple learner models can predict future performance poorly (`schuetzeEtAl2025KnowledgeTracing`, [doi](https://doi.org/10.1007/s40593-025-00508-3)). The ranking is therefore a list ordering, not a memory prediction.
+  - This motivates the damping by sightings; the repetition factor, over days looked up, has no direct source. Our encounters are inferred, not observed.
+- **No time decay.**
+  - Forgetting-curve models (`settlesMeeder2016HLR`, [doi](https://doi.org/10.18653/v1/p16-1174); `tabibianEtAl2019Memorize`, [doi](https://doi.org/10.1073/pnas.1815156116)) have recall probability fall, and so the need to review rise, as time passes. The earlier 14-day halving did the opposite and was removed.
+  - Half-life regression is fitted to logs of recall outcomes. LingoMage now keeps revisit answers, but has fitted nothing, and simple learner models can predict future performance poorly (`schuetzeEtAl2025KnowledgeTracing`, [doi](https://doi.org/10.1007/s40593-025-00508-3)). The order is a list ordering, not a memory prediction.
 - **Reading-speed ceiling.**
   - Adult L1 silent reading averages about 238 wpm for non-fiction and 260 wpm for fiction, with most readers of fiction at 200–320 wpm. L2 readers are slower (`brysbaert2019ReadingRate`, [doi](https://doi.org/10.1016/j.jml.2019.104047)). Time on screen faster than 400 wpm is more likely scanning than reading.
   - Dwell and scroll are coarse proxies. Gaze and touch-kinematic signals predict comprehension and engagement better (`guoWang2018MobileReading`, [doi](https://doi.org/10.1145/3242969.3243011); `chenEtAl2023DeepSkimReading`, [doi](https://doi.org/10.1145/3544548.3581174)), but we deliberately do not collect them.
@@ -116,7 +131,7 @@ Full notes are in the [consultation signals review](../research/consultation-sig
   - Translate, recorded after the translator opens
   - title selections are excluded
   - exposure starts with each rendered chapter
-- **Interface:** "Most looked up" in the profile; see `DESIGN.md`.
+- **Interface:** "Worth another look" in the profile; see `DESIGN.md`.
 - **Word planner:** `lookedUpWords` in `js/tracking/consultation-signals.js`, captured as `op.lookedUpWords` when a story starts; `planInstructions(…, {lookedUp: true})`.
 - **Provenance:** prompt changes are listed in PED-004. Selected text is stored canonically, without furigana.
 - **Tests:** `tests/consultation-signals.mjs` and `tests/reading-exposure.mjs`.
@@ -128,11 +143,13 @@ Full notes are in the [consultation signals review](../research/consultation-sig
 - A placement or vocabulary-size test: PED-001 and PED-004 keep self-selected levels.
 - Storing every token read: there is no lemmatizer, and tokens add little before a vocabulary model exists.
 - Automatic Level 2 runs: AI requests stay learner-initiated.
+- Ordering by Anki's schedulers (SM-2-derived or FSRS): they schedule when a card returns from its review answers and, in the [documentation](https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm) summary checked on 2026-12-24, take no account of words met while reading. Rejected for the order at the owner's request.
+- Adding up every kind of help, or counting the strongest per day: the first let a few kinds of help in one go outweigh lookups on several days, the second missed a word met again later the same day.
 
 **Revisit when any of these happens:**
 - Coverage or vocabulary-size estimates become a requirement. Then add a lemmatizer or frequency bands.
-- Learner feedback shows the list misranks items.
-- A practice mode needs recall outcomes, which would allow fitting the decay.
+- Learner feedback shows the list misorders items; old words that are never met again stay high.
+- Enough revisit answers are saved to fit the parameters.
 - Device checks show the 400 wpm or idle rules misclassify normal reading.
 
 Evaluation is pending.
@@ -146,3 +163,7 @@ Evaluation is pending.
 - 2026-12-19: the 10 most looked-up words reach the word planner of new stories at A1–B1 and N5–N3, at the owner's request; until then lookups changed no generation.
 - 2026-12-19: looked-up phrases and sentences count too, at the owner's request (prompt 2026-12-19.7); the first version sent only words and short expressions. A whole sentence may be used as it stands when it fits (prompt 2026-12-19.8). Untested with a live model.
 - 2026-12-23: looked-up words now reach the planner of plan-first new stories (B2, C1, C2, N2, N1) too, at the owner's request (prompt 2026-12-23.1). Untested with a live model.
+- 2026-12-24: vocabulary warm-up reveals and listens no longer count, at the owner's request ([PED-006](PED-006-vocabulary-warm-up.md)).
+- 2026-12-24: at the owner's request, no counts are shown, each counter is stored apart and keeps its weight, the 14-day halving is removed, remembered revisit answers lower the order, and each answer is saved.
+- 2026-12-24: misses raise the order, a new lookup ends the remembered run, and the dates and counts needed for fitting are kept, at the owner's request.
+- 2026-12-24: lookups count the strongest help per session, sightings count once per session and halve the order at 8, and sessions are saved, at the owner's request.
