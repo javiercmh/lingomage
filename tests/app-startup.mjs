@@ -133,3 +133,14 @@ assert.equal(settingsFile(app).targetLanguages.ru, 'enabled', 'Retry repeats the
 }
 console.log('PASS app start-up and settings wiring: store states, Retry loading guard, rollback of every reader control, retry of the intended change, stable recovery panels, nested settings preservation');
 process.exit(0);
+
+// The chapter record follows the stories at start-up and on every save, and never makes a save fail.
+{
+  const story = id => ({id, language: 'de', title: id, story: 'Eins.', glossary: [], createdAt: '2026-12-01T12:00:00.000Z'});
+  app = await bootApp({files: {...base, 'data/stories.json': JSON.stringify([story('s1'), story('s2')])}});
+  assert.deepEqual(Object.keys(JSON.parse(app.file('data/learning-signals.json')).languages.de.chapters), ['s1/chapter-s1', 's2/chapter-s2']);
+  app.failWrites('data/learning-signals.json');
+  app.click(app.buttonWithText(app.el('library-list'), 'Delete'));
+  app.click(app.el('confirm-delete-stories'));
+  assert.equal(JSON.parse(app.file('data/stories.json')).length, 1, 'the story is deleted although the record could not be written');
+}

@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -294,6 +294,10 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.14.0": [
+        "Profile counts the stories you generated, started and finished",
+        "See them for the last 7 days, 30 days, 12 months or all time"
+      ],
       "1.13.0": [
         "Set a weekly reading goal, get reminders, and revisit looked-up words",
         "Import a story by typing or pasting text",

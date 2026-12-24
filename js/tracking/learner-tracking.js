@@ -1,7 +1,7 @@
 // Learner tracking wiring: time tracking (usage, tracked speech), lookup history and reading exposure (PED-005).
 // All of it is optional data and never blocks reading. See docs/architecture/learner-tracking.md.
 // The code is the former app.js section, moved verbatim; app.js calls createLearnerTracking where it used to be.
-import { SAMPLE_MS, TIME_FLUSH_MS, createExposureTracker, trackSpeechActivity, paragraphIndexAt, paragraphRanges, visibleFraction, wordCount } from './reading-exposure.js';
+import { SAMPLE_MS, TIME_FLUSH_MS, createExposureTracker, trackSpeechActivity, chapterParagraphs, paragraphIndexAt, visibleFraction, wordCount } from './reading-exposure.js';
 import { SIGNALS_PATH, USAGE_PATH } from '../core/workspace-storage.js';
 import { canonicalRange } from '../reader/reader-player.js';
 import { createSignalsTracker } from './consultation-signals.js';
@@ -65,8 +65,8 @@ export function createLearnerTracking({
     const matches = findGlossaryMatches(version.story, version.glossary || []);
     let alreadyRead = new Set();
     try { alreadyRead = signals.readParagraphs(key, story.id, version.id); } catch (error) { console.error('Could not read reading marks', error); }
-    const chapterId = story.chapters?.find(chapter => chapter.versions.some(item => item.id === version.id))?.id || `chapter-${story.id}`;
-    const paragraphs = paragraphRanges(version.story).map((paragraph, index, all) => ({...paragraph, last:index === all.length - 1, words:wordCount(paragraph.text, language), previouslyRead:alreadyRead.has(paragraph.index),
+    const {chapterId, paragraphs:ranges} = chapterParagraphs(story, version);
+    const paragraphs = ranges.map(paragraph => ({...paragraph, words:wordCount(paragraph.text, language), previouslyRead:alreadyRead.has(paragraph.index),
       notes:matches.filter(match => match.start >= paragraph.start && match.end <= paragraph.end).flatMap(match => match.notes.map(note => ({word:note.word, meaning:note.meaning, count:1})))}));
     exposure.start({paragraphs, context:{language:key, storyId:story.id, chapterId, versionId:version.id}, measure:paragraph => {
       const box = canonicalRange(root, paragraph.start, paragraph.end)?.getBoundingClientRect(), panel = readerPanel().getBoundingClientRect();

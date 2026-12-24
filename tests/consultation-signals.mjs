@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {chapterParagraphs} from '../js/tracking/reading-exposure.js';
 import fs from 'node:fs';
 import {createWorkspaceStorage, emptySignals, validSignals, optionalStore, SIGNALS_PATH} from '../js/core/workspace-storage.js';
 import {lookedUpWords, createSignalsTracker, storyReadingTime, rankItems, itemScore, itemKey, mergeSignals, periodStart, DEDUPE_MS} from '../js/tracking/consultation-signals.js';
@@ -427,5 +428,12 @@ console.log('PASS consultation signals: recording, ranking, exposure, optional-s
   assert.deepEqual(h.tracker.storyCounts('year'), {generated: 2, read: 2, finished: 1});
   assert.deepEqual(h.tracker.storyCounts('all'), {generated: 3, read: 2, finished: 1});
   assert.equal(periodStart('year', '2026-11-08'), '2025-11-09');
+}
+{
+  const story = {id: 's1', chapters: [{id: 'c1', versions: [{id: 'v1'}]}, {id: 'c2', versions: [{id: 'v2'}, {id: 'v3'}]}]};
+  const place = chapterParagraphs(story, {id: 'v3', story: 'Eins.\n\nZwei.\n'});
+  assert.equal(place.chapterId, 'c2');
+  assert.deepEqual(place.paragraphs.map(paragraph => paragraph.last), [false, true]);
+  assert.equal(chapterParagraphs({id: 's1'}, {id: 'legacy-s1', story: 'Eins.'}).chapterId, 'chapter-s1');
 }
 console.log('PASS story counts');

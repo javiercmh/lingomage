@@ -39,6 +39,13 @@ export function paragraphRanges(text) {
   return ranges;
 }
 
+// Which chapter of the story a version belongs to, and its paragraphs with the last one marked, which is what
+// finishing a chapter means. Stories saved before chapters existed have the single derived chapter.
+export function chapterParagraphs(story, version) {
+  const chapterId = story.chapters?.find(chapter => chapter.versions.some(item => item.id === version.id))?.id || `chapter-${story.id}`;
+  return {chapterId, paragraphs:paragraphRanges(version.story).map((paragraph, index, all) => ({...paragraph, last:index === all.length - 1}))};
+}
+
 // Index of the paragraph containing canonical offset `start`, or undefined (title, line breaks, no offset).
 export function paragraphIndexAt(text, start) {
   if (!Number.isInteger(start)) return undefined;
