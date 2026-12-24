@@ -42,7 +42,7 @@ export function createLearnerTracking({
   }
   // Paragraphs on screen long enough to read count as exposure for tracked items (PED-005).
   const exposure = createExposureTracker({onRead:(paragraph, context) => {
-    try { signals.recordExposure({...context, paragraphIndex:paragraph.index, last:paragraph.last, text:paragraph.text, words:paragraph.words, notes:paragraph.notes}); }
+    try { signals.recordExposure({...context, paragraphIndex:paragraph.index, text:paragraph.text, words:paragraph.words, notes:paragraph.notes}); }
     catch (error) { console.error('Could not record reading', error); }
   }, onTime:(times, context) => {
     try { signals.recordReadingTime({...context, ...times}); }
@@ -68,7 +68,7 @@ export function createLearnerTracking({
     const {chapterId, paragraphs:ranges} = chapterParagraphs(story, version);
     const paragraphs = ranges.map(paragraph => ({...paragraph, words:wordCount(paragraph.text, language), previouslyRead:alreadyRead.has(paragraph.index),
       notes:matches.filter(match => match.start >= paragraph.start && match.end <= paragraph.end).flatMap(match => match.notes.map(note => ({word:note.word, meaning:note.meaning, count:1})))}));
-    exposure.start({paragraphs, context:{language:key, storyId:story.id, chapterId, versionId:version.id}, measure:paragraph => {
+    exposure.start({paragraphs, context:{language:key, storyId:story.id, chapterId, versionId:version.id, paragraphWords:paragraphs.map(paragraph => paragraph.words)}, measure:paragraph => {
       const box = canonicalRange(root, paragraph.start, paragraph.end)?.getBoundingClientRect(), panel = readerPanel().getBoundingClientRect();
       return visibleFraction(box, {top:Math.max(0, panel.top), bottom:Math.min(window.innerHeight, panel.bottom)});
     }});

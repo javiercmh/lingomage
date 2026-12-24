@@ -390,28 +390,34 @@ console.log('PASS consultation signals: recording, ranking, exposure, optional-s
   const shared = {id: 's3', language: 'de', importedAt: '2026-11-04T00:00:00.000Z', chapters: [{id: 'f1', versions: [version('x1')]}]};
   const counts = () => h.tracker.storyCounts();
   h.tracker.syncChapters([own, text, shared]);
-  assert.deepEqual(counts(), {generated: 3, read: 0, finished: 0}, 'versions count once; imported chapters do not count');
+  assert.deepEqual(counts(), {generated: 3, read: 0, completed: 0}, 'versions count once; imported chapters do not count');
   assert.equal(h.stored().languages.de.chapters['s1/c1'].generated, '2026-11-01');
-  const read = (versionId, paragraphIndex, last) => h.tracker.recordExposure({language: 'de', storyId: 's1', chapterId: 'c1', versionId, paragraphIndex, last, text: 'x', words: 1});
-  read('v1', 0, false);
-  assert.deepEqual(counts(), {generated: 3, read: 1, finished: 0});
-  h.clock.wall += DAY; read('v1b', 1, true);
-  assert.deepEqual(h.stored().languages.de.chapters['s1/c1'], {generated: '2026-11-01', read: '2026-11-08', finished: '2026-11-09'});
-  h.clock.wall += DAY; read('v1b', 1, true);
-  assert.equal(h.stored().languages.de.chapters['s1/c1'].finished, '2026-11-09', 'reading again keeps the first day');
+  const read = (versionId, paragraphIndex) => h.tracker.recordExposure({language: 'de', storyId: 's1', chapterId: 'c1', versionId, paragraphIndex, text: 'x', words: 1});
+  // 40 words in two paragraphs need 6 s of reading time.
+  const time = silent => h.tracker.recordReadingTime({language: 'de', storyId: 's1', chapterId: 'c1', versionId: 'v1b', paragraphWords: [20, 20], silent});
+  read('v1', 0);
+  assert.deepEqual(counts(), {generated: 3, read: 1, completed: 0});
+  h.clock.wall += DAY; time({1: 9000});
+  assert.equal(counts().completed, 0, 'time on the end alone, as after jumping there, is not enough');
+  time({0: 1});
+  assert.equal(counts().completed, 0, 'nor is one sample on the start');
+  time({0: 3000});
+  assert.deepEqual(h.stored().languages.de.chapters['s1/c1'], {generated: '2026-11-01', read: '2026-11-08', completed: '2026-11-09'});
+  h.clock.wall += DAY; time({0: 1000});
+  assert.equal(h.stored().languages.de.chapters['s1/c1'].completed, '2026-11-09', 'reading again keeps the first day');
   const writes = h.disk.writes;
   assert.equal(h.tracker.syncChapters([own, text, shared]), false, 'syncing again changes nothing');
   assert.equal(h.disk.writes, writes);
   h.tracker.syncChapters([]);
   assert.equal(h.tracker.clearLanguage('de'), true);
-  assert.deepEqual(counts(), {generated: 3, read: 1, finished: 1}, 'deleted stories and cleared lookups stay counted');
+  assert.deepEqual(counts(), {generated: 3, read: 1, completed: 1}, 'deleted stories and cleared lookups stay counted');
   assert.deepEqual(Object.keys(h.stored().languages.de), ['chapters']);
 }
 // Reading marks saved before the record existed count once it is made.
 {
   const h = harness({stored: {version: 1, languages: {de: {readMarks: {'s1/legacy-s1': {0: '2026-11-02', 1: '2026-11-03'}}}}}});
-  h.tracker.syncChapters([{id: 's1', language: 'de', story: 'Eins.\nZwei.', createdAt: '2026-11-01T12:00:00.000Z'}]);
-  assert.deepEqual(h.stored().languages.de.chapters['s1/chapter-s1'], {generated: '2026-11-01', read: '2026-11-02', finished: '2026-11-03'});
+  h.tracker.syncChapters([{id: 's1', language: 'de', story: 'Eins.\nZwei.', createdAt: '2026-11-01T12:00:00.000Z'}], {completion: true});
+  assert.deepEqual(h.stored().languages.de.chapters['s1/chapter-s1'], {generated: '2026-11-01', read: '2026-11-02', completed: '2026-11-03'});
 }
 {
   const h = harness({invalid: true});
@@ -420,20 +426,48 @@ console.log('PASS consultation signals: recording, ranking, exposure, optional-s
 }
 // Periods count each event by its own day.
 {
-  const chapters = {a: {generated: '2025-11-08', read: '2025-12-25', finished: '2026-11-08'}, b: {generated: '2026-10-10', read: '2026-11-02'},
+  const chapters = {a: {generated: '2025-11-08', read: '2025-12-25', completed: '2026-11-08'}, b: {generated: '2026-10-10', read: '2026-11-02'},
     c: {generated: '2026-11-08'}, imported: {read: '2026-11-08'}};
   const h = harness({stored: {version: 1, languages: {de: {chapters}}}});
-  assert.deepEqual(h.tracker.storyCounts('7d'), {generated: 1, read: 1, finished: 1});
-  assert.deepEqual(h.tracker.storyCounts('30d'), {generated: 2, read: 1, finished: 1});
-  assert.deepEqual(h.tracker.storyCounts('year'), {generated: 2, read: 2, finished: 1});
-  assert.deepEqual(h.tracker.storyCounts('all'), {generated: 3, read: 2, finished: 1});
+  assert.deepEqual(h.tracker.storyCounts('7d'), {generated: 1, read: 1, completed: 1});
+  assert.deepEqual(h.tracker.storyCounts('30d'), {generated: 2, read: 1, completed: 1});
+  assert.deepEqual(h.tracker.storyCounts('year'), {generated: 2, read: 2, completed: 1});
+  assert.deepEqual(h.tracker.storyCounts('all'), {generated: 3, read: 2, completed: 1});
   assert.equal(periodStart('year', '2026-11-08'), '2025-11-09');
 }
 {
   const story = {id: 's1', chapters: [{id: 'c1', versions: [{id: 'v1'}]}, {id: 'c2', versions: [{id: 'v2'}, {id: 'v3'}]}]};
   const place = chapterParagraphs(story, {id: 'v3', story: 'Eins.\n\nZwei.\n'});
   assert.equal(place.chapterId, 'c2');
-  assert.deepEqual(place.paragraphs.map(paragraph => paragraph.last), [false, true]);
+  assert.equal(place.paragraphs.length, 2);
   assert.equal(chapterParagraphs({id: 's1'}, {id: 'legacy-s1', story: 'Eins.'}).chapterId, 'chapter-s1');
+}
+// Every paragraph on screen is not enough without the time to read them all.
+{
+  const h = harness();
+  const time = silent => h.tracker.recordReadingTime({language: 'de', storyId: 's1', chapterId: 'c1', versionId: 'v1', paragraphWords: [20, 20], silent});
+  time({0: 1000, 1: 1000});
+  assert.equal(h.stored().languages.de.chapters, undefined);
+  time({0: 2000, 1: 2000});
+  assert.equal(h.stored().languages.de.chapters['s1/c1'].completed, '2026-11-08');
+}
+// Reading the first part slowly does not make up for skimming the rest.
+{
+  const h = harness();
+  const time = silent => h.tracker.recordReadingTime({language: 'de', storyId: 's1', chapterId: 'c1', versionId: 'v1', paragraphWords: [100, 100, 100, 100], silent});
+  time({0: 90000, 1: 500, 2: 500, 3: 500});
+  assert.equal(h.stored().languages.de.chapters, undefined);
+  time({1: 13000, 2: 13000});
+  assert.deepEqual(h.stored().languages.de.chapters['s1/c1'], {read: '2026-11-08', completed: '2026-11-08'}, 'the last paragraph needs only some time');
+}
+// A chapter read before time was kept and opened again later still counts.
+{
+  const h = harness({stored: {version: 1, languages: {de: {readMarks: {'s1/legacy-s1': {0: '2026-11-02', 1: '2026-11-03'}},
+    paragraphTime: {'s1/legacy-s1': {0: 100}}, readStarted: {'s1/legacy-s1': '2026-11-08'}}}}});
+  const story = {id: 's1', language: 'de', story: 'Eins.\nZwei.', createdAt: '2026-11-01T12:00:00.000Z'};
+  h.tracker.syncChapters([story]);
+  assert.equal(h.stored().languages.de.chapters['s1/chapter-s1'].completed, undefined, 'ordinary saves do not look for finished chapters');
+  h.tracker.syncChapters([story], {completion: true});
+  assert.equal(h.stored().languages.de.chapters['s1/chapter-s1'].completed, '2026-11-03');
 }
 console.log('PASS story counts');

@@ -51,6 +51,19 @@ Searched 2026-12-24 (two Consensus searches on repeated lookups, type of consult
 
 **Implication:** treat dwell-based reading as "probably read", with a speed ceiling and an idle cut-off.
 
+### How other tools decide a text was read to the end
+
+Product documentation, not research: it shows common practice, not that a rule is accurate. Official pages read 2026-12-24.
+
+| Tool | Rule |
+| --- | --- |
+| [Yandex Metrica content report](https://www.yandex.com/support/metrica/en/publishers/reports/material) | A full read is scrolling to the end at no more than 60 characters per second, counted apart from a full scroll |
+| [Readwise Reader](https://docs.readwise.io/reader/docs/faqs) ([update](https://readwise.io/reader/update-oct2024)) | The furthest point read is kept apart from the scroll position and stays put while the reader scrolls faster than people read; no number or completion rule is published |
+| [Google Analytics](https://support.google.com/analytics/answer/9216061) | The scroll event fires at 90% depth, with no time condition |
+| [LingQ forum](https://forum.lingq.com/t/what-triggers-word-of-reading-to-increase/713298) (user reports, no official rule) | Unclear when words count as read |
+
+**Implication:** where completion is meant to be reading rather than scrolling, the whole text must be reached at a plausible speed. LingoMage asks for time on every paragraph and a total no faster than its 400 wpm ceiling.
+
 ## Using signals later
 
 | Key | Finding |

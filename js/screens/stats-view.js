@@ -170,7 +170,7 @@ export function createStatsView({
   // Stories (PED-008): generated, started and finished chapters in a chosen period. No card before the first
   // generated story. Figures are replaced in place, so an open period list and its focus are not disturbed.
   const PERIODS = [['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['year', 'Last 12 months'], ['all', 'All time']];
-  const FIGURES = [['generated', 'Generated'], ['read', 'Started'], ['finished', 'Finished']];
+  const FIGURES = [['generated', 'Generated'], ['read', 'Started'], ['completed', 'Finished']];
   let storyPeriod = '30d', storySignature = '';
   function renderStories() {
     const content = $('stories-content'), any = signals.storyCounts('all').generated > 0, counts = signals.storyCounts(storyPeriod);

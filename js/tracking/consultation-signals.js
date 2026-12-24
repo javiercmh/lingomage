@@ -2,7 +2,7 @@ import { localCalendar, shiftDateKey } from './usage-stats.js';
 import { stripRussianStress } from '../reader/reader-text.js';
 import { emptySignals } from '../core/workspace-storage.js';
 import { languageKey } from '../core/locales.js';
-import { paragraphRanges } from './reading-exposure.js';
+import { paragraphRanges, requiredDwellMs, wordCount, READ_WPM } from './reading-exposure.js';
 
 // Learning signals (PED-005). Records what the learner looked up and which tracked items they later met
 // while reading, keeps every counter apart and orders items by how much repeating them would help. The file is written whole after each
@@ -197,7 +197,7 @@ function rekey(signals) {
   return signals;
 }
 
-// The chapter record behind the story counts: {"storyId/chapterId": {generated, read, finished}}, each the first
+// The chapter record behind the story counts: {"storyId/chapterId": {generated, read, completed}}, each the first
 // local day it happened. It outlives deleted stories and cleared lookups, so it never holds any text.
 function noteChapter(entry, dates) {
   let changed = false;
@@ -205,6 +205,20 @@ function noteChapter(entry, dates) {
   return changed;
 }
 const earliest = dates => dates.filter(Boolean).sort()[0];
+// A chapter version was read to the end when every paragraph has reading time (silent or with chapter audio) and
+// the time covers the text. Each paragraph counts no more than it needs at READ_WPM, so slow reading of one part
+// cannot make up for skipping another; the last one only needs some time unless it is the only one. Paragraphs on
+// one screen share their time, so a glance at a short chapter is not enough. COVERED_SHARE is a product assumption.
+const COVERED_SHARE = 0.9;
+function timedThrough(lang, mark, paragraphWords) {
+  const times = paragraphWords.map((_, index) => (lang.paragraphTime?.[mark]?.[index] || 0) + (lang.paragraphAudioTime?.[mark]?.[index] || 0));
+  if (!times.length || times.some(ms => !ms)) return false;
+  const needs = paragraphWords.map(words => words / READ_WPM * 60000), counted = times.length > 1 ? times.length - 1 : 1;
+  let covered = 0, needed = 0;
+  for (let index = 0; index < counted; index++) { covered += Math.min(times[index], needs[index]); needed += needs[index]; }
+  return covered >= needed * (times.length > 1 ? COVERED_SHARE : 1)
+    && times.reduce((sum, ms) => sum + ms, 0) >= requiredDwellMs(paragraphWords.reduce((sum, words) => sum + words, 0));
+}
 // Stories saved before chapters existed have the single chapter the story model derives for them.
 const chaptersOf = story => story.chapters?.length ? story.chapters
   : [{id:`chapter-${story.id}`, versions:[{id:`legacy-${story.id}`, story:story.story, createdAt:story.createdAt}]}];
@@ -224,7 +238,7 @@ export function periodStart(period, today) {
 // Among generated chapters, how many were generated, first read and first finished from `from` to `to`. Each is
 // counted by its own day, so in a period `read` can exceed `generated`.
 export function storyCounts(signals, {from = '', to = ''} = {}) {
-  const counts = {generated:0, read:0, finished:0};
+  const counts = {generated:0, read:0, completed:0};
   const within = date => Boolean(date) && !(from && date < from) && !(to && date > to);
   for (const lang of Object.values(signals.languages)) for (const entry of Object.values(lang.chapters || {})) {
     if (!entry.generated) continue;
@@ -393,7 +407,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
     // Records a paragraph the learner probably read. Reading totals count it once per paragraph, version and local
     // day; each tracked item in it counts one sighting per session, and the session of its lookup counts as none.
     // `notes` are glossary notes matched in the paragraph: [{word, meaning, count}].
-    recordExposure({language, storyId, chapterId, versionId, paragraphIndex, last = false, text, words, notes = []}) {
+    recordExposure({language, storyId, chapterId, versionId, paragraphIndex, text, words, notes = []}) {
       if (!LANGUAGE_ID.test(language || '') || !storyId || !versionId || !Number.isInteger(paragraphIndex)) return false;
       const date = today(), now = clock.now(), lang = languageData(language), mark = `${storyId}/${versionId}`;
       const marks = (lang.readMarks ||= {})[mark] ||= {};
@@ -404,7 +418,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
         day.words += Math.max(0, Math.round(words || 0)); day.paragraphs += 1;
         changed = true;
       }
-      if (chapterId && noteChapter((lang.chapters ||= {})[`${storyId}/${chapterId}`] ||= {}, {read:date, ...(last ? {finished:date} : {})})) changed = true;
+      if (chapterId && noteChapter((lang.chapters ||= {})[`${storyId}/${chapterId}`] ||= {}, {read:date})) changed = true;
       const items = lang.items || {}, paragraph = itemKey(text, language);
       const seen = new Set();
       // Note items are seen through glossary matches (any inflected form); selection items as literal text.
@@ -425,7 +439,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
     },
     // Brings the chapter record up to date with the saved stories. Safe to repeat: an earlier day is never replaced
     // by a later one. It also fills in chapters and reading marks saved before the record existed.
-    syncChapters(stories) {
+    syncChapters(stories, {completion = false} = {}) {
       if (blocked) return false;
       let changed = false;
       for (const story of stories) {
@@ -438,10 +452,21 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
             return Number.isFinite(at) ? calendar.dateKey(at) : undefined;
           }));
           const read = earliest(versions.flatMap(version => Object.values(marksOf(version) || {})));
-          const finished = read && earliest(versions.map(version => marksOf(version)?.[paragraphRanges(version.story || '').length - 1]));
+          // From saved data, only when asked, since it counts words: reading time, or a mark on every paragraph for
+          // reading from before time was kept. The day is the latest reading mark of that version.
+          const recorded = data.languages[code]?.chapters?.[`${story.id}/${chapter.id}`]?.completed;
+          const completed = completion && read && !recorded ? earliest(versions.map(version => {
+            const lang = data.languages[code], mark = `${story.id}/${version.id}`, marks = marksOf(version) || {};
+            const paragraphs = paragraphRanges(version.story || ''), dates = Object.values(marks).sort();
+            const timed = lang?.paragraphTime?.[mark] || lang?.paragraphAudioTime?.[mark];
+            const untimed = !timed || dates[0] < lang?.readStarted?.[mark];
+            const done = untimed && paragraphs.length > 0 && paragraphs.every(paragraph => marks[paragraph.index])
+              || Boolean(timed) && timedThrough(lang, mark, paragraphs.map(paragraph => wordCount(paragraph.text, code)));
+            return done ? dates.at(-1) : undefined;
+          })) : undefined;
           if (!created && !read) continue;
           const entry = (languageData(code).chapters ||= {})[`${story.id}/${chapter.id}`] ||= {};
-          if (noteChapter(entry, {generated:created, read, finished})) changed = true;
+          if (noteChapter(entry, {generated:created, read, completed})) changed = true;
         }
       }
       if (changed) recorded();
@@ -453,7 +478,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
     },
     // Adds reading time per paragraph for one chapter version: `silent`, `audio`, `first` (the first-read part
     // of silent), `shown` and `firstShown` (their parts with furigana shown) are {paragraphIndex: wholeMs}.
-    recordReadingTime({language, storyId, versionId, silent = {}, audio = {}, first = {}, shown = {}, firstShown = {}}) {
+    recordReadingTime({language, storyId, chapterId, versionId, paragraphWords = [], silent = {}, audio = {}, first = {}, shown = {}, firstShown = {}}) {
       if (!LANGUAGE_ID.test(language || '') || !storyId || !versionId) return false;
       let changed = false;
       for (const [field, times] of [['paragraphTime', silent], ['paragraphAudioTime', audio], ['paragraphFirstTime', first], ['paragraphFuriganaTime', shown], ['paragraphFirstFuriganaTime', firstShown]]) {
@@ -467,6 +492,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       if (!changed) return false;
       const started = languageData(language).readStarted ||= {}, mark = `${storyId}/${versionId}`;
       started[mark] ||= today();
+      if (chapterId && timedThrough(languageData(language), mark, paragraphWords)) noteChapter((languageData(language).chapters ||= {})[`${storyId}/${chapterId}`] ||= {}, {read:today(), completed:today()});
       recorded();
       return true;
     },
