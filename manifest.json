@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.14.1",
+  "version": "1.14.2",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -294,6 +294,9 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.14.2": [
+        "Chapters you read all the way through by scrolling now count as finished"
+      ],
       "1.14.1": [
         "A story now counts as finished only after time to read all of it"
       ],

@@ -209,7 +209,7 @@ const earliest = dates => dates.filter(Boolean).sort()[0];
 // the time covers the text. Each paragraph counts no more than it needs at READ_WPM, so slow reading of one part
 // cannot make up for skipping another; the last one only needs some time unless it is the only one. Paragraphs on
 // one screen share their time, so a glance at a short chapter is not enough. COVERED_SHARE is a product assumption.
-const COVERED_SHARE = 0.9;
+const COVERED_SHARE = 0.8;
 function timedThrough(lang, mark, paragraphWords) {
   const times = paragraphWords.map((_, index) => (lang.paragraphTime?.[mark]?.[index] || 0) + (lang.paragraphAudioTime?.[mark]?.[index] || 0));
   if (!times.length || times.some(ms => !ms)) return false;

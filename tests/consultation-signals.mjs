@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {chapterParagraphs} from '../js/tracking/reading-exposure.js';
+import {chapterParagraphs, createExposureTracker} from '../js/tracking/reading-exposure.js';
 import fs from 'node:fs';
 import {createWorkspaceStorage, emptySignals, validSignals, optionalStore, SIGNALS_PATH} from '../js/core/workspace-storage.js';
 import {lookedUpWords, createSignalsTracker, storyReadingTime, rankItems, itemScore, itemKey, mergeSignals, periodStart, DEDUPE_MS} from '../js/tracking/consultation-signals.js';
@@ -469,5 +469,27 @@ console.log('PASS consultation signals: recording, ranking, exposure, optional-s
   assert.equal(h.stored().languages.de.chapters['s1/chapter-s1'].completed, undefined, 'ordinary saves do not look for finished chapters');
   h.tracker.syncChapters([story], {completion: true});
   assert.equal(h.stored().languages.de.chapters['s1/chapter-s1'].completed, '2026-11-03');
+}
+// A whole chapter read while scrolling is finished, although paragraphs on screen together share their time unevenly.
+for (const [paragraphs, words, wpm] of [[4, 80, 250], [4, 40, 300], [10, 40, 300], [20, 20, 300]]) {
+  for (const screenLines of [12, 18, 25]) for (const anchor of [0.2, 0.5, 0.8]) {
+    let now = 0;
+    const h = harness();
+    const exposure = createExposureTracker({clock: {monotonic: () => now, now: () => now},
+      onTime: (times, context) => h.tracker.recordReadingTime({...context, ...times})});
+    // Ten words to a line; the line being read sits `anchor` of the way down the screen.
+    const lines = words / 10, total = paragraphs * lines, duration = paragraphs * words / wpm * 60000;
+    let top = 0;
+    exposure.start({paragraphs: Array.from({length: paragraphs}, (_, index) => ({index, words})),
+      context: {language: 'de', storyId: 's1', chapterId: 'c1', versionId: 'v1', paragraphWords: Array(paragraphs).fill(words)},
+      measure: ({index}) => Math.max(0, Math.min((index + 1) * lines, top + screenLines) - Math.max(index * lines, top)) / Math.min(lines, screenLines)});
+    while (now < duration) {
+      now += 1000;
+      top = Math.max(0, Math.min(total - screenLines, now / duration * total - anchor * screenLines));
+      exposure.interacted(); exposure.sample(true);
+    }
+    exposure.stop();
+    assert.ok(h.stored().languages.de.chapters?.['s1/c1']?.completed, `${paragraphs}×${words} words at ${wpm} wpm, ${screenLines} lines, anchor ${anchor}`);
+  }
 }
 console.log('PASS story counts');
