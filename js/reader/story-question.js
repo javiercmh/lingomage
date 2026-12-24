@@ -59,14 +59,14 @@ export function decodeQuestion(raw, { asked = [], sentences = [], locale = '', n
   const text = written(value?.question, MAX_QUESTION), sample = written(value?.sample, MAX_SAMPLE);
   const sameLanguage = Boolean(locale) && baseLanguage(locale) === explaining;
   const rawTranslation = string(value?.translation, MAX_QUESTION);
-  const translation = sameLanguage || fold(rawTranslation) === fold(text) ? '' : rawTranslation;
+  const translation = sameLanguage || fold(rawTranslation) === fold(text) ? '' : frenchSpacing(rawTranslation, explaining);
   const answer = [...new Set(list(value?.answer))].filter(n => Number.isInteger(n) && sentences[n - 1]).sort((a, b) => a - b);
   const noted = (word, meaning) => { const same = notes.filter(note => note?.meaning && fold(note.word) === fold(word)); return same.find(note => fold(note.meaning) === fold(meaning)) || same[0]; };
   const described = (word, meaning) => {
     const note = noted(word, meaning);
     return note ? { word: note.word, meaning: note.meaning, ...Object.fromEntries(['lang', 'stress', 'formStress'].filter(key => note[key]).map(key => [key, note[key]])) } : { word, meaning, ...(explaining !== 'en' ? { lang: explaining } : {}) };
   };
-  const words = list(value?.words).map(item => ({ ...described(string(item?.word, 200), string(item?.meaning, 500)), form: written(item?.form, 200), ...(locale.startsWith('ja') && string(item?.reading, 200) && item.reading !== item.word ? { reading: string(item.reading, 200) } : {}) }))
+  const words = list(value?.words).map(item => ({ ...described(string(item?.word, 200), frenchSpacing(string(item?.meaning, 500), explaining)), form: written(item?.form, 200), ...(locale.startsWith('ja') && string(item?.reading, 200) && item.reading !== item.word ? { reading: string(item.reading, 200) } : {}) }))
     .filter(item => item.word && item.meaning && item.form && sample.includes(item.form)).slice(0, MAX_WORDS);
   if (!text || (requireTranslation && !sameLanguage && !translation) || !sample || !words.length || !answer.length || answer.length > MAX_ANSWER || asked.some(item => fold(item) === fold(text))) throw new Error('The AI response was incomplete or invalid.');
   return {
@@ -77,13 +77,13 @@ export function decodeQuestion(raw, { asked = [], sentences = [], locale = '', n
 
 // Feedback on the learner's answer as it is shown: a known verdict and a remark are required. A fix is kept only when it
 // quotes the answer exactly and changes it, so that it always points at what the learner wrote.
-export function decodeCheck(raw, answer = '') {
+export function decodeCheck(raw, answer = '', explaining = '') {
   let value;
   try { value = JSON.parse(String(raw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
   catch { throw new Error('The AI response was not valid JSON.'); }
-  const verdict = VERDICTS.includes(value?.verdict) ? value.verdict : '', remark = string(value?.note, MAX_REMARK);
+  const verdict = VERDICTS.includes(value?.verdict) ? value.verdict : '', remark = frenchSpacing(string(value?.note, MAX_REMARK), explaining);
   if (!verdict || !remark) throw new Error('The AI response was incomplete or invalid.');
-  const fixes = list(value?.fixes).map(item => ({ quote: string(item?.quote, 200), fix: stripRussianStress(string(item?.fix, 200)), why: string(item?.why, 300) }))
+  const fixes = list(value?.fixes).map(item => ({ quote: string(item?.quote, 200), fix: stripRussianStress(string(item?.fix, 200)), why: frenchSpacing(string(item?.why, 300), explaining) }))
     .filter(item => item.quote && item.fix && answer.includes(item.quote) && fold(item.quote) !== fold(item.fix)).slice(0, MAX_FIXES);
   return { verdict, remark, fixes };
 }
@@ -335,7 +335,7 @@ export function createStoryQuestion({
       try {
         const answerSentences = ranges.map(([start], index) => current.answer.some(range => range.start === start) ? index + 1 : 0).filter(Boolean);
         const input = { language: LANGUAGES[languageKey(story.language)] || languageName(story.language), languageCode: locale, difficulty: story.difficulty, ...(levelDescription ? { levelDescription } : {}), chapter: { title: context.version.title || story.title, sentences: numbered(context.version.story, ranges) }, question: current.text, answerSentences, sample: current.sample, answer };
-        const feedback = decodeCheck(await readerAi('check', input, checkInstructions(locale, explaining, story.difficulty), $('story-question-progress'), config), answer);
+        const feedback = decodeCheck(await readerAi('check', input, checkInstructions(locale, explaining, story.difficulty), $('story-question-progress'), config), answer, explaining);
         checks.set(key, { answer, ...feedback });
         try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
         writing = null;

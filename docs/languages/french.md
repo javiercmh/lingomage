@@ -13,7 +13,7 @@ Shared rules: [languages README](README.md). French was added on 2026-12-24 (pro
 
 ## How the app handles the text
 
-- **Spacing:** the app sets the spaces French puts inside guillemets and before `: ; ? !` as non-breaking ones, in generated, imported and example text (`frenchSpacing` in `js/core/locales.js`). It never adds or removes a space, so a text written without them stays without them, and positions in the text do not move.
+- **Spacing:** the app sets the spaces French puts inside guillemets and before `: ; ? !` as non-breaking ones, in generated, imported and example text, and in French explanations, notes, translations and answer feedback for any language (`frenchSpacing` in `js/core/locales.js`). It never adds or removes a space, so a text written without them stays without them, and positions in the text do not move.
 - **Sentences:** read-aloud and the level check keep a closing guillemet with its sentence.
 - **Elision:** an elided article or pronoun (*l’, d’, j’, qu’*) is a unit of its own for notes, and is left off for word lists, lookups, names and the story memory's name check. A few fixed expressions beginning with *d’* or *l’* keep it in lookups.
 - **Spelling:** *œ* and *oe* are looked up as the same word.

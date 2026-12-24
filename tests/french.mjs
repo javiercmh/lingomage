@@ -15,6 +15,7 @@ import {frenchSpacing, languageKey, languageName, localesFor, resolveLocale, sel
 import {detectLanguage, importedStory, readSource, textBlocks} from '../js/screens/text-import.js';
 import {itemKey} from '../js/tracking/consultation-signals.js';
 import {chooseVoice} from '../js/reader/reader-speech.js';
+import {decodeCheck} from '../js/reader/story-question.js';
 
 const read = path => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const frequency = parseFrequencyList(read('data/word-frequency/fr.txt'), 'fr');
@@ -112,6 +113,10 @@ assert.equal(decodePlan('{"vocabulary":[],"grammar":[]}', 'fr').guidance, '', 'a
   const note = validateNotes({ glossary: [{ word: 'matin', meaning: 'morning', at: [2, 'matin-'] }] }, { title: 'Un matin', story }, 'fr', { anchor: { start: 0, end: story.length } }).glossary[0];
   assert.deepEqual(note.forms, ['matin'], 'a note on the first half of a compound has no stray hyphen');
 }
+
+// French explanations of another language are spaced the same way.
+assert.equal(validateNotes({glossary: [{word: 'Schlüssel', meaning: 'clé : « objet »', at: [2, 'Schlüssel']}]}, {title: 'T', story: 'Der Schlüssel.'}, 'de', {explanationLanguage: 'fr', anchor: {start: 0, end: 14}}).glossary[0].meaning, 'clé\u00A0: «\u00A0objet\u00A0»');
+assert.equal(decodeCheck(JSON.stringify({verdict: 'right', note: 'Oui !'}), 'a', 'fr').remark, 'Oui\u202F!');
 
 // A learner of another French region still hears the story when the device has only a France voice.
 const voices = [{id: 'de', language: 'de-DE'}, {id: 'fr', language: 'fr-FR'}, {id: 'be', language: 'fr-BE'}];

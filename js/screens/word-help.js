@@ -109,8 +109,8 @@ export function createWordHelp({
         const raw = await readerAi(kind === 'examples' ? 'examples' : 'explain', helpInput(entry, language, place, locale, action), helpInstructions(action, locale, explaining), loading, config);
         const value = { meaning: entry.meaning, ...explanationField(state, locale), providerId: config.providerId, model: config.model, promptVersion: PROMPT_VERSION, createdAt: new Date().toISOString() };
         try {
-          if (kind === 'explanation') value.text = decodeHelp(raw, 'detail').explanation;
-          else value.list = validateExamples(parseContent(raw), locale, { requireHighlight: true }).examples;
+          if (kind === 'explanation') value.text = decodeHelp(raw, 'detail', explaining).explanation;
+          else value.list = validateExamples(parseContent(raw), locale, { requireHighlight: true, explaining }).examples;
         } catch { throw new Error('The AI response was incomplete or invalid.'); }
         // Saved before the request is released; after a failed write it stays pending and in memory.
         if (signals.saveHelp(language, entry.word, kind, value)) await releaseInvalidReaderResponse();

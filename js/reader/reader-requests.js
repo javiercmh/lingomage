@@ -13,7 +13,7 @@ import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { timingEntry } from '../generation/generation-timing.js';
 import { helpContext, overlappingHelp, resolvedHelpContext, savedFollowUps, validTextRange } from './help-context.js';
 import { clearDefinePending, completeDefinePending, markDefinePending } from './pending-underline.js';
-import { languageKey, languageName, resolveLocale } from '../core/locales.js';
+import { frenchSpacing, languageKey, languageName, resolveLocale } from '../core/locales.js';
 
 export function createReaderRequests({
   $, activeChapter, activeVersion, aiSession, confirmReplaceHelp, createHelpLoading, finishGeneratedRequest,
@@ -133,7 +133,9 @@ export function createReaderRequests({
     });
     actions.append(retry); recovery.append(actions); host.append(recovery);
   }
-  function decodeHelp(text, action = 'initial') {
+  // French explanations get the same non-breaking spaces as French stories.
+  function decodeHelp(text, action = 'initial', explaining = '') {
+    const spaced = string => frenchSpacing(string, explaining);
     if (action === 'detail') {
       const raw = String(text || '').trim();
       if (!raw) throw new Error('The AI response was incomplete or invalid.');
@@ -141,10 +143,10 @@ export function createReaderRequests({
       try {
         const value = JSON.parse(legacy);
         if (value && typeof value === 'object' && !Array.isArray(value) && typeof value.explanation === 'string' && value.explanation.trim()) {
-          return { explanation: value.explanation };
+          return { explanation: spaced(value.explanation) };
         }
       } catch { /* Plain text is the current detail contract. */ }
-      return { explanation: raw };
+      return { explanation: spaced(raw) };
     }
     let value;
     try { value = JSON.parse(String(text || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
@@ -158,7 +160,8 @@ export function createReaderRequests({
         if (example.segments !== undefined && (!Array.isArray(example.segments) || !example.segments.every(part => part && typeof part.text === 'string' && (part.reading === undefined || typeof part.reading === 'string')) || example.segments.map(part => part.text).join('') !== example.sentence)) fail();
       }
     } else if (typeof value.explanation !== 'string' || !value.explanation.trim() || (value.contextTranslation !== undefined && typeof value.contextTranslation !== 'string')) fail();
-    return value;
+    if (action === 'examples') return { ...value, examples: value.examples.map(example => ({ ...example, translation: spaced(example.translation) })) };
+    return { ...value, explanation: spaced(value.explanation), ...(value.contextTranslation ? { contextTranslation: spaced(value.contextTranslation) } : {}) };
   }
   async function explainSelection(kind = 'explain', action = 'initial', followUp = '', selected = state.readerSelection, onTaskStarted, followUpEdit) {
     const passage = selected; if (!passage) return;
@@ -213,7 +216,7 @@ export function createReaderRequests({
         }
         const result = decodeHelp(await readerAi(kind, helpInput, helpInstructions(action, locale, explaining), helpRequest.loading, {
           ...explainConfig, onTaskStarted
-        }), action);
+        }), action, explaining);
         clearLoading();
         const item = { id: crypto.randomUUID?.() || `help-${Date.now()}`, kind, action, passage: passage.text, start: passage.start, end: passage.end, chapterId: passage.chapterId, versionId: passage.versionId, text: result.explanation || '', followUp, profile: passage.profile, createdAt: new Date().toISOString(), providerId: explainConfig.providerId, model: explainConfig.model, promptVersion: PROMPT_VERSION, ...explainingField };
         if (action === 'examples') item.examples = result.examples;

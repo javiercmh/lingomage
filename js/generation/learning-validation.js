@@ -242,7 +242,7 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
       for (const range of ranges) claimed.add(`${range.start}:${range.end}`);
     }
     if (!forms.length) continue;
-    const entry = {word, meaning:note.meaning, ...(EXPLANATION_LANGUAGES.has(lang) ? {lang} : {}), forms, ...(ranges ? {at:ranges} : {})};
+    const entry = {word, meaning:frenchSpacing(note.meaning, lang), ...(EXPLANATION_LANGUAGES.has(lang) ? {lang} : {}), forms, ...(ranges ? {at:ranges} : {})};
     if (russian) {
       // Accept both fresh model headwords and saved notes being revalidated after a checkpoint.
       const stress = russianStressPositions(word === note.word ? withRussianStress(word, note.stress) : note.word);
@@ -347,7 +347,7 @@ export function validateStory(value, language, unusedLegacyLength) {
   return validateNotes({glossary:value?.glossary}, validateProse(value, language), language);
 }
 
-export function validateExamples(value, language, { requireHighlight = false } = {}) {
+export function validateExamples(value, language, { requireHighlight = false, explaining = '' } = {}) {
   if (!value || !Array.isArray(value.examples) || value.examples.length !== 3) invalid('The response needs exactly three examples.');
   return { examples: value.examples.map(example => {
     boundedText(example?.sentence, 2000, 'Example'); boundedText(example.translation, 4000, 'Example translation');
@@ -368,7 +368,7 @@ export function validateExamples(value, language, { requireHighlight = false } =
     }
     const splitsPair = offset => offset > 0 && offset < example.sentence.length && /[\uD800-\uDBFF]/.test(example.sentence[offset-1]) && /[\uDC00-\uDFFF]/.test(example.sentence[offset]);
     if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end <= start || end > example.sentence.length || splitsPair(start) || splitsPair(end)) invalid('An example highlight does not identify a complete source range.');
-    return {sentence:example.sentence, translation:example.translation, highlightStart:start, highlightEnd:end};
+    return {sentence:example.sentence, translation:frenchSpacing(example.translation, explaining), highlightStart:start, highlightEnd:end};
   }) };
 }
 export function readingPlan(content, kind = 'story') {

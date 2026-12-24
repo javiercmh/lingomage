@@ -120,7 +120,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
   const save = () => { const previous=phase; mark('checkpoint'); persist(records); phase=previous; changed(); };
   const cancelled = () => Object.assign(new Error('Generation cancelled.'), {code:'generation_cancelled'});
   const cancelling = new WeakMap();
-  const validate = op => op.kind === 'examples' ? validateExamples(op.prose, op.language) : op.asWritten ? validateNotes({glossary:op.prose?.glossary}, op.prose, op.language, {asWritten:true}) : validateStory(op.prose, op.language, op.length);
+  const validate = op => op.kind === 'examples' ? validateExamples(op.prose, op.language, {explaining:op.config.explanationLanguage}) : op.asWritten ? validateNotes({glossary:op.prose?.glossary}, op.prose, op.language, {asWritten:true}) : validateStory(op.prose, op.language, op.length);
   async function release(op, holder = op) {
     if (!holder.request) return;
     mark('release');
@@ -356,7 +356,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           let content;
           mark('validation');
           try {
-            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language,{requireHighlight:true}) : spaced(validateProse(response,op.language),op.language)) : stage === 'edit' || stage === 'polish' ? spaced(validatePolish(response,op.prose,op.language,op.input.difficulty),op.language) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{asWritten:op.asWritten === true, explanationLanguage:op.config.explanationLanguage, anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
+            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language,{requireHighlight:true,explaining:op.config.explanationLanguage}) : spaced(validateProse(response,op.language),op.language)) : stage === 'edit' || stage === 'polish' ? spaced(validatePolish(response,op.prose,op.language,op.input.difficulty),op.language) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{asWritten:op.asWritten === true, explanationLanguage:op.config.explanationLanguage, anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
             validateContentSize(content);
           } catch (error) {
             if (op.discardRequested) throw error;
