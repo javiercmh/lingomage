@@ -1265,6 +1265,7 @@ select.field.target-explanation { padding-right: 40px; }
 .backup-btn svg { width: 18px; height: 18px; }
 .backup-restore { border-color: var(--line); background: none; color: var(--accent); }
 .backup-cancel { margin-top: -4px; background: none; color: var(--muted); }
+.backup-sheet h2 { margin: 0; }
 .backup-sheet .form-error { margin: 0; }
 .backup-sheet[aria-busy="true"] .backup-btn:not(.backup-cancel) { opacity: .6; }
 .share-copied-icon, .share-icon-btn.copied .share-copy-icon { display: none; }
