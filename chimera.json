@@ -25,6 +25,6 @@
     "settingsEntry": "integrated"
   },
   "signing": {
-    "android": "APPAPP_RELEASE_*"
+    "android": "LINGOMAGE_RELEASE_*"
   }
 }
