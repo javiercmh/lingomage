@@ -1093,4 +1093,8 @@ export default {
   'Didn’t know': '分からなかった',
   'Knew it': '分かった',
   'All cards answered.': 'すべてのカードに答えました。',
+  'In the story': '物語の中で',
+  'Read from here': 'ここから読む',
+  'Next word': '次の単語',
+  'It will be saved with this word.': 'この単語と一緒に保存されます。',
 };

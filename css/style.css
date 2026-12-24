@@ -1155,6 +1155,36 @@ select.field.target-explanation { padding-right: 40px; }
 .revisit-start .small-btn { min-height: 44px; }
 .revisit-start .helper { margin: 0; }
 .lookup-section.is-revisiting { padding-bottom: 14px; }
+/* Help under a revisit card that was not remembered (PED-009). */
+.warmup-nav[hidden], .warmup-answers[hidden] { display: none; }
+.warmup-help:empty { display: none; }
+.warmup-help { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.warmup-help .small-btn { width: 100%; }
+.word-help-tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); }
+.word-help-tab { flex: 1; min-width: 0; min-height: 44px; padding: 0 6px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 12px; font-weight: 650; overflow-wrap: anywhere; }
+.word-help-tab[aria-pressed="true"] { background: var(--accent-seg-bg); color: var(--accent-seg-ink); }
+.word-help-body { margin-top: 10px; min-width: 0; overflow-wrap: anywhere; }
+.word-help-body:empty { display: none; }
+.word-help-body .help-quote { margin: 0; line-height: 1.5; }
+.word-help-body .word-help-action { margin-top: 8px; }
+.word-help-page { position: relative; padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--reader-bg); cursor: pointer; overflow: hidden; }
+.word-help-where { margin: 0 0 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.word-help-passage { margin: 0; font: 18px/1.9 Georgia, serif; white-space: pre-line; }
+.word-help-around { color: var(--muted); }
+.word-help-sentence { color: var(--ink); }
+.word-help-passage rt { font: 500 11px sans-serif; }
+.word-help-passage.hide-furigana rt, .word-help-passage .hide-furigana rt { display: none; }
+.word-help-foot { position: relative; margin-top: 10px; }
+/* Over the end of the text that follows, never over the sentence itself. */
+.word-help-foot.is-over { margin: -34px -16px 0; padding: 36px 16px 0; background: linear-gradient(transparent, var(--reader-bg) 45%); }
+.word-help-read { display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: center; gap: 10px; padding: 8px 14px; border: 0; border-radius: 14px; background: var(--accent-fill); color: #fff; font-size: 15px; font-weight: 700; }
+.word-help-read:hover { background: var(--accent-fill-hover); }
+.word-help-read svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.word-help-text p { margin: 0 0 8px; color: var(--ink-story); font-size: 14px; line-height: 1.55; }
+.word-help-examples { margin: 0; padding-left: 20px; color: var(--muted); }
+.word-help-examples li { margin-bottom: 10px; }
+.word-help-examples p { margin: 0; }
+.word-help-examples .help-context-translation { color: var(--ink-translation); font-size: 13px; }
 /* Readings on the answer side only: both keep their space until the card is revealed. */
 .warmup-front.is-unrevealed rt, .warmup-form.is-waiting { visibility: hidden; }
 .warmup-form { color: var(--ink); font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }

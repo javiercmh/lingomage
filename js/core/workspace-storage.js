@@ -127,11 +127,12 @@ function validSignalItem(item) {
   return object(item) && ['note','selection'].includes(item.kind) && typeof item.word === 'string'
     && (absent(item.meaning) || typeof item.meaning === 'string')
     && (absent(item.meanings) || list(item.meanings, entry => object(entry) && typeof entry.text === 'string' && count(entry.count)
-      && dateOrAbsent(entry.first) && dateOrAbsent(entry.last) && (absent(entry.sentence) || typeof entry.sentence === 'string') && validRuby(entry.ruby)))
+      && dateOrAbsent(entry.first) && dateOrAbsent(entry.last) && (absent(entry.sentence) || typeof entry.sentence === 'string') && (absent(entry.where) || typeof entry.where === 'string') && validRuby(entry.ruby)))
     && object(item.counts) && Object.entries(item.counts).every(([name, value]) => /^[a-z][a-z0-9-]{0,31}$/.test(name) && count(value))
     && list(item.days, day => typeof day === 'string' && dateKey(day))
     && dateOrAbsent(item.first) && dateOrAbsent(item.last) && dateOrAbsent(item.lastExposure) && dateOrAbsent(item.revisited) && (absent(item.knew) || count(item.knew))
-    && (absent(item.contexts) || list(item.contexts, context => object(context) && typeof context.sentence === 'string' && validRuby(context.ruby)))
+    && (absent(item.contexts) || list(item.contexts, context => object(context) && typeof context.sentence === 'string' && (absent(context.where) || typeof context.where === 'string') && validRuby(context.ruby)))
+    && (absent(item.help) || object(item.help) && Object.values(item.help).every(object))
     && (absent(item.exposures) || count(item.exposures)) && (absent(item.seenSinceLookup) || count(item.seenSinceLookup));
 }
 export function validSignals(value) {

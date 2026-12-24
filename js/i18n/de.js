@@ -1093,4 +1093,8 @@ export default {
   'Didn’t know': 'Nicht gewusst',
   'Knew it': 'Gewusst',
   'All cards answered.': 'Alle Karten beantwortet.',
+  'In the story': 'In der Geschichte',
+  'Read from here': 'Ab hier lesen',
+  'Next word': 'Nächstes Wort',
+  'It will be saved with this word.': 'Wird bei diesem Wort gespeichert.',
 };

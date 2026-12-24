@@ -61,7 +61,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     catch (error) { console.error('Could not record lookup', error); }
   }
   // Profile's revisit cards (PED-009) reuse this view with their own heading and a Close button.
-  function createView({ label = t('Vocabulary warm-up'), heading = t('Warm up with this story’s words'), onClose, onAnswer } = {}) {
+  function createView({ label = t('Vocabulary warm-up'), heading = t('Warm up with this story’s words'), onClose, onAnswer, helpFor, onDone } = {}) {
     const root = document.createElement('section'); root.className = 'vocab-warmup'; root.hidden = true;
     root.setAttribute('aria-label', label);
     // Shown once the chapter can be read: the ready message with Read and Close beside it (learner decision, 2026-12-05).
@@ -106,7 +106,13 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
       }
       root.append(answers);
     }
-    Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '', answered: new Map() }, parts: { ready, readyText, read, close, count, track, live, previous, dots, next, answers } });
+    // A card not remembered can stay open with help under it (PED-009); Next then moves on.
+    let help = null;
+    if (helpFor) {
+      help = document.createElement('div'); help.className = 'warmup-help';
+      root.append(help);
+    }
+    Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '', helping: null, answered: new Map() }, parts: { nav, help, helpFor, onDone, ready, readyText, read, close, count, track, live, previous, dots, next, answers } });
     // Buttons and arrow keys scroll to the neighbouring card (the last wraps to the first); revealing is never needed.
     const step = delta => {
       const view = root.warmup, index = view.index + delta;
@@ -148,11 +154,12 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
   function select(root, index) {
     const view = root.warmup;
     if (view.index === index) return;
-    view.index = index; view.revealed = false; update(root);
+    view.index = index; view.revealed = false; closeHelp(root); update(root);
   }
   function flip(root, index) {
     const view = root.warmup;
     if (index !== view.index) { goTo(root, index); return; } // tapping the peeking card brings it in
+    if (view.helping !== null) return; // the meaning stays while its help is open
     view.revealed = !view.revealed;
     if (view.revealed) { revealedOnce = true; recordLookup(view, index, 'warmup'); }
     update(root);
@@ -177,16 +184,42 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     const view = root.warmup, index = view.index;
     if (!view.revealed) return;
     view.answered.set(index, knew);
-    const count = view.cards.length, next = view.cards.map((_, step) => (index + 1 + step) % count).find(item => !view.answered.has(item));
+    const { help, helpFor } = root.parts, next = unanswered(view, index);
+    if (!knew && helpFor) {
+      onAnswer({ card: view.cards[index], knew, done: false });
+      view.helping = index;
+      const forward = document.createElement('button'); forward.type = 'button'; forward.className = 'small-btn small-btn-quiet warmup-forward';
+      forward.textContent = unanswered(view, index) === undefined ? t('Done') : t('Next word');
+      forward.addEventListener('click', () => advance(root, index));
+      const panel = helpFor(view.cards[index]);
+      help.replaceChildren(panel, forward);
+      update(root);
+      // The answer button is hidden now; keyboard focus moves to the first tab.
+      (panel.querySelector('button') || forward).focus?.({ preventScroll: true });
+      return;
+    }
     onAnswer({ card: view.cards[index], knew, done: next === undefined });
-    if (next === undefined) return;
-    goTo(root, next);
-    root.parts.track.children[next]?.children[0].focus?.({ preventScroll: true });
+    if (next !== undefined) showCard(root, next);
+  }
+  const unanswered = (view, index) => view.cards.map((_, step) => (index + 1 + step) % view.cards.length).find(item => !view.answered.has(item));
+  function showCard(root, index) {
+    goTo(root, index);
+    root.parts.track.children[index]?.children[0].focus?.({ preventScroll: true });
+  }
+  function advance(root, index) {
+    const next = unanswered(root.warmup, index);
+    closeHelp(root); update(root);
+    if (next === undefined) root.parts.onDone?.(); else showCard(root, next);
+  }
+  function closeHelp(root) {
+    root.warmup.helping = null;
+    root.parts.help?.replaceChildren();
   }
 
   // Cards that belong to no generation run.
   function show(root, { id, language, cards }) {
     Object.assign(root.warmup, { opId: id, cards, index: 0, revealed: false, language, answered: new Map() });
+    closeHelp(root);
     root.hidden = false;
     build(root); update(root);
   }
@@ -255,7 +288,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     const item = view.cards[view.index];
     if (!item) return;
     const offer = offers.get(view.opId);
-    const signature = JSON.stringify([view.opId, view.index, view.revealed, revealedOnce, speech.available, offer?.message || '', track.dataset.signature, view.answered.get(view.index)]);
+    const signature = JSON.stringify([view.opId, view.index, view.revealed, revealedOnce, speech.available, offer?.message || '', track.dataset.signature, view.answered.get(view.index), view.helping]);
     if (root.dataset.signature === signature) return;
     root.dataset.signature = signature;
     ready.hidden = !offer; root.classList.toggle('is-ready', Boolean(offer));
@@ -276,8 +309,10 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     live.textContent = view.revealed ? spoken(item) : '';
     if (answers) {
       answers.classList.toggle('is-waiting', !view.revealed);
+      answers.hidden = view.helping !== null;
       [...answers.children].forEach((button, index) => button.setAttribute('aria-pressed', String(view.answered.get(view.index) === Boolean(index))));
     }
+    root.parts.nav.hidden = view.helping !== null;
     previous.disabled = view.index === 0;
     dots.replaceChildren();
     view.cards.forEach((_, index) => { const dot = document.createElement('i'); if (index === view.index) dot.className = 'on'; dots.append(dot); });

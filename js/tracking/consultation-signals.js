@@ -91,8 +91,8 @@ function combineMeanings(newer, older) {
     if (!same) { merged.push({...entry}); continue; }
     same.count += entry.count;
     same.first = [same.first, entry.first].filter(Boolean).sort()[0];
-    if ((entry.last || '') > (same.last || '')) { same.last = entry.last; if (entry.sentence) same.sentence = entry.sentence; if (entry.ruby) same.ruby = entry.ruby; }
-    else if (!same.sentence && entry.sentence) same.sentence = entry.sentence;
+    if ((entry.last || '') > (same.last || '')) { same.last = entry.last; if (entry.sentence) { same.sentence = entry.sentence; if (entry.where) same.where = entry.where; else delete same.where; } if (entry.ruby) same.ruby = entry.ruby; }
+    else if (!same.sentence && entry.sentence) { same.sentence = entry.sentence; if (entry.where) same.where = entry.where; }
   }
   return merged.sort((a, b) => (b.last || '').localeCompare(a.last || ''));
 }
@@ -114,6 +114,8 @@ function mergeItem(old, item) {
     old.revisited = item.revisited;
     if (item.knew === undefined) delete old.knew; else old.knew = item.knew;
   }
+  // Saved explanations and examples: the later one of each.
+  for (const [kind, value] of Object.entries(item.help || {})) if (!((old.help ||= {})[kind]?.createdAt > value.createdAt)) old.help[kind] = value;
   if (newer) old.seenSinceLookup = item.seenSinceLookup ?? old.seenSinceLookup;
   if (item.kind === 'note' && (old.kind !== 'note' || newer)) old.word = item.word;
   if (item.kind === 'note') old.kind = 'note';
@@ -263,7 +265,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
         const gloss = nfc(meaning).trim();
         if (gloss) {
           const list = meaningsOf(item), entry = list.find(m => m.text === gloss) || {text:gloss, ...(lang ? {lang} : {}), count:0, first:date};
-          entry.count += 1; entry.last = date; if (context) entry.sentence = context;
+          entry.count += 1; entry.last = date; if (context) { entry.sentence = context; if (where) entry.where = where; else delete entry.where; }
           // A lookup in the text replaces the earlier reading; one without a place in the text leaves it.
           if (ruby) entry.ruby = ruby; else if (where) delete entry.ruby;
           item.meanings = [entry, ...list.filter(m => m !== entry)];
@@ -278,7 +280,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
         const counts = ((languageData(language).paragraphLookups ||= {})[where] ||= {})[paragraphIndex] ||= {};
         counts[action] = (counts[action] || 0) + 1;
       }
-      if (context && (item.contexts?.[0]?.sentence !== context || ruby)) item.contexts = [{sentence:context, date, ...(ruby ? {ruby} : {})}, ...(item.contexts || []).filter(old => old.sentence !== context)].slice(0, CONTEXTS_KEPT);
+      if (context && (item.contexts?.[0]?.sentence !== context || ruby || where)) item.contexts = [{sentence:context, date, ...(where ? {where} : {}), ...(ruby ? {ruby} : {})}, ...(item.contexts || []).filter(old => old.sentence !== context)].slice(0, CONTEXTS_KEPT);
       recorded();
       return true;
     },
@@ -343,6 +345,15 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       if (knew !== undefined) item.knew = knew;
       recorded();
       return true;
+    },
+    // The explanation and examples of a looked-up word (PED-009). False when they are not on disk yet.
+    help(language, word) { return data.languages[language]?.items?.[itemKey(word, language)]?.help; },
+    saveHelp(language, word, kind, value) {
+      const item = data.languages[language]?.items?.[itemKey(word, language)];
+      if (!item) return false;
+      (item.help ||= {})[kind] = value;
+      revision++;
+      return !blocked && save();
     },
     readingTotals(language) { return data.languages[language]?.reading || {}; },
     clearLanguage(language) {

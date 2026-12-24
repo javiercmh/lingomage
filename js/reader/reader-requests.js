@@ -302,7 +302,7 @@ export function createReaderRequests({
     } finally { if (action === 'initial') clearDefinePending(); state.readerHelpBusy = false; renderReaderGeneration(); }
   }
   return {
-    explainSelection, readerAi, releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult,
+    decodeHelp, explainSelection, readerAi, releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult,
     savePendingReaderResult
   };
 }

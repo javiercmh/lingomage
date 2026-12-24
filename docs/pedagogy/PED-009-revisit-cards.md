@@ -11,6 +11,7 @@ Looked-up words are a record of what was hard. The learner asked for a way to me
 
 - **Cards replace the list**, because its meanings would give the answers away. Closing or finishing them shows the list, with a button for eligible words, until the learner leaves Profile; then the next language with eligible words opens.
 - **Japanese readings show on the answer side only** (learner decision, 2026-12-23): the reading in the context the shown meaning comes from, on the headword when it stood in that form, otherwise on the form it had. The furigana setting applies. A lookup saved without a reading shows none until the word is looked up again.
+- **Help after a miss** (learner decision, 2026-12-24): after “not remembered” the card stays, with the sentence the word was looked up in and a way to read on from there, and on request a longer explanation or three examples of the word there. It is offered, never required. The sentence is shown because it needs no request and is the learner's own context; a word without a saved sentence (a warm-up card) has only the two requests. Both reuse the reader's help prompts (PED-002) and are saved with the word, asked again only when its meaning or the explanation language changed.
 - **Eligible:** words and passages with a saved meaning, neither looked up nor revisited today, and not resting. At most five, longest since revisited first, then in [PED-005](PED-005-consultation-signals.md) order.
 - **Resting:** not remembered, or revealed without an answer, returns the next day. Remembered rests 7 days, doubling with each remembered answer in a row up to 56. A lookup after the revisit ends the rest.
 - **A reveal stores its date, an answer also the run of remembered answers.** Neither is a lookup: counts, ranking and the words sent to new stories are unchanged, so revisiting cannot keep a word on top. Listening stores nothing. A card passed without a reveal stays eligible. The cards close after the last answer.
@@ -21,13 +22,15 @@ Looked-up words are a record of what was hard. The learner asked for a way to me
 - Spaced practice has a medium-to-large effect overall (`kimWebb2022SpacedPractice`, [DOI](https://doi.org/10.1111/lang.12479); [spaced review](../research/spaced-review.md)). That review says no interval or daily dose should be taken from it; the gaps, their doubling and the limit of five are product assumptions.
 - Self-rating after a reveal is not a test: learners can misjudge what they recalled. Its accuracy here was not reviewed.
 - Retrieval during reading raised learning after one gloss (`barcroft2015RetrievalReading`, [DOI](https://doi.org/10.1111/flan.12139)), but was no better than inference in small laboratory studies (`vanDenBroekEtAl2022RetrievalContext`, [DOI](https://doi.org/10.1111/cogs.13135)).
+- Explanations and examples are model-written and unchecked. Their benefit after a missed revisit is untested.
 - Meanings are model-written and unchecked against a dictionary. Readings are the chapter's model-written furigana, unchecked.
 
 ## Implementation
 
 - `revisitItems` and `revisit` in `js/tracking/consultation-signals.js` (optional item fields `revisited`, a local date, and `knew`, the run of remembered answers).
-- Cards reuse the warm-up carousel (`js/generation/vocab-warmup.js`, [PED-006](PED-006-vocabulary-warm-up.md)); entry and hiding in `js/screens/stats-view.js`. No request and no prompt change.
-- Tests: `tests/profile-rhythm.mjs`.
+- Cards reuse the warm-up carousel (`js/generation/vocab-warmup.js`, [PED-006](PED-006-vocabulary-warm-up.md)); entry and hiding in `js/screens/stats-view.js`. The card itself makes no request.
+- Help under a missed card: `js/screens/word-help.js`; saved in the item's optional `help`. No prompt change.
+- Tests: `tests/profile-rhythm.mjs`, `tests/word-help.mjs`.
 
 ## Alternatives and revisit conditions
 
@@ -38,3 +41,5 @@ A fitted schedule was left out: it needs a recall history and a validated model.
 - 2026-12-23: implemented.
 - 2026-12-23: answer buttons added at the learner's request; remembered words rest longer.
 - 2026-12-23: cards open by default instead of the list, and readings saved with lookups, at the learner's request.
+- 2026-12-24: help added under a missed card (sentence, explanation, examples), at the learner's request.
+- 2026-12-24: the sentence is shown as a piece of its story page, to make reading on from there the obvious step, at the learner's request.

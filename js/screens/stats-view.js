@@ -7,7 +7,7 @@ import { prepareSpeechOptions } from '../reader/reader-speech.js';
 import { selectedLocale } from '../core/locales.js';
 
 export function createStatsView({
-  $, LANGUAGES, SPEECH_LANGUAGES, openStory, revisitCards, signals, state, toast, trySaveSettings, usage
+  $, LANGUAGES, SPEECH_LANGUAGES, openStory, revisitCards, signals, wordHelp, state, toast, trySaveSettings, usage
 }) {
   // The week card is replaced only when its figures change, so focus and screen readers are undisturbed.
   let statsTimer = 0;
@@ -143,6 +143,8 @@ export function createStatsView({
     if (!items.length) return;
     revisiting = code; lookupOpen.set(code, true); revisitCardsFor = items.map(revisitCard);
     revisitView = revisitCards.createView({ label: t('Revisit words'), heading: t('Revisit words'), onClose: closeRevisit,
+      helpFor: card => wordHelp.panel({ language: code, word: card.front }),
+      onDone: () => { closeRevisit(); toast(t('All cards answered.')); },
       // The run before this session travels with the card, so changing an answer never counts twice.
       onAnswer: ({ card, knew, done }) => {
         signals.revisit(code, card.front, knew ? card.run + 1 : 0);

@@ -112,7 +112,9 @@ const opened = [], toasts = [];
 let saves = 0;
 const revisitCards = createVocabWarmup({ SPEECH_LANGUAGES: { de: 'de-DE' }, state, toast() {},
   signals: { record: ({ language, word, action }) => { if (action === 'warmup') signals.revisit(language, word); } } });
-const view = createStatsView(deps({ $, LANGUAGES: { de: 'German' }, SPEECH_LANGUAGES: { de: 'de-DE' }, state, usage, signals, revisitCards, toast: message => toasts.push(message),
+const helped = [];
+const wordHelp = { panel: card => { helped.push(card.word); return dom.document.createElement('div'); } };
+const view = createStatsView(deps({ wordHelp, $, LANGUAGES: { de: 'German' }, SPEECH_LANGUAGES: { de: 'de-DE' }, state, usage, signals, revisitCards, toast: message => toasts.push(message),
   openStory: story => opened.push(story.id), trySaveSettings: () => { saves++; return true; } }));
 
 const week = () => $('week-content');
@@ -181,6 +183,12 @@ const other = lookups().querySelectorAll('.warmup-card')[1], second = other.chil
 dom.dispatch(other, 'click');
 dom.dispatch(missed, 'click');
 assert.equal(disk.languages.de.items[second.toLowerCase()].knew, 0);
+assert.deepEqual(helped, [second], 'a miss keeps the card and offers help');
+assert.equal(answers().hidden, true);
+dom.dispatch(other, 'click');
+assert.ok(spoken(other).includes(`${second}-meaning`), 'the meaning stays while help is open');
+assert.deepEqual(toasts, []);
+dom.dispatch(lookups().querySelector('.warmup-forward'), 'click');
 assert.ok(lookups().querySelector('.lookup-list'), 'all answered: the list is back');
 assert.deepEqual(toasts, ['All cards answered.']);
 // Nothing is due again today, so put the words back for the close and leave checks.
@@ -230,7 +238,7 @@ assert.ok(lookups().querySelector('.vocab-warmup'));
   ja.languages.ja = { items: { 今日: noted('今日', [{ text: '今日', reading: 'きょう' }]), 食べる: noted('食べる', [{ text: '食', reading: 'た' }, { text: 'べました' }]) } };
   const jaSignals = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, 23, 12) }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) },
     persistence: { load: () => ({ status: 'valid', value: ja }), save() {} } });
-  const jaView = createStatsView(deps({ $, LANGUAGES: { ja: 'Japanese' }, SPEECH_LANGUAGES: { ja: 'ja-JP' }, state: { ...state, languageOrder: ['ja'] }, usage, signals: jaSignals, revisitCards, toast() {}, trySaveSettings: () => true }));
+  const jaView = createStatsView(deps({ wordHelp, $, LANGUAGES: { ja: 'Japanese' }, SPEECH_LANGUAGES: { ja: 'ja-JP' }, state: { ...state, languageOrder: ['ja'] }, usage, signals: jaSignals, revisitCards, toast() {}, trySaveSettings: () => true }));
   jaView.renderLookups();
   const cardFor = word => lookups().querySelectorAll('.warmup-card').find(node => node.textContent.includes(word));
   const same = cardFor('今日'), inflected = cardFor('食べる');

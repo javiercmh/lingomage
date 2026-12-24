@@ -13,6 +13,7 @@ import { createDisplayLanguage } from './core/display-language.js';
 import { createThemeControl, normalizeTheme } from './core/theme.js';
 import { unsavedWorkReason } from './core/settings-feedback.js';
 import { createStatsView } from './screens/stats-view.js';
+import { createWordHelp } from './screens/word-help.js';
 import { createLanguageSettings } from './screens/language-settings.js';
 import { createLanguagesPage } from './screens/languages-page.js';
 import { createImportDialog } from './screens/import-dialog.js';
@@ -841,7 +842,7 @@ const {
   endRevisit, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startStatsRefresh, stopStatsRefresh
 } = createStatsView({
   $, LANGUAGES: LANGUAGE_LABELS, SPEECH_LANGUAGES, openStory: story => openReader(story), revisitCards, signals, state, toast,
-  trySaveSettings: () => trySaveSettings(), usage
+  trySaveSettings: () => trySaveSettings(), usage, wordHelp: { panel: card => wordHelp.panel(card) }
 });
 const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast });
 const {
@@ -992,12 +993,18 @@ const {
 });
 const {
   explainSelection, readerAi, releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult,
-  savePendingReaderResult
+  savePendingReaderResult, decodeHelp
 } = createReaderRequests({
   $, activeChapter, activeVersion, aiSession, confirmReplaceHelp, createHelpLoading, finishGeneratedRequest,
   LANGUAGES, normalizeChapters, persistReaderStory, readerPanel, readerStory, recordSelectionLookup,
   renderCheckpointRecovery, renderReaderGeneration, renderSavedHelp, runContentOperation, runtime,
   setReaderGeneration, showOperationResult, state, stopBackgroundContext, toast, updateReader, workspaceStorage
+});
+// Help under a revisit card that was not remembered (PED-009).
+const wordHelp = createWordHelp({
+  createHelpLoading, createInlineListenButton, decodeHelp, ensureStoryPaths, LANGUAGES, normalizeChapters,
+  openStory: story => openReader(story), profileSnapshot, readerAi, releaseInvalidReaderResponse, releaseSavedInference,
+  runtime, signals, state, stopBackgroundContext
 });
 const {
   defineSelection

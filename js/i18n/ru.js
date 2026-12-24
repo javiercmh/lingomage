@@ -1093,4 +1093,8 @@ export default {
   'Didn’t know': 'Не вспомнилось',
   'Knew it': 'Вспомнилось',
   'All cards answered.': 'Все карточки отвечены.',
+  'In the story': 'В истории',
+  'Read from here': 'Читать отсюда',
+  'Next word': 'Следующее слово',
+  'It will be saved with this word.': 'Сохранится вместе с этим словом.',
 };
