@@ -1107,5 +1107,6 @@ export default {
   'In the story': 'In der Geschichte',
   'Read from here': 'Ab hier lesen',
   'Next word': 'Nächstes Wort',
+  'Undo answer': 'Antwort zurücknehmen',
   'It will be saved with this word.': 'Wird bei diesem Wort gespeichert.',
 };

@@ -1107,5 +1107,6 @@ export default {
   'In the story': '物語の中で',
   'Read from here': 'ここから読む',
   'Next word': '次の単語',
+  'Undo answer': '回答を取り消す',
   'It will be saved with this word.': 'この単語と一緒に保存されます。',
 };

@@ -61,7 +61,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     catch (error) { console.error('Could not record lookup', error); }
   }
   // Profile's revisit cards (PED-009) reuse this view with their own heading and a Close button.
-  function createView({ label = t('Vocabulary warm-up'), heading = t('Warm up with this story’s words'), onClose, onAnswer, helpFor, onDone } = {}) {
+  function createView({ label = t('Vocabulary warm-up'), heading = t('Warm up with this story’s words'), onClose, onAnswer, onUndo, helpFor, onDone } = {}) {
     const root = document.createElement('section'); root.className = 'vocab-warmup'; root.hidden = true;
     root.setAttribute('aria-label', label);
     // Shown once the chapter can be read: the ready message with Read and Close beside it (learner decision, 2026-12-05).
@@ -112,7 +112,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
       help = document.createElement('div'); help.className = 'warmup-help';
       root.append(help);
     }
-    Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '', helping: null, answered: new Map() }, parts: { nav, help, helpFor, onDone, ready, readyText, read, close, count, track, live, previous, dots, next, answers } });
+    Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '', helping: null, answered: new Map() }, parts: { nav, help, helpFor, onUndo, onDone, ready, readyText, read, close, count, track, live, previous, dots, next, answers } });
     // Buttons and arrow keys scroll to the neighbouring card (the last wraps to the first); revealing is never needed.
     const step = delta => {
       const view = root.warmup, index = view.index + delta;
@@ -154,7 +154,11 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
   function select(root, index) {
     const view = root.warmup;
     if (view.index === index) return;
-    view.index = index; view.revealed = false; closeHelp(root); update(root);
+    view.index = index; closeHelp(root);
+    // Coming back to a card not remembered shows its meaning and help again, not the answer it already has.
+    view.revealed = Boolean(root.parts.helpFor) && view.answered.get(index) === false;
+    if (view.revealed) openHelp(root, index);
+    update(root);
   }
   function flip(root, index) {
     const view = root.warmup;
@@ -184,22 +188,25 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     const view = root.warmup, index = view.index;
     if (!view.revealed) return;
     view.answered.set(index, knew);
-    const { help, helpFor } = root.parts, next = unanswered(view, index);
-    if (!knew && helpFor) {
+    const next = unanswered(view, index);
+    if (!knew && root.parts.helpFor) {
       onAnswer({ card: view.cards[index], knew, done: false });
-      view.helping = index;
-      const forward = document.createElement('button'); forward.type = 'button'; forward.className = 'small-btn small-btn-quiet warmup-forward';
-      forward.textContent = unanswered(view, index) === undefined ? t('Done') : t('Next word');
-      forward.addEventListener('click', () => advance(root, index));
-      const panel = helpFor(view.cards[index]);
-      help.replaceChildren(panel, forward);
+      const first = openHelp(root, index);
       update(root);
       // The answer button is hidden now; keyboard focus moves to the first tab.
-      (panel.querySelector('button') || forward).focus?.({ preventScroll: true });
+      first.focus?.({ preventScroll: true });
       return;
     }
     onAnswer({ card: view.cards[index], knew, done: next === undefined });
     if (next !== undefined) showCard(root, next);
+  }
+  // Takes the current card's answer back: its meaning stays, with both answers to choose again.
+  function undo(root, index) {
+    const view = root.warmup;
+    if (index !== view.index || !view.answered.delete(index)) return;
+    root.parts.onUndo({ card: view.cards[index] });
+    closeHelp(root); view.revealed = true; update(root);
+    root.parts.answers.children[0].focus?.({ preventScroll: true });
   }
   const unanswered = (view, index) => view.cards.map((_, step) => (index + 1 + step) % view.cards.length).find(item => !view.answered.has(item));
   function showCard(root, index) {
@@ -210,6 +217,17 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
     const next = unanswered(root.warmup, index);
     closeHelp(root); update(root);
     if (next === undefined) root.parts.onDone?.(); else showCard(root, next);
+  }
+  // The help under a missed card, with the button that moves on; returns its first control.
+  function openHelp(root, index) {
+    const view = root.warmup, { help, helpFor } = root.parts;
+    view.helping = index;
+    const forward = document.createElement('button'); forward.type = 'button'; forward.className = 'small-btn small-btn-quiet warmup-forward';
+    forward.textContent = unanswered(view, index) === undefined ? t('Done') : t('Next word');
+    forward.addEventListener('click', () => advance(root, index));
+    const panel = helpFor(view.cards[index]);
+    help.replaceChildren(panel, forward);
+    return panel.querySelector('button') || forward;
   }
   function closeHelp(root) {
     root.warmup.helping = null;
@@ -272,6 +290,14 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
       speaker.addEventListener('click', () => listen(root, index));
       const slide = document.createElement('div'); slide.className = 'warmup-slide';
       slide.append(card, speaker);
+      // Revisit cards: an answered card can be reset, in the corner opposite the speaker (learner decision, 2026-12-24).
+      if (root.parts.onUndo) {
+        const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'icon-btn warmup-undo'; reset.hidden = true;
+        reset.title = t('Undo answer'); reset.setAttribute('aria-label', t('Undo answer'));
+        reset.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+        reset.addEventListener('click', () => undo(root, index));
+        slide.append(reset);
+      }
       track.append(slide);
     });
     delete root.dataset.signature;
@@ -298,6 +324,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
       const current = index === view.index, revealed = current && view.revealed, word = view.cards[index];
       const [card, speaker] = slide.children, back = card.children[1];
       speaker.hidden = !speech.available;
+      if (slide.children[2]) slide.children[2].hidden = !(current && view.answered.has(index));
       back.textContent = revealed ? word.back : current && !revealedOnce ? t('Tap to reveal meaning') : '';
       back.classList.toggle('warmup-hint', !revealed);
       card.dataset.revealed = String(revealed);
@@ -312,7 +339,6 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast }) {
       answers.hidden = view.helping !== null;
       [...answers.children].forEach((button, index) => button.setAttribute('aria-pressed', String(view.answered.get(view.index) === Boolean(index))));
     }
-    root.parts.nav.hidden = view.helping !== null;
     previous.disabled = view.index === 0;
     dots.replaceChildren();
     view.cards.forEach((_, index) => { const dot = document.createElement('i'); if (index === view.index) dot.className = 'on'; dots.append(dot); });

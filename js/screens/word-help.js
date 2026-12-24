@@ -151,7 +151,7 @@ export function createWordHelp({
   }
 
   // Where the story is still saved, the sentence is shown as a piece of its page: the sentence before it and the text
-  // that follows, muted, with the way to read on over its end. A tap anywhere on it opens the story there.
+  // that follows, muted, with the way to read on over its end. Its words can be selected, so only the button opens the story.
   function storyPanel(body, entry, language, place) {
     const [start, end] = place.range || [0, 0], lang = localeOf(language, place);
     if (!place.story) {
@@ -162,7 +162,7 @@ export function createWordHelp({
     const { story, chapter, version, offset } = place, text = version.story, close = offset + place.sentence.length;
     const chapters = normalizeChapters(story), number = chapters.indexOf(chapters.find(item => item.id === chapter.id)) + 1;
     const [from, to] = excerptBounds(text, offset, close);
-    const page = element('div', 'word-help-page'), passage = element('p', 'word-help-passage'); passage.lang = lang;
+    const page = element('div', 'word-help-page'), passage = element('p', 'word-help-passage help-text-selectable'); passage.lang = lang;
     const piece = (className, left, right, mark = [0, 0]) => {
       if (right <= left) return;
       const span = element('span', className);
@@ -178,7 +178,7 @@ export function createWordHelp({
     read.append(element('span', '', t('Read from here')));
     const foot = element('div', to - close > 40 ? 'word-help-foot is-over' : 'word-help-foot'); foot.append(read);
     page.append(element('p', 'word-help-where', `${story.title} · ${t('Chapter {n}', { n: number })}`), passage, foot);
-    page.addEventListener('click', () => readFrom(place));
+    read.addEventListener('click', () => readFrom(place));
     body.append(page);
   }
 

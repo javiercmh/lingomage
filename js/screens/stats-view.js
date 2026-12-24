@@ -227,6 +227,7 @@ export function createStatsView({
     revisitView = revisitCards.createView({ label: t('Revisit words'), heading: t('Revisit words'), onClose: closeRevisit,
       helpFor: card => wordHelp.panel({ language: code, word: card.front }),
       onDone: () => { closeRevisit(); toast(t('All cards answered.')); },
+      onUndo: ({ card }) => signals.revisit(code, card.front, card.run),
       // The run before this session travels with the card, so changing an answer never counts twice.
       onAnswer: ({ card, knew, done }) => {
         signals.revisit(code, card.front, knew ? card.run + 1 : 0);

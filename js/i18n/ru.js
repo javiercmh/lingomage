@@ -1107,5 +1107,6 @@ export default {
   'In the story': 'В истории',
   'Read from here': 'Читать отсюда',
   'Next word': 'Следующее слово',
+  'Undo answer': 'Отменить ответ',
   'It will be saved with this word.': 'Сохранится вместе с этим словом.',
 };
