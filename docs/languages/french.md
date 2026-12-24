@@ -28,6 +28,7 @@ The shared rules of [PED-002](../pedagogy/PED-002-contextual-reading-support.md#
 - Grammar progression by level.
 - The level check separates A1 from A2 poorly on the texts levelled by people ([level indicators](../research/level-indicators.md#french)); the ranges at C2 are assumed.
 - How the passé composé rule at A1 behaves when a learner asks to practise a past tense.
+- *Tu* and *vous* across chapters: one live continuation had a character answer the neighbour who had said *tu* with *vous*. No rule asks a new chapter to keep the address between two characters, in any language.
 - Dialogue tags: some generated stories put the tag after a quoted line without inverting verb and subject, which French prose requires. No rule asks for it yet; it needs a check on topics other than the benchmark test topics before the guides change.
 
 ## Content review criteria

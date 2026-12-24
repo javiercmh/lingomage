@@ -100,6 +100,9 @@ const loading={querySelector:()=>({textContent:''})};
  assert.deepEqual([compacted.characters,compacted.threads,compacted.beliefs],[sample.characters,sample.threads,sample.beliefs],'code copies every other list');
  assert.throws(()=>c.applyCompaction(sample,candidates,JSON.stringify({arcs:[{text:'Mia moves.',covers:['E0','E4']}]})),/leave E8 uncovered/);
  assert.throws(()=>c.applyCompaction(sample,candidates,JSON.stringify({arcs:[{text:'Hiro arrives.',covers:['E0','E4','E8']}]})),/name Hiro/);
+// A French elided article does not turn a remembered name into a new one.
+ assert.doesNotThrow(()=>c.applyCompaction(sample,candidates,JSON.stringify({arcs:[{text:'L’Mia moves; days pass.',covers:['E0','E4','E8','E99']}]})));
+ assert.throws(()=>c.applyCompaction(sample,candidates,JSON.stringify({arcs:[{text:'L’Hiro arrives.',covers:['E0','E4','E8']}]})),/name L’Hiro/);
  assert.throws(()=>c.applyCompaction(sample,candidates,JSON.stringify({arcs:[{text:'Mia moves to Osaka. '+'Event happens. '.repeat(10),covers:['E0','E4','E8']}]})),/not shorter/);
  assert.throws(()=>c.applyCompaction(sample,candidates,'{"arcs":[]}'),/no arcs/);
  assert.doesNotThrow(()=>c.applyCompaction(sample,candidates,JSON.stringify({arcs:[{text:'Then Mia waits.',covers:['E0','E4','E8']}]})),'sentence-initial openers are not names');
