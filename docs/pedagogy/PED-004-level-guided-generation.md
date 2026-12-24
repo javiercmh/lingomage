@@ -3,7 +3,7 @@
 - Date: 2026-10-13
 - Status: implemented; language and pedagogical validation pending
 - Supersedes: [PED-001](PED-001-learner-self-report.md) for new settings and generation
-- Scope: German and Spanish CEFR A1–C2, Japanese JLPT N5–N1 and C2, Russian Elementary/Basic/TORFL-I–IV (with A1–C2 references)
+- Scope: French, German and Spanish CEFR A1–C2, Japanese JLPT N5–N1 and C2, Russian Elementary/Basic/TORFL-I–IV (with A1–C2 references)
 - Evidence basis: evidence-informed extrapolation; no direct evaluation
 
 ## Decisions
@@ -157,3 +157,4 @@ Level choices confuse learners, the level check flags words or sentences that re
 - 2026-12-23: new stories from B2 and N2 (plan-first) now also pass the learner's most looked-up words to the planner, matching A1–B1 and N5–N3 (prompt 2026-12-23.1).
 - 2026-12-23: seeded perspective for new stories across A1–C1 and N5–N1 (25% first person at A1/N5, 40% from A2/N4 up), plus a three-tone shortlist filtered by topic and preferences at B2/N2 and C1/N1, optional recoverable register shift/irony at C1/N1, plain formal/informal contrast at B2/N2, and open main attitude in the Russian B2 guide (prompt 2026-12-23.2, profile 2026-12-23.1). C2 left unchanged for now. Motivated by graded-reader POV counts and blind AI-read pilots on C1 and A1–B1; human evaluation and B2 pilot pending.
 - 2026-12-23: C2 now pins 60% third-person / 40% first-person POV and sends a three-voice shortlist (`suggestedVoices`) with a bounded creative escape hatch (never falling back on a plain, neutral or wry narrator), makes the register shift optional, and allows voice-matched complex or elliptical syntax without obscure words (prompt 2026-12-23.3). Motivated by a 6-scene blind AI-read pilot (0/6 plain-narrator collapse, 6/6 inside level); human evaluation pending.
+- 2026-12-24: added French (CEFR A1–C2, `fr-FR` default, with Belgium, Canada and Switzerland) with its own level guides ([French](../languages/french.md)); the draft request asks for the passé composé and imparfait at A2 and B1; A1 asks for the present also for what has just happened, after two of three A1 stories of 2026-12-24.1 used the passé composé. In gpt-6-luna runs (plan and draft low effort, edits high), the level check found 17 of 20 French stories on validation topics inside their level (German 16 of 20, Spanish 17 of 18), and 16 of 18 French stories on test topics (profile 2026-12-24.1). A plan that leaves out its empty `guidance` field is now accepted in every language. Stories were read by one AI model only.

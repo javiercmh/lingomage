@@ -9,12 +9,13 @@ const ENTRY_PARTS = {
   de: 'der die das ein eine einen einem einer sich etwas etw jemand jemanden jemandem jdn jdm zu',
   en: 'the a an to something someone somebody sth sb',
   es: 'el la los las un una unos unas se algo alguien',
-  ru: 'что-то кто-то кого-то что-либо'
+  ru: 'что-то кто-то кого-то что-либо',
+  fr: 'le la les un une des du de d l à au aux se s quelqu\'un quelque chose qqn qqch'
 };
 const GERMAN_PREFIX = /^(ab|an|auf|aus|bei|ein|fest|fort|her|hin|los|mit|nach|vor|weg|weiter|zu|zurück|zusammen)(?=.{3})/;
 const SPANISH_REFLEXIVE = /(?<=[aeií]r)se$/;
 // Regular endings, for words the form lists lack (des Absenders).
-const ENDINGS = { de: /^(?:e?s|e?n|e|er)$/, en: /^(?:e?s|e?d|ing)$/, es: /^e?s$/ };
+const ENDINGS = { de: /^(?:e?s|e?n|e|er)$/, en: /^(?:e?s|e?d|ing)$/, es: /^e?s$/, fr: /^(?:e|es|s|x)$/ };
 const GERMAN_VERB = /^(?:e|s?t|te(?:n|st|t)?|end)$/; // after the stem of a regular verb (miauen: miaut)
 // What can follow a Japanese verb or adjective once its last kana is gone (買う: 買い, 買っ; 高い: 高く). A word that ends
 // otherwise does not inflect, so 急に is not in 急いで.

@@ -46,7 +46,7 @@ const story = (language='de', length='short') => {
   assert.deepEqual(['A1','N4','B1','N2','C2','N1'].map(prompts.levelBand), ['beginner','beginner','intermediate','intermediate','advanced','advanced']);
 }
 // PED-004 retires numerical length quotas as validation; technical bounds still apply.
-for (const language of ['de','ja','ru','es-CL']) {
+for (const language of ['de','ja','ru','es-CL','fr']) {
   const good=story(language);
   assert.ok(validateStory(good,language));
   good.story=language==='ja' ? '町。' : good.title;
@@ -218,7 +218,7 @@ tested('GEN-004');
 // The actual Python fixtures pass the same production validators as live results.
 const fixtures=JSON.parse(execFileSync('python3',['-c',`import json
 from dev_server import Handler
-print(json.dumps([dict(language=l,length=n,content=json.loads(Handler.mock_story(json.dumps({'languageCode':l,'storyLength':n})))) for l in ['de','ja','ru','es-CL'] for n in ['short','medium','long']]))`],{encoding:'utf8'}));
+print(json.dumps([dict(language=l,length=n,content=json.loads(Handler.mock_story(json.dumps({'languageCode':l,'storyLength':n})))) for l in ['de','ja','ru','es-CL','fr'] for n in ['short','medium','long']]))`],{encoding:'utf8'}));
 for (const fixture of fixtures) validateStory(fixture.content,fixture.language,fixture.length);
 for (const fixture of fixtures) {
   const notes=JSON.parse(execFileSync('python3',['-c',`import json,sys

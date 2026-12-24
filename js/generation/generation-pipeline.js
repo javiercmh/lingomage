@@ -2,7 +2,7 @@ import { failureInfo } from './generation-errors.js';
 import { timingEntry } from './generation-timing.js';
 import { aiNotification } from '../core/ai-notification.js';
 import { decodePlan } from './story-generation.js';
-import { baseLanguage, resolveLocale } from '../core/locales.js';
+import { baseLanguage, frenchSpacing, resolveLocale } from '../core/locales.js';
 import { DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, editorPlan, languageEditInput, languageGuidance, languageEditInstructions, needsLevelEdit, planInput, planInstructions, needsPolish, notesInstructions, polishFindings, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
 import { parseContent, parseProseContent, validateContentSize, validatePolish, validateProse, validateNotes, validateStory, validateExamples, readingPlan, attachReadings, attachReadingMap, validateReadings, readingSpansFor, notesParts, noteMinUnits, noteTargetUnits, mergeNoteParts, numberedText, SAFEGUARD_VERSION } from './learning-validation.js';
 
@@ -61,6 +61,8 @@ const PROGRESSIVE_KINDS = new Set(['create','continue','rewrite']);
 // Japanese run adds the readings the text never had (op.withReadings).
 const wantsProgressive = op => op.config.progressive === true && (PROGRESSIVE_KINDS.has(op.kind) || op.kind === 'notes' && op.asWritten === true);
 const wantsReadings = op => baseLanguage(op.language) === 'ja' && (op.kind !== 'notes' || op.withReadings === true);
+// Freshly written prose gets French non-breaking spaces before it is saved.
+const spaced = (prose, language) => ({ ...prose, title: frenchSpacing(prose.title, language), story: frenchSpacing(prose.story, language) });
 const canonicalProse = op => validateProse(op.prose, op.language, {asWritten:op.asWritten === true});
 // The editor simplifies beginner drafts, enriches advanced ones and corrects an intermediate one outside its range (PED-004).
 // op.levelCheck: the device's measures of the draft and, after the edit, of the final text (saved with the story);
@@ -188,7 +190,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
       input:() => JSON.stringify({...planInput(op.input, op.kind, op.id), ...(op.lookedUpWords?.length ? {lookedUpWords:op.lookedUpWords} : {})}),
       parse:raw => decodePlan(raw, op.language), validate:response => response};
     if (name === 'draft') return {stage:'draft', instructions:DRAFT_INSTRUCTIONS, input:() => draftInput(op.input, op.recentNames, op.id), parse:parseProseContent,
-      validate:response => ({...validateProse(response, op.language), names:(Array.isArray(response.names) ? response.names : []).filter(item => typeof item === 'string' && item.trim()).map(item => item.trim().slice(0, 100)).slice(0, 20)})};
+      validate:response => ({...spaced(validateProse(response, op.language), op.language), names:(Array.isArray(response.names) ? response.names : []).filter(item => typeof item === 'string' && item.trim()).map(item => item.trim().slice(0, 100)).slice(0, 20)})};
     const canonical = canonicalProse(op), plan = readingPlan(canonical, op.kind);
     if (isNotesPart(name)) {
       const focus = Number.isInteger(part.start) ? {part:Number(name.slice(6)), of:Object.keys(op.parallel).filter(isNotesPart).length} : null;
@@ -354,7 +356,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           let content;
           mark('validation');
           try {
-            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language,{requireHighlight:true}) : validateProse(response,op.language)) : stage === 'edit' || stage === 'polish' ? validatePolish(response,op.prose,op.language,op.input.difficulty) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{asWritten:op.asWritten === true, explanationLanguage:op.config.explanationLanguage, anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
+            content = stage === 'plan' ? response : stage === 'prose' ? (op.kind === 'examples' ? validateExamples(response,op.language,{requireHighlight:true}) : spaced(validateProse(response,op.language),op.language)) : stage === 'edit' || stage === 'polish' ? spaced(validatePolish(response,op.prose,op.language,op.input.difficulty),op.language) : stage === 'notes' ? validateNotes(response,op.prose,op.language,{asWritten:op.asWritten === true, explanationLanguage:op.config.explanationLanguage, anchor:{start:0, end:op.prose.story.length}}) : attachReadings(validate(op),readingPlan(op.prose,op.kind),response,op.kind);
             validateContentSize(content);
           } catch (error) {
             if (op.discardRequested) throw error;

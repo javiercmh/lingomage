@@ -3,6 +3,7 @@
 | Language | File | Level scale (PED-004) |
 | --- | --- | --- |
 | English | [english.md](english.md) | CEFR A1–C2 |
+| French | [french.md](french.md) | CEFR A1–C2 |
 | German | [german.md](german.md) | CEFR A1–C2 |
 | Japanese | [japanese.md](japanese.md) | JLPT N5–N1, then C2 |
 | Russian | [russian.md](russian.md) | Elementary, Basic, TORFL-I–IV (with A1–C2 references) |
@@ -12,7 +13,7 @@
 
 - Interface and glossary meanings in the learner's [display languages](../architecture/display-languages.md), English by default.
 - Generation follows [PED-004](../pedagogy/PED-004-level-guided-generation.md): a self-selected standardized reading target, narrative scope (Scene or Chapter) instead of numeric length quotas, an optional language-planning stage, and learner preferences (regional variety, register) from My languages. Level definitions and app-authored guides live in `data/learning-profiles.json`. A self-selected level is orientation, not certified alignment or evidence of individual vocabulary knowledge.
-- For all five languages, prefer familiar surrounding prose and keep natural scene vocabulary, including expressions suited to the requested regional variety. Give beginners a nearby clue in simpler language when a potentially unfamiliar term matters to the events. This is an evidence-informed product assumption ([PED-004](../pedagogy/PED-004-level-guided-generation.md)).
+- For all languages, prefer familiar surrounding prose and keep natural scene vocabulary, including expressions suited to the requested regional variety. Give beginners a nearby clue in simpler language when a potentially unfamiliar term matters to the events. This is an evidence-informed product assumption ([PED-004](../pedagogy/PED-004-level-guided-generation.md)).
 - Vocabulary notes ([PED-002](../pedagogy/PED-002-contextual-reading-support.md#vocabulary-notes)) cover words and fixed expressions that may be difficult for a learner who has just started the selected level; vocabulary of that level itself counts, and doubtful words are noted. Free combinations of ordinary words (a verb with its regular object or prepositional phrase, a noun with its article, a clause) are not noted; a split separable or particle verb is noted on its attested verb form.
 - Every chapter needs useful integrated learning notes, validated target-script forms and technical bounds. Correct orthography and natural grammar are requested; the retired beginner curriculum (fixed word counts, tense limits, regional defaults) is not reinstated. Adopted, adapted and rejected legacy rules are in the [safeguard audit](../architecture/safeguards.md).
 - Validators check structure and script; they cannot establish that an inflected form belongs to a lemma, that a reading is correct in context, or that usage is natural. Qualified human language review remains a requirement for every language.
@@ -27,6 +28,6 @@
 
 ## Locale selector
 
-Shared across every language via `js/core/locales.js` (adding a regional variety is one entry in `LANGUAGE_LOCALES`; single-locale languages hide the picker). Defaults: `de-DE` (Germany), `en-US` (United States), `es-CL` (Chile), `ja-JP` (Japan), `ru-RU` (Russia). `localeGuide(locale)` in `js/generation/prompts.js` is sent on every request that writes the target language (plan, prose, polish and examples), and notes/Define/Explain/detail interpret words according to that locale. New stories store the chosen locale in `story.language` so Continue, Rewrite, help and TTS keep the same variety even if Profile changes later; bare legacy codes resolve to their defaults. Free-text preferences and story briefs keep priority.
+Shared across every language via `js/core/locales.js` (adding a regional variety is one entry in `LANGUAGE_LOCALES`; single-locale languages hide the picker). Defaults: `de-DE` (Germany), `en-US` (United States), `es-CL` (Chile), `fr-FR` (France), `ja-JP` (Japan), `ru-RU` (Russia). `localeGuide(locale)` in `js/generation/prompts.js` is sent on every request that writes the target language (plan, prose, polish and examples), and notes/Define/Explain/detail interpret words according to that locale. New stories store the chosen locale in `story.language` so Continue, Rewrite, help and TTS keep the same variety even if Profile changes later; bare legacy codes resolve to their defaults. Free-text preferences and story briefs keep priority.
 
 The story plan is in English for every language, and the writer composes in the story's language from it; review stories for literal English wording. The level check needs a frequency list, a graded list and word forms for each language, and a range per level. Russian and Japanese ranges are borrowed from the other languages. See [PED-004](../pedagogy/PED-004-level-guided-generation.md) and [level indicators](../research/level-indicators.md).

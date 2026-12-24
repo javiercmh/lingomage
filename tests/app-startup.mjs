@@ -84,27 +84,27 @@ assert.equal(app.file('data/generation-checkpoints.json'), JSON.stringify([check
 
 // Unknown and legacy nested settings survive ordinary saves; deliberate Stop learning / Add still apply.
 const longProfile = 'y'.repeat(900);
-const future = {futureTop: {a: 1}, targetLanguages: {de: 'enabled', fr: 'enabled'}, standardizedLevels: {de: 'A1', fr: 'B1', ja: 'N0'}, languageOrder: ['fr', 'de', 'en', 'ja', 'ru', 'es-CL', 'xx'], learnerProfiles: {fr: 'future', de: longProfile}, languageExpectations: {fr: 'tu', de: 'Austrian'}, readingPreferences: {fontSize: 14, futurePreference: 7}};
+const future = {futureTop: {a: 1}, targetLanguages: {de: 'enabled', pt: 'enabled'}, standardizedLevels: {de: 'A1', pt: 'B1', ja: 'N0'}, languageOrder: ['pt', 'de', 'en', 'ja', 'ru', 'es-CL', 'fr', 'xx'], learnerProfiles: {pt: 'future', de: longProfile}, languageExpectations: {pt: 'tu', de: 'Austrian'}, readingPreferences: {fontSize: 14, futurePreference: 7}};
 app = await bootApp({files: {...base, 'data/settings.json': JSON.stringify(future)}});
 app.el('furigana-toggle').checked = false; app.dispatch('furigana-toggle', 'change');
 let result = settingsFile(app);
-assert.deepEqual(result.futureTop, {a: 1}); assert.deepEqual(result.targetLanguages, {de: 'enabled', fr: 'enabled'});
-assert.deepEqual(result.standardizedLevels, future.standardizedLevels); assert.equal(result.learnerProfiles.de, longProfile); assert.equal(result.learnerProfiles.fr, 'future');
-assert.equal(result.languageExpectations.fr, 'tu'); assert.equal(result.languageOrder[0], 'fr'); assert.equal(result.languageOrder.at(-1), 'xx');
+assert.deepEqual(result.futureTop, {a: 1}); assert.deepEqual(result.targetLanguages, {de: 'enabled', pt: 'enabled'});
+assert.deepEqual(result.standardizedLevels, future.standardizedLevels); assert.equal(result.learnerProfiles.de, longProfile); assert.equal(result.learnerProfiles.pt, 'future');
+assert.equal(result.languageExpectations.pt, 'tu'); assert.equal(result.languageOrder[0], 'pt'); assert.equal(result.languageOrder.at(-1), 'xx');
 assert.equal(result.readingPreferences.fontSize, 14); assert.equal(result.readingPreferences.futurePreference, 7); assert.equal(result.readingPreferences.furigana, false);
 const stop = findAll(app.el('target-language-options'), node => node.className === 'language-remove')[0];
 assert.ok(stop, 'Stop learning is rendered for the enabled language'); app.click(stop);
 result = settingsFile(app);
-assert.deepEqual(result.targetLanguages, {fr: 'enabled'}, 'the removed known language is gone and the future one remains');
-assert.equal(result.standardizedLevels.ja, 'N0'); assert.equal(result.languageExpectations.fr, 'tu');
+assert.deepEqual(result.targetLanguages, {pt: 'enabled'}, 'the removed known language is gone and the future one remains');
+assert.equal(result.standardizedLevels.ja, 'N0'); assert.equal(result.languageExpectations.pt, 'tu');
 const add = findAll(app.el('target-language-add'), node => node.className === 'language-add').find(node => node.dataset.code === 'ru');
 assert.ok(add, 'Add is offered for a remaining language');
 app.failWrites('data/settings.json'); app.click(add);
-assert.deepEqual(settingsFile(app).targetLanguages, {fr: 'enabled'}, 'a failed Add is not written');
+assert.deepEqual(settingsFile(app).targetLanguages, {pt: 'enabled'}, 'a failed Add is not written');
 assert.ok(findAll(app.el('target-language-add'), node => node.className === 'language-add').some(node => node.dataset.code === 'ru'), 'a failed Add is rolled back in the list');
 assert.equal(app.el('settings-write-error').hidden, false);
 app.failWrites('data/settings.json', false); app.click(app.buttonWithText(app.el('settings-write-error'), 'Retry save'));
-assert.equal(settingsFile(app).targetLanguages.ru, 'enabled', 'Retry repeats the Add'); assert.equal(settingsFile(app).targetLanguages.fr, 'enabled');
+assert.equal(settingsFile(app).targetLanguages.ru, 'enabled', 'Retry repeats the Add'); assert.equal(settingsFile(app).targetLanguages.pt, 'enabled');
 // Host failures render through the real app: accurate wording, the code in Technical details, and an explicit Retry (nothing resumes by itself).
 {
   const {failureInfo} = await import('../js/generation/generation-errors.js'), {SAFEGUARD_VERSION} = await import('../js/generation/learning-validation.js');

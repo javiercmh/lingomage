@@ -1,7 +1,7 @@
 // Importing the learner's own text (TXT, Markdown, HTML): decoding, reading it into blocks, finding chapters and
 // building the saved story. Pure, no AI; js/screens/import-dialog.js shows the result before anything is saved.
 // A block is {text, raw?, level? (heading 1–6), divider?, tight? (follows the previous line without a blank one)}.
-import { baseLanguage } from '../core/locales.js';
+import { baseLanguage, frenchSpacing } from '../core/locales.js';
 
 export const TEXT_IMPORT_MAX_BYTES = 8 * 1024 * 1024;
 // A saved chapter may hold 30000 UTF-16 units (learning-validation.js); Japanese text is far denser.
@@ -43,7 +43,7 @@ export function textFormat(name, text) {
   return 'text';
 }
 
-const STOPWORDS = { de: 'der die das und nicht ist ich mit ein eine auf sich', en: 'the and of to was that with it his you for had', 'es-CL': 'el la los que de una por con las del pero como' };
+const STOPWORDS = { de: 'der die das und nicht ist ich mit ein eine auf sich', en: 'the and of to was that with it his you for had', 'es-CL': 'el la los que de una por con las del pero como', fr: 'le les des est et une dans qui pas pour avec il elle je sur au' };
 export function detectLanguage(text) {
   const sample = text.slice(0, 20000), letters = count(sample, /\p{L}/gu) || 1;
   if (count(sample, KANA) / letters > 0.1) return 'ja';
@@ -63,11 +63,11 @@ export function wordCount(text, language) {
 // --- Reading files into blocks -------------------------------------------------------------------
 const DIVIDER = /^(?:(?:[*＊·•~#] *){3,}|[-_–—=] *(?:[-_–—=] *){2,}|⁂|[◇◆☆★○●] *(?:[◇◆☆★○●] *)*)$/u;
 const ROMAN = '[IVXLCDM]{1,8}', NUMBER = `(?:\\d{1,4}|${ROMAN})`;
-const KEYWORD = 'kapitel|chapter|cap[ií]tulo|глава|prolog|prologue|prólogo|пролог|epilog|epilogue|epílogo|эпилог';
+const KEYWORD = 'kapitel|chapter|chapitre|cap[ií]tulo|глава|prolog|prologue|avant-propos|prólogo|пролог|epilog|epilogue|épilogue|epílogo|эпилог';
 const PLAIN_HEADINGS = [
   new RegExp(`^(?:${KEYWORD})(?:\\s+(?:${NUMBER}|\\p{L}+))?\\s*(?:$|[.:–—-]\\s*\\P{Ll}.{0,80}$|[.:–—-]$)`, 'iu'),
-  new RegExp(`^(?:teil|part|parte|часть|book|buch|libro|книга)\\s+${NUMBER}\\s*(?:$|[.:–—-].{0,80}$)`, 'iu'),
-  /^\p{L}+\s+(?:kapitel|teil|chapter|capítulo|глава)\.?$/iu,
+  new RegExp(`^(?:teil|part|parte|partie|часть|book|buch|libro|livre|книга)\\s+${NUMBER}\\s*(?:$|[.:–—-].{0,80}$)`, 'iu'),
+  /^\p{L}+\s+(?:kapitel|teil|chapter|chapitre|partie|capítulo|глава)\.?$/iu,
   /^第[\s\d０-９一二三四五六七八九十百〇]+[章話部回節編](?:$|[\s　:：].{0,60}$)/u,
   new RegExp(`^(?:${ROMAN}|\\d{1,3})\\.?$`, 'u'),
   /^[一二三四五六七八九十]{1,3}$/u
@@ -253,14 +253,14 @@ export function splitOptions(blocks, language) {
 export const suggestedOption = options => options.find(option => option.rule.type === 'heading') || options.find(option => option.rule.type === 'length');
 
 // --- Saving --------------------------------------------------------------------------------------
-// Text exactly as imported, without notes yet: `asWritten` versions are exempt from the script rules for generated
+// Text as imported (French only gets non-breaking spaces before punctuation), without notes yet: `asWritten` versions are exempt from the script rules for generated
 // prose, and `notesNeeded` lets the reader offer to add notes (js/reader/story-rebuild.js).
 export function importedStory({ title, chapters, language, difficulty, framework }, { newId = () => crypto.randomUUID(), now = new Date(), chapterName = n => `Chapter ${n}` } = {}) {
   const kept = fitChapters(chapters.filter(chapter => chapter.include && hasBody(chapter.blocks)), language);
   if (!kept.length) throw fault('empty', 'Choose at least one chapter.');
   const createdAt = new Date(now).toISOString(), name = title.trim().slice(0, 200), id = newId();
   const saved = kept.map((chapter, index) => {
-    const version = { id: newId(), title: (chapter.title.trim() || (kept.length === 1 ? name : '') || chapterName(index + 1)).slice(0, 300), story: blocksText(chapter.blocks), glossary: [], createdAt, difficulty, framework, asWritten: true, notesNeeded: true };
+    const version = { id: newId(), title: frenchSpacing((chapter.title.trim() || (kept.length === 1 ? name : '') || chapterName(index + 1)).slice(0, 300), language), story: frenchSpacing(blocksText(chapter.blocks), language), glossary: [], createdAt, difficulty, framework, asWritten: true, notesNeeded: true };
     return { id: newId(), activeVersionId: version.id, versions: [version], prompt: '', help: [], createdAt };
   });
   const first = saved[0].versions[0];

@@ -3,8 +3,8 @@
 // js/app.js, so module-level t() calls see it too; tests import modules without a catalog and get English.
 // Error messages stay English where they are thrown (code compares and classifies them) and go through
 // localize() where they are shown. See docs/architecture/display-languages.md.
-export const DISPLAY_LANGUAGES = { en: 'English', de: 'Deutsch', es: 'Español', ja: '日本語', ru: 'Русский' };
-export const ENGLISH_NAMES = { en: 'English', de: 'German', es: 'Spanish', ja: 'Japanese', ru: 'Russian' };
+export const DISPLAY_LANGUAGES = { en: 'English', de: 'Deutsch', es: 'Español', fr: 'Français', ja: '日本語', ru: 'Русский' };
+export const ENGLISH_NAMES = { en: 'English', de: 'German', es: 'Spanish', fr: 'French', ja: 'Japanese', ru: 'Russian' };
 export const isDisplayLanguage = code => Object.hasOwn(DISPLAY_LANGUAGES, code);
 
 let current = 'en', catalog = {}, patterns = [], plurals = null;

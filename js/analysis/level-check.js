@@ -2,10 +2,10 @@
 // whether the text lies inside the range of texts that people gave that level (data/level-ranges.json). Pure: the
 // caller passes the lists. It orients one edit and never blocks a story; it does not certify a CEFR or JLPT level.
 // Evidence, sources and limits: docs/research/level-indicators.md.
-import {frequencyTokens} from './word-frequency.js';
+import {frequencyTokens, sentenceParts, unelided} from './word-frequency.js';
 import {UNKNOWN_LEVEL} from './word-levels.js';
 
-export const LEVEL_CHECK_VERSION = '2026-12-13.9';
+export const LEVEL_CHECK_VERSION = '2026-12-24.1';
 const RANKS = new Map([...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].entries(), ...['N5', 'N4', 'N3', 'N2', 'N1'].entries()].map(([rank, level]) => [level, rank]));
 export const levelRank = level => RANKS.get(level) ?? null;
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
@@ -15,6 +15,7 @@ const SUBORDINATORS = {
   de: 'dass weil wenn ob obwohl als während nachdem bevor damit sodass falls sobald solange indem seit bis nachdem der die das den dem deren dessen'.split(' '),
   en: 'that because if when while although though since until unless before after whether which who whom whose where why as'.split(' '),
   es: 'que porque si cuando mientras aunque como donde quien quienes cuyo cuya pues'.split(' '),
+  fr: 'que qui quand lorsque si comme puisque quoique dont où'.split(' '),
   ru: 'что чтобы потому если когда пока хотя как где который которая которое которые которого которой которых которому которым которую котором которыми'.split(' '),
   ja: 'ので のに から けれど けど なら たら ば ながら と'.split(' ')
 };
@@ -34,7 +35,7 @@ const SPEECH = /[„“"«「『][^„“”"«»「」『』]*[”“"»」』]
 export const speechSpans = text => [...String(text || '').matchAll(SPEECH)].map(match => [match.index, match.index + match[0].length]);
 export function sentencesOf(text, language) {
   const source = String(text || ''), speech = speechSpans(source);
-  return [...new Intl.Segmenter(language, {granularity: 'sentence'}).segment(source)].filter(part => /[\p{L}\p{N}]/u.test(part.segment))
+  return sentenceParts(source, language).filter(part => /[\p{L}\p{N}]/u.test(part.segment))
     .map(({segment, index}) => {
       const end = index + segment.trimEnd().length, inside = speech.filter(span => index < span[1] && span[0] < end);
       // around: what the sentence tells outside its quotes.
@@ -53,8 +54,9 @@ const JAPANESE_ROLE = /[員師者屋主手長家婦官客]$/u;
 function nameTest(tokens, language, names, words) {
   const listed = new Set(names.flatMap(name => String(name).toLocaleLowerCase(language).split(/[\s・]+/)).filter(Boolean));
   const inside = new Set(), lower = new Set();
-  if (!['de', 'ja'].includes(baseOf(language))) for (const {text, first} of tokens) {
-    const key = text.toLocaleLowerCase(language);
+  if (!['de', 'ja'].includes(baseOf(language))) for (const {text: written, first} of tokens) {
+    // d’Anna is the name Anna.
+    const text = unelided(written, language), key = text.toLocaleLowerCase(language);
     if (text === key) lower.add(key); else if (!first && text !== text.toLocaleUpperCase(language)) inside.add(key);
   }
   if (baseOf(language) === 'ja') tokens.forEach(({text, first}, index) => {
@@ -62,7 +64,7 @@ function nameTest(tokens, language, names, words) {
     if (!first && JAPANESE_TITLES.has(text) && name && !JAPANESE_ROLE.test(name) && /[\p{Script=Han}\p{Script=Katakana}]/u.test(name) && !words.lookup(name).listed) listed.add(name);
   });
   return text => {
-    const key = text.toLocaleLowerCase(language), stem = key.replace(/['’]?s$/, '');
+    const key = unelided(text, language).toLocaleLowerCase(language), stem = key.replace(/['’]?s$/, '');
     if (listed.has(key) || listed.has(stem)) return true;
     // Russian names change their endings: Анна, Анны, Анне.
     if (baseOf(language) === 'ru' && [...listed].some(name => name.length > 2 && key.startsWith(name.slice(0, -1)) && key.length <= name.length + 2)) return true;
@@ -114,17 +116,24 @@ export function analyzeText(story, language, level, {words, frequency}, {title =
     for (const [index, token] of sentence.tokens.entries()) {
       const found = isName(token.text) ? {level: 0, lemma: token.text, zipf: null} : words.lookup(token.text);
       token.level = found.level; token.lemma = found.lemma;
-      const key = token.text.toLocaleLowerCase(language);
+      let key = token.text.toLocaleLowerCase(language);
+      // qu’il, lorsqu’elle and s’il open a clause by their clipped first part.
+      if (base === 'fr') key = key.replace(/^(qu|lorsqu|puisqu|quoiqu)['’].*$/u, '$1e').replace(/^s['’]ils?$/u, 'si');
+      // The est-ce que of a question opens no clause.
+      const before = (offset) => sentence.tokens[index - offset]?.text.toLocaleLowerCase(language) || '';
+      const question = base === 'fr' && (/^(que|qui)$/.test(key) && before(1) === 'ce' && before(2).endsWith('est')
+        || /^qu['’]est$/iu.test(token.text) && sentence.tokens[index + 1]?.text.toLocaleLowerCase(language) === 'ce');
       const start = Math.max(end, sentence.text.indexOf(token.text, end));
       end = start + token.text.length;
-      if (subordinators.has(key) && (!AFTER_COMMA.has(key) || /[,;]\s*$/.test(sentence.text.slice(0, start)))) {
+      if (!question && subordinators.has(key) && (base === 'fr' || !AFTER_COMMA.has(key) || /[,;]\s*$/.test(sentence.text.slice(0, start)))) {
         const next = sentence.tokens[index + 1]?.text;
         if (base !== 'de' || !GERMAN_RELATIVES.has(key) || !opensMainClause(next, sentence.text.slice(end).trimStart().slice(next?.length), words)) sentence.clauses++;
       }
       if (found.level <= rank) continue;
-      sentence.hard.push(token.text);
+      const shown = unelided(token.text, base);
+      sentence.hard.push(shown);
       if (topic.has(found.lemma) && hard.has(found.lemma)) token.repeated = true;
-      const entry = hard.get(found.lemma) || {word: token.text, level: found.level, zipf: found.zipf ?? 0, times: 0, ...(topic.has(found.lemma) ? {planned: true} : {})};
+      const entry = hard.get(found.lemma) || {word: shown, level: found.level, zipf: found.zipf ?? 0, times: 0, ...(topic.has(found.lemma) ? {planned: true} : {})};
       entry.times++; hard.set(found.lemma, entry);
     }
   }

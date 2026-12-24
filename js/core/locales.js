@@ -6,6 +6,7 @@ export const DEFAULT_LOCALES = {
   de: 'de-DE',
   en: 'en-US',
   es: 'es-CL',
+  fr: 'fr-FR',
   ja: 'ja-JP',
   ru: 'ru-RU'
 };
@@ -32,6 +33,12 @@ export const LANGUAGE_LOCALES = {
     { code: 'es-MX', label: 'Mexico' },
     { code: 'es-ES', label: 'Spain' }
   ],
+  fr: [
+    { code: 'fr-BE', label: 'Belgium' },
+    { code: 'fr-CA', label: 'Canada' },
+    { code: 'fr-FR', label: 'France' },
+    { code: 'fr-CH', label: 'Switzerland' }
+  ],
   ja: [
     { code: 'ja-JP', label: 'Japan' }
   ],
@@ -43,8 +50,8 @@ export const LANGUAGE_LOCALES = {
 // Existing saved stores (settings.json pre-existing maps, usage.json, learning-signals.json,
 // learning-profiles.json) key Spanish under 'es-CL'. Map the 2-letter base language back to
 // that storage key at the boundary so saved learner data stays readable without migration.
-const STORAGE_KEYS = { de: 'de', en: 'en', es: 'es-CL', ja: 'ja', ru: 'ru' };
-const NAMES = { de: 'German', en: 'English', es: 'Spanish', ja: 'Japanese', ru: 'Russian' };
+const STORAGE_KEYS = { de: 'de', en: 'en', es: 'es-CL', fr: 'fr', ja: 'ja', ru: 'ru' };
+const NAMES = { de: 'German', en: 'English', es: 'Spanish', fr: 'French', ja: 'Japanese', ru: 'Russian' };
 
 export function baseLanguage(code) {
   return String(code || '').trim().split('-')[0].toLowerCase();
@@ -78,6 +85,13 @@ export function validLocaleFor(code, locale) {
 }
 
 // Resolves a story or operation language code to a BCP-47 locale.
+// French puts a space before ? ! ; : and inside « ». A non-breaking one keeps a line from starting with the mark. One
+// character replaces one, so saved offsets (notes, explanations, positions) stay valid.
+export function frenchSpacing(text, language) {
+  if (baseLanguage(language) !== 'fr') return text;
+  return String(text).replace(/ (?=[?!;])/g, '\u202F').replace(/ (?=[:»])/g, '\u00A0').replace(/« /g, '«\u00A0');
+}
+
 // Full locale codes (e.g. 'es-MX', 'es-CL', 'de-AT') stay as-is; bare legacy codes ('de', 'ja', 'ru', 'es')
 // resolve to their default locale ('de-DE', 'ja-JP', 'ru-RU', 'es-CL').
 export function resolveLocale(code) {

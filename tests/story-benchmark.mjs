@@ -7,12 +7,12 @@ import {RUNS, BASELINES, BASELINE_FORMAT, baselineCases, currentBaseline, SETS, 
 
 const cases = benchmarkCases();
 const scenes = cases.filter(item => item.input.scope === 'scene');
-assert.deepEqual(SETS.map(set => scenes.filter(item => setOf(item) === set).length), [210, 60, 180], 'five languages at six levels, with seven validation topics, two stress and six test topics');
+assert.deepEqual(SETS.map(set => scenes.filter(item => setOf(item) === set).length), [252, 72, 216], 'six languages at six levels, with seven validation topics, two stress and six test topics');
 assert.equal(new Set(cases.map(item => item.id)).size, cases.length);
 assert.deepEqual(['de-A1', 'es-B1-letter', 'ja-N5-bus', 'ja-N4-chapter', 'ru-C2-parcel'].map(id => [setOf({id}), topicOf({id})]), [['validation', 'tickets'], ['validation', 'letter'], ['test', 'bus'], ['validation', 'chapter'], ['stress', 'parcel']]);
 assert.deepEqual([fileOf('de-A1'), fileOf('de-A1', 2)], ['de-A1.json', 'de-A1.2.json'], 'a second copy never replaces the first');
 const chapters = cases.filter(item => item.input.scope === 'chapter');
-assert.equal(chapters.length, 10, 'one chapter per language at A2 or N4 and at B1 or N3');
+assert.equal(chapters.length, 12, 'one chapter per language at A2 or N4 and at B1 or N3');
 assert.ok(chapters.every(item => item.id.endsWith('-chapter') && item.input.scopeDescription.startsWith('Chapter:')));
 assert.ok(cases.every(item => rankOf(item.level) >= 0 && item.input.levelDescription && (item.method ? !item.instructions && item.draft && item.languageEdit && !item.plan.includes('story holds the facts') : item.instructions.includes(item.level))));
 assert.deepEqual([...new Set(cases.filter(item => item.method).map(item => item.level))].sort(), ['A1', 'A2', 'B1', 'N3', 'N4', 'N5']);

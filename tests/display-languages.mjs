@@ -24,7 +24,7 @@ for (const code of codes) {
   for (const [key, entry] of Object.entries(catalogs[code])) {
     const forms = typeof entry === 'string' ? [entry] : Object.values(entry);
     // Spanish also lists "many" (millions), which falls back to "other".
-    if (typeof entry !== 'string') for (const category of categories) assert(entry[category] || (code === 'es' && category === 'many'), `${code}: ${key} lacks ${category}`);
+    if (typeof entry !== 'string') for (const category of categories) assert(entry[category] || (['es', 'fr'].includes(code) && category === 'many'), `${code}: ${key} lacks ${category}`);
     for (const form of forms) { assert(form.trim(), `${code}: ${key} is empty`); assert.equal(holes(form), holes(key), `${code}: placeholders of ${key}`); }
   }
 }
@@ -51,8 +51,9 @@ assert.deepEqual([...wanted].filter(key => !SAME.test(key) && !Object.hasOwn(cat
 
 // Which language: the saved choice, the phone for 'auto', English for settings from before the preference.
 assert.equal(resolveAppLanguage('ja', ['de-DE']), 'ja');
-assert.equal(resolveAppLanguage('auto', ['fr-FR', 'es-CL', 'de']), 'es');
-assert.equal(resolveAppLanguage('auto', ['fr']), 'en');
+assert.equal(resolveAppLanguage('auto', ['pt-PT', 'es-CL', 'de']), 'es');
+assert.equal(resolveAppLanguage('auto', ['pt']), 'en');
+assert.equal(resolveAppLanguage('auto', ['pt-BR', 'fr-CA']), 'fr');
 for (const old of [undefined, null, '', 'xx']) assert.equal(resolveAppLanguage(old, ['de-DE']), 'en');
 
 // English is the untouched wording; unknown wording falls back to it.
@@ -62,6 +63,10 @@ configureLanguage('de', catalogs.de);
 assert.equal(t('Cancel'), catalogs.de.Cancel); assert.equal(t('Not translated {n}', { n: 2 }), 'Not translated 2');
 configureLanguage('ru', catalogs.ru);
 assert.deepEqual([1, 3, 5, 21].map(n => tn(n, '{n} story', '{n} stories')), ['1 история', '3 истории', '5 историй', '21 история']);
+
+// French counts zero and one as singular.
+configureLanguage('fr', catalogs.fr);
+assert.deepEqual([0, 1, 2].map(n => tn(n, '{n} story', '{n} stories')), ['0 histoire', '1 histoire', '2 histoires']);
 
 // Finished English messages are recognized where they are shown; names inside them are kept.
 for (const code of codes) {
@@ -96,7 +101,7 @@ assert(page.indexOf('id="explanation-language"') > page.indexOf('id="settings-la
 assert.equal(validSettings({ explanationLanguages: { de: 'en' } }), true);
 assert.equal(validSettings({ explanationLanguages: 'en' }), false);
 const before = settingsSnapshot({ explanationLanguages: { de: 'en', ja: 'ru' } }), after = settingsSnapshot({ explanationLanguages: { de: 'es' } });
-assert.deepEqual(mergeSettings({ explanationLanguages: { fr: 'en', de: 'en', ja: 'ru' } }, after, before, { explanationLanguages: code => code !== 'fr' }).explanationLanguages, { fr: 'en', de: 'es' });
+assert.deepEqual(mergeSettings({ explanationLanguages: { pt: 'en', de: 'en', ja: 'ru' } }, after, before, { explanationLanguages: code => code !== 'pt' }).explanationLanguages, { pt: 'en', de: 'es' });
 assert.deepEqual(settingsChanges(before, after).map(change => change.path.join('.')), ['explanationLanguages.de', 'explanationLanguages.ja']);
 configureLanguage('en');
 

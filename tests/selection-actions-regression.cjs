@@ -385,7 +385,7 @@ function deferred() {
   }
 
   // Per-language Explain chips match the expected 4 labels.
-  for (const lang of ['de', 'en', 'ja', 'ru', 'es-CL']) {
+  for (const lang of ['de', 'en', 'ja', 'ru', 'es-CL', 'fr']) {
     const expectedLabels = lang === 'en'
       ? ['Phrase meaning', 'How it connects', 'Who does what?', 'Tone & nuance']
       : ['Phrase meaning', 'Why this form?', 'Who does what?', 'Tone & nuance'];

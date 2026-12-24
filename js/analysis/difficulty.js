@@ -5,11 +5,13 @@
 // The norms are frozen so scores stay comparable: de/es/ja/ru use 20 stories per language (A1–C1 / N5–N1) from
 // benchmark run 2026-12-06.2; en uses 10 stories (A1–C1, gpt-6.2-sol low) from run 2026-12-07.2, recomputed on
 // 2026-12-12 because contractions with ’ had counted as rare words
-// (docs/evaluation/generation-tests/story-benchmark). Values are [mean, standard deviation].
+// (docs/evaluation/generation-tests/story-benchmark); fr uses 33 scenes (A1–C1, gpt-6-luna) from runs
+// 2026-12-24.1 and 2026-12-24.2. Values are [mean, standard deviation].
 export const DIFFICULTY_NORMS = {
   de: {windowContentZipf: [4.829, 0.150], wordsPerSentence: [7.464, 1.508]},
   en: {windowContentZipf: [4.917, 0.092], wordsPerSentence: [7.853, 1.373]},
   es: {windowContentZipf: [4.741, 0.160], wordsPerSentence: [9.207, 1.949]},
+  fr: {windowContentZipf: [4.712, 0.156], wordsPerSentence: [8.740, 2.076]},
   ja: {windowContentZipf: [4.783, 0.123], wordsPerSentence: [12.286, 2.152]},
   ru: {windowContentZipf: [4.459, 0.147], wordsPerSentence: [7.985, 1.815]}
 };

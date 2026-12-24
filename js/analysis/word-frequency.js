@@ -18,6 +18,21 @@ export const MIN_WINDOW_TOKENS = 40;
 export const COMMON_ZIPF = 6;
 
 const LETTER = /[\p{L}\p{N}]/u;
+// Intl.Segmenter's sentences as {segment, index}. French spaces its closing quote (« Viens ! »), so Unicode rules cut
+// before it: the mark goes back to the sentence it closes.
+export function sentenceParts(text, language) {
+  const parts = [...new Intl.Segmenter(language, {granularity: 'sentence'}).segment(String(text || ''))].map(({segment, index}) => ({segment, index}));
+  if (String(language || '').split('-')[0].toLowerCase() !== 'fr') return parts;
+  for (let i = 1; i < parts.length; i++) {
+    const closing = parts[i].segment.match(/^»\s*/u)?.[0];
+    if (closing) { parts[i - 1].segment += closing; parts[i].segment = parts[i].segment.slice(closing.length); parts[i].index += closing.length; }
+  }
+  return parts.filter(part => part.segment);
+}
+// French writes a clipped article, pronoun or conjunction onto the next word (l’homme, j’ai, qu’il). The pattern is
+// anchored, so words that merely contain an apostrophe (aujourd’hui, quelqu’un) are left whole.
+export const FRENCH_ELISION = /^(?:[cdjlmnst]|qu|lorsqu|puisqu|quoiqu|jusqu)['’](?=\p{L})/iu;
+export const unelided = (word, language) => String(language || '').split('-')[0].toLowerCase() === 'fr' ? String(word || '').replace(FRENCH_ELISION, '') : String(word || '');
 export function normalizeWord(word, language) {
   const form = String(language || '').split('-')[0].toLowerCase() === 'ja' ? 'NFKC' : 'NFC';
   return String(word || '').normalize(form).toLocaleLowerCase(language).replace(/ß/g, 'ss').replace(/’/g, "'").replace(/\p{Nd}/gu, '0');
@@ -36,13 +51,17 @@ export function parseFrequencyList(text, language) {
   if (!zipf.size) throw new Error(`Empty word-frequency list for ${language}`);
   // Russian web/subtitle corpora in wordfreq usually write е instead of ё; fall back to the ё→е form
   // (taking the higher Zipf) so proper ё spelling is not penalized or dropped below the list floor.
-  const isRu = String(language || '').split('-')[0].toLowerCase() === 'ru';
+  // French lists hold both cœur and coeur, and no elided forms: l’homme is looked up as homme.
+  const base = String(language || '').split('-')[0].toLowerCase();
+  const spellings = base === 'ru' ? key => [key, key.replace(/ё/g, 'е')]
+    : base === 'fr' ? key => [key, key.replace(/œ/g, 'oe'), key.replace(/oe/g, 'œ')] : key => [key];
+  const best = key => {
+    const found = spellings(key).map(form => zipf.get(form)).filter(value => value !== undefined);
+    return found.length ? Math.max(...found) : null;
+  };
   const lookup = word => {
     const key = normalizeWord(word, language);
-    const exact = zipf.get(key) ?? null;
-    if (!isRu || !key.includes('ё')) return exact;
-    const folded = zipf.get(key.replace(/ё/g, 'е')) ?? null;
-    return exact === null ? folded : folded === null ? exact : Math.max(exact, folded);
+    return best(key) ?? (base === 'fr' && FRENCH_ELISION.test(key) ? best(unelided(key, base)) : null);
   };
   return {language, size: zipf.size, longest, lookup, zipf};
 }

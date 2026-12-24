@@ -183,5 +183,29 @@
       }
     ],
     "selectionStart": 30
+  },
+  "fr": {
+    "context": "Ce matin, Léa va au marché.",
+    "selection": "au",
+    "selectionStart": 17,
+    "explanation": "Here, au is the contraction of à (“to”) and the masculine article le. Au marché means “to the market”.",
+    "detail": "à + le → au. French always contracts these two words. Marché is masculine, so the article would be le on its own; before a feminine noun it stays à la.",
+    "examples": [
+      {
+        "sentence": "Nous allons au parc.",
+        "translation": "We are going to the park.",
+        "highlight": "au"
+      },
+      {
+        "sentence": "Hugo va au cinéma.",
+        "translation": "Hugo is going to the cinema.",
+        "highlight": "au"
+      },
+      {
+        "sentence": "Léa travaille au musée.",
+        "translation": "Léa works at the museum.",
+        "highlight": "au"
+      }
+    ]
   }
 }

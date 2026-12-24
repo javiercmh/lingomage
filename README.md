@@ -1,8 +1,8 @@
 # LingoMage
 
-**Learn a language by reading stories made for you.** Pick what the story is about and the words you want to practise. LingoMage writes it at your reading level, with help in English, German, Spanish, Japanese or Russian whenever you need it.
+**Learn a language by reading stories made for you.** Pick what the story is about and the words you want to practise. LingoMage writes it at your reading level, with help in English, German, Spanish, French, Japanese or Russian whenever you need it.
 
-Supports **English, German, Japanese, Russian and Spanish**. LingoMage runs inside [App²](https://github.com/javiercmh/appapp) on Android.
+Supports **English, French, German, Japanese, Russian and Spanish**. LingoMage runs inside [App²](https://github.com/javiercmh/appapp) on Android.
 
 <p align="center">
   <img src="docs/images/create-mia-story.jpg" width="31%" alt="Creating a Japanese story about Mia buying bread and meeting a friend, at level N5">
@@ -57,7 +57,7 @@ LingoMage's design is documented in the [research evidence log](docs/research/RE
 
 LingoMage's own code and content are under the [MIT licence](LICENSE). The word lists packaged under `data/` come from other projects and keep their own licences, which the MIT licence does not replace:
 
-- [`data/word-levels/`](data/word-levels/README.md): CC BY-NC-SA 4.0 (German, English, Spanish, Russian; **non-commercial use only**) and CC BY-SA 4.0 (Japanese).
+- [`data/word-levels/`](data/word-levels/README.md): CC BY-NC-SA 4.0 (German, English, Spanish, French, Russian; **non-commercial use only**) and CC BY-SA 4.0 (Japanese).
 - [`data/word-forms/`](data/word-forms/README.md): ODbL 1.0 and CC BY-SA 4.0.
 - [`data/word-frequency/`](data/word-frequency/README.md): CC BY-SA 4.0.
 

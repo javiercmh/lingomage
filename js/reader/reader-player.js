@@ -1,5 +1,6 @@
 import { prepareSpeechOptions } from './reader-speech.js';
 import { baseLanguage, resolveLocale } from '../core/locales.js';
+import { sentenceParts } from '../analysis/word-frequency.js';
 import { canonicalOffsetForNode } from './reader-text.js';
 
 // Keep each utterance below Android's input limit; whole sentences are the normal unit.
@@ -55,7 +56,7 @@ export function canonicalOffsetFromPoint(root, x, y) {
 export function sentenceRanges(text, locale) {
   const ranges = [];
   if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    for (const { index, segment } of new Intl.Segmenter(locale, { granularity: 'sentence' }).segment(text)) ranges.push([index, index + segment.length]);
+    for (const { index, segment } of sentenceParts(text, locale)) ranges.push([index, index + segment.length]);
   } else {
     for (const match of text.matchAll(/[^.!?。！？\n]+[.!?。！？]*[”"»)]*|\n+/gu)) ranges.push([match.index, match.index + match[0].length]);
   }

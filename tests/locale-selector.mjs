@@ -169,12 +169,12 @@ const snap = settingsSnapshot({
 });
 assert.deepEqual(snap.languageLocales, { es: 'es-MX' });
 const merged = mergeSettings(
-  { languageLocales: { fr: 'fr-CA', es: 'es-CL' } },
+  { languageLocales: { pt: 'pt-BR', es: 'es-CL' } },
   snap,
   { ...snap, languageLocales: {} },
   { languageLocales: (code, locale) => Object.hasOwn(LANGUAGE_LOCALES, code) && validLocaleFor(code, locale) }
 );
-assert.deepEqual(merged.languageLocales, { fr: 'fr-CA', es: 'es-MX' }, 'unknown languageLocales entries are preserved');
+assert.deepEqual(merged.languageLocales, { pt: 'pt-BR', es: 'es-MX' }, 'unknown languageLocales entries are preserved');
 
 const stories = [
   { id: 's1', language: 'es-CL', title: 'Chilean', story: 'Hola', createdAt: '2026-12-01T00:00:00Z' },

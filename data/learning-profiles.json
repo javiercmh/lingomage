@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23.1",
+  "version": "2026-12-24.1",
   "basis": "Self-selected reading levels. Descriptions are adapted orientation aids; generation guides are app-authored and unvalidated.",
   "languages": {
     "de": {
@@ -26,6 +26,11 @@
       "beginner": "I am starting out, or I can understand familiar Spanish words and short sentences about daily life with help.",
       "intermediate": "I can follow a short everyday story and connect events, although unfamiliar words and longer sentences can slow me down.",
       "advanced": "I can follow detailed Spanish stories, viewpoints, and implied meaning, although unfamiliar expressions may still need support."
+    },
+    "fr": {
+      "beginner": "I am starting out, or I can understand familiar French words and short sentences about daily life with help.",
+      "intermediate": "I can follow a short everyday story and connect events, although unfamiliar words and longer sentences can slow me down.",
+      "advanced": "I can follow detailed French stories, viewpoints, and implied meaning, although unfamiliar expressions may still need support."
     }
   },
   "scriptPrerequisites": {
@@ -57,6 +62,11 @@
       "beginner": "Short, concrete scenes with familiar words and simple present-tense sentences, using natural Spanish.",
       "intermediate": "Everyday situations with connected sentences and common past forms, using natural Spanish.",
       "advanced": "Nuanced situations with varied clause structures, idiomatic and broadly understandable Spanish, and precise vocabulary."
+    },
+    "fr": {
+      "beginner": "Short, concrete scenes with familiar words and simple present-tense sentences, using natural French.",
+      "intermediate": "Everyday situations with connected sentences and common past forms (passé composé, imparfait), using natural French.",
+      "advanced": "Nuanced situations with varied clause structures, idiomatic and broadly understandable French, and precise vocabulary."
     }
   },
   "settingsDescriptions": {
@@ -81,6 +91,11 @@
       "advanced": "Detailed stories, viewpoints, and implied meaning."
     },
     "es-CL": {
+      "beginner": "Familiar words and short everyday sentences, with help.",
+      "intermediate": "Short everyday stories, with help for unfamiliar words.",
+      "advanced": "Detailed stories, viewpoints, and implied meaning."
+    },
+    "fr": {
       "beginner": "Familiar words and short everyday sentences, with help.",
       "intermediate": "Short everyday stories, with help for unfamiliar words.",
       "advanced": "Detailed stories, viewpoints, and implied meaning."
@@ -289,6 +304,47 @@
           "label": "C2 (beyond N1)",
           "description": "I can understand demanding texts, including fine distinctions in style and meaning.",
           "guide": "Use any voice and register an educated native adult reads with ease, exact connotations and meaning left unsaid, without rare words, rare kanji or complexity for their own sake. Register can show in honorific and humble forms, switches between plain and polite style, pronouns and names, sentence endings, role language and the choice of kanji, hiragana or katakana. Canonical text omits readings. Provide contextual kana readings separately. No romaji."
+        }
+      ]
+    },
+    "fr": {
+      "framework": "CEFR",
+      "levels": [
+        {
+          "id": "A1",
+          "label": "A1 (Beginner)",
+          "description": "I can understand familiar names, everyday words and very simple sentences.",
+          "guide": "Tell what happens in the present tense, also what has just happened, without the passé composé or the imparfait; use aller and an infinitive for what comes next, and direct questions with est-ce que or rising intonation. Use c’est and il y a freely. Keep object pronouns to a minimum and repeat a noun or name where a pronoun could be unclear. Use correct gender, agreement, elision and verb forms."
+        },
+        {
+          "id": "A2",
+          "label": "A2 (Elementary)",
+          "description": "I can understand short everyday texts and find information in notices, menus and messages.",
+          "guide": "Use the present, the passé composé and the imparfait in common verbs, and the near future. Keep pronoun references clear and avoid two object pronouns before one verb. Narrate the past with the passé composé and the imparfait, not the passé simple. Use correct gender, agreement, elision and verb forms."
+        },
+        {
+          "id": "B1",
+          "label": "B1 (Intermediate)",
+          "description": "I can follow connected stories about familiar situations, events and feelings.",
+          "guide": "Tell a connected story in clear time order, in frequent everyday words. Say openly what people feel and think and why. Link cause and effect with common conjunctions and straightforward subordinate clauses. Avoid idioms and figurative wording whose meaning is not clear from the words. Narrate the past with the passé composé and the imparfait, not the passé simple. Use correct gender, agreement, elision and verb forms."
+        },
+        {
+          "id": "B2",
+          "label": "B2 (Upper intermediate)",
+          "description": "I can follow detailed stories and viewpoints, including some implied meaning.",
+          "guide": "Carry the story with a strong plot in straightforward prose: varied clauses, precise everyday vocabulary and common fixed expressions, without rare idioms or ornate description. Show viewpoints, and let some feelings be inferred from clear clues; keep references and narrative connections clear. Conditional and common subjunctive forms are welcome. Narrate the past with the passé composé and the imparfait, not the passé simple. Use correct gender, agreement, elision and verb forms."
+        },
+        {
+          "id": "C1",
+          "label": "C1 (Advanced)",
+          "description": "I can understand complex stories, subtle attitudes and unfamiliar styles with occasional support.",
+          "guide": "Use contemporary standard language with nuanced, less common vocabulary, natural word combinations, idiomatic expressions and flexible syntax. Show the level through exact words and fuller phrases more than through longer sentences. Leave attitudes and motives implied; support uncommon or specialized expressions when useful. The passé simple is welcome where a literary narrator would use it. Use correct gender, agreement, elision and verb forms."
+        },
+        {
+          "id": "C2",
+          "label": "C2 (Proficient)",
+          "description": "I can understand demanding texts, including fine distinctions in style and meaning.",
+          "guide": "Use any voice and register an educated native adult reads with ease, exact connotations and meaning left unsaid, without rare words or complexity for their own sake. Register can show in tu and vous, on and nous, a dropped ne in speech, question forms, mood and tense choices, and spoken against written phrasing. Use correct gender, agreement, elision and verb forms."
         }
       ]
     }

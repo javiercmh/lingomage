@@ -1,7 +1,7 @@
 # Level indicators
 
 - **Question:** Which measures can tell LingoMage, on the device, that a story is too hard or too easy for its level, and which parts to change?
-- **Reviewed:** 2026-12-12; Japanese ranges, Spanish exams and further measures 2026-12-13; Japanese N2–N1 and Russian A2–C1 whole-text ranges 2026-12-15. Scoped review via Consensus, not systematic.
+- **Reviewed:** 2026-12-12; French 2026-12-24; Japanese ranges, Spanish exams and further measures 2026-12-13; Japanese N2–N1 and Russian A2–C1 whole-text ranges 2026-12-15. Scoped review via Consensus, not systematic.
 - **Access:** Consensus. Full text read for the first two sources, `weissMeurers2022SentenceReadability` and `zhangLu2025LinguisticComplexity`; abstracts and search records only for the rest.
 - **Informs:** [PED-004](../pedagogy/PED-004-level-guided-generation.md).
 
@@ -41,11 +41,14 @@ Known weaknesses: one form can belong to two words, and the easier one wins; a n
 
 | Language | Reading texts (`imperialEtAl2025UniversalCEFR`) |
 | --- | --- |
+| French | [Kwiziq](https://french.kwiziq.com/) readings from [UniversalCEFR](https://huggingface.co/UniversalCEFR) (CC BY-NC 4.0) and 47 [Lingua](https://lingua.com/french/reading/) readings: 19 at A1, 40 at A2, 147 at B1, 133 at B2, 52 at C1, none at C2 (assumed, as C1) |
 | German | 509 from the European Language Grid |
 | English | European Language Grid and Cambridge exams, about 900 after removing duplicates |
 | Spanish | Kwiziq and HablaCultura, about 700, no C2; and 759 reading passages of at least 80 words from Instituto Cervantes exams (`penasEtAl2026SpanishExams`, [data](https://zenodo.org/records/15790139), for non-commercial use): 39 at A1, 195 at A2, 123 at B1, 219 at B2, 55 at C1 and 128 at C2 |
 | Japanese | 157 free graded readers: 50 at N5, 41 at N4, 24 at N3, 21 at N2 and 21 at N1, from [NPO Tadoku](https://tadoku.org/japanese/free-books/), the Japan Foundation’s [KC Yomuyomu](https://www.jpf.go.jp/j/kansai/clip/yomyom/), [JGR Sakura](https://jgrpg-sakura.com/) (46 books across levels A–H, mapped empirically to N4–N1), and [Tadoku no Hiroba](https://tadoku.info/) (7 level-4 texts at N1). Sentence lengths only |
 | Russian | 7,322 fragments of 15 to 30 words from [RU-CEFR-Short](https://github.com/Digital-Pushkin-Lab/RU-CEFR-Short) (`glazkovaEtAl2026RussianCefr`, for non-commercial research, bundled five at a time) for vocabulary at every level and A1 sentences; plus 168 whole human-graded texts from the [MSU IRYaK Media Library](https://catalogue.irlc.msu.ru/media-texts-catalogue/) (A1–B2: 8, 44, 60, 28) and [SPbGU official TRKI exams](https://testingcenter.spbu.ru/ekzameny/russia/trki.html) (B2: 8, C1: 15, C2: 5) for sentences, clauses and variety from A2 to C1 |
+
+<a id="french"></a>**French.** Added with level check 2026-12-24.1. The A1 and A2 texts barely differ: the chance that an A2 text has more words above A1 than an A1 text is about that of a coin toss (0.49), mostly because many Kwiziq A1 texts are song lyrics and other material that is not simple; the Lingua texts alone progress level by level. Later steps: A2/B1 about 0.73, B1/B2 about 0.57 and B2/C1 about 0.54, on words above the level. The app's cut-offs and FLELex's own level column separated them equally well, so the app's rule is kept. C2 copies the C1 ranges. The French figures are not in the table below.
 
 **Japanese.** The first version borrowed sentence lengths from the other languages times 1.6, a guess about shorter Japanese words. The readers show that this was far too long: the middle 80% of N4 books average 6.9 to 12.5 words per narrated sentence, where the borrowed range began at 11.7. Good N4 stories were therefore sent back as too easy. Tadoku's own [level table](https://tadoku.org/japanese/levels/) names N5, N4 and N3 for its levels 1 to 3 (level 0 shares level 1's words and grammar); the KC books are marked A1 and A2 and are taken as N5 and N4. Official JLPT questions of 2012 point the same way: 15.3 characters per sentence at N5, 19.6 at N4, 25.5 at N3, 27.3 at N2 and 27.9 at N1 (`nakamachiEtAl2022JLPTSentences`, [paper](https://anlp.jp/proceedings/annual_meeting/2022/pdf_dir/E4-4.pdf), table 2).
 

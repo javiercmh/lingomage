@@ -433,5 +433,117 @@
       "a short trip away from home for enjoyment",
       "outing"
     ]
+  ],
+  "fr": [
+    [
+      "matin",
+      "morning",
+      "matin"
+    ],
+    [
+      "aller",
+      "go; va is the singular present form",
+      "va"
+    ],
+    [
+      "marché",
+      "market",
+      "marché"
+    ],
+    [
+      "voir",
+      "see; voit is the singular present form",
+      "voit"
+    ],
+    [
+      "monde",
+      "here, people; beaucoup de monde means a lot of people",
+      "monde"
+    ],
+    [
+      "entendre",
+      "hear; entend is the singular present form",
+      "entend"
+    ],
+    [
+      "musique",
+      "music",
+      "musique"
+    ],
+    [
+      "acheter",
+      "buy; achète is the singular present form",
+      "achète"
+    ],
+    [
+      "pain",
+      "bread",
+      "pain"
+    ],
+    [
+      "frais",
+      "fresh",
+      "frais"
+    ],
+    [
+      "retrouver",
+      "meet up with; retrouve is the singular present form",
+      "retrouve"
+    ],
+    [
+      "ami",
+      "friend",
+      "ami"
+    ],
+    [
+      "se promener",
+      "go for a walk; se promènent is the plural present form",
+      "se promènent"
+    ],
+    [
+      "bord",
+      "edge; au bord de means beside",
+      "bord"
+    ],
+    [
+      "eau",
+      "water",
+      "eau"
+    ],
+    [
+      "soleil",
+      "sun",
+      "soleil"
+    ],
+    [
+      "briller",
+      "shine; brille describes the sun",
+      "brille"
+    ],
+    [
+      "doux",
+      "mild; il fait doux means the weather is mild",
+      "doux"
+    ],
+    [
+      "soir",
+      "evening",
+      "soir"
+    ],
+    [
+      "raconter",
+      "tell about; raconte is the singular present form",
+      "raconte"
+    ],
+    [
+      "journée",
+      "day",
+      "journée"
+    ],
+    [
+      "famille",
+      "family",
+      "famille"
+    ]
   ]
 }

@@ -2,6 +2,7 @@ import { localCalendar, shiftDateKey } from './usage-stats.js';
 import { stripRussianStress } from '../reader/reader-text.js';
 import { emptySignals } from '../core/workspace-storage.js';
 import { languageKey } from '../core/locales.js';
+import { unelided } from '../analysis/word-frequency.js';
 import { paragraphRanges, requiredDwellMs, wordCount, READ_WPM } from './reading-exposure.js';
 
 // Learning signals (PED-005). Records what the learner looked up and which tracked items they later met
@@ -30,7 +31,13 @@ const selectionText = value => nfc(value).trim().replace(/\s+/g, ' ');
 // One item per word or passage text. Glossary meanings are written per chapter, so they are not part of the
 // identity: a note and a selection of the same text, or the same headword in two chapters, are one item.
 const lexicalText = (text, language) => String(language || '').split('-')[0].toLowerCase() === 'ru' ? stripRussianStress(text) : text;
-export const itemKey = (word, language) => lexicalText(selectionText(word), language).toLocaleLowerCase();
+// Fixed words that only look like an elided article and its noun.
+const FIXED = /^(?:d['’](?:abord|accord|ailleurs|autant|habitude)|l['’](?:un|une|autre))$/iu;
+// French: l’homme, d’homme and homme are one word. The shown word keeps its article, which tells its gender.
+export const itemKey = (word, language) => {
+  const text = lexicalText(selectionText(word), language);
+  return (/\s/.test(text) || FIXED.test(text) ? text : unelided(text, language)).toLocaleLowerCase();
+};
 const dayNumber = key => { const [y, m, d] = key.split('-').map(Number); return Date.UTC(y, m - 1, d) / 86400000; };
 export const daysBetween = (from, to) => Math.max(0, dayNumber(to) - dayNumber(from));
 const lookups = item => Object.values(item.counts).reduce((sum, value) => sum + value, 0);

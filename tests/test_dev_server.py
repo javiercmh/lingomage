@@ -213,7 +213,7 @@ class DevelopmentServerTests(unittest.TestCase):
         self.assertEqual(self.ai(self.mock_server, 'acknowledge', requestId=request_id)[0], 200)
 
     def test_mock_language_plan_and_scopes(self):
-        for language in ('de', 'ja', 'ru', 'es-CL'):
+        for language in ('de', 'ja', 'ru', 'es-CL', 'fr'):
             status, request_id = self.ai(self.mock_server, 'start', data={
                 'providerId': 'chatgpt', 'model': 'development-mock',
                 'input': json.dumps({'kind': 'language-plan', 'languageCode': language}),
@@ -341,7 +341,7 @@ class DevelopmentServerTests(unittest.TestCase):
 
 class MockStoryTests(unittest.TestCase):
     def test_matching_glossary_in_every_story_request(self):
-        for language in ('de', 'ja', 'ru', 'es-CL'):
+        for language in ('de', 'ja', 'ru', 'es-CL', 'fr'):
             for kind in ('story', 'continue', 'rewrite'):
                 with self.subTest(language=language, kind=kind):
                     result = json.loads(Handler.mock_story(json.dumps({
@@ -356,7 +356,8 @@ class MockStoryTests(unittest.TestCase):
     def test_notes_for_a_numbered_chapter_with_a_region_tag(self):
         # What the app sends: every word numbered, and tags such as de-DE (Japanese words can be split by numbers).
         for language, story in (('de-DE', '[1]Am [2]Morgen [3]gehen'), ('ja-JP', '[1]町[2]へ[3]行き[4]ます'),
-                                ('ru-RU', '[1]Утром [2]Маша [3]идет'), ('es-CL', '[1]Sofía [2]sale')):
+                                ('ru-RU', '[1]Утром [2]Маша [3]идет'), ('es-CL', '[1]Sofía [2]sale'),
+                                ('fr-FR', '[1]Ce [2]matin, [3]Léa [4]va')):
             with self.subTest(language=language):
                 result = json.loads(Handler.mock_notes({'languageCode': language, 'chapter': {'story': story}}))
                 self.assertTrue(result['glossary'])

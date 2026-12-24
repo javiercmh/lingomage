@@ -73,7 +73,7 @@ assert(validStories([{...legacy,title:null,topic:null,practice:null,words:null,g
 // Ordinary saves keep nested unknown and legacy settings; deliberate edits and removals still apply.
 const admit={targetLanguages:code=>['de','ja'].includes(code),standardizedLevels:(code,level)=>code==='de'&&['A1','A2'].includes(level)||code==='ja'&&level==='N5',learnerProfiles:(code,value)=>['de','ja'].includes(code)&&typeof value==='string',languageExpectations:(code,value)=>['de','ja'].includes(code)&&typeof value==='string',languageOrder:code=>['de','ja'].includes(code)};
 const longProfile='p'.repeat(900);
-const stored={futureTop:{keep:true},model:'m1',theme:'light',targetLanguages:{de:'enabled',ja:'enabled',fr:'enabled'},languageOrder:['fr','ja','de','sv'],standardizedLevels:{de:'A2',ja:'N0',fr:'B1'},learnerProfiles:{de:longProfile,fr:'future'},languageExpectations:{ja:'formal',fr:'tu'},readingPreferences:{fontSize:12,speechRate:1.15,futurePreference:7}};
+const stored={futureTop:{keep:true},model:'m1',theme:'light',targetLanguages:{de:'enabled',ja:'enabled',pt:'enabled'},languageOrder:['pt','ja','de','sv'],standardizedLevels:{de:'A2',ja:'N0',pt:'B1'},learnerProfiles:{de:longProfile,pt:'future'},languageExpectations:{ja:'formal',pt:'tu'},readingPreferences:{fontSize:12,speechRate:1.15,futurePreference:7}};
 const runtime=()=>({providerId:'',model:'m1',reasoning:'',languageOrder:['ja','de'],targetLanguages:{de:'enabled',ja:'enabled'},standardizedLevels:{de:'A2'},learnerProfiles:{de:longProfile.slice(0,600)},languageExpectations:{ja:'formal'},languageSetupDismissed:false,furigana:true,readerFontSize:15,speechRate:1,followAlong:true});
 function mergeFixture(change=()=>{}) {
   const h=fixture({'data/settings.json':JSON.stringify(stored)});h.storage.load('data/settings.json');
@@ -83,11 +83,11 @@ function mergeFixture(change=()=>{}) {
 {
   const {saved,live}=mergeFixture(state=>{state.followAlong=false;});
   assert.deepEqual(saved.futureTop,{keep:true});assert.equal(saved.theme,'light');
-  assert.deepEqual(saved.targetLanguages,{fr:'enabled',de:'enabled',ja:'enabled'});
-  assert.deepEqual(saved.standardizedLevels,{ja:'N0',fr:'B1',de:'A2'});
-  assert.equal(saved.learnerProfiles.de,longProfile,'untouched legacy text is not truncated');assert.equal(saved.learnerProfiles.fr,'future');
-  assert.equal(saved.languageExpectations.fr,'tu');
-  assert.deepEqual(saved.languageOrder,['fr','ja','de','sv'],'unknown codes keep their place');
+  assert.deepEqual(saved.targetLanguages,{pt:'enabled',de:'enabled',ja:'enabled'});
+  assert.deepEqual(saved.standardizedLevels,{ja:'N0',pt:'B1',de:'A2'});
+  assert.equal(saved.learnerProfiles.de,longProfile,'untouched legacy text is not truncated');assert.equal(saved.learnerProfiles.pt,'future');
+  assert.equal(saved.languageExpectations.pt,'tu');
+  assert.deepEqual(saved.languageOrder,['pt','ja','de','sv'],'unknown codes keep their place');
   assert.deepEqual(saved.readingPreferences,{fontSize:12,speechRate:1.15,futurePreference:7,furigana:true,followAlong:false});
   assert.equal(live.standardizedLevels.ja,undefined,'retired and future values never become active runtime settings');
   assert.equal(live.readerFontSize,15);
@@ -98,11 +98,11 @@ function mergeFixture(change=()=>{}) {
     delete state.languageExpectations.ja;state.learnerProfiles.de='short';
     state.languageOrder=['de','ja'];state.readerFontSize=22;state.speechRate=1.25;
   });
-  assert.equal(saved.targetLanguages.ja,undefined,'a removed known language is not reintroduced');assert.equal(saved.targetLanguages.fr,'enabled');
-  assert.deepEqual(saved.standardizedLevels,{ja:'N5',fr:'B1'});
-  assert.equal(saved.languageExpectations.ja,undefined);assert.equal(saved.languageExpectations.fr,'tu');
+  assert.equal(saved.targetLanguages.ja,undefined,'a removed known language is not reintroduced');assert.equal(saved.targetLanguages.pt,'enabled');
+  assert.deepEqual(saved.standardizedLevels,{ja:'N5',pt:'B1'});
+  assert.equal(saved.languageExpectations.ja,undefined);assert.equal(saved.languageExpectations.pt,'tu');
   assert.equal(saved.learnerProfiles.de,'short');
-  assert.deepEqual(saved.languageOrder,['fr','de','ja','sv']);
+  assert.deepEqual(saved.languageOrder,['pt','de','ja','sv']);
   assert.equal(saved.readingPreferences.fontSize,22);assert.equal(saved.readingPreferences.speechRate,1.25);assert.equal(saved.readingPreferences.futurePreference,7);
 }
 // A deliberately re-saved value replaces a legacy value; saving twice is stable.

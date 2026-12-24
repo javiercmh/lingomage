@@ -5,6 +5,7 @@
 // they start or advance, and to the characters who know about them; beliefs record what characters think,
 // including false beliefs. The model never rewrites memory: it returns changes, and code checks every
 // reference before merging them (PED-003).
+import { FRENCH_ELISION } from '../analysis/word-frequency.js';
 import { t } from '../core/i18n.js';
 import { storyEffort } from '../core/model-suggestions.js';
 export const MEMORY_VERSION = '3';
@@ -282,7 +283,9 @@ function unknownNames(arcs, sourceText) {
   for (const arc of arcs) {
     for (const match of arc.trim().matchAll(/(^|[.!?:;]\s+|[\s("'“‘-]+)(\p{Lu}[\p{L}\p{M}'’-]*)/gu)) {
       const word = match[2].replace(/['’]s$/, ''), atStart = match.index === 0 || /[.!?:;]\s+$/.test(match[1]);
-      if (words.has(word) || words.has(word.toLowerCase()) || (atStart && OPENERS.has(word))) continue;
+      // French L’Anna or L’homme counts as the word after the article.
+      const bare = word.replace(FRENCH_ELISION, '');
+      if ([word, bare].some(form => words.has(form) || words.has(form.toLowerCase())) || (atStart && OPENERS.has(word))) continue;
       names.add(word);
     }
   }

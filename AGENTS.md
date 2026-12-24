@@ -55,7 +55,7 @@ Manuals, papers and other sources kept for reference go in the gitignored `.priv
 
 ## Product and content
 
-- The interface and AI-written explanations are available in English, German, Spanish, Japanese and Russian. Write interface text in English, wrap it in `t()`/`tn()`, and add it to every `js/i18n/` catalog ([display languages](docs/architecture/display-languages.md)). Targets: English, German, Japanese, Russian, Spanish; learners request regional varieties in language preferences.
+- The interface and AI-written explanations are available in English, German, Spanish, French, Japanese and Russian. Write interface text in English, wrap it in `t()`/`tn()`, and add it to every `js/i18n/` catalog ([display languages](docs/architecture/display-languages.md)). Targets: English, French, German, Japanese, Russian, Spanish; learners request regional varieties in language preferences.
 - Docs describe interface text; they never paste it. Wording (labels, helpers, prompts, toasts, errors) lives only in the code, with tests pinning it where it matters; `DESIGN.md` says what a message must convey and how long it may be (its "Write guidelines, not copy" rule). Control and section names may be named. `tests/docs-copy.mjs` fails when a sentence-like interface string appears verbatim in the docs.
 - Label product assumptions and evidence limits. Never claim certified CEFR alignment or proven learning effectiveness.
 - Never hard-code example words, phrases or sentences in a prompt: describe the rule instead, since a model copies examples into stories and notes. Grammar terms and closed-class forms that are the rule itself may be named.

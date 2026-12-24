@@ -7,7 +7,7 @@
 import { explanationLanguage, t } from '../core/i18n.js';
 import { checkInstructions, PROMPT_VERSION, questionInstructions } from '../generation/prompts.js';
 import { failureInfo, recoverySummary } from '../generation/generation-errors.js';
-import { baseLanguage, languageKey, languageName, resolveLocale } from '../core/locales.js';
+import { baseLanguage, frenchSpacing, languageKey, languageName, resolveLocale } from '../core/locales.js';
 import { lightTaskConfig } from '../core/light-model.js';
 import { markStoryActivity } from '../screens/library-activity.js';
 import { japaneseSegments, stripRussianStress } from './reader-text.js';
@@ -55,7 +55,8 @@ export function decodeQuestion(raw, { asked = [], sentences = [], locale = '', n
   let value;
   try { value = JSON.parse(String(raw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
   catch { throw new Error('The AI response was not valid JSON.'); }
-  const text = stripRussianStress(string(value?.question, MAX_QUESTION)), sample = stripRussianStress(string(value?.sample, MAX_SAMPLE));
+  const written = (string_, max) => frenchSpacing(stripRussianStress(string(string_, max)), locale);
+  const text = written(value?.question, MAX_QUESTION), sample = written(value?.sample, MAX_SAMPLE);
   const sameLanguage = Boolean(locale) && baseLanguage(locale) === explaining;
   const rawTranslation = string(value?.translation, MAX_QUESTION);
   const translation = sameLanguage || fold(rawTranslation) === fold(text) ? '' : rawTranslation;
@@ -65,7 +66,7 @@ export function decodeQuestion(raw, { asked = [], sentences = [], locale = '', n
     const note = noted(word, meaning);
     return note ? { word: note.word, meaning: note.meaning, ...Object.fromEntries(['lang', 'stress', 'formStress'].filter(key => note[key]).map(key => [key, note[key]])) } : { word, meaning, ...(explaining !== 'en' ? { lang: explaining } : {}) };
   };
-  const words = list(value?.words).map(item => ({ ...described(string(item?.word, 200), string(item?.meaning, 500)), form: stripRussianStress(string(item?.form, 200)), ...(locale.startsWith('ja') && string(item?.reading, 200) && item.reading !== item.word ? { reading: string(item.reading, 200) } : {}) }))
+  const words = list(value?.words).map(item => ({ ...described(string(item?.word, 200), string(item?.meaning, 500)), form: written(item?.form, 200), ...(locale.startsWith('ja') && string(item?.reading, 200) && item.reading !== item.word ? { reading: string(item.reading, 200) } : {}) }))
     .filter(item => item.word && item.meaning && item.form && sample.includes(item.form)).slice(0, MAX_WORDS);
   if (!text || (requireTranslation && !sameLanguage && !translation) || !sample || !words.length || !answer.length || answer.length > MAX_ANSWER || asked.some(item => fold(item) === fold(text))) throw new Error('The AI response was incomplete or invalid.');
   return {

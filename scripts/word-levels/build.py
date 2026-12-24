@@ -1,7 +1,9 @@
 """Builds data/word-levels/ and data/word-forms/ from openly licensed learner word lists (development only).
 
     python3 -m venv /tmp/wl && /tmp/wl/bin/pip install wordfreq==3.1.1 xlrd==2.0.2 mecab-python3==1.0.12 ipadic==1.0.0
-    /tmp/wl/bin/python scripts/word-levels/build.py [download folder]
+    /tmp/wl/bin/python scripts/word-levels/build.py [download folder] [language ...]
+
+Name languages to rebuild only theirs, so that a source that has moved cannot change the others.
 
 The two folders stay separate because their sources have different licences; the app joins them while it runs
 (js/analysis/word-levels.js). Sources, licences and file formats: the README in each folder.
@@ -27,9 +29,10 @@ SOURCES = {
     'de.tsv': CEFRLEX + 'de/DAFlex.tsv',
     'en.tsv': CEFRLEX + 'en/EFLLex.tsv',
     'es.tsv': CEFRLEX + 'es/ELELex.tsv',
+    'fr.tsv': CEFRLEX + 'fr/FleLex_TT_Beacco.tsv',
     'ru.xls': 'https://ssharoff.github.io/kelly/ru_m3.xls',
     'ja.json': 'https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/main/data/vocab/results/JLPT_vocab_ALL.json',
-    **{f'forms-{language}.txt': f'https://raw.githubusercontent.com/michmech/lemmatization-lists/master/lemmatization-{language}.txt' for language in ['de', 'en', 'es']},
+    **{f'forms-{language}.txt': f'https://raw.githubusercontent.com/michmech/lemmatization-lists/master/lemmatization-{language}.txt' for language in ['de', 'en', 'es', 'fr']},
     **{f'ru-{name}.csv': f'https://raw.githubusercontent.com/Badestrand/russian-dictionary/master/{name}.csv' for name in ['nouns', 'verbs', 'adjectives']},
 }
 # A CEFRLex word gets the first level where textbooks use it often enough: a word seen once in an A1 book is not
@@ -59,6 +62,13 @@ BASICS = {
         'nuestra nuestros nuestras qué quién quiénes cuándo cuánto cuánta cuántos cuántas dónde cómo '
         'cuál cuáles sí no'
     ),
+    'fr': (
+        'zéro un une deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize vingt trente '
+        'quarante cinquante soixante cent mille week end je tu il elle on nous '
+        'vous ils elles me te se lui leur moi toi soi eux y en ça cela ce cet cette ces mon ma mes ton ta tes son sa '
+        'ses notre nos votre vos leurs le la les des du au aux de à et ou mais qui que quoi quand où comment '
+        'combien pourquoi quel quelle quels quelles oui non si l d j c n s m t qu'
+    ),
     'ru': (
         'ноль один одна одно одного одной одному одним одном одну два две двух двум двумя три трех '
         'четыре пять шесть семь восемь девять десять двадцать сто я меня мне мной ты тебя тебе тобой он '
@@ -74,7 +84,8 @@ BASICS = {
 def normalize(word, language):
     """The same key as normalizeWord in js/analysis/word-frequency.js."""
     word = unicodedata.normalize('NFKC' if language == 'ja' else 'NFC', word.strip()).lower()
-    return word.replace('ß', 'ss').replace('’', "'")
+    word = word.replace('ß', 'ss').replace('’', "'")
+    return word.replace('œ', 'oe') if language == 'fr' else word
 
 
 def single(word):
@@ -83,7 +94,7 @@ def single(word):
 
 def cefrlex(path, language):
     rows = [[cell.strip('"') for cell in line.rstrip('\r\n').split('\t')] for line in path.read_text(encoding='utf-8').splitlines()]
-    count = sum(name.startswith('level_freq@') for name in rows[0])
+    count = sum(name.startswith('level_freq@') or name in ('freq_A1', 'freq_A2', 'freq_B1', 'freq_B2', 'freq_C1', 'freq_C2') for name in rows[0])
     totals = collections.defaultdict(lambda: [0.0] * count)
     for row in rows[1:]:
         if single(row[0]):
@@ -142,6 +153,18 @@ def lemma_forms(path, language, known):
     return forms
 
 
+def without_stray_verbs(forms, graded_verbs):
+    """The French list files some unrelated verbs as forms of another (avoir: apprendre, arriver), which would give
+    them that word's level. A form that is a verb of its own, ending like an infinitive and either with its own -ant
+    form or listed as a verb by FLELex, is dropped and printed for review."""
+    verbs = {lemma for lemma, found in forms.items() if lemma.endswith(('er', 'ir', 're')) and any(form.endswith('ant') for form in found)}
+    verbs |= {verb for verb in graded_verbs if verb.endswith(('er', 'ir', 're'))}
+    stray = {lemma: found & verbs for lemma, found in forms.items() if found & verbs}
+    print('dropped:', ' '.join(f'{lemma}>{form}' for lemma, found in sorted(stray.items()) for form in sorted(found)))
+    # A lone s or n' is a clipped pronoun, not a form.
+    return {lemma: found - stray.get(lemma, set()) - {'s', "n'"} for lemma, found in forms.items()}
+
+
 def russian_forms(folder, known):
     """OpenRussian's tables. The graded list names one verb of an aspect pair, so each verb also gets its partner's forms."""
     forms, partners = {}, {}
@@ -174,14 +197,24 @@ def main():
         if not (folder / name).exists():
             print('downloading', url)
             urllib.request.urlretrieve(url, folder / name)
-    for language in ['de', 'en', 'es', 'ru', 'ja']:
+    for language in sys.argv[2:] or ['de', 'en', 'es', 'fr', 'ru', 'ja']:
         frequency = get_frequency_dict(language, 'small' if language == 'ja' else 'best')
+        if language == 'fr':
+            # cœur and coeur are one word, as in js/analysis/word-frequency.js.
+            merged = {}
+            for word, value in frequency.items():
+                key = normalize(word, language)
+                merged[key] = max(value, merged.get(key, 0))
+            frequency = merged
         known = {normalize(word, language).replace('ё', 'е') if language == 'ru' else normalize(word, language) for word, value in frequency.items() if value >= 10 ** (MIN_FORM_ZIPF - 9)}
         if language == 'ja':
             levels, forms = japanese(folder / 'ja.json', sorted(known))
         else:
             levels = kelly(folder / 'ru.xls') if language == 'ru' else cefrlex(folder / f'{language}.tsv', language)
             forms = russian_forms(folder, known) if language == 'ru' else lemma_forms(folder / f'forms-{language}.txt', language, known)
+            if language == 'fr':
+                rows = [line.split('\t') for line in (folder / 'fr.tsv').read_text(encoding='utf-8').splitlines()]
+                forms = without_stray_verbs(forms, {normalize(row[0], 'fr') for row in rows if row[1] == 'VER'})
         levels.update({normalize(word, language): 0 for word in BASICS.get(language, '').split()})
         write('word-levels', language, [' '.join(sorted(word for word, value in levels.items() if value == level)) for level in range(max(levels.values()) + 1)])
         lines = []

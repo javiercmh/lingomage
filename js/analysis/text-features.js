@@ -20,8 +20,9 @@ const letters = word => (word.match(/[\p{L}\p{N}]/gu) || []).length;
 // Syllables per word. Russian: one per vowel letter (exact). Spanish: vowel nuclei with diphthongs (a weak
 // unaccented i/u next to another vowel joins it; two strong vowels split), silent u in que/qui/gue/gui, and
 // final y after a vowel. English: vowel runs with a trailing silent e dropped (except consonant + le).
+// French: runs of vowel letters, without a silent final e or es (the silent verb ending -ent cannot be told apart).
 // German: runs of vowel letters (diphthongs and long vowels count once; hiatus such as "Theater" is undercounted).
-const SYLLABLES = new Set(['de', 'en', 'es', 'ru']);
+const SYLLABLES = new Set(['de', 'en', 'es', 'fr', 'ru']);
 const RU_VOWELS = /[аеёиоуыэюя]/giu;
 const ES_STRONG = new Set([...'aeoáéóíú']), ES_VOWEL = new Set([...'aeiouáéíóúü']);
 export function syllables(word, language) {
@@ -45,6 +46,11 @@ export function syllables(word, language) {
     if (!clean) return 0;
     const trimmed = clean.length > 2 && clean.endsWith('e') && !/[bcdfghjklmnpqrstvwxz]le$/.test(clean) ? clean.slice(0, -1) : clean;
     return Math.max((trimmed.match(/[aeiouy]+/g) || []).length, 1);
+  }
+  if (base === 'fr') {
+    const runs = w.match(/[aeiouyàâäéèêëîïôöùûüœæ]+/g) || [];
+    const silent = runs.length > 1 && /[^aeiouyàâäéèêëîïôöùûüœæ]es?$/.test(w) ? 1 : 0;
+    return Math.max(runs.length - silent, /\p{L}/u.test(w) ? 1 : 0);
   }
   const runs = w.match(/[aeiouäöüy]+/g) || [];
   return Math.max(runs.length, /\p{L}/u.test(w) ? 1 : 0);

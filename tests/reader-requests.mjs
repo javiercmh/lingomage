@@ -275,7 +275,7 @@ console.log('PASS intentional explanation cancellation clears status, preserves 
 }
 
 // 7. All languages share focused instructions; steered and blank follow-ups preserve legacy history and save before acknowledgement.
-for (const code of ['ja', 'de', 'ru', 'es-CL']) {
+for (const code of ['ja', 'de', 'ru', 'es-CL', 'fr']) {
   const entry = { id: 'H', passage: 'く', start: 3, end: 4, text: 'Original explanation', more: 'Legacy detail' };
   const version = { id: 'V', story: '空は青く、遠く。' };
   const chapter = { id: 'C', help: [entry], versions: [version] };

@@ -1,7 +1,7 @@
 // Learner level of a word: the graded lists of data/word-levels/<language>.txt (line i holds the words of level i,
 // A1 or N5 first), joined with the inflected forms of data/word-forms/<language>.txt (fahre → fahren) and, for words
 // the lists lack, word frequency. Licences and sources: the README in each folder. Pure: the caller reads the files.
-import {normalizeWord} from './word-frequency.js';
+import {normalizeWord, unelided} from './word-frequency.js';
 
 // Fallback for a word without a graded level: the first level whose Zipf value all its forms reach together. It also
 // lowers a listed level, because a textbook word list misses everyday words by chance (Spanish boleto). Assumption
@@ -19,7 +19,7 @@ const withoutAccents = word => word.normalize('NFD').replace(/\u0301/g, '').norm
 
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
 export function parseWordLevels({levels, forms, frequency = null}, language) {
-  const base = baseOf(language), fold = word => base === 'ru' ? word.replace(/ё/g, 'е') : word;
+  const base = baseOf(language), fold = word => base === 'ru' ? word.replace(/ё/g, 'е') : base === 'fr' ? word.replace(/œ/g, 'oe') : word;
   const graded = new Map(), lemmas = new Map(), families = new Map();
   String(levels || '').split('\n').forEach((line, level) => { for (const word of line.split(' ')) if (word && !graded.has(word)) graded.set(word, level); });
   if (!graded.size) throw new Error(`Empty word-level list for ${language}`);
@@ -39,10 +39,15 @@ export function parseWordLevels({levels, forms, frequency = null}, language) {
     return VERB_WITH_PRONOUNS.map(shape => key.match(shape)?.[1]).filter(Boolean).flatMap(stem => [stem, withoutAccents(stem)])
       .find(form => (lemmas.get(form) || []).some(isVerb));
   };
+  // The key a written form is looked up under: a French elided form the lists do not hold whole (l’homme) is its word.
+  const keyOf = word => {
+    const key = fold(normalizeWord(word, language));
+    return base !== 'fr' || graded.has(key) || lemmas.has(key) ? key : unelided(key, base);
+  };
   const cache = new Map();
   // {level, lemma, zipf, listed}: level UNKNOWN_LEVEL when neither the lists nor frequency know the word; listed when a graded list has it.
   const lookup = word => {
-    const key = fold(normalizeWord(word, language));
+    const key = keyOf(word);
     if (cache.has(key)) return cache.get(key);
     let level = UNKNOWN_LEVEL, lemma = key, listed = false;
     for (const candidate of [key, ...(lemmas.get(key) || [])]) {
@@ -56,7 +61,7 @@ export function parseWordLevels({levels, forms, frequency = null}, language) {
     if (band >= 0 && band < level) level = band;
     // here's, doesn't: a contraction is as easy as the word before its apostrophe.
     const apostrophe = key.indexOf("'");
-    if (level && apostrophe > 0) level = Math.min(level, lookup(key.slice(0, apostrophe).replace(/n$/, '')).level, lookup(key.slice(0, apostrophe)).level);
+    if (level && apostrophe > 0 && base !== 'fr') level = Math.min(level, lookup(key.slice(0, apostrophe).replace(/n$/, '')).level, lookup(key.slice(0, apostrophe)).level);
     const verb = spanishVerb(key), alone = verb && lookup(verb);
     const found = alone && OBJECT_PRONOUN.test(key) ? {...alone, level: Math.max(alone.level, OBJECT_LEVEL)} : alone;
     const result = found && (found.level <= level || found.level === OBJECT_LEVEL) ? found : {level, lemma, zipf: common || null, listed};
@@ -64,6 +69,6 @@ export function parseWordLevels({levels, forms, frequency = null}, language) {
     return result;
   };
   // Every dictionary form a written form can belong to, itself included.
-  const lemmasOf = word => { const key = fold(normalizeWord(word, language)); return [key, ...(lemmas.get(key) || [])]; };
+  const lemmasOf = word => { const key = keyOf(word); return [key, ...(lemmas.get(key) || [])]; };
   return {language, size: graded.size, lookup, lemmasOf};
 }

@@ -221,16 +221,16 @@ document.querySelector('#run').addEventListener('click',async event=>{
   }
   {
    // Unknown future and legacy nested settings survive ordinary saves; deliberate removals still apply.
-   const future={futureTop:{keep:true},targetLanguages:{de:'enabled',fr:'enabled'},standardizedLevels:{de:'A1',fr:'B1',ja:'N0'},languageOrder:['fr','de','ja','ru','es-CL','xx'],learnerProfiles:{fr:'future',de:'y'.repeat(900)},readingPreferences:{fontSize:14,futurePreference:7}};
+   const future={futureTop:{keep:true},targetLanguages:{de:'enabled',pt:'enabled'},standardizedLevels:{de:'A1',pt:'B1',ja:'N0'},languageOrder:['pt','de','ja','ru','es-CL','fr','xx'],learnerProfiles:{pt:'future',de:'y'.repeat(900)},readingPreferences:{fontSize:14,futurePreference:7}};
    await write('data/settings.json',future);await reload();
    const furigana=field('furigana-toggle');furigana.checked=!furigana.checked;fire(furigana,'change');
    let saved=JSON.parse(await read('data/settings.json'));
-   assert(saved.futureTop.keep && saved.targetLanguages.fr==='enabled' && saved.standardizedLevels.fr==='B1' && saved.standardizedLevels.ja==='N0','Unknown nested settings were dropped');
+   assert(saved.futureTop.keep && saved.targetLanguages.pt==='enabled' && saved.standardizedLevels.pt==='B1' && saved.standardizedLevels.ja==='N0','Unknown nested settings were dropped');
    // The stored order is kept as it was; languages it doesn't list yet (such as en) are added after it.
    assert(future.languageOrder.every((code,index)=>saved.languageOrder[index]===code) && saved.learnerProfiles.de.length===900 && saved.readingPreferences.fontSize===14 && saved.readingPreferences.futurePreference===7,'Legacy values were rewritten by an ordinary save');
    tab('profile');field('profile-languages-link').click();doc().querySelector('.target-language-row[data-code="de"] .language-toggle').click();doc().querySelector('.target-language-row[data-code="de"] .language-remove').click();
    saved=JSON.parse(await read('data/settings.json'));
-   assert(!saved.targetLanguages.de && saved.targetLanguages.fr==='enabled','Stop learning was not honoured, or removed the future language');
+   assert(!saved.targetLanguages.de && saved.targetLanguages.pt==='enabled','Stop learning was not honoured, or removed the future language');
    pass('Unknown and legacy nested settings survive ordinary saves; Stop learning still removes only the chosen language');
   }
   {

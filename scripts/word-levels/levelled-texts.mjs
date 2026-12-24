@@ -9,7 +9,10 @@ import {parseWordLevels} from '../../js/analysis/word-levels.js';
 
 export const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data');
 export const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], JLPT = ['N5', 'N4', 'N3', 'N2', 'N1'];
-const SETS = {de: ['elg_cefr_de/elg-cefr-de'], en: ['elg_cefr_en/elg-cefr-en', 'cambridge_exams_en/cambridge_exams'], es: ['kwiqiz_es/kwiziq-es', 'hablacultura_es/hablacultura']};
+const SETS = {de: ['elg_cefr_de/elg-cefr-de'], en: ['elg_cefr_en/elg-cefr-en', 'cambridge_exams_en/cambridge_exams'], es: ['kwiqiz_es/kwiziq-es', 'hablacultura_es/hablacultura'], fr: ['kwiqiz_fr/kwiziq-fr']};
+// Free graded reading texts of lingua.com (copyrighted: only numbers measured on them are kept). Kwiziq has few French
+// texts at A1 and A2.
+const LINGUA = 'https://lingua.com/french/reading/';
 // Textbook fragments of 15 to 30 words for non-commercial research, pinned; levels are 1 (A1) to 6 (C2).
 const RUSSIAN = 'https://raw.githubusercontent.com/Digital-Pushkin-Lab/RU-CEFR-Short/d3db59bbf168d24e33f8d5405e335db8b994aa43/ru_cefr_short.csv', BUNDLE = 5;
 
@@ -43,6 +46,24 @@ async function local(file, url) {
   return fs.readFileSync(file, 'utf8');
 }
 
+const entities = text => text.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(code)).replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').trim();
+async function linguaTexts(folder) {
+  const file = path.join(folder, 'lingua-fr.json');
+  if (!fs.existsSync(file)) {
+    const fetched = async url => { const reply = await fetch(url, {headers: {'User-Agent': 'Mozilla/5.0'}}); if (!reply.ok) throw Error(`${url}: ${reply.status}`); return reply.text(); };
+    const cards = [...(await fetched(LINGUA)).matchAll(/<a[^>]+href="([^"]+)"[^>]*>(?:(?!<\/a>).)*?lg-card__level">([ABC][12])</gs)];
+    const texts = [];
+    for (const [, href, level] of cards) {
+      const body = (await fetched(new URL(href, LINGUA).href)).match(/class="lg-read__meta">.*?<\/div>(.*?)<div class="player-box/s)?.[1] || '';
+      const text = [...body.matchAll(/<p[^>]*>(.*?)<\/p>/gs)].map(match => entities(match[1])).filter(Boolean).join('\n');
+      if (text) texts.push({level, text});
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+    fs.writeFileSync(file, JSON.stringify(texts));
+  }
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
 // [{language, source, rank, text, names?, group?}], rank 0 for A1 or N5. Texts of one group come from the same exam.
 export async function levelledTexts(folder) {
   const texts = [], japanese = path.join(folder, 'ja.json');
@@ -66,6 +87,7 @@ export async function levelledTexts(folder) {
       }
     }
   }
+  for (const {level, text} of await linguaTexts(folder)) texts.push({language: 'fr', source: 'lingua', rank: CEFR.indexOf(level), text});
   const passages = new Set();
   for (const {level, examId, exercises} of JSON.parse(await local(path.join(folder, 'ic-uned-rc-es.json'), CERVANTES)).exams) {
     const rank = CEFR.indexOf(level);

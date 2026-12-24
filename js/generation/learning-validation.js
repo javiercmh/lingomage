@@ -1,5 +1,7 @@
 import { SIMPLIFY_LEVELS } from './prompts.js';
 import { glossaryRanges, resolveGlossaryForms, stripRussianStress, withRussianStress } from '../reader/reader-text.js';
+import { frenchSpacing } from '../core/locales.js';
+import { FRENCH_ELISION, unelided } from '../analysis/word-frequency.js';
 const baseLanguage = code => String(code || '').trim().split('-')[0].toLowerCase();
 
 export const SAFEGUARD_VERSION = '2026-12-16.1';
@@ -107,7 +109,12 @@ export function wordTokens(story, language) {
   const key = `${language}\u0000${story}`;
   if (tokenCache.has(key)) return tokenCache.get(key);
   const segmenter = new Intl.Segmenter(String(language || '').split('-')[0] || undefined, { granularity: 'word' });
-  const tokens = [...segmenter.segment(story)].filter(item => item.isWordLike).map((item, index) => ({ id: index + 1, start: item.index, end: item.index + item.segment.length }));
+  // French l’homme is two words to explain, l’ and homme, though the segmenter keeps it whole.
+  const french = baseLanguage(language) === 'fr';
+  const tokens = [...segmenter.segment(story)].filter(item => item.isWordLike).flatMap(item => {
+    const start = item.index, end = start + item.segment.length, clipped = french ? item.segment.match(FRENCH_ELISION)?.[0].length : 0;
+    return clipped ? [{ start, end: start + clipped }, { start: start + clipped, end }] : [{ start, end }];
+  }).map((token, index) => ({ id: index + 1, ...token }));
   if (tokenCache.size > 8) tokenCache.clear();
   tokenCache.set(key, tokens);
   return tokens;
@@ -166,7 +173,7 @@ function occurrenceRanges(item, canonical, language, area, resolve, checkScript)
 // chapter ranges, and older ones only `forms`, which the reader matches by spelling.
 // explanationLanguage: what a fresh reply was asked to explain in; saved on each note as `lang`, absent for English.
 const EXPLANATION_SCRIPTS = { ja: /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u, ru: /\p{Script=Cyrillic}/u };
-const EXPLANATION_LANGUAGES = new Set(['de', 'es', 'ja', 'ru']);
+const EXPLANATION_LANGUAGES = new Set(['de', 'es', 'fr', 'ja', 'ru']);
 export function validateNotes(value, prose, language, { requireNotes = true, anchor = null, explanationLanguage = '', asWritten = false } = {}) {
   const canonical = validateProse(prose, language, { asWritten });
   const checkScript = text => { if (!asWritten) validateScript(text, language); };
@@ -177,7 +184,7 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
   // with no attested form is dropped instead of failing a chapter whose prose is already saved.
   const glossary=[], resolved=new Map();
   const resolve=form=>{ if(!resolved.has(form)) resolved.set(form,resolveGlossaryForms(canonical.story,form)); return resolved.get(form); };
-  const article=new Set(({de:'der die das den dem des ein eine einen einem einer eines',en:'a an the',es:'el la los las un una unos unas'})[String(language).split('-')[0]]?.split(' ')||[]);
+  const article=new Set(({de:'der die das den dem des ein eine einen einem einer eines',en:'a an the',es:'el la los las un una unos unas',fr:'le la les un une des du'})[String(language).split('-')[0]]?.split(' ')||[]);
   const area = anchor ? { start: Math.max(0, anchor.start | 0), end: Math.min(canonical.story.length, Number.isInteger(anchor.end) ? anchor.end : canonical.story.length) } : null;
   // One occurrence, one note: a chapter range already explained by an earlier note (chapter order) is not given a
   // second explanation. Different occurrences of one spelling can still carry different notes (homographs).
@@ -200,7 +207,9 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
       // One place per note: a fresh note keeps the first listed occurrence that resolves and that no earlier note
       // claimed; further places are ignored, so a note can never spread to a different word or sense.
       ranges = []; modelForms = [];
-      for (const item of note.at) {
+      for (let item of note.at) {
+        // French matin-là is two words; a note on the first alone may arrive as “matin-”.
+        if (baseLanguage(language) === 'fr' && Array.isArray(item) && typeof item.at(-1) === 'string') item = [...item.slice(0, -1), item.at(-1).replace(/(?<=\p{L})-$/u, '')];
         const found = occurrenceRanges(item, canonical, language, area, resolve, checkScript);
         if (!found || found.some(range => claimed.has(`${range.start}:${range.end}`))) continue;
         if (typeof item.at(-1) === 'string') modelForms.push(...item.at(-1).split(/\s*(?:\.{2,}|…)\s*/u).filter(Boolean));
@@ -218,7 +227,7 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
         return exact.length || !russian ? exact : resolve(stripRussianStress(form));
       }))];
       if (!forms.length) { // Common model slip: only an inflection absent from the chapter. Accept the headword if the chapter itself contains it.
-        const words=word.trim().split(/\s+/u), bare=words.length>1&&article.has(words[0].toLowerCase())?words.slice(1).join(' '):word;
+        const words=word.trim().split(/\s+/u), bare=words.length>1&&article.has(words[0].toLowerCase())?words.slice(1).join(' '):unelided(word,language);
         forms=[...new Set([note.word,word,bare].flatMap(resolve))];
       }
       // A fresh reply that listed forms instead of occurrences: the first unclaimed occurrence in the requested part.
@@ -343,6 +352,8 @@ export function validateExamples(value, language, { requireHighlight = false } =
   return { examples: value.examples.map(example => {
     boundedText(example?.sentence, 2000, 'Example'); boundedText(example.translation, 4000, 'Example translation');
     validateScript(example.sentence, language);
+    if (typeof example.highlight === 'string') example = { ...example, highlight: frenchSpacing(example.highlight, language) };
+    example = { ...example, sentence: frenchSpacing(example.sentence, language) };
     let {highlightStart:start, highlightEnd:end} = example;
     if (requireHighlight || example.highlight !== undefined) {
       boundedText(example.highlight, example.sentence.length, 'Example highlight');

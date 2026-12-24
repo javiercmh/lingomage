@@ -8,7 +8,7 @@ import {parseFrequencyList} from '../js/analysis/word-frequency.js';
 import {polishFindings, polishInstructions, needsPolish} from '../js/generation/prompts.js';
 
 const readFile = name => fs.readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
-const LANGUAGES = ['de', 'en', 'es', 'ja', 'ru'];
+const LANGUAGES = ['de', 'en', 'es', 'fr', 'ja', 'ru'];
 const lists = Object.fromEntries(LANGUAGES.map(language => {
   const frequency = parseFrequencyList(readFile(`data/word-frequency/${language}.txt`), language);
   return [language, {frequency, words: parseWordLevels({levels: readFile(`data/word-levels/${language}.txt`), forms: readFile(`data/word-forms/${language}.txt`), frequency}, language)}];

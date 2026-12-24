@@ -521,6 +521,7 @@ class Handler(SimpleHTTPRequestHandler):
                     'en': ([('market', 'an open place where people buy and sell goods'), ('stroll', 'to walk slowly and comfortably'), ('outing', 'a short trip taken for enjoyment')], ('pick up', 'phrasal verb: to take or buy something')),
                     'ja': ([('公園', 'park', 'こうえん'), ('買う', 'to buy', 'かう'), ('パン', 'bread')], ('〜に行く', 'に marks where someone goes.')),
                     'ru': ([('рынок', 'market'), ('купить', 'to buy'), ('свежий', 'fresh')], ('на рынок', 'на + accusative: going to a place.')),
+                    'fr': ([('marché', 'market'), ('acheter', 'to buy'), ('frais', 'fresh')], ('aller au marché', 'au = à + le: going to a place.')),
                     'es-CL': ([('feria', 'market'), ('comprar', 'to buy'), ('fresco', 'fresh')], ('ir a la feria', 'ir a + place: going somewhere.')),
                 }
                 words, (focus, explanation) = plans.get(code, plans['de'])
@@ -732,6 +733,7 @@ class Handler(SimpleHTTPRequestHandler):
             'en': ('A Quiet Morning', 'In the morning, Maya and Sam walk to the market. They see many people and hear soft music. Maya buys fresh bread and Sam picks up a red ball. Together they stroll along the river. The sun is bright, and the breeze feels warm. In the evening, they tell their family about the outing.'),
             'ja': ('小さな一日', '今日はミアが町へ行きます。\n店でパンを買います。友だちと公園で話します。\n空は青く、風はやさしいです。\n二人は笑って家へ帰ります。'),
             'ru': ('Небольшая прогулка', 'Утром Маша идет на рынок. Там она встречает друга и покупает хлеб. Потом они гуляют у реки и слушают музыку. День теплый и спокойный. Вечером Маша возвращается домой и рассказывает семье о прогулке.'),
+            'fr': ('Une petite promenade', 'Ce matin, Léa va au marché. Elle voit beaucoup de monde et entend de la musique. Léa achète du pain frais et retrouve son ami Hugo. Ils se promènent au bord de l’eau. Le soleil brille et il fait doux. Le soir, Léa raconte sa journée à sa famille.'),
             'es-CL': ('Una tarde tranquila', 'Sofía sale a caminar por el barrio. Pasa por una feria y compra pan y palta. Después se junta con una amiga en una plaza. Conversan un rato y miran el cielo. Cuando baja el sol, vuelven a casa contentas.'),
         }
         title, story = samples.get(code, samples['de'])
@@ -742,6 +744,7 @@ class Handler(SimpleHTTPRequestHandler):
             'en': [('outing', 'a short trip taken for enjoyment', 'outing'), ('stroll', 'to walk slowly and comfortably', 'stroll')],
             'ja': [('公園', 'park', '公園'), ('買う', 'to buy', '買います')],
             'ru': [('рынок', 'market', 'рынок'), ('хлеб', 'bread', 'хлеб')],
+            'fr': [('marché', 'market', 'marché'), ('pain', 'bread', 'pain')],
             'es-CL': [('feria', 'market', 'feria'), ('palta', 'avocado', 'palta')],
         }
         glossary = [{'word': word, 'meaning': meaning, 'forms': [form]}
@@ -808,7 +811,7 @@ def draft_request(text):
     match = re.match(r'Write a story for a learner of (\w+) at ', str(text or ''))
     if not match:
         return {}
-    codes = {'German': 'de', 'English': 'en', 'Japanese': 'ja', 'Russian': 'ru', 'Spanish': 'es-CL'}
+    codes = {'German': 'de', 'English': 'en', 'Japanese': 'ja', 'Russian': 'ru', 'Spanish': 'es-CL', 'French': 'fr'}
     return {'languageCode': codes.get(match[1], 'de'), 'scope': 'chapter' if '\nWrite a chapter ' in text else 'scene'}
 
 

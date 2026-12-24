@@ -17,7 +17,7 @@ const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 // Fixed: changing a case makes scores incomparable with earlier runs. Add cases instead.
 // Spanish is `es`, with no region and no locale text; the app's default locale (es-CL) is not tested. Until 2026-12-16 the code was `es-CL`.
-const LANGUAGES = {de: 'German', en: 'English', ja: 'Japanese', ru: 'Russian', es: 'Spanish'};
+const LANGUAGES = {de: 'German', en: 'English', ja: 'Japanese', ru: 'Russian', es: 'Spanish', fr: 'French'};
 // Prompts are tuned on the validation topics and judged on the test topics (story-benchmark/README.md). The stress topics
 // are watched but never averaged.
 const TOPIC_SETS = {
