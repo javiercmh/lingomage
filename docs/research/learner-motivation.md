@@ -46,14 +46,23 @@ Spacing and repeated encounters are reviewed in [spaced retrieval](spaced-review
 | `barcroft2015RetrievalReading` ([DOI](https://doi.org/10.1111/flan.12139)) | Experiment, 74 intermediate learners of English | Retrieving a word during reading, after one gloss, raised vocabulary learning | Written recall of the word form during one text, not meaning recall afterwards |
 | `vanDenBroekEtAl2022RetrievalContext` ([DOI](https://doi.org/10.1111/cogs.13135)) | Two experiments, small samples of adults (the record gives n = 24), 1–2 days | Retrieval and inference in a story both raised retention; retrieval was no better than inference | Small laboratory samples; counter-signal against assuming recall always beats context |
 
+## Reminders
+
+Added 2026-12-24 through web search, not Consensus; read as search summaries of the records, not full texts.
+
+| Source | Design, sample | Finding | Limits for LingoMage |
+| --- | --- | --- | --- |
+| `bellEtAl2023Notifications` ([DOI](https://doi.org/10.2196/38342)) | Micro-randomized trial, 350 new users of an alcohol reduction app, 30 days | A notification made opening the app in the next hour about 3.5 times as likely; time to disengagement did not differ between arms | Health app; a fixed daily notification, not chosen weekdays |
+| `stawarzEtAl2015Reminders` ([DOI](https://doi.org/10.1145/2702123.2702230)) | Four-week study of habit formation, with a review of 115 habit apps | Reminders supported repetition but hindered automaticity; event-based cues increased it | Small study, not language learning |
+
 ## Applicability to Profile
 
 - **Direct evidence:** none. Nothing here evaluates LingoMage, a story-reading app with these features, or their combination.
-- **Extrapolated:** showing recorded days and an optional weekly goal may help some learners return; not headlining consecutive days avoids showing a broken streak; optional meaning recall of looked-up words may help retention.
-- **Product assumptions, not findings:** a reading day is at least one minute; weeks start on Monday; a run shows from three days; the gaps before a word returns and their doubling, the size limit and the order of revisit cards.
+- **Extrapolated:** showing recorded days and an optional weekly goal may help some learners return; optional reminders may prompt a visit; not headlining consecutive days avoids showing a broken streak; optional meaning recall of looked-up words may help retention.
+- **Product assumptions, not findings:** a reading day is at least one minute; the week is the last 7 days; a run shows from three days; the gaps before a word returns and their doubling, the size limit and the order of revisit cards.
 - **Unsupported:** that any Profile graph improves learning, that an optional goal will raise use on average, and any specific schedule.
 - **Not adopted:** points, badges, leaderboards, notifications about missed days.
 
 ## Decision link
 
-[PED-008](../pedagogy/PED-008-weekly-reading-rhythm.md) (weekly reading days and goal) and [PED-009](../pedagogy/PED-009-revisit-cards.md) (revisit cards).
+[PED-008](../pedagogy/PED-008-weekly-reading-rhythm.md) (reading days, goal and reminders) and [PED-009](../pedagogy/PED-009-revisit-cards.md) (revisit cards).

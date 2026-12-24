@@ -429,6 +429,11 @@ export function canScheduleExactly() {
   return !!(N && typeof N.canScheduleExactNotifications === 'function' && N.canScheduleExactNotifications());
 }
 
+// Hosts before level 17 schedule nothing without exact-alarm access; newer ones fall back to approximate delivery.
+export function needsExactAlarmAccess() {
+  return canScheduleWhileClosed && typeof N.canScheduleInexactNotifications !== 'function' && !canScheduleExactly();
+}
+
 export function requestExactNotificationPermission() {
   return !!(N && typeof N.requestExactNotificationPermission === 'function' && N.requestExactNotificationPermission());
 }

@@ -13,6 +13,7 @@ import { createDisplayLanguage } from './core/display-language.js';
 import { createThemeControl, normalizeTheme } from './core/theme.js';
 import { unsavedWorkReason } from './core/settings-feedback.js';
 import { createStatsView } from './screens/stats-view.js';
+import { createReadingReminders } from './tracking/reading-reminders.js';
 import { createWordHelp } from './screens/word-help.js';
 import { createLanguageSettings } from './screens/language-settings.js';
 import { createLanguagesPage } from './screens/languages-page.js';
@@ -119,7 +120,7 @@ const state = {
   appLanguage: 'en', explanationLanguage: 'app', explanationLanguages: {}, theme: 'dark',
   languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', lightModel: '',
   photoModel: '', imagesSupported: false, deviceTextRecognition: false, lightTasks: null, splitNotes: true, concurrentRequests: true,
-  pullToCheckUpdates: true, noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true, aiNoticeSeen: false, weeklyReadingDays: 0, lastReadStoryId: '',
+  pullToCheckUpdates: true, noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true, aiNoticeSeen: false, weeklyReadingDays: 0, readingReminder: null,
   shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1, followAlong: true,
   // AI models offered by the host
   models: [],
@@ -838,11 +839,12 @@ const {
 // Revisit cards (PED-009) store when a word was revisited instead of recording a lookup; listening stores nothing.
 const revisitCards = createVocabWarmup({ SPEECH_LANGUAGES, state, toast,
   signals: { record: ({ language, word, action }) => { if (action === 'warmup') signals.revisit(language, word); } } });
+const readingReminders = createReadingReminders({ state, usage });
 const {
   endRevisit, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startStatsRefresh, stopStatsRefresh
 } = createStatsView({
-  $, LANGUAGES: LANGUAGE_LABELS, SPEECH_LANGUAGES, openStory: story => openReader(story), revisitCards, signals, state, toast,
-  trySaveSettings: () => trySaveSettings(), usage, wordHelp: { panel: card => wordHelp.panel(card) }
+  $, LANGUAGES: LANGUAGE_LABELS, SPEECH_LANGUAGES, revisitCards, signals, state, toast,
+  trySaveSettings: () => trySaveSettings(), syncReminders: () => readingReminders.sync(), usage, wordHelp: { panel: card => wordHelp.panel(card) }
 });
 const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, signals, state, toast });
 const {
@@ -917,10 +919,8 @@ const {
   stopSpeech: (...args) => stopSpeech(...args), toast, trySaveSettings, usage
 });
 // Opening a story ends its warm-up offer (PED-006).
-// The story read last is what Profile offers to continue (PED-008).
 function openReader(story) {
   vocabWarmup.release(story.id);
-  if (state.lastReadStoryId !== story.id && !state.storageBlocked) { state.lastReadStoryId = story.id; trySaveSettings(); }
   return openReaderView(story);
 }
 const {
@@ -1087,7 +1087,7 @@ $('reader-share').addEventListener('click', () => {
 $('reader-dialog').addEventListener('click', event => { if (event.target === $('reader-dialog')) $('reader-dialog').close(); });
 state.stories = JSON.parse(JSON.stringify(workspaceStorage.load('data/stories.json').value));
 loadReaderPositions();
-const settings = workspaceStorage.load('data/settings.json').value; state.providerId = settings.providerId || ''; state.model = settings.model || PREFERRED_MODEL; state.lightModel = settings.lightModel || ''; state.photoModel = settings.photoModel || ''; state.lightTasks = lightTasks(settings); state.splitNotes = settings.splitNotes !== false; state.concurrentRequests = settings.concurrentRequests !== false; state.noteDensity = NOTE_DENSITIES.includes(settings.noteDensity) ? settings.noteDensity : DEFAULT_NOTE_DENSITY; state.retryBrokenReplies = settings.retryBrokenReplies !== false; state.notifyWhenReady = settings.notifyWhenReady === true; state.aiNoticeSeen = settings.aiNoticeSeen === true; state.weeklyReadingDays = settings.weeklyReadingDays || 0; state.lastReadStoryId = settings.lastReadStoryId || '';
+const settings = workspaceStorage.load('data/settings.json').value; state.providerId = settings.providerId || ''; state.model = settings.model || PREFERRED_MODEL; state.lightModel = settings.lightModel || ''; state.photoModel = settings.photoModel || ''; state.lightTasks = lightTasks(settings); state.splitNotes = settings.splitNotes !== false; state.concurrentRequests = settings.concurrentRequests !== false; state.noteDensity = NOTE_DENSITIES.includes(settings.noteDensity) ? settings.noteDensity : DEFAULT_NOTE_DENSITY; state.retryBrokenReplies = settings.retryBrokenReplies !== false; state.notifyWhenReady = settings.notifyWhenReady === true; state.aiNoticeSeen = settings.aiNoticeSeen === true; state.weeklyReadingDays = settings.weeklyReadingDays || 0; state.readingReminder = settings.readingReminder || null;
 state.appLanguage = settings.appLanguage || 'en'; state.explanationLanguage = settings.explanationLanguage || 'app';
 state.theme = normalizeTheme(settings.theme);
 state.furigana = settings.readingPreferences?.furigana !== false;
@@ -1139,15 +1139,19 @@ usage.setVisible(document.visibilityState === 'visible');
 document.addEventListener('visibilitychange', () => {
   const visible = document.visibilityState === 'visible';
   usage.setVisible(visible);
+  readingReminders.sync(); // reading just counted, or the day has moved on
   if (!visible) stopStatsRefresh(); else if ($('view-profile').classList.contains('active')) { renderStats(); startStatsRefresh(); }
 });
 window.addEventListener('pagehide', () => usage.setVisible(false));
+// Reading reminders follow what was read (PED-008).
+setInterval(() => readingReminders.sync(), 30000).unref?.(); // Node tests: never keep the process alive
 window.addEventListener('pageshow', () => usage.setVisible(document.visibilityState === 'visible'));
 document.addEventListener('scroll',scheduleRecoveryVisibility,{capture:true,passive:true});
 document.addEventListener('toggle',scheduleRecoveryVisibility,true);
 window.visualViewport?.addEventListener('resize',scheduleRecoveryVisibility);
 initializePipeline();
 showStorageErrors();
+readingReminders.sync(); // only after unreadable stores are known and the language is set
 refreshModels().finally(() => syncImportSubtitle());
 paintNotificationControls();
 

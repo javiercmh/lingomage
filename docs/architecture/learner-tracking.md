@@ -4,7 +4,7 @@ How time in the app, lookups and probable reading are measured and stored. Ratio
 
 ## Time tracking
 
-Profile → My practice shows one week card, which counts reading days (at least one minute of `reading` across languages, Monday to Sunday; [PED-008](../pedagogy/PED-008-weekly-reading-rhythm.md)). App time, activities and languages are still recorded but no longer listed. Counting rules (product decisions, not learning evidence):
+Profile → My practice shows one week card, which counts reading days (at least one minute of `reading` across languages, over the last 7 days; [PED-008](../pedagogy/PED-008-weekly-reading-rhythm.md)). App time, activities and languages are still recorded but no longer listed. Counting rules (product decisions, not learning evidence):
 
 - **App time:** page visible, no idle timeout.
 - **Reading** (activity `reading`, story language): visible time with the reader open, including notes, explanations, selection and listening. It is a subset of app time, never added separately.

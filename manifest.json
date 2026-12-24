@@ -9,6 +9,7 @@
   "main": "index.html",
   "files": [
     "icon.png",
+    "icon-notification.png",
     "index.html",
     "css/style.css",
     "js/app.js",
@@ -101,6 +102,7 @@
     "js/core/selection-menu.js",
     "js/core/back-navigation.js",
     "js/reader/reader-activation.js",
+    "js/tracking/reading-reminders.js",
     "js/tracking/usage-stats.js",
     "js/tracking/usage-tracker.js",
     "data/usage.json",
@@ -150,6 +152,7 @@
     },
     "managedFiles": [
       "icon.png",
+      "icon-notification.png",
       "index.html",
       "css/style.css",
       "js/app.js",
@@ -238,6 +241,7 @@
       "js/core/selection-menu.js",
       "js/core/back-navigation.js",
       "js/reader/reader-activation.js",
+      "js/tracking/reading-reminders.js",
       "js/tracking/usage-stats.js",
       "js/tracking/usage-tracker.js",
       "js/tracking/consultation-signals.js",
@@ -335,6 +339,12 @@
       "src": "icon.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "icon-notification.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "monochrome"
     }
   ]
 }

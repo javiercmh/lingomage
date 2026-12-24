@@ -9,11 +9,11 @@
 
 Profile showed time totals but nothing that encouraged the learner to return. The learner asked for progress to be motivating, chose this design from rendered options (2026-12-23), and keeps the totals below it.
 
-- **Reading days this week**, Monday to Sunday, with a bar per day. A reading day has at least one minute of reading time, all languages together.
-- **After a break**, a week with no reading day yet shows last week's figures and the days left; after two weeks or more it shows no figure. It never shows a zero or a lost streak, and a week without reading shows no goal count.
+- **Reading days of the last 7 days**, today included, with a bar per day. A reading day has at least one minute of reading time, all languages together.
+- **After a break** of 7 days it shows no figure. It never shows a zero or a lost streak.
 - **A run of consecutive days** is one quiet line, only while intact and from three days.
-- **A weekly goal** of one to seven days, off unless the learner sets it. The current week shows the count against it; a missed goal is never reported once the week is over, and goal history is not kept.
-- **Continue reading** opens the story opened last. This is a design choice with no research claim.
+- **A reading goal** of one to seven days, off unless the learner sets it, counted over the same 7 days and shown as a bar with one part per day of the goal. The count can fall overnight as a day leaves them, so a reached goal can open again; nothing announces that, and goal history is not kept.
+- **Reading reminders**, off unless the learner turns them on: a notification on the chosen weekdays at one time, until turned off. Two skips, both on at first: a reading day already today, and the reading goal met over the last 7 days. The text is the same every time and never mentions missed days or counts.
 
 The figures are facts about use. They are never presented as learning or progress in the language.
 
@@ -27,10 +27,13 @@ Full notes: [learner motivation review](../research/learner-motivation.md).
 - Goals and dashboards have not been shown to raise test scores (`heLoewen2022GoalsFeedback`, `kaliisaEtAl2024Dashboards`).
 - [PED-007](PED-007-story-question.md) removed a displayed reading goal at the learner's request. That goal was a purpose for one story; this one is a count of days the learner sets.
 
+- **Reminders:** in a trial in an alcohol reduction app, a notification made opening the app within the hour more likely without changing how soon people disengaged (`bellEtAl2023Notifications`, [DOI](https://doi.org/10.2196/38342)); in a four-week habit study, reminders supported repetition and hindered automaticity (`stawarzEtAl2015Reminders`, [DOI](https://doi.org/10.1145/2702123.2702230)). Neither concerns reading or language learning, so reminders are offered for learners who want them.
+
 ## Implementation
 
 - `weekSummary` in `js/tracking/usage-stats.js`; the card in `js/screens/stats-view.js`. No new tracking: it reads `data/usage.json`.
-- Settings `weeklyReadingDays` and `lastReadStoryId` ([data and storage](../architecture/data-and-storage.md)).
+- Setting `weeklyReadingDays` ([data and storage](../architecture/data-and-storage.md)).
+- Reminders: `js/tracking/reading-reminders.js`, setting `readingReminder`. The host schedules single notifications, and a met goal lapses as days leave the last 7, so LingoMage schedules each date for 8 weeks ahead and tops up while it runs; after 8 weeks closed they stop. Android delivery is approximate (host level 17): a reminder can arrive up to an hour late (longer under battery restrictions), and reading with LingoMage open before it arrives cancels it. Older hosts need exact-alarm access as well as notification permission. Tests in `tests/reading-reminders.mjs`.
 - Rules in [`DESIGN.md`](../../DESIGN.md#profile); tests in `tests/profile-rhythm.mjs`. No prompt change.
 
 ## Alternatives and revisit conditions
@@ -42,3 +45,6 @@ Revisit if learners find the goal or the run stressful or ignore them, if readin
 ## Decision history
 
 - 2026-12-23: implemented.
+- 2026-12-24: the learner replaced the Monday-to-Sunday week with the last 7 days. Last week's figures after a break, the days left and the week's end went with it.
+- 2026-12-24: from rendered options the learner chose a progress bar, a Reading goal row opening a sheet where tapping a bar sets the days, and no row for continuing the last story.
+- 2026-12-24: added reading reminders, on set weekdays only; the learner dropped reminders that follow the goal, chose plain wording and both skips.

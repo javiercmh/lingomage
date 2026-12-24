@@ -58,25 +58,20 @@ export function summarize(usage, range, today, languageOrder = []) {
 }
 
 // Profile's weekly rhythm (PED-008). A reading day has at least this much reading across all languages; shorter
-// visits count for nothing in the bars, the count or the run. Weeks run Monday to Sunday. Product assumptions.
+// visits count for nothing in the bars, the count or the run. The week is the last 7 days, today included. Product
+// assumptions.
 export const READING_DAY_MS = 60000;
 const readingOn = (usage, key) => {
   const ms = Object.values(usage.days[key]?.languages || {}).reduce((sum, activities) => sum + (activities.reading || 0), 0);
   return ms >= READING_DAY_MS ? ms : 0;
 };
-// The week to show: this one once it has a reading day, else last week, else neither ('none'), so a break never
-// shows as a zero. `run` counts consecutive reading days ending today, or yesterday while today has none yet.
+// The last 7 days, oldest first. With no reading day among them `count` is 0 and Profile shows no figure, so a break
+// never shows as a zero. `run` counts consecutive reading days ending today, or yesterday while today has none yet.
 export function weekSummary(usage, today) {
-  const [year, month, date] = today.split('-').map(Number), weekday = (new Date(Date.UTC(year, month - 1, date)).getUTCDay() + 6) % 7;
-  const monday = shiftDateKey(today, -weekday);
-  const week = start => Array.from({length: 7}, (_, index) => { const key = shiftDateKey(start, index); return {date: key, ms: key > today ? 0 : readingOn(usage, key)}; });
-  const count = days => days.filter(day => day.ms).length;
-  const current = week(monday), previous = week(shiftDateKey(monday, -7));
-  const view = count(current) ? 'current' : count(previous) ? 'last' : 'none';
-  const days = view === 'last' ? previous : current;
+  const days = Array.from({length: 7}, (_, index) => { const date = shiftDateKey(today, index - 6); return {date, ms: readingOn(usage, date)}; });
   let run = 0;
   for (let key = readingOn(usage, today) ? today : shiftDateKey(today, -1); readingOn(usage, key); key = shiftDateKey(key, -1)) run++;
-  return {view, days, count: count(days), daysLeft: 7 - weekday, run};
+  return {days, count: days.filter(day => day.ms).length, run};
 }
 
 // Empty state only for no recorded time at all; any positive total is shown (as "Less than 1 minute" below 60 s).

@@ -2,28 +2,28 @@
 // The code is the former app.js section, moved verbatim; app.js calls createStatsView where it used to be.
 import { appLanguage, localize, t, tn } from '../core/i18n.js';
 import { weekSummary, formatDuration } from '../tracking/usage-stats.js';
-import { speech } from '../bridge.js';
+import { speech, canScheduleWhileClosed, needsExactAlarmAccess, hasNotificationPermission, openNotificationSettings, requestExactNotificationPermission, requestNotificationPermission } from '../bridge.js';
+import { normalizeReminder, weekdayIndex } from '../tracking/reading-reminders.js';
 import { prepareSpeechOptions } from '../reader/reader-speech.js';
 import { selectedLocale } from '../core/locales.js';
 
 export function createStatsView({
-  $, LANGUAGES, SPEECH_LANGUAGES, openStory, revisitCards, signals, wordHelp, state, toast, trySaveSettings, usage
+  $, LANGUAGES, SPEECH_LANGUAGES, revisitCards, signals, wordHelp, state, toast, trySaveSettings, syncReminders, usage
 }) {
   // The week card is replaced only when its figures change, so focus and screen readers are undisturbed.
   let statsTimer = 0;
   function startStatsRefresh() { stopStatsRefresh(); statsTimer = setInterval(renderStats, 10000); }
   function stopStatsRefresh() { clearInterval(statsTimer); statsTimer = 0; }
-  // Weekly rhythm (PED-008): reading days of this week (or last week after a break), an optional goal and the story
-  // read last. Days are usage facts, never a claim about learning. The card has its own signature so the ten-second
-  // refresh leaves an open goal chooser alone.
-  let weekSignature = '', choosingGoal = false;
+  // Weekly rhythm (PED-008): reading days of the last 7 days, an optional goal for them. Days are usage facts, never a claim
+  // about learning. The card has its own signature so the ten-second refresh replaces it only when something changed.
+  let weekSignature = '';
   const element = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value ?? '' });
   const readingDays = n => tn(n, '{n} reading day', '{n} reading days');
   const weekday = (key, width) => new Date(`${key}T12:00:00Z`).toLocaleDateString(appLanguage() === 'en' ? 'en' : appLanguage(), { weekday: width, timeZone: 'UTC' });
   function weekChart(week, today) {
     const chart = element('div', 'week-bars'), most = Math.max(...week.days.map(day => day.ms), 1);
     chart.setAttribute('role', 'img');
-    chart.setAttribute('aria-label', localize(week.days.filter(day => day.date <= today).map(day => `${weekday(day.date, 'long')}: ${day.ms ? formatDuration(day.ms) : t('no reading')}`).join(', ')));
+    chart.setAttribute('aria-label', localize(week.days.map(day => `${weekday(day.date, 'long')}: ${day.ms ? formatDuration(day.ms) : t('no reading')}`).join(', ')));
     let labelled = false;
     for (const day of week.days) {
       const column = element('div', day.date === today ? 'week-day is-today' : 'week-day'), plot = element('div', 'week-plot');
@@ -36,60 +36,142 @@ export function createStatsView({
     }
     return chart;
   }
+  const goalValue = () => Math.min(7, Math.max(0, Math.trunc(state.weeklyReadingDays || 0)));
+  const ofSeven = goal => tn(goal, '{n} of 7 days', '{n} of 7 days');
+  const segments = (count, filled) => Array.from({ length: count }, (_, index) => element('i', index < filled ? 'is-on' : ''));
+  // The goal sheet: tapping the nth part of the bar makes n reading days the goal, saved at once.
+  function renderGoalSheet() {
+    const body = $('week-goal-body'), goal = goalValue();
+    const focused = body.contains(document.activeElement) ? document.activeElement.dataset?.key : '';
+    body.textContent = '';
+    const bar = element('div', 'week-goal-bar'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', t('Reading goal'));
+    segments(7, goal).forEach((part, index) => {
+      const button = element('button', 'week-goal-part'); button.type = 'button'; button.dataset.key = `goal-${index + 1}`;
+      button.setAttribute('aria-label', readingDays(index + 1)); button.setAttribute('aria-pressed', String(goal === index + 1));
+      button.append(part); button.addEventListener('click', () => saveGoal(index + 1)); bar.append(button);
+    });
+    body.append(element('p', 'week-goal-value', goal ? ofSeven(goal) : t('No goal')), bar);
+    if (!goal) body.append(element('p', 'helper', t('Tap the bar to set a goal.')));
+    else {
+      const remove = element('button', 'small-btn small-btn-quiet week-goal-remove', t('Remove goal')); remove.type = 'button';
+      remove.addEventListener('click', () => { saveGoal(0); body.querySelector('[data-key="goal-1"]')?.focus(); });
+      body.append(remove);
+    }
+    if (focused) body.querySelector(`[data-key="${focused}"]`)?.focus({ preventScroll: true });
+    renderReminders();
+  }
+  // Reading reminders (PED-008) sit under the goal. Hosts that cannot schedule have no such section.
+  let reminderSignature = '', allowAsked = false;
+  // Seven days from a Monday, for weekday names in the App language.
+  const weekdayKeys = Array.from({ length: 7 }, (_, index) => `2024-01-0${index + 1}`);
+  function saveReminder(change) {
+    const previous = state.readingReminder, next = { ...normalizeReminder(previous), ...change };
+    state.readingReminder = next;
+    if (!trySaveSettings()) state.readingReminder = previous;
+    // Android shows its prompt only in context, when the learner turns reminders on.
+    else if (change.on && !hasNotificationPermission()) requestNotificationPermission();
+    syncReminders(); renderReminders(); renderWeek();
+  }
+  function switchRow(key, label, checked, apply) {
+    const row = element('label', 'switch-row week-reminder-switch'), input = element('input', 'switch');
+    input.type = 'checkbox'; input.setAttribute('role', 'switch'); input.checked = checked; input.dataset.key = key;
+    input.addEventListener('change', () => apply(input.checked));
+    row.append(element('span', '', label), input);
+    return row;
+  }
+  function permissionNote(message, action, run) {
+    const note = element('div', 'week-reminder-permission'), button = element('button', 'small-btn', action);
+    button.type = 'button'; button.dataset.key = 'reminder-permission'; button.addEventListener('click', run);
+    note.append(element('p', 'helper', message), button);
+    return note;
+  }
+  function renderReminders() {
+    const body = $('week-reminder-body');
+    body.hidden = !canScheduleWhileClosed;
+    if (body.hidden) return;
+    const reminder = normalizeReminder(state.readingReminder), goal = goalValue();
+    const allowed = !reminder.on || hasNotificationPermission(), exact = !reminder.on || !needsExactAlarmAccess();
+    const signature = JSON.stringify([reminder, goal > 0, allowed, exact, appLanguage()]);
+    if (signature === reminderSignature) return;
+    reminderSignature = signature;
+    const focused = body.contains(document.activeElement) ? document.activeElement.dataset?.key : '';
+    body.textContent = '';
+    body.append(switchRow('reminder-on', t('Reading reminders'), reminder.on, on => saveReminder({ on })));
+    if (reminder.on) {
+      if (!allowed) body.append(permissionNote(t('Notifications are off for LingoMage.'), t('Allow'), () => {
+        // Android stops showing its prompt after refusals; the second try opens the settings instead.
+        if (allowAsked && openNotificationSettings()) return;
+        allowAsked = true; requestNotificationPermission();
+      }));
+      else if (!exact) body.append(permissionNote(t('Android also needs “Alarms & reminders” access for reminders.'), t('Open settings'), () => requestExactNotificationPermission()));
+      const days = element('div', 'week-reminder-days'); days.setAttribute('role', 'group'); days.setAttribute('aria-label', t('Reminder days'));
+      for (const key of weekdayKeys) {
+        const index = weekdayIndex(key), on = reminder.days.includes(index), button = element('button', 'week-reminder-day', weekday(key, 'short'));
+        button.type = 'button'; button.dataset.key = `reminder-day-${index}`;
+        button.setAttribute('aria-label', weekday(key, 'long')); button.setAttribute('aria-pressed', String(on));
+        button.addEventListener('click', () => saveReminder({ days: on ? reminder.days.filter(day => day !== index) : [...reminder.days, index].sort() }));
+        days.append(button);
+      }
+      body.append(days);
+      if (!reminder.days.length) body.append(element('p', 'helper', t('Choose at least one day.')));
+      const time = element('label', 'week-reminder-time'), input = element('input', 'field');
+      input.type = 'time'; input.value = reminder.time; input.dataset.key = 'reminder-time';
+      input.addEventListener('change', () => { if (input.value) saveReminder({ time: input.value }); });
+      time.append(element('span', '', t('Time')), input); body.append(time);
+      body.append(switchRow('reminder-skip-read', t('Skip if I’ve already read today'), reminder.skipRead, skipRead => saveReminder({ skipRead })));
+      if (goal) body.append(switchRow('reminder-skip-goal', t('Skip if I’ve met my reading goal'), reminder.skipGoal, skipGoal => saveReminder({ skipGoal })));
+    }
+    if (focused) body.querySelector(`[data-key="${focused}"]`)?.focus({ preventScroll: true });
+  }
+  // The learner allows notifications or alarms outside the page; repaint the open sheet when they come back.
+  const repaintPermission = () => { if ($('week-goal-dialog').open) { renderReminders(); syncReminders(); } };
+  window.addEventListener('app2:notifperm', repaintPermission);
+  document.addEventListener?.('visibilitychange', () => { if (document.visibilityState === 'visible') repaintPermission(); });
   function saveGoal(value) {
     state.weeklyReadingDays = value;
     trySaveSettings(); // a failed save restores the old goal and shows the settings notice
-    weekSignature = ''; renderWeek(); // the chooser stays open, so arrow keys can pass through values; the button closes it
+    syncReminders(); renderWeek(); renderGoalSheet();
   }
+  $('week-goal-close').addEventListener('click', () => $('week-goal-dialog').close());
+  $('week-goal-dialog').addEventListener('click', event => { if (event.target === event.currentTarget) event.currentTarget.close(); });
+  $('week-goal-dialog').addEventListener('close', () => $('week-content').querySelector('[data-key="week-goal"]')?.focus({ preventScroll: true }));
   function renderWeek() {
     const content = $('week-content'), today = usage.today();
-    const week = weekSummary(usage.data, today), goal = Math.min(7, Math.max(0, Math.trunc(state.weeklyReadingDays || 0)));
-    const story = state.stories.find(item => item.id === state.lastReadStoryId);
-    const signature = JSON.stringify([today, week.view, week.days.map(day => Math.floor(day.ms / 60000)), week.run, goal, choosingGoal, story?.id || '', story?.title || '']);
+    const week = weekSummary(usage.data, today), goal = goalValue();
+    const reminder = normalizeReminder(state.readingReminder), reminderText = !canScheduleWhileClosed ? '' : reminder.on ? t('Reminder {time}', { time: reminder.time }) : t('No reminder');
+    const signature = JSON.stringify([today, week.days.map(day => Math.floor(day.ms / 60000)), week.run, goal, reminderText]);
     if (signature === weekSignature) return;
     weekSignature = signature;
     const focusedKey = content.contains(document.activeElement) ? document.activeElement.dataset?.key : '';
     content.textContent = '';
     const card = element('section', 'panel stats-section week-section'); content.append(card);
-    card.append(element('h4', 'settings-section-label', week.view === 'last' ? t('Last week') : t('This week')));
-    if (week.view === 'none') card.append(element('p', 'helper', t('Your reading days for the week appear here.')));
+    card.append(element('h4', 'settings-section-label', t('Last 7 days')));
+    if (!week.count) card.append(element('p', 'helper', t('Your reading days of the last 7 days appear here.')));
     else {
-      const open = week.view === 'current' && goal > week.count;
+      const open = goal > week.count;
       card.append(element('p', 'stats-total', open ? tn(goal, '{count} of {n} reading day', '{count} of {n} reading days', { count: week.count }) : readingDays(week.count)));
-      if (week.view === 'last') card.append(element('p', 'helper', tn(week.daysLeft, '{n} day left in this week.', '{n} days left in this week.')));
-      else if (open) card.append(element('p', 'helper', t('Your goal for the week ending Sunday.')));
-      else if (goal) card.append(element('p', 'helper', tn(goal, 'You reached your goal of {n} reading day.', 'You reached your goal of {n} reading days.')));
+      if (goal) {
+        const progress = element('div', 'week-progress'); progress.setAttribute('aria-hidden', 'true');
+        progress.append(...segments(goal, week.count)); card.append(progress);
+        if (!open) card.append(element('p', 'helper', tn(goal, 'You reached your goal of {n} reading day.', 'You reached your goal of {n} reading days.')));
+      }
       card.append(weekChart(week, today));
       if (week.run >= 3) card.append(element('p', 'helper week-run', tn(week.run, '{n} day in a row so far.', '{n} days in a row so far.')));
     }
-    const change = element('button', 'small-btn small-btn-quiet week-goal-btn', goal ? t('Change goal') : t('Set a weekly goal'));
-    change.type = 'button'; change.dataset.key = 'week-goal'; change.setAttribute('aria-expanded', String(choosingGoal));
-    change.addEventListener('click', () => { choosingGoal = !choosingGoal; renderWeek(); content.querySelector(choosingGoal ? '[data-key="week-goal-select"]' : '[data-key="week-goal"]')?.focus({ preventScroll: true }); });
-    card.append(change);
-    if (choosingGoal) {
-      const label = element('label', 'field-label week-goal-label', t('Weekly goal')), select = element('select', 'field week-goal-select');
-      select.id = label.htmlFor = 'week-goal-select'; select.dataset.key = 'week-goal-select';
-      for (let n = 0; n <= 7; n++) select.append(Object.assign(document.createElement('option'), { value: String(n), textContent: n ? readingDays(n) : t('No goal') }));
-      select.value = String(goal);
-      select.addEventListener('change', () => saveGoal(Number(select.value)));
-      card.append(label, select);
-    }
-    if (story) {
-      const next = element('button', 'model-row settings-destination week-continue'); next.type = 'button'; next.dataset.key = 'week-continue';
-      const text = element('span', 'share-row-text'), title = element('small', 'helper', story.title);
-      title.lang = selectedLocale(story.language, state.languageLocales) || SPEECH_LANGUAGES[story.language] || '';
-      text.append(element('b', '', t('Continue reading')), title);
-      next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
-      next.prepend(text);
-      next.addEventListener('click', () => openStory(story));
-      card.append(next);
-    }
+    const row = element('button', 'model-row settings-destination week-goal-row'); row.type = 'button'; row.dataset.key = 'week-goal';
+    const text = element('span', 'share-row-text');
+    text.append(element('b', '', t('Reading goal')), element('small', 'helper', [goal ? ofSeven(goal) : t('Not set'), reminderText].filter(Boolean).join(' · ')));
+    row.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    row.prepend(text);
+    row.addEventListener('click', () => { renderGoalSheet(); $('week-goal-dialog').showModal(); $('week-goal-close').focus(); });
+    card.append(row);
     if (focusedKey) content.querySelector(`[data-key="${focusedKey}"]`)?.focus({ preventScroll: true });
   }
   function renderStats() {
     if (!$('view-profile').classList.contains('active')) return;
     usage.observe();
     renderWeek();
+    if ($('week-goal-dialog').open) renderReminders();
   }
   function renderUsageStatus(status) {
     const message = status.blocked ? localize(`${status.loadError} Time is still counted for this session but is not saved until the file loads.`)

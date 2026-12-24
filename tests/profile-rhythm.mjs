@@ -10,34 +10,31 @@ import { validSignals, validSettings, emptySignals, settingsSnapshot, mergeSetti
 
 const usageOf = minutes => ({ version: 1, days: Object.fromEntries(Object.entries(minutes).map(([date, n]) => [date, { app: n * 60000, languages: { de: { reading: n * 60000 } } }])) });
 
-// 1. Weeks run Monday to Sunday; 2026-12-23 is a Wednesday.
+// 1. The week is the last 7 days, today included, across a Monday; 2026-12-23 is a Wednesday.
 {
-  const week = weekSummary(usageOf({ '2026-12-20': 9, '2026-12-21': 5, '2026-12-22': 7, '2026-12-25': 30 }), '2026-12-23');
-  assert.equal(week.view, 'current');
-  assert.deepEqual(week.days.map(day => day.date), ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27']);
-  assert.equal(week.count, 2, 'Sunday belongs to last week and a future date counts nowhere');
-  assert.equal(week.daysLeft, 5);
-  assert.equal(week.run, 3, 'a day not yet read today does not end the run');
+  const week = weekSummary(usageOf({ '2026-12-16': 9, '2026-12-17': 5, '2026-12-21': 5, '2026-12-22': 7, '2026-12-25': 30 }), '2026-12-23');
+  assert.deepEqual(week.days.map(day => day.date), ['2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23']);
+  assert.equal(week.count, 3, '6 days ago counts, 7 days ago and a future date do not');
+  assert.equal(week.run, 2, 'a day not yet read today does not end the run');
 }
-// Under a minute is not a reading day; a break shows last week, a longer one shows no figure.
+// Under a minute is not a reading day; 7 days without one leave no figure.
 {
   const usage = usageOf({ '2026-12-14': 4, '2026-12-17': 6 });
   usage.days['2026-12-22'] = { app: 59999, languages: { de: { reading: 59999 } } };
-  const last = weekSummary(usage, '2026-12-23');
-  assert.deepEqual([last.view, last.count, last.run], ['last', 2, 0]);
-  assert.equal(weekSummary(usage, '2027-01-06').view, 'none');
+  assert.equal(weekSummary(usage, '2026-12-23').count, 1);
+  assert.equal(weekSummary(usage, '2026-12-24').count, 0, 'the day leaves the week overnight');
 }
 // Languages are summed within a day.
 assert.equal(weekSummary({ version: 1, days: { '2026-12-23': { app: 80000, languages: { de: { reading: 40000 }, ja: { reading: 40000 } } } } }, '2026-12-23').count, 1);
 
 // 2. The goal and the last read story are ordinary settings; other versions' values are not rejected.
-assert.equal(validSettings({ weeklyReadingDays: 4, lastReadStoryId: 's1' }), true);
+assert.equal(validSettings({ weeklyReadingDays: 4 }), true);
 assert.equal(validSettings({ weeklyReadingDays: 99 }), true, 'out of range is clamped on screen, never blocks the app');
 assert.equal(validSettings({ weeklyReadingDays: '4' }), false);
 {
   const state = { targetLanguages: {}, languageOrder: [], learnerProfiles: {}, languageExpectations: {}, standardizedLevels: {} };
   const snapshot = settingsSnapshot(state);
-  assert.deepEqual([snapshot.weeklyReadingDays, snapshot.lastReadStoryId], [0, '']);
+  assert.equal(snapshot.weeklyReadingDays, 0);
   const saved = settingsSnapshot({ ...state, weeklyReadingDays: 3 });
   assert.equal(mergeSettings({ weeklyReadingDays: 3 }, settingsSnapshot({ ...state, weeklyReadingDays: 5 }), saved).weeklyReadingDays, 5);
 }
@@ -100,6 +97,7 @@ const $ = id => {
   return elements.get(id);
 };
 $('view-profile').className = 'view active';
+Object.assign($('week-goal-dialog'), { showModal() { this.open = true; }, close() { this.open = false; } });
 dom.document.querySelectorAll = selector => dom.document.body.querySelectorAll(selector.split(' ').at(-1));
 
 let today = '2026-12-23';
@@ -107,50 +105,57 @@ const usage = { data: usageOf({ '2026-12-21': 5, '2026-12-22': 7 }), status: {},
 let disk = signalsOf([item('Werkstatt'), item('Fluss')]);
 const signals = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, 23, 12) }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) },
   persistence: { load: () => ({ status: 'valid', value: disk }), save: value => { disk = structuredClone(value); } } });
-const state = { languageOrder: ['de'], languageLocales: {}, stories: [{ id: 's1', title: 'Die Werkstatt', language: 'de' }], lastReadStoryId: 's1', weeklyReadingDays: 0 };
-const opened = [], toasts = [];
+const state = { languageOrder: ['de'], languageLocales: {}, stories: [], weeklyReadingDays: 0 };
+const toasts = [];
 let saves = 0;
 const revisitCards = createVocabWarmup({ SPEECH_LANGUAGES: { de: 'de-DE' }, state, toast() {},
   signals: { record: ({ language, word, action }) => { if (action === 'warmup') signals.revisit(language, word); } } });
 const helped = [];
 const wordHelp = { panel: card => { helped.push(card.word); return dom.document.createElement('div'); } };
 const view = createStatsView(deps({ wordHelp, $, LANGUAGES: { de: 'German' }, SPEECH_LANGUAGES: { de: 'de-DE' }, state, usage, signals, revisitCards, toast: message => toasts.push(message),
-  openStory: story => opened.push(story.id), trySaveSettings: () => { saves++; return true; } }));
+  trySaveSettings: () => { saves++; return true; } }));
 
 const week = () => $('week-content');
 const words = () => week().textContent;
 view.renderStats();
-assert.match(words(), /This week2 reading days/);
+assert.match(words(), /Last 7 days2 reading days/);
 assert.equal(week().querySelector('.week-bars').getAttribute('role'), 'img');
-assert.match(week().querySelector('.week-bars').getAttribute('aria-label'), /^Monday: 5 minutes, Tuesday: 7 minutes, Wednesday: no reading$/);
+assert.match(week().querySelector('.week-bars').getAttribute('aria-label'), /^Thursday: no reading, .*Monday: 5 minutes, Tuesday: 7 minutes, Wednesday: no reading$/);
 assert.doesNotMatch(words(), /in a row/, 'a run shows from three days');
-dom.dispatch(week().querySelector('.week-continue'), 'click');
-assert.deepEqual(opened, ['s1']);
-
-// The goal chooser survives a refresh; choosing saves once and leaves it open.
-dom.dispatch(week().querySelector('.week-goal-btn'), 'click');
-const select = week().querySelector('.week-goal-select');
-assert.equal(select.children.length, 8, 'no goal and one to seven days');
-view.renderStats();
-assert.equal(week().querySelector('.week-goal-select'), select, 'an unchanged refresh leaves the open chooser alone');
-select.value = '4'; dom.dispatch(select, 'change');
+// The goal is set on the sheet by tapping the bar, saved at once, and shown on the card.
+const body = () => $('week-goal-body'), part = n => body().querySelectorAll('.week-goal-part')[n - 1];
+const filled = node => node.querySelectorAll('i').map(i => i.classList.contains('is-on'));
+assert.equal(week().querySelector('.week-progress'), null, 'no bar without a goal');
+assert.match(words(), /Reading goalNot set/);
+dom.dispatch(week().querySelector('.week-goal-row'), 'click');
+assert.equal($('week-goal-dialog').open, true);
+assert.equal(body().querySelectorAll('.week-goal-part').length, 7);
+assert.equal(body().querySelector('.week-goal-remove'), null);
+part(4).focus(); dom.dispatch(part(4), 'click');
 assert.deepEqual([state.weeklyReadingDays, saves], [4, 1]);
-assert.equal(dom.document.activeElement, week().querySelector('.week-goal-select'), 'the chooser stays open and focused');
+assert.equal(part(4).getAttribute('aria-pressed'), 'true');
+assert.equal(dom.document.activeElement, part(4), 'focus stays on the tapped part');
 assert.match(words(), /2 of 4 reading days/);
-dom.dispatch(week().querySelector('.week-goal-btn'), 'click');
-assert.equal(week().querySelector('.week-goal-select'), null);
-assert.equal(dom.document.activeElement, week().querySelector('.week-goal-btn'));
+assert.deepEqual(filled(week().querySelector('.week-progress')), [true, true, false, false]);
+dom.dispatch(body().querySelector('.week-goal-remove'), 'click');
+assert.deepEqual([state.weeklyReadingDays, saves], [0, 2]);
+assert.equal(week().querySelector('.week-progress'), null);
+dom.dispatch($('week-goal-close'), 'click');
+assert.equal($('week-goal-dialog').open, false);
 
-// After a break the card shows last week and no zero or unmet goal; after a longer one no figure at all.
+// A goal met today is open again once a day leaves the week; 7 days without reading show no figure, zero or goal.
+state.weeklyReadingDays = 2; view.renderStats();
+assert.match(words(), /You reached your goal of 2 reading days\./);
 today = '2026-12-28'; view.renderStats();
-assert.match(words(), /Last week2 reading days7 days left in this week\./);
-assert.doesNotMatch(words(), /of 4/);
-today = '2027-01-13'; view.renderStats();
+assert.match(words(), /Last 7 days1 of 2 reading days/);
+today = '2026-12-29'; view.renderStats();
 assert.equal(week().querySelector('.week-bars'), null);
-assert.doesNotMatch(words(), /\d/);
+assert.equal(week().querySelector('.stats-total'), null);
+assert.equal(week().querySelector('.week-progress'), null, 'an empty bar would be a zero');
+state.weeklyReadingDays = 4;
 // Without recorded time the card says where reading days will appear.
 today = '2026-12-23'; const recorded = usage.data; usage.data = { version: 1, days: {} }; view.renderStats();
-assert.match(words(), /Your reading days for the week appear here\./);
+assert.match(words(), /Your reading days of the last 7 days appear here\./);
 usage.data = recorded;
 
 // Open cards hide the whole list, so nothing on screen or in a label gives a meaning away before it is revealed.

@@ -33,3 +33,11 @@ export function notify(...args) { return bridge.notify(...args); }
 export function hasNotificationPermission(...args) { return bridge.hasNotificationPermission(...args); }
 export async function requestNotificationPermission(...args) { return bridge.requestNotificationPermission(...args); }
 export function openNotificationSettings(...args) { return bridge.openNotificationSettings(...args); }
+
+// Scheduling is off unless a test switches it on before loading the module under test.
+export const canScheduleWhileClosed = globalThis.fakeCanSchedule === true;
+export function canScheduleExactly() { return bridge.canScheduleExactly?.() ?? true; }
+export function needsExactAlarmAccess() { return bridge.needsExactAlarmAccess?.() ?? false; }
+export function requestExactNotificationPermission() { return bridge.requestExactNotificationPermission?.() ?? true; }
+export function scheduleNotification(...args) { return bridge.scheduleNotification?.(...args) ?? true; }
+export function cancelScheduledNotification(...args) { return bridge.cancelScheduledNotification?.(...args) ?? true; }
