@@ -14,6 +14,7 @@ import {draftInput, storyInstructions, notesInstructions} from '../js/generation
 import {frenchSpacing, languageKey, languageName, localesFor, resolveLocale, selectedLocale} from '../js/core/locales.js';
 import {detectLanguage, importedStory, readSource, textBlocks} from '../js/screens/text-import.js';
 import {itemKey} from '../js/tracking/consultation-signals.js';
+import {chooseVoice} from '../js/reader/reader-speech.js';
 
 const read = path => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const frequency = parseFrequencyList(read('data/word-frequency/fr.txt'), 'fr');
@@ -111,5 +112,10 @@ assert.equal(decodePlan('{"vocabulary":[],"grammar":[]}', 'fr').guidance, '', 'a
   const note = validateNotes({ glossary: [{ word: 'matin', meaning: 'morning', at: [2, 'matin-'] }] }, { title: 'Un matin', story }, 'fr', { anchor: { start: 0, end: story.length } }).glossary[0];
   assert.deepEqual(note.forms, ['matin'], 'a note on the first half of a compound has no stray hyphen');
 }
+
+// A learner of another French region still hears the story when the device has only a France voice.
+const voices = [{id: 'de', language: 'de-DE'}, {id: 'fr', language: 'fr-FR'}, {id: 'be', language: 'fr-BE'}];
+assert.equal(chooseVoice(voices, 'fr-BE').id, 'be');
+for (const locale of ['fr-CA', 'fr-CH']) assert.equal(chooseVoice(voices, locale).id, 'fr');
 
 console.log('PASS French: elision, œ, verb lemmas, level check, note units, lookups, spacing, import and prompts');
