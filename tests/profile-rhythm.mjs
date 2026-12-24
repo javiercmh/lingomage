@@ -222,6 +222,21 @@ today = '2026-12-23'; const recorded = usage.data; usage.data = { version: 1, da
 assert.match(words(), /Your reading days of the last 7 days appear here\./);
 usage.data = recorded;
 
+// Stories: no card before a generated story, then figures for the chosen period, never a row of zeros.
+{
+  const stories = () => $('stories-content');
+  assert.equal(stories().children.length, 0);
+  signals.syncChapters([{ id: 's1', language: 'de', story: 'Eins.', createdAt: '2026-10-01T12:00:00.000Z' }]);
+  view.renderStats();
+  const select = stories().querySelector('select');
+  assert.equal(select.value, '30d');
+  assert.match(stories().textContent, /Nothing in this period\./);
+  select.value = 'all'; dom.dispatch(select, 'change');
+  assert.match(stories().textContent, /1Generated0Started0Finished$/);
+  view.renderStats();
+  assert.equal(stories().querySelector('select'), select, 'a refresh keeps the same control');
+}
+
 // Open cards hide the whole list, so nothing on screen or in a label gives a meaning away before it is revealed.
 const lookups = () => $('lookups-content');
 const spoken = node => [node.textContent, ...node.querySelectorAll('button').map(button => button.getAttribute('aria-label') || '')].join(' ');

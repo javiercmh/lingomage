@@ -153,7 +153,9 @@ const workspaceStorage = createWorkspaceStorage({read:readFile, write:writeFile,
 // Android's own selection menu would compete with the LingoMage bar on story text, but fields need Cut/Copy/Paste.
 const selectionMenuRouter = createSelectionMenuRouter({ host: selectionMenu, document, window });
 
-function persistStories() { workspaceStorage.save('data/stories.json', state.stories); }
+// The chapter record behind the story counts follows the saved stories; it is optional data and never fails a save.
+function syncStoryRecord() { try { signals.syncChapters(state.stories); } catch (error) { console.error('Could not record stories', error); } }
+function persistStories() { workspaceStorage.save('data/stories.json', state.stories); syncStoryRecord(); }
 function persistReaderStory(story) {
   const alreadySaved = state.stories.some(item => item.id === story.id);
   if (!alreadySaved) state.stories.unshift(story);
@@ -854,7 +856,7 @@ const {
   endRevisit, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startStatsRefresh, stopStatsRefresh
 } = createStatsView({
   $, LANGUAGES: LANGUAGE_LABELS, SPEECH_LANGUAGES, revisitCards, signals, state, toast,
-  trySaveSettings: () => trySaveSettings(), syncReminders: () => readingReminders.sync(), usage, wordHelp: { panel: card => wordHelp.panel(card) }
+  trySaveSettings: () => trySaveSettings(), syncReminders: () => readingReminders.sync(), syncStories: syncStoryRecord, usage, wordHelp: { panel: card => wordHelp.panel(card) }
 });
 const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, state, toast });
 const {
@@ -1096,6 +1098,7 @@ $('reader-share').addEventListener('click', () => {
 });
 $('reader-dialog').addEventListener('click', event => { if (event.target === $('reader-dialog')) $('reader-dialog').close(); });
 state.stories = JSON.parse(JSON.stringify(workspaceStorage.load('data/stories.json').value));
+syncStoryRecord();
 loadReaderPositions();
 const settings = workspaceStorage.load('data/settings.json').value; state.providerId = settings.providerId || ''; state.model = settings.model || PREFERRED_MODEL; state.lightModel = settings.lightModel || ''; state.photoModel = settings.photoModel || ''; state.lightTasks = lightTasks(settings); state.splitNotes = settings.splitNotes !== false; state.concurrentRequests = settings.concurrentRequests !== false; state.noteDensity = NOTE_DENSITIES.includes(settings.noteDensity) ? settings.noteDensity : DEFAULT_NOTE_DENSITY; state.retryBrokenReplies = settings.retryBrokenReplies !== false; state.notifyWhenReady = settings.notifyWhenReady === true; state.aiNoticeSeen = settings.aiNoticeSeen === true; state.weeklyReadingDays = settings.weeklyReadingDays || 0; state.readingReminder = settings.readingReminder || null;
 state.appLanguage = settings.appLanguage || 'en'; state.explanationLanguage = settings.explanationLanguage || 'app';

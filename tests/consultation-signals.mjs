@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createWorkspaceStorage, emptySignals, validSignals, optionalStore, SIGNALS_PATH} from '../js/core/workspace-storage.js';
-import {lookedUpWords, createSignalsTracker, storyReadingTime, rankItems, itemScore, itemKey, mergeSignals, DEDUPE_MS} from '../js/tracking/consultation-signals.js';
+import {lookedUpWords, createSignalsTracker, storyReadingTime, rankItems, itemScore, itemKey, mergeSignals, periodStart, DEDUPE_MS} from '../js/tracking/consultation-signals.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 const calendar = {dateKey: ms => new Date(ms).toISOString().slice(0, 10)};
@@ -376,3 +376,56 @@ for (const [gap, score] of [[DAY, 4], [2 * 60 * 60 * 1000, 2]]) {
 }
 
 console.log('PASS consultation signals: recording, ranking, exposure, optional-store safety');
+// --- Story counts: one record per chapter, kept past deletion and Clear list ------------------------------
+{
+  const h = harness();
+  const version = (id, extra = {}) => ({id, story: 'Eins.\nZwei.', createdAt: '2026-11-01T12:00:00.000Z', ...extra});
+  const own = {id: 's1', language: 'de', chapters: [
+    {id: 'c1', versions: [version('v1'), version('v1b', {createdAt: '2026-11-05T12:00:00.000Z'})]},
+    {id: 'c2', versions: [version('v2')]}]};
+  const text = {id: 's2', language: 'de', importedAt: '2026-11-02T00:00:00.000Z', chapters: [
+    {id: 't1', versions: [version('w1', {asWritten: true, createdAt: '2026-11-02T00:00:00.000Z'})]},
+    {id: 't2', versions: [version('w2', {createdAt: '2026-11-03T12:00:00.000Z'})]}]};
+  const shared = {id: 's3', language: 'de', importedAt: '2026-11-04T00:00:00.000Z', chapters: [{id: 'f1', versions: [version('x1')]}]};
+  const counts = () => h.tracker.storyCounts();
+  h.tracker.syncChapters([own, text, shared]);
+  assert.deepEqual(counts(), {generated: 3, read: 0, finished: 0}, 'versions count once; imported chapters do not count');
+  assert.equal(h.stored().languages.de.chapters['s1/c1'].generated, '2026-11-01');
+  const read = (versionId, paragraphIndex, last) => h.tracker.recordExposure({language: 'de', storyId: 's1', chapterId: 'c1', versionId, paragraphIndex, last, text: 'x', words: 1});
+  read('v1', 0, false);
+  assert.deepEqual(counts(), {generated: 3, read: 1, finished: 0});
+  h.clock.wall += DAY; read('v1b', 1, true);
+  assert.deepEqual(h.stored().languages.de.chapters['s1/c1'], {generated: '2026-11-01', read: '2026-11-08', finished: '2026-11-09'});
+  h.clock.wall += DAY; read('v1b', 1, true);
+  assert.equal(h.stored().languages.de.chapters['s1/c1'].finished, '2026-11-09', 'reading again keeps the first day');
+  const writes = h.disk.writes;
+  assert.equal(h.tracker.syncChapters([own, text, shared]), false, 'syncing again changes nothing');
+  assert.equal(h.disk.writes, writes);
+  h.tracker.syncChapters([]);
+  assert.equal(h.tracker.clearLanguage('de'), true);
+  assert.deepEqual(counts(), {generated: 3, read: 1, finished: 1}, 'deleted stories and cleared lookups stay counted');
+  assert.deepEqual(Object.keys(h.stored().languages.de), ['chapters']);
+}
+// Reading marks saved before the record existed count once it is made.
+{
+  const h = harness({stored: {version: 1, languages: {de: {readMarks: {'s1/legacy-s1': {0: '2026-11-02', 1: '2026-11-03'}}}}}});
+  h.tracker.syncChapters([{id: 's1', language: 'de', story: 'Eins.\nZwei.', createdAt: '2026-11-01T12:00:00.000Z'}]);
+  assert.deepEqual(h.stored().languages.de.chapters['s1/chapter-s1'], {generated: '2026-11-01', read: '2026-11-02', finished: '2026-11-03'});
+}
+{
+  const h = harness({invalid: true});
+  assert.equal(h.tracker.syncChapters([{id: 's1', language: 'de', story: 'Eins.', createdAt: '2026-11-01T12:00:00.000Z'}]), false);
+  assert.equal(h.disk.writes, 0, 'an unreadable file is never overwritten');
+}
+// Periods count each event by its own day.
+{
+  const chapters = {a: {generated: '2025-11-08', read: '2025-12-25', finished: '2026-11-08'}, b: {generated: '2026-10-10', read: '2026-11-02'},
+    c: {generated: '2026-11-08'}, imported: {read: '2026-11-08'}};
+  const h = harness({stored: {version: 1, languages: {de: {chapters}}}});
+  assert.deepEqual(h.tracker.storyCounts('7d'), {generated: 1, read: 1, finished: 1});
+  assert.deepEqual(h.tracker.storyCounts('30d'), {generated: 2, read: 1, finished: 1});
+  assert.deepEqual(h.tracker.storyCounts('year'), {generated: 2, read: 2, finished: 1});
+  assert.deepEqual(h.tracker.storyCounts('all'), {generated: 3, read: 2, finished: 1});
+  assert.equal(periodStart('year', '2026-11-08'), '2025-11-09');
+}
+console.log('PASS story counts');

@@ -1104,4 +1104,13 @@ export default {
   'Next word': '次の単語',
   'Undo answer': '回答を取り消す',
   'It will be saved with this word.': 'この単語と一緒に保存されます。',
+  'Stories': 'ストーリー',
+  'Period': '期間',
+  'Last 30 days': '直近30日間',
+  'Last 12 months': '直近12か月',
+  'All time': '全期間',
+  'Generated': '作成',
+  'Started': '読み始めた',
+  'Finished': '読み終えた',
+  'Nothing in this period.': 'この期間の記録はありません。',
 };

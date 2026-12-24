@@ -8,7 +8,7 @@ import { prepareSpeechOptions } from '../reader/reader-speech.js';
 import { selectedLocale } from '../core/locales.js';
 
 export function createStatsView({
-  $, LANGUAGES, SPEECH_LANGUAGES, revisitCards, signals, wordHelp, state, toast, trySaveSettings, syncReminders, usage
+  $, LANGUAGES, SPEECH_LANGUAGES, revisitCards, signals, wordHelp, state, toast, trySaveSettings, syncReminders, usage, syncStories = () => {}
 }) {
   // The week card is replaced only when its figures change, so focus and screen readers are undisturbed.
   let statsTimer = 0;
@@ -167,10 +167,40 @@ export function createStatsView({
     card.append(row);
     if (focusedKey) content.querySelector(`[data-key="${focusedKey}"]`)?.focus({ preventScroll: true });
   }
+  // Stories (PED-008): generated, started and finished chapters in a chosen period. No card before the first
+  // generated story. Figures are replaced in place, so an open period list and its focus are not disturbed.
+  const PERIODS = [['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['year', 'Last 12 months'], ['all', 'All time']];
+  const FIGURES = [['generated', 'Generated'], ['read', 'Started'], ['finished', 'Finished']];
+  let storyPeriod = '30d', storySignature = '';
+  function renderStories() {
+    const content = $('stories-content'), any = signals.storyCounts('all').generated > 0, counts = signals.storyCounts(storyPeriod);
+    const signature = JSON.stringify([any, storyPeriod, counts, appLanguage()]);
+    if (signature === storySignature) return;
+    const rebuild = !storySignature || JSON.parse(storySignature)[3] !== appLanguage() || !content.children.length;
+    storySignature = signature;
+    if (!any) { content.textContent = ''; return; }
+    if (rebuild) {
+      content.textContent = '';
+      const card = element('section', 'panel stats-section stories-section'), head = element('div', 'stories-head'), select = element('select', 'field');
+      select.setAttribute('aria-label', t('Period'));
+      for (const [value, label] of PERIODS) { const option = element('option', '', t(label)); option.value = value; select.append(option); }
+      select.value = storyPeriod;
+      select.addEventListener('change', () => { storyPeriod = select.value; renderStories(); });
+      head.append(element('h4', 'settings-section-label', t('Stories')), select);
+      card.append(head, element('div', 'stories-figures')); content.append(card);
+    }
+    const figures = content.querySelector('.stories-figures'); figures.textContent = '';
+    // Never a row of zeros.
+    if (!Object.values(counts).some(Boolean)) { figures.append(element('p', 'helper stories-empty', t('Nothing in this period.'))); return; }
+    for (const [field, label] of FIGURES) {
+      const figure = element('p', 'stories-figure'); figure.append(element('b', '', String(counts[field])), element('small', 'helper', t(label))); figures.append(figure);
+    }
+  }
   function renderStats() {
     if (!$('view-profile').classList.contains('active')) return;
     usage.observe();
     renderWeek();
+    renderStories();
     if ($('week-goal-dialog').open) renderReminders();
   }
   function renderUsageStatus(status) {
@@ -204,7 +234,7 @@ export function createStatsView({
   $('lookups-retry').addEventListener('click', () => {
     const blocked = signals.status.blocked, ok = blocked ? signals.retryLoad() : signals.retrySave();
     $('lookups-retry-note').textContent = ok ? '' : blocked ? t('Still unreadable. Repair data/learning-signals.json, then try again.') : t("Still couldn't save.");
-    if (ok) renderLookups();
+    if (ok) { syncStories(); renderStories(); renderLookups(); }
   });
   renderLookupStatus(signals.status);
   // Revisit cards (PED-009). While they are open the whole list is hidden, since its meanings would give the answers away.

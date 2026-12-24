@@ -152,6 +152,8 @@ export function validSignals(value) {
     && (absent(language.readMarks) || object(language.readMarks) && Object.values(language.readMarks).every(marks => object(marks) && Object.values(marks).every(day => typeof day === 'string' && dateKey(day))))
     && (absent(language.paragraphLookups) || object(language.paragraphLookups) && Object.values(language.paragraphLookups).every(paragraphs => object(paragraphs)
       && Object.entries(paragraphs).every(([index, actions]) => /^\d+$/.test(index) && object(actions) && Object.entries(actions).every(([name, n]) => /^[a-z][a-z0-9-]{0,31}$/.test(name) && count(n)))))
+    && (absent(language.chapters) || object(language.chapters) && Object.values(language.chapters).every(entry => object(entry)
+      && dateOrAbsent(entry.generated) && dateOrAbsent(entry.read) && dateOrAbsent(entry.finished)))
     && (absent(language.readStarted) || object(language.readStarted) && Object.values(language.readStarted).every(day => typeof day === 'string' && dateKey(day)))
     && ['paragraphTime', 'paragraphAudioTime', 'paragraphFirstTime', 'paragraphFuriganaTime', 'paragraphFirstFuriganaTime'].every(field => absent(language[field]) || object(language[field]) && Object.values(language[field]).every(times => object(times)
       && Object.entries(times).every(([index, ms]) => /^\d+$/.test(index) && count(ms)))));

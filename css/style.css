@@ -1141,6 +1141,14 @@ select.field.target-explanation { padding-right: 40px; }
 .stats-list .lookup-item .lookup-meaning { color: var(--muted); font-size: 14px; font-weight: 400; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lookup-empty { margin: 0; }
 .week-section { margin-bottom: 10px; padding-bottom: 12px; }
+.stories-section { margin-bottom: 10px; padding-bottom: 12px; }
+.stories-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.stories-head .field { width: auto; max-width: 100%; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 12px 38px; background-position: right 14px center; font-size: 14px; }
+.stories-section .stories-head h4 { margin: 0; }
+.stories-figures { display: flex; justify-content: space-around; margin-top: 12px; text-align: center; }
+.stories-figure { display: flex; flex: 1; min-width: 0; flex-direction: column; margin: 0; }
+.stories-figure b { font-size: 28px; font-weight: 720; font-variant-numeric: tabular-nums; }
+.stories-figures .helper { margin: 0; }
 .week-section .helper { margin: 0; }
 .week-bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin-top: 12px; }
 .week-day { display: grid; grid-template-rows: 96px auto; justify-items: center; text-align: center; }

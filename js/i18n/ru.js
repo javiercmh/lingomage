@@ -1104,4 +1104,13 @@ export default {
   'Next word': 'Следующее слово',
   'Undo answer': 'Отменить ответ',
   'It will be saved with this word.': 'Сохранится вместе с этим словом.',
+  'Stories': 'Истории',
+  'Period': 'Период',
+  'Last 30 days': 'Последние 30 дней',
+  'Last 12 months': 'Последние 12 месяцев',
+  'All time': 'Всё время',
+  'Generated': 'Создано',
+  'Started': 'Начато',
+  'Finished': 'Дочитано',
+  'Nothing in this period.': 'За этот период ничего нет.',
 };

@@ -14,6 +14,7 @@ Profile showed time totals but nothing that encouraged the learner to return. Th
 - **A run of consecutive days** is one quiet line, only while intact and from three days.
 - **A reading goal** of one to seven days, off unless the learner sets it, counted over the same 7 days and shown as a bar with one part per day of the goal. The count can fall overnight as a day leaves them, so a reached goal can open again; nothing announces that, and goal history is not kept.
 - **Reading reminders**, off unless the learner turns them on: a notification on the chosen weekdays at one time, until turned off. Two skips, both on at first: a reading day already today, and the reading goal met over the last 7 days. The text is the same every time and never mentions missed days or counts.
+- **Stories** below the week: chapters generated, started (a paragraph probably read) and finished (the last paragraph probably read), over the last 7 or 30 days (30 first), the last 12 months or all time. Each is counted by its own day; before the first generated story there is no card, and an empty period shows no zeros. Counting rules: [learner tracking](../architecture/learner-tracking.md).
 
 The figures are facts about use. They are never presented as learning or progress in the language.
 
@@ -48,3 +49,4 @@ Revisit if learners find the goal or the run stressful or ignore them, if readin
 - 2026-12-24: the learner replaced the Monday-to-Sunday week with the last 7 days. Last week's figures after a break, the days left and the week's end went with it.
 - 2026-12-24: from rendered options the learner chose a progress bar, a Reading goal row opening a sheet where tapping a bar sets the days, and no row for continuing the last story.
 - 2026-12-24: added reading reminders, on set weekdays only; the learner dropped reminders that follow the goal, chose plain wording and both skips.
+- 2026-12-24: added the story counts at the learner's request, with a period drop-down chosen from rendered options.

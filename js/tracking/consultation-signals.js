@@ -1,6 +1,8 @@
-import { localCalendar } from './usage-stats.js';
+import { localCalendar, shiftDateKey } from './usage-stats.js';
 import { stripRussianStress } from '../reader/reader-text.js';
 import { emptySignals } from '../core/workspace-storage.js';
+import { languageKey } from '../core/locales.js';
+import { paragraphRanges } from './reading-exposure.js';
 
 // Learning signals (PED-005). Records what the learner looked up and which tracked items they later met
 // while reading, keeps every counter apart and orders items by how much repeating them would help. The file is written whole after each
@@ -195,6 +197,42 @@ function rekey(signals) {
   return signals;
 }
 
+// The chapter record behind the story counts: {"storyId/chapterId": {generated, read, finished}}, each the first
+// local day it happened. It outlives deleted stories and cleared lookups, so it never holds any text.
+function noteChapter(entry, dates) {
+  let changed = false;
+  for (const [field, date] of Object.entries(dates)) if (date && !(entry[field] <= date)) { entry[field] = date; changed = true; }
+  return changed;
+}
+const earliest = dates => dates.filter(Boolean).sort()[0];
+// Stories saved before chapters existed have the single chapter the story model derives for them.
+const chaptersOf = story => story.chapters?.length ? story.chapters
+  : [{id:`chapter-${story.id}`, versions:[{id:`legacy-${story.id}`, story:story.story, createdAt:story.createdAt}]}];
+// Written by the AI for this learner: not imported text, and not a chapter that arrived in a story file.
+const generatedHere = (story, version) => !version.asWritten && Boolean(version.createdAt)
+  && !(story.importedAt && version.createdAt <= story.importedAt);
+
+// The first day of a period ending today: '7d' and '30d' count today, 'year' is the 12 months up to today, and
+// any other value is all time.
+export function periodStart(period, today) {
+  if (period === '7d') return shiftDateKey(today, -6);
+  if (period === '30d') return shiftDateKey(today, -29);
+  if (period !== 'year') return '';
+  const [year, month, day] = today.split('-').map(Number);
+  return new Date(Date.UTC(year - 1, month - 1, day + 1)).toISOString().slice(0, 10);
+}
+// Among generated chapters, how many were generated, first read and first finished from `from` to `to`. Each is
+// counted by its own day, so in a period `read` can exceed `generated`.
+export function storyCounts(signals, {from = '', to = ''} = {}) {
+  const counts = {generated:0, read:0, finished:0};
+  const within = date => Boolean(date) && !(from && date < from) && !(to && date > to);
+  for (const lang of Object.values(signals.languages)) for (const entry of Object.values(lang.chapters || {})) {
+    if (!entry.generated) continue;
+    for (const field of Object.keys(counts)) if (within(entry[field])) counts[field]++;
+  }
+  return counts;
+}
+
 // Adds counts gathered while the file was unreadable into the repaired file's data.
 export function mergeSignals(target, source) {
   for (const [code, from] of Object.entries(source.languages)) {
@@ -216,6 +254,7 @@ export function mergeSignals(target, source) {
         for (const [action, n] of Object.entries(actions)) counts[action] = (counts[action] || 0) + n;
       }
     }
+    for (const [key, dates] of Object.entries(from.chapters || {})) noteChapter((into.chapters ||= {})[key] ||= {}, dates);
     for (const [key, date] of Object.entries(from.readStarted || {})) {
       const started = into.readStarted ||= {};
       if (!started[key] || date < started[key]) started[key] = date;
@@ -354,7 +393,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
     // Records a paragraph the learner probably read. Reading totals count it once per paragraph, version and local
     // day; each tracked item in it counts one sighting per session, and the session of its lookup counts as none.
     // `notes` are glossary notes matched in the paragraph: [{word, meaning, count}].
-    recordExposure({language, storyId, versionId, paragraphIndex, text, words, notes = []}) {
+    recordExposure({language, storyId, chapterId, versionId, paragraphIndex, last = false, text, words, notes = []}) {
       if (!LANGUAGE_ID.test(language || '') || !storyId || !versionId || !Number.isInteger(paragraphIndex)) return false;
       const date = today(), now = clock.now(), lang = languageData(language), mark = `${storyId}/${versionId}`;
       const marks = (lang.readMarks ||= {})[mark] ||= {};
@@ -365,6 +404,7 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
         day.words += Math.max(0, Math.round(words || 0)); day.paragraphs += 1;
         changed = true;
       }
+      if (chapterId && noteChapter((lang.chapters ||= {})[`${storyId}/${chapterId}`] ||= {}, {read:date, ...(last ? {finished:date} : {})})) changed = true;
       const items = lang.items || {}, paragraph = itemKey(text, language);
       const seen = new Set();
       // Note items are seen through glossary matches (any inflected form); selection items as literal text.
@@ -382,6 +422,34 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       }
       if (changed) recorded();
       return changed;
+    },
+    // Brings the chapter record up to date with the saved stories. Safe to repeat: an earlier day is never replaced
+    // by a later one. It also fills in chapters and reading marks saved before the record existed.
+    syncChapters(stories) {
+      if (blocked) return false;
+      let changed = false;
+      for (const story of stories) {
+        const code = languageKey(story.language);
+        if (!LANGUAGE_ID.test(code || '')) continue;
+        for (const chapter of chaptersOf(story)) {
+          const versions = chapter.versions || [], marksOf = version => data.languages[code]?.readMarks?.[`${story.id}/${version.id}`];
+          const created = earliest(versions.filter(version => generatedHere(story, version)).map(version => {
+            const at = Date.parse(version.createdAt);
+            return Number.isFinite(at) ? calendar.dateKey(at) : undefined;
+          }));
+          const read = earliest(versions.flatMap(version => Object.values(marksOf(version) || {})));
+          const finished = read && earliest(versions.map(version => marksOf(version)?.[paragraphRanges(version.story || '').length - 1]));
+          if (!created && !read) continue;
+          const entry = (languageData(code).chapters ||= {})[`${story.id}/${chapter.id}`] ||= {};
+          if (noteChapter(entry, {generated:created, read, finished})) changed = true;
+        }
+      }
+      if (changed) recorded();
+      return changed;
+    },
+    storyCounts(period) {
+      const from = periodStart(period, today());
+      return storyCounts(data, from ? {from, to:today()} : {});
     },
     // Adds reading time per paragraph for one chapter version: `silent`, `audio`, `first` (the first-read part
     // of silent), `shown` and `firstShown` (their parts with furigana shown) are {paragraphIndex: wholeMs}.
@@ -459,7 +527,10 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
     readingTotals(language) { return data.languages[language]?.reading || {}; },
     clearLanguage(language) {
       if (blocked || !data.languages[language]) return false;
-      delete data.languages[language]; revision++;
+      // Clearing lookups keeps the chapter record, which holds no words.
+      const {chapters} = data.languages[language];
+      if (chapters) data.languages[language] = {chapters}; else delete data.languages[language];
+      revision++;
       return save();
     },
     retrySave() { return save(); },

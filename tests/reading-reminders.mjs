@@ -102,7 +102,7 @@ assert.deepEqual(reminderPlan(usageOf(), { days: [0] }, 0, noon), []);
   bridge.needsExactAlarmAccess = () => !exact;
   bridge.requestExactNotificationPermission = () => { opened++; return true; };
   const state = { weeklyReadingDays: 0, stories: [], languageOrder: [] };
-  const view = createStatsView(deps({ $, state, signals: { status: {} }, syncReminders: () => synced++, trySaveSettings: () => true,
+  const view = createStatsView(deps({ $, state, signals: { status: {}, storyCounts: () => ({ generated: 0, read: 0, finished: 0 }) }, syncReminders: () => synced++, trySaveSettings: () => true,
     usage: { data: usageOf(), status: {}, observe() {}, today: () => '2026-12-21' } }));
   view.renderStats();
   assert.match($('week-content').textContent, /Not set · No reminder/);

@@ -1104,4 +1104,13 @@ export default {
   'Next word': 'Nächstes Wort',
   'Undo answer': 'Antwort zurücknehmen',
   'It will be saved with this word.': 'Wird bei diesem Wort gespeichert.',
+  'Stories': 'Geschichten',
+  'Period': 'Zeitraum',
+  'Last 30 days': 'Letzte 30 Tage',
+  'Last 12 months': 'Letzte 12 Monate',
+  'All time': 'Gesamter Zeitraum',
+  'Generated': 'Erstellt',
+  'Started': 'Begonnen',
+  'Finished': 'Beendet',
+  'Nothing in this period.': 'Nichts in diesem Zeitraum.',
 };
