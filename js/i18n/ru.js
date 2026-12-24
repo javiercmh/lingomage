@@ -72,6 +72,7 @@ export default {
   'AI services and models': 'Сервисы и модели ИИ',
   'Back to Profile': 'Назад в профиль',
   'Back to Create': 'Назад к созданию',
+  'Back to Library': 'Назад в библиотеку',
   'Default explanation language': 'Язык объяснений по умолчанию',
   'PREFERENCES': 'ПАРАМЕТРЫ',
   'Settings': 'Настройки',

@@ -38,6 +38,21 @@ function setup() {
   await s.change(() => { s.layers.pop(); s.page.reader = true; assert.equal(s.nav.adopt(), true); });
   assert.equal(s.entries.length, 2); assert.equal(s.nav.adopt(), false);
 }
+{ // A reader closed without Back hands its entry to the screen underneath; the next Back is the first one seen.
+  const s = setup(); s.page.reader = true; history.pushState({});
+  await s.change(() => { s.page.reader = false; assert.equal(s.nav.release(), true); s.layers.push('library'); });
+  assert.equal(s.entries.length, 2); assert.deepEqual(s.layers, ['library']);
+  await s.back(); assert.deepEqual(s.layers, []); assert.equal(s.entries.length, 1);
+  s.page.reader = true; history.pushState({});
+  await s.change(() => { s.page.reader = false; s.nav.release(); });
+  assert.equal(s.entries.length, 1, 'no dead entry when nothing is left to go back to');
+}
+{ // In App², the first entry waits until the host counts history entries.
+  const s = setup(); window.AndroidStorage = {};
+  await s.change(() => s.layers.push('settings')); assert.equal(s.entries.length, 1);
+  window.__app2HistoryTracking = true; await new Promise(resolve => setTimeout(resolve, 150));
+  assert.equal(s.entries.length, 2);
+}
 { // Back on a dialog respects its cancel handler.
   let closed = 0; const dialog = new EventTarget(); dialog.close = () => closed++;
   cancelDialog(dialog); assert.equal(closed, 1);

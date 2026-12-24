@@ -72,6 +72,7 @@ export default {
   'AI services and models': 'Servicios y modelos de IA',
   'Back to Profile': 'Volver al perfil',
   'Back to Create': 'Volver a Crear',
+  'Back to Library': 'Volver a la biblioteca',
   'Default explanation language': 'Idioma de explicación predeterminado',
   'PREFERENCES': 'PREFERENCIAS',
   'Settings': 'Ajustes',

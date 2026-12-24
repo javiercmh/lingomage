@@ -198,7 +198,12 @@ function toast(message, { error = false } = {}) {
   }
   el.hidden = false;
 }
+// Where Back from the Settings overview leads: the screen Settings was opened from.
+let settingsOrigin = 'profile';
+const activeView = () => document.querySelector('.view.active')?.id.slice('view-'.length);
 function setView(name) {
+  const from = activeView();
+  if (name === 'settings' && from && from !== 'settings') settingsOrigin = from;
   if (name !== 'library' && state.storySelectionMode) leaveStorySelection();
   const tabView = name === 'settings' ? 'profile' : name; // Settings is reached from Profile, which keeps its tab.
   document.querySelectorAll('.tab').forEach(tab => {
@@ -214,7 +219,7 @@ function setView(name) {
   if (name === 'profile') { renderStats(); renderLookups(); startStatsRefresh(); } else { stopStatsRefresh(); endRevisit(); }
   if (name === 'profile' || name === 'settings') { renderTargetLanguageSettings(); if (state.storageBlocked) showStorageErrors(); }
   window.scrollTo(0, 0);
-  history.replaceState?.({ ...history.state, lingomageView: name }, '');
+  history.replaceState?.({ ...history.state, lingomageView: name, lingomageSettingsOrigin: settingsOrigin }, '');
   renderReaderGeneration();
 }
 function storyInput() {
@@ -770,8 +775,7 @@ function showSettingsPage(page, restoreFocus = false) {
   for (const id of ['overview', ...settingsDestinations]) {
     $('settings-' + id).hidden = id !== page;
   }
-  const origin = languagesPage.originView();
-  $('settings-back-label').textContent = t(page === 'overview' || origin === 'profile' ? 'Back to Profile' : origin === 'create' ? 'Back to Create' : 'Back to Settings');
+  paintSettingsBack();
   if (page === 'overview') paintAiLinkSummary();
   if (restoreFocus) {
     $('settings-' + previous + '-link').focus({ preventScroll: true });
@@ -781,6 +785,11 @@ function showSettingsPage(page, restoreFocus = false) {
     $('settings-' + page).querySelector('h1, h2').focus({ preventScroll: true });
   }
 }
+function paintSettingsBack() {
+  const origin = languagesPage.originView() || (settingsPage === 'overview' ? settingsOrigin : null);
+  $('settings-back-label').textContent = origin === 'profile' ? t('Back to Profile') : origin === 'create' ? t('Back to Create')
+    : origin === 'library' ? t('Back to Library') : t('Back to Settings');
+}
 for (const page of settingsDestinations) {
   $('settings-' + page + '-link').addEventListener('click', () => showSettingsPage(page));
 }
@@ -788,6 +797,7 @@ $('profile-languages-link').addEventListener('click', () => languagesPage.openLa
 $('open-settings').addEventListener('click', () => {
   showSettingsPage('overview');
   setView('settings');
+  paintSettingsBack();
   $('settings-back').focus({ preventScroll: true });
 });
 $('settings-back').addEventListener('click', () => {
@@ -796,8 +806,8 @@ $('settings-back').addEventListener('click', () => {
     showSettingsPage('overview', true);
     return;
   }
-  setView('profile');
-  $('open-settings').focus({ preventScroll: true });
+  setView(settingsOrigin);
+  if (settingsOrigin === 'profile') $('open-settings').focus({ preventScroll: true });
 });
 document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => setView(tab.dataset.view)));
 
@@ -902,7 +912,7 @@ const {
   confirmStoryDeletion, fitReaderTitle: (...args) => fitReaderTitle(...args),
   pendingDeletionBlocked, persistReaderStory, persistStories, renderChapterNotes: (...args) => renderChapterNotes(...args),
   renderChapterBrief: (...args) => renderChapterBrief(...args), renderStoryQuestion: (...args) => renderStoryQuestion(...args),
-  adoptBackEntry: () => backNavigation.adopt(), closeTopLayer: () => closeReaderLayer(),
+  adoptBackEntry: () => backNavigation.adopt(), releaseBackEntry: () => backNavigation.release(), closeTopLayer: () => closeReaderLayer(),
   readerAi: (...args) => readerAi(...args),
   readingDescription, recordNoteLookup,
   releaseInvalidReaderResponse: (...args) => releaseInvalidReaderResponse(...args),
@@ -1167,17 +1177,20 @@ function closeReaderLayer() {
   else return false;
   return true;
 }
-const settingsOpen = () => $('view-settings').classList.contains('active');
+const settingsOpen = () => activeView() === 'settings';
 const backNavigation = createBackNavigation({
-  readerOpen: () => $('reader-dialog').open,
-  currentView: () => document.querySelector('.view.active')?.id.slice('view-'.length),
-  isOpen: () => Boolean(openDialog() || state.storyMenu || state.storySelectionMode || settingsOpen()),
+  // The reader counts as open until it has handed its history entry back: its close event can come after this check.
+  readerOpen: () => $('reader-dialog').open || Boolean(state.readerHistoryEntry),
+  currentView: activeView,
+  // Create is the main screen: from any other one, Back returns there before it closes the app.
+  isOpen: () => Boolean(openDialog() || state.storyMenu || state.storySelectionMode || (activeView() || 'create') !== 'create'),
   closeTop() {
     const dialog = openDialog();
     if (dialog) cancelDialog(dialog);
     else if (state.storyMenu) closeStoryMenu(true);
     else if (state.storySelectionMode) leaveStorySelection(true);
     else if (settingsOpen()) $('settings-back').click();
+    else setView('create');
   }
 });
 new MutationObserver(backNavigation.schedule).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });
@@ -1185,6 +1198,7 @@ new MutationObserver(backNavigation.schedule).observe(document.body, { subtree: 
 // A recreated page keeps the current tab and reader entry, rather than returning to Create.
 const restoredNavigation = history.state;
 if (['create', 'library', 'profile', 'settings'].includes(restoredNavigation?.lingomageView)) setView(restoredNavigation.lingomageView);
+if (['create', 'library', 'profile'].includes(restoredNavigation?.lingomageSettingsOrigin)) { settingsOrigin = restoredNavigation.lingomageSettingsOrigin; paintSettingsBack(); history.replaceState?.({ ...history.state, lingomageSettingsOrigin: settingsOrigin }, ''); }
 const restoredStory = state.stories.find(story => story.id === restoredNavigation?.lingomageReader);
 if (restoredStory) {
   if (restoredStory.paths?.some(path => path.id === restoredNavigation.lingomagePathId)) restoredStory.activePathId = restoredNavigation.lingomagePathId;

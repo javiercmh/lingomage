@@ -21,7 +21,7 @@ export function createReaderView({
   releaseInvalidReaderResponse, renderCheckpointRecovery, renderGenerationRecovery, renderMemoryRebuild,
   renderPendingReaderResult, renderReaderGeneration, renderReaderListen, renderSavedHelp,
   savePendingReaderResult, selectionMenuRouter, setView, settingsFeedback, restoreEditDraft, showExplanationForHelp,
-  startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage, renderChapterNotes = () => {}, renderChapterBrief = () => {}, renderStoryQuestion = () => {}, adoptBackEntry = () => false, closeTopLayer = () => false
+  startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage, renderChapterNotes = () => {}, renderChapterBrief = () => {}, renderStoryQuestion = () => {}, adoptBackEntry = () => false, closeTopLayer = () => false, releaseBackEntry = () => false
 }) {
   // Reader management preserves exact shared versions across surviving paths.
   let restoringPathPosition = false;
@@ -307,7 +307,7 @@ export function createReaderView({
     usage.setReader(null); stopExposure();
     settingsFeedback.sync();
     if (!state.switchingReader) history.replaceState?.({ ...history.state, lingomageReader: null, lingomagePosition: null }, '');
-    if (state.readerHistoryEntry && !state.switchingReader) { state.readerHistoryEntry = false; history.back(); }
+    if (state.readerHistoryEntry && !state.switchingReader) { state.readerHistoryEntry = false; if (!releaseBackEntry()) history.back(); }
     for (const id of ['reader-delete-dialog', 'reader-removal-dialog']) if ($(id).open) $(id).close();
     if ($('continue-choice-dialog')?.open) $('continue-choice-dialog').close();
     if ($('reader-edit-dialog')?.open) $('reader-edit-dialog').close();

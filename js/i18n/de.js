@@ -72,6 +72,7 @@ export default {
   'AI services and models': 'KI-Dienste und Modelle',
   'Back to Profile': 'Zurück zum Profil',
   'Back to Create': 'Zurück zu „Erstellen“',
+  'Back to Library': 'Zurück zur Bibliothek',
   'Default explanation language': 'Standardsprache der Erklärungen',
   'PREFERENCES': 'PRÄFERENZEN',
   'Settings': 'Einstellungen',

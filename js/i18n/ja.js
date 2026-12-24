@@ -72,6 +72,7 @@ export default {
   'AI services and models': 'AIサービスとモデル',
   'Back to Profile': 'プロフィールに戻る',
   'Back to Create': '「作成」に戻る',
+  'Back to Library': 'ライブラリに戻る',
   'Default explanation language': '解説の言語（既定）',
   'PREFERENCES': '環境設定',
   'Settings': '設定',
