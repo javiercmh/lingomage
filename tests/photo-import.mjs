@@ -81,6 +81,8 @@ console.log('PASS photos are scaled to JPEG and unreadable ones are refused');
   assert.deepEqual(photoModelChoice({ ...base, models: [] }), { problem: 'none' });
   assert.equal(photoModelChoice({ ...base, photoModel: 'gone' }).model, models[0], 'a model no longer offered means the story model');
   assert.equal(resolveEffort(models[1], 'story', 'p'), '', 'no low effort for stories: the provider default');
+  const retired = id => resolveEffort({ id, name: id, reasoningLevels: ['low', 'medium', 'high'] }, 'light', 'p');
+  assert.deepEqual(['claude-sonnet-5-5', 'gemini-4-hydrogen', 'other'].map(retired), ['medium', 'low', ''], 'a light model recommended before keeps its effort');
   // Where the device reads photos itself, it is the empty choice: the default, before the story model and its problems.
   assert.deepEqual(photoModelChoice({ ...base, deviceTextRecognition: true }), { device: true });
   assert.deepEqual(photoModelChoice({ ...base, models: [], deviceTextRecognition: true }), { device: true }, 'no AI service needed');

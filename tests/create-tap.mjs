@@ -19,7 +19,7 @@ function harness({ background = false } = {}) {
   const runtime = { pipeline: { records: [] }, backgroundRun: background ? {} : null, creatingStory: false };
   const state = { providerId: 'chatgpt', model: 'm', models: [], languageLocales: {}, requestId: background ? 'context' : null };
   createCreateFlow(deps({
-    $, state, runtime, LANGUAGES: { de: 'German' }, PROFILE_DEFINITIONS: { version: '1' }, guideFor: () => '', noteParts: () => 1,
+    $, state, runtime, signals: { ranked: () => [] }, LANGUAGES: { de: 'German' }, PROFILE_DEFINITIONS: { version: '1' }, guideFor: () => '', noteParts: () => 1,
     createProgressRoot: () => ({ dataset: {} }), storyInput: () => '{"topic":"Markt"}', toast: message => toasts.push(message),
     setReaderGeneration: value => statuses.push(value), renderCheckpointRecovery() {}, renderReaderGeneration() {},
     notifyStopped: kind => stopped.push(kind), showOperationResult() {}, runContentOperation: async spec => { started.push(spec); return {}; },

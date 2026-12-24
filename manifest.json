@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -294,6 +294,15 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.13.0": [
+        "Set a weekly reading goal, get reminders, and revisit looked-up words",
+        "Import a story by typing or pasting text",
+        "Jump to a sentence and listen from there",
+        "A simpler Create screen, and a page for My languages",
+        "New A1–B1 and N5–N3 stories are drafted first, then edited for your level",
+        "LingoMage now picks the AI effort level for you",
+        "On Android, pasting needs a newer App², and older ones need Alarms & reminders access for reminders"
+      ],
       "1.12.0": [
         "Backup & restore opens inside LingoMage, with clear messages when a file can't be used",
         "Add API keys and custom endpoints in LingoMage's own form, which checks the key before saving it",

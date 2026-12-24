@@ -8,6 +8,8 @@ export const SUGGESTED_SETUPS = {
 // Role → model id → effort, at most one model per provider.
 export const SUGGESTED_MODELS = Object.fromEntries(['story', 'light', 'photo'].map(role =>
   [role, Object.fromEntries(Object.values(SUGGESTED_SETUPS).map(setup => setup[role]))]));
+// Light models that 1.12.0 recommended. Learners who took that setup keep the effort it came with.
+const RETIRED_EFFORTS = { light: { 'claude-sonnet-5-5': 'medium', 'gemini-4-hydrogen': 'low' } };
 // Other models: the first of these the model offers. Reading a photo is perception, not reasoning.
 const OTHER_EFFORTS = { story: ['low'], photo: ['none', 'minimal', 'low'] };
 const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -23,11 +25,13 @@ export function modelParts(model, providerId) {
 const isModel = (model, id, providerId) => [model.id, model.name, modelParts(model, providerId).label].some(name => normalize(name) === normalize(id));
 export const suggestedEffort = (model, role, providerId) => Object.entries(SUGGESTED_MODELS[role]).find(([id]) => isModel(model, id, providerId))?.[1];
 
-// The effort to send. The learner picks models only: the app uses the recommended effort of a recommended model and
-// otherwise low for stories and the lowest one for photos. '' means the provider default; a level the model does not
+// The effort to send. The learner picks models only: the app uses the recommended effort of a model it recommends or
+// recommended before, and otherwise low for stories and the lowest one for photos. '' means the provider default; a level the model does not
 // offer is never sent. Efforts saved by earlier versions stay in the settings file unused.
 export function resolveEffort(model, role, providerId) {
-  const offered = level => model.reasoningLevels?.includes(level), recommended = suggestedEffort(model, role, providerId);
+  const offered = level => model.reasoningLevels?.includes(level);
+  const recommended = suggestedEffort(model, role, providerId)
+    || Object.entries(RETIRED_EFFORTS[role] || {}).find(([id]) => isModel(model, id, providerId))?.[1];
   return offered(recommended) ? recommended : (OTHER_EFFORTS[role] || []).find(offered) || '';
 }
 // The edits of a draft-first story (js/generation/prompts.js) think longer, whatever the model's story effort.
