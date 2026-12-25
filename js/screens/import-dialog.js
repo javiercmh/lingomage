@@ -1,6 +1,6 @@
 // Library → Import story: choose a source, review extracted photo text, then check details and chapters before
 // saving. Story files (.lingomage.json) are read by js/screens/share-dialog.js.
-import { REFUSED_MESSAGE } from '../generation/generation-errors.js';
+import { REFUSED_MESSAGE, UNREACHABLE_MESSAGE } from '../generation/generation-errors.js';
 import { appLanguage, localize, t, tn } from '../core/i18n.js';
 import { languageKey, selectedLocale } from '../core/locales.js';
 import { markStoryActivity } from './library-activity.js';
@@ -283,7 +283,7 @@ export function createImportDialog({
       const row = make('div', 'share-row'), text = make('span', 'share-row-text'), sub = make('small', 'helper', status(result));
       row.dataset.status = result.status;
       text.append(make('b', '', t('Photo {n}', { n: index + 1 })), sub); row.append(text); list.append(row);
-      if (result.failure) { sub.textContent = `${status(result)} ${result.failure.category === 'refused' ? t(REFUSED_MESSAGE) : result.failure.message}`.slice(0, 240); }
+      if (result.failure) { sub.textContent = `${status(result)} ${result.failure.category === 'refused' ? t(REFUSED_MESSAGE) : result.failure.category === 'connection' ? localize(UNREACHABLE_MESSAGE) : result.failure.message}`.slice(0, 240); }
     });
     body.append(list);
     const failed = results.some(result => result.status === 'failed'), stopped = !busy && results.some(result => result.status === 'waiting');

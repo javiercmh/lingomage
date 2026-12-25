@@ -2,6 +2,8 @@
 // and opt-in ready notifications. Timing shown here is in memory only (js/generation/generation-timing.js computes it).
 // The code is the former app.js section, moved verbatim; app.js calls createGenerationStatusUi where it used to be.
 import { localize, t } from '../core/i18n.js';
+import { connectionError } from '../core/connection.js';
+import { connectionHeading, failureInfo } from './generation-errors.js';
 import { progressSummary } from './generation-progress.js';
 import { remainingText, remainingTime, estimateGeneration, timingSamples } from './generation-timing.js';
 import { lightTaskConfig } from '../core/light-model.js';
@@ -200,8 +202,10 @@ export function createGenerationStatusUi({
     const title = op.kind === 'create' ? t('Your story is ready') : op.kind === 'continue' ? localize(`${op.target?.continueMode === 'branch' ? 'Parallel ' : ''}Chapter ${number} is ready`) : t('Your rewritten chapter is ready');
     notifyWhileAway(title, story?.title || t('Open LingoMage to read it.'));
   }
-  function notifyStopped(kind) {
-    if (['create', 'continue', 'rewrite'].includes(kind)) notifyWhileAway(t('Generation stopped'), t('Open LingoMage to see what happened. Finished steps are kept.'));
+  function notifyStopped(kind, error) {
+    if (!['create', 'continue', 'rewrite'].includes(kind)) return;
+    if (connectionError(error)) notifyWhileAway(connectionHeading(failureInfo(error, kind)), t('Open LingoMage to try again once you’re connected.'));
+    else notifyWhileAway(t('Generation stopped'), t('Open LingoMage to see what happened. Finished steps are kept.'));
   }
   return {
     askNotificationPermission, createProgressView, estimateFor, notifyResult, notifyStopped, operationPlan, paintNotificationControls,

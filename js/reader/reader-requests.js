@@ -2,10 +2,11 @@
 // See docs/architecture/generation-pipeline.md (help requests).
 // The code is the former js/reader-help.js section, moved verbatim; app.js calls createReaderRequests where it used to be.
 import { explanationField, explanationLanguage, localize, t } from '../core/i18n.js';
+import { bindConnectionText, connectionError, modelUsable } from '../core/connection.js';
 import { PROMPT_VERSION, helpInstructions } from '../generation/prompts.js';
 import { ai } from '../bridge.js';
 import { aiNotification } from '../core/ai-notification.js';
-import { appendFailureDetails, failureInfo, recoverySummary } from '../generation/generation-errors.js';
+import { appendFailureDetails, failureInfo, recoverySummary, stoppedStatus } from '../generation/generation-errors.js';
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
 import { storyEffort } from '../core/model-suggestions.js';
 import { markStoryActivity } from '../screens/library-activity.js';
@@ -50,7 +51,8 @@ export function createReaderRequests({
     if (shared && state.pendingReaderResult) throw new Error('Save the completed response before starting another request.');
     if (shared && state.requestId) throw new Error('Another AI request is still running. Wait for it to finish before starting another.');
     if (!ai.available) throw new Error(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Connect an AI service in App² Settings → AI first.');
-    const model = state.models.find(item => item.id === config.model); if (!model) throw new Error(String(config.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model first.');
+    // A list that could not load (no connection) does not stop the attempt: its failure is what tells the learner.
+    const model = state.models.find(item => item.id === config.model) || (modelUsable(state, config.model) ? { id: config.model } : null); if (!model) throw new Error(String(config.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model first.');
     const { providers } = await ai.providers();
     const connected = providers?.filter(provider => provider.connected) || [];
     const provider = connected.find(item => item.id === (config.providerId || state.providerId)) || connected[0];
@@ -284,12 +286,14 @@ export function createReaderRequests({
         recordSelectionLookup(passage, action === 'initial' ? 'explain' : action);
       } catch (error) {
         clearLoading();
+        // Refused before it started for lack of a connection: close the question sheet, so Retry is not behind it.
+        if (connectionError(error)) onTaskStarted?.(() => {});
         const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
         if (!error.released) try { await releaseInvalidReaderResponse(); } catch {}
         if (runtime.readerGeneration?.storyId === story.id) {
           setReaderGeneration(cancelled
             ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish cancelled request.') } : null)
-            : { ...runtime.readerGeneration, phase: 'error', message: t('Request stopped.') });
+            : { ...runtime.readerGeneration, ...stoppedStatus(error, t('Request stopped.')) });
         }
         if (state.readerId === story.id && activeChapter().id === chapter.id && activeVersion().id === version.id) {
           renderSavedHelp(chapter, version);
@@ -303,8 +307,10 @@ export function createReaderRequests({
           if (cancelled) { if (!state.pendingReaderRequestId) toast(t('Request cancelled')); return; }
           if (runtime.pipeline?.records.length) { renderCheckpointRecovery(); return; }
           const recovery = document.createElement('section'); recovery.className='recovery-panel help-request-recovery';
-          const note = document.createElement('p'); note.setAttribute('role','alert');
-          note.textContent = recoverySummary({kind:action === 'initial' ? 'explain' : action,error:error.message,failure:failureInfo(error,action)}); recovery.append(note);
+          const failure = failureInfo(error,action), waiting = failure.category === 'connection';
+          if (waiting) recovery.classList.add('recovery-neutral');
+          const note = document.createElement('p'); note.setAttribute('role', waiting ? 'status' : 'alert');
+          bindConnectionText(note, () => recoverySummary({kind:action === 'initial' ? 'explain' : action,error:error.message,failure})); recovery.append(note);
           appendFailureDetails(recovery, failureInfo(error,action));
           const actions=document.createElement('div'); actions.className='recovery-actions';
           const retry=document.createElement('button'); retry.type='button'; retry.className='secondary-btn'; retry.textContent=state.pendingReaderRequestId ? t('Finish request') : t('Retry');

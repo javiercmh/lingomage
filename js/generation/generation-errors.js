@@ -1,4 +1,5 @@
 import { localize, t } from '../core/i18n.js';
+import { connectionError, offline } from '../core/connection.js';
 import { pathLabel, continueChapterNumber } from '../core/story-model.js';
 // Background work that Android or the operation session did not allow to continue. Local pause
 // (background_paused) means the page was hidden and no session was held, so no host call was made.
@@ -28,15 +29,31 @@ export function failureInfo(error, stage, phase = '') {
   else if (code === 'session_cancelled' || (!HOST_REASON_CODES.has(code) && /cancel/i.test(message))) category='cancelled';
   else if (BACKGROUND_CODES.has(code)) category='background';
   else if (phase === 'release' || phase === 'cancel') category='release';
-  else if (phase === 'checkpoint' || (!HOST_REASON_CODES.has(code) && /save|persist|storage|write/i.test(message))) category='storage';
+  else if (phase === 'checkpoint') category='storage';
+  // Before the message patterns: "check your internet connection" is not a setup problem.
+  else if (connectionError(error)) category='connection';
+  else if ((!HOST_REASON_CODES.has(code) && /save|persist|storage|write/i.test(message))) category='storage';
   // not_found also means a wrong owner, an acknowledged request or a reload, so it is never diagnosed as a crash.
   else if (code === 'not_found') category='unavailable';
   else if (HOST_REASON_CODES.has(code)) category='service';
   else if (/provider|model|connect|Choose a reading level|older app definition|destination|source explanation changed/i.test(message)) category='configuration';
   else if (/AI response|JSON|glossary|vocabulary note|reading|kanji|invalid.*output/i.test(message)) category='validation';
   else if (code || /service|network|timeout|fetch/i.test(message)) category='service';
-  return {category,stage,phase,code,message};
+  return {category,stage,phase,code,message,...(category === 'connection' && offline() ? {offline:true} : {})};
 }
+// For text that is not repainted when the connection changes, so it has to stay true either way.
+export const UNREACHABLE_MESSAGE = 'The AI service could not be reached. Check your connection and try again.';
+// A request that could not reach its service waits for the learner; it is not presented as a failure of the app.
+export function connectionReason(failure) {
+  if (offline()) return 'You’re offline. Try again when the connection is back.';
+  if (failure?.offline) return 'You’re back online. You can try again now.';
+  return UNREACHABLE_MESSAGE;
+}
+export const connectionHeading = failure => t(offline() ? 'Waiting for a connection' : failure?.offline ? 'Back online' : 'Couldn’t connect');
+// Reader status bar line for a stopped request; `fallback` for every other failure.
+export const stoppedStatus = (error, fallback) => connectionError(error)
+  ? { phase:'error', connection:true, message:t(offline() ? 'Waiting for a connection.' : 'Couldn’t connect.') }
+  : { phase:'error', connection:false, message:fallback };
 // Whether the learner can change what was asked: a story or chapter request that was refused or answered unusably,
 // while no chapter text has been shown to the learner yet.
 export const editableRequest = (op, failure) => ['create','continue','rewrite'].includes(op?.kind) && !op.earlyApplied && !op.discardRequested
@@ -96,10 +113,12 @@ function englishSummary(op) {
       : op.config && !String(op.config.model || '').trim() ? 'No AI model is selected. Open Settings and choose an AI model, then tap Retry.'
       : 'The AI request was rejected as invalid.')
     : '';
-  const reason=(failure.category === 'background' && BACKGROUND_REASONS[failure.code]) || (failure.code === 'usage_limit' && usageLimitReason(op, failure)) || invalidRequestReason || (failure.code === 'request_in_progress' && BUSY_REASON) || {refused:['detail','check'].includes(op.kind) || editableRequest(op, failure) ? REFUSED_MESSAGE : REFUSED_RETRY_MESSAGE,background:`Background work could not continue.${SAVED}`,unavailable:`The request or background session is no longer available. Earlier steps remain saved; Retry runs the unfinished step again.`,service:HOST_REASON_CODES.has(failure.code) ? message : 'The AI service could not complete the request.',validation:'The AI response did not meet the required format or language checks.',storage:'The response or progress could not be saved.',release:'The response is preserved, but the AI request could not be finished.',configuration:message,cancelled:'The request was cancelled.',internal:'An unexpected app error stopped the request.'}[failure.category] || 'The request stopped.';
+  const reason=(failure.category === 'background' && BACKGROUND_REASONS[failure.code]) || (failure.code === 'usage_limit' && usageLimitReason(op, failure)) || invalidRequestReason || (failure.code === 'request_in_progress' && BUSY_REASON) || (failure.category === 'connection' && connectionReason(failure)) || {refused:['detail','check'].includes(op.kind) || editableRequest(op, failure) ? REFUSED_MESSAGE : REFUSED_RETRY_MESSAGE,background:`Background work could not continue.${SAVED}`,unavailable:`The request or background session is no longer available. Earlier steps remain saved; Retry runs the unfinished step again.`,service:HOST_REASON_CODES.has(failure.code) ? message : 'The AI service could not complete the request.',validation:'The AI response did not meet the required format or language checks.',storage:'The response or progress could not be saved.',release:'The response is preserved, but the AI request could not be finished.',configuration:message,cancelled:'The request was cancelled.',internal:'An unexpected app error stopped the request.'}[failure.category] || 'The request stopped.';
   const preserved=op.prose ? ' The text written so far is saved.' : op.result ? ' The finished text is saved.' : '';
   const resends=!['usage_limit','request_in_progress'].includes(failure.code) ? Number(op.retried?.[failure.stage]) || 0 : 0;
   const resent=resends ? ` LingoMage already retried this step automatically ${resends === 1 ? 'once' : `${resends} times`}${failure.code === 'invalid_json' ? ', and every reply was unreadable' : ''}.` : '';
+  // Offline is a wait, not a stopped step. Unreachable while online is reported like any other stop, below.
+  if (failure.category === 'connection' && (offline() || failure.offline)) return `${connectionReason(failure)}${op.id ? ' Your request is saved.' : ''}${resent}${preserved}`;
   return `${names[op.kind] || 'Generation'} stopped${stages[op.stage] ? ` during ${stages[op.stage]}` : ''}. ${reason}${resent}${preserved}`;
 }
 export function appendFailureDetails(box, failure) {

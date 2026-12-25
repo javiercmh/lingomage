@@ -3,6 +3,7 @@
 // The code is the former app.js section, moved verbatim except that bindings other app.js code reassigns are
 // read and written on the shared `runtime` object (runtime.pipeline, runtime.readerGeneration, …).
 // app.js calls createCreateFlow where the section used to be.
+import { connectionError } from '../core/connection.js';
 import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
 import { lookedUpWords } from '../tracking/consultation-signals.js';
@@ -11,7 +12,7 @@ import { lightModelChoice } from '../core/light-model.js';
 import { editEffort, storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
 import { languageKey } from '../core/locales.js';
-import { recoverySummary, failureInfo, appendFailureDetails, discardFailureMessage } from '../generation/generation-errors.js';
+import { recoverySummary, failureInfo, appendFailureDetails, discardFailureMessage, stoppedStatus, UNREACHABLE_MESSAGE } from '../generation/generation-errors.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { selectedLocale } from '../core/locales.js';
 import { canOpenAiSetup } from '../core/ai-setup.js';
@@ -58,9 +59,10 @@ export function createCreateFlow({
         state.model = ''; state.models = [];
       }
       state.providerId = provider.id;
-      const modelsResult = await orCancelled(ai.models(provider.id));
-      state.models = modelsResult.models || [];
-      const model = state.models.find(item => item.id === state.model);
+      // Offline, the request is still saved with the chosen model, so it can be retried later.
+      try { const modelsResult = await orCancelled(ai.models(provider.id)); state.models = modelsResult.models || []; state.modelsUnloaded = false; }
+      catch (error) { if (!connectionError(error) || !state.model) throw error; if (!state.models.length) state.modelsUnloaded = true; }
+      const model = state.models.find(item => item.id === state.model) || (!state.models.length && state.model ? { id: state.model } : null);
       if (!model) throw new Error(String(state.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model before generating.');
       state.model = model.id;
       const chosenEffort = storyEffort(state) || undefined;
@@ -74,17 +76,17 @@ export function createCreateFlow({
       showOperationResult(op);
     } catch (error) {
       if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast(t('Generation cancelled')); return; }
-      notifyStopped('create');
+      notifyStopped('create', error);
       if (state.requestId && !state.pendingGeneration && !runtime.pipeline?.records.length) {
         try { await ai.acknowledge(state.requestId); state.requestId = null; state.pendingStoryRequestId = null; }
         catch (releaseError) { error.message = `${error.message} The AI result still needs release: ${releaseError.message}`; }
       }
       const op = runtime.pipeline?.records[0];
-      $('form-error').textContent = op ? '' : recoverySummary({kind:'create',stage:'setup',error:error.message,failure:failureInfo(error,'setup')});
+      $('form-error').textContent = op ? '' : connectionError(error) ? localize(UNREACHABLE_MESSAGE) : recoverySummary({kind:'create',stage:'setup',error:error.message,failure:failureInfo(error,'setup')});
       if (!op) appendFailureDetails($('create-error-details'), failureInfo(error,'setup'));
       else requestAnimationFrame(()=>revealRecovery(op));
       // A deliberate cancel leaves no status; a failure with saved progress points to its recovery.
-      if (runtime.readerGeneration?.storyId == null) setReaderGeneration(op ? {storyId:null,phase:'error',message:op.discardRequested ? discardFailureMessage(op) : t('Story generation stopped.')} : null);
+      if (runtime.readerGeneration?.storyId == null) setReaderGeneration(op ? {storyId:null,...(op.discardRequested ? {phase:'error',message:discardFailureMessage(op)} : stoppedStatus(error, t('Story generation stopped.')))} : null);
     } finally { runtime.creatingStory = false; $('loading-card').hidden = true; $('story-form').hidden = false; $('import-story').hidden = false; renderCheckpointRecovery(); renderReaderGeneration(); }
   }
   // No connected provider: a "Set up AI" button where App² can open its AI settings, written directions elsewhere.

@@ -1,10 +1,11 @@
 // Reader → Continue and Rewrite: the continue choice (parallel, add, replace), the request sheet and running the request.
 // The code is the former app.js section, moved verbatim; app.js calls createContinueFlow where it used to be.
+import { connectionError, modelUsable } from '../core/connection.js';
 import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
 import { chapterInstructions, scopeGuide } from '../generation/prompts.js';
 import { chapterLoadingCopy, hasStoryContext, progressSummary } from '../generation/generation-progress.js';
-import { discardFailureMessage, failureInfo, REFUSED_MESSAGE } from '../generation/generation-errors.js';
+import { discardFailureMessage, failureInfo, REFUSED_MESSAGE, stoppedStatus, UNREACHABLE_MESSAGE } from '../generation/generation-errors.js';
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
 import { storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
@@ -184,7 +185,7 @@ export function createContinueFlow({
     if (!levelDefinition(key,difficulty)) { $('reader-edit-options').open = true; $('reader-edit-error').textContent=t('Choose a reading level for this generation.'); return; }
     if (ai.available === false || (Array.isArray(state.models) && !state.models.length && $('ai-setup')?.hidden === false)) { $('reader-edit-error').textContent=t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect an AI service, then return here.'); return; }
     if (!String(model || '').trim()) { $('reader-edit-error').textContent=t('No AI model is selected. Open Settings and choose an AI model before generating.'); return; }
-    if (Array.isArray(state.models) && !state.models.some(item => item.id === model)) { $('reader-edit-error').textContent=t('The selected AI model is not available now. Open Settings and choose an available model.'); return; }
+    if (Array.isArray(state.models) && !modelUsable(state, model)) { $('reader-edit-error').textContent=t('The selected AI model is not available now. Open Settings and choose an available model.'); return; }
     const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', scope, scopeDescription: scopeGuide(scope, locale, difficulty), learnerProfile: { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) }, prompt: requestPrompt };
     const instructions = chapterInstructions(LANGUAGES[key] || languageName(story.language), difficulty, guideFor(key, difficulty), mode, locale);
     const memoryEntries = mode === 'continue' ? (continueMode === 'append' ? entries : entries.slice(0, rewriteIndex + 1)) : entries.slice(0, rewriteIndex);
@@ -239,10 +240,10 @@ export function createContinueFlow({
     } catch (error) {
       try { await releaseInvalidReaderResponse(); } catch {}
       // A deliberate cancel clears the status instead of reporting a failure.
-      if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(error.code === 'generation_cancelled' || request.cancelledByUser ? null : { ...runtime.readerGeneration, phase: 'error', message: runtime.pipeline?.records[0]?.discardRequested ? discardFailureMessage(runtime.pipeline.records[0]) : t('Generation stopped.') });
+      if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(error.code === 'generation_cancelled' || request.cancelledByUser ? null : { ...runtime.readerGeneration, ...(runtime.pipeline?.records[0]?.discardRequested ? { phase: 'error', message: discardFailureMessage(runtime.pipeline.records[0]) } : stoppedStatus(error, t('Generation stopped.'))) });
       if ((error.code === 'generation_cancelled' || request.cancelledByUser) && !runtime.pipeline?.records.length) toast(t('Generation cancelled'));
-      else if (error.code !== 'generation_cancelled' && !request.cancelledByUser) notifyStopped(mode);
-      const message = error.code === 'generation_cancelled' || request.cancelledByUser ? '' : runtime.pipeline?.records.length ? '' : error.code === 'refused' ? t(REFUSED_MESSAGE) : localize(`${failureInfo(error, 'context').message} Submit again to retry.`);
+      else if (error.code !== 'generation_cancelled' && !request.cancelledByUser) notifyStopped(mode, error);
+      const message = error.code === 'generation_cancelled' || request.cancelledByUser ? '' : runtime.pipeline?.records.length ? '' : error.code === 'refused' ? t(REFUSED_MESSAGE) : connectionError(error) ? localize(UNREACHABLE_MESSAGE) : localize(`${failureInfo(error, 'context').message} Submit again to retry.`);
       state.readerEditDraft = { storyId: story.id, pathId: path.id, chapterId: chapter.id, mode, continueMode, prompt, difficulty, scope, error: message, dismissed: !message };
       if (state.readerId === story.id) {
         state.readerChapter = chapters.indexOf(chapter); updateReader();

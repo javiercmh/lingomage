@@ -2,6 +2,7 @@
 // The code is the former app.js section, moved verbatim; app.js calls createBackgroundContext where it used to be.
 import { localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
+import { connectionError } from '../core/connection.js';
 import { failureInfo } from './generation-errors.js';
 import { lightTaskConfig } from '../core/light-model.js';
 
@@ -37,7 +38,7 @@ export function createBackgroundContext({
       try { await prepareStoryMemory(story, entries, loading, { ...lightTaskConfig(state), signal: run }, run.host); }
       catch (error) {
         // Stopping, cancelling or a hidden page is not a failure; Continue prepares whatever is missing.
-        if (!run.stopped && !run.cancelledByUser && error.message !== 'Request cancelled.' && error.code !== 'background_paused') toast(localize(`Story context was not prepared in the background: ${failureInfo(error, 'context', 'request').message} Continue will prepare it.`));
+        if (!run.stopped && !run.cancelledByUser && error.message !== 'Request cancelled.' && error.code !== 'background_paused' && !connectionError(error)) toast(localize(`Story context was not prepared in the background: ${failureInfo(error, 'context', 'request').message} Continue will prepare it.`));
       } finally {
         run.host.remove(); runtime.backgroundRun = null;
         // An unsaved summary keeps the status, which then offers Save response.

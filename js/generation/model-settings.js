@@ -3,6 +3,7 @@
 // The code is the former app.js section, moved verbatim; app.js calls createModelSettings where it used to be.
 import { t } from '../core/i18n.js';
 import { ai, textRecognition } from '../bridge.js';
+import { onConnectionChange } from '../core/connection.js';
 import { bindAiSetupButton, canOpenAiSetup, paintAiCard } from '../core/ai-setup.js';
 
 export function createModelSettings({
@@ -34,7 +35,7 @@ export function createModelSettings({
       const connected = providers?.filter(provider => provider.connected) || [];
       const provider = connected.find(item => item.id === state.providerId) || connected[0];
       if (!provider) {
-        state.models = []; createNote('');
+        state.models = []; state.modelsUnloaded = false; createNote('');
         card('connect', { canOpen: !!ai.hostSettings });
         $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close();
         if (ai.hostSettings) { $('ai-setup').hidden = true; $('ai-settings').hidden = true; return; }
@@ -60,6 +61,7 @@ export function createModelSettings({
       const response = await ai.models(provider.id);
       if (refreshVersion !== modelRefreshVersion) return;
       state.models = response.models || [];
+      state.modelsUnloaded = false;
       // Hosts that cannot send images to the AI and have no text recognition of their own hide the Photo import model
       // and the Photos import.
       state.imagesSupported = await ai.imagesSupported();
@@ -79,7 +81,7 @@ export function createModelSettings({
       // The host or the provider could not answer (often the network): offer a retry, not "connect a provider",
       // which would send someone with a working connection back to setup.
       if (refreshVersion !== modelRefreshVersion) return;
-      createNote(''); card('');
+      createNote(''); card(''); state.modelsUnloaded = true;
       $('ai-setup').hidden = true; $('model-controls').hidden = true; $('ai-models-error').hidden = false; modelSheet.close();
     }
   }
@@ -101,6 +103,7 @@ export function createModelSettings({
   // Settings → Vocabulary notes: picks the notes prompt for chapters started from now on (PED-002).
   $('note-density').addEventListener('change', event => { state.noteDensity = event.target.value; trySaveSettings(); });
   window.addEventListener('app2:ai:connection', refreshModels);
+  onConnectionChange(online => { if (online && state.modelsUnloaded) refreshModels(); });
   window.addEventListener('pageshow', () => { if (document.visibilityState === 'visible') refreshModels(); });
   return {
     refreshModels

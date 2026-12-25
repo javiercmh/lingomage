@@ -4,6 +4,7 @@
 // sentences that answer it (Hint) and a sample answer. Check sends a typed answer to the AI, which says whether it fits
 // the story and points out up to two language mistakes; with nothing typed it only shows the sample answer. The answer
 // and its feedback stay in memory until the app closes and are never saved.
+import { onConnectionChange } from '../core/connection.js';
 import { explanationLanguage, t } from '../core/i18n.js';
 import { checkInstructions, PROMPT_VERSION, questionInstructions } from '../generation/prompts.js';
 import { failureInfo, recoverySummary } from '../generation/generation-errors.js';
@@ -142,6 +143,12 @@ export function createStoryQuestion({
   const questions = () => savedQuestions(shown?.version);
   const draftKey = () => `${shown.version.id}:${questions()[at]?.text || ''}`;
 
+  // The message of a stop follows the connection, so it says when trying again can work.
+  function keepText(stopped, kind, error) {
+    const failure = failureInfo(error, kind);
+    Object.defineProperty(stopped, 'text', { get: () => recoverySummary({ kind, error: error.message, failure }) });
+  }
+  onConnectionChange(() => { if (failed) paint(); });
   // A tap opens the same note popover as a noted word in the story.
   function wordButton(item) {
     const button = document.createElement('button'); button.type = 'button'; button.className = 'story-question-word'; button.lang = shown.locale; button.textContent = item.word; button.setAttribute('aria-haspopup', 'dialog');
@@ -321,7 +328,7 @@ export function createStoryQuestion({
         const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
         if (!error.released) try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
         if (sameView() && open) $('story-question').focus({ preventScroll: true }); // its Cancel button goes away
-        if (!cancelled) failed = { id: versionId, help, text: recoverySummary({ kind: 'question', error: error.message, failure: failureInfo(error, 'question') }) };
+        if (!cancelled) { failed = { id: versionId, help }; keepText(failed, 'question', error); }
       }
     } finally { writing = null; freeLane(); paint(); renderReaderGeneration(); }
     return done;
@@ -350,7 +357,7 @@ export function createStoryQuestion({
         const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
         if (!error.released) try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
         if (sameView() && open) $('story-question').focus({ preventScroll: true });
-        if (!cancelled) failed = { id: versionId, check: true, text: recoverySummary({ kind: 'check', error: error.message, failure: failureInfo(error, 'check') }) };
+        if (!cancelled) { failed = { id: versionId, check: true }; keepText(failed, 'check', error); }
       }
     } finally { writing = null; freeLane(); paint(); renderReaderGeneration(); }
   }

@@ -1,6 +1,7 @@
 import { failureInfo } from './generation-errors.js';
 import { timingEntry } from './generation-timing.js';
 import { aiNotification } from '../core/ai-notification.js';
+import { connectionError, offline } from '../core/connection.js';
 import { decodePlan } from './story-generation.js';
 import { baseLanguage, frenchSpacing, resolveLocale } from '../core/locales.js';
 import { DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, editorPlan, languageEditInput, languageGuidance, languageEditInstructions, needsLevelEdit, planInput, planInstructions, needsPolish, notesInstructions, polishFindings, polishInput, polishInstructions, READING_INSTRUCTIONS } from './prompts.js';
@@ -36,7 +37,8 @@ export const parallelLimitFor = allowConcurrent => allowConcurrent === false ? 1
 export const MAX_BROKEN_RESENDS = 3;
 const NO_RESEND = new Set(['usage_limit','refused','generation_cancelled','permission','authentication','background_paused','background_service','request_in_progress','session_ended','session_cancelled','session_idle','session_timeout','models','invalid_request','provider']);
 export const resendable = error => !NO_RESEND.has(error?.code);
-export const canResendBroken = (op, key, error) => resendable(error) && !op.cancelRequested && !op.discardRequested && op.config.retryBroken === true && (op.retried?.[key] || 0) < MAX_BROKEN_RESENDS;
+// Offline, a resend cannot succeed and would only use up the three attempts.
+export const canResendBroken = (op, key, error) => resendable(error) && !(offline() && connectionError(error)) && !op.cancelRequested && !op.discardRequested && op.config.retryBroken === true && (op.retried?.[key] || 0) < MAX_BROKEN_RESENDS;
 const markResent = (op, key) => { op.retried = { ...(op.retried || {}), [key]: (op.retried?.[key] || 0) + 1 }; return op.retried[key]; };
 const START_REFUSALS = new Set(['request_in_progress', 'usage_limit']);
 const isNotesPart = name => name === 'notes' || name.startsWith('notes-');

@@ -2,13 +2,16 @@
 // resuming a checkpoint and starting a new content operation. See docs/architecture/generation-pipeline.md.
 // The code is the former app.js section, moved verbatim; app.js calls createCheckpointRecovery where it used to be.
 import { localize, t } from '../core/i18n.js';
+import { onConnectionChange } from '../core/connection.js';
+import { ai } from '../bridge.js';
 import { PROMPT_VERSION } from './prompts.js';
 import { SAFEGUARD_VERSION } from './learning-validation.js';
-import { appendFailureDetails, discardFailureMessage, failureInfo, operationLabel, recoverySummary, editableRequest } from './generation-errors.js';
+import { appendFailureDetails, discardFailureMessage, failureInfo, operationLabel, recoverySummary, editableRequest, connectionHeading, connectionReason, stoppedStatus } from './generation-errors.js';
 import { chapterLoadingCopy, progressSummary } from './generation-progress.js';
 import { continueChapterNumber, continueResultPathId } from '../core/story-model.js';
 import { pendingRequests } from './generation-pipeline.js';
 import { languageKey, languageName } from '../core/locales.js';
+import { lightModelChoice } from '../core/light-model.js';
 import { editEffort, storyEffort } from '../core/model-suggestions.js';
 
 export function createCheckpointRecovery({
@@ -62,9 +65,10 @@ export function createCheckpointRecovery({
     // Create and the owning reader already provide full recovery controls on the same screen.
     notice.hidden=!op || runtime.pipeline.busy || op.target?.storyId === state.readerId;
     const heading=notice.querySelector('.recovery-heading'), task=notice.querySelector('.recovery-task'), instruction=notice.querySelector('.helper');
-    if (heading) heading.textContent=op?.discardRequested ? t('A cancelled generation needs attention') : t('An unfinished generation needs attention');
+    const waiting=Boolean(op && !runtime.pipeline.busy && !op.discardRequested && op.failure?.category === 'connection');
+    if (heading) heading.textContent=op?.discardRequested ? t('A cancelled generation needs attention') : waiting ? connectionHeading(op.failure) : t('An unfinished generation needs attention');
     if (task) task.textContent=taskLabel;
-    if (instruction) instruction.textContent=op?.discardRequested ? discardFailureMessage(op) : t('Finish it or discard it before starting another generation.');
+    if (instruction) instruction.textContent=op?.discardRequested ? discardFailureMessage(op) : waiting ? localize(connectionReason(op.failure)) : t('Finish it or discard it before starting another generation.');
     const stageMessage=op?.discardRequested ? t('Cancelling…') : op?.kind === 'examples' && op.stage === 'prose' ? t('Generating examples…') : op?.stage === 'plan' ? t('Planning suitable language…') : op?.stage === 'notes' ? t('Adding vocabulary notes…') : op?.stage === 'readings' ? t('Adding kanji readings…') : op?.stage === 'enrich' ? (Object.keys(op.parallel || {}).some(name => name.startsWith('readings')) ? t('Adding kanji readings and vocabulary notes…') : t('Adding vocabulary notes…')) : op?.kind === 'continue' ? t('Writing the next chapter…') : op?.kind === 'rewrite' ? t('Rewriting this chapter…') : t('Writing your story…');
     // A running operation always uses the same status card, whether it started here or was resumed from recovery.
     if (op && runtime.pipeline.busy && op.kind === 'create' && !runtime.creatingStory && $('loading-card').hidden) { resumedCreateCard = true; $('story-form').hidden = true; $('loading-card').hidden = false; }
@@ -130,7 +134,7 @@ export function createCheckpointRecovery({
       const resumeText = !op ? '' : op.discardRequested ? t('Try again') : op.stage === 'applied' || pendingRequests(op).some(request => request.completed) ? t('Finish request') : op.stage === 'ready' ? t('Save response') : op.error ? t('Retry') : t('Resume');
       const resumeBlocked = Boolean(op) && Boolean(state.storageBlocked || runtime.pipeline.busy || !op.discardRequested && ( /older app definition|destination.*no longer|source explanation changed|destination path changed/i.test(op.error || '') || op.promptVersion !== PROMPT_VERSION || op.safeguardVersion !== SAFEGUARD_VERSION));
       const failure=op?.failure || (op?.error ? failureInfo(new Error(op.error),op.stage) : null);
-      const neutral=Boolean(runtime.pipeline.busy || !op?.discardRequested && (!failure || ['cancelled','background','unavailable'].includes(failure.category)));
+      const neutral=Boolean(runtime.pipeline.busy || !op?.discardRequested && (!failure || ['cancelled','background','unavailable','connection'].includes(failure.category)));
       // Rebuilding would drop keyboard focus and make screen readers repeat an unchanged alert.
       const signature = JSON.stringify([hidden, op?.id, messageText, resumeText, resumeBlocked, runtime.pipeline.busy, op?.error, op?.failure, taskLabel, neutral]);
       if (box.dataset.rendered === signature) continue;
@@ -140,11 +144,11 @@ export function createCheckpointRecovery({
       box.className=['recovery-panel recovery-card', neutral && 'recovery-neutral', problem && 'recovery-problem', runtime.pipeline.busy && 'recovery-running'].filter(Boolean).join(' ');
       if (hidden) continue;
       const message = document.createElement('p'); message.className='helper'; message.setAttribute('role','status');
-      const heading=document.createElement('strong'); heading.className='recovery-heading'; heading.textContent=runtime.pipeline.busy ? t('Generation in progress') : op.discardRequested ? t('Generation needs attention') : t('Unfinished generation');
+      const heading=document.createElement('strong'); heading.className='recovery-heading'; heading.textContent=runtime.pipeline.busy ? t('Generation in progress') : op.discardRequested ? t('Generation needs attention') : waiting ? connectionHeading(failure) : t('Unfinished generation');
       const task=document.createElement('span'); task.className='recovery-task'; task.textContent=taskLabel;
       const explanation=document.createElement('span'); explanation.className='recovery-reason'; explanation.textContent=localize(messageText);
       message.append(heading,task,explanation);
-      if (op.error) message.setAttribute('role', 'alert');
+      if (op.error && !waiting) message.setAttribute('role', 'alert');
       const resume = document.createElement('button'); resume.type='button'; resume.className='secondary-btn'; resume.textContent=resumeText; resume.disabled=resumeBlocked;
       resume.addEventListener('click', () => resumeCheckpoint(op));
       const discard = document.createElement('button'); discard.type='button'; discard.className=runtime.pipeline.busy ? 'small-btn reader-ai-cancel' : 'small-btn'; discard.textContent=op.discardRequested && runtime.pipeline.busy ? t('Cancelling…') : runtime.pipeline.busy ? t('Cancel request') : t('Discard'); discard.disabled=Boolean(runtime.pipeline.busy && op.discardRequested);
@@ -191,6 +195,16 @@ export function createCheckpointRecovery({
     setReaderGeneration(null); renderCheckpointRecovery();
     await editRequest(op);
   }
+  // Saved while the model list could not load: the recommended efforts and light model are filled in once it can.
+  async function fillPendingEffort(op) {
+    if (!state.models?.length) {
+      try { state.models = (await ai.models(op.config.providerId)).models || []; } catch { return; } // the run reports it
+    }
+    if (!state.models.some(item => item.id === op.config.model)) return;
+    const chosen = { ...state, providerId: op.config.providerId, model: op.config.model };
+    const { effortPending, ...saved } = op.config;
+    op.config = { ...saved, reasoning: storyEffort(chosen), ...(op.method ? { editReasoning: editEffort(chosen) } : {}), ...('light' in saved ? { light: lightModelChoice(chosen) } : {}) };
+  }
   async function resumeCheckpoint(op) {
     if (state.storageBlocked) { toast(t('Retry loading your workspace before resuming generation.')); return; }
     if (!runtime.pipeline.records.includes(op) || runtime.pipeline.busy) return;
@@ -205,6 +219,7 @@ export function createCheckpointRecovery({
       }
       setReaderGeneration({storyId:op.target?.storyId ?? null,phase:'working',message:t('Resuming saved progress…')});
       if (pendingRequests(op).some(request => request.completed) && !['ready','applied'].includes(op.stage)) { await runtime.pipeline.finishRequest(op); setReaderGeneration(null); return; }
+      if (op.config?.effortPending) await fillPendingEffort(op);
       if (op.config && !String(op.config.model || '').trim() && String(state.model || '').trim()) {
         op.config = { ...op.config, providerId: state.providerId || op.config.providerId || '', model: state.model, reasoning: storyEffort(state), ...(op.method ? { editReasoning: editEffort(state) } : {}) };
       }
@@ -213,9 +228,9 @@ export function createCheckpointRecovery({
       await aiSession.run(() => runtime.pipeline.run(op)); showOperationResult(op);
     } catch (error) {
       if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast(t('Generation cancelled')); return; }
-      notifyStopped(op.kind);
+      notifyStopped(op.kind, error);
       op.error=failureInfo(error,op.stage).message; if (op.failure?.message !== failureInfo(error,op.stage).message) op.failure = failureInfo(error, op.stage);
-      if (runtime.readerGeneration && (runtime.readerGeneration.storyId ?? null) === (op.target?.storyId ?? null)) setReaderGeneration({...runtime.readerGeneration,phase:'error',message:op.discardRequested ? discardFailureMessage(op) : t('Generation stopped.')});
+      if (runtime.readerGeneration && (runtime.readerGeneration.storyId ?? null) === (op.target?.storyId ?? null)) setReaderGeneration({...runtime.readerGeneration,...(op.discardRequested ? {phase:'error',message:discardFailureMessage(op)} : stoppedStatus(error, t('Generation stopped.')))});
       renderCheckpointRecovery(); revealRecovery(op);
     }
   }
@@ -235,10 +250,26 @@ export function createCheckpointRecovery({
     workspaceStorage.assertWritable();
     if (!String(spec?.config?.model || '').trim()) throw new Error('No AI model is selected. Open Settings and choose an AI model before generating.');
     if (runtime.pipeline.records.length) throw new Error('Resume or discard the pending generation before starting another.');
-    const op = runtime.pipeline.create({...spec, promptVersion:PROMPT_VERSION, profileVersion:PROFILE_DEFINITIONS.version, planned:!['examples','notes'].includes(spec.kind)});
+    // No model list (no connection): the efforts and light model are unknown until Retry can read it.
+    const config = Array.isArray(state.models) && !state.models.length ? { ...spec.config, effortPending: true } : spec.config;
+    const op = runtime.pipeline.create({...spec, config, promptVersion:PROMPT_VERSION, profileVersion:PROFILE_DEFINITIONS.version, planned:!['examples','notes'].includes(spec.kind)});
     await aiSession.run(() => runtime.pipeline.run(op));
     return op;
   }
+  // Nothing is sent on its own when the connection returns: the screens say so and offer Retry.
+  // The toast is for screens that do not already show the waiting request.
+  const announced = new WeakSet();
+  const onScreen = () => ['checkpoint-recovery-create', 'checkpoint-recovery-profile', 'checkpoint-recovery-reader', 'reader-pending-progress']
+    .some(id => { const box = $(id); return Boolean(box && !box.hidden && box.getClientRects?.().length); });
+  onConnectionChange(online => {
+    const status = runtime.readerGeneration;
+    if (status?.connection && status.phase === 'error') status.message = t(online ? 'Back online. You can try again now.' : 'Waiting for a connection.');
+    if (!runtime.pipeline) return;
+    renderCheckpointRecovery(); renderReaderGeneration();
+    const op = runtime.pipeline.records[0];
+    if (!online || runtime.pipeline.busy || op?.failure?.category !== 'connection' || announced.has(op.failure) || onScreen()) return;
+    announced.add(op.failure); toast(t('Back online. Your unfinished request is ready to retry.'));
+  });
   return {
     applyGenerationLocks, createProgressRoot, paintChapterProgress, renderCheckpointRecovery, resumeCheckpoint,
     revealRecovery, runContentOperation, showPendingRecovery

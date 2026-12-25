@@ -124,6 +124,7 @@ const state = {
   shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1, followAlong: true,
   // AI models offered by the host
   models: [],
+  modelsUnloaded: false,
   // AI requests in flight and unsaved responses
   requestId: null, pendingStoryRequestId: null, pendingGeneration: null, pendingReaderRequestId: null,
   pendingReaderResult: null, activeHelpRequest: null, activeChapterRequest: null, readerEditBusy: false,

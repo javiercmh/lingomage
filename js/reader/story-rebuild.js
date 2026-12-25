@@ -1,5 +1,6 @@
 // Reader ⋮ → Rebuild story memory and Rebuild vocabulary notes (PED-002): their dialogs, runs and recovery.
 // The code is the former app.js section, moved verbatim; app.js calls createStoryRebuild where it used to be.
+import { modelUsable } from '../core/connection.js';
 import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
 import { appendFailureDetails, discardFailureMessage, failureInfo, REFUSED_RETRY_MESSAGE } from '../generation/generation-errors.js';
@@ -101,7 +102,7 @@ export function createStoryRebuild({
     if (pendingDeletionBlocked() || state.readerEditBusy || state.readerHelpBusy) { fail(t('Another AI request is still running. Wait for it to finish.')); return; }
     if (ai.available === false) { fail(t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect an AI service, then return here.')); return; }
     if (!String(state.model || '').trim()) { fail(t('No AI model is selected. Open Settings and choose an AI model first.')); return; }
-    if (Array.isArray(state.models) && !state.models.some(item => item.id === state.model)) { fail(t('The selected AI model is not available now. Open Settings and choose an available model.')); return; }
+    if (Array.isArray(state.models) && !modelUsable(state, state.model)) { fail(t('The selected AI model is not available now. Open Settings and choose an available model.')); return; }
     const difficulty = version.difficulty || story.difficulty, key = languageKey(story.language), locale = resolveLocale(story.language);
     const input = { topic: story.topic || '', goal: chapterGoal(story, version), practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', learnerProfile: version.learnerContext || { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) } };
     const config = { providerId: state.providerId, model: state.model, reasoning: storyEffort(state), light: lightModelChoice(state), notesParts: noteParts(), parallelLimit: parallelLimitFor(state.concurrentRequests), noteDensity: state.noteDensity, retryBroken: state.retryBrokenReplies !== false, ...explanationField(state, story.language) };
@@ -140,7 +141,7 @@ export function createStoryRebuild({
       // Check configuration before discarding the old cache.
       workspaceStorage.assertWritable();
       if (!ai.available) throw new Error(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Connect an AI service in App² Settings → AI first.');
-      if (!state.models.some(model => model.id === config.model)) throw new Error(String(config.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model first.');
+      if (!modelUsable(state, config.model)) throw new Error(String(config.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model first.');
       if (request.cancelledByUser) throw new Error('Request cancelled.');
       const rebuild = beginMemoryRebuild(story, selectedPath(story), persistReaderStory);
       $('memory-rebuild-dialog').close();
@@ -155,13 +156,15 @@ export function createStoryRebuild({
       // Host text is shown only in its bounded, redacted form.
       const failure = failureInfo(error, 'context', 'request');
       if (failure.category === 'refused') failure.message = t(REFUSED_RETRY_MESSAGE);
+      const waiting = failure.category === 'connection';
+      if (waiting) failure.message = t('The AI service could not be reached. Resume the rebuild to try again.');
       state.memoryRebuildFailure = { storyId: story.id, failure };
       if ($('memory-rebuild-dialog').open) $('memory-rebuild-error').textContent = localize(failure.message);
       else {
         setReaderGeneration(state.pendingReaderResult || state.pendingReaderRequestId
           ? { storyId: story.id, phase: 'cleanup', message: failure.message }
           : request.cancelledByUser ? null : { storyId: story.id, phase: 'error', message: t('Story memory rebuild stopped.') });
-        if (!request.cancelledByUser) toast(localize(`${failure.message} Resume memory rebuild to retry.`));
+        if (!request.cancelledByUser) toast(waiting ? failure.message : localize(`${failure.message} Resume memory rebuild to retry.`));
       }
     } finally {
       state.readerEditBusy = false; state.activeChapterRequest = null; loading.remove(); $('memory-rebuild-submit').disabled = false;

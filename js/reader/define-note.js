@@ -1,11 +1,12 @@
 // Reader → Define (PED-002): an on-demand vocabulary note for the selection, its popover and pending underline.
 // The code is the former js/reader-help.js section, moved verbatim; app.js calls createDefineNote where it used to be.
+import { bindConnectionText, connectionError } from '../core/connection.js';
 import { helpAccess, otherLaneRunning, takeLane, toastBlocked } from './help-lanes.js';
 import { explanationLanguage, localize, t } from '../core/i18n.js';
 import { DEFINE_INSTRUCTIONS, PROMPT_VERSION, defineInstructions } from '../generation/prompts.js';
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
 import { clearDefinePending, completeDefinePending, markDefinePending } from './pending-underline.js';
-import { failureInfo, recoverySummary } from '../generation/generation-errors.js';
+import { failureInfo, recoverySummary, stoppedStatus, UNREACHABLE_MESSAGE } from '../generation/generation-errors.js';
 import { glossaryForTrigger } from './reader-activation.js';
 import { lightTaskConfig } from '../core/light-model.js';
 import { markStoryActivity } from '../screens/library-activity.js';
@@ -121,17 +122,18 @@ export function createDefineNote({
         if (ownStatus()) {
           setReaderGeneration(cancelled
             ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish cancelled request.') } : null)
-            : { ...runtime.readerGeneration, phase: 'error', message: t('Request stopped.') });
+            : { ...runtime.readerGeneration, ...stoppedStatus(error, t('Request stopped.')) });
         }
         if (cancelled) { if (defineInProgress()) closeWordNote(); if (!state.pendingReaderRequestId) toast(t('Request cancelled')); return; }
         // The note popover (or a toast after leaving the chapter) carries the failure and Retry, not the status bar.
         if (!state.pendingReaderRequestId && ownStatus() && !runtime.pipeline?.records.length) setReaderGeneration(null);
-        if (!sameView()) { toast(localize(`Could not define: ${error.message}`)); return; }
+        if (!sameView()) { toast(localize(connectionError(error) ? UNREACHABLE_MESSAGE : `Could not define: ${error.message}`)); return; }
         if (runtime.pipeline?.records.length && !alongside) { closeWordNote(); renderCheckpointRecovery(); return; }
         const retrySelection = JSON.parse(JSON.stringify(passage));
         showDefinePopover(passage, (item, popover) => {
-          const note = document.createElement('span'); note.setAttribute('role', 'alert');
-          note.textContent = recoverySummary({ kind: 'define', error: error.message, failure: failureInfo(error, 'define') });
+          const failure = failureInfo(error, 'define');
+          const note = document.createElement('span'); note.setAttribute('role', failure.category === 'connection' ? 'status' : 'alert');
+          bindConnectionText(note, () => recoverySummary({ kind: 'define', error: error.message, failure }));
           const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'word-note-view'; retry.textContent = t('Retry');
           retry.addEventListener('click', () => { closeWordNote(); void defineSelection(retrySelection); });
           item.append(note); popover.append(retry);
