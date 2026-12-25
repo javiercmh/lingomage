@@ -17,7 +17,7 @@ Supports **English, French, German, Japanese, Russian and Spanish**. LingoMage i
 2. Open LingoMage and connect an AI service in **Settings → AI services and models**.
 3. Set your languages and levels in **Profile → My languages**, and create your first story.
 
-Later versions install over the app and keep your stories. The exception is the app from release 1.14.2 or earlier, which was signed with another key: save a backup in **Settings → Backup & restore**, uninstall it, install the new version and restore the backup.
+Later versions install over it and keep your data.
 
 ### Use it inside App²
 
