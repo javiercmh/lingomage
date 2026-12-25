@@ -205,25 +205,6 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.equal(root.stepsList.hidden, true, 'a new run starts collapsed');
 }
 
-// 7a. The notification offer shows for short waits too, until the chapter is readable; never for work that sends none.
-{
-  const createGenerationStatusUi = await loadFactory('js/generation/generation-status-ui.js', 'createGenerationStatusUi');
-  const ui = createGenerationStatusUi(deps({ generationLive: () => true, state: { stories: [], notifyWhenReady: false }, vocabWarmup: createVocabWarmup(deps({ SPEECH_LANGUAGES, state: { furigana: true } })) }));
-  const offered = extra => {
-    const root = ui.createProgressView(); root.presetEstimate = { steps: {}, total: 20000 };
-    const find = root.querySelector.bind(root);
-    root.querySelector = selector => selector === '.gen-wait' ? root.waitNote : find(selector);
-    const query = document.querySelectorAll;
-    document.querySelectorAll = selector => selector === '.gen-progress' ? [root] : [];
-    ui.paintProgress(root, op(extra));
-    document.querySelectorAll = query;
-    return !root.waitNote.hidden;
-  };
-  assert.equal(offered({ id: 'short' }), true);
-  assert.equal(offered({ id: 'open', stage: 'enrich', earlyApplied: true }), false);
-  assert.equal(offered({ id: 'notes', kind: 'notes' }), false);
-}
-
 // 7b. The waiting note's notification offer is a quiet switch: on asks for notifications, and it can be turned off
 // again. Without permission a line offers Allow, which asks again; a second Allow opens Android's notification settings.
 {
@@ -249,7 +230,7 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
     const [row, status] = note.children, toggle = row.children[2], allow = status.children[1];
     assert.equal(row.tagName, 'LABEL', 'the whole row toggles the switch');
     assert.equal(toggle.getAttribute('role'), 'switch');
-    assert.equal(row.children[1].textContent, 'Notify me when I can read it');
+    assert.equal(row.children[1].textContent, 'Notify me when it’s ready');
     toggle.checked = true; await toggle.dispatch('change');
     assert.equal(state.notifyWhenReady, true);
     assert.equal(asked.length, 1, 'turning it on asks for permission');

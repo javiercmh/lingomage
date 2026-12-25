@@ -1,7 +1,8 @@
 // The reader's scrollbar: shows the place in the chapter text while it scrolls, with a tick per bookmark.
 // Dragging the handle moves through the text and stops on ticks. Explanations below the text count as its end.
 
-const IDLE = 1400, SNAP = 8, KEY_STEP = .02, PAGE_STEP = .1;
+// MIN_RANGE: about two lines. With less text than this off screen there is nothing to find with a scrollbar.
+const MIN_RANGE = 96, IDLE = 1400, SNAP = 8, KEY_STEP = .02, PAGE_STEP = .1;
 
 export function createReaderScrollbar({ $, bookmarkPlaces, jumpGap = 14, passageAtTop, readableArea, readerPanel, readerPositionLocked }) {
   const bar = $('reader-scrollbar'), handle = $('reader-scroll-handle'), bubble = $('reader-scroll-bubble');
@@ -20,7 +21,7 @@ export function createReaderScrollbar({ $, bookmarkPlaces, jumpGap = 14, passage
   function updateScrollbar() {
     if (!$('reader-dialog').open) return;
     const panel = readerPanel(), range = scrollRange();
-    bar.hidden = !(range > 0 && range >= panel.clientHeight / 2); // a short text needs no scrollbar
+    bar.hidden = !(range >= MIN_RANGE);
     if (bar.hidden) return;
     const value = clamp(panel.scrollTop / range), percent = Math.round(value * 100);
     bar.style.top = `${Math.round(readableArea().top + 12)}px`;

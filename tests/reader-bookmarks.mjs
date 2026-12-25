@@ -106,7 +106,8 @@ function setup() {
   handle.dispatch('keydown', { key: 'Home' }); assert.equal(panel.scrollTop, 0);
   handle.dispatch('keydown', { key: 'PageDown' }); assert.equal(Math.round(panel.scrollTop), range / 10);
 
-  $('reader-story').getBoundingClientRect = () => ({ top: 100, bottom: 520 }); s.scrollbar.updateScrollbar(); assert.equal(bar.hidden, true, 'a short text has no scrollbar');
+  $('reader-story').getBoundingClientRect = () => ({ top: 100, bottom: 520 }); panel.scrollTop = 0; s.scrollbar.updateScrollbar(); assert.equal(bar.hidden, true, 'text that all but fits has no scrollbar');
+  $('reader-story').getBoundingClientRect = () => ({ top: 100, bottom: 700 }); s.scrollbar.updateScrollbar(); assert.equal(bar.hidden, false, 'under half a screen off view still has one');
   $('reader-dialog').dispatch('close');
   console.log('PASS reader scrollbar: drag, bookmark stops, keys, short text');
 }

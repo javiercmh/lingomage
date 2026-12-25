@@ -59,8 +59,8 @@
   --dot-off: rgba(255, 255, 255, .15);
   --switch-quiet-track: rgba(255, 255, 255, .12);
   --switch-quiet-thumb: #cbd5e1;
-  --switch-quiet-on-track: var(--accent-strong);
-  --switch-quiet-on-thumb: #fff;
+  --switch-quiet-on-track: rgba(122, 167, 255, .35);
+  --switch-quiet-on-thumb: #dbe7ff;
   --switch-quiet-on-ink: #c7d7f5;
   --gloss-underline: rgba(169, 197, 255, .62);
   --gloss-hover: #dbeafe;
@@ -158,8 +158,8 @@
   --dot-off: rgba(15, 23, 42, .18);
   --switch-quiet-track: rgba(15, 23, 42, .18);
   --switch-quiet-thumb: #ffffff;
-  --switch-quiet-on-track: var(--accent-strong);
-  --switch-quiet-on-thumb: #fff;
+  --switch-quiet-on-track: rgba(37, 99, 235, .42);
+  --switch-quiet-on-thumb: #ffffff;
   --switch-quiet-on-ink: #1e40af;
   --gloss-underline: rgba(37, 99, 235, .55);
   --gloss-hover: #1e40af;
@@ -894,6 +894,8 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 .bookmark-place { color: var(--muted); font-size: 11.5px; }
 .bookmark-remove { flex: 0 0 44px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); font-size: 20px; }
 /* Replaces the native scrollbar; only the handle takes touches, and only while shown. */
+/* A swipe past the reader's end must not scroll the page behind it. */
+html:has(#reader-dialog[open]) { overflow: hidden; scrollbar-width: none; }
 .reader-panel { scrollbar-width: none; }
 .reader-panel::-webkit-scrollbar { display: none; }
 .reader-scrollbar { --handle: 48px; position: fixed; z-index: 5; right: max(var(--sa-right), calc((100vw - 780px) / 2)); bottom: calc(14px + var(--sa-bottom)); width: 44px; opacity: 0; pointer-events: none; transition: opacity .25s; }

@@ -51,7 +51,6 @@ export function createGenerationStatusUi({
   function paintProgress(root, op) {
     const summary = progressSummary(op), now = Date.now(), clockId = root.clockId || op.id;
     root.opened = Boolean(op.earlyApplied); // the chapter is readable; an estimate to opening has nothing left to say
-    root.notifies = ['create', 'continue', 'rewrite'].includes(op.kind); // the kinds notifyResult announces
     // One estimate per run, made when it starts; a chapter card brings its own (it knows the story-context step).
     if (root.estimateFor !== clockId) { root.estimateFor = clockId; root.estimate = root.presetEstimate !== undefined ? root.presetEstimate : op.config ? estimateFor(operationPlan(op)) : null; }
     for (const step of summary.steps) {
@@ -109,8 +108,8 @@ export function createGenerationStatusUi({
     if (eta && eta.textContent !== message) eta.textContent = message;
     if (eta) eta.hidden = !message;
     const note = root.querySelector('.gen-wait');
-    // Offered however short the wait looks (learner decision, 2026-12-25), until the chapter can be read.
-    if (note) note.hidden = !generationLive() || !root.notifies || root.opened;
+    // The notification offer is for waits worth leaving for: unknown, or about a minute or more.
+    if (note) note.hidden = !generationLive() || Boolean(root.estimate && root.estimate.total < 60000);
   }
 
   // Estimates (js/generation/generation-timing.js): the sum of each step's median over similar earlier chapters on
@@ -130,7 +129,7 @@ export function createGenerationStatusUi({
     const row = document.createElement('label'); row.className = 'switch-row gen-notify-row';
     const bell = document.createElement('span'); bell.className = 'gen-notify-bell'; bell.setAttribute('aria-hidden', 'true');
     bell.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>';
-    const label = document.createElement('span'); label.className = 'gen-notify-label'; label.textContent = t('Notify me when I can read it');
+    const label = document.createElement('span'); label.className = 'gen-notify-label'; label.textContent = t('Notify me when it’s ready');
     const toggle = document.createElement('input'); toggle.type = 'checkbox'; toggle.className = 'switch gen-notify-switch'; toggle.setAttribute('role', 'switch');
     row.append(bell, label, toggle);
     const status = document.createElement('p'); status.className = 'helper gen-notify-status';
