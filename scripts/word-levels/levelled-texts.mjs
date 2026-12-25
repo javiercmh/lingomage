@@ -1,6 +1,7 @@
 // The texts that people gave a level, read the same way for the ranges (ranges.mjs) and for comparing measures
 // (scripts/evaluation/level-measures.mjs). They are downloaded into a local folder and never committed.
-// Japanese needs <folder>/ja.json, which japanese-readers.py collects first.
+// Japanese needs <folder>/ja.json, which japanese-readers.py collects first, and French needs <folder>/fr-exams.json
+// from french-texts.py.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -88,6 +89,9 @@ export async function levelledTexts(folder) {
     }
   }
   for (const {level, text} of await linguaTexts(folder)) texts.push({language: 'fr', source: 'lingua', rank: CEFR.indexOf(level), text});
+  const frenchExams = path.join(folder, 'fr-exams.json');
+  if (!fs.existsSync(frenchExams)) throw Error(`Missing ${frenchExams}: run scripts/word-levels/french-texts.py first.`);
+  for (const {level, text, group} of JSON.parse(fs.readFileSync(frenchExams, 'utf8'))) texts.push({language: 'fr', source: 'delf-exams', rank: CEFR.indexOf(level), text, group});
   const passages = new Set();
   for (const {level, examId, exercises} of JSON.parse(await local(path.join(folder, 'ic-uned-rc-es.json'), CERVANTES)).exams) {
     const rank = CEFR.indexOf(level);
