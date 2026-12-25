@@ -165,6 +165,8 @@ function persistReaderStory(story) {
 function persistSettings() { settingsPersistence.save(); }
 // A failed save has already been rolled back and reported by the settings feedback notice.
 function trySaveSettings() { try { persistSettings(); return true; } catch { return false; } }
+// The button beside "has to wait because concurrent requests are off". A failed write is reported by settingsFeedback.
+function enableConcurrentRequests() { state.concurrentRequests = true; $('concurrent-requests').checked = true; trySaveSettings(); }
 // Unreadable stores only; settings write failures are reported by settingsFeedback.
 function showStorageErrors() {
   const errors=[...workspaceStorage.entries.values()].filter(entry=>entry.status === 'invalid' && !optionalStore(entry.path));
@@ -185,7 +187,7 @@ $('storage-retry').addEventListener('click', () => {
   if (!reason) window.location.reload();
 });
 // A toast confirms briefly; an error toast ({error: true}) stays until closed or replaced (DESIGN.md: Feedback channel).
-function toast(message, { error = false } = {}) {
+function toast(message, { error = false, action } = {}) {
   const el = $('toast');
   ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append(el);
   clearTimeout(state.toastTimer); el.classList.toggle('toast-action', error); el.textContent = '';
@@ -194,6 +196,11 @@ function toast(message, { error = false } = {}) {
     const close = document.createElement('button'); close.type = 'button'; close.className = 'toast-close'; close.setAttribute('aria-label', t('Close')); close.textContent = '×';
     close.addEventListener('click', () => { el.hidden = true; });
     el.append(text, close);
+    if (action) {
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'small-btn toast-button'; button.textContent = action.label;
+      button.addEventListener('click', () => { el.hidden = true; action.run(); });
+      close.before(button);
+    }
   } else {
     el.textContent = localize(message);
     state.toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
@@ -956,7 +963,7 @@ const {
   $, activeChapter, activeVersion, cancelGeneration, closeWordNote, createInlineListenButton,
   explainSelection: (...args) => explainSelection(...args), pendingDeletionBlocked, persistReaderStory,
   profileSnapshot, readerPanel, readerStory, revealCard, showWordNote, SPEECH_LANGUAGES, state, toast,
-  wireLongPress
+  wireLongPress, enableConcurrentRequests
 });
 const {
   maybeStartBackgroundContext, queueBackgroundContext, settleBackgroundContext, stopBackgroundContext
@@ -1010,7 +1017,7 @@ const {
   $, activeChapter, activeVersion, aiSession, confirmReplaceHelp, createHelpLoading, finishGeneratedRequest,
   LANGUAGES, normalizeChapters, persistReaderStory, readerPanel, readerStory, recordSelectionLookup,
   renderCheckpointRecovery, renderReaderGeneration, renderSavedHelp, runContentOperation, runtime,
-  setReaderGeneration, showOperationResult, state, stopBackgroundContext, toast, updateReader, workspaceStorage
+  setReaderGeneration, showOperationResult, state, stopBackgroundContext, toast, updateReader, workspaceStorage, enableConcurrentRequests
 });
 // Help under a revisit card that was not remembered (PED-009).
 const wordHelp = createWordHelp({
@@ -1024,7 +1031,7 @@ const {
   $, activeChapter, activeVersion, closeWordNote, LANGUAGES, normalizeChapters, persistReaderStory, readerAi,
   readerPanel, readerStory, releaseInvalidReaderResponse, releaseSavedInference, renderCheckpointRecovery,
   renderPendingReaderResult, renderReaderGeneration, runtime, savePendingReaderResult, setReaderGeneration,
-  showWordNote, state, stopBackgroundContext, toast, updateReader
+  showWordNote, state, stopBackgroundContext, toast, updateReader, enableConcurrentRequests
 });
 createReaderSelection({
   $, activeChapter, activeVersion, closeWordNote, defineSelection, explainSelection, profileSnapshot,
@@ -1072,7 +1079,7 @@ const {
 });
 const { renderStoryQuestion } = createStoryQuestion({
   $, activeChapter, activeVersion, createInlineListenButton, guideFor, LANGUAGES, normalizeChapters, persistReaderStory, readerAi, readerPanel, readerStory,
-  releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult, renderReaderGeneration, runtime,
+  releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult, renderReaderGeneration, runtime, enableConcurrentRequests,
   savePendingReaderResult, showWordNote, state, stopBackgroundContext, toast
 });
 const { renderChapterBrief } = createChapterBrief({ $, pathChapters, readerStory, showEditPanel, state });

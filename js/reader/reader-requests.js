@@ -12,12 +12,12 @@ import { markStoryActivity } from '../screens/library-activity.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { timingEntry } from '../generation/generation-timing.js';
 import { helpContext, overlappingHelp, resolvedHelpContext, savedFollowUps, validTextRange } from './help-context.js';
-import { helpAccess, laneTaken, takeLane } from './help-lanes.js';
+import { helpAccess, laneTaken, takeLane, toastBlocked } from './help-lanes.js';
 import { clearDefinePending, completeDefinePending, markDefinePending } from './pending-underline.js';
 import { frenchSpacing, languageKey, languageName, resolveLocale } from '../core/locales.js';
 
 export function createReaderRequests({
-  $, activeChapter, activeVersion, aiSession, confirmReplaceHelp, createHelpLoading, finishGeneratedRequest,
+  $, activeChapter, activeVersion, aiSession, confirmReplaceHelp, enableConcurrentRequests, createHelpLoading, finishGeneratedRequest,
   LANGUAGES, normalizeChapters, persistReaderStory, readerPanel, readerStory,
   recordSelectionLookup, renderCheckpointRecovery, renderReaderGeneration, renderSavedHelp,
   runContentOperation, runtime, setReaderGeneration, showOperationResult, state,
@@ -86,7 +86,11 @@ export function createReaderRequests({
     finally { running = false; if (shared && state.requestId === id) state.requestId = null; cancel.remove(); }
   }
   async function acknowledgeReaderResult() {
-    if (!state.pendingReaderRequestId) return;
+    if (!state.pendingReaderRequestId) {
+      // Nothing left to release: a saved result must not keep the place from the next reply.
+      if (state.pendingReaderResult?.saved) { state.pendingReaderResult = null; freeSlot(); }
+      return;
+    }
     if (!state.pendingReaderResult?.saved) throw new Error('Save the completed response before starting another request.');
     const id = state.pendingReaderRequestId;
     try { await ai.acknowledge(id); } catch (error) { if (error.code !== 'not_found') throw error; }
@@ -188,7 +192,8 @@ export function createReaderRequests({
   async function explainSelection(kind = 'explain', action = 'initial', followUp = '', selected = state.readerSelection, onTaskStarted, followUpEdit) {
     const passage = selected; if (!passage) return;
     if (runtime.backgroundRun) await stopBackgroundContext();
-    if (helpAccess(state, runtime, 'explain').blocked) { toast(t('Another AI request is still running. Wait for it to finish.')); return; }
+    const access = helpAccess(state, runtime, 'explain');
+    if (access.blocked) { toastBlocked(toast, access.reason, enableConcurrentRequests, () => explainSelection(kind, action, followUp, passage, onTaskStarted, followUpEdit)); return; }
     const story = readerStory();
     const chapter = normalizeChapters(story).find(item => item.id === passage.chapterId);
     const version = chapter?.versions.find(item => item.id === passage.versionId);
@@ -305,7 +310,9 @@ export function createReaderRequests({
           const retry=document.createElement('button'); retry.type='button'; retry.className='secondary-btn'; retry.textContent=state.pendingReaderRequestId ? t('Finish request') : t('Retry');
           const retrySelection=JSON.parse(JSON.stringify(passage));
           retry.addEventListener('click', async () => {
-            if (laneTaken(state, 'explain') || state.requestId) return;
+            const again = helpAccess(state, runtime, 'explain');
+            // An unfinished generation still lets Finish request release the old one, but not send a new one.
+            if (again.blocked && !(again.reason === 'unfinished' && state.pendingReaderRequestId)) { toastBlocked(toast, again.reason, enableConcurrentRequests, () => retry.click()); return; }
             if (state.readerId !== retrySelection.storyId) return;
             retry.disabled=true;
             try {

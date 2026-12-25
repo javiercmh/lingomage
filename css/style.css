@@ -644,6 +644,10 @@ html:lang(ja) { word-break: auto-phrase; }
 .toast.toast-action { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; }
 .toast.toast-action[hidden] { display: none; }
 .toast-text { flex: 1; min-width: 0; }
+/* A toast with its own button gives the message the full width and puts the button below it. */
+.toast.toast-action:has(.toast-button) { flex-wrap: wrap; }
+.toast:has(.toast-button) .toast-text { flex-basis: calc(100% - 60px); }
+.toast .toast-button { order: 1; min-height: 44px; margin: 0 10px 6px auto; }
 .toast .toast-close { flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--toast-close); }
 @media (min-width: 600px) { body { padding-top: calc(24px + var(--sa-top)); } .panel { padding: 22px; } }
 @media (max-width: 480px) { .reader-panel { padding-left: max(14px, var(--sa-left)); padding-right: max(14px, var(--sa-right)); } .reader-panel h2 { font-size: 23px; } }
@@ -1501,7 +1505,8 @@ select.field.target-explanation { padding-right: 40px; }
 .story-question-solution { display: flex; align-items: flex-start; gap: 8px; }
 .story-question-solution > :first-child { flex: 1; min-width: 0; }
 .story-question-solution .inline-listen { width: 44px; height: 44px; margin: -6px -8px 0 0; border: 0; background: transparent; }
-.story-question .story-question-more { display: block; min-height: 44px; margin: 16px 0 0 auto; font-size: 14px; }
+.story-question-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.story-question .story-question-more { min-height: 44px; margin: 0; font-size: 14px; }
 .story-question-check-row { display: flex; justify-content: flex-end; margin-top: 14px; }
 .story-question-check-row:has(> [hidden]) { display: none; }
 .story-question .story-question-check { min-height: 44px; padding: 0 18px; font-size: 14px; }

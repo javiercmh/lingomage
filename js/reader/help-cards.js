@@ -1,6 +1,6 @@
 // Reader: story-text activation (vocabulary notes, explained passages), saved help cards with follow-ups and examples,
 // explanation selection mode, help locating in the text, and the loading and chapter status cards. PED-002.
-import { laneTaken } from './help-lanes.js';
+import { laneTaken, takenReason, toastBlocked } from './help-lanes.js';
 import { localize, t } from '../core/i18n.js';
 import { applyExplainedMarks } from './reader-text.js';
 import { resolveLocale } from '../core/locales.js';
@@ -12,7 +12,7 @@ import {
 
 export function createHelpCards({
   $, activeChapter, activeVersion, cancelGeneration, closeWordNote, createInlineListenButton, explainSelection,
-  pendingDeletionBlocked, persistReaderStory, profileSnapshot, readerPanel, readerStory, revealCard,
+  enableConcurrentRequests, pendingDeletionBlocked, persistReaderStory, profileSnapshot, readerPanel, readerStory, revealCard,
   showWordNote, SPEECH_LANGUAGES, state, toast, wireLongPress
 }) {
   // A press outside an open vocabulary note only closes it: the click that follows on story text does not open
@@ -311,7 +311,8 @@ export function createHelpCards({
           continue;
         }
         const openEdit = () => {
-          if (laneTaken(state, 'explain') || state.pendingReaderResult) return;
+          if (laneTaken(state, 'explain')) { toastBlocked(toast, takenReason(state, 'explain'), enableConcurrentRequests, openEdit); return; }
+          if (state.pendingReaderResult) { toast(t('Save the completed response before starting another request.'), { error: true }); return; }
           const open = state.followUpEdit;
           if (open?.item !== item || open.index !== index) state.followUpEdit = { item, index, question: followUp.followUp || '' };
           renderSavedHelp(chapter, version);

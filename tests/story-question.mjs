@@ -179,3 +179,35 @@ const reply = (question, change = {}) => JSON.stringify({ question, translation:
   assert.equal(calls.length, 3, 'never resent by itself');
   console.log('PASS Check gives feedback on a typed answer, shows the sample, and saves neither');
 }
+
+// A refused Check yourself request offers a plain Retry beside turning the setting on; neither turns a refused answer
+// check into a new question.
+{
+  const dom = stubDom(); globalThis.document = dom.document;
+  const saved = { id: 'v1', title: 'Nebel', story: text };
+  const chapter = { id: 'c1', versions: [saved] }, story = { id: 's1', language: 'de-DE', difficulty: 'A1', chapters: [chapter] };
+  const state = { readerId: 's1', providerId: 'p', model: 'm', models: [], concurrentRequests: false, readerHelpBusy: true, helpLanes: new Set(['explain']) };
+  const kinds = [], toasts = [];
+  const { renderStoryQuestion } = createStoryQuestion(deps({
+    $: dom.$, state, runtime: {}, LANGUAGES: { de: 'German' }, guideFor: () => '', readerStory: () => story, readerPanel: () => ({ scrollTop: 0, scrollTo() {}, getBoundingClientRect: () => ({ top: 0, bottom: 800 }) }),
+    activeChapter: () => chapter, activeVersion: () => saved, normalizeChapters: value => value.chapters,
+    createInlineListenButton: () => document.createElement('button'), toast: message => toasts.push(message),
+    enableConcurrentRequests: () => { state.concurrentRequests = true; },
+    readerAi: async kind => { kinds.push(kind); return kind === 'question' ? reply('Warum?') : JSON.stringify({ verdict: 'right', note: 'Yes.' }); },
+    savePendingReaderResult: async () => { state.pendingReaderResult.apply(); state.pendingReaderResult = null; }
+  }));
+  const part = id => dom.$(`story-question${id}`), tap = id => part(`-${id}`).dispatch('click');
+  renderStoryQuestion(saved, 'de-DE'); await tap('open');
+  assert.equal(part('-more').textContent, 'Retry'); assert.equal(part('-enable').hidden, false);
+  await tap('more');
+  assert.equal(state.concurrentRequests, false); assert.equal(kinds.length, 0); assert.match(toasts[0], /still running/);
+  state.readerHelpBusy = false; state.helpLanes.clear();
+  await tap('more');
+  assert.deepEqual(kinds, ['question']); assert.equal(part('-enable').hidden, true);
+  state.readerHelpBusy = true; state.helpLanes.add('explain');
+  part('-answer').value = 'Nebel'; await part('-answer').dispatch('input'); await tap('check');
+  assert.equal(part('-enable').hidden, false);
+  await tap('enable');
+  assert.equal(state.concurrentRequests, true); assert.deepEqual(kinds, ['question', 'check']);
+  console.log('PASS a refused Check yourself request can be retried with or without allowing concurrent requests');
+}

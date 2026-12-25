@@ -1,6 +1,6 @@
 // Reader → Define (PED-002): an on-demand vocabulary note for the selection, its popover and pending underline.
 // The code is the former js/reader-help.js section, moved verbatim; app.js calls createDefineNote where it used to be.
-import { helpAccess, otherLaneRunning, takeLane } from './help-lanes.js';
+import { helpAccess, otherLaneRunning, takeLane, toastBlocked } from './help-lanes.js';
 import { explanationLanguage, localize, t } from '../core/i18n.js';
 import { DEFINE_INSTRUCTIONS, PROMPT_VERSION, defineInstructions } from '../generation/prompts.js';
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
@@ -13,7 +13,7 @@ import { validateDefinedNote } from '../generation/learning-validation.js';
 import { validTextRange } from './help-context.js';
 
 export function createDefineNote({
-  $, activeChapter, activeVersion, closeWordNote, LANGUAGES, normalizeChapters, persistReaderStory, readerAi,
+  $, activeChapter, activeVersion, closeWordNote, enableConcurrentRequests, LANGUAGES, normalizeChapters, persistReaderStory, readerAi,
   readerPanel, readerStory, releaseInvalidReaderResponse, releaseSavedInference, renderCheckpointRecovery,
   renderPendingReaderResult, renderReaderGeneration, runtime, savePendingReaderResult, setReaderGeneration,
   showWordNote, state, stopBackgroundContext, toast, updateReader
@@ -63,8 +63,8 @@ export function createDefineNote({
     if (runtime.backgroundRun) await stopBackgroundContext();
     // Define also works next to Explain and Check yourself, and while a shown chapter's vocabulary notes are still
     // arriving (any chapter of any story): that operation has already saved its chapter, and the learner's note prevails.
-    const { blocked, alongside } = helpAccess(state, runtime, 'define');
-    if (blocked) { toast(t('Another AI request is still running. Wait for it to finish.')); return; }
+    const { blocked, alongside, reason } = helpAccess(state, runtime, 'define');
+    if (blocked) { toastBlocked(toast, reason, enableConcurrentRequests, () => defineSelection(passage)); return; }
     if (!validTextRange(version.story, passage.start, passage.end) || version.story.slice(passage.start, passage.end) !== passage.text) { toast(t('Select the word again to define it.')); return; }
     const config = { ...lightTaskConfig(state, 'notes'), alongside: true };
     // The status bar keeps showing what was already running; the note popover shows this request.

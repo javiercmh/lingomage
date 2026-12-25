@@ -9,7 +9,7 @@ import { checkInstructions, PROMPT_VERSION, questionInstructions } from '../gene
 import { failureInfo, recoverySummary } from '../generation/generation-errors.js';
 import { baseLanguage, frenchSpacing, languageKey, languageName, resolveLocale } from '../core/locales.js';
 import { lightTaskConfig } from '../core/light-model.js';
-import { helpAccess, otherLaneRunning, takeLane } from './help-lanes.js';
+import { helpAccess, helpBlockedMessage, otherLaneRunning, takeLane } from './help-lanes.js';
 import { markStoryActivity } from '../screens/library-activity.js';
 import { japaneseSegments, stripRussianStress } from './reader-text.js';
 import { canonicalRange, sentenceRanges } from './reader-player.js';
@@ -130,7 +130,7 @@ function textNode(text, segments, options, locale) {
 }
 
 export function createStoryQuestion({
-  $, activeChapter, activeVersion, createInlineListenButton, guideFor, LANGUAGES, normalizeChapters, persistReaderStory, readerAi, readerPanel, readerStory,
+  $, activeChapter, activeVersion, createInlineListenButton, enableConcurrentRequests, guideFor, LANGUAGES, normalizeChapters, persistReaderStory, readerAi, readerPanel, readerStory,
   releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult, renderReaderGeneration, runtime,
   savePendingReaderResult, showWordNote, state, stopBackgroundContext, toast
 }) {
@@ -216,6 +216,7 @@ export function createStoryQuestion({
     $('story-question-status').textContent = writing?.check ? t('Checking your answer…') : helping ? t('Writing the hint and sample answer…') : busy ? t('Writing a question…') : '';
     $('story-question-error').hidden = !failure || busy; $('story-question-error').textContent = failure;
     $('story-question-more').hidden = busy;
+    $('story-question-enable').hidden = busy || !failure || !failed.enable;
     $('story-question-more').textContent = failure && !failed.check ? t('Retry') : question ? t('Another question') : t('Write a question');
   }
   function showQuestion(index) {
@@ -262,15 +263,15 @@ export function createStoryQuestion({
     if (move > 0) panel.scrollTo({ top: panel.scrollTop + move, behavior: behavior() });
   }
 
-  // The chapter the card shows, or null with a toast while a request is running that Check yourself cannot run next to.
-  // Like Define, it may run next to Explain and to some generations (alongside).
-  async function requestContext() {
+  // The chapter the card shows, or null while something is in the way that Check yourself cannot run next to; the card
+  // then says what it is. Like Define, it may run next to Explain and to a running generation (alongside).
+  async function requestContext(attempt = {}) {
     const story = readerStory(), chapterId = activeChapter().id, versionId = activeVersion().id;
     const version = normalizeChapters(story).find(item => item.id === chapterId)?.versions.find(item => item.id === versionId);
     if (!version) return null;
     if (runtime.backgroundRun) await stopBackgroundContext();
-    const { blocked, alongside } = helpAccess(state, runtime, 'question');
-    if (blocked) { toast(t('Another AI request is still running. Wait for it to finish.')); return null; }
+    const { blocked, alongside, reason } = helpAccess(state, runtime, 'question');
+    if (blocked) { failed = { id: versionId, ...attempt, blocked: true, enable: reason === 'setting', waits: !['unfinished', 'storage'].includes(reason), text: helpBlockedMessage(reason) }; paint(); return null; }
     const locale = resolveLocale(story.language);
     return { story, chapterId, versionId, version, alongside, locale, explaining: explanationLanguage(state, locale), levelDescription: guideFor?.(story.language, story.difficulty) || '',
       ranges: sentenceRanges(version.story, locale).filter(([from, to]) => version.story.slice(from, to).trim()), sameView: () => state.readerId === story.id && activeVersion().id === versionId };
@@ -279,7 +280,7 @@ export function createStoryQuestion({
   // Writes a new question or, with `help` ({question, row}), the words, hint and sample answer of a saved one that has none.
   // True once it is saved.
   async function writeQuestion(help = null) {
-    const context = await requestContext();
+    const context = await requestContext({ help });
     if (!context) return false;
     const { story, chapterId, versionId, version, alongside } = context;
     const quiet = () => alongside || otherLaneRunning(state, 'question');
@@ -328,7 +329,7 @@ export function createStoryQuestion({
 
   // Feedback on the typed answer. It is shown, never saved: the finished request is released as soon as it is decoded.
   async function checkAnswer(answer) {
-    const current = questions()[at], key = draftKey(), context = await requestContext();
+    const current = questions()[at], key = draftKey(), context = await requestContext({ check: true });
     if (!context || !current?.sample) return;
     const { story, versionId, locale, explaining, ranges, levelDescription, sameView } = context;
     const config = { ...lightTaskConfig(state, 'explanations'), alongside: true };
@@ -356,15 +357,28 @@ export function createStoryQuestion({
 
   $('story-question-open').addEventListener('click', () => {
     if (!shown) return;
-    open = !open; if (!open && questions().length) failed = null;
+    open = !open; if (!open && (questions().length || failed?.blocked)) failed = null;
     paint();
     if (!open) return;
     reveal();
     if (!questions().length && !writing && !failed) return writeQuestion();
   });
+  // Tries the refused step again: a refused answer check checks the typed answer instead of writing a new question.
+  async function retry() {
+    const refused = Boolean(failed?.blocked);
+    if (failed?.check || failed?.help?.row === 'sample') { failed = null; paint(); await runCheck(); }
+    else await writeQuestion(failed?.help);
+    // Refused again: the card looks the same, so say that the tap was noticed.
+    if (refused && failed?.blocked) toast(failed.waits ? t('Another AI request is still running. Wait for it to finish.') : failed.text);
+  }
   $('story-question-more').addEventListener('click', () => {
     if (!shown || writing) return;
-    return writeQuestion(failed?.help);
+    return failed && !failed.check ? retry() : writeQuestion();
+  });
+  $('story-question-enable').addEventListener('click', () => {
+    if (!shown || writing) return;
+    enableConcurrentRequests();
+    return retry();
   });
   for (const [id, step] of [['previous', -1], ['next', 1]]) $(`story-question-${id}`).addEventListener('click', () => { if (shown && !writing && questions()[at + step]) { showQuestion(at + step); reveal(); } });
   $('story-question-answer').addEventListener('input', () => { if (!shown) return; drafts.set(draftKey(), $('story-question-answer').value); if (failed?.check) failed = null; paint(); });
@@ -375,14 +389,15 @@ export function createStoryQuestion({
     hinting = !hinting; paint();
   });
   // With nothing typed (an answer said aloud), Check only shows the sample answer and asks the AI nothing.
-  $('story-question-check').addEventListener('click', async () => {
+  async function runCheck() {
     if (!shown || writing) return;
     const current = questions()[at], answer = $('story-question-answer').value.trim();
     if (!current) return;
     if (!current.sample && !await writeQuestion({ question: current.text, row: 'sample' })) return;
     if (!answer) { sampling = true; paint(); revealResult(); return; }
     return checkAnswer(answer);
-  });
+  }
+  $('story-question-check').addEventListener('click', runCheck);
   $('story-question-translate').addEventListener('click', () => { if (!shown || !questions()[at]?.translation) return; translating = !translating; paint(); });
   $('story-question-show').addEventListener('click', () => { if (shown) showPassage(); });
   $('story-question-back').addEventListener('click', () => { leavePassage(); reveal(); });

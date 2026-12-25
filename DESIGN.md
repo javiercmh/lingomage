@@ -230,6 +230,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 - **Rate limits:** the summary says a request limit was reached, what is saved and when Resume can work (after a minute, or when a plan quota resets).
 - **Host failures and background stops:** show the host's useful reason, bounded and without sensitive fragments, and say earlier steps are saved; never claim nothing was lost or blame Android for an unknown stop. Each stop reason gets its own honest wording ([generation pipeline](docs/architecture/generation-pipeline.md#generation)).
 - **Explanations:** failures offer Retry beside their source or question; cancelling keeps existing explanations and the question.
+- **Refused requests:** say what is in the way (which thing is still being written, a stopped generation, unreadable saved data, or concurrent requests being off) and what to do when waiting is not enough. Never tell the learner how to change a setting: where one is in the way, offer a button that changes it and retries. Where a setting is one way out and waiting another, offer both. Check yourself says it in its card, with Retry; other tools use a toast that stays until closed.
 
 ### Profile
 

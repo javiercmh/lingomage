@@ -583,9 +583,18 @@ console.log('PASS failed reader release remains recoverable; already-released ho
   assert.equal(state.readerHelpBusy, false);
   runtime.pipeline = { busy: true, records: [{ kind: 'examples' }] };
   state.requestId = 'examples-request';
-  assert.deepEqual(helpAccess(state, runtime, 'question'), { blocked: false, alongside: true }, 'Examples does not block Check yourself');
+  assert.deepEqual(helpAccess(state, runtime, 'question'), { blocked: false, alongside: true, reason: null }, 'Examples does not block Check yourself');
   runtime.pipeline.records = [{ kind: 'continue' }];
-  assert.equal(helpAccess(state, runtime, 'question').blocked, true, 'a chapter not yet shown still does');
+  state.readerEditBusy = true;
+  assert.equal(helpAccess(state, runtime, 'question').blocked, false, 'and neither does a chapter being written');
+  assert.equal(helpAccess(state, runtime, 'explain').reason, 'chapter');
+  state.concurrentRequests = false;
+  assert.equal(helpAccess(state, runtime, 'define').reason, 'setting');
+  runtime.pipeline.records = [{ kind: 'continue', earlyApplied: true }];
+  assert.equal(helpAccess(state, runtime, 'define').blocked, false, 'a shown chapter whose notes arrive is joined even then');
+  state.concurrentRequests = true; runtime.pipeline.busy = false;
+  assert.equal(helpAccess(state, runtime, 'question').reason, 'unfinished', 'a stopped generation is not waited for');
+  state.readerEditBusy = false; runtime.pipeline = { busy: true, records: [{ kind: 'examples' }] };
 
   const finish = {}, acknowledged = [], saved = [];
   let releaseFirstAck;
@@ -682,4 +691,77 @@ console.log('PASS failed reader release remains recoverable; already-released ho
     assert.equal(harness.state.readerHelpBusy, false, scenario);
   }
   console.log('PASS Check yourself and an explanation written at the same time are both saved, in either order');
+}
+
+// 15. Explain's Retry keeps its panel and question while an unfinished generation is in the way.
+{
+  const story = { id: 'S', language: 'de', chapters: [{ id: 'C', help: [], versions: [{ id: 'V', story: 'Brot' }] }] };
+  let calls = 0;
+  const selected = { storyId: 'S', chapterId: 'C', versionId: 'V', text: 'Brot', start: 0, end: 4, profile: {} };
+  resetBridgeAi({ wait: async () => { throw Object.assign(Error('Service failed'), { code: 'service' }); } });
+  const { dom, runtime, req } = makeHarness({
+    state: { readerId: 'S', readerSelection: selected },
+    deps: {
+      readerStory: () => story, normalizeChapters: value => value.chapters,
+      activeChapter: () => story.chapters[0], activeVersion: () => story.chapters[0].versions[0],
+      persistReaderStory() {}, aiSession: { start: async () => `req-${++calls}` }
+    }
+  });
+  await req.explainSelection('explain', 'initial', 'Why?', selected);
+  const find = () => dom.$('reader-help').childNodes.find(node => node.className === 'recovery-panel help-request-recovery');
+  const recovery = find();
+  runtime.pipeline = { busy: false, records: [{ kind: 'continue' }] };
+  await recovery.childNodes.at(-1).childNodes[0].dispatch('click');
+  assert.equal(find(), recovery); assert.equal(calls, 1);
+  console.log('PASS a refused explanation Retry keeps its panel');
+}
+
+// 16. Define saves its note into the chapter version that is there when the reply arrives, also when a generation
+// replaced the story's chapter objects meanwhile (as Examples does when it saves).
+{
+  const createDefineNote = await loadFactory('js/reader/define-note.js', 'createDefineNote');
+  const story = { id: 'S', language: 'de', chapters: [{ id: 'C', versions: [{ id: 'V', title: 'Markt', story: 'Der Markt ist voll.' }] }] };
+  const version = () => story.chapters[0].versions[0];
+  let finish, persisted;
+  resetBridgeAi({ wait: () => new Promise(resolve => { finish = resolve; }) });
+  const view = { readerStory: () => story, normalizeChapters: value => value.chapters, activeChapter: () => story.chapters[0], activeVersion: version,
+    readerPanel: () => ({ scrollTop: 0, append() {} }), persistReaderStory: value => { persisted = structuredClone(value); } };
+  const harness = makeHarness({ state: { readerId: 'S' }, deps: { ...view, aiSession: { start: async () => 'define' } } });
+  const { defineSelection } = createDefineNote(deps({
+    $: harness.dom.$, state: harness.state, runtime: harness.runtime, LANGUAGES, ...view,
+    readerAi: harness.req.readerAi, releaseInvalidReaderResponse: harness.req.releaseInvalidReaderResponse,
+    releaseSavedInference: harness.req.releaseSavedInference, savePendingReaderResult: harness.req.savePendingReaderResult
+  }));
+  const popover = harness.dom.$('word-note-popover'); popover.prepend = node => popover.append(node);
+  globalThis.window = { innerWidth: 390, innerHeight: 844 }; globalThis.requestAnimationFrame = () => 0;
+  const defining = defineSelection({ storyId: 'S', chapterId: 'C', versionId: 'V', text: 'Markt', start: 4, end: 9, profile: {} });
+  await new Promise(resolve => setImmediate(resolve));
+  story.chapters = structuredClone(story.chapters);
+  finish(JSON.stringify({ glossary: [{ word: 'der Markt', meaning: 'market', forms: ['Markt'] }] }));
+  await defining;
+  assert.equal(persisted.chapters[0].versions[0].glossary?.[0].word, 'der Markt');
+  console.log('PASS a vocabulary note lands in the chapter as it is when the reply arrives');
+}
+
+// 17. Only the concurrency setting is in the way: the toast offers to turn it on and try again.
+{
+  const { toastBlocked } = await import('../js/reader/help-lanes.js');
+  const shown = [], done = [];
+  const toast = (message, options) => shown.push({ message, ...options });
+  toastBlocked(toast, 'setting', () => done.push('enable'), () => done.push('retry'));
+  toastBlocked(toast, 'chapter', () => {}, () => {});
+  assert.ok(!/Settings/.test(shown[0].message)); assert.match(shown[0].message, /Try again when it is done/); assert.equal(shown[0].action.label, 'Enable and retry'); assert.equal(shown[1].action, undefined);
+  shown[0].action.run(); assert.deepEqual(done, ['enable', 'retry']);
+  console.log('PASS a request refused only by the setting offers to turn it on and retry');
+}
+
+// 18. The setting is offered only where turning it on is enough.
+{
+  const { helpAccess, takeLane } = await import('../js/reader/help-lanes.js');
+  const state = { readerHelpBusy: false, concurrentRequests: false };
+  takeLane(state, 'define');
+  assert.equal(helpAccess(state, {}, 'explain').reason, 'setting');
+  assert.equal(helpAccess(state, { pipeline: { busy: true, records: [{ kind: 'continue', earlyApplied: true }] } }, 'explain').reason, 'chapter');
+  assert.equal(state.concurrentRequests, false);
+  console.log('PASS the setting is not offered while something else is in the way too');
 }
