@@ -2,7 +2,7 @@
 
 **Learn a language by reading stories made for you.** Pick what the story is about and the words you want to practise. LingoMage writes it at your reading level, with help in English, German, Spanish, French, Japanese or Russian whenever you need it.
 
-Supports **English, French, German, Japanese, Russian and Spanish**. LingoMage runs inside [App²](https://github.com/javiercmh/appapp) on Android.
+Supports **English, French, German, Japanese, Russian and Spanish**. LingoMage is a free app for Android 8 or later. **[Download the latest release](https://github.com/javiercmh/lingomage/releases/latest)**.
 
 <p align="center">
   <img src="docs/images/create-mia-story.jpg" width="31%" alt="Creating a Japanese story about Mia buying bread and meeting a friend, at level N5">
@@ -13,10 +13,15 @@ Supports **English, French, German, Japanese, Russian and Spanish**. LingoMage r
 
 ## Get started
 
-1. Install [App²](https://github.com/javiercmh/appapp/releases/latest).
-2. In App², tap **New app** and paste `https://github.com/javiercmh/lingomage`.
-3. Connect an AI provider in App² under **Settings → AI**.
-4. Open LingoMage, set your languages and levels in **Profile → My languages**, and create your first story.
+1. On your phone, open the [latest release](https://github.com/javiercmh/lingomage/releases/latest), download the file ending in `.apk` and open it. Android may ask you to allow installs from your browser.
+2. Open LingoMage and connect an AI service in **Settings → AI services and models**.
+3. Set your languages and levels in **Profile → My languages**, and create your first story.
+
+Later versions install over the app and keep your stories. The exception is the app from release 1.14.2 or earlier, which was signed with another key: save a backup in **Settings → Backup & restore**, uninstall it, install the new version and restore the backup.
+
+### Use it inside App²
+
+LingoMage also runs in [App²](https://github.com/javiercmh/appapp), which lets you inspect and change its code. In App², tap **New app**, paste `https://github.com/javiercmh/lingomage`, and connect an AI provider under **Settings → AI**. The two installs keep separate data.
 
 ## What you can do
 

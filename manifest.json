@@ -312,7 +312,13 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
-      "1.15.0": ["Learn French, with stories for France, Belgium, Canada or Switzerland", "Use LingoMage and get explanations in French"],
+      "1.15.0": [
+        "Learn French, with stories for France, Belgium, Canada or Switzerland",
+        "Use LingoMage and get explanations in French",
+        "Without a connection, stories, chapters, explanations, word notes and photo imports wait until you retry them",
+        "Use Explain, Define and Check yourself at the same time",
+        "Set up AI directly from Create"
+      ],
       "1.14.2": [
         "Chapters you read all the way through by scrolling now count as finished"
       ],
