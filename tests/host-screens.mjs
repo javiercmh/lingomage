@@ -268,4 +268,84 @@ const { t } = await import('../js/core/i18n.js');
   assert.ok(byText(banners()[0], 'Update available for App²'));
 }
 
+// --- A file update that needs the newer App² first ----------------------------------------------------------------
+{
+  const createUpdateSheet = await loadFactory('js/screens/update-sheet.js', 'createUpdateSheet');
+  const calls = [];
+  const memory = () => {
+    const map = new Map();
+    return { map, getItem: key => map.get(key) ?? null, setItem: (key, value) => map.set(key, value), removeItem: key => map.delete(key) };
+  };
+  const storage = memory(), lasting = memory();
+  const needsHost = () => Promise.reject(Object.assign(new Error('x'), { code: 'needs_host' }));
+  const available = { status: 'available', token: 'tok-9', version: '3.0.0', installedVersion: '2.0.0', source: {}, releaseNotes: [], files: { added: [], changed: [], removed: [] }, editedFiles: [] };
+  let review = needsHost, host = { available: true, version: '2.0.0', installed: '1.0.0', size: 1024 * 1024, notes: [] };
+  const updates = {
+    review: () => { calls.push('review'); return review(); },
+    hostReview: () => Promise.resolve(host),
+    install: token => { calls.push(`install:${token}`); return Promise.resolve({ updated: true, version: '3.0.0' }); },
+    installHost: () => { calls.push('installHost'); return Promise.resolve({ installing: true }); },
+    result: () => Promise.resolve({ none: true }),
+  };
+  const next = () => createUpdateSheet({ updates, storage, lasting, reload: () => {}, toast: () => {} });
+  const dialogs = () => dom.document.body.children.filter(node => node.id === 'update-dialog');
+
+  const sheet = next();
+  sheet.open();
+  await settle();
+  await byText(dialogs().at(-1), 'Update').dispatch('click');
+  await settle();
+  assert.ok(calls.includes('installHost'));
+  assert.equal(lasting.map.has('lingomage:update-after-app'), true, 'the files are remembered across App²’s restart');
+
+  // The installer was cancelled: the next start stays quiet and keeps waiting.
+  let shown = dialogs().length;
+  await next().reportInstall();
+  assert.equal(dialogs().length, shown);
+  assert.equal(lasting.map.has('lingomage:update-after-app'), true);
+
+  review = () => Promise.resolve(available);
+  host = { available: false, installed: '2.0.0' };
+  calls.length = 0;
+  await next().reportInstall();
+  await settle();
+  assert.ok(calls.includes('install:tok-9'), 'once App² is new enough the files follow');
+  assert.equal(lasting.map.has('lingomage:update-after-app'), false);
+
+  storage.map.clear(); // the reload after that install consumes its mark
+
+  // The app half survives being closed during its download, and is not repeated once the installer opened.
+  storage.setItem('lingomage:update-pending', 'app');
+  host = { available: true, version: '2.0.0', installed: '1.0.0', size: 1024 * 1024, notes: [] };
+  review = () => Promise.resolve({ status: 'up_to_date', version: '3.0.0' });
+  calls.length = 0;
+  await next().reportInstall();
+  await settle();
+  assert.deepEqual(calls.filter(call => call === 'installHost'), ['installHost']);
+  await next().reportInstall();
+  await settle();
+  assert.equal(calls.filter(call => call === 'installHost').length, 1);
+  assert.equal(storage.map.has('lingomage:update-tries'), false, 'a finished resume does not use up the next one');
+  storage.map.clear();
+  // Files then app, where the app restarted before the outcome was read: the installed version tells.
+  storage.setItem('lingomage:update-pending', 'both');
+  storage.setItem('lingomage:update-target', '3.0.0');
+  updates.status = () => Promise.resolve({ version: '3.0.0' });
+  calls.length = 0;
+  await next().reportInstall();
+  await settle();
+  assert.ok(calls.includes('installHost'));
+  delete updates.status;
+  storage.map.clear();
+  // Files that would replace your own edits are shown, not installed.
+  lasting.setItem('lingomage:update-after-app', '1');
+  review = () => Promise.resolve({ ...available, editedFiles: ['js/app.js'] });
+  calls.length = 0;
+  shown = dialogs().length;
+  await next().reportInstall();
+  await settle();
+  assert.equal(dialogs().length, shown + 1);
+  assert.ok(!calls.some(call => call.startsWith('install')));
+}
+
 console.log('PASS host screens: key form and update review');

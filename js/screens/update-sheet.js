@@ -4,7 +4,13 @@
 // Android's installer confirms the app's own update. Older hosts keep App²'s screen.
 import { t, tn } from '../core/i18n.js';
 
+// What an install still owes: '1' (report the files), 'both' (report, then the app) or 'app' (the app). It is in
+// localStorage because installing the app restarts it.
 const UPDATE_MARK = 'lingomage:update-pending';
+const UPDATE_TARGET = 'lingomage:update-target';
+const UPDATE_TRIES = 'lingomage:update-tries';
+// Files that need a newer App² wait here: installing it restarts the app, which forgets sessionStorage.
+const AFTER_APP = 'lingomage:update-after-app';
 const DISMISSED = 'lingomage:update-dismissed';
 const REFRESH_ICON = 'M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7';
 
@@ -38,15 +44,26 @@ const button = (className, text, onClick) => {
   return node;
 };
 
-export function createUpdateSheet({ updates, toast, blockedReason, storage = globalThis.sessionStorage, reload = () => globalThis.location.reload(), onOpen, onDone }) {
+export function createUpdateSheet({ updates, toast, blockedReason, storage = globalThis.localStorage, lasting = globalThis.localStorage, reload = () => globalThis.location.reload(), onOpen, onDone }) {
   let root = null, body = null, stateLine = null, metaLine = null, refresh = null;
   let busy = false, review = null, hostInfo = null, hostFailure = null, installed = '', checkedNow = false;
+  let filesNeedApp = false;
   let content = null, app = null, footer = null;
   const el = element;
 
   const mark = value => {
-    try { if (value) storage?.setItem(UPDATE_MARK, value); else storage?.removeItem(UPDATE_MARK); }
-    catch { /* without the mark nothing is reported or resumed */ }
+    try {
+      if (value) storage?.setItem(UPDATE_MARK, value);
+      else { storage?.removeItem(UPDATE_MARK); storage?.removeItem(UPDATE_TRIES); }
+    } catch { /* without the mark nothing is reported or resumed */ }
+  };
+  const read = key => { try { return storage?.getItem(key) ?? null; } catch { return null; } };
+  const write = (key, value) => {
+    try { if (value === null) storage?.removeItem(key); else storage?.setItem(key, value); } catch { /* as above */ }
+  };
+  const waitForApp = on => {
+    try { if (on) lasting?.setItem(AFTER_APP, '1'); else lasting?.removeItem(AFTER_APP); }
+    catch { /* without it the files are offered by the next check instead */ }
   };
   function icon(path) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -84,7 +101,11 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
     root.append(panel);
     root.addEventListener('click', event => { if (event.target === root && !busy) root.close(); });
     root.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
-    root.addEventListener('close', () => onDone?.());
+    root.addEventListener('close', () => {
+      // Closing the sheet declines an app update that was still to come.
+      if (!busy && read(UPDATE_MARK) === 'app') mark(null);
+      onDone?.();
+    });
     document.body.append(root);
   }
   const setBusy = value => {
@@ -193,6 +214,7 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
   }
 
   function render(failure) {
+    filesNeedApp = failure?.code === 'needs_host';
     content = app = null;
     checkedNow = !failure && !hostFailure;
     installed = review?.installedVersion || review?.version || installed;
@@ -294,17 +316,23 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
       if (wantContent) {
         // App² reloads the page once the files are replaced; the next load reports the outcome.
         mark(wantApp ? 'both' : '1');
+        write(UPDATE_TARGET, review.version);
+        write(UPDATE_TRIES, null);
         const result = await updates.install(review.token);
         // Not every host reloads by itself (a standalone app does not), and the old page can no longer save.
         // The next load reports the outcome and, for 'both', continues with the app.
         if (result?.updated) reload(); else mark(null);
         return;
       }
+      if (filesNeedApp) waitForApp(true);
+      // Kept while the package downloads, so a closed app continues; gone once Android's installer is open.
+      mark('app');
       await updates.installHost();
       mark(null);
       root.close();
     } catch (failure) {
       mark(null);
+      if (!wantContent) waitForApp(false);
       progress.wrap.replaceWith(actions);
       error.textContent = failureMessage(failure?.code, 'install');
       error.hidden = false;
@@ -320,10 +348,29 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
   }
   // The app update the learner had checked, after the reload that the file update caused.
   async function resumeApp() {
+    const tries = Number(read(UPDATE_TRIES)) || 0;
+    if (tries >= 2) { mark(null); return; }
+    mark('app');
+    write(UPDATE_TRIES, String(tries + 1));
     show();
     await check();
-    if (!app) return;
+    if (!app) { if (hostInfo) mark(null); return; }
     if (content) content.box.checked = false;
+    await installSelected();
+  }
+
+  // The files that waited for a newer App². While it is still the old one, review() refuses and they keep waiting.
+  async function resumeFiles() {
+    try { if (!lasting?.getItem(AFTER_APP)) return; } catch { return; }
+    let next;
+    try { next = await updates.review(); } catch { return; }
+    waitForApp(false);
+    if (next?.status !== 'available') return;
+    show();
+    await check();
+    // Anything that warns is left for the learner to confirm.
+    if (!content || review.goesBack || review.identityChange || review.editedFiles?.length) return;
+    if (app) app.box.checked = false;
     await installSelected();
   }
 
@@ -332,18 +379,19 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
       show();
       check();
     },
-    // After the reload: the outcome of an install this page started, once.
+    // After the reload or a restart: the outcome of an install this page started, once, then what is left of it.
     async reportInstall() {
-      let marked = null;
-      try { marked = storage?.getItem(UPDATE_MARK); } catch { /* none */ }
-      if (!marked) return;
+      const marked = read(UPDATE_MARK);
+      if (!marked) return resumeFiles();
+      if (marked === 'app') return resumeApp();
       mark(null);
-      try {
-        const result = await updates.result();
-        if (result?.error) toast(failureMessage(result.error.code, 'install'), { error: true });
-        if (!result?.updated) return;
-        toast(t('LingoMage updated to {version}', { version: versionLabel(result.version) }));
-      } catch { return; }
+      let result = null;
+      try { result = await updates.result(); } catch { /* told by the version instead */ }
+      if (result?.error) { toast(failureMessage(result.error.code, 'install'), { error: true }); return; }
+      const target = read(UPDATE_TARGET);
+      // The outcome is held in memory: after a restart only the installed version can tell.
+      if (!result?.updated && (await updates.status?.().catch(() => null))?.version !== target) return;
+      toast(t('LingoMage updated to {version}', { version: versionLabel(result?.version || target) }));
       if (marked === 'both') await resumeApp();
     },
   };
