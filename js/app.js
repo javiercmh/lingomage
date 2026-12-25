@@ -742,13 +742,18 @@ createView.addEventListener('touchend', () => {
   resetUpdatePull();
   if (ready) openUpdates(true);
 });
-async function openServicesSection() {
+async function openServicesSection(event) {
   window.chimeraSettingsRequested = false;
   window.app2SettingsRequested = false;
   window.app2OpenSettingsRequested = false;
   servicesExpanded = true;
+  // The launcher's Settings shortcut (app2:open-settings) is not a visit from Create.
+  const fromCreate = event?.type === 'lingomage:services' && activeView() === 'create';
   setView('settings');
   showSettingsPage('ai');
+  // Opened from Create, Back returns there.
+  aiFromCreate = fromCreate;
+  paintSettingsBack();
   await refreshServices();
   if (!$('service-list').children.length && lastAvailableCount) {
     $('service-picker-dialog')?.showModal?.();
@@ -773,11 +778,13 @@ window.addEventListener('app2:updates', () => {
 const languagesPage = createLanguagesPage({ $, setView, showSettingsPage });
 let settingsPage = 'overview';
 let settingsOverviewScroll = 0;
+let aiFromCreate = false;
 const settingsDestinations = ['languages', 'ai', 'updates'];
 function showSettingsPage(page, restoreFocus = false) {
   const previous = settingsPage;
   if (previous === 'overview' && page !== 'overview') settingsOverviewScroll = window.scrollY;
   settingsPage = page;
+  aiFromCreate = false;
   if (page !== 'languages') languagesPage.forgetOrigin();
   // Hiding a field does not commit it; leaving it does.
   if (previous === 'languages' && page !== previous && $('settings-languages').contains(document.activeElement)) document.activeElement.blur();
@@ -795,7 +802,7 @@ function showSettingsPage(page, restoreFocus = false) {
   }
 }
 function paintSettingsBack() {
-  const origin = languagesPage.originView() || (settingsPage === 'overview' ? settingsOrigin : null);
+  const origin = languagesPage.originView() || (aiFromCreate ? 'create' : null) || (settingsPage === 'overview' ? settingsOrigin : null);
   $('settings-back-label').textContent = origin === 'profile' ? t('Back to Profile') : origin === 'create' ? t('Back to Create')
     : origin === 'library' ? t('Back to Library') : t('Back to Settings');
 }
@@ -811,6 +818,7 @@ $('open-settings').addEventListener('click', () => {
 });
 $('settings-back').addEventListener('click', () => {
   if (languagesPage.returnToOrigin()) return;
+  if (aiFromCreate) { aiFromCreate = false; setView('create'); return; }
   if (settingsPage !== 'overview') {
     showSettingsPage('overview', true);
     return;

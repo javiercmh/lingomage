@@ -3,7 +3,7 @@
 // The code is the former app.js section, moved verbatim; app.js calls createModelSettings where it used to be.
 import { t } from '../core/i18n.js';
 import { ai, textRecognition } from '../bridge.js';
-import { bindAiSetupButton, canOpenAiSetup } from '../core/ai-setup.js';
+import { bindAiSetupButton, canOpenAiSetup, paintAiCard } from '../core/ai-setup.js';
 
 export function createModelSettings({
   $, modelSheet, PREFERRED_MODEL, setReadyNotifications, openLanguages, state,
@@ -13,7 +13,13 @@ export function createModelSettings({
   // Host-aware wording: inside an integrated host (App² 12+ or a standalone build) services live in LingoMage Settings.
   $('model-footer').textContent = t(ai.hostSettings ? 'Manage AI services in Settings.' : 'Connect more AI services in App² → Settings → AI.');
   function createNote(text) { const note = $('create-ai-note'); note.textContent = text || ''; note.hidden = !text; }
-  const setupNote = () => createNote(t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect an AI service, then return here.'));
+  // A missing story model is chosen in LingoMage Settings on every host; a missing service on integrated hosts too.
+  let cardKind = '';
+  function card(kind, options) { cardKind = kind; paintAiCard($, kind, options); }
+  $('ai-setup-card-open').addEventListener('click', () => {
+    if (cardKind !== 'connect' || ai.hostSettings) { window.dispatchEvent(new Event('lingomage:services')); return; }
+    ai.openSettings().catch(error => { $('ai-setup-card-text').textContent = error?.message || String(error); });
+  });
   async function refreshModels() {
     if (state.storageBlocked) return;
     const refreshVersion = ++modelRefreshVersion;
@@ -21,14 +27,15 @@ export function createModelSettings({
     // The device's own text recognition does not depend on an AI service: photos can be imported without one.
     state.deviceTextRecognition = (await textRecognition.availability().catch(() => null))?.available === true;
     if (refreshVersion !== modelRefreshVersion) return;
-    if (!ai.available) { setupNote(); $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close(); return; }
+    if (!ai.available) { createNote(''); card('connect', { canOpen: !!ai.hostSettings }); $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close(); return; }
     try {
       const {providers} = await ai.providers();
       if (refreshVersion !== modelRefreshVersion) return;
       const connected = providers?.filter(provider => provider.connected) || [];
       const provider = connected.find(item => item.id === state.providerId) || connected[0];
       if (!provider) {
-        state.models = []; setupNote();
+        state.models = []; createNote('');
+        card('connect', { canOpen: !!ai.hostSettings });
         $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close();
         if (ai.hostSettings) { $('ai-setup').hidden = true; $('ai-settings').hidden = true; return; }
         const helper = $('ai-setup').querySelector('.helper');
@@ -39,6 +46,7 @@ export function createModelSettings({
         if (!ai.developmentLive && await canOpenAiSetup() && refreshVersion === modelRefreshVersion) {
           helper.textContent = t('Connect an AI service in App² to write stories.');
           $('ai-setup-open').hidden = false;
+          card('connect');
         }
         return;
       }
@@ -48,7 +56,7 @@ export function createModelSettings({
       if (providerChanged) { state.model = ''; state.lightModel = ''; state.photoModel = ''; state.models = []; }
       // A provider is connected now, so the Create form's "Set up AI" button has done its job too.
       state.providerId = provider.id; $('ai-setup').hidden = true; $('model-controls').hidden = false; $('form-ai-setup').hidden = true;
-      createNote('');
+      createNote(''); card('');
       const response = await ai.models(provider.id);
       if (refreshVersion !== modelRefreshVersion) return;
       state.models = response.models || [];
@@ -71,7 +79,7 @@ export function createModelSettings({
       // The host or the provider could not answer (often the network): offer a retry, not "connect a provider",
       // which would send someone with a working connection back to setup.
       if (refreshVersion !== modelRefreshVersion) return;
-      createNote('');
+      createNote(''); card('');
       $('ai-setup').hidden = true; $('model-controls').hidden = true; $('ai-models-error').hidden = false; modelSheet.close();
     }
   }

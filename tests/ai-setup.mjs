@@ -93,4 +93,47 @@ for (const [supported, shown] of [[true, true], [false, false]]) {
   assert.equal($('model-controls').hidden, false);
   delete bridge.ai.hostSettings;
 }
+// The Create card: what is missing, where its button goes, and hidden once ready or unknown.
+{
+  const events = [];
+  globalThis.window.dispatchEvent = event => { events.push(event.type); return true; };
+  const fake = host({ supported: true });
+  let { $, api } = settings();
+  await api.refreshModels();
+  assert.equal($('ai-setup-card').hidden, false, 'no service: the card shows');
+  assert.equal($('ai-setup-card-open').hidden, false);
+  assert.equal($('create-ai-note').hidden, true, 'the card replaces the note');
+  await $('ai-setup-card-open').dispatch('click');
+  assert.equal(fake.opened(), 1, 'App² hosts open Settings → AI');
+
+  host({ supported: false });
+  ({ $, api } = settings());
+  await api.refreshModels();
+  assert.equal($('ai-setup-card').hidden, false);
+  assert.equal($('ai-setup-card-open').hidden, true, 'older hosts get directions only');
+
+  bridge.ai.hostSettings = async () => ({ providers: [] });
+  await api.refreshModels();
+  await $('ai-setup-card-open').dispatch('click');
+  assert.deepEqual(events, ['lingomage:services'], 'integrated hosts open LingoMage Settings');
+  delete bridge.ai.hostSettings;
+
+  for (const [integrated, shown] of [[true, true], [false, false]]) {
+    host({ supported: true });
+    bridge.ai.available = false;
+    if (integrated) bridge.ai.hostSettings = async () => ({ providers: [] });
+    await api.refreshModels();
+    assert.equal($('ai-setup-card-open').hidden, !shown, `no AI bridge: button ${shown ? 'shown' : 'hidden'}`);
+    delete bridge.ai.hostSettings;
+  }
+
+  host({ supported: true, connected: true });
+  await api.refreshModels();
+  assert.equal($('ai-setup-card').hidden, true, 'the card is hidden until the model sheet says a model is missing');
+
+  bridge.ai.providers = async () => { throw new Error('network'); };
+  $('ai-setup-card').hidden = false;
+  await api.refreshModels();
+  assert.equal($('ai-setup-card').hidden, true, 'an unknown state offers Try again, not setup');
+}
 console.log('PASS Set up AI is offered only where App² can open Settings → AI, opens it, reports a failed open and hides once a provider connects; a failed model list offers Try again instead');

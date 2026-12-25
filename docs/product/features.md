@@ -6,7 +6,7 @@ What LingoMage does now, its confirmed requirements and its defaults. Interactio
 
 | Area | Feature | Decision |
 | --- | --- | --- |
-| Create | Story from an optional story idea (any language mix), level and scope | [PED-002](../pedagogy/PED-002-contextual-reading-support.md), [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
+| Create | Story from an optional story idea (any language mix), level and scope; while no AI service is connected or no story model is chosen, a card that leads to the setup | [PED-002](../pedagogy/PED-002-contextual-reading-support.md), [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
 | Story generation | Story practice based on the learner’s writing. Likely errors in target-language prompts guide which correct forms appear in the story. | [PED-004](../pedagogy/PED-004-level-guided-generation.md#decisions) |
 | Levels | One self-selected standardized reading level per language, per-story override | [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
 | Reader | Canonical text, furigana (Japanese), text size, vocabulary notes at first occurrence | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |

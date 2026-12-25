@@ -73,6 +73,17 @@ assert.deepEqual(lastCall('provider'), { provider: 'chatgpt', theme: 'dark' }, '
 app.click(app.buttonWithText(app.el('app-theme'), 'System'));
 assert.equal(lastCall('theme').followSystem, true, 'System clears the native override');
 
+// Back returns to Create only for a visit from Create, not for the launcher's Settings shortcut.
+const query = app.document.querySelector;
+app.document.querySelector = selector => selector === '.view.active' ? { id: 'view-create' } : query(selector);
+for (const [event, label] of [['lingomage:services', 'Back to Create'], ['app2:open-settings', 'Back to Settings']]) {
+  window.dispatchEvent(new Event(event));
+  await Promise.resolve();
+  assert.equal(app.el('settings-back-label').textContent, label, event);
+  picker.close();
+}
+app.document.querySelector = query;
+
 status.providers[0].connected = true;
 app.dispatch('open-settings', 'click');
 await Promise.resolve();

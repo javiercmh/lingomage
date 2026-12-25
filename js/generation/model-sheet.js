@@ -3,6 +3,7 @@
 import { t, tn } from '../core/i18n.js';
 import { LIGHT_TASKS, lightTasks } from '../core/light-model.js';
 import { SERVICE_IDS, modelParts, providerSetups, setupDifferences, suggestedEffort } from '../core/model-suggestions.js';
+import { paintAiCard } from '../core/ai-setup.js';
 import { DEVICE_READER, readsPhotos } from '../core/photo-model.js';
 
 const CHECK = '<svg class="model-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
@@ -195,6 +196,8 @@ export function createModelSheet({ $, state, trySaveSettings, services, services
     if (!note) return;
     if (model) { note.textContent = t('Story model: {model}', { model: parts(model).label }); note.hidden = false; }
     else if (state.models?.length) note.hidden = true;
+    // Connected, but nothing chosen: the card offers the way to choose.
+    if (model) paintAiCard($, ''); else if (state.models?.length) paintAiCard($, 'model');
   }
   function paint() {
     applyPending();

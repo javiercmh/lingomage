@@ -1679,6 +1679,9 @@ select.field.target-explanation { padding-right: 40px; }
 .settings-maintenance .model-row + .model-row,
 #story-model-open + #light-model-open { border-top: 0; }
 .settings-destination small:empty { display: none; }
+/* One setup card at a time: the language one waits until AI is ready. */
+#ai-setup-card:not([hidden]) ~ #language-setup { display: none; }
+.settings-maintenance:not(:has(> button:not([hidden]))) { display: none; }
 .settings-destination .share-row-text { min-width: 0; overflow-wrap: break-word; }
 .settings-destination .helper.is-update { color: var(--accent); }
 /* Fallback for WebViews without :nth-child(of): the first group, or the one after a hidden first group. */
