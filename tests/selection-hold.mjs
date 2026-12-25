@@ -112,6 +112,20 @@ await press(); await advance(250);
 assert.equal(dom.$('selection-hold-hint-label').textContent, 'Hold to listen from here', 'the same words during playback');
 await release();
 
+// Android's long press may not select text while the toolbar is pressed; elsewhere it still does.
+const blocked = type => { let prevented = false; listeners[type].forEach(fn => fn({ target: story, preventDefault() { prevented = true; } })); return prevented; };
+await select();
+assert.equal(blocked('selectstart'), false, 'selecting in the story is left alone');
+await press();
+assert.deepEqual([blocked('selectstart'), blocked('contextmenu')], [true, true], 'no native selection or menu under a held button');
+let clicks = 0;
+speak.click = () => { clicks++; };
+listeners.pointerup.forEach(fn => fn(at()));
+assert.equal(clicks, 1, 'released after that long press, which sends no click, it still speaks the selection');
+assert.equal(blocked('selectstart'), false, 'selecting works again after the release');
+await press(); listeners.pointerup.forEach(fn => fn(at()));
+assert.equal(clicks, 1, 'an ordinary tap relies on its own click');
+
 // Title selections have no sentence to listen from.
 state.player = null;
 await select();

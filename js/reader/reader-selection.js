@@ -230,7 +230,15 @@ export function createReaderSelection({
   $('selection-toolbar').addEventListener('click', event => {
     if (event.detail && selectionPressCancelled) { event.preventDefault(); event.stopPropagation(); }
   }, true);
-  $('selection-speak').addEventListener('contextmenu', event => event.preventDefault());
+  // Android's own long press comes before the hold is complete. Even on an unselectable button it selects the nearest
+  // text (a label beside it, or the story underneath), which replaces the learner's selection and cancels the touch.
+  let toolbarPressed = false, nativeLongPress = false;
+  $('selection-toolbar').addEventListener('pointerdown', () => { toolbarPressed = true; nativeLongPress = false; });
+  for (const type of ['pointerup', 'pointercancel']) document.addEventListener(type, () => { toolbarPressed = false; }, true);
+  for (const type of ['selectstart', 'contextmenu']) document.addEventListener(type, event => {
+    if (!toolbarPressed) return;
+    event.preventDefault(); nativeLongPress = true;
+  }, true);
   // A full hold closes the toolbar under the finger, so the release can arrive as a click on the story, which would
   // move playback to the sentence found there.
   document.addEventListener('pointerdown', () => { speakLongPressFired = false; }, true);
@@ -239,7 +247,11 @@ export function createReaderSelection({
     speakLongPressFired = false; event.preventDefault(); event.stopPropagation();
   }, true);
   document.addEventListener('pointerup', event => {
+    // Android sends no click after its long press, so a hold released between the two speaks the selection from here.
+    const speakNow = nativeLongPress && speakHoldOrigin && event.pointerId === speakHoldOrigin.pointerId;
+    nativeLongPress = false;
     if (!speakHoldOrigin || event.pointerId === speakHoldOrigin.pointerId) cancelSpeakHold();
+    if (speakNow) $('selection-speak').click();
     if (selectionPressOrigin) {
       const rect = selectionPressOrigin.getBoundingClientRect();
       selectionPressCancelled = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
