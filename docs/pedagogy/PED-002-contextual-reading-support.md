@@ -105,5 +105,6 @@ A controlled contextual-accuracy comparison of notes prompts is designed but not
 - 2026-12-16: at the learner's request, Regenerate for each example set (replaced in place) and the button Generate examples renamed More examples. Regenerate for the explanation was tried and removed the same day.
 - 2026-12-16: at the learner's request, Regenerate for Explain further answers, with the option to edit the follow-up question (prompt `2026-12-16.4`). Four live cases (German, Spanish, Russian, Japanese) with and without the replaced answer: with it the answers were reworded and added something new instead of repeating.
 - 2026-12-25: at the learner's request, Define notes that overlap are all kept and shown together, newest first; before, only the older one could be opened. A note on part of the selection now opens after Define.
+- 2026-12-25: at the learner's request, the Explain sheet's four suggested questions were removed; the general explanation and the learner's own question remain. Saved explanations keep and show the question they were asked with.
 - 2026-12-16: at the learner's request, the button and form named More detail are named Explain further (the follow-up behavior is unchanged).
 - 2026-12-24: French added as a learning and explanation language; French *avoir/être* auxiliaries joined the skip list (prompt `2026-12-24.2`).

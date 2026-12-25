@@ -7,14 +7,8 @@ import { getCanonicalSelection } from './reader-text.js';
 import { helpContext, renderHighlightedText, validTextRange } from './help-context.js';
 import { speakSelection } from './reader-speech.js';
 import { shouldShowListenFromHereChip, speechUnits, unitIndexForOffset } from './reader-player.js';
-import { languageKey, resolveLocale } from '../core/locales.js';
+import { resolveLocale } from '../core/locales.js';
 import { speech, translation } from '../bridge.js';
-
-export function explainChipsFor(language) {
-  return languageKey(language) === 'en'
-    ? [t('Phrase meaning'), t('How it connects'), t('Who does what?'), t('Tone & nuance')]
-    : [t('Phrase meaning'), t('Why this form?'), t('Who does what?'), t('Tone & nuance')];
-}
 
 export function createReaderSelection({
   $, activeChapter, activeVersion, closeWordNote, defineSelection, explainSelection, profileSnapshot,
@@ -297,19 +291,14 @@ export function createReaderSelection({
   });
   let explainDraft = null;
   let explainSubmitting = false;
-  function setExplainControlsDisabled(disabled) {
-    $('explain-submit').disabled = disabled;
-    const chips = $('explain-chips');
-    for (const chip of chips.children || []) chip.disabled = disabled;
-  }
   function submitExplain(trigger, question) {
     const passage = explainDraft;
     if (!passage || explainSubmitting) return;
     explainSubmitting = true;
-    setExplainControlsDisabled(true);
+    $('explain-submit').disabled = true;
     const done = () => {
       explainSubmitting = false;
-      setExplainControlsDisabled(false);
+      $('explain-submit').disabled = false;
     };
     void runSelectionAction(trigger, finish => explainSelection('explain', 'initial', question, passage, () => {
       explainDraft = null;
@@ -321,18 +310,6 @@ export function createReaderSelection({
   }
   function syncExplainSubmit() {
     $('explain-submit').textContent = $('explain-question').value.trim() ? t('Ask & Explain') : t('Explain');
-  }
-  function renderExplainChips(language) {
-    const container = $('explain-chips');
-    const nodes = explainChipsFor(language).map(label => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'explain-chip';
-      button.textContent = label;
-      button.addEventListener('click', () => submitExplain(button, label));
-      return button;
-    });
-    container.replaceChildren(...nodes);
   }
   function openExplainDialog(passage) {
     if (!passage) return;
@@ -365,7 +342,6 @@ export function createReaderSelection({
     submit.setAttribute('aria-busy', 'false');
     submit.classList.remove('selection-action-active');
     syncExplainSubmit();
-    renderExplainChips(passage.language);
     $('explain-dialog').showModal();
     submit.focus();
   }

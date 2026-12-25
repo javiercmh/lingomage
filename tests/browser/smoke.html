@@ -71,7 +71,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
   const range=doc().createRange();range.setStart(node,0);range.setEnd(node,Math.min(node.textContent.length,3));
   const selection=frame.contentWindow.getSelection();selection.removeAllRanges();selection.addRange(range);doc().dispatchEvent(new Event('selectionchange'));
   await until(()=>!field('selection-toolbar').hidden,'Selection toolbar did not open');field('selection-explain').click();
-  // Explain opens a sheet with suggested questions; Explain without a question asks for the plain explanation.
+  // Explain opens a sheet with an optional question; Explain without a question asks for the plain explanation.
   await until(()=>field('explain-dialog').open,'Explain sheet did not open');field('explain-submit').click();
   await until(()=>field('reader-help').querySelector('.help-card') && !field('reader-help').querySelector('.reader-ai-cancel'),'Explanation did not save');
   selection.removeAllRanges();pass('Canonical selection creates a saved contextual explanation');

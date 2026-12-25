@@ -1307,20 +1307,13 @@ select.field.target-explanation { padding-right: 40px; }
 .compose-foot { position: sticky; z-index: 1; bottom: 0; margin: 0 -21px; padding: 14px 21px calc(21px + var(--sa-bottom)); background: var(--surface-elevated); }
 .compose-foot .form-error:empty { display: none; }
 
-/* Explain bottom sheet: reuses .share-sheet geometry with quoted selection, optional question and quick-prompt chips. */
+/* Explain bottom sheet: reuses .share-sheet geometry with quoted selection, the Explain button and an optional question. */
 .explain-sheet .dialog-panel { gap: 14px; }
-.explain-sheet-quote { margin: 0; max-height: 140px; overflow: auto; overflow-wrap: anywhere; }
+.explain-sheet-quote { margin: 0; max-height: 220px; overflow: auto; overflow-wrap: anywhere; }
 .explain-question-group { display: flex; flex-direction: column; gap: 10px; }
 .explain-divider { display: flex; align-items: center; gap: 10px; margin: 2px 0; color: var(--muted); font-size: 12px; font-weight: 600; }
 .explain-divider::before, .explain-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .explain-question { height: auto; min-height: 76px; margin: 0; padding: 10px 12px; line-height: 1.45; resize: vertical; }
-.explain-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.explain-chips:empty { display: none; }
-.explain-chip { min-height: 44px; padding: 6px 12px; border: 1px solid var(--accent-border); border-radius: 12px; background: var(--accent-tint); color: var(--accent-pill-ink); font-size: 13px; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
-.explain-chip:hover:not(:disabled) { background: var(--accent-tint-hover); }
-.explain-chip.selection-action-active { background: var(--accent-seg-bg); border-color: var(--accent); }
-.explain-chip:disabled:not(.selection-action-active) { opacity: .5; }
-.explain-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .explain-question-group .primary-btn { min-height: 48px; }
 
 /* Import sheet: the share sheet's geometry with a choice, then the learner's text, its chapters and the chapter marker. */

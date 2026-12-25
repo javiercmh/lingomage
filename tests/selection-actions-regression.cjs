@@ -11,7 +11,6 @@ function deferred() {
 (async () => {
   const { loadFactory, deps, stubDom, bridge } = await import('./support/factory-harness.mjs');
   const createReaderSelection = await loadFactory('js/reader/reader-selection.js', 'createReaderSelection');
-  const explainChipsFor = await loadFactory('js/reader/reader-selection.js', 'explainChipsFor');
   const createReaderRequests = await loadFactory('js/reader/reader-requests.js', 'createReaderRequests');
   const flush = async () => { await new Promise(resolve => setTimeout(resolve, 0)); };
 
@@ -158,7 +157,6 @@ function deferred() {
   assert.equal(dom.$('explain-quote').children.some(child => child.className === 'help-highlight' && child.textContent === 'Hallo'), true, 'Explain sheet highlights the selected passage inside its context');
   assert.equal(dom.$('explain-submit').textContent, 'Explain', 'Empty question keeps Explain button label');
   assert.equal(explainCalls, 0, 'Opening the Explain sheet makes no AI request');
-  assert.equal(dom.$('explain-chips').children.length, 4, 'Explain sheet renders a 2x2 grid of 4 suggested question buttons');
 
   // Typing updates the submit label; cancelling closes with no request.
   dom.$('explain-question').value = 'Custom question';
@@ -168,28 +166,6 @@ function deferred() {
   dom.$('explain-dialog').dispatch('close');
   assert.equal(dom.$('explain-dialog').open, false, 'Cancel closes the Explain sheet');
   assert.equal(explainCalls, 0, 'Cancelling the Explain sheet makes no AI request');
-
-  // Tapping a quick-prompt button triggers the explanation immediately without copying into the textarea.
-  state.readerSelection = { kind: 'body', text: 'Hallo', language: 'de', languageTag: 'de-DE', storyId: 's', chapterId: 'c', versionId: 'v', start: 0, end: 5 };
-  buttons['selection-toolbar'].hidden = false;
-  buttons['selection-explain'].dispatch('click');
-  await flush();
-  assert.equal(dom.$('explain-question').value, '', 'Re-opening clears previous question draft');
-  const firstChip = dom.$('explain-chips').children[0];
-  explainHandler = (_kind, _action, followUp, _sel, onTaskStarted) => {
-    explainCalls++;
-    lastExplainQuestion = followUp;
-    assert.equal(firstChip.getAttribute('aria-busy'), 'true', 'Tapped chip stays busy until handoff');
-    assert.equal(dom.$('explain-question').value, '', 'Tapped chip sends its prompt internally without copying into the textarea');
-    onTaskStarted();
-    return pending.generation.promise;
-  };
-  firstChip.dispatch('click');
-  await flush();
-  assert.equal(explainCalls, 1, 'Tapping a chip immediately starts the explanation');
-  assert.equal(lastExplainQuestion, 'Phrase meaning', 'Chip sends its short label directly');
-  assert.equal(firstChip.getAttribute('aria-busy'), 'false', 'Chip clears busy at AI task handoff');
-  assert.equal(dom.$('explain-dialog').open, false, 'Explain sheet closes at AI task handoff');
 
   // Submitting with a blank question hands off to Explain with empty followUp.
   explainHandler = (kind, action, followUp, sel, onTaskStarted) => {
@@ -203,7 +179,7 @@ function deferred() {
   await flush();
   dom.$('explain-form').dispatch('submit');
   await flush();
-  assert.equal(explainCalls, 2, 'Submitting the Explain sheet starts the explanation');
+  assert.equal(explainCalls, 1, 'Submitting the Explain sheet starts the explanation');
   assert.equal(lastExplainQuestion, '', 'Blank submission sends empty followUp');
   assert.equal(dom.$('explain-submit').getAttribute('aria-busy'), 'false', 'Explain submit clears at AI task handoff');
   assert(!dom.$('explain-submit').classList.contains('selection-action-active'), 'Explain submit is no longer highlighted during generation');
@@ -342,22 +318,6 @@ function deferred() {
     assert.equal(reqStory.chapters[0].help.length, 1);
     assert.equal(reqStory.chapters[0].help[0].followUp, 'Why is this capitalized?');
 
-    // 3. Tapping a quick-prompt chip sends, displays, and saves its short label directly.
-    reqStory.chapters[0].help = [];
-    state.readerSelection = { kind: 'body', text: 'Hallo', language: 'de', languageTag: 'de-DE', storyId: 's', chapterId: 'c', versionId: 'v', start: 0, end: 5, profile: {} };
-    buttons['selection-toolbar'].hidden = false;
-    startDeferred = deferred(); waitDeferred = deferred();
-    buttons['selection-explain'].dispatch('click');
-    await flush();
-    dom.$('explain-chips').children[0].dispatch('click');
-    await flush();
-    startDeferred.resolve('req-chip-1');
-    await flush();
-    waitDeferred.resolve(JSON.stringify({ explanation: 'Whole phrase meaning.' }));
-    await flush();
-    assert.equal(lastStartInput.followUp, 'Phrase meaning', 'AI receives the short chip label directly');
-    assert.equal(lastLoadingFollowUp, 'Phrase meaning', 'Loading card shows the short chip label');
-    assert.equal(reqStory.chapters[0].help[0].followUp, 'Phrase meaning', 'Saved explanation stores the short chip label');
   }
 
   // Explain sheet renders a single selected word inside its surrounding sentence with only that word highlighted.
@@ -382,14 +342,6 @@ function deferred() {
     const marks = parts.filter(part => part.className === 'help-highlight');
     assert.equal(marks.length, 1);
     assert.equal(marks[0].textContent, 'ihn');
-  }
-
-  // Per-language Explain chips match the expected 4 labels.
-  for (const lang of ['de', 'en', 'ja', 'ru', 'es-CL', 'fr']) {
-    const expectedLabels = lang === 'en'
-      ? ['Phrase meaning', 'How it connects', 'Who does what?', 'Tone & nuance']
-      : ['Phrase meaning', 'Why this form?', 'Who does what?', 'Tone & nuance'];
-    assert.deepEqual(explainChipsFor(lang), expectedLabels, `${lang} uses expected chip labels`);
   }
 
   assert.match(fs.readFileSync('css/style.css', 'utf8'), /\.selection-toolbar button\.selection-action-active/);
