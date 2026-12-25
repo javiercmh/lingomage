@@ -457,6 +457,8 @@ for (const [code, message] of [
   assert.equal(info(code, message, 'ready', 'checkpoint').category, 'storage');
 }
 assert.match(summaryFor('invalid_response', 'Malformed answer.'), /The AI service could not complete the request\./);
+// A start the host refused because another request holds the app never reached the service.
+assert.doesNotMatch(summaryFor('request_in_progress', 'Another task of this app already holds a background session.'), /AI service/);
 assert.doesNotMatch(summaryFor('incomplete', 'Ended early. sessionId=private-id https://private.invalid/x'), /private-id|private\.invalid/);
 for (const code of ['response_too_large', 'incomplete', 'timeout']) {
   const h = host();

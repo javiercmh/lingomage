@@ -101,7 +101,7 @@ assert.deepEqual((await run({kind: 'examples'})).kinds, ['examples'], 'examples 
   const {op, error, kinds, durable} = await run({reply: {title: 'x', story: 'Kurz.'}});
   assert.ok(error); assert.deepEqual(kinds, ['language-plan', 'create', 'polish']);
   assert.equal(op.stage, 'polish'); assert.equal(op.prose.story, draft.story);
-  assert.ok(validCheckpoints(durable)); assert.match(recoverySummary(op), /during writing.*Completed prose is preserved/);
+  assert.ok(validCheckpoints(durable)); assert.match(recoverySummary(op), /during writing.*The text written so far is saved/);
   assert.equal((await run({reply: {title: 'x', story: 'Kurz.'}, retryBroken: true})).kinds.filter(kind => kind === 'polish').length, 4, 'one request and three resends');
 }
 assert.throws(() => validatePolish({title: 'x', story: draft.story.repeat(2)}, draft, 'de'));

@@ -8,6 +8,8 @@ export const REFUSED_MESSAGE = 'The AI service declined this request. Try again,
 // Where the learner typed nothing that could be changed.
 export const REFUSED_RETRY_MESSAGE = 'The AI service declined this request. Try again.';
 const SAVED = ' Steps that finished earlier are saved.';
+// The host refused the start because other work holds its background session, possibly with no request running.
+const BUSY_REASON = 'LingoMage is still busy with an earlier request in the background. Cancel it from its notification or close the other LingoMage window, then tap Retry.';
 const BACKGROUND_REASONS = {
   background_service: `Android could not keep background work running.${SAVED}`,
   background_paused: `LingoMage was in the background when the next step was due, so it did not start.${SAVED}`,
@@ -94,9 +96,9 @@ function englishSummary(op) {
       : op.config && !String(op.config.model || '').trim() ? 'No AI model is selected. Open Settings and choose an AI model, then tap Retry.'
       : 'The AI request was rejected as invalid.')
     : '';
-  const reason=(failure.category === 'background' && BACKGROUND_REASONS[failure.code]) || (failure.code === 'usage_limit' && usageLimitReason(op, failure)) || invalidRequestReason || {refused:['detail','check'].includes(op.kind) || editableRequest(op, failure) ? REFUSED_MESSAGE : REFUSED_RETRY_MESSAGE,background:`Background work could not continue.${SAVED}`,unavailable:`The request or background session is no longer available. Earlier steps remain saved; Retry runs the unfinished step again.`,service:HOST_REASON_CODES.has(failure.code) ? message : 'The AI service could not complete the request.',validation:'The AI response did not meet the required format or language checks.',storage:'The response or progress could not be saved.',release:'The response is preserved, but the AI request could not be finished.',configuration:message,cancelled:'The request was cancelled.',internal:'An unexpected app error stopped the request.'}[failure.category] || 'The request stopped.';
-  const preserved=op.prose ? ' Completed prose is preserved.' : op.result ? ' Completed content is preserved.' : '';
-  const resends=failure.code !== 'usage_limit' ? Number(op.retried?.[failure.stage]) || 0 : 0;
+  const reason=(failure.category === 'background' && BACKGROUND_REASONS[failure.code]) || (failure.code === 'usage_limit' && usageLimitReason(op, failure)) || invalidRequestReason || (failure.code === 'request_in_progress' && BUSY_REASON) || {refused:['detail','check'].includes(op.kind) || editableRequest(op, failure) ? REFUSED_MESSAGE : REFUSED_RETRY_MESSAGE,background:`Background work could not continue.${SAVED}`,unavailable:`The request or background session is no longer available. Earlier steps remain saved; Retry runs the unfinished step again.`,service:HOST_REASON_CODES.has(failure.code) ? message : 'The AI service could not complete the request.',validation:'The AI response did not meet the required format or language checks.',storage:'The response or progress could not be saved.',release:'The response is preserved, but the AI request could not be finished.',configuration:message,cancelled:'The request was cancelled.',internal:'An unexpected app error stopped the request.'}[failure.category] || 'The request stopped.';
+  const preserved=op.prose ? ' The text written so far is saved.' : op.result ? ' The finished text is saved.' : '';
+  const resends=!['usage_limit','request_in_progress'].includes(failure.code) ? Number(op.retried?.[failure.stage]) || 0 : 0;
   const resent=resends ? ` LingoMage already retried this step automatically ${resends === 1 ? 'once' : `${resends} times`}${failure.code === 'invalid_json' ? ', and every reply was unreadable' : ''}.` : '';
   return `${names[op.kind] || 'Generation'} stopped${stages[op.stage] ? ` during ${stages[op.stage]}` : ''}. ${reason}${resent}${preserved}`;
 }

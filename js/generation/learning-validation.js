@@ -265,7 +265,7 @@ export function validateNotes(value, prose, language, { requireNotes = true, anc
     }
     glossary.push(entry);
   }
-  if (!glossary.length && requireNotes) invalid('None of the AI vocabulary notes matched words or phrases that appear in the chapter. The completed prose is preserved; the chapter is not ready yet.');
+  if (!glossary.length && requireNotes) invalid('None of the AI vocabulary notes matched words or phrases that appear in the chapter. The story text is saved; the chapter is not ready yet.');
   // One slip into another language is tolerated; a whole reply in the wrong script is not.
   const script = EXPLANATION_SCRIPTS[explanationLanguage];
   if (script && glossary.length && !glossary.some(note => script.test(note.meaning))) invalid('The vocabulary notes are not in the chosen explanation language.');
