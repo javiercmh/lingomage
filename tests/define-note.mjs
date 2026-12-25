@@ -23,6 +23,19 @@ const learner = { word: 'der Markt', meaning: 'the market square here', forms: [
 const shown = firstGlossaryMatches(prose.story, [generated, learner], { nested: true });
 assert.deepEqual(shown.map(match => [match.start, match.notes.map(item => item.meaning)]), [[prose.story.indexOf('Markt'), ['market']], [second, ['the market square here']]]);
 assert.equal(firstGlossaryMatches(prose.story, [generated, { ...generated, addedBy: 'learner', at: learner.at }]).length, 2);
+// Overlapping Define notes are all kept and share one match, newest first; a generated note on the narrower
+// Define range does not take that word over.
+{
+  const span = text => ({ start: prose.story.indexOf(text), end: prose.story.indexOf(text) + text.length });
+  const own = (word, text) => ({ word, meaning: word, forms: [text], addedBy: 'learner', at: span(text) });
+  const auto = { word: 'auto', meaning: 'auto', forms: ['frische'], at: [span('frische')] };
+  for (const pair of [[own('narrow', 'frische'), own('wide', 'kauft frische Äpfel')], [own('wide', 'kauft frische Äpfel'), own('narrow', 'frische')], [own('left', 'kauft frische'), own('right', 'frische Äpfel')]]) {
+    const matches = findGlossaryMatches(prose.story, [...(pair[0].word === 'left' ? [] : [auto]), ...pair], { nested: true });
+    assert.deepEqual(matches.map(match => [prose.story.slice(match.start, match.end), match.notes.map(item => item.word)]), [['kauft frische Äpfel', [pair[1].word, pair[0].word]]]);
+  }
+}
+// A generated note on a word strictly inside a Define phrase still opens on that word, as before.
+assert.deepEqual(findGlossaryMatches(prose.story, [{ word: 'frisch', meaning: 'fresh', forms: ['frische'], at: [at('frische')] }, { word: 'wide', meaning: 'wide', forms: ['kauft frische Äpfel'], addedBy: 'learner', at: at('kauft frische Äpfel') }], { nested: true }).map(match => Boolean(match.inner)), [false, true]);
 // A stale anchor that no longer points at one of the note's forms is ignored rather than misplaced.
 assert.equal(findGlossaryMatches(prose.story, [{ ...learner, at: { start: 0, end: 2 } }]).length, 0);
 

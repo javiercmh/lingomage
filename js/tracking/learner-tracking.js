@@ -34,11 +34,17 @@ export function createLearnerTracking({
   function recordLookup(entry) { try { signals.record(entry); } catch (error) { console.error('Could not record lookup', error); } }
   function recordNoteLookup(notes, info, action) {
     const story = readerStory(), version = story && activeVersion(activeChapter(story)); if (!version) return;
-    const sentence = info && Number.isInteger(info.start) ? sentenceContext(version.story, info.start, info.end) : '';
-    const paragraphIndex = paragraphIndexAt(version.story, info?.start);
-    // The reading of the word as it stands there (the offsets of a title lookup do not match the story).
-    const ruby = info && version.story.slice(info.start, info.end) === info.surface ? rubyRange(version.story, version.storySegments, info.start, info.end) : undefined;
-    for (const note of notes) if (note?.word && note.meaning) recordLookup({language:languageKey(story.language), kind:'note', word:note.word, meaning:note.meaning, ...(note.lang ? {lang:note.lang} : {}), action, sentence, where:`${story.id}/${version.id}`, paragraphIndex, ruby});
+    // The offsets of a title lookup do not match the story.
+    const inStory = Boolean(info) && version.story.slice(info.start, info.end) === info.surface;
+    for (const note of notes) if (note?.word && note.meaning) {
+      // Define notes that share a popover each cover their own wording.
+      const at = inStory && note.addedBy === 'learner' && note.at ? note.at : info;
+      const sentence = at && Number.isInteger(at.start) ? sentenceContext(version.story, at.start, at.end) : '';
+      const paragraphIndex = paragraphIndexAt(version.story, at?.start);
+      // The reading of the word as it stands there.
+      const ruby = inStory ? rubyRange(version.story, version.storySegments, at.start, at.end) : undefined;
+      recordLookup({language:languageKey(story.language), kind:'note', word:note.word, meaning:note.meaning, ...(note.lang ? {lang:note.lang} : {}), action, sentence, where:`${story.id}/${version.id}`, paragraphIndex, ruby});
+    }
   }
   // Paragraphs on screen long enough to read count as exposure for tracked items (PED-005).
   const exposure = createExposureTracker({onRead:(paragraph, context) => {

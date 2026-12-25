@@ -123,8 +123,9 @@ export function createDefineNote({
         if (!sameView()) return;
         const panel = readerPanel(), current = panel.scrollTop;
         updateReader(true); panel.scrollTop = current;
+        // The note may cover only part of the selection (one word of a phrase), so it is opened at its own place.
         // The opened note is the result, so the reader status bar's Ready / View result is not needed.
-        if (openNoteForSelection(passage) && ownStatus()) setReaderGeneration(null);
+        if (openNoteForSelection(note.at) && ownStatus()) setReaderGeneration(null);
       } catch (error) {
         const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
         if (!error.released) try { await releaseInvalidReaderResponse(); } catch {}

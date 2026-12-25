@@ -800,6 +800,74 @@ for (const fails of [false, true]) {
   console.log('PASS a vocabulary note lands in the chapter as it is when the reply arrives');
 }
 
+// 16b. A note on one word of the selected phrase is opened at that word, and later overlapping notes are kept beside it.
+{
+  const createDefineNote = await loadFactory('js/reader/define-note.js', 'createDefineNote');
+  const { indexGlossaryTriggers } = await import('../js/reader/reader-activation.js');
+  const story = { id: 'S', language: 'de', chapters: [{ id: 'C', versions: [{ id: 'V', title: 'Markt', story: 'Der Markt ist voll.' }] }] };
+  const version = () => story.chapters[0].versions[0];
+  let meaning = 'full', form = 'voll';
+  resetBridgeAi({ wait: async () => JSON.stringify({ glossary: [{ word: form, meaning, forms: [form] }] }) });
+  const view = { readerStory: () => story, normalizeChapters: value => value.chapters, activeChapter: () => story.chapters[0], activeVersion: version,
+    readerPanel: () => ({ scrollTop: 0, append() {} }), persistReaderStory() {} };
+  const harness = makeHarness({ state: { readerId: 'S' }, deps: { ...view, aiSession: { start: async () => 'define' } } });
+  // The rendered underline of the saved note, as the reader indexes it.
+  const fragment = { nodeType: 1, childNodes: [], matches: selector => selector === '.gloss-note-trigger' };
+  let fragments = [];
+  harness.dom.$('reader-story').querySelectorAll = () => fragments;
+  const shown = [];
+  const { defineSelection } = createDefineNote(deps({
+    $: harness.dom.$, state: harness.state, runtime: harness.runtime, LANGUAGES, ...view,
+    readerAi: harness.req.readerAi, releaseInvalidReaderResponse: harness.req.releaseInvalidReaderResponse,
+    releaseSavedInference: harness.req.releaseSavedInference, savePendingReaderResult: harness.req.savePendingReaderResult,
+    updateReader: () => {
+      const at = { start: Math.min(...version().glossary.map(note => note.at.start)) }, text = version().story;
+      fragments = [fragment];
+      indexGlossaryTriggers({ childNodes: [{ nodeType: 3, nodeValue: text.slice(0, at.start) }, fragment] }, text, version().glossary);
+    },
+    showWordNote: (trigger, notes) => shown.push(notes.map(note => note.meaning))
+  }));
+  const popover = harness.dom.$('word-note-popover'); popover.prepend = node => popover.append(node);
+  globalThis.window = { innerWidth: 390, innerHeight: 844 }; globalThis.requestAnimationFrame = () => 0; globalThis.matchMedia = () => ({ matches: true });
+  const passage = { storyId: 'S', chapterId: 'C', versionId: 'V', text: 'ist voll', start: 10, end: 18, profile: {} };
+  await defineSelection(passage);
+  assert.deepEqual(shown, [['full']]);
+  // A wider selection asks again; the new note is shown with the earlier one, newest first.
+  form = 'Markt ist voll'; meaning = 'the market is full';
+  await defineSelection({ ...passage, text: form, start: 4 });
+  assert.deepEqual(version().glossary.map(note => note.meaning), ['full', 'the market is full']);
+  assert.deepEqual(shown, [['full'], ['the market is full', 'full']]);
+  console.log('PASS a vocabulary note on one word of a phrase opens, and keeps the learner notes it overlaps');
+}
+
+// 16c. Overlapping Define notes share a popover; each keeps its own wording there and its own reading in the history.
+{
+  const createWordNote = await loadFactory('js/reader/word-note.js', 'createWordNote');
+  const createLearnerTracking = await loadFactory('js/tracking/learner-tracking.js', 'createLearnerTracking');
+  const { indexGlossaryTriggers } = await import('../js/reader/reader-activation.js');
+  const text = '東京大学です。';
+  const own = (word, end) => ({ word, meaning: word, forms: [word], addedBy: 'learner', at: { start: 0, end } });
+  const version = { id: 'V', story: text, storySegments: [{ text: '東京', reading: 'とうきょう' }, { text: '大学', reading: 'だいがく' }, { text: 'です。' }], glossary: [own('東京', 2), own('東京大学', 4)] };
+  const story = { id: 'S', language: 'ja' };
+  const { USAGE_PATH, emptyUsage, emptySignals } = await import('../js/core/workspace-storage.js');
+  const dom = stubDom(), saved = [];
+  globalThis.document = dom.document; globalThis.requestAnimationFrame = () => 0;
+  const fragment = { nodeType: 1, childNodes: [], matches: selector => selector === '.gloss-note-trigger', getAttribute: () => null, setAttribute() {}, getBoundingClientRect: () => ({ left: 0, top: 0, bottom: 0 }) };
+  indexGlossaryTriggers({ childNodes: [fragment] }, text, version.glossary);
+  const view = { readerStory: () => story, activeChapter: () => ({}), activeVersion: () => version };
+  const tracking = createLearnerTracking(deps({ $: dom.$, state: {}, runtime: {}, ...view, sentenceContext: () => text,
+    workspaceStorage: { load: path => ({ status: 'missing', value: path === USAGE_PATH ? emptyUsage() : emptySignals() }), save: (path, value) => saved.push(value), saveAsync: async (path, value) => saved.push(value) } }));
+  const { showWordNote } = createWordNote(deps({ $: dom.$, state: {}, ...view, recordNoteLookup: tracking.recordNoteLookup }));
+  const popover = dom.$('word-note-popover'); popover.hidden = true;
+  const { glossaryForTrigger } = await import('../js/reader/reader-activation.js');
+  showWordNote(fragment, glossaryForTrigger(fragment).notes, glossaryForTrigger(fragment).notes.length ? '東京大学' : '');
+  assert.deepEqual(popover.children.map(item => item.children[0].children[0].textContent), ['東京大学', '東京']);
+  await new Promise(resolve => setImmediate(resolve));
+  const readings = Object.fromEntries(Object.values(saved.at(-1).languages.ja.items).map(item => [item.word, JSON.stringify(item.contexts[0].ruby)]));
+  assert.ok(readings['東京'] && !readings['東京'].includes('だいがく') && readings['東京大学'].includes('だいがく'), JSON.stringify(saved.at(-1)));
+  console.log('PASS grouped Define notes show their own wording and save their own reading');
+}
+
 // 17. Only the concurrency setting is in the way: the toast offers to turn it on and try again.
 {
   const { toastBlocked } = await import('../js/reader/help-lanes.js');

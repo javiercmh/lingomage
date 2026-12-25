@@ -95,7 +95,9 @@ export function createWordNote({
     for (const note of notes) {
       const item = document.createElement('p'); item.className = 'word-note-entry';
       // Lead with the wording as it appears in the text, so Listen plays the real text; the dictionary form follows.
-      const shown = surface.trim() || note.word || '';
+      // Define notes that share a popover can cover different parts of its wording; each shows its own.
+      const own = note.addedBy === 'learner' && note.at && lookupInfo ? surface.slice(Math.max(0, note.at.start - lookupInfo.start), note.at.end - lookupInfo.start) : surface;
+      const shown = own.trim() || note.word || '';
       const russian = baseLanguage(readerStory().language) === 'ru';
       const canonical = russian ? stripRussianStress(note.word || '') : note.word || '';
       const bare = russian ? stripRussianStress(shown) : shown;

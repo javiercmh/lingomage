@@ -146,13 +146,23 @@ export function anchoredRange(canonical, note) {
 export function findGlossaryMatches(canonical, glossary = [], { nested = false } = {}) {
   const occupied=new Uint8Array(canonical.length),byLearner=new Uint8Array(canonical.length),chosen=[],leftover=[];
   // The learner's Define notes first, then generated anchored notes, longest first so an expression keeps its
-  // place and a word inside it can still show as an inner match.
+  // place and a word inside it can still show as an inner match. Define notes that overlap share one match over
+  // all of them, newest first, so none of them is hidden.
   const anchored = glossary.flatMap((note, order) => anchoredRanges(canonical, note).map((range, index) => ({ ...range, notes: [note], anchored: true, learner: note.addedBy === 'learner', order, index })));
-  anchored.sort((a, b) => (b.learner - a.learner) || (a.learner ? a.order - b.order : (b.end - b.start) - (a.end - a.start) || a.start - b.start));
-  for (const { learner, order, index, ...candidate } of anchored) {
-    if (occupied.subarray(candidate.start, candidate.end).some(value => value)) { if (!learner) leftover.push(candidate); continue; }
+  const learnerRanges = anchored.filter(item => item.learner).sort((a, b) => a.start - b.start), groups = [];
+  for (const item of learnerRanges) {
+    const group = groups.at(-1);
+    if (group && item.start < group.end) { group.end = Math.max(group.end, item.end); group.items.push(item); }
+    else groups.push({ start: item.start, end: item.end, items: [item] });
+  }
+  for (const { start, end, items } of groups) {
+    chosen.push({ start, end, form: canonical.slice(start, end), notes: items.sort((a, b) => b.order - a.order).map(item => item.notes[0]), anchored: true });
+    occupied.fill(1, start, end); byLearner.fill(1, start, end);
+  }
+  const generated = anchored.filter(item => !item.learner).sort((a, b) => (b.end - b.start) - (a.end - a.start) || a.start - b.start);
+  for (const { learner, order, index, ...candidate } of generated) {
+    if (occupied.subarray(candidate.start, candidate.end).some(value => value)) { leftover.push(candidate); continue; }
     chosen.push(candidate); occupied.fill(1, candidate.start, candidate.end);
-    if (learner) byLearner.fill(1, candidate.start, candidate.end);
   }
   const learnerOccupied = byLearner.some(value => value);
   // The learner's note prevails: a spelling-matched (older) note whose first occurrence is where the learner
@@ -198,6 +208,8 @@ export function findGlossaryMatches(canonical, glossary = [], { nested = false }
     for(const candidate of leftover){
       if(!outers.some(outer=>outer.start<=candidate.start&&candidate.end<=outer.end&&(outer.end-outer.start)>(candidate.end-candidate.start)))continue;
       if(taken.subarray(candidate.start,candidate.end).some(value=>value))continue;
+      // Where a Define note is, only a word strictly inside it may open something else.
+      if(learnerRanges.some(own=>own.start<candidate.end&&candidate.start<own.end&&!(own.start<=candidate.start&&candidate.end<=own.end&&own.end-own.start>candidate.end-candidate.start)))continue;
       chosen.push({...candidate,inner:true});taken.fill(1,candidate.start,candidate.end);
     }
   }
