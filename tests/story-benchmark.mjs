@@ -94,6 +94,6 @@ for (const run of loadRuns()) {
 // Graded readers: numbers only, and never mistaken for a published excerpt.
 assert.deepEqual(spread([3, 1, null, 2, undefined]), [1.2, 2, 2.8]); assert.equal(spread([null]), null);
 assert.ok(loadReference().every(item => item.story));
-assert.ok(Object.entries(loadReaders()).every(([name, row]) => /^(de|en|es|ru|ja) [a-z-]+ [\w-]+$/.test(name) && Object.values(row).every(value => value === null || typeof value === 'number' || value.every(Number.isFinite))), 'no text is kept');
+assert.ok(Object.entries(loadReaders()).every(([name, row]) => /^(de|en|es|fr|ru|ja) [a-z-]+ [\w-]+$/.test(name) && Object.values(row).every(value => value === null || typeof value === 'number' || value.every(Number.isFinite))), 'no text is kept');
 assert.deepEqual(Object.keys(styleTable([], [], {'es cervantes inicial': {texts: 2, narrationWords: [1, 2, 3]}})), ['es readers cervantes inicial']);
 console.log('PASS story benchmark: fixed cases, prompt hash, level ordering and saved runs');

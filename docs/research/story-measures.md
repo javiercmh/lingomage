@@ -42,6 +42,8 @@ Stories that publishers wrote or adapted for learners show what a level looks li
 
 | Language | Texts | Source and its own levels |
 | --- | --- | --- |
+| French | 6 sample chapters | [EasyReaders](https://easyreaders.org/product-category/french/), short stories: A1 3, A1–A2 3; only the first chapter of each |
+| French | 36 storybooks | [Storybooks UK](https://global-asp.github.io/storybooks-uk/stories/fr/), children's stories of African Storybook (CC BY), in its own levels 1 to 5, not CEFR; very short ones left out |
 | German | 184 sample chapters | [Spaß am Lesen Verlag](https://einfachebuecher.de/), novels in Einfache Sprache: A1 52, A2/B1 86, B1 46. Written for adults who find reading hard as well as for learners. Non-fiction, bilingual and unreadable files left out |
 | Spanish | 41 stories or chapters | [Serie de lecturas graduadas](https://cdn.cepe.unam.mx/website/publish/pdf/publicaciones/LecGrad1.pdf), CEPE-UNAM, eight books: A1 3, A2 2, B1 4, B2 20, C1 12. The B2 books are closer to diaries and reflections than to stories |
 | Spanish | 28 passages | [Lecturas paso a paso](https://cvc.cervantes.es/aula/lecturas/), Centro Virtual Cervantes: inicial 11, intermedio 10, avanzado 7; essays and reports left out |

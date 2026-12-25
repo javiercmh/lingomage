@@ -75,6 +75,8 @@ export async function levelledTexts(folder) {
     for (const {language, source, level, text} of JSON.parse(fs.readFileSync(readersFile, 'utf8'))) {
       const mapped = language === 'ja' ? EXTRA_JA_LEVELS[`${source} ${level}`] : null;
       if (mapped) texts.push({language: 'ja', source, rank: JLPT.indexOf(mapped), text});
+      // French stories with one CEFR level; those marked A1-A2 and the children's storybooks have none.
+      if (language === 'fr' && source === 'easyreaders' && CEFR.includes(level)) texts.push({language, source, rank: CEFR.indexOf(level), text});
     }
   }
   for (const [language, sets] of Object.entries(SETS)) {

@@ -6,11 +6,12 @@ import {sentencesOf, speechSpans, analyzeText, levelRank} from '../../js/analysi
 
 const list = text => new Set(text.split(' '));
 // Connecting words by what they signal. A rough count by form: the most ambiguous ones (English since and as, Spanish
-// como, German da, Russian а, Japanese が and て) are left out, while others, such as Japanese から, keep a second meaning.
+// como, French comme, German da, Russian а, Japanese が and て) are left out, while others, such as Japanese から, keep a second meaning.
 const CONNECTIVES = {
   de: {cause: list('weil denn deshalb deswegen darum daher also sodass'), contrast: list('aber doch jedoch obwohl trotzdem sondern dennoch allerdings'), addition: list('und auch außerdem')},
   en: {cause: list('because so therefore thus'), contrast: list('but although though however yet instead unless'), addition: list('and also besides moreover')},
   es: {cause: list('porque pues entonces'), contrast: list('pero aunque sino embargo'), addition: list('y e también además tampoco')},
+  fr: {cause: list('parce puisque car donc'), contrast: list('mais pourtant cependant toutefois'), addition: list('et aussi également')},
   ru: {cause: list('потому поэтому чтобы ведь'), contrast: list('но однако хотя зато'), addition: list('и также тоже')},
   ja: {cause: list('ので だから から ため'), contrast: list('けど けれど けれども しかし でも のに ところが'), addition: list('そして それから また も')}
 };
@@ -19,6 +20,7 @@ const CONNECTIVES = {
 const PRONOUNS = {
   de: list('ich du er es wir mich dich mir dir ihm ihn uns euch'), en: list('i you he she it we they me him them us'),
   es: list('yo tú él ella usted nosotros nosotras ellos ellas ustedes mí ti me te nos'),
+  fr: list('je j tu il elle on nous vous ils elles me m te t moi toi lui eux'),
   ru: list('я ты он она оно мы вы они меня тебя его её ее нас вас их мне тебе ему ей нам вам им мной тобой'), ja: list('私 わたし 僕 ぼく 俺 おれ 彼 彼女 あなた 君 きみ 私たち 彼ら')
 };
 export const MIN_NARRATED = 8;

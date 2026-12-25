@@ -18,6 +18,8 @@ docs/evaluation/generation-tests/story-benchmark/reference/readers.json. Japanes
 - Japanese: NPO Tadoku and KC Yomuyomu (from levelled/ja.json); JGR Sakura NoRuby EPUBs and saved reader MHT/MHTML pages (jp/JGR Sakura/, levels A to H);
   Tadoku no Hiroba "Chotto Stories" non-ruby PDFs (jp/tadoku-info/, levels L1 to L4, logic puzzles excluded); and
   Tongari Books (jp/tongari/feed.xml, levels L3 to L5).
+- French: EasyReaders, free sample chapters of short stories, the publisher's levels A1 and A1-A2; and Storybooks UK,
+  children's storybooks of African Storybook (CC BY), in its own levels 1 to 5.
 """
 import collections
 import csv
@@ -46,6 +48,17 @@ VOA = 'https://learningenglish.voanews.com'
 RUADAPT = 'https://raw.githubusercontent.com/Digital-Pushkin-Lab/RuAdapt/HEAD/Adapted_literature/zlatoust_paragraph_aligned_with_CATS.csv'
 VOA_STORIES = r'/a/[^"]*(?:american-stor|part-(?:one|two|three|four)|poe|hawthorne|henry|twain|bierce|crane|london|harte|irving)[^"]*\.html'
 MOST_STORIES, RU_WORDS = 60, 300
+EASYREADERS = 'https://easyreaders.org/wp-content/uploads/2016/'
+# Sample chapter of each French title and the level printed in it.
+EASYREADERS_SAMPLES = {
+    'coup-de-ciseaux': ('11/Coup-de-ciseaux-SAMPLE.pdf', 'A1'),
+    'la-surprise': ('11/La-surprise-SAMPLE.pdf', 'A1'),
+    'monique': ('09/Monique_sample_chapter.pdf', 'A1'),
+    'le-restaurant': ('09/Le_restaurant_sample_chapter.pdf', 'A1-A2'),
+    'le-jongleur': ('09/Le_jongleur_sample_chapter.pdf', 'A1-A2'),
+    'mystere-au-cirque-fournier': ('11/Mystère-au-Cirque-Fournier-SAMPLE.pdf', 'A1-A2'),
+}
+STORYBOOKS = 'https://global-asp.github.io/storybooks-uk/stories/fr/'
 # Essays and reports among the passages, and VOA pages about the writers.
 NOT_STORIES = {'es-intermedio-01', 'es-avanzado-02', 'es-avanzado-04', 'es-avanzado-07', 'es-avanzado-09', 'es-avanzado-11'}
 # One UNAM story writes its dialogue like a play; a short finished line ends a speech there.
@@ -131,6 +144,22 @@ def german(folder):
         # Some files hold their text in an unreadable font or as pictures.
         if re.search(r'\b(?:der|die|das|und)\b', text) and not re.search('[а-яء-ي]', text):
             yield {'id': f'de-{name}', 'language': 'de', 'source': 'spass', 'level': re.match('[ABC12/]+', level[1])[0].replace('/', '-'), 'text': text}
+
+
+def french(folder):
+    for name, (file, level) in EASYREADERS_SAMPLES.items():
+        lines = list(pdf_lines(fetched(folder / 'fr' / 'easyreaders' / f'{name}.pdf', EASYREADERS + file)))
+        # The first chapter runs from the link to its recording to its glossary, in one type size.
+        start = next(number for number, line in enumerate(lines) if 'soundcloud' in line[3])
+        chapter = lines[start + 1:next(number for number in range(start, len(lines)) if lines[number][3].strip().startswith('Glossaire'))]
+        body = collections.Counter(line[1] for line in chapter).most_common(1)[0][0]
+        yield {'id': f'fr-{name}', 'language': 'fr', 'source': 'easyreaders', 'level': level, 'text': joined(line[3].strip() for line in chapter if line[1] == body)}
+    books = sorted(set(re.findall(r'/stories/fr/(\d+)/', page(folder / 'fr' / 'storybooks' / 'list.html', STORYBOOKS))))
+    for book in books:
+        source = page(folder / 'fr' / 'storybooks' / f'{book}.html', f'{STORYBOOKS}{book}/')
+        parts = re.findall(r'(?s)level(\d)-txt def"><h3>(.*?)</h3>', source)
+        if parts:
+            yield {'id': f'fr-storybook-{book}', 'language': 'fr', 'source': 'storybooks', 'level': parts[0][0], 'text': '\n'.join(re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', text))).strip() for _, text in parts)}
 
 
 def plain(part):
@@ -422,7 +451,7 @@ if __name__ == '__main__':
     root = Path(sys.argv[1])
     texts = [
         *german(root), *unam(root), *spanish(root), *english(root),
-        *openoregon(root), *nation(root),
+        *openoregon(root), *nation(root), *french(root),
         *pushkin(root), *russian(root),
         *jgr_sakura(root), *tadoku_info(root), *tongari(root),
     ]
