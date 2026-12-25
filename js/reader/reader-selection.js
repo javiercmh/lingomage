@@ -139,8 +139,6 @@ export function createReaderSelection({
   window.addEventListener('resize', () => { if (!$('selection-toolbar').hidden) showSelectionToolbar(); });
   document.addEventListener('scroll', () => { if (!$('selection-toolbar').hidden) showSelectionToolbar(); }, true);
   window.visualViewport?.addEventListener('resize', () => { if (!$('selection-toolbar').hidden) showSelectionToolbar(); });
-  const HOLD_RING_DELAY_MS = 120;
-  const HOLD_FIRE_MS = 450;
   const SPEAK_HOLD_TIP_KEY = 'lingomage:tip-speak-hold';
   function markSpeakHoldTipSeen() {
     try { localStorage.setItem(SPEAK_HOLD_TIP_KEY, '1'); } catch {}
@@ -154,6 +152,10 @@ export function createReaderSelection({
     }
     toast(t('Tip: Hold the speaker button on any word or phrase to listen from here.'));
   }
+  // Speak held: the hint appears after a tap would have ended, and its fill ends when playback starts.
+  const HOLD_HINT_DELAY_MS = 200;
+  const HOLD_FIRE_MS = 800;
+  const HOLD_MOVE_LIMIT_PX = 20;
   let speakHoldDelayTimer = 0;
   let speakHoldTimer = 0;
   let speakHoldOrigin = null;
@@ -165,6 +167,7 @@ export function createReaderSelection({
     speakHoldTimer = 0;
     speakHoldOrigin = null;
     $('selection-speak')?.classList.remove('is-holding');
+    $('selection-hold-hint').hidden = true;
   }
   function listenFromSelection(passage = state.readerSelection) {
     if (!passage || passage.kind === 'title' || !speech.available || !startListening) return;
@@ -203,7 +206,11 @@ export function createReaderSelection({
       speakHoldDelayTimer = setTimeout(() => {
         if (!speakHoldOrigin) return;
         $('selection-speak').classList.add('is-holding');
-      }, HOLD_RING_DELAY_MS);
+        const hint = $('selection-hold-hint');
+        $('selection-hold-hint-label').textContent = state.player ? t('Hold to jump here') : t('Hold to listen from here');
+        hint.style.setProperty('--speak-hold-fill', `${HOLD_FIRE_MS - HOLD_HINT_DELAY_MS}ms`);
+        hint.hidden = false;
+      }, HOLD_HINT_DELAY_MS);
       speakHoldTimer = setTimeout(() => {
         const current = state.readerSelection;
         speakLongPressFired = true;
@@ -219,13 +226,20 @@ export function createReaderSelection({
   $('selection-toolbar').addEventListener('pointermove', event => {
     if (!speakHoldOrigin || event.pointerId !== speakHoldOrigin.pointerId) return;
     const dx = event.clientX - speakHoldOrigin.x, dy = event.clientY - speakHoldOrigin.y;
-    if (dx * dx + dy * dy > 100) cancelSpeakHold();
+    if (dx * dx + dy * dy > HOLD_MOVE_LIMIT_PX ** 2) cancelSpeakHold();
   });
   $('selection-toolbar').addEventListener('pointerleave', () => { clearSelectionPress(); cancelSpeakHold(); });
   $('selection-toolbar').addEventListener('click', event => {
     if (event.detail && selectionPressCancelled) { event.preventDefault(); event.stopPropagation(); }
   }, true);
   $('selection-speak').addEventListener('contextmenu', event => event.preventDefault());
+  // A full hold closes the toolbar under the finger, so the release can arrive as a click on the story, which would
+  // move playback to the sentence found there.
+  document.addEventListener('pointerdown', () => { speakLongPressFired = false; }, true);
+  document.addEventListener('click', event => {
+    if (!speakLongPressFired || !event.detail) return;
+    speakLongPressFired = false; event.preventDefault(); event.stopPropagation();
+  }, true);
   document.addEventListener('pointerup', event => {
     if (!speakHoldOrigin || event.pointerId === speakHoldOrigin.pointerId) cancelSpeakHold();
     if (selectionPressOrigin) {
