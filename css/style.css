@@ -1707,6 +1707,14 @@ select.field.target-explanation { padding-right: 40px; }
 .settings-destination small:empty { display: none; }
 /* One setup card at a time: the language one waits until AI is ready. */
 #ai-setup-card:not([hidden]) ~ #language-setup { display: none; }
+/* The title on top; below it the description, with its one action to the right. */
+#ai-setup-card:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; }
+#ai-setup-card-title { grid-column: 1 / -1; }
+#ai-setup-card .helper { margin: 0; text-wrap: balance; }
+#ai-setup-card .language-setup-actions { margin: 0; max-width: 34vw; }
+#ai-setup-card .language-setup-actions button { padding-inline: 14px; }
+/* Where App² cannot be opened there is no button, so the explanation takes the whole width. */
+#ai-setup-card:has(#ai-setup-card-open[hidden]) .helper { grid-column: 1 / -1; }
 .settings-maintenance:not(:has(> button:not([hidden]))) { display: none; }
 .settings-destination .share-row-text { min-width: 0; overflow-wrap: break-word; }
 .settings-destination .helper.is-update { color: var(--accent); }

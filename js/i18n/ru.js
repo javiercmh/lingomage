@@ -70,7 +70,7 @@ export default {
   'Reading and vocabulary': 'Чтение и словарный запас',
   'Maintenance': 'Обслуживание',
   'AI setup': 'Настройка ИИ',
-  'LingoMage needs one to write your stories.': 'Без такого сервиса LingoMage не сможет писать ваши истории.',
+  'LingoMage needs one to write your stories.': 'Без него LingoMage не напишет истории.',
   'Choose a story model': 'Выберите модель для историй',
   'Your service is connected. Pick the model that writes your stories.': 'Сервис подключён. Выберите модель, которая будет писать ваши истории.',
   'AI services and models': 'Сервисы и модели ИИ',

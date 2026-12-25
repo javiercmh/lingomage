@@ -70,7 +70,7 @@ export default {
   'Reading and vocabulary': 'Lesen und Wortschatz',
   'Maintenance': 'Wartung',
   'AI setup': 'KI-Einrichtung',
-  'LingoMage needs one to write your stories.': 'LingoMage braucht einen solchen Dienst, um deine Geschichten zu schreiben.',
+  'LingoMage needs one to write your stories.': 'LingoMage schreibt damit deine Geschichten.',
   'Choose a story model': 'Wähle ein Modell für Geschichten',
   'Your service is connected. Pick the model that writes your stories.': 'Dein Dienst ist verbunden. Wähle das Modell, das deine Geschichten schreibt.',
   'AI services and models': 'KI-Dienste und Modelle',
