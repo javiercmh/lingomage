@@ -32,10 +32,28 @@ export function createReaderSelection({
     const selection = window.getSelection(), range = selection.getRangeAt(0);
     return { ...value, sentence: sentenceContext(version.story, value.start, value.end), storyId: story.id, chapterId: chapter.id, versionId: version.id, language: story.language, languageTag: resolveLocale(story.language) || SPEECH_LANGUAGES[story.language] || 'en', profile: profileSnapshot(story), rect: range.getBoundingClientRect() };
   }
+  // The lowest point covered at the top of the reader: the status bar inset, or a pinned chapter bar or listening
+  // player. Read from their positions, since this can run before the reader has updated the bar's floating style.
+  function coveredTop() {
+    const bar = $('reader-navigation-bar'), panel = bar.closest('.reader-panel');
+    if (!panel) return 0;
+    const padding = parseFloat(getComputedStyle(panel).paddingTop) || 0;
+    const edge = panel.getBoundingClientRect().top + padding;
+    const pinned = element => panel.scrollTop > 0 &&
+      element.getBoundingClientRect().top <= edge + (parseFloat(getComputedStyle(element).top) || 0) + .5;
+    // The panel's top padding is 12px plus the safe-area inset (css/style.css).
+    let covered = Math.max(0, padding - 12);
+    if (pinned(bar)) covered = bar.getBoundingClientRect().bottom;
+    const anchor = $('reader-player-anchor');
+    if (!anchor.hidden && pinned(anchor)) covered = Math.max(covered, $('reader-player').getBoundingClientRect().bottom);
+    return covered;
+  }
   function positionSelectionToolbar(rect = state.readerSelection?.rect) {
     const toolbar = $('selection-toolbar'); if (!rect || toolbar.hidden) return;
     const gap = 10, margin = 8, vw = window.innerWidth, vh = window.visualViewport?.height || window.innerHeight;
-    const topLimit = margin;
+    const topLimit = coveredTop() + margin;
+    // Scrolled out of view: out of sight, but still open so that scrolling back brings it back.
+    toolbar.style.visibility = rect.bottom <= topLimit || rect.top >= vh ? 'hidden' : '';
     // Layout size: the opening animation scales the bounding rectangle.
     const { width: shownWidth, height: shownHeight } = toolbar.getBoundingClientRect();
     const width = toolbar.offsetWidth || shownWidth, height = toolbar.offsetHeight || shownHeight;

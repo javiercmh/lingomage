@@ -166,7 +166,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 
 #### Selection toolbar
 
-- A compact floating toolbar (14px corners, 44px targets) centered above the selection, below it when there is no room, clamped to the viewport and above floating bars. Actions: Speak, Translate, Define, Explain, Copy; all five fit one row at 320px. Title selections omit Define and Explain. No Select all.
+- A compact floating toolbar (14px corners, 44px targets) centered above the selection, below it when there is no room, clamped to the viewport and above floating bars. It never covers the status bar or the reader's pinned chapter bar and listening player, and is out of sight while the selection is scrolled away. Actions: Speak, Translate, Define, Explain, Copy; all five fit one row at 320px. Title selections omit Define and Explain. No Select all.
 - Actions follow [Loading](#loading)'s press and busy rules. Copy clears the selection on success; failures keep it and show an error.
 - **Translate** sends only the selected text to the device translator after a tap; it is disabled until availability is confirmed. **Speak** reads the selection in the story locale.
 
