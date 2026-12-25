@@ -135,7 +135,7 @@ export function createDefineNote({
         }
         if (cancelled) { if (defineInProgress()) closeWordNote(); if (!state.pendingReaderRequestId) toast(t('Request cancelled')); return; }
         // The note popover (or a toast after leaving the chapter) carries the failure and Retry, not the status bar.
-        if (!state.pendingReaderRequestId && ownStatus() && !runtime.pipeline?.records.length) setReaderGeneration(null);
+        if (!state.pendingReaderRequestId && ownStatus() && !runtime.pipeline?.busy) setReaderGeneration(null);
         const failure = failureInfo(error, 'define');
         // Saved with the story, the request and its Retry are still there after the app closes.
         if (failure.category === 'connection' && !state.pendingReaderRequestId) {
@@ -145,7 +145,7 @@ export function createDefineNote({
           catch { if (before) target.waiting = before; else delete target.waiting; }
         }
         if (!sameView()) { toast(localize(connectionError(error) ? UNREACHABLE_MESSAGE : `Could not define: ${error.message}`)); return; }
-        if (runtime.pipeline?.records.length && !alongside) { closeWordNote(); renderCheckpointRecovery(); return; }
+        if (runtime.pipeline?.busy && !alongside) { closeWordNote(); renderCheckpointRecovery(); return; }
         const retrySelection = JSON.parse(JSON.stringify(passage));
         showDefinePopover(passage, (item, popover) => {
           const note = document.createElement('span'); note.setAttribute('role', failure.category === 'connection' ? 'status' : 'alert');

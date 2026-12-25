@@ -67,7 +67,7 @@ export function createGenerationBar({
     }
   }
   // Cancel is possible only while an operation stage or a memory request is live; the chapter card follows the bar.
-  function cancelAvailable() { return !runtime.pipeline?.records?.[0]?.discardRequested && Boolean(runtime.pipeline?.busy || state.activeChapterRequest && !state.activeChapterRequest.cancelledByUser || document.querySelector('.reader-ai-cancel')); }
+  function cancelAvailable() { return !(runtime.pipeline?.busy && runtime.pipeline.records?.[0]?.discardRequested) && Boolean(runtime.pipeline?.busy || state.activeChapterRequest && !state.activeChapterRequest.cancelledByUser || document.querySelector('.reader-ai-cancel')); }
   // Ready hides itself after READY_STATUS_MS unless marked persistent; the result stays in the reader. Hovering or focusing
   // the bar, or a hidden page, postpones it, and returning to the page restarts the full countdown. Working, errors,
   // cleanup and unsaved responses stay until handled.
@@ -98,11 +98,13 @@ export function createGenerationBar({
     // Ignore a sliver behind fixed navigation; do not use the status bar itself as a boundary.
     return rect.right > 0 && rect.left < window.innerWidth && Math.min(rect.bottom, bottom) - Math.max(rect.top, top) >= Math.min(44, rect.height);
   }
+  // The status of a help request (Explain, Define) is not about the saved generation, stopped or not.
+  function isHelpStatus(status) { return ['explain', 'define'].includes(status?.kind); }
   function recoveryCardInView(status) {
     if (status?.phase !== 'error') return false;
     const inReader=$('reader-dialog').open, op=runtime.pipeline?.records?.[0];
     if (inReader && status.storyId !== state.readerId) return false;
-    const checkpoint=op && (op.target?.storyId ?? null) === (status.storyId ?? null);
+    const checkpoint=!isHelpStatus(status) && op && (op.target?.storyId ?? null) === (status.storyId ?? null);
     const cards=checkpoint
       ? (inReader ? [$('checkpoint-recovery-reader')] : [$('checkpoint-recovery-create'),$('checkpoint-recovery-profile')])
       : inReader ? [...(document.querySelectorAll?.('.help-request-recovery') || []), $('reader-memory-recovery')] : [];
@@ -247,6 +249,9 @@ export function createGenerationBar({
       const op = runtime.pipeline?.records[0];
       if (!story) { await closeReader(); setView('create'); if (op) revealRecovery(op); return; } // a modal reader would leave the Create page inert
       await ensureReaderOpen(story);
+      // A failed explanation or note has its own Retry, even beside a stopped generation of the same story.
+      const help = isHelpStatus(status) && document.querySelector('.help-request-recovery');
+      if (help) { revealCard(help); return; }
       if (op?.target?.storyId === story.id) { revealRecovery(op); return; }
       const recovery = story.memoryRebuild ? $('reader-memory-recovery') : document.querySelector('.help-request-recovery');
       if (recovery) revealCard(recovery); else restoreEditDraft();

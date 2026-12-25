@@ -3,7 +3,7 @@
 // The code is the former js/reader-help.js section, moved verbatim; app.js calls createReaderRequests where it used to be.
 import { explanationField, explanationLanguage, localize, t } from '../core/i18n.js';
 import { bindConnectionText, connectionError, modelUsable } from '../core/connection.js';
-import { PROMPT_VERSION, helpInstructions } from '../generation/prompts.js';
+import { PROMPT_VERSION, READING_INSTRUCTIONS, helpInstructions } from '../generation/prompts.js';
 import { ai } from '../bridge.js';
 import { aiNotification } from '../core/ai-notification.js';
 import { appendFailureDetails, failureInfo, recoverySummary, stoppedStatus } from '../generation/generation-errors.js';
@@ -16,7 +16,8 @@ import { helpContext, overlappingHelp, resolvedHelpContext, savedFollowUps, vali
 import { addWaiting, removeWaiting } from './waiting-help.js';
 import { helpAccess, laneTaken, takeLane, toastBlocked } from './help-lanes.js';
 import { clearDefinePending, completeDefinePending, markDefinePending } from './pending-underline.js';
-import { frenchSpacing, languageKey, languageName, resolveLocale } from '../core/locales.js';
+import { attachReadings, parseContent, readingPlan, validateExamples } from '../generation/learning-validation.js';
+import { baseLanguage, frenchSpacing, languageKey, languageName, resolveLocale } from '../core/locales.js';
 
 export function createReaderRequests({
   $, activeChapter, activeVersion, aiSession, confirmReplaceHelp, enableConcurrentRequests, createHelpLoading, finishGeneratedRequest,
@@ -192,6 +193,27 @@ export function createReaderRequests({
     if (action === 'examples') return { ...value, examples: value.examples.map(example => ({ ...example, translation: spaced(example.translation) })) };
     return { ...value, explanation: spaced(value.explanation), ...(value.contextTranslation ? { contextTranslation: spaced(value.contextTranslation) } : {}) };
   }
+  // The same checks as the pipeline's Examples; Japanese gets its kanji readings from a second request and stays without
+  // them if that one fails.
+  async function readExamples(raw, locale, explaining, loading, config) {
+    const content = validateExamples(parseContent(raw), locale, { requireHighlight: true, explaining });
+    if (baseLanguage(locale) !== 'ja') return content;
+    let released = false;
+    try {
+      const plan = readingPlan(content, 'examples');
+      if (!plan.spans.length) return content;
+      released = true;
+      await releaseInvalidReaderResponse();
+      const readings = await readerAi('examples', { kind: 'readings', languageCode: 'ja', spans: plan.spans }, READING_INSTRUCTIONS, loading, { ...config, alongside: true });
+      return attachReadings(content, plan, parseContent(readings), 'examples');
+    } catch (error) {
+      if (error.message === 'Request cancelled.') throw error;
+      console.error('Could not add readings to examples', error);
+      // Another tool's reply may have the place by now: wait before these are saved.
+      if (released) await claimSlot(null);
+      return content;
+    }
+  }
   async function explainSelection(kind = 'explain', action = 'initial', followUp = '', selected = state.readerSelection, onTaskStarted, followUpEdit) {
     const passage = selected; if (!passage) return;
     if (runtime.backgroundRun) await stopBackgroundContext();
@@ -229,13 +251,16 @@ export function createReaderRequests({
       const liveVersion = () => normalizeChapters(story).find(item => item.id === chapter.id)?.versions.find(item => item.id === version.id) || version;
       const helpRequest = { storyId: story.id, chapterId: chapter.id, versionId: version.id, helpId: existingHelp?.id || '', action, loading: createHelpLoading(action, followUp) };
       state.activeHelpRequest = helpRequest;
-      setReaderGeneration({ storyId: story.id, pathId: story.activePathId, chapterId: chapter.id, versionId: version.id, helpId: existingHelp?.id, phase: 'working', message: action === 'initial' ? t('Explaining selection…') : action === 'detail' ? t('Writing more detail…') : t('Generating examples…') });
+      setReaderGeneration({ storyId: story.id, pathId: story.activePathId, chapterId: chapter.id, versionId: version.id, helpId: existingHelp?.id, kind: 'explain', phase: 'working', message: action === 'initial' ? t('Explaining selection…') : action === 'detail' ? t('Writing more detail…') : t('Generating examples…') });
       renderSavedHelp(chapter, version);
       if (action === 'initial') markDefinePending(passage, 'explain');
       const clearLoading = () => {
         if (state.activeHelpRequest === helpRequest) state.activeHelpRequest = null;
         helpRequest.loading.remove();
       };
+      // Examples are checkpointed like a chapter. While another generation waits unfinished, that one keeps the slot and
+      // these are requested like any other explanation.
+      const checkpointed = action === 'examples' && !runtime.pipeline?.records.length;
       try {
         const context = helpContext(version.story, passage.start, passage.end);
         const savedHistory = existingHelp ? savedFollowUps(existingHelp) : [];
@@ -244,15 +269,17 @@ export function createReaderRequests({
         const previousExplanation = existingHelp ? JSON.stringify({ explanation: existingHelp.text, followUps: promptHistory.map(entry => ({ action: entry.action || 'detail', question: entry.followUp || '', text: entry.text || '', examples: entry.examples })) }) : '';
         const key = languageKey(story.language), locale = resolveLocale(story.language), explaining = explanationLanguage(state, locale), explainingField = explanationField(state, locale);
         const helpInput={ action, language:LANGUAGES[key] || languageName(story.language), languageCode:locale, difficulty:story.difficulty, sourceText:version.story, start:passage.start, end:passage.end, passage:passage.text, ...context, profile:passage.profile, followUp, previousExplanation, ...(action === 'detail' && replacedEntry?.text ? { replacedAnswer: replacedEntry.text } : {}) };
-        if (action === 'examples') {
+        if (checkpointed) {
           const op=await runContentOperation({kind:'examples',language:locale,input:helpInput,instructions:helpInstructions(action, locale, explaining),config:{providerId,model,reasoning,light:lightModelChoice(state),retryBroken:state.retryBrokenReplies !== false,...explainingField},target:{storyId:story.id,chapterId:chapter.id,versionId:version.id,helpId:existingHelp.id,start:passage.start,end:passage.end,passage:passage.text,...(Number.isInteger(passage.replaceExamplesIndex) ? {replaceIndex:passage.replaceExamplesIndex,...(passage.replaceExamplesId ? {replaceId:passage.replaceExamplesId} : {})} : {})}});
           clearLoading(); recordSelectionLookup(passage, 'examples'); showOperationResult(op); return;
         }
-        const result = decodeHelp(await readerAi(kind, helpInput, helpInstructions(action, locale, explaining), helpRequest.loading, {
-          ...explainConfig, alongside: true, onTaskStarted
-        }), action, explaining);
+        const config = action === 'examples' ? lightTaskConfig(state, 'examples') : explainConfig;
+        const raw = await readerAi(action === 'examples' ? 'examples' : kind, helpInput, helpInstructions(action, locale, explaining), helpRequest.loading, {
+          ...config, alongside: true, onTaskStarted
+        });
+        const result = action === 'examples' ? await readExamples(raw, locale, explaining, helpRequest.loading, config) : decodeHelp(raw, action, explaining);
         clearLoading();
-        const item = { id: crypto.randomUUID?.() || `help-${Date.now()}`, kind, action, passage: passage.text, start: passage.start, end: passage.end, chapterId: passage.chapterId, versionId: passage.versionId, text: result.explanation || '', followUp, profile: passage.profile, createdAt: new Date().toISOString(), providerId: explainConfig.providerId, model: explainConfig.model, promptVersion: PROMPT_VERSION, ...explainingField };
+        const item = { id: crypto.randomUUID?.() || `help-${Date.now()}`, kind, action, passage: passage.text, start: passage.start, end: passage.end, chapterId: passage.chapterId, versionId: passage.versionId, text: result.explanation || '', followUp, profile: passage.profile, createdAt: new Date().toISOString(), providerId: config.providerId, model: config.model, promptVersion: PROMPT_VERSION, ...explainingField };
         if (action === 'examples') item.examples = result.examples;
         if (action === 'initial') Object.assign(item, resolvedHelpContext(version.story, passage, result));
         if (runtime.readerGeneration) runtime.readerGeneration.helpId = existingHelp?.id || item.id;
@@ -270,7 +297,10 @@ export function createReaderRequests({
           const restoreWaiting = removeWaiting(liveVersion(), waiting);
           if (existingHelp) {
             const before = { ...existingHelp };
-            const followUps = [...retainedHistory, item];
+            // Regenerated examples take the place of the ones they were asked from.
+            const at = action === 'examples' ? passage.replaceExamplesIndex : undefined;
+            const replaces = retainedHistory[at]?.action === 'examples' && (!passage.replaceExamplesId || retainedHistory[at].id === passage.replaceExamplesId);
+            const followUps = replaces ? retainedHistory.map((entry, index) => index === at ? item : entry) : [...retainedHistory, item];
             Object.assign(existingHelp, { followUps });
             // Retain the legacy latest-detail fields for older readers.
             if (action === 'detail') Object.assign(existingHelp, { more: item.text, detailProvenance: item });
@@ -320,7 +350,7 @@ export function createReaderRequests({
             const button = card.querySelector('.help-actions button'); if (button) { button.hidden = true; button.setAttribute('aria-expanded', 'true'); }
           }
           if (cancelled) { if (!state.pendingReaderRequestId) toast(t('Request cancelled')); return; }
-          if (runtime.pipeline?.records.length) { renderCheckpointRecovery(); return; }
+          if (runtime.pipeline?.busy || checkpointed && runtime.pipeline?.records.length) { renderCheckpointRecovery(); return; }
           if (kept) { $('reader-help-section').hidden = false; return; }
           const recovery = document.createElement('section'); recovery.className='recovery-panel help-request-recovery';
           const offlineWait = failure.category === 'connection';
@@ -333,8 +363,7 @@ export function createReaderRequests({
           const retrySelection=JSON.parse(JSON.stringify(passage));
           retry.addEventListener('click', async () => {
             const again = helpAccess(state, runtime, 'explain');
-            // An unfinished generation still lets Finish request release the old one, but not send a new one.
-            if (again.blocked && !(again.reason === 'unfinished' && state.pendingReaderRequestId)) { toastBlocked(toast, again.reason, enableConcurrentRequests, () => retry.click()); return; }
+            if (again.blocked) { toastBlocked(toast, again.reason, enableConcurrentRequests, () => retry.click()); return; }
             if (state.readerId !== retrySelection.storyId) return;
             retry.disabled=true;
             try {

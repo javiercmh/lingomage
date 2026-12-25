@@ -247,11 +247,10 @@ recovery.pipeline.records[0]={kind:'continue',stage:'notes',target:{storyId:'sto
 recovery.renderCheckpointRecovery();assert.equal(box('reader-edit-submit').disabled,true);assert.equal(box('reader-prompt').disabled,true);assert.equal(recovery.readerGeneration.phase,'working');assert.equal(recovery.readerGeneration.message,'Step 4 of 4 · Vocabulary notes');
 const resumedCard=recovery.state.activeChapterRequest;assert.equal(resumedCard?.resumed,true,'a resumed Continue uses the chapter status card');assert.equal(resumedCard.loading.kind,'continue');assert.equal(box('checkpoint-recovery-reader').hidden,true,'no recovery panel while the resumed run is live');
 recovery.pipeline.busy=false;recovery.renderCheckpointRecovery();assert.equal(resumedCard.loading.removed,true);assert.equal(recovery.state.activeChapterRequest,null,'the resumed card goes away when the run stops');assert.equal(box('checkpoint-recovery-reader').hidden,false,'idle saved progress shows recovery');
-assert.equal(box('reader-pending-progress').hidden,true,'the owning reader shows only the recovery panel');
+// Another story's reader stays free of it: a refused generation leads there instead.
 recovery.state.readerId='another-story';recovery.renderCheckpointRecovery();
-assert.equal(box('checkpoint-recovery-reader').hidden,true);assert.equal(box('reader-pending-progress').hidden,false,'another reader keeps the shortcut to recovery elsewhere');
+assert.equal(box('checkpoint-recovery-reader').hidden,true);assert.equal(boxes.has('reader-pending-progress'),false);
 recovery.state.readerId='story';recovery.renderCheckpointRecovery();
-assert.equal(box('reader-pending-progress').hidden,true,'returning to the owning story hides the shortcut again');
 recovery.pipeline.busy=true;
 const heading={append(){}};recovery.state.activeChapterRequest={storyId:'story',loading:{querySelector:()=>heading,classList:{add(){}}}};recovery.renderCheckpointRecovery();assert.equal(heading.textContent,'Adding vocabulary notes…');assert.equal(box('checkpoint-recovery-reader').hidden,true);delete recovery.state.activeChapterRequest;
 

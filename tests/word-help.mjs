@@ -53,8 +53,9 @@ const signals = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, 23
 const state = { stories: [story], readerPositions: {}, languageLocales: {}, furigana: true };
 const requests = [], opened = [], released = [];
 let reply = () => { throw new Error('offline'); };
+const runtime = {};
 const help = createWordHelp(deps({
-  signals, state, runtime: {}, normalizeChapters: chapters, ensureStoryPaths() {}, openStory: item => opened.push(item.id),
+  signals, state, runtime, normalizeChapters: chapters, ensureStoryPaths() {}, openStory: item => opened.push(item.id),
   createHelpLoading: () => dom.document.createElement('div'), createInlineListenButton: () => dom.document.createElement('button'),
   decodeHelp: text => ({ explanation: text }), profileSnapshot: () => ({ language: 'de-DE' }),
   readerAi: async (kind, input) => { requests.push({ kind, input }); return reply(); },
@@ -138,5 +139,16 @@ assert.equal(validSignals(mergeSignals(emptySignals(), disk)), true);
   dom.dispatch(tab(card, 'examples'), 'click');
   await card.done;
   assert.equal(stored.languages.ja.items['勉強'].help.examples.list[0].segments[0].reading, 'べんきょう');
+}
+// A stopped generation is not in the way of saved-word help.
+{
+  runtime.pipeline = { busy: false, records: [{ kind: 'create' }] };
+  signals.data.languages.de.items.gehen.meaning = 'to stroll';
+  reply = () => 'It means to stroll.';
+  const open = help.panel({ language: 'de', word: 'gehen' });
+  dom.dispatch(tab(open, 'explanation'), 'click');
+  await open.done;
+  assert.match(open.textContent, /It means to stroll\./);
+  assert.equal(runtime.pipeline.records.length, 1);
 }
 console.log('word help: ok');

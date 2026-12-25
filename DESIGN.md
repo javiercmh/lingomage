@@ -224,7 +224,9 @@ Every rule here is a product assumption, not evidence of usability or learning e
 
 - **Checkpoint recovery** uses the [recovery panel](#recovery-panel): on Create above Generate, in the reader beside chapter status, and on Profile. It shows the status of each stage; inputs are frozen. A running operation uses its status card instead.
 - **Actions:** running, only Cancel; idle, Resume or Save and Discard (Retry for a failed stage). Cancel discards the unfinished attempt without confirmation, keeps form values and restores editing; saved stories, chapters and memory stay.
-- **Elsewhere:** when the unfinished task belongs to another story (or is a new story), a notice beside the blocked generation controls names the task, story and destination and offers to review it; submit stays disabled meanwhile.
+- **Elsewhere:** other stories' readers say nothing about it. The panel names the task, story and destination, and a refused generation leads there.
+- **It stays out of the way:** an unfinished task never blocks reading help (explanations, examples, Define, Check yourself, saved-word help).
+- **Blocked by it:** where an idle unfinished task stops another generation, the control stays tappable and takes the learner to that task's recovery panel, closing any sheet in the way and briefly outlining the panel. No toast, which would cover its actions. Never leave them to find it. Create's Generate stays disabled, as the panel sits directly above it.
 - **Failed cleanup** keeps progress locked, names what could not be cleared and offers to try again (never Resume), also after reload.
 - Partial prose is never shown as a finished chapter. A notes failure says the prose is kept and Retry reuses it.
 - **Automatic resends:** each one toasts the step, what went wrong and the attempt count, and its checklist item shows the count. After the limit, the summary says how often LingoMage already retried, with Retry.

@@ -92,4 +92,49 @@ for (const [message, kind, expected] of [['Request cancelled. Resume to explicit
   await resumeCtx.resumeCheckpoint(blankOp);
   assert.equal(resumedModel, 'gpt-5', 'Resume adopts the selected model when a saved checkpoint had none');
 }
+// A generation refused because of an idle unfinished one takes the learner to it; a running one is waited for.
+{
+  const waiting = { kind: 'create', stage: 'prose', error: 'service' };
+  const go = (pipeline, target) => {
+    const shown = [], toasts = [], closed = [];
+    const before = document.querySelectorAll;
+    document.querySelectorAll = () => [{ close: () => closed.push('sheet') }];
+    const dom = stubDom();
+    const ctx = recovery(pipeline, { $: dom.$, setView: view => shown.push(view), closeReader: async () => {}, ensureReaderOpen: async story => shown.push(story.id),
+      toast: message => toasts.push(message), state: { stories: [{ id: 'story' }], readerId: 'other' }, LANGUAGES: {} });
+    const result = ctx.showBlockingRecovery();
+    document.querySelectorAll = before;
+    return { $: dom.$, result, shown, toasts, closed };
+  };
+  const idle = go({ records: [waiting], busy: false });
+  assert.equal(idle.result, true); await new Promise(r => setTimeout(r));
+  assert.deepEqual(idle.shown, ['create']); assert.deepEqual(idle.closed, ['sheet']);
+  assert.deepEqual(idle.toasts, [], 'the panel says it; a toast would cover its actions');
+  assert.ok(idle.$('checkpoint-recovery-create').classList.contains('recovery-pointed'));
+  const owned = go({ records: [{ ...waiting, kind: 'continue', target: { storyId: 'story' } }], busy: false });
+  await new Promise(r => setTimeout(r)); assert.deepEqual(owned.shown, ['story']);
+  for (const pipeline of [{ records: [waiting], busy: true }, { records: [], busy: false }]) {
+    const none = go(pipeline); assert.equal(none.result, false); assert.deepEqual([none.shown, none.toasts, none.closed], [[], [], []]);
+  }
+}
+// Review follows what its status is about: a failed explanation beside a stopped chapter of the same story is not sent
+// to that chapter's recovery, and a failed chapter is not sent to an older explanation's Retry.
+{
+  const createGenerationBar = await loadFactory('js/generation/generation-bar.js', 'createGenerationBar');
+  const story = { id: 'story' };
+  for (const [kind, visits] of [['explain', 0], ['define', 0], [undefined, 1]]) {
+    const dom = stubDom(); dom.$('reader-dialog').open = true;
+    const before = { one: document.querySelector, all: document.querySelectorAll };
+    document.querySelector = selector => selector === '.help-request-recovery' ? dom.$('help-retry') : selector === '.reader-panel' ? { scrollBy() {}, scrollTop: 0 } : null;
+    globalThis.getComputedStyle ??= () => ({});
+    document.querySelectorAll = () => [];
+    let visited = 0;
+    const runtime = { pipeline: { busy: false, records: [{ kind: 'continue', target: { storyId: 'story' } }] },
+      readerGeneration: { storyId: 'story', phase: 'error', kind, message: 'Request stopped.' } };
+    createGenerationBar(deps({ $: dom.$, runtime, state: { stories: [story], readerId: 'story' }, readerPanel: () => dom.$('reader-panel'), revealRecovery: () => visited++ }));
+    await dom.$('reader-generation-action').dispatch('click');
+    Object.assign(document, { querySelector: before.one, querySelectorAll: before.all });
+    assert.equal(visited, visits, `${kind || 'chapter'} status`);
+  }
+}
 console.log('PASS all content kinds: inference/validation/save/release failures, explicit recovery, release-only no inference, stale/double Retry, Create null draft and bounded redacted diagnostics');

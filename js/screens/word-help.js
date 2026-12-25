@@ -1,7 +1,6 @@
 // Profile → revisit cards (PED-009): the help under a card that was not remembered. It shows the sentence the word was
 // looked up in, with a way back to that place in the story, and asks on request for an
 // explanation or examples of the word there. Answers are saved with the word in data/learning-signals.json, so each is requested once.
-import { helpBlockedMessage } from '../reader/help-lanes.js';
 import { explanationField, explanationLanguage, t } from '../core/i18n.js';
 import { PROMPT_VERSION, READING_INSTRUCTIONS, helpInstructions } from '../generation/prompts.js';
 import { attachReadings, parseContent, readingPlan, validateExamples } from '../generation/learning-validation.js';
@@ -102,7 +101,7 @@ export function createWordHelp({
     running.set(key, loading); failures.delete(key);
     try {
       if (runtime.backgroundRun) await stopBackgroundContext();
-      if (state.checkpointBlocked || runtime.pipeline?.records.length || state.readerHelpBusy || state.readerEditBusy || state.requestId) throw Object.assign(new Error(BUSY), { unfinished: Boolean(runtime.pipeline?.records.length && !runtime.pipeline.busy) });
+      if (state.checkpointBlocked || runtime.pipeline?.busy || state.readerHelpBusy || state.readerEditBusy || state.requestId) throw new Error(BUSY);
       state.readerHelpBusy = true;
       try {
         await releaseSavedInference();
@@ -119,7 +118,7 @@ export function createWordHelp({
       } finally { state.readerHelpBusy = false; }
     } catch (error) {
       try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
-      if (error.message.startsWith('Another AI request')) failures.set(key, error.unfinished ? helpBlockedMessage('unfinished') : t(BUSY));
+      if (error.message.startsWith('Another AI request')) failures.set(key, t(BUSY));
       else if (error.message !== 'Request cancelled.') failures.set(key, recoverySummary({ kind: action, error: error.message, failure: failureInfo(error, action) }));
     } finally { running.delete(key); }
   }

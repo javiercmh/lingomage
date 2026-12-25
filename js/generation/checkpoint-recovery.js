@@ -6,7 +6,7 @@ import { onConnectionChange } from '../core/connection.js';
 import { ai } from '../bridge.js';
 import { PROMPT_VERSION } from './prompts.js';
 import { SAFEGUARD_VERSION } from './learning-validation.js';
-import { appendFailureDetails, discardFailureMessage, failureInfo, operationLabel, recoverySummary, editableRequest, connectionHeading, connectionReason, stoppedStatus } from './generation-errors.js';
+import { appendFailureDetails, discardFailureMessage, failureInfo, operationLabel, recoverySummary, editableRequest, connectionHeading, stoppedStatus } from './generation-errors.js';
 import { chapterLoadingCopy, progressSummary } from './generation-progress.js';
 import { continueChapterNumber, continueResultPathId } from '../core/story-model.js';
 import { pendingRequests } from './generation-pipeline.js';
@@ -37,7 +37,9 @@ export function createCheckpointRecovery({
     $('create-language-chips')?.querySelectorAll?.('button').forEach(button => { button.disabled = createFrozen; });
     if ($('create-save-default')) $('create-save-default').disabled = createFrozen;
     const readerFrozen = !!(state.readerEditBusy || op && op.target?.storyId === state.readerId && ['continue','rewrite'].includes(op.kind));
-    for (const id of ['reader-prompt','reader-level','reader-edit-submit','continue-story','reader-menu-continue','reader-menu-rewrite']) $(id).disabled=readerFrozen;
+    for (const id of ['reader-prompt','reader-level','reader-edit-submit']) $(id).disabled=readerFrozen;
+    // These stay tappable while the unfinished request is idle: tapping them shows where it is.
+    for (const id of ['continue-story','reader-menu-continue','reader-menu-rewrite']) $(id).disabled=Boolean(state.readerEditBusy || readerFrozen && busy);
     const pathList=$('path-list');
     if (pathList) {
       if (pathList.dataset) pathList.dataset.disabled=readerFrozen ? 'true' : '';
@@ -51,24 +53,7 @@ export function createCheckpointRecovery({
     const op = runtime.pipeline.records[0];
     applyGenerationLocks();
     const taskLabel=operationLabel(op, state.stories, LANGUAGES[languageKey(op?.language)] || t(languageName(op?.language)));
-    let notice=$('reader-pending-progress');
-    if (!notice) {
-      notice=document.createElement('section'); notice.id='reader-pending-progress'; notice.className='pending-progress';
-      const copy=document.createElement('div');
-      const heading=document.createElement('strong'); heading.className='recovery-heading';
-      const task=document.createElement('span'); task.className='recovery-task';
-      const instruction=document.createElement('span'); instruction.className='helper';
-      copy.append(heading,task,instruction);
-      const button=document.createElement('button'); button.type='button'; button.className='small-btn'; button.textContent=t('Review unfinished generation');
-      button.addEventListener('click',()=>showPendingRecovery()); notice.append(copy,button); $('reader-continue-row').after(notice);
-    }
-    // Create and the owning reader already provide full recovery controls on the same screen.
-    notice.hidden=!op || runtime.pipeline.busy || op.target?.storyId === state.readerId;
-    const heading=notice.querySelector('.recovery-heading'), task=notice.querySelector('.recovery-task'), instruction=notice.querySelector('.helper');
     const waiting=Boolean(op && !runtime.pipeline.busy && !op.discardRequested && op.failure?.category === 'connection');
-    if (heading) heading.textContent=op?.discardRequested ? t('A cancelled generation needs attention') : waiting ? connectionHeading(op.failure) : t('An unfinished generation needs attention');
-    if (task) task.textContent=taskLabel;
-    if (instruction) instruction.textContent=op?.discardRequested ? discardFailureMessage(op) : waiting ? localize(connectionReason(op.failure)) : t('Finish it or discard it before starting another generation.');
     const stageMessage=op?.discardRequested ? t('Cancelling…') : op?.kind === 'examples' && op.stage === 'prose' ? t('Generating examples…') : op?.stage === 'context' ? t('Preparing story context…') : op?.stage === 'plan' ? t('Planning suitable language…') : op?.stage === 'notes' ? t('Adding vocabulary notes…') : op?.stage === 'readings' ? t('Adding kanji readings…') : op?.stage === 'enrich' ? (Object.keys(op.parallel || {}).some(name => name.startsWith('readings')) ? t('Adding kanji readings and vocabulary notes…') : t('Adding vocabulary notes…')) : op?.kind === 'continue' ? t('Writing the next chapter…') : op?.kind === 'rewrite' ? t('Rewriting this chapter…') : t('Writing your story…');
     // A running operation always uses the same status card, whether it started here or was resumed from recovery.
     if (op && runtime.pipeline.busy && op.kind === 'create' && !runtime.creatingStory && $('loading-card').hidden) { resumedCreateCard = true; $('story-form').hidden = true; $('loading-card').hidden = false; }
@@ -254,6 +239,22 @@ export function createCheckpointRecovery({
     if (box.id === 'checkpoint-recovery-reader') { revealCard(box); return; }
     requestAnimationFrame(() => { if (!box.hidden) { box.tabIndex=-1; box.focus({preventScroll:true}); box.scrollIntoView({block:'nearest',behavior:'smooth'}); } });
   }
+  // The panel may already be on screen, so it is outlined and focused: a refused tap never looks ignored.
+  function pointOutRecovery() {
+    const op = runtime.pipeline.records[0]; if (!op) return;
+    const box = $(op.target?.storyId === state.readerId && $('reader-dialog').open ? 'checkpoint-recovery-reader' : 'checkpoint-recovery-create');
+    box.classList.remove('recovery-pointed'); void box.offsetWidth; box.classList.add('recovery-pointed');
+    box.tabIndex = -1; box.focus({ preventScroll: true });
+  }
+  // A generation refused because of an unfinished one takes the learner to that one's recovery panel, closing any
+  // sheet in the way. False when nothing unfinished is waiting (a running request is waited for, not visited).
+  function showBlockingRecovery() {
+    if (!runtime.pipeline?.records.length || runtime.pipeline.busy) return false;
+    document.querySelectorAll('dialog[open]:not(#reader-dialog)').forEach(dialog => dialog.close());
+    window.getSelection?.()?.removeAllRanges(); // and with it the selection toolbar, which would follow the scroll
+    showPendingRecovery().then(pointOutRecovery).catch(error => toast(error.message, { error: true }));
+    return true;
+  }
   async function runContentOperation(spec) {
     workspaceStorage.assertWritable();
     if (!String(spec?.config?.model || '').trim()) throw new Error('No AI model is selected. Open Settings and choose an AI model before generating.');
@@ -267,7 +268,7 @@ export function createCheckpointRecovery({
   // Nothing is sent on its own when the connection returns: the screens say so and offer Retry.
   // The toast is for screens that do not already show the waiting request.
   const announced = new WeakSet();
-  const onScreen = () => ['checkpoint-recovery-create', 'checkpoint-recovery-profile', 'checkpoint-recovery-reader', 'reader-pending-progress']
+  const onScreen = () => ['checkpoint-recovery-create', 'checkpoint-recovery-profile', 'checkpoint-recovery-reader']
     .some(id => { const box = $(id); return Boolean(box && !box.hidden && box.getClientRects?.().length); });
   onConnectionChange(online => {
     const status = runtime.readerGeneration;
@@ -280,6 +281,6 @@ export function createCheckpointRecovery({
   });
   return {
     applyGenerationLocks, createProgressRoot, paintChapterProgress, renderCheckpointRecovery, resumeCheckpoint,
-    revealRecovery, runContentOperation, showPendingRecovery
+    revealRecovery, runContentOperation, showBlockingRecovery, showPendingRecovery
   };
 }

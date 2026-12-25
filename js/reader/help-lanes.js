@@ -22,9 +22,9 @@ export function helpAccess(state, runtime, lane) {
   if (state.checkpointBlocked) reason = 'storage';
   else if (laneTaken(state, lane)) reason = takenReason(state, lane);
   else if (alongside) reason = null;
-  else if (records.length && !running) reason = 'unfinished';
-  else if (records.length && records[0].kind === 'examples') reason = lane === 'explain' ? 'explain' : 'setting';
-  else if (records.length) reason = lane !== 'explain' && !concurrent ? 'setting' : 'chapter';
+  // A stopped generation is in no help request's way: it waits on its recovery panel while the learner reads.
+  else if (running && records[0]?.kind === 'examples') reason = lane === 'explain' ? 'explain' : 'setting';
+  else if (running && records.length) reason = lane !== 'explain' && !concurrent ? 'setting' : 'chapter';
   else if (state.readerEditBusy || state.requestId) reason = 'busy';
   // Offer the setting only where turning it on is enough; otherwise name what stays in the way.
   if (reason === 'setting') reason = helpAccess({ ...state, concurrentRequests: true }, runtime, lane).reason || reason;
@@ -39,7 +39,6 @@ export function takenReason(state, lane) {
 // Says what is in the way and, where waiting is not enough, what to do.
 export function helpBlockedMessage(reason) {
   if (reason === 'storage') return t('Saved data needs attention. Open Settings to fix it.');
-  if (reason === 'unfinished') return t('Resume or discard the unfinished generation first.');
   if (reason === 'setting') return t('Another request is still running. Try again when it is done, or allow concurrent requests.');
   if (reason === 'chapter') return t('A chapter or its notes are still being written. Try again when they are done.');
   if (reason === 'explain') return t('An explanation or examples are still being written. Try again when they are done.');

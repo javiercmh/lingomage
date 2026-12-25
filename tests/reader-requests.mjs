@@ -592,8 +592,8 @@ console.log('PASS failed reader release remains recoverable; already-released ho
   assert.equal(helpAccess(state, runtime, 'define').reason, 'setting');
   runtime.pipeline.records = [{ kind: 'continue', earlyApplied: true }];
   assert.equal(helpAccess(state, runtime, 'define').blocked, false, 'a shown chapter whose notes arrive is joined even then');
-  state.concurrentRequests = true; runtime.pipeline.busy = false;
-  assert.equal(helpAccess(state, runtime, 'question').reason, 'unfinished', 'a stopped generation is not waited for');
+  state.concurrentRequests = true; runtime.pipeline.busy = false; state.readerEditBusy = false; state.requestId = null;
+  for (const lane of ['explain', 'define', 'question']) assert.equal(helpAccess(state, runtime, lane).blocked, false, 'a stopped generation is in no help request’s way');
   state.readerEditBusy = false; runtime.pipeline = { busy: true, records: [{ kind: 'examples' }] };
 
   const finish = {}, acknowledged = [], saved = [];
@@ -693,7 +693,7 @@ console.log('PASS failed reader release remains recoverable; already-released ho
   console.log('PASS Check yourself and an explanation written at the same time are both saved, in either order');
 }
 
-// 15. Explain's Retry keeps its panel and question while an unfinished generation is in the way.
+// 15. Explain's Retry keeps its panel and question while a running generation is in the way.
 {
   const story = { id: 'S', language: 'de', chapters: [{ id: 'C', help: [], versions: [{ id: 'V', story: 'Brot' }] }] };
   let calls = 0;
@@ -710,10 +710,67 @@ console.log('PASS failed reader release remains recoverable; already-released ho
   await req.explainSelection('explain', 'initial', 'Why?', selected);
   const find = () => dom.$('reader-help').childNodes.find(node => node.className === 'recovery-panel help-request-recovery');
   const recovery = find();
-  runtime.pipeline = { busy: false, records: [{ kind: 'continue' }] };
+  runtime.pipeline = { busy: true, records: [{ kind: 'continue' }] };
   await recovery.childNodes.at(-1).childNodes[0].dispatch('click');
   assert.equal(find(), recovery); assert.equal(calls, 1);
   console.log('PASS a refused explanation Retry keeps its panel');
+}
+
+// Examples asked while another generation waits unfinished are a plain request: that checkpoint keeps the slot.
+{
+  const help = { id: 'H', kind: 'explain', passage: 'Brot', start: 0, end: 4, versionId: 'V', text: 'Bread.' };
+  const story = { id: 'S', language: 'de', chapters: [{ id: 'C', help: [help], versions: [{ id: 'V', story: 'Brot' }] }] };
+  const selected = { storyId: 'S', chapterId: 'C', versionId: 'V', text: 'Brot', start: 0, end: 4, helpId: 'H', profile: {} };
+  const examples = Array.from({ length: 3 }, () => ({ sentence: 'Das Brot ist warm.', translation: 'The bread is warm.', highlight: 'Brot' }));
+  resetBridgeAi({ wait: async () => JSON.stringify({ examples }) });
+  let checkpoints = 0;
+  const { runtime, req } = makeHarness({
+    state: { readerId: 'S', readerSelection: selected },
+    deps: {
+      readerStory: () => story, normalizeChapters: value => value.chapters,
+      activeChapter: () => story.chapters[0], activeVersion: () => story.chapters[0].versions[0],
+      persistReaderStory() {}, aiSession: { start: async () => 'examples' }, runContentOperation: async () => { checkpoints++; }
+    }
+  });
+  const waiting = { kind: 'create', error: 'Service failed' };
+  runtime.pipeline = { busy: false, records: [waiting] };
+  await req.explainSelection('explain', 'examples', '', selected);
+  assert.equal(checkpoints, 0);
+  assert.equal(help.followUps.at(-1).examples.length, 3);
+  assert.deepEqual(runtime.pipeline.records, [waiting]);
+  await req.explainSelection('explain', 'examples', '', { ...selected, replaceExamplesIndex: 0, replaceExamplesId: help.followUps[0].id });
+  assert.equal(help.followUps.length, 1, 'regenerated examples replace the earlier ones');
+  console.log('PASS examples run beside a stopped generation');
+}
+
+// Japanese examples beside a stopped generation: readings are added when they arrive, and left out when they fail.
+for (const fails of [false, true]) {
+  const help = { id: 'H', kind: 'explain', passage: '本', start: 0, end: 1, versionId: 'V', text: 'Book.' };
+  const story = { id: 'S', language: 'ja', chapters: [{ id: 'C', help: [help], versions: [{ id: 'V', story: '本' }] }] };
+  const selected = { storyId: 'S', chapterId: 'C', versionId: 'V', text: '本', start: 0, end: 1, helpId: 'H', profile: {} };
+  const examples = Array.from({ length: 3 }, () => ({ sentence: '本を読む。', translation: 'I read a book.', highlight: '本' }));
+  let asked = 0, started = 0;
+  resetBridgeAi({ wait: async () => {
+    if (++asked === 1) return JSON.stringify({ examples });
+    if (fails) throw Error('Service failed');
+    return JSON.stringify({ readings: Array.from({ length: 6 }, (_, id) => ({ id, reading: 'よみ' })) });
+  } });
+  const { state, runtime, req } = makeHarness({
+    state: { readerId: 'S', readerSelection: selected },
+    deps: {
+      readerStory: () => story, normalizeChapters: value => value.chapters,
+      activeChapter: () => story.chapters[0], activeVersion: () => story.chapters[0].versions[0],
+      persistReaderStory() {}, aiSession: { start: async () => `ja-${++started}` }
+    }
+  });
+  runtime.pipeline = { busy: false, records: [{ kind: 'create' }] };
+  await req.explainSelection('explain', 'examples', '', selected);
+  const saved = help.followUps.at(-1).examples;
+  assert.equal(saved.length, 3, `saved, readings ${fails ? 'failed' : 'ok'}`);
+  assert.equal(Boolean(saved[0].segments?.some(part => part.reading)), !fails);
+  assert.equal(state.pendingReaderResult, null);
+  assert.equal(state.pendingReaderRequestId, null);
+  console.log(`PASS Japanese examples beside a stopped generation, readings ${fails ? 'failing' : 'succeeding'}`);
 }
 
 // 16. Define saves its note into the chapter version that is there when the reply arrives, also when a generation

@@ -278,7 +278,7 @@ export function createStoryQuestion({
     if (!version) return null;
     if (runtime.backgroundRun) await stopBackgroundContext();
     const { blocked, alongside, reason } = helpAccess(state, runtime, 'question');
-    if (blocked) { failed = { id: versionId, ...attempt, blocked: true, enable: reason === 'setting', waits: !['unfinished', 'storage'].includes(reason), text: helpBlockedMessage(reason) }; paint(); return null; }
+    if (blocked) { failed = { id: versionId, ...attempt, blocked: true, enable: reason === 'setting', waits: reason !== 'storage', text: helpBlockedMessage(reason) }; paint(); return null; }
     const locale = resolveLocale(story.language);
     return { story, chapterId, versionId, version, alongside, locale, explaining: explanationLanguage(state, locale), levelDescription: guideFor?.(story.language, story.difficulty) || '',
       ranges: sentenceRanges(version.story, locale).filter(([from, to]) => version.story.slice(from, to).trim()), sameView: () => state.readerId === story.id && activeVersion().id === versionId };

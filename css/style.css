@@ -626,6 +626,9 @@ html:lang(ja) { word-break: auto-phrase; }
 .recovery-panel p { margin: 0 0 10px; }
 .recovery-panel button { width: auto; min-height: 44px; padding: 8px 14px; }
 .reader-recovery { margin-top: 10px; }
+/* Where a refused tap led. */
+.recovery-pointed { outline: 2px solid transparent; outline-offset: 2px; animation: recovery-pointed 2s ease-out; }
+@keyframes recovery-pointed { from, 60% { outline-color: var(--accent); } to { outline-color: transparent; } }
 .explanation-selection-toolbar { position: sticky; top: -1px; z-index: 4; display: flex; min-height: 54px; align-items: center; gap: 8px; margin: -4px 0 0; padding: 5px 8px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-elevated); box-shadow: var(--shadow-float); }
 .explanation-selection-toolbar .selection-count { margin-right: auto; padding-left: 4px; }
 .explanation-selection-toolbar .icon-btn { width: 44px; height: 44px; flex: 0 0 44px; }
@@ -1242,11 +1245,8 @@ select.field.target-explanation { padding-right: 40px; }
 .lookup-clear .helper { flex: 0 0 100%; margin: 0; }
 .lookup-clear .danger-btn, .lookup-clear .secondary-btn { flex: 1 1 120px; width: auto; min-height: 44px; }
 
-.pending-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--muted); margin: 16px 0; overflow-wrap: anywhere; }
-.pending-progress > div { flex: 1 1 240px; min-width: 0; }
 .recovery-heading { display: block; color: var(--ink); font-size: 14px; line-height: 1.5; }
 .recovery-task { display: block; margin: 4px 0 10px; color: var(--ink); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
-.pending-progress > button { flex-shrink: 0; }
 
 /* Native share controls retain generous label targets at narrow widths. */
 /* Share sheet: the shared dialog panel anchored to the bottom edge; every action is a row of the same shape. */
