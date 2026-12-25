@@ -321,7 +321,9 @@ const assert = require('node:assert/strict');
       pendingSummaryCount: () => 0,
       createChapterLoading: helpCards.createChapterLoading,
       paintChapterProgress: (request, op) => painted.push(op.stage),
-      runContentOperation: async spec => {
+      runContentOperation: async planned => {
+        const { runContextStep } = await import('./support/context-step.mjs');
+        const spec = await runContextStep({ state: c.state, normalizeChapters: c.normalizeChapters, prepareStoryMemory: c.prepareStoryMemory, recentProse: c.recentProse, releaseSavedInference: requests.releaseSavedInference, releaseInvalidReaderResponse: requests.releaseInvalidReaderResponse }, planned);
         const op = { ...spec, id: `operation-${++sequence}`, createdAt: 'test', result: JSON.parse(await c.readerAi(spec.kind, spec.input)) };
         controller.applyContentOperation(op);
         return op;

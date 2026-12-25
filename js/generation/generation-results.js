@@ -12,7 +12,7 @@ import { savedFollowUps } from '../reader/help-context.js';
 
 export function createGenerationResults({
   $, aiSession, elementInView, ensureReaderOpen, ensureStoryPaths, fillLevelOptions, generationAction,
-  isViewingChapter, normalizeChapters, notifyResult, persistReaderPosition, persistReaderStory,
+  isViewingChapter, normalizeChapters, notifyResult, prepareContext, persistReaderPosition, persistReaderStory,
   queueBackgroundContext, readerPanel, readingDescription, rememberReaderPosition, renderChapterNavigation,
   vocabWarmup, renderCheckpointRecovery, renderReaderActions, renderReaderGeneration, runtime, selectedPath,
   setReaderGeneration, setScope, showStorageErrors, state, toast, updateReader, updateReaderNavigation,
@@ -242,7 +242,7 @@ export function createGenerationResults({
     if (entry.status === 'invalid') { state.checkpointBlocked=true; showStorageErrors(); return; }
     const records=entry.value;
     const levelAnalysis=createLevelAnalysis({readFile});
-    runtime.pipeline=createPipeline({records,persist:value=>workspaceStorage.save('data/generation-checkpoints.json',value),apply:applyContentOperation,applyPartial:(op,content,{first})=>{applyContentOperation(op,{content}); showEarlyResult(op,first);},discarded:op=>{clearNotesPending(op); const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target?.storyId); if(story) refreshReaderInPlace(story.id);},parallel:true,levelCheck:levelAnalysis,plannedWordsUsed:levelAnalysis.plannedWordsUsed,onResend:announceResend,changed:()=>{if(runtime.pipeline && !runtime.pipeline.busy) state.requestId=null; renderCheckpointRecovery();},ai:{
+    runtime.pipeline=createPipeline({records,persist:value=>workspaceStorage.save('data/generation-checkpoints.json',value),apply:applyContentOperation,applyPartial:(op,content,{first})=>{applyContentOperation(op,{content}); showEarlyResult(op,first);},discarded:op=>{clearNotesPending(op); const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target?.storyId); if(story) refreshReaderInPlace(story.id);},parallel:true,prepareContext,levelCheck:levelAnalysis,plannedWordsUsed:levelAnalysis.plannedWordsUsed,onResend:announceResend,changed:()=>{if(runtime.pipeline && !runtime.pipeline.busy) state.requestId=null; renderCheckpointRecovery();},ai:{
       start:async args=>{workspaceStorage.assertWritable(); if (!String(args?.model || '').trim()) throw new Error('No AI model is selected. Open Settings and choose an AI model before generating.'); state.requestId='starting'; try {const id=await aiSession.start(args); state.requestId=id; return id;} catch(error){state.requestId=null;throw error;}},
       wait:async id=>{state.requestId=id; try {const text=await ai.wait(id); return text;} finally {if(state.requestId===id) state.requestId=null;}},
       acknowledge:id=>ai.acknowledge(id), cancel:id=>ai.cancel(id)

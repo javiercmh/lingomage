@@ -1,5 +1,6 @@
 // Reader → Continue and Rewrite: the continue choice (parallel, add, replace), the request sheet and running the request.
 // The code is the former app.js section, moved verbatim; app.js calls createContinueFlow where it used to be.
+import { storyContext } from './story-context.js';
 import { connectionError, modelUsable } from '../core/connection.js';
 import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
@@ -225,16 +226,15 @@ export function createContinueFlow({
       await releaseSavedInference();
       // Summary preparation and every generation stage share one session; readerAi joins it and never ends it.
       const op = await aiSession.run(async () => {
-        input.storyMemory = await prepareStoryMemory(story, memoryEntries, loading, memoryConfig, loading.requestHost);
+        // With summaries still to write, the request is saved first and they become its first step.
+        const needsContext = !storyContextReady(story, memoryEntries);
+        if (!needsContext) Object.assign(input, await storyContext({ normalizeChapters, prepareStoryMemory, recentProse }, story, mode, target, loading, memoryConfig, loading.requestHost));
         if (request.cancelledByUser) throw Object.assign(new Error('Generation cancelled.'), {code:'generation_cancelled'});
-        const priorEntry = mode === 'continue' ? memoryEntries[memoryEntries.length - 1] : entries[rewriteIndex - 1];
-        const priorVersion = priorEntry ? normalizeChapters(story).find(c => c.id === priorEntry.chapterId).versions.find(v => v.id === priorEntry.versionId) : null;
-        input.recentProse = priorVersion ? recentProse(priorVersion.story) : '';
-        if (mode === 'rewrite') input.currentChapter = { title: sourceVersion.title, story: sourceVersion.story };
-        const proseStageMessage = mode === 'continue' ? t('Writing the next chapter…') : t('Rewriting this chapter…');
+        const proseStageMessage = needsContext ? t('Preparing story context…') : mode === 'continue' ? t('Writing the next chapter…') : t('Rewriting this chapter…');
         if (runtime.readerGeneration) { runtime.readerGeneration.message = proseStageMessage; renderReaderGeneration(); }
         loading.querySelector('strong').textContent = proseStageMessage;
-        return runContentOperation({kind:mode,language:locale,input,instructions,config,timings:request.timings,target});
+        const { signal, ...memory } = memoryConfig;
+        return runContentOperation({kind:mode,language:locale,input,instructions,config:needsContext ? {...config,memory} : config,timings:request.timings,target,...(needsContext ? {needsContext:true} : {})});
       });
       showOperationResult(op);
     } catch (error) {

@@ -290,7 +290,7 @@ for (const [kind, language, stages] of [
         normalizeChapters: s => s.chapters,
         LANGUAGES: { de: 'German' }, LEVELS: { de: { framework: 'CEFR' } },
         levelDefinition: () => ({ id: 'A1' }), guideFor: () => 'Simple', readingDescription: () => 'Simple',
-        profileSnapshot: () => ({}), estimateFor: () => null, operationPlan: () => ({}), pendingSummaryCount: () => 0, parallelLimitFor: () => 3,
+        profileSnapshot: () => ({}), estimateFor: () => null, operationPlan: () => ({}), pendingSummaryCount: () => 0, storyContextReady: () => true, parallelLimitFor: () => 3,
         createChapterLoading: () => dom.document.createElement('div'),
         releaseSavedInference: async () => { order.push('releaseSavedInference'); },
         aiSession: { run: async fn => { order.push('session.run:enter'); try { return await fn(); } finally { order.push('session.run:exit'); } } },

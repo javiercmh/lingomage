@@ -7,7 +7,7 @@ const PROSE_LABEL = { create: t('Writing your story'), continue: t('Writing the 
 const ORDER = ['context', 'plan', 'prose', 'notes', 'readings'];
 
 // Continue and rewrites after chapter 1 first summarize the earlier chapters into story memory (separate
-// summary requests made before the operation exists). A saved operation has always finished that step.
+// summary requests; an operation saved with them still to write is in the stage "context").
 export function hasStoryContext(op) { return op.kind === 'continue' || (op.kind === 'rewrite' && op.target?.index > 0); }
 
 export function chapterLoadingCopy(kind, target) {
@@ -38,7 +38,7 @@ export function chapterLoadingCopy(kind, target) {
 
 // Steps in display order; "notes" and "readings" are the parallel pair for Japanese. Readings are listed
 // first because they usually finish first, so the unfinished step stays at the bottom of the list.
-// A provisional record with stage "context" describes the story-memory step before the operation is created.
+// Stage "context" is the story-memory step; before an operation exists, a provisional record describes it.
 export function progressSteps(op) {
   if (op.stage === 'polish' || op.stage === 'edit') op = { ...op, stage: 'prose' }; // the editing passes are part of the writing step
   const steps = [];

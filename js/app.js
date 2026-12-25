@@ -29,6 +29,7 @@ import { createGenerationBar } from './generation/generation-bar.js';
 import { createBackgroundContext } from './generation/background-context.js';
 import { createLearnerTracking } from './tracking/learner-tracking.js';
 import { createSettingsControls } from './core/settings-controls.js';
+import { createContextStep } from './reader/story-context.js';
 import { createCheckpointRecovery } from './generation/checkpoint-recovery.js';
 import { createGenerationResults } from './generation/generation-results.js';
 import { createLibrarySelection } from './screens/library-selection.js';
@@ -984,7 +985,7 @@ const {
   initializePipeline, notesProgressMessage, showOperationResult
 } = createGenerationResults({
   $, aiSession, elementInView, ensureReaderOpen, ensureStoryPaths, fillLevelOptions, generationAction,
-  isViewingChapter, normalizeChapters, notifyResult, persistReaderPosition, persistReaderStory,
+  isViewingChapter, normalizeChapters, notifyResult, prepareContext: createContextStep({ state, normalizeChapters: (...args) => normalizeChapters(...args), prepareStoryMemory: (...args) => prepareStoryMemory(...args), recentProse: (...args) => recentProse(...args), releaseSavedInference: (...args) => releaseSavedInference(...args), releaseInvalidReaderResponse: (...args) => releaseInvalidReaderResponse(...args) }), persistReaderPosition, persistReaderStory,
   queueBackgroundContext, readerPanel, readingDescription, rememberReaderPosition, renderChapterNavigation, vocabWarmup,
   renderCheckpointRecovery: (...args) => renderCheckpointRecovery(...args),
   renderReaderActions, renderReaderGeneration, runtime, selectedPath, setReaderGeneration, setScope,

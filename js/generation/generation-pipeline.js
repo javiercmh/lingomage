@@ -104,7 +104,7 @@ export function stageModel(op, stage) {
 // the chapter with the notes finished so far and op.earlyApplied is checkpointed; each later notes part calls it
 // again with more notes; the final apply(op) completes the same version. A chapter whose notes are one request
 // opens only at the final apply. A discarded operation that already showed its chapter calls discarded(op).
-export function createPipeline({ records, persist, ai, apply, applyPartial = null, discarded = () => {}, changed = () => {}, onResend = () => {}, levelCheck = () => null, plannedWordsUsed = op => op.plan.vocabulary.map(item => item.word), parallel = false, now = () => Date.now() }) {
+export function createPipeline({ records, persist, ai, apply, applyPartial = null, discarded = () => {}, changed = () => {}, onResend = () => {}, prepareContext = null, levelCheck = () => null, plannedWordsUsed = op => op.plan.vocabulary.map(item => item.word), parallel = false, now = () => Date.now() }) {
   let busy = false;
   // Requests started by this page. A saved request from an earlier page completes when this page notices,
   // so its timing is approximate (see js/generation/generation-timing.js).
@@ -116,7 +116,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
     op.timings = [...(Array.isArray(op.timings) ? op.timings : []), timingEntry({stage, part, model:model.model, reasoning:model.reasoningEffort, startedAt:request.startedAt, completedAt:request.completedAt ?? now(), outcome, approximate:!startedHere.has(request)})];
   };
   let phase = '';
-  let stopWaiting, stopped, cancellationError;
+  let stopWaiting, stopped, cancellationError, contextStep = null;
   const wait = id => Promise.race([ai.wait(id), stopped.then(() => { throw cancelled(); })]);
   const mark = value => { phase=value; };
   const save = () => { const previous=phase; mark('checkpoint'); persist(records); phase=previous; changed(); };
@@ -303,7 +303,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
     get busy() { return busy; },
     create(spec) {
       if (busy || records.length) throw new Error('Resume or discard the pending generation before starting another.');
-      const op = { ...JSON.parse(JSON.stringify(spec)), id:crypto.randomUUID(), createdAt:new Date().toISOString(), safeguardVersion:SAFEGUARD_VERSION, stage:spec.planned ? 'plan' : 'prose', request:null, parallel:null };
+      const op = { ...JSON.parse(JSON.stringify(spec)), id:crypto.randomUUID(), createdAt:new Date().toISOString(), safeguardVersion:SAFEGUARD_VERSION, stage:spec.needsContext ? 'context' : spec.planned ? 'plan' : 'prose', request:null, parallel:null };
       if (draftFirst(op)) { op.stage='draft'; op.parallel={plan:{request:null, done:false}, draft:{request:null, done:false}}; }
       // Rebuild vocabulary notes (kind "notes"): spec.prose is the saved chapter version, so only notes run.
       if (op.kind === 'notes') { const parts = parallel ? enrichmentParts(op) : null; if (parts && Object.keys(parts).length > 1) { op.stage='enrich'; op.parallel=parts; } else op.stage='notes'; }
@@ -320,6 +320,14 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
         save();
         if (op.discardRequested) throw cancelled();
         for (const holder of requestHolders(op)) if (holder.request?.completed) await release(op, holder);
+        // Continue and Rewrite are saved before their story summaries, so a failure there keeps the request.
+        if (op.stage === 'context') {
+          mark('context');
+          contextStep = prepareContext(op);
+          try { const fields = await contextStep.done; await checkCancelled(op); op.input={...op.input,...fields}; }
+          finally { contextStep = null; }
+          op.stage=op.planned ? 'plan' : 'prose'; save();
+        }
         while (['draft','plan','prose','edit','polish','notes','readings','enrich'].includes(op.stage)) {
           // Resumed with the lead part done: show the chapter again before waiting for the remaining notes.
           if ((op.stage === 'notes' || op.stage === 'enrich') && progressive(op) && !op.earlyApplied) await applyEarly(op);
@@ -429,6 +437,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
       op.discardRequested=true;
       try {
         save();
+        contextStep?.cancel();
         for (const request of pendingRequests(op)) await cancelRequest(request);
       } catch (error) { cancellationError=error; throw error; }
       finally { stopWaiting?.(); }

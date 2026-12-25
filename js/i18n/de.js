@@ -567,6 +567,8 @@ export default {
   'Back online. Your unfinished request is ready to retry.': 'Wieder online. Deine offene Anfrage kann wiederholt werden.',
   'Open LingoMage to try again once you’re connected.': 'Öffne LingoMage und versuch es erneut, sobald du verbunden bist.',
   'The AI service could not be reached. Resume the rebuild to try again.': 'Der KI-Dienst war nicht erreichbar. Setze die Neuerstellung fort, um es erneut zu versuchen.',
+  'story context': 'Gedächtnis zur Geschichte',
+  'Retrying…': 'Neuer Versuch…',
   '{name__} stopped.': '{name__} gestoppt.',
   '{name__} stopped during {stage__}.': '{name__} gestoppt (Schritt: {stage__}).',
   'An unfinished request has saved progress.': 'Eine unfertige Anfrage hat gespeicherten Fortschritt.',

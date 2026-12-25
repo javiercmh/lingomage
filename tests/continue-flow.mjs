@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { bridge, loadFactory, deps, stubDom } from './support/factory-harness.mjs';
 import { createStoryModel } from '../js/core/story-model.js';
 import { createStoryMemory } from '../js/generation/story-memory.js';
+import { runContextStep } from './support/context-step.mjs';
 import { createGenerationController } from '../js/generation/generation-controller.js';
 
 const createContinueFlow = await loadFactory('js/reader/continue-flow.js', 'createContinueFlow');
@@ -105,7 +106,10 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
     estimateFor: () => null,
     operationPlan: () => ({}),
     aiSession: { run: fn => fn() },
-    runContentOperation: async spec => {
+    runContentOperation: async planned => {
+      const spec = await runContextStep({ state, normalizeChapters: model.normalizeChapters, prepareStoryMemory: memory.prepareStoryMemory, recentProse: memory.recentProse, releaseSavedInference: req.releaseSavedInference, releaseInvalidReaderResponse: req.releaseInvalidReaderResponse }, planned);
+      // The status card follows the saved stage (js/generation/checkpoint-recovery.js).
+      if (planned.needsContext) state.activeChapterRequest.loading.querySelector('strong').textContent = spec.kind === 'continue' ? 'Writing the next chapter…' : 'Rewriting this chapter…';
       const result = JSON.parse(await readerAiImpl(spec.kind, spec.input, spec.instructions, state.activeChapterRequest.loading));
       const op = { ...spec, result, id: 'generated-' + Date.now() + Math.random(), promptVersion: 'test', createdAt: 'test' };
       controller.applyContentOperation(op);

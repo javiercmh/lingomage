@@ -11,7 +11,7 @@ import { chapterLoadingCopy, progressSummary } from './generation-progress.js';
 import { continueChapterNumber, continueResultPathId } from '../core/story-model.js';
 import { pendingRequests } from './generation-pipeline.js';
 import { languageKey, languageName } from '../core/locales.js';
-import { lightModelChoice } from '../core/light-model.js';
+import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
 import { editEffort, storyEffort } from '../core/model-suggestions.js';
 
 export function createCheckpointRecovery({
@@ -69,7 +69,7 @@ export function createCheckpointRecovery({
     if (heading) heading.textContent=op?.discardRequested ? t('A cancelled generation needs attention') : waiting ? connectionHeading(op.failure) : t('An unfinished generation needs attention');
     if (task) task.textContent=taskLabel;
     if (instruction) instruction.textContent=op?.discardRequested ? discardFailureMessage(op) : waiting ? localize(connectionReason(op.failure)) : t('Finish it or discard it before starting another generation.');
-    const stageMessage=op?.discardRequested ? t('Cancelling…') : op?.kind === 'examples' && op.stage === 'prose' ? t('Generating examples…') : op?.stage === 'plan' ? t('Planning suitable language…') : op?.stage === 'notes' ? t('Adding vocabulary notes…') : op?.stage === 'readings' ? t('Adding kanji readings…') : op?.stage === 'enrich' ? (Object.keys(op.parallel || {}).some(name => name.startsWith('readings')) ? t('Adding kanji readings and vocabulary notes…') : t('Adding vocabulary notes…')) : op?.kind === 'continue' ? t('Writing the next chapter…') : op?.kind === 'rewrite' ? t('Rewriting this chapter…') : t('Writing your story…');
+    const stageMessage=op?.discardRequested ? t('Cancelling…') : op?.kind === 'examples' && op.stage === 'prose' ? t('Generating examples…') : op?.stage === 'context' ? t('Preparing story context…') : op?.stage === 'plan' ? t('Planning suitable language…') : op?.stage === 'notes' ? t('Adding vocabulary notes…') : op?.stage === 'readings' ? t('Adding kanji readings…') : op?.stage === 'enrich' ? (Object.keys(op.parallel || {}).some(name => name.startsWith('readings')) ? t('Adding kanji readings and vocabulary notes…') : t('Adding vocabulary notes…')) : op?.kind === 'continue' ? t('Writing the next chapter…') : op?.kind === 'rewrite' ? t('Rewriting this chapter…') : t('Writing your story…');
     // A running operation always uses the same status card, whether it started here or was resumed from recovery.
     if (op && runtime.pipeline.busy && op.kind === 'create' && !runtime.creatingStory && $('loading-card').hidden) { resumedCreateCard = true; $('story-form').hidden = true; $('loading-card').hidden = false; }
     if (resumedCreateCard && !runtime.pipeline.busy) { resumedCreateCard = false; $('loading-card').hidden = true; $('story-form').hidden = false; }
@@ -131,8 +131,8 @@ export function createCheckpointRecovery({
       if (id === 'checkpoint-recovery-reader') { const anchor = op?.kind === 'examples' ? $('reader-help-section') : $('reader-continue-row'); if (anchor.nextElementSibling !== box) anchor.after?.(box); }
       const hidden = !op || id === 'checkpoint-recovery-reader' && (op.target?.storyId !== state.readerId || runtime.pipeline.busy && state.activeChapterRequest?.storyId === op.target?.storyId) || id === 'checkpoint-recovery-create' && runtime.pipeline.busy && !$('loading-card').hidden;
       const messageText = !op ? '' : runtime.pipeline.busy ? stageMessage : op.discardRequested ? recoverySummary(op) : op.promptVersion !== PROMPT_VERSION || op.safeguardVersion !== SAFEGUARD_VERSION ? t('This saved request belongs to an older app definition. Discard it to start with the current requirements.') : recoverySummary(op);
-      const resumeText = !op ? '' : op.discardRequested ? t('Try again') : op.stage === 'applied' || pendingRequests(op).some(request => request.completed) ? t('Finish request') : op.stage === 'ready' ? t('Save response') : op.error ? t('Retry') : t('Resume');
-      const resumeBlocked = Boolean(op) && Boolean(state.storageBlocked || runtime.pipeline.busy || !op.discardRequested && ( /older app definition|destination.*no longer|source explanation changed|destination path changed/i.test(op.error || '') || op.promptVersion !== PROMPT_VERSION || op.safeguardVersion !== SAFEGUARD_VERSION));
+      const resumeText = !op ? '' : preparing === op ? t('Retrying…') : op.discardRequested ? t('Try again') : op.stage === 'applied' || pendingRequests(op).some(request => request.completed) ? t('Finish request') : op.stage === 'ready' ? t('Save response') : op.error ? t('Retry') : t('Resume');
+      const resumeBlocked = Boolean(op) && Boolean(state.storageBlocked || runtime.pipeline.busy || preparing === op || !op.discardRequested && ( /older app definition|destination.*no longer|source explanation changed|destination path changed/i.test(op.error || '') || op.promptVersion !== PROMPT_VERSION || op.safeguardVersion !== SAFEGUARD_VERSION));
       const failure=op?.failure || (op?.error ? failureInfo(new Error(op.error),op.stage) : null);
       const neutral=Boolean(runtime.pipeline.busy || !op?.discardRequested && (!failure || ['cancelled','background','unavailable','connection'].includes(failure.category)));
       // Rebuilding would drop keyboard focus and make screen readers repeat an unchanged alert.
@@ -195,6 +195,8 @@ export function createCheckpointRecovery({
     setReaderGeneration(null); renderCheckpointRecovery();
     await editRequest(op);
   }
+  // The request being prepared for Retry, before the pipeline is busy with it.
+  let preparing = null;
   // Saved while the model list could not load: the recommended efforts and light model are filled in once it can.
   async function fillPendingEffort(op) {
     if (!state.models?.length) {
@@ -203,11 +205,11 @@ export function createCheckpointRecovery({
     if (!state.models.some(item => item.id === op.config.model)) return;
     const chosen = { ...state, providerId: op.config.providerId, model: op.config.model };
     const { effortPending, ...saved } = op.config;
-    op.config = { ...saved, reasoning: storyEffort(chosen), ...(op.method ? { editReasoning: editEffort(chosen) } : {}), ...('light' in saved ? { light: lightModelChoice(chosen) } : {}) };
+    op.config = { ...saved, reasoning: storyEffort(chosen), ...(op.method ? { editReasoning: editEffort(chosen) } : {}), ...('light' in saved ? { light: lightModelChoice(chosen) } : {}), ...('memory' in saved ? { memory: lightTaskConfig(chosen) } : {}) };
   }
   async function resumeCheckpoint(op) {
     if (state.storageBlocked) { toast(t('Retry loading your workspace before resuming generation.')); return; }
-    if (!runtime.pipeline.records.includes(op) || runtime.pipeline.busy) return;
+    if (preparing || !runtime.pipeline.records.includes(op) || runtime.pipeline.busy) return;
     if (runtime.backgroundRun) { await stopBackgroundContext(); if (!runtime.pipeline.records.includes(op) || runtime.pipeline.busy) return; }
     if (state.requestId || state.readerEditBusy || state.readerHelpBusy || state.pendingReaderResult || state.pendingGeneration) { toast(t('Finish the active request first.')); return; }
     try {
@@ -219,7 +221,13 @@ export function createCheckpointRecovery({
       }
       setReaderGeneration({storyId:op.target?.storyId ?? null,phase:'working',message:t('Resuming saved progress…')});
       if (pendingRequests(op).some(request => request.completed) && !['ready','applied'].includes(op.stage)) { await runtime.pipeline.finishRequest(op); setReaderGeneration(null); return; }
-      if (op.config?.effortPending) await fillPendingEffort(op);
+      if (op.config?.effortPending) {
+        preparing = op; renderCheckpointRecovery();
+        try { await fillPendingEffort(op); }
+        finally { preparing = null; }
+        // Discarded, or overtaken by another request, while the model list loaded.
+        if (!runtime.pipeline.records.includes(op) || runtime.pipeline.busy || state.requestId) { renderCheckpointRecovery(); return; }
+      }
       if (op.config && !String(op.config.model || '').trim() && String(state.model || '').trim()) {
         op.config = { ...op.config, providerId: state.providerId || op.config.providerId || '', model: state.model, reasoning: storyEffort(state), ...(op.method ? { editReasoning: editEffort(state) } : {}) };
       }
