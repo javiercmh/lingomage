@@ -34,11 +34,15 @@ export function resolveEffort(model, role, providerId) {
     || Object.entries(RETIRED_EFFORTS[role] || {}).find(([id]) => isModel(model, id, providerId))?.[1];
   return offered(recommended) ? recommended : (OTHER_EFFORTS[role] || []).find(offered) || '';
 }
-// The edits of a draft-first story (js/generation/prompts.js) think longer, whatever the model's story effort.
+// The edits of a draft-first story (js/generation/prompts.js) think at high effort, whatever the model's story effort,
+// except where a model has its own edit effort.
 const EDIT_EFFORTS = ['high', 'medium'];
+const MODEL_EDIT_EFFORTS = { 'gemini-4-neon': 'medium' };
 export function editEffort(state) {
   const model = storyModel(state);
-  return EDIT_EFFORTS.find(level => model?.reasoningLevels?.includes(level)) || '';
+  if (!model) return '';
+  const own = Object.entries(MODEL_EDIT_EFFORTS).find(([id]) => isModel(model, id, state.providerId))?.[1];
+  return [own, ...EDIT_EFFORTS].find(level => model.reasoningLevels?.includes(level)) || '';
 }
 const storyModel = state => (state.models || []).find(item => item.id === state.model);
 export function storyEffort(state) {

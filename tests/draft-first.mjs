@@ -201,6 +201,8 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
 { // Efforts come from the model: high for the edits, the nearest lower one or none where it is not offered.
   const state = levels => ({ model: 'm', models: [{ id: 'm', reasoningLevels: levels }] });
   assert.deepEqual([['low', 'high'], ['low', 'medium'], ['low'], undefined].map(levels => editEffort(state(levels))), ['high', 'medium', '', '']);
+  const neon = { model: 'gemini-4-neon', providerId: 'gemini', models: [{ id: 'gemini-4-neon', name: 'gemini-4-neon', reasoningLevels: ['low', 'medium', 'high'] }] };
+  assert.equal(editEffort(neon), 'medium', 'Neon edits at medium');
   assert.equal(stageModel({ method: DRAFT_FIRST, config: { model: 'm', reasoning: 'low', editReasoning: '' } }, 'edit').reasoningEffort, undefined);
   assert.equal(stageModel({ config: { model: 'm', reasoning: 'low', editReasoning: 'high' } }, 'polish').reasoningEffort, 'low', 'the other method keeps one effort');
 }
