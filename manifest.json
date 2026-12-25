@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.15.2",
+  "version": "1.16.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -312,6 +312,14 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.16.0": [
+        "A simpler listening player at the bottom, with speed and a jump to any sentence",
+        "Hold Speak to listen from there, with a label that shows when it starts",
+        "Explain, Define and examples work while an unfinished story or chapter waits",
+        "Overlapping Define notes are all kept and open together",
+        "Get notified when you can read any new chapter, however short the wait",
+        "Turn automatic update checks on or off from the update sheet"
+      ],
       "1.15.2": ["See a language's new reading level on Create as soon as you change it in My languages"],
       "1.15.1": ["Update LingoMage and its app together from one sheet, which finishes after a restart", "See a banner when an update is ready", "Set up AI from a smaller card on Create", "Change a saved custom AI service without typing its key again, if the address stays the same"],
       "1.15.0": [
