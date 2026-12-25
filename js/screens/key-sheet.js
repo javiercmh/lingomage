@@ -77,7 +77,9 @@ export function createKeySheet({ ai, t, toast, onSaved }) {
       if (service.url) urlField.input.value = service.url;
       body.append(nameField.wrap, urlField.wrap);
     }
-    const keyField = field('key-value', t('API key'), { type: 'password', autocomplete: 'off' });
+    // A saved endpoint keeps its key while the address stays (hosts that still need it answer empty_key).
+    const keeps = custom && !isNew;
+    const keyField = field('key-value', t('API key'), { type: 'password', autocomplete: 'off', placeholder: keeps ? t('Leave empty to keep the saved key') : '' });
     keyField.input.maxLength = 4096;
     const reveal = el('button', 'icon-btn key-reveal');
     reveal.type = 'button';
@@ -134,7 +136,8 @@ export function createKeySheet({ ai, t, toast, onSaved }) {
       if (busy) return;
       const key = keyField.input.value.trim();
       if (urlField && !urlField.input.value.trim()) { showError(MESSAGES.invalid_url(), urlField.input); return; }
-      if (!key) { showError(MESSAGES.empty_key(), keyField.input); return; }
+      const moved = urlField && urlField.input.value.trim() !== (service.url || '');
+      if (!key && (!keeps || moved)) { showError(MESSAGES.empty_key(), keyField.input); return; }
       busy = true;
       root.classList.add('is-busy');
       save.disabled = close.disabled = true;

@@ -43,7 +43,7 @@ import { createModelSheet } from './generation/model-sheet.js';
 import { createServiceDetail } from './screens/service-detail.js';
 import { createBackupSheet } from './screens/backup-sheet.js';
 import { createKeySheet } from './screens/key-sheet.js';
-import { createUpdateSheet } from './screens/update-sheet.js';
+import { createUpdateSheet, createUpdateBanner } from './screens/update-sheet.js';
 import { createReaderSelection } from './reader/reader-selection.js';
 import { createReaderListen } from './reader/reader-listen.js';
 import { createHelpCards } from './reader/help-cards.js';
@@ -654,6 +654,7 @@ $('host-backup').addEventListener('click', () => backupSheet.open());
 const updateSheet = createUpdateSheet({
   updates, toast,
   blockedReason: () => unsavedWorkReason({state, pipeline: runtime.pipeline, persistence: settingsPersistence}),
+  onOpen: () => updateBanner.silence(),
   onDone: () => refreshUpdates(),
 });
 $('update-auto-check').addEventListener('change', async () => {
@@ -661,19 +662,11 @@ $('update-auto-check').addEventListener('change', async () => {
   try { await updates.setAutoCheck(wanted); }
   catch { $('update-auto-check').checked = !wanted; toast(t('Couldn’t change this setting. Try again.'), { error: true }); }
 });
-// App² keeps checking in the background but shows no banner over LingoMage, so LingoMage says it once per version.
+const updateBanner = createUpdateBanner({ updates, onReview: () => updateSheet.open() });
+// App² keeps checking in the background but shows no banner over LingoMage, so LingoMage shows its own.
 async function announceUpdate() {
   if (!updatesDrawn || state.storageBlocked) return;
-  try {
-    const info = await updates.status();
-    const version = info?.availableVersion || info?.hostAvailableVersion;
-    if (!version) return;
-    const key = `lingomage:update-announced:${info.availableVersion ? 'app' : 'host'}:${version}`;
-    if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, '1');
-    toast(info.availableVersion ? t('LingoMage {version} is available. See Settings → App updates.', { version: formatVersion(version) })
-      : t('App² {version} is available. See Settings → App updates.', { version: formatVersion(version) }));
-  } catch { /* no announcement */ }
+  try { await updateBanner.show(await updates.status()); } catch { /* no announcement */ }
 }
 async function openUpdates(fromCreate = false) {
   if (!updates.available || state.storageBlocked || openingUpdates) return;
@@ -1235,7 +1228,9 @@ if (updates.available && !state.storageBlocked) {
     if (info?.review !== true) return;
     updatesDrawn = true;
     await updates.drawUpdates();
-    updateSheet.reportInstall();
+    await updateSheet.reportInstall();
     announceUpdate();
+    // The host's check on launch finishes later and sends no event.
+    setTimeout(announceUpdate, 10000);
   }).catch(() => {});
 }

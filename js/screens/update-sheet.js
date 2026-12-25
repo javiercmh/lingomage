@@ -1,9 +1,12 @@
-// Settings → App updates. LingoMage draws the review, the progress and the outcome; App² only checks the source,
-// downloads, keeps a recovery copy and replaces the files (bridge.js updates, host level 14, status().review).
-// App²'s own update is reviewed here too; Android's installer confirms it. Older hosts keep App²'s screen.
-import { t } from '../core/i18n.js';
+// App updates: a bottom sheet laid out like App²'s standalone update sheet (both updates as checked rows and one
+// Update button) and the banner that announces them. LingoMage draws them; App² only checks the source, downloads,
+// keeps a recovery copy and replaces the files (bridge.js updates, host level 14, status().review).
+// Android's installer confirms the app's own update. Older hosts keep App²'s screen.
+import { t, tn } from '../core/i18n.js';
 
 const UPDATE_MARK = 'lingomage:update-pending';
+const DISMISSED = 'lingomage:update-dismissed';
+const REFRESH_ICON = 'M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7';
 
 function failureMessage(code, step) {
   switch (code) {
@@ -21,38 +24,63 @@ function failureMessage(code, step) {
     default: return step === 'install' ? t('The update couldn’t be installed. LingoMage kept the version you have.') : t('Couldn’t check for updates. Try again.');
   }
 }
-const versionLabel = version => {
-  const clean = String(version || '').trim();
-  return /^[0-9]/.test(clean) ? `v${clean}` : clean;
+const versionLabel = version => String(version || '').trim();
+const element = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const button = (className, text, onClick) => {
+  const node = element('button', className, text);
+  node.type = 'button';
+  node.addEventListener('click', onClick);
+  return node;
 };
 
-export function createUpdateSheet({ updates, toast, blockedReason, storage = globalThis.sessionStorage, onDone }) {
-  let root = null, body = null, busy = false, review = null, hostInfo = null;
+export function createUpdateSheet({ updates, toast, blockedReason, storage = globalThis.sessionStorage, reload = () => globalThis.location.reload(), onOpen, onDone }) {
+  let root = null, body = null, stateLine = null, metaLine = null, refresh = null;
+  let busy = false, review = null, hostInfo = null, hostFailure = null, installed = '', checkedNow = false;
+  let content = null, app = null, footer = null;
+  const el = element;
 
-  const el = (tag, className, text) => {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
+  const mark = value => {
+    try { if (value) storage?.setItem(UPDATE_MARK, value); else storage?.removeItem(UPDATE_MARK); }
+    catch { /* without the mark nothing is reported or resumed */ }
   };
+  function icon(path) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    shape.setAttribute('d', path);
+    svg.append(shape);
+    return svg;
+  }
   function build() {
-    root = el('dialog', 'dialog share-sheet service-sheet update-sheet');
+    root = el('dialog', 'dialog share-sheet update-sheet');
     root.id = 'update-dialog';
     root.setAttribute('aria-labelledby', 'update-title');
     const panel = el('article', 'dialog-panel');
-    const head = el('div', 'dialog-head');
-    const headText = el('div', 'share-head-text');
-    const heading = el('h2', '', t('App updates'));
+    const grip = el('span', 'update-grip');
+    grip.setAttribute('aria-hidden', 'true');
+    const head = el('div', 'update-head');
+    const logo = el('img', 'update-app-icon');
+    logo.src = 'icon.png';
+    logo.alt = '';
+    const headText = el('div', 'update-head-text');
+    const heading = el('h2', '', 'LingoMage');
     heading.id = 'update-title';
-    headText.append(heading);
-    const close = el('button', 'round-btn', '×');
-    close.type = 'button';
-    close.setAttribute('aria-label', t('Close'));
-    close.addEventListener('click', () => { if (!busy) root.close(); });
-    head.append(headText, close);
-    body = el('div', 'service-sheet-body update-sheet-body');
-    body.setAttribute('aria-live', 'polite');
-    panel.append(head, body);
+    stateLine = el('p', 'update-state');
+    stateLine.setAttribute('role', 'status');
+    metaLine = el('p', 'update-meta');
+    headText.append(heading, stateLine, metaLine);
+    refresh = button('round-btn update-refresh', '', () => { if (!busy) check(); });
+    refresh.setAttribute('aria-label', t('Check again'));
+    refresh.append(icon(REFRESH_ICON));
+    head.append(logo, headText, refresh);
+    body = el('div', 'update-body');
+    panel.append(grip, head, body);
     root.append(panel);
     root.addEventListener('click', event => { if (event.target === root && !busy) root.close(); });
     root.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
@@ -62,26 +90,20 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
   const setBusy = value => {
     busy = value;
     root.setAttribute('aria-busy', String(value));
-    root.querySelectorAll('.update-sheet-body button, .round-btn').forEach(button => { button.disabled = value; });
+    root.querySelectorAll('.update-body button, .update-body input, .update-refresh').forEach(node => { node.disabled = value; });
   };
-  function status(text) {
-    const line = el('p', 'update-checking', text);
-    line.prepend(el('span', 'update-spinner'));
-    return line;
+  const setState = (text, tone = '') => {
+    stateLine.textContent = text;
+    stateLine.className = `update-state${tone ? ` is-${tone}` : ''}`;
+  };
+  function paintMeta() {
+    const parts = [installed && t('Version {version}', { version: versionLabel(installed) }), checkedNow && t('checked just now')];
+    metaLine.textContent = parts.filter(Boolean).join(' · ');
   }
   function errorLine(message) {
     const line = el('p', 'form-error', message);
     line.setAttribute('role', 'alert');
     return line;
-  }
-  function card(title, detail, badge) {
-    const box = el('div', 'update-card');
-    const text = el('div', 'update-card-text');
-    text.append(el('b', '', title));
-    if (detail) text.append(el('small', 'helper', detail));
-    box.append(text);
-    if (badge) box.append(el('span', 'update-badge', badge));
-    return box;
   }
   function notesList(entries) {
     const list = el('ul', 'update-notes');
@@ -93,6 +115,17 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
     box.setAttribute('role', 'note');
     box.append(el('p', '', text), ...extra);
     return box;
+  }
+  function row(title, note, onChange) {
+    const label = el('label', 'update-row');
+    const box = el('input');
+    box.type = 'checkbox';
+    box.checked = true;
+    box.addEventListener('change', onChange);
+    const text = el('span', 'update-row-text');
+    text.append(el('b', '', title), el('small', '', note));
+    label.append(box, text);
+    return { label, box };
   }
   function progressView(label) {
     const wrap = el('div', 'update-progress');
@@ -117,162 +150,233 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
     };
   }
 
-  function directionBadge(direction) {
-    return { newer: t('Update'), same: t('Same version'), older: t('Older version'), new: t('First install'), unknown: t('Different version') }[direction] || '';
-  }
-  function renderAvailable() {
+  // Everything beyond the two rows stays closed; warnings never do.
+  function details() {
     const nodes = [];
-    const installed = review.installedVersion ? t('Installed: {version}', { version: versionLabel(review.installedVersion) }) : '';
-    nodes.push(card(`LingoMage ${versionLabel(review.version)}`, installed, directionBadge(review.direction)));
-    const identity = review.identityChange;
+    const notes = review?.status === 'available' ? review.releaseNotes || [] : [];
+    if (notes.length) {
+      for (const entry of notes) {
+        if (notes.length > 1) nodes.push(el('p', 'update-notes-version', versionLabel(entry.version)));
+        nodes.push(notesList(entry.lines || []));
+      }
+    } else if (review?.status === 'available' && review.commits?.subjects?.length) {
+      nodes.push(el('p', 'update-notes-version', t('Recent changes')), notesList(review.commits.subjects));
+    }
+    const headed = [];
+    for (const line of (hostInfo?.available && hostInfo.notes) || []) {
+      if (line.heading) headed.push(el('p', 'update-notes-version', line.text));
+      else {
+        const last = headed.at(-1);
+        const list = last?.tagName?.toUpperCase() === 'UL' ? last : headed[headed.push(el('ul', 'update-notes')) - 1];
+        list.append(el('li', '', line.text));
+      }
+    }
+    if (headed.length) nodes.push(el('p', 'update-notes-version', appName()), ...headed);
+    if (review?.status === 'available') {
+      const files = review.files || {};
+      const count = (files.added?.length || 0) + (files.changed?.length || 0) + (files.removed?.length || 0);
+      const source = review.source || {};
+      const sourceText = [source.owner && source.repository ? `${source.owner}/${source.repository}` : '', source.branch].filter(Boolean).join(' · ');
+      nodes.push(el('p', 'helper update-facts', [sourceText && t('From {source}', { source: sourceText }), count ? t('Changed files: {count}', { count }) : ''].filter(Boolean).join(' · ')));
+      nodes.push(el('p', 'helper update-facts', t('The version you have stays in version history, so you can go back.')));
+    }
+    if (!nodes.length) return null;
+    const box = el('details', 'update-details');
+    box.append(el('summary', '', t('What’s new')), ...nodes);
+    return box;
+  }
+  // A standalone app (it names itself) updates its own package; inside App² the package is App²'s.
+  const appName = () => hostInfo?.name ? t('App') : 'App²';
+  function appTitle() {
+    const version = versionLabel(hostInfo.version), build = hostInfo.devBuild;
+    return `${appName()} ${build && !version.includes(String(build)) ? `${version} (${build})` : version}`;
+  }
+
+  function render(failure) {
+    content = app = null;
+    checkedNow = !failure && !hostFailure;
+    installed = review?.installedVersion || review?.version || installed;
+    paintMeta();
+    const nodes = [];
+    const notLinked = failure?.code === 'not_linked' || review?.status === 'not_linked';
+    const problem = notLinked ? { code: 'not_linked' } : failure || hostFailure;
+    if (problem) nodes.push(errorLine(failureMessage(problem.code, 'check')));
+    const available = review?.status === 'available';
+    const identity = available ? review.identityChange : null;
+    const error = errorLine('');
+    error.hidden = true;
+    const actions = el('div', 'update-actions');
+    const install = button('primary-btn', '', installSelected);
+    footer = { actions, error };
+    const sync = () => {
+      install.disabled = !content?.box.checked && !app?.box.checked;
+      install.textContent = content?.box.checked && (review.goesBack || identity) ? t('Install anyway') : t('Update');
+    };
+    if (available) {
+      const same = review.version === review.installedVersion;
+      content = row(same ? t('Latest changes for LingoMage') : `LingoMage ${versionLabel(review.version)}`, t('Instant, no restart'), sync);
+      nodes.push(content.label);
+    }
+    if (hostInfo?.available) {
+      const megabytes = hostInfo.size ? Math.max(1, Math.floor(hostInfo.size / (1024 * 1024))) : 0;
+      app = row(appTitle(), megabytes ? t('{size} MB · installed by Android', { size: megabytes }) : t('installed by Android'), sync);
+      nodes.push(app.label);
+    }
     if (identity) {
       const lines = [];
       if (identity.publisherFrom || identity.publisherTo) lines.push(el('small', 'helper', t('App ID: {from} → {to}', { from: identity.publisherFrom || '–', to: identity.publisherTo || '–' })));
       if (identity.sourceFrom || identity.sourceTo) lines.push(el('small', 'helper', t('Source: {from} → {to}', { from: identity.sourceFrom || '–', to: identity.sourceTo || '–' })));
       nodes.push(warning(t('This update comes from a different publisher or source than the copy you have. Install it only if you trust it.'), lines));
     }
-    if (review.goesBack) nodes.push(warning(t('This is older than the version you have. Your stories stay, but newer features may disappear.')));
-    if (review.editedFiles?.length) {
+    if (available && review.goesBack) nodes.push(warning(t('This is older than the version you have. Your stories stay, but newer features may disappear.')));
+    if (available && review.editedFiles?.length) {
       nodes.push(warning(t('Files you changed yourself are replaced:'), [el('small', 'helper update-files', review.editedFiles.join(', '))]));
     }
-    const notes = review.releaseNotes || [];
-    if (notes.length) {
-      nodes.push(el('h3', 'settings-section-label', t('What’s new')));
-      for (const entry of notes) {
-        if (notes.length > 1) nodes.push(el('p', 'update-notes-version', versionLabel(entry.version)));
-        nodes.push(notesList(entry.lines || []));
-      }
-    } else if (review.commits?.subjects?.length) {
-      nodes.push(el('h3', 'settings-section-label', t('Recent changes')));
-      nodes.push(notesList(review.commits.subjects));
+    // Inside App², which names no app of its own, an update may rely on the waiting App² (App²'s own advice).
+    if (available && hostInfo?.available && !hostInfo.name) nodes.push(warning(t('{name} is available. This update may rely on it, so update App² first.', { name: appTitle() })));
+    const more = details();
+    if (more) nodes.push(more);
+    const count = [content, app].filter(Boolean).length;
+    if (count) {
+      setState(tn(count, '{n} update ready', '{n} updates ready'), 'ready');
+      sync();
+      actions.append(install, button('update-later', t('Not now'), () => root.close()));
+      nodes.push(error, actions);
+    } else {
+      if (problem) setState('');
+      else setState(`✓ ${t('Up to date')}`, 'done');
+      actions.append(button('secondary-btn', t('Done'), () => root.close()));
+      nodes.push(actions);
     }
-    const files = review.files || {};
-    const count = (files.added?.length || 0) + (files.changed?.length || 0) + (files.removed?.length || 0);
-    const source = review.source || {};
-    const sourceText = [source.owner && source.repository ? `${source.owner}/${source.repository}` : '', source.branch].filter(Boolean).join(' · ');
-    const facts = el('p', 'helper update-facts');
-    facts.textContent = [sourceText && t('From {source}', { source: sourceText }), count ? t('Changed files: {count}', { count }) : ''].filter(Boolean).join(' · ');
-    nodes.push(facts);
-    nodes.push(el('p', 'helper update-facts', t('The version you have stays in version history, so you can go back.')));
-    const error = errorLine('');
-    error.hidden = true;
-    const actions = el('div', 'service-sheet-actions');
-    const install = el('button', 'primary-btn', review.goesBack || identity ? t('Install anyway') : t('Install update'));
-    install.type = 'button';
-    install.addEventListener('click', () => installApp(actions, error));
-    actions.append(install);
-    nodes.push(error, actions);
-    return nodes;
+    body.replaceChildren(...nodes);
   }
-  function renderHost() {
-    if (!hostInfo?.available) return [];
-    const nodes = [el('h3', 'settings-section-label update-host-label', 'App²')];
-    const version = hostInfo.devBuild ? `${hostInfo.version} (${hostInfo.devBuild})` : versionLabel(hostInfo.version);
-    nodes.push(card(`${hostInfo.name || 'App²'} ${version}`, t('Installed: {version}', { version: versionLabel(hostInfo.installed) }), t('Update')));
-    const headed = [];
-    for (const line of hostInfo.notes || []) {
-      if (line.heading) headed.push(el('p', 'update-notes-version', line.text));
-      else {
-        const last = headed.at(-1);
-        const list = last?.tagName === 'UL' ? last : headed[headed.push(el('ul', 'update-notes')) - 1];
-        list.append(el('li', '', line.text));
-      }
-    }
-    nodes.push(...headed);
-    nodes.push(el('p', 'helper update-facts', t('Android asks you to confirm the installation.')));
-    const error = errorLine('');
-    error.hidden = true;
-    const actions = el('div', 'service-sheet-actions');
-    const install = el('button', 'secondary-btn', t(hostInfo.name ? 'Update' : 'Update App²'));
-    install.type = 'button';
-    install.addEventListener('click', () => installHost(actions, error));
-    actions.append(install);
-    nodes.push(error, actions);
-    return nodes;
-  }
-  function render(nodes) { body.replaceChildren(...nodes); }
 
   async function check() {
-    render([status(t('Checking for updates…'))]);
+    checkedNow = false;
+    paintMeta();
+    setState(t('Checking for updates…'));
+    body.replaceChildren(progressBar());
     setBusy(true);
-    let appNodes = [], failure = null;
-    const host = updates.hostReview().then(value => { hostInfo = value; }, () => { hostInfo = null; });
+    let failure = null;
+    updates.status?.().then(info => { if (info?.version) { installed = info.version; paintMeta(); } }, () => {});
+    hostFailure = null;
+    const host = updates.hostReview().then(value => { hostInfo = value; }, e => { hostInfo = null; hostFailure = e; });
     try {
       review = await updates.review();
     } catch (e) { failure = e; review = null; }
     await host;
     setBusy(false);
-    const notLinked = failure?.code === 'not_linked' || review?.status === 'not_linked';
-    if (notLinked) appNodes = [card('LingoMage', failureMessage('not_linked'))];
-    else if (failure) appNodes = [errorLine(failureMessage(failure.code, 'check'))];
-    else if (review?.status === 'available') appNodes = renderAvailable();
-    else appNodes = [card(t('LingoMage is up to date'), review?.version ? t('Version {version}', { version: versionLabel(review.version) }) : '')];
-    const nodes = [...appNodes, ...renderHost()];
-    if (!notLinked && (failure || review?.status !== 'available')) {
-      const again = el('button', 'secondary-btn update-again', t('Check again'));
-      again.type = 'button';
-      again.addEventListener('click', check);
-      nodes.push(again);
-    }
-    render(nodes);
+    render(failure);
+  }
+  function progressBar() {
+    const progress = progressView('');
+    progress.set('download', null, '');
+    return progress.wrap;
   }
 
-  function withProgress(actions, label, run) {
-    const progress = progressView(label);
-    progress.set('download', null, label);
-    actions.replaceWith(progress.wrap);
+  // The files first, then the app: replacing the files reloads the page, and the mark carries the rest over.
+  async function installSelected() {
+    if (busy) return;
+    const { actions, error } = footer;
+    const wantContent = Boolean(content?.box.checked), wantApp = Boolean(app?.box.checked);
+    if (!wantContent && !wantApp) return;
+    if (wantContent && blockedReason?.()) { error.textContent = t('Wait until your changes are saved, then try again.'); error.hidden = false; return; }
+    error.hidden = true;
+    setBusy(true);
+    const progress = progressView('');
+    let label = '';
+    const step = text => { label = text; progress.set('download', null, label); };
     const onProgress = event => progress.set(event.detail?.phase, event.detail?.fraction, label);
     window.addEventListener('app2:update-progress', onProgress);
-    return run().finally(() => window.removeEventListener('app2:update-progress', onProgress)).catch(error => {
-      progress.wrap.replaceWith(actions);
-      throw error;
-    });
-  }
-  async function installApp(actions, error) {
-    if (busy) return;
-    if (blockedReason?.()) { error.textContent = t('Wait until your changes are saved, then try again.'); error.hidden = false; return; }
-    error.hidden = true;
-    setBusy(true);
-    // App² reloads the page once the files are replaced; the next load reports the outcome.
-    try { storage?.setItem(UPDATE_MARK, '1'); } catch { /* reported without the mark: nothing shown */ }
+    step(wantContent ? t('Downloading…') : t('Downloading the app update…'));
+    actions.replaceWith(progress.wrap);
     try {
-      const result = await withProgress(actions, t('Downloading…'), () => updates.install(review.token));
-      if (result?.updated) { root.close(); toast(t('LingoMage updated to {version}', { version: versionLabel(result.version) })); }
-    } catch (failure) {
-      try { storage?.removeItem(UPDATE_MARK); } catch { /* ignore */ }
-      error.textContent = failureMessage(failure?.code, 'install');
-      error.hidden = false;
-    } finally { setBusy(false); }
-  }
-  async function installHost(actions, error) {
-    if (busy) return;
-    error.hidden = true;
-    setBusy(true);
-    try {
-      await withProgress(actions, t('Downloading App²…'), () => updates.installHost());
+      if (wantContent) {
+        // App² reloads the page once the files are replaced; the next load reports the outcome.
+        mark(wantApp ? 'both' : '1');
+        const result = await updates.install(review.token);
+        // Not every host reloads by itself (a standalone app does not), and the old page can no longer save.
+        // The next load reports the outcome and, for 'both', continues with the app.
+        if (result?.updated) reload(); else mark(null);
+        return;
+      }
+      await updates.installHost();
+      mark(null);
       root.close();
     } catch (failure) {
+      mark(null);
+      progress.wrap.replaceWith(actions);
       error.textContent = failureMessage(failure?.code, 'install');
       error.hidden = false;
-    } finally { setBusy(false); }
+    } finally {
+      window.removeEventListener('app2:update-progress', onProgress);
+      setBusy(false);
+    }
+  }
+  function show() {
+    if (!root) build();
+    if (!root.open) root.showModal();
+    onOpen?.();
+  }
+  // The app update the learner had checked, after the reload that the file update caused.
+  async function resumeApp() {
+    show();
+    await check();
+    if (!app) return;
+    if (content) content.box.checked = false;
+    await installSelected();
   }
 
   return {
     open() {
-      if (!root) build();
-      if (!root.open) root.showModal();
+      show();
       check();
     },
     // After the reload: the outcome of an install this page started, once.
     async reportInstall() {
-      let marked = false;
-      try { marked = storage?.getItem(UPDATE_MARK) === '1'; storage?.removeItem(UPDATE_MARK); } catch { /* none */ }
+      let marked = null;
+      try { marked = storage?.getItem(UPDATE_MARK); } catch { /* none */ }
       if (!marked) return;
+      mark(null);
       try {
         const result = await updates.result();
-        if (result?.updated) toast(t('LingoMage updated to {version}', { version: versionLabel(result.version) }));
-        else if (result?.error) toast(failureMessage(result.error.code, 'install'), { error: true });
-      } catch { /* nothing to report */ }
+        if (result?.error) toast(failureMessage(result.error.code, 'install'), { error: true });
+        if (!result?.updated) return;
+        toast(t('LingoMage updated to {version}', { version: versionLabel(result.version) }));
+      } catch { return; }
+      if (marked === 'both') await resumeApp();
+    },
+  };
+}
+
+// App² shows no banner over LingoMage once LingoMage draws updates, so this is it. "Later" holds for exactly
+// those versions; opening the sheet silences it until the next load.
+export function createUpdateBanner({ updates, onReview, storage = globalThis.localStorage }) {
+  let banner = null, shown = '', silenced = false;
+  const remove = () => { banner?.remove(); banner = null; shown = ''; };
+  const dismissed = () => { try { return storage?.getItem(DISMISSED); } catch { return null; } };
+  return {
+    silence() { silenced = true; remove(); },
+    async show(info) {
+      const content = info?.availableVersion, host = info?.hostAvailableVersion;
+      const signature = content || host ? `${content || ''}|${host || ''}` : '';
+      if (silenced || !signature || signature === dismissed()) { remove(); return; }
+      if (signature === shown) return;
+      remove();
+      shown = signature;
+      let name = 'LingoMage';
+      // Only the app's own package is new: inside App² that is App², which hostReview() does not name.
+      if (!content) name = await updates.hostReview().then(value => value?.name ? 'LingoMage' : 'App²', () => 'App²');
+      if (shown !== signature || banner) return;
+      banner = element('div', 'update-banner');
+      banner.setAttribute('role', 'status');
+      const choices = element('div', 'update-banner-actions');
+      choices.append(
+        button('update-banner-later', t('Later'), () => { try { storage?.setItem(DISMISSED, signature); } catch { /* shown again next time */ } remove(); }),
+        button('update-banner-review', t('Review'), () => { silenced = true; remove(); onReview(); }),
+      );
+      banner.append(element('p', '', t('Update available for {name}', { name })), choices);
+      document.body.append(banner);
     },
   };
 }

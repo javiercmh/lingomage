@@ -1593,29 +1593,54 @@ select.field.target-explanation { padding-right: 40px; }
 .key-sheet .form-error { margin: 0; }
 .key-sheet.is-busy .key-field, .key-sheet.is-busy .key-link { opacity: .6; pointer-events: none; }
 /* Update review: LingoMage draws App²'s data (versions, notes, files) and the progress itself. */
-.update-sheet .service-sheet-body { gap: 12px; }
-.update-checking { display: flex; align-items: center; gap: 10px; margin: 8px 0; color: var(--muted); font-size: 14px; }
-.update-spinner { flex: none; width: 18px; height: 18px; border: 2px solid var(--line-field); border-top-color: var(--accent); border-radius: 50%; animation: update-spin .9s linear infinite; }
-@keyframes update-spin { to { transform: rotate(360deg); } }
-.update-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-elevated); }
-.update-card-text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
-.update-card-text b { font-size: 15px; }
-.update-card-text .helper { margin: 0; }
-.update-badge { flex: none; padding: 3px 9px; border-radius: 999px; background: var(--accent-tint); color: var(--accent-text); font-size: 12px; font-weight: 650; }
+.update-sheet .dialog-panel { gap: 16px; padding-top: 10px; }
+.update-grip { flex: none; align-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--line-field); }
+.update-head { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.update-app-icon { flex: none; width: 56px; height: 56px; border-radius: 14px; }
+.update-head-text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
+.update-head-text h2 { margin: 0; font-size: 22px; font-weight: 720; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.update-head-text p { margin: 0; font-size: 14px; }
+.update-head-text p:empty { display: none; }
+.update-state { color: var(--muted); font-weight: 650; }
+.update-state.is-ready { color: var(--accent-text); }
+.update-state.is-done { color: var(--success-text); }
+.update-meta { color: var(--muted); }
+.update-refresh { flex: none; border: 0; background: transparent; color: var(--accent); }
+.update-sheet .update-refresh:disabled { opacity: .38; }
+.update-body { display: flex; flex-direction: column; gap: 12px; }
+.update-row { display: flex; min-height: 48px; align-items: flex-start; gap: 12px; padding: 4px 6px; cursor: pointer; }
+.update-row input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); }
+.update-row-text { display: flex; min-width: 0; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.update-row-text b { font-size: 16px; font-weight: 600; }
+.update-row-text small { color: var(--muted); font-size: 13px; }
+.update-actions { display: flex; flex-direction: column; gap: 6px; }
+.update-actions .primary-btn, .update-actions .secondary-btn { border-radius: 999px; }
+.update-actions .primary-btn, .update-banner-review { background: var(--accent); color: var(--accent-on); box-shadow: none; }
+.update-later { min-height: 48px; border: 0; border-radius: 999px; background: transparent; color: var(--accent-text); font-size: 14px; font-weight: 680; }
+.update-details summary { display: flex; min-height: 44px; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; font-weight: 650; cursor: pointer; list-style: none; }
+.update-details summary::-webkit-details-marker { display: none; }
+.update-details summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+.update-details[open] summary::after { transform: rotate(45deg); }
+.update-details > * + * { margin-top: 8px; }
+.update-banner { position: fixed; z-index: 6; top: calc(12px + var(--sa-top)); right: max(12px, var(--sa-right)); left: max(12px, var(--sa-left)); display: flex; max-width: 520px; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 auto; padding: 10px 10px 10px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-popover); box-shadow: var(--shadow-pop); }
+.update-banner p { flex: 1 1 120px; min-width: 0; margin: 0; font-size: 14px; line-height: 1.4; }
+.update-banner-actions { display: flex; gap: 8px; margin-left: auto; }
+.update-banner button { min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 680; }
+.update-banner-later { border: 1px solid var(--line); background: transparent; color: var(--accent-text); }
+.update-banner-review { border: 0; }
 .update-warning { padding: 10px 12px; border: 1px solid var(--warn-border); border-radius: 12px; background: var(--warn-bg); }
 .update-warning p { margin: 0; font-size: 13px; line-height: 1.45; }
 .update-warning .helper { display: block; margin-top: 4px; overflow-wrap: anywhere; }
-.update-sheet .settings-section-label { margin: 6px 0 -4px; }
 .update-notes { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
 .update-notes li + li { margin-top: 3px; }
-.update-notes-version { margin: 4px 0 -6px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.update-notes-version { margin: 4px 0 0; color: var(--muted); font-size: 12px; font-weight: 650; }
 .update-facts { margin: 0; overflow-wrap: anywhere; }
 .update-progress .helper { margin: 0 0 8px; font-variant-numeric: tabular-nums; }
 .update-progress-track { overflow: hidden; height: 6px; border-radius: 3px; background: var(--line-field); }
 .update-progress-bar { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent-strong); transition: width .2s; }
 .update-progress.is-indeterminate .update-progress-bar { width: 35%; animation: update-slide 1.2s ease-in-out infinite; }
 @keyframes update-slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
-@media (prefers-reduced-motion: reduce) { .update-spinner, .update-progress.is-indeterminate .update-progress-bar { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .update-progress.is-indeterminate .update-progress-bar { animation: none; } }
 .update-sheet .form-error { margin: 0; }
 .service-danger { color: var(--danger, #b3261e); border-color: currentColor; }
 

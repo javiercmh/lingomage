@@ -16,6 +16,7 @@ dom.document.createElement = tag => Object.assign(createElement(tag), {
   prepend(...nodes) { this.children.unshift(...nodes); },
   replaceWith(node) { this.replacedWith = node; },
 });
+dom.document.createElementNS = (_, tag) => dom.document.createElement(tag);
 const settle = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); };
 const walk = (node, found = []) => { if (node && typeof node === 'object') { found.push(node); (node.children || []).forEach(child => walk(child, found)); } return found; };
 const find = (root, test) => walk(root).find(test);
@@ -76,6 +77,19 @@ const { t } = await import('../js/core/i18n.js');
   await customForm.dispatch('submit');
   assert.deepEqual(saved.at(-1), { id: 'custom:new', fields: { key: 'k', url: 'https://example.com/v1', name: 'Lab' } });
   assert.equal(byClass(sheet.root, 'form-error').textContent, 'No more custom endpoints can be added.');
+  // A saved endpoint can be renamed without typing its key; a new address needs it.
+  replies.length = 0;
+  sheet.open({ id: 'custom-1', kind: 'custom', name: 'Lab', url: 'https://example.com/v1', connected: true });
+  const editForm = find(sheet.root, node => node.tagName === 'FORM');
+  const before = saved.length;
+  find(sheet.root, node => node.id === 'key-name').value = 'Lab 2';
+  await editForm.dispatch('submit');
+  assert.deepEqual(saved.at(-1), { id: 'custom-1', fields: { key: '', url: 'https://example.com/v1', name: 'Lab 2' } });
+  sheet.open({ id: 'custom-1', kind: 'custom', name: 'Lab', url: 'https://example.com/v1', connected: true });
+  find(sheet.root, node => node.id === 'key-url').value = 'https://other.example/v1';
+  await find(sheet.root, node => node.tagName === 'FORM').dispatch('submit');
+  assert.equal(saved.length, before + 1);
+  assert.equal(byClass(sheet.root, 'form-error').textContent, 'Enter the API key.');
 }
 
 // --- Update review ----------------------------------------------------------------------------------------------
@@ -99,16 +113,19 @@ const { t } = await import('../js/core/i18n.js');
     result: () => { calls.push('result'); return Promise.resolve({ error: { code: 'install_failed', message: 'x' } }); },
   };
   let blocked = '';
-  const sheet = createUpdateSheet({ updates, storage, blockedReason: () => blocked, toast: (message, options) => toasts.push([message, !!options?.error]) });
+  let reloads = 0;
+  const reload = () => { reloads++; };
+  const sheet = createUpdateSheet({ updates, storage, reload, blockedReason: () => blocked, toast: (message, options) => toasts.push([message, !!options?.error]) });
   sheet.open();
   await settle();
   const root = dom.document.body.children.find(node => node.id === 'update-dialog');
   assert.equal(root.open, true, 'LingoMage draws the review');
-  assert.ok(byText(root, 'LingoMage v2.1.0'));
-  assert.ok(byText(root, 'Installed: v2.0.0'));
+  assert.ok(byText(root, 'LingoMage 2.1.0'));
+  assert.ok(byText(root, '1 update ready'));
+  assert.ok(byText(root, 'Version 2.0.0 · checked just now'));
   assert.ok(byText(root, 'Faster stories'), 'the publisher’s release notes are shown');
   assert.ok(byText(root, 'From owner/lingomage · main · Changed files: 2'));
-  const installButton = byText(root, 'Install update');
+  const installButton = byText(root, 'Update');
   assert.ok(installButton);
 
   blocked = 'saving';
@@ -137,30 +154,118 @@ const { t } = await import('../js/core/i18n.js');
   await sheet.reportInstall();
   assert.equal(calls.filter(call => call === 'result').length, 1);
 
-  // Risky updates warn and ask to install anyway; App²’s own update follows below.
+  const latest = () => dom.document.body.children.filter(node => node.id === 'update-dialog').at(-1);
+  const boxes = node => walk(node).filter(item => item.type === 'checkbox');
+  const open = async () => {
+    const next = createUpdateSheet({ updates, storage, reload, blockedReason: () => '', toast: (message, options) => toasts.push([message, !!options?.error]) });
+    next.open();
+    await settle();
+    return latest();
+  };
+
+  // Risky updates warn and ask to install anyway; the app’s own update is a second row.
   review = () => Promise.resolve({ ...available, direction: 'older', goesBack: true, identityChange: { sourceFrom: 'a/b', sourceTo: 'c/d' } });
-  host = { available: true, version: '1.41.0', installed: '1.40.0', notes: [{ heading: false, text: 'Bug fixes' }] };
-  const second = createUpdateSheet({ updates, storage, blockedReason: () => '', toast: () => {} });
-  second.open();
-  await settle();
-  const roots = dom.document.body.children.filter(node => node.id === 'update-dialog');
-  const risky = roots.at(-1);
+  host = { available: true, version: '1.41.0', installed: '1.40.0', size: 6 * 1024 * 1024, notes: [{ heading: false, text: 'Bug fixes' }] };
+  const risky = await open();
+  assert.ok(byText(risky, '2 updates ready'));
   assert.ok(byText(risky, 'Install anyway'));
   assert.ok(byText(risky, 'Source: a/b → c/d'));
-  assert.ok(byText(risky, 'App² v1.41.0'));
+  assert.ok(byText(risky, 'App² 1.41.0'));
+  assert.ok(byText(risky, 'App² 1.41.0 is available. This update may rely on it, so update App² first.'));
+  assert.ok(byText(risky, '6 MB · installed by Android'));
   assert.ok(byText(risky, 'Bug fixes'));
-  await byText(risky, 'Update App²').dispatch('click');
+  boxes(risky)[0].checked = false;
+  await boxes(risky)[0].dispatch('change');
+  const appOnly = byText(risky, 'Update');
+  assert.ok(appOnly, 'without the files there is nothing risky to confirm');
+  calls.length = 0;
+  await appOnly.dispatch('click');
   await settle();
-  assert.ok(calls.includes('installHost'), 'App²’s update downloads and hands over to Android’s installer');
+  assert.deepEqual(calls, ['installHost'], 'App²’s update downloads and hands over to Android’s installer');
+  boxes(risky)[1].checked = false;
+  await boxes(risky)[1].dispatch('change');
+  assert.equal(appOnly.disabled, true, 'nothing checked, nothing to update');
+
+  // Both checked: the files, a reload, then the app. The old page never starts the app download itself.
+  review = () => Promise.resolve(available);
+  host = { available: true, name: 'LingoMage', version: '2.1.0', installed: '2.0.0' };
+  install = () => Promise.resolve({ updated: true, version: '2.1.0' });
+  const both = await open();
+  assert.ok(byText(both, 'App 2.1.0'), 'a standalone app calls its own package the app');
+  assert.equal(byClass(both, 'update-warning'), undefined, 'a standalone app has no App² to update first');
+  calls.length = 0;
+  reloads = 0;
+  await byText(both, 'Update').dispatch('click');
+  await settle();
+  assert.deepEqual(calls, ['install:tok-1']);
+  assert.equal(reloads, 1, 'a standalone host does not reload the page by itself');
+  assert.equal(session.get('lingomage:update-pending'), 'both');
+
+  updates.result = () => { calls.push('result'); return Promise.resolve({ updated: true, version: '2.1.0' }); };
+  review = () => Promise.resolve({ status: 'up_to_date', version: '2.1.0' });
+  const nextLoad = () => createUpdateSheet({ updates, storage, reload, blockedReason: () => '', toast: message => toasts.push([message, false]) });
+  calls.length = 0;
+  await nextLoad().reportInstall();
+  await settle();
+  assert.equal(calls.filter(call => call === 'installHost').length, 1);
+  assert.equal(session.has('lingomage:update-pending'), false, 'a second reload does not download again');
+
+  session.set('lingomage:update-pending', 'both');
+  updates.result = () => Promise.resolve({ none: true });
+  calls.length = 0;
+  await nextLoad().reportInstall();
+  assert.deepEqual(calls, [], 'without a finished file update nothing is resumed');
+
+  // A failed app check is not “up to date”.
+  const hostReview = updates.hostReview;
+  updates.hostReview = () => Promise.reject(Object.assign(new Error('x'), { code: 'rate_limited' }));
+  const unchecked = await open();
+  assert.ok(byText(unchecked, 'GitHub is limiting update checks right now. Try again later.'));
+  assert.equal(byText(unchecked, '✓ Up to date'), undefined);
+  assert.equal(byText(unchecked, 'Version 2.1.0 · checked just now'), undefined);
+  updates.hostReview = hostReview;
+
+  host = { available: false };
+  const current = await open();
+  assert.ok(byText(current, '✓ Up to date'));
+  assert.ok(byText(current, 'Done'));
 
   review = () => Promise.reject(Object.assign(new Error('x'), { code: 'offline' }));
-  host = { available: false };
-  const third = createUpdateSheet({ updates, storage, blockedReason: () => '', toast: () => {} });
-  third.open();
-  await settle();
-  const offline = dom.document.body.children.filter(node => node.id === 'update-dialog').at(-1);
+  const offline = await open();
   assert.ok(byText(offline, 'Couldn’t reach the update server. Check your connection.'));
-  assert.ok(byText(offline, 'Check again'));
+  assert.equal(byText(offline, '✓ Up to date'), undefined);
+
+  // The banner: once per set of versions, "Later" remembered.
+  const createUpdateBanner = await loadFactory('js/screens/update-sheet.js', 'createUpdateBanner');
+  const stored = new Map();
+  let reviews = 0;
+  const banners = () => dom.document.body.children.filter(node => node.className === 'update-banner' && !node.removed);
+  const append = dom.document.body.append.bind(dom.document.body);
+  dom.document.body.append = node => { node.remove = () => { node.removed = true; }; append(node); };
+  const make = () => createUpdateBanner({ updates, onReview: () => { reviews++; }, storage: { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) } });
+  const first = make();
+  await first.show({});
+  assert.equal(banners().length, 0);
+  await first.show({ availableVersion: '2.1.0' });
+  await first.show({ availableVersion: '2.1.0' });
+  assert.equal(banners().length, 1);
+  assert.ok(byText(banners()[0], 'Update available for LingoMage'));
+  await byText(banners()[0], 'Review').dispatch('click');
+  assert.equal(reviews, 1);
+  await first.show({ availableVersion: '2.2.0' });
+  assert.equal(banners().length, 0, 'silent until the next load once the sheet was opened');
+  const next = make();
+  await next.show({ availableVersion: '2.1.0' });
+  await byText(banners()[0], 'Later').dispatch('click');
+  await make().show({ availableVersion: '2.1.0' });
+  assert.equal(banners().length, 0, '“Later” is remembered');
+  host = { available: true, version: '1.41.0' };
+  const opened = make();
+  opened.silence();
+  await opened.show({ hostAvailableVersion: '1.41.0' });
+  assert.equal(banners().length, 0, 'opening the sheet from Settings silences it too');
+  await make().show({ hostAvailableVersion: '1.41.0' });
+  assert.ok(byText(banners()[0], 'Update available for App²'));
 }
 
 console.log('PASS host screens: key form and update review');
