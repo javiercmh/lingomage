@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.15.1",
+  "version": "1.15.2",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -312,6 +312,7 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.15.2": ["See a language's new reading level on Create as soon as you change it in My languages"],
       "1.15.1": ["Update LingoMage and its app together from one sheet, which finishes after a restart", "See a banner when an update is ready", "Set up AI from a smaller card on Create", "Change a saved custom AI service without typing its key again, if the address stays the same"],
       "1.15.0": [
         "Learn French, with stories for France, Belgium, Canada or Switzerland",
