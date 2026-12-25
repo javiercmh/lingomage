@@ -21,7 +21,7 @@ import { frenchSpacing, languageKey, languageName, resolveLocale } from '../core
 export function createReaderRequests({
   $, activeChapter, activeVersion, aiSession, confirmReplaceHelp, enableConcurrentRequests, createHelpLoading, finishGeneratedRequest,
   LANGUAGES, normalizeChapters, persistReaderStory, readerPanel, readerStory,
-  recordSelectionLookup, renderCheckpointRecovery, showBlockingRecovery, renderReaderGeneration, renderSavedHelp,
+  recordSelectionLookup, renderCheckpointRecovery, renderReaderGeneration, renderSavedHelp,
   runContentOperation, runtime, setReaderGeneration, showOperationResult, state,
   stopBackgroundContext, toast, updateReader, workspaceStorage
 }) {
@@ -196,7 +196,7 @@ export function createReaderRequests({
     const passage = selected; if (!passage) return;
     if (runtime.backgroundRun) await stopBackgroundContext();
     const access = helpAccess(state, runtime, 'explain');
-    if (access.blocked) { toastBlocked(toast, access.reason, enableConcurrentRequests, () => explainSelection(kind, action, followUp, passage, onTaskStarted, followUpEdit), showBlockingRecovery); return; }
+    if (access.blocked) { toastBlocked(toast, access.reason, enableConcurrentRequests, () => explainSelection(kind, action, followUp, passage, onTaskStarted, followUpEdit)); return; }
     const story = readerStory();
     const chapter = normalizeChapters(story).find(item => item.id === passage.chapterId);
     const version = chapter?.versions.find(item => item.id === passage.versionId);
@@ -334,7 +334,7 @@ export function createReaderRequests({
           retry.addEventListener('click', async () => {
             const again = helpAccess(state, runtime, 'explain');
             // An unfinished generation still lets Finish request release the old one, but not send a new one.
-            if (again.blocked && !(again.reason === 'unfinished' && state.pendingReaderRequestId)) { toastBlocked(toast, again.reason, enableConcurrentRequests, () => retry.click(), showBlockingRecovery); return; }
+            if (again.blocked && !(again.reason === 'unfinished' && state.pendingReaderRequestId)) { toastBlocked(toast, again.reason, enableConcurrentRequests, () => retry.click()); return; }
             if (state.readerId !== retrySelection.storyId) return;
             retry.disabled=true;
             try {

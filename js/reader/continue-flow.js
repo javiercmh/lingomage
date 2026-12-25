@@ -20,7 +20,7 @@ export function createContinueFlow({
   persistReaderStory, prepareStoryMemory, profileSnapshot, readerStory, readingDescription, recentProse,
   releaseInvalidReaderResponse, releaseSavedInference, renderChapterRequest, renderCheckpointRecovery,
   renderPendingReaderResult, renderReaderGeneration, runContentOperation, runtime, selectedPath,
-  setReaderGeneration, setScopeDisabled, settleBackgroundContext, showBlockingRecovery, showOperationResult, showPendingRecovery,
+  setReaderGeneration, setScopeDisabled, settleBackgroundContext, showOperationResult, showPendingRecovery,
   showStorageErrors, state, storyContextReady, toast, updateReader
 }) {
   function continueTargetSummary(story, path, k, N, continueMode) {
@@ -160,14 +160,14 @@ export function createContinueFlow({
   // Changing the target keeps what the learner already typed.
   $('reader-edit-change-target').addEventListener('click', () => openContinueChoice($('reader-edit-change-target'), fieldValues()));
   function startContinueFlow(trigger) {
-    if (state.readerEditBusy || showBlockingRecovery()) return;
+    if (state.readerEditBusy) return;
     const chapters = pathChapters(readerStory());
     if (state.readerChapter < chapters.length - 1) openContinueChoice(trigger);
     else showEditPanel('continue', 'append');
   }
   $('continue-story').addEventListener('click', () => startContinueFlow($('continue-story')));
   $('reader-menu-continue').addEventListener('click', () => { closeReaderActions(true); startContinueFlow($('reader-actions-toggle')); });
-  $('reader-menu-rewrite').addEventListener('click', () => { closeReaderActions(true); if (!showBlockingRecovery()) showEditPanel('rewrite'); });
+  $('reader-menu-rewrite').addEventListener('click', () => { closeReaderActions(true); showEditPanel('rewrite'); });
   $('reader-edit-submit').addEventListener('click', async () => {
     if (state.readerEditBusy) return;
     if (state.checkpointBlocked || runtime.pipeline?.records.length) { keepDraft(); dialog.close(); if (runtime.pipeline?.records.length) showPendingRecovery(); else showStorageErrors(); return; }
