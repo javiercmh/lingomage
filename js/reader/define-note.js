@@ -16,7 +16,7 @@ import { validTextRange } from './help-context.js';
 
 export function createDefineNote({
   $, activeChapter, activeVersion, closeWordNote, enableConcurrentRequests, LANGUAGES, normalizeChapters, persistReaderStory, readerAi,
-  readerPanel, readerStory, releaseInvalidReaderResponse, releaseSavedInference, renderCheckpointRecovery,
+  readerPanel, readerStory, releaseInvalidReaderResponse, releaseSavedInference, renderCheckpointRecovery, showBlockingRecovery,
   renderPendingReaderResult, renderReaderGeneration, renderSavedHelp, runtime, savePendingReaderResult, setReaderGeneration,
   showWordNote, state, stopBackgroundContext, toast, updateReader
 }) {
@@ -73,7 +73,7 @@ export function createDefineNote({
     // Define also works next to Explain and Check yourself, and while a shown chapter's vocabulary notes are still
     // arriving (any chapter of any story): that operation has already saved its chapter, and the learner's note prevails.
     const { blocked, alongside, reason } = helpAccess(state, runtime, 'define');
-    if (blocked) { toastBlocked(toast, reason, enableConcurrentRequests, () => defineSelection(passage)); return; }
+    if (blocked) { toastBlocked(toast, reason, enableConcurrentRequests, () => defineSelection(passage), showBlockingRecovery); return; }
     if (!validTextRange(version.story, passage.start, passage.end) || version.story.slice(passage.start, passage.end) !== passage.text) { toast(t('Select the word again to define it.')); return; }
     const config = { ...lightTaskConfig(state, 'notes'), alongside: true };
     // The status bar keeps showing what was already running; the note popover shows this request.

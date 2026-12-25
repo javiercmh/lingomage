@@ -49,7 +49,9 @@ export function helpBlockedMessage(reason) {
 }
 
 // The toast for a refused request. Where only the setting is in the way, its button turns it on and tries again.
-export function toastBlocked(toast, reason, enable, retry) {
+// An unfinished generation is shown instead (show), which says so itself.
+export function toastBlocked(toast, reason, enable, retry, show) {
+  if (reason === 'unfinished' && show?.()) return;
   toast(helpBlockedMessage(reason), { error: true, ...(reason === 'setting' ? { action: { label: t('Enable and retry'), run: () => { enable(); retry(); } } } : {}) });
 }
 

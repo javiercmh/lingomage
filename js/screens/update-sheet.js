@@ -46,7 +46,7 @@ const button = (className, text, onClick) => {
 
 export function createUpdateSheet({ updates, toast, blockedReason, storage = globalThis.localStorage, lasting = globalThis.localStorage, reload = () => globalThis.location.reload(), onOpen, onDone }) {
   let root = null, body = null, stateLine = null, metaLine = null, refresh = null;
-  let busy = false, review = null, hostInfo = null, hostFailure = null, installed = '', checkedNow = false;
+  let busy = false, review = null, hostInfo = null, hostFailure = null, installed = '', checkedNow = false, autoCheck;
   let filesNeedApp = false;
   let content = null, app = null, footer = null;
   const el = element;
@@ -147,6 +147,20 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
     text.append(el('b', '', title), el('small', '', note));
     label.append(box, text);
     return { label, box };
+  }
+  // Like App²'s other apps, offered once there is nothing to install. The same setting as Settings → App updates.
+  function autoCheckRow() {
+    const label = el('label', 'update-row');
+    const box = el('input');
+    box.type = 'checkbox';
+    box.checked = autoCheck;
+    box.addEventListener('change', async () => {
+      const wanted = box.checked;
+      try { await updates.setAutoCheck(wanted); autoCheck = wanted; }
+      catch { box.checked = !wanted; toast(t('Couldn’t change this setting. Try again.'), { error: true }); }
+    });
+    label.append(box, el('span', 'update-row-text', t('Check for updates automatically')));
+    return label;
   }
   function progressView(label) {
     const wrap = el('div', 'update-progress');
@@ -268,6 +282,7 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
       if (problem) setState('');
       else setState(`✓ ${t('Up to date')}`, 'done');
       actions.append(button('secondary-btn', t('Done'), () => root.close()));
+      if (typeof autoCheck === 'boolean') nodes.push(autoCheckRow());
       nodes.push(actions);
     }
     body.replaceChildren(...nodes);
@@ -280,13 +295,16 @@ export function createUpdateSheet({ updates, toast, blockedReason, storage = glo
     body.replaceChildren(progressBar());
     setBusy(true);
     let failure = null;
-    updates.status?.().then(info => { if (info?.version) { installed = info.version; paintMeta(); } }, () => {});
+    const status = Promise.resolve(updates.status?.()).then(info => {
+      autoCheck = info?.autoCheck;
+      if (info?.version) { installed = info.version; paintMeta(); }
+    }, () => {});
     hostFailure = null;
     const host = updates.hostReview().then(value => { hostInfo = value; }, e => { hostInfo = null; hostFailure = e; });
     try {
       review = await updates.review();
     } catch (e) { failure = e; review = null; }
-    await host;
+    await Promise.all([host, status]);
     setBusy(false);
     render(failure);
   }

@@ -64,7 +64,7 @@ export function excerptBounds(text, start, end) {
 
 export function createWordHelp({
   createHelpLoading, createInlineListenButton, decodeHelp, ensureStoryPaths, LANGUAGES, normalizeChapters, openStory,
-  profileSnapshot, readerAi, releaseInvalidReaderResponse, releaseSavedInference, runtime, signals, state,
+  profileSnapshot, readerAi, releaseInvalidReaderResponse, releaseSavedInference, runtime, showBlockingRecovery, signals, state,
   stopBackgroundContext
 }) {
   const element = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value ?? '' });
@@ -119,7 +119,10 @@ export function createWordHelp({
       } finally { state.readerHelpBusy = false; }
     } catch (error) {
       try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
-      if (error.message.startsWith('Another AI request')) failures.set(key, error.unfinished ? helpBlockedMessage('unfinished') : t(BUSY));
+      if (error.message.startsWith('Another AI request')) {
+        failures.set(key, error.unfinished ? helpBlockedMessage('unfinished') : t(BUSY));
+        if (error.unfinished) showBlockingRecovery?.();
+      }
       else if (error.message !== 'Request cancelled.') failures.set(key, recoverySummary({ kind: action, error: error.message, failure: failureInfo(error, action) }));
     } finally { running.delete(key); }
   }

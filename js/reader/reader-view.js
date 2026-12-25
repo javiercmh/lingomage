@@ -20,7 +20,7 @@ export function createReaderView({
   pendingDeletionBlocked, persistReaderStory, persistStories, readerAi, readingDescription, recordNoteLookup,
   releaseInvalidReaderResponse, renderCheckpointRecovery, renderGenerationRecovery, renderMemoryRebuild,
   renderPendingReaderResult, renderReaderGeneration, renderReaderListen, renderSavedHelp,
-  savePendingReaderResult, selectionMenuRouter, setView, settingsFeedback, restoreEditDraft, showExplanationForHelp,
+  runtime = {}, savePendingReaderResult, selectionMenuRouter, setView, settingsFeedback, restoreEditDraft, showExplanationForHelp,
   startExposure, state, stopExposure, stopSpeech, toast, trySaveSettings, usage, renderChapterNotes = () => {}, renderChapterBrief = () => {}, renderStoryQuestion = () => {}, adoptBackEntry = () => false, closeTopLayer = () => false, releaseBackEntry = () => false
 }) {
   // Reader management preserves exact shared versions across surviving paths.
@@ -65,8 +65,10 @@ export function createReaderView({
   function renderReaderActions() {
     const story = readerStory(); if (!story) return;
     const blocked = pendingDeletionBlocked();
-    $('reader-rebuild-memory').disabled = blocked || state.storageBlocked;
-    $('reader-rebuild-notes').disabled = blocked || state.storageBlocked || state.readerEditBusy || state.readerHelpBusy;
+    // The rebuilds stay tappable while an unfinished generation is all that is idle in the way: tapping shows it.
+    const unfinished = Boolean(runtime.pipeline?.records.length && !runtime.pipeline.busy);
+    $('reader-rebuild-memory').disabled = blocked && !unfinished || state.storageBlocked;
+    $('reader-rebuild-notes').disabled = blocked && !unfinished || state.storageBlocked || state.readerEditBusy || state.readerHelpBusy;
     $('reader-rebuild-memory').textContent = story.memoryRebuild ? t('Resume memory rebuild…') : t('Rebuild story memory…');
     $('reader-delete').disabled = blocked; $('reader-actions-note').hidden = !blocked;
   }

@@ -230,6 +230,27 @@ const { t } = await import('../js/core/i18n.js');
   assert.ok(byText(current, '✓ Up to date'));
   assert.ok(byText(current, 'Done'));
 
+  assert.equal(boxes(current).length, 0, 'a host that reports no setting offers none');
+
+  // Nothing to install: the automatic check can be changed here, and a refused change is undone.
+  const saved = [];
+  updates.status = () => Promise.resolve({ version: '2.1.0', autoCheck: false });
+  updates.setAutoCheck = async enabled => { saved.push(enabled); };
+  const settable = await open();
+  const [auto] = boxes(settable);
+  assert.ok(byText(settable, 'Check for updates automatically'));
+  assert.equal(auto.checked, false);
+  auto.checked = true;
+  await auto.dispatch('change');
+  assert.deepEqual(saved, [true]);
+  updates.setAutoCheck = () => Promise.reject(new Error('x'));
+  auto.checked = false;
+  await auto.dispatch('change');
+  assert.equal(auto.checked, true);
+  assert.deepEqual(toasts.at(-1), ['Couldn’t change this setting. Try again.', true]);
+  delete updates.status;
+  delete updates.setAutoCheck;
+
   review = () => Promise.reject(Object.assign(new Error('x'), { code: 'offline' }));
   const offline = await open();
   assert.ok(byText(offline, 'Couldn’t reach the update server. Check your connection.'));

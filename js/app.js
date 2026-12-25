@@ -589,7 +589,7 @@ async function refreshUpdates() {
   try {
     const info = await updates.status();
     if (revision !== updateRevision) return;
-    $('update-auto-check-setting').hidden = !updatesDrawn || typeof info?.autoCheck !== 'boolean';
+    $('update-auto-check-setting').hidden = info?.review !== true || typeof info?.autoCheck !== 'boolean';
     if (typeof info?.autoCheck === 'boolean') $('update-auto-check').checked = info.autoCheck;
     currentVersion = formatVersion(info?.version);
     if (info?.availableVersion) {
@@ -935,7 +935,7 @@ const {
   renderReaderGeneration: (...args) => renderReaderGeneration(...args),
   renderReaderListen: (...args) => renderReaderListen(...args),
   renderSavedHelp: (...args) => renderSavedHelp(...args),
-  savePendingReaderResult: (...args) => savePendingReaderResult(...args),
+  runtime, savePendingReaderResult: (...args) => savePendingReaderResult(...args),
   selectionMenuRouter, setView, settingsFeedback, restoreEditDraft: (...args) => restoreEditDraft(...args),
   showExplanationForHelp: (...args) => showExplanationForHelp(...args), startExposure, state, stopExposure,
   stopSpeech: (...args) => stopSpeech(...args), toast, trySaveSettings, usage
@@ -986,7 +986,7 @@ const {
 });
 const {
   applyGenerationLocks, createProgressRoot, paintChapterProgress, renderCheckpointRecovery, revealRecovery,
-  runContentOperation, showPendingRecovery
+  runContentOperation, showBlockingRecovery, showPendingRecovery
 } = createCheckpointRecovery({
   $, aiSession, editRequest: op => op.kind === 'create' ? editCreateRequest(op.input) : editChapterRequest(op), closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
   isViewingChapter, LANGUAGES: LANGUAGE_LABELS, notesProgressMessage, notifyStopped, paintProgress, PROFILE_DEFINITIONS,
@@ -1020,20 +1020,20 @@ const {
   $, activeChapter, activeVersion, aiSession, confirmReplaceHelp, createHelpLoading, finishGeneratedRequest,
   LANGUAGES, normalizeChapters, persistReaderStory, readerPanel, readerStory, recordSelectionLookup,
   renderCheckpointRecovery, renderReaderGeneration, renderSavedHelp, runContentOperation, runtime,
-  setReaderGeneration, showOperationResult, state, stopBackgroundContext, toast, updateReader, workspaceStorage, enableConcurrentRequests
+  setReaderGeneration, showBlockingRecovery, showOperationResult, state, stopBackgroundContext, toast, updateReader, workspaceStorage, enableConcurrentRequests
 });
 // Help under a revisit card that was not remembered (PED-009).
 const wordHelp = createWordHelp({
   createHelpLoading, createInlineListenButton, decodeHelp, ensureStoryPaths, LANGUAGES, normalizeChapters,
   openStory: story => openReader(story), profileSnapshot, readerAi, releaseInvalidReaderResponse, releaseSavedInference,
-  runtime, signals, state, stopBackgroundContext
+  runtime, showBlockingRecovery, signals, state, stopBackgroundContext
 });
 const {
   defineSelection
 } = createDefineNote({
   $, activeChapter, activeVersion, closeWordNote, LANGUAGES, normalizeChapters, persistReaderStory, readerAi,
   readerPanel, readerStory, releaseInvalidReaderResponse, releaseSavedInference, renderCheckpointRecovery,
-  renderPendingReaderResult, renderReaderGeneration, renderSavedHelp, runtime, savePendingReaderResult, setReaderGeneration,
+  renderPendingReaderResult, renderReaderGeneration, renderSavedHelp, runtime, savePendingReaderResult, setReaderGeneration, showBlockingRecovery,
   showWordNote, state, stopBackgroundContext, toast, updateReader, enableConcurrentRequests
 });
 createReaderSelection({
@@ -1057,7 +1057,7 @@ const {
   normalizeChapters, noteParts, pathChapters, pendingDeletionBlocked, persistReaderStory, prepareStoryMemory,
   profileSnapshot, readerStory, readingDescription, rebuildPathLabel, releaseInvalidReaderResponse,
   releaseSavedInference, renderChapterRequest, renderCheckpointRecovery, renderReaderActions,
-  renderReaderGeneration, revealRecovery, runContentOperation, runtime, selectedPath, setReaderGeneration,
+  renderReaderGeneration, revealRecovery, runContentOperation, runtime, selectedPath, setReaderGeneration, showBlockingRecovery,
   showOperationResult, showPendingRecovery, showStorageErrors, state, stopBackgroundContext, toast,
   workspaceStorage
 });
@@ -1077,15 +1077,18 @@ const {
   persistReaderStory, prepareStoryMemory, profileSnapshot, readerStory, readingDescription, recentProse,
   releaseInvalidReaderResponse, releaseSavedInference, renderChapterRequest, renderCheckpointRecovery,
   renderPendingReaderResult, renderReaderGeneration, runContentOperation, runtime, selectedPath,
-  setReaderGeneration, setScopeDisabled, settleBackgroundContext, showOperationResult, showPendingRecovery,
+  setReaderGeneration, setScopeDisabled, settleBackgroundContext, showBlockingRecovery, showOperationResult, showPendingRecovery,
   showStorageErrors, state, storyContextReady, toast, updateReader
 });
 const { renderStoryQuestion } = createStoryQuestion({
   $, activeChapter, activeVersion, createInlineListenButton, guideFor, LANGUAGES, normalizeChapters, persistReaderStory, readerAi, readerPanel, readerStory,
-  releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult, renderReaderGeneration, runtime, enableConcurrentRequests,
+  releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult, renderReaderGeneration, runtime, enableConcurrentRequests, showBlockingRecovery,
   savePendingReaderResult, showWordNote, state, stopBackgroundContext, toast
 });
-const { renderChapterBrief } = createChapterBrief({ $, pathChapters, readerStory, showEditPanel, state });
+const { renderChapterBrief } = createChapterBrief({
+  $, pathChapters, readerStory, state,
+  showEditPanel: (...args) => { if (!showBlockingRecovery()) showEditPanel(...args); }
+});
 const modelSheet = createModelSheet({
   $, state, trySaveSettings, services: ai.services, servicesSupported,
   reloadModels: () => { refreshServices(); return refreshModels(); }

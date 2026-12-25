@@ -37,7 +37,9 @@ export function createCheckpointRecovery({
     $('create-language-chips')?.querySelectorAll?.('button').forEach(button => { button.disabled = createFrozen; });
     if ($('create-save-default')) $('create-save-default').disabled = createFrozen;
     const readerFrozen = !!(state.readerEditBusy || op && op.target?.storyId === state.readerId && ['continue','rewrite'].includes(op.kind));
-    for (const id of ['reader-prompt','reader-level','reader-edit-submit','continue-story','reader-menu-continue','reader-menu-rewrite']) $(id).disabled=readerFrozen;
+    for (const id of ['reader-prompt','reader-level','reader-edit-submit']) $(id).disabled=readerFrozen;
+    // These stay tappable while the unfinished request is idle: tapping them shows where it is.
+    for (const id of ['continue-story','reader-menu-continue','reader-menu-rewrite']) $(id).disabled=Boolean(state.readerEditBusy || readerFrozen && busy);
     const pathList=$('path-list');
     if (pathList) {
       if (pathList.dataset) pathList.dataset.disabled=readerFrozen ? 'true' : '';
@@ -254,6 +256,15 @@ export function createCheckpointRecovery({
     if (box.id === 'checkpoint-recovery-reader') { revealCard(box); return; }
     requestAnimationFrame(() => { if (!box.hidden) { box.tabIndex=-1; box.focus({preventScroll:true}); box.scrollIntoView({block:'nearest',behavior:'smooth'}); } });
   }
+  // A generation refused because of an unfinished one takes the learner to that one's recovery panel, closing any
+  // sheet in the way. False when nothing unfinished is waiting (a running request is waited for, not visited).
+  function showBlockingRecovery() {
+    if (!runtime.pipeline?.records.length || runtime.pipeline.busy) return false;
+    document.querySelectorAll('dialog[open]:not(#reader-dialog)').forEach(dialog => dialog.close());
+    toast(t('Resume or discard the unfinished generation first.'));
+    showPendingRecovery().catch(error => toast(error.message, { error: true }));
+    return true;
+  }
   async function runContentOperation(spec) {
     workspaceStorage.assertWritable();
     if (!String(spec?.config?.model || '').trim()) throw new Error('No AI model is selected. Open Settings and choose an AI model before generating.');
@@ -280,6 +291,6 @@ export function createCheckpointRecovery({
   });
   return {
     applyGenerationLocks, createProgressRoot, paintChapterProgress, renderCheckpointRecovery, resumeCheckpoint,
-    revealRecovery, runContentOperation, showPendingRecovery
+    revealRecovery, runContentOperation, showBlockingRecovery, showPendingRecovery
   };
 }

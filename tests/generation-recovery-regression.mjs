@@ -92,4 +92,35 @@ for (const [message, kind, expected] of [['Request cancelled. Resume to explicit
   await resumeCtx.resumeCheckpoint(blankOp);
   assert.equal(resumedModel, 'gpt-5', 'Resume adopts the selected model when a saved checkpoint had none');
 }
+// A generation refused because of an idle unfinished one takes the learner to it; a running one is waited for.
+{
+  const { toastBlocked, helpBlockedMessage } = await import('../js/reader/help-lanes.js');
+  const waiting = { kind: 'create', stage: 'prose', error: 'service' };
+  const go = (pipeline, target) => {
+    const shown = [], toasts = [], closed = [];
+    const before = document.querySelectorAll;
+    document.querySelectorAll = () => [{ close: () => closed.push('sheet') }];
+    const ctx = recovery(pipeline, { setView: view => shown.push(view), closeReader: async () => {}, ensureReaderOpen: async story => shown.push(story.id),
+      toast: message => toasts.push(message), state: { stories: [{ id: 'story' }], readerId: 'other' }, LANGUAGES: {} });
+    ctx.renderCheckpointRecovery = () => {};
+    const result = ctx.showBlockingRecovery();
+    document.querySelectorAll = before;
+    return { ctx, result, shown, toasts, closed };
+  };
+  const idle = go({ records: [waiting], busy: false });
+  assert.equal(idle.result, true); await new Promise(r => setTimeout(r));
+  assert.deepEqual(idle.shown, ['create']); assert.deepEqual(idle.closed, ['sheet']);
+  assert.deepEqual(idle.toasts, [helpBlockedMessage('unfinished')]);
+  const owned = go({ records: [{ ...waiting, kind: 'continue', target: { storyId: 'story' } }], busy: false });
+  await new Promise(r => setTimeout(r)); assert.deepEqual(owned.shown, ['story']);
+  for (const pipeline of [{ records: [waiting], busy: true }, { records: [], busy: false }]) {
+    const none = go(pipeline); assert.equal(none.result, false); assert.deepEqual([none.shown, none.toasts, none.closed], [[], [], []]);
+  }
+  // Only the unfinished refusal navigates; where nothing can be shown, it still says why.
+  for (const [reason, visits, messages] of [['unfinished', 1, 0], ['busy', 0, 1], ['setting', 0, 1], ['storage', 0, 1]]) {
+    let visited = 0, said = 0;
+    toastBlocked(() => said++, reason, () => {}, () => {}, () => { visited++; return true; });
+    assert.deepEqual([visited, said], [visits, messages], reason);
+  }
+}
 console.log('PASS all content kinds: inference/validation/save/release failures, explicit recovery, release-only no inference, stale/double Retry, Create null draft and bounded redacted diagnostics');

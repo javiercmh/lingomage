@@ -17,7 +17,7 @@ export function createStoryRebuild({
   normalizeChapters, noteParts, pathChapters, pendingDeletionBlocked, persistReaderStory, prepareStoryMemory,
   profileSnapshot, readerStory, readingDescription, rebuildPathLabel, releaseInvalidReaderResponse,
   releaseSavedInference, renderChapterRequest, renderCheckpointRecovery, renderReaderActions,
-  renderReaderGeneration, revealRecovery, runContentOperation, runtime, selectedPath, setReaderGeneration,
+  renderReaderGeneration, revealRecovery, runContentOperation, runtime, showBlockingRecovery, selectedPath, setReaderGeneration,
   showOperationResult, showPendingRecovery, showStorageErrors, state, stopBackgroundContext, toast,
   workspaceStorage
 }) {
@@ -30,12 +30,14 @@ export function createStoryRebuild({
     const title = document.createElement('h3'); title.textContent = t('Story memory rebuild unfinished');
     const text = document.createElement('p'); text.textContent = t('Your chapters are unchanged. Saved summary steps will be reused when you resume. Rebuilding uses AI and may still fail validation.');
     const button = document.createElement('button'); button.type = 'button'; button.className = 'secondary-btn'; button.textContent = t('Resume memory rebuild');
-    button.disabled = pendingDeletionBlocked() || state.storageBlocked;
-    button.addEventListener('click', () => runMemoryRebuild(story));
+    button.disabled = pendingDeletionBlocked() && !(runtime.pipeline?.records.length && !runtime.pipeline.busy) || state.storageBlocked;
+    button.addEventListener('click', () => { if (!showBlockingRecovery()) return runMemoryRebuild(story); });
     panel.append(title, text, button);
     if (state.memoryRebuildFailure?.storyId === story.id) appendFailureDetails(panel, state.memoryRebuildFailure.failure);
   }
   $('reader-rebuild-memory').addEventListener('click', () => {
+    if (runtime.pipeline?.records.length) closeReaderActions();
+    if (showBlockingRecovery()) return;
     if (pendingDeletionBlocked() || state.storageBlocked) return;
     memoryRebuildStory = readerStory();
     if (!memoryRebuildStory) return;
@@ -60,6 +62,8 @@ export function createStoryRebuild({
   const DENSITY_NAMES = { fewer: t('Fewer'), standard: t('Standard'), more: t('More') };
   let notesRebuildTarget = null;
   $('reader-rebuild-notes').addEventListener('click', () => {
+    if (runtime.pipeline?.records.length) closeReaderActions();
+    if (showBlockingRecovery()) return;
     if (pendingDeletionBlocked() || state.storageBlocked) return;
     const story = readerStory(), chapter = story && pathChapters(story)[state.readerChapter], version = chapter && activeVersion(chapter);
     if (!version) return;
@@ -83,7 +87,9 @@ export function createStoryRebuild({
     const panel = $('reader-notes-needed'), viewed = viewedVersion(), op = runtime.pipeline?.records[0];
     panel.hidden = !viewed?.version.notesNeeded || op?.target?.versionId === viewed.version.id;
     if (panel.hidden) return;
-    const waiting = Boolean(pendingDeletionBlocked() || state.storageBlocked);
+    // An idle unfinished generation leaves the button tappable: tapping it shows where that one is.
+    const unfinished = Boolean(op && !runtime.pipeline.busy);
+    const waiting = Boolean(pendingDeletionBlocked() && !unfinished || state.storageBlocked);
     $('reader-notes-add').disabled = waiting;
     // Japanese imports get their furigana in the same run.
     const japanese = languageKey(viewed.story.language) === 'ja';
@@ -92,7 +98,7 @@ export function createStoryRebuild({
     $('reader-notes-text').textContent = waiting ? t('Another AI request is still running. Wait for it to finish.') : '';
   }
   function chapterTarget({ story, chapter, version }) { return { storyId: story.id, chapterId: chapter.id, versionId: version.id, index: state.readerChapter }; }
-  $('reader-notes-add').addEventListener('click', () => { const viewed = viewedVersion(); if (viewed) runNotesRebuild(chapterTarget(viewed), { report: toast }); });
+  $('reader-notes-add').addEventListener('click', () => { const viewed = viewedVersion(); if (viewed && !showBlockingRecovery()) runNotesRebuild(chapterTarget(viewed), { report: toast }); });
   async function runNotesRebuild(target, { report = null } = {}) {
     const story = state.stories.find(item => item.id === target?.storyId);
     const chapter = story && normalizeChapters(story).find(item => item.id === target.chapterId), version = chapter?.versions.find(item => item.id === target.versionId);

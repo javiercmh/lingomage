@@ -132,7 +132,7 @@ function textNode(text, segments, options, locale) {
 
 export function createStoryQuestion({
   $, activeChapter, activeVersion, createInlineListenButton, enableConcurrentRequests, guideFor, LANGUAGES, normalizeChapters, persistReaderStory, readerAi, readerPanel, readerStory,
-  releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult, renderReaderGeneration, runtime,
+  releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult, renderReaderGeneration, runtime, showBlockingRecovery,
   savePendingReaderResult, showWordNote, state, stopBackgroundContext, toast
 }) {
   const drafts = new Map(); // version id and question → typed text, for this session only
@@ -278,7 +278,7 @@ export function createStoryQuestion({
     if (!version) return null;
     if (runtime.backgroundRun) await stopBackgroundContext();
     const { blocked, alongside, reason } = helpAccess(state, runtime, 'question');
-    if (blocked) { failed = { id: versionId, ...attempt, blocked: true, enable: reason === 'setting', waits: !['unfinished', 'storage'].includes(reason), text: helpBlockedMessage(reason) }; paint(); return null; }
+    if (blocked) { failed = { id: versionId, ...attempt, blocked: true, enable: reason === 'setting', waits: !['unfinished', 'storage'].includes(reason), text: helpBlockedMessage(reason) }; paint(); if (reason === 'unfinished') failed.shown = showBlockingRecovery(); return null; }
     const locale = resolveLocale(story.language);
     return { story, chapterId, versionId, version, alongside, locale, explaining: explanationLanguage(state, locale), levelDescription: guideFor?.(story.language, story.difficulty) || '',
       ranges: sentenceRanges(version.story, locale).filter(([from, to]) => version.story.slice(from, to).trim()), sameView: () => state.readerId === story.id && activeVersion().id === versionId };
@@ -376,7 +376,7 @@ export function createStoryQuestion({
     if (failed?.check || failed?.help?.row === 'sample') { failed = null; paint(); await runCheck(); }
     else await writeQuestion(failed?.help);
     // Refused again: the card looks the same, so say that the tap was noticed.
-    if (refused && failed?.blocked) toast(failed.waits ? t('Another AI request is still running. Wait for it to finish.') : failed.text);
+    if (refused && failed?.blocked && !failed.shown) toast(failed.waits ? t('Another AI request is still running. Wait for it to finish.') : failed.text);
   }
   $('story-question-more').addEventListener('click', () => {
     if (!shown || writing) return;
