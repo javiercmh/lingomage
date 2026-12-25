@@ -127,7 +127,7 @@ const state = {
   // AI requests in flight and unsaved responses
   requestId: null, pendingStoryRequestId: null, pendingGeneration: null, pendingReaderRequestId: null,
   pendingReaderResult: null, activeHelpRequest: null, activeChapterRequest: null, readerEditBusy: false,
-  readerEditDraft: null, readerHelpBusy: false, memoryRebuildFailure: null,
+  readerEditDraft: null, readerHelpBusy: false, helpLanes: new Set(), memoryRebuildFailure: null,
   // Reader
   readerId: null, readerChapter: 0, readerVersion: 0, readerSelection: null, readerHistoryEntry: false,
   wordNoteTrigger: null, explanationSelectionMode: false, selectedExplanationIds: new Set(), selectionFocusId: '',

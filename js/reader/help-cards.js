@@ -1,5 +1,6 @@
 // Reader: story-text activation (vocabulary notes, explained passages), saved help cards with follow-ups and examples,
 // explanation selection mode, help locating in the text, and the loading and chapter status cards. PED-002.
+import { laneTaken } from './help-lanes.js';
 import { localize, t } from '../core/i18n.js';
 import { applyExplainedMarks } from './reader-text.js';
 import { resolveLocale } from '../core/locales.js';
@@ -310,7 +311,7 @@ export function createHelpCards({
           continue;
         }
         const openEdit = () => {
-          if (state.readerHelpBusy || state.pendingReaderResult) return;
+          if (laneTaken(state, 'explain') || state.pendingReaderResult) return;
           const open = state.followUpEdit;
           if (open?.item !== item || open.index !== index) state.followUpEdit = { item, index, question: followUp.followUp || '' };
           renderSavedHelp(chapter, version);

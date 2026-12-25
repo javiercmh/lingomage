@@ -191,7 +191,8 @@ export function createGenerationBar({
   async function cancelGeneration() {
     if (runtime.pipeline?.busy) { try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message, { error: true }); } return; }
     if (state.activeChapterRequest) { state.activeChapterRequest.cancelledByUser=true; state.activeChapterRequest.stopped=true; }
-    document.querySelector('.reader-ai-cancel')?.click();
+    // Several reader requests can run at once; the bar belongs to the explanation or chapter request when there is one.
+    (state.activeHelpRequest?.loading.querySelector?.('.reader-ai-cancel') || document.querySelector('.reader-ai-cancel'))?.click();
   }
   async function openTargetChapter(target) {
     const story = state.stories.find(item => item.id === target.storyId);

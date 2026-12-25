@@ -7,7 +7,7 @@ const root = () => document.getElementById('reader-story');
   // While the note is written, the selected words glow and their dotted underline draws itself in; the layer
   // sits over the story text, has no text of its own, and disappears with the next story render.
   export function markDefinePending(passage, variant = '') {
-    clearDefinePending();
+    clearDefinePending(variant);
     const host = root();
     let range = null;
     try { range = canonicalRange(host, passage.start, passage.end); } catch { /* the animation is decorative */ }
@@ -24,10 +24,12 @@ const root = () => document.getElementById('reader-story');
     }
     host.append(layer);
   }
-  export function clearDefinePending() { document.querySelectorAll('.define-pending-layer').forEach(layer => layer.remove()); }
+  // Define and Explain can be pending at once, so each only touches its own layer.
+  const selector = variant => variant ? `.define-pending-layer.${variant}` : '.define-pending-layer:not(.explain)';
+  export function clearDefinePending(variant = '') { document.querySelectorAll(selector(variant)).forEach(layer => layer.remove()); }
   // The underline finishes drawing before the saved note replaces it.
-  export function completeDefinePending() {
-    const layer = document.querySelector('.define-pending-layer');
+  export function completeDefinePending(variant = '') {
+    const layer = document.querySelector(selector(variant));
     if (!layer || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
     layer.classList.add('complete');
     return new Promise(resolve => setTimeout(resolve, 200));

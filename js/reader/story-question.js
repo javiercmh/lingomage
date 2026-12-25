@@ -9,6 +9,7 @@ import { checkInstructions, PROMPT_VERSION, questionInstructions } from '../gene
 import { failureInfo, recoverySummary } from '../generation/generation-errors.js';
 import { baseLanguage, frenchSpacing, languageKey, languageName, resolveLocale } from '../core/locales.js';
 import { lightTaskConfig } from '../core/light-model.js';
+import { helpAccess, otherLaneRunning, takeLane } from './help-lanes.js';
 import { markStoryActivity } from '../screens/library-activity.js';
 import { japaneseSegments, stripRussianStress } from './reader-text.js';
 import { canonicalRange, sentenceRanges } from './reader-player.js';
@@ -261,15 +262,15 @@ export function createStoryQuestion({
     if (move > 0) panel.scrollTo({ top: panel.scrollTop + move, behavior: behavior() });
   }
 
-  // The chapter the card shows, or null with a toast when another request is running. Like Define, a request may run
-  // while a shown chapter's vocabulary notes are still arriving (alongside).
+  // The chapter the card shows, or null with a toast while a request is running that Check yourself cannot run next to.
+  // Like Define, it may run next to Explain and to some generations (alongside).
   async function requestContext() {
     const story = readerStory(), chapterId = activeChapter().id, versionId = activeVersion().id;
     const version = normalizeChapters(story).find(item => item.id === chapterId)?.versions.find(item => item.id === versionId);
     if (!version) return null;
     if (runtime.backgroundRun) await stopBackgroundContext();
-    const alongside = Boolean(runtime.pipeline?.busy && runtime.pipeline.records.some(op => op.earlyApplied));
-    if (state.checkpointBlocked || (runtime.pipeline?.records.length && !alongside) || state.readerHelpBusy || state.readerEditBusy || (state.requestId && !alongside)) { toast(t('Another AI request is still running. Wait for it to finish.')); return null; }
+    const { blocked, alongside } = helpAccess(state, runtime, 'question');
+    if (blocked) { toast(t('Another AI request is still running. Wait for it to finish.')); return null; }
     const locale = resolveLocale(story.language);
     return { story, chapterId, versionId, version, alongside, locale, explaining: explanationLanguage(state, locale), levelDescription: guideFor?.(story.language, story.difficulty) || '',
       ranges: sentenceRanges(version.story, locale).filter(([from, to]) => version.story.slice(from, to).trim()), sameView: () => state.readerId === story.id && activeVersion().id === versionId };
@@ -281,10 +282,11 @@ export function createStoryQuestion({
     const context = await requestContext();
     if (!context) return false;
     const { story, chapterId, versionId, version, alongside } = context;
-    const config = { ...lightTaskConfig(state, 'notes'), ...(alongside ? { alongsideNotes: true } : {}) };
+    const quiet = () => alongside || otherLaneRunning(state, 'question');
+    const config = { ...lightTaskConfig(state, 'notes'), alongside: true };
     const { sameView, locale, explaining, ranges, levelDescription } = context;
     let done = false;
-    state.readerHelpBusy = true;
+    const freeLane = takeLane(state, 'question');
     try {
       try { persistReaderStory(story); await releaseSavedInference(); }
       catch (error) { toast(error.message, { error: true }); renderPendingReaderResult(); return false; }
@@ -295,7 +297,7 @@ export function createStoryQuestion({
         const question = decodeQuestion(await readerAi('question', input, questionInstructions(locale, explaining, story.difficulty), $('story-question-progress'), config), { asked: help ? [] : asked, sentences: ranges, locale, notes: list(version.glossary), explaining, requireTranslation: !help });
         if (help) question.text = help.question;
         const item = { ...question, createdAt: new Date().toISOString(), providerId: config.providerId, model: config.model, promptVersion: PROMPT_VERSION };
-        state.pendingReaderResult = { story, saved: false, alongsideNotes: alongside, preview: [question.text, question.sample].join('\n\n'), readerLocation: { chapterId, versionId, helpId: '' }, apply() {
+        state.pendingReaderResult = { story, saved: false, alongsideNotes: quiet(), preview: [question.text, question.sample].join('\n\n'), readerLocation: { chapterId, versionId, helpId: '' }, apply() {
           const undoActivity = markStoryActivity(story), before = version.questions;
           const saved = list(before), same = help ? saved.findIndex(entry => string(entry?.text, MAX_QUESTION) === help.question) : -1;
           // The help of a plan's question puts that question first, where it was.
@@ -317,7 +319,7 @@ export function createStoryQuestion({
         if (sameView() && open) $('story-question').focus({ preventScroll: true }); // its Cancel button goes away
         if (!cancelled) failed = { id: versionId, help, text: recoverySummary({ kind: 'question', error: error.message, failure: failureInfo(error, 'question') }) };
       }
-    } finally { writing = null; state.readerHelpBusy = false; paint(); renderReaderGeneration(); }
+    } finally { writing = null; freeLane(); paint(); renderReaderGeneration(); }
     return done;
   }
 
@@ -325,9 +327,9 @@ export function createStoryQuestion({
   async function checkAnswer(answer) {
     const current = questions()[at], key = draftKey(), context = await requestContext();
     if (!context || !current?.sample) return;
-    const { story, versionId, alongside, locale, explaining, ranges, levelDescription, sameView } = context;
-    const config = { ...lightTaskConfig(state, 'explanations'), ...(alongside ? { alongsideNotes: true } : {}) };
-    state.readerHelpBusy = true;
+    const { story, versionId, locale, explaining, ranges, levelDescription, sameView } = context;
+    const config = { ...lightTaskConfig(state, 'explanations'), alongside: true };
+    const freeLane = takeLane(state, 'question');
     try {
       try { persistReaderStory(story); await releaseSavedInference(); }
       catch (error) { toast(error.message, { error: true }); renderPendingReaderResult(); return; }
@@ -346,7 +348,7 @@ export function createStoryQuestion({
         if (sameView() && open) $('story-question').focus({ preventScroll: true });
         if (!cancelled) failed = { id: versionId, check: true, text: recoverySummary({ kind: 'check', error: error.message, failure: failureInfo(error, 'check') }) };
       }
-    } finally { writing = null; state.readerHelpBusy = false; paint(); renderReaderGeneration(); }
+    } finally { writing = null; freeLane(); paint(); renderReaderGeneration(); }
   }
 
   $('story-question-open').addEventListener('click', () => {

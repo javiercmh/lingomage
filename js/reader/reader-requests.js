@@ -12,6 +12,7 @@ import { markStoryActivity } from '../screens/library-activity.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { timingEntry } from '../generation/generation-timing.js';
 import { helpContext, overlappingHelp, resolvedHelpContext, savedFollowUps, validTextRange } from './help-context.js';
+import { helpAccess, laneTaken, takeLane } from './help-lanes.js';
 import { clearDefinePending, completeDefinePending, markDefinePending } from './pending-underline.js';
 import { frenchSpacing, languageKey, languageName, resolveLocale } from '../core/locales.js';
 
@@ -22,13 +23,22 @@ export function createReaderRequests({
   runContentOperation, runtime, setReaderGeneration, showOperationResult, state,
   stopBackgroundContext, toast, updateReader, workspaceStorage
 }) {
+  // Requests of different lanes may run at once, but there is one place for a reply that is being saved, so each
+  // waits its turn. A reply that could not be released does not hold it; the next request releases it first.
+  const slotWaiters = [];
+  let unreleased = null, saving = null;
+  const freeSlot = () => { for (const resume of slotWaiters.splice(0)) resume(); };
+  async function claimSlot(id) {
+    while (state.pendingReaderResult || (state.pendingReaderRequestId && ![id, unreleased].includes(state.pendingReaderRequestId))) await new Promise(resume => slotWaiters.push(resume));
+    state.pendingReaderRequestId = id;
+  }
   async function readerAi(kind, input, instructions, requestPanel, config = { providerId: state.providerId, model: state.model, reasoning: storyEffort(state) }) {
     if (config.signal?.stopped || config.signal?.cancelledByUser) throw new Error('Request cancelled.');
     workspaceStorage.assertWritable();
-    if (state.pendingReaderResult) throw new Error('Save the completed response before starting another request.');
-    // alongsideNotes: Define while a shown chapter's notes are still arriving. The notes operation owns
-    // state.requestId, so this request keeps its own id and never touches that slot.
-    const shared = !config.alongsideNotes;
+    // alongside: a reader tool's request. It may run next to other tools' requests and to a generation, which owns
+    // state.requestId, so it keeps its own id and never touches that slot.
+    const shared = !config.alongside;
+    if (shared && state.pendingReaderResult) throw new Error('Save the completed response before starting another request.');
     if (shared && state.requestId) throw new Error('Another AI request is still running. Wait for it to finish before starting another.');
     if (!ai.available) throw new Error(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Connect an AI service in App² Settings → AI first.');
     const model = state.models.find(item => item.id === config.model); if (!model) throw new Error(String(config.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model first.');
@@ -53,13 +63,13 @@ export function createReaderRequests({
     if (config.signal?.cancelledByUser) cancel.click();
     renderReaderGeneration();
     try {
-      const result = await ai.wait(id); if (cancelled) throw new Error('Request cancelled.'); state.pendingReaderRequestId = id;
+      const result = await ai.wait(id); await claimSlot(id); if (cancelled) throw new Error('Request cancelled.');
       // Story-context summaries before Continue or Rewrite are the operation's first step; their times go with it.
       if (Array.isArray(config.signal?.timings) && ['summary','memory-compact'].includes(kind)) config.signal.timings.push(timingEntry({ stage: 'context', part: kind, model: model.id, reasoning: config.reasoning, startedAt, completedAt: Date.now(), outcome: 'ok' }));
       return result;
     }
     catch (error) {
-      state.pendingReaderRequestId = id;
+      await claimSlot(id);
       try { await releaseInvalidReaderResponse(); } catch (releaseError) { error.releaseFailure = releaseError.message; }
       if (cancelled && config.signal && !config.signal.stopped) config.signal.cancelledByUser = true;
       throw cancelled ? new Error('Request cancelled.') : error;
@@ -71,9 +81,10 @@ export function createReaderRequests({
     if (!state.pendingReaderResult?.saved) throw new Error('Save the completed response before starting another request.');
     const id = state.pendingReaderRequestId;
     try { await ai.acknowledge(id); } catch (error) { if (error.code !== 'not_found') throw error; }
-    state.pendingReaderRequestId = null; state.pendingReaderResult = null;
+    state.pendingReaderRequestId = null; state.pendingReaderResult = null; freeSlot();
   }
   async function releaseSavedInference() {
+    while (saving) await saving; // another tool's reply is just being saved
     if (state.pendingReaderResult?.saving) throw new Error('The completed response is still being saved.');
     if (state.pendingReaderResult && !state.pendingReaderResult.saved) throw new Error('Save the completed response before starting another request.');
     if (state.pendingGeneration) {
@@ -88,13 +99,15 @@ export function createReaderRequests({
   }
   async function releaseInvalidReaderResponse() {
     if (!state.pendingReaderRequestId || state.pendingReaderResult) return;
-    try { await ai.acknowledge(state.pendingReaderRequestId); } catch (error) { if (error.code !== 'not_found') throw error; }
-    state.pendingReaderRequestId = null;
+    const id = state.pendingReaderRequestId;
+    try { await ai.acknowledge(id); } catch (error) { if (error.code !== 'not_found') { unreleased = id; freeSlot(); throw error; } }
+    if (state.pendingReaderRequestId === id) { state.pendingReaderRequestId = null; freeSlot(); }
   }
   async function savePendingReaderResult() {
     const pending = state.pendingReaderResult; if (!pending) return;
     if (pending.saving) throw new Error('The completed response is still being saved.');
     pending.saving = true;
+    let settle; const done = saving = new Promise(resolve => { settle = resolve; });
     try {
       await saveBeforeAcknowledge({
         saved: pending.saved,
@@ -108,7 +121,7 @@ export function createReaderRequests({
       });
       if (!pending.alongsideNotes && runtime.readerGeneration?.storyId === pending.story.id && !(state.readerEditBusy && pending.story.memoryRebuild)) { runtime.readerGeneration.phase = 'ready'; runtime.readerGeneration.message = t('Ready'); }
     } catch (error) { pending.failure=failureInfo(error,'saving',pending.saved ? 'release' : 'save'); throw error; }
-    finally { pending.saving = false; renderReaderGeneration(); }
+    finally { pending.saving = false; if (saving === done) saving = null; settle(); renderReaderGeneration(); }
   }
   function renderPendingReaderResult() {
     document.querySelectorAll('.reader-response-recovery').forEach(panel => panel.remove());
@@ -166,7 +179,7 @@ export function createReaderRequests({
   async function explainSelection(kind = 'explain', action = 'initial', followUp = '', selected = state.readerSelection, onTaskStarted, followUpEdit) {
     const passage = selected; if (!passage) return;
     if (runtime.backgroundRun) await stopBackgroundContext();
-    if (state.checkpointBlocked || runtime.pipeline?.records.length || state.readerHelpBusy || state.readerEditBusy || state.requestId) { toast(t('Another AI request is still running. Wait for it to finish.')); return; }
+    if (helpAccess(state, runtime, 'explain').blocked) { toast(t('Another AI request is still running. Wait for it to finish.')); return; }
     const story = readerStory();
     const chapter = normalizeChapters(story).find(item => item.id === passage.chapterId);
     const version = chapter?.versions.find(item => item.id === passage.versionId);
@@ -184,7 +197,8 @@ export function createReaderRequests({
     // Explain and Explain further use the light model when Settings → Advanced ticks Explanations; Examples go
     // through the pipeline, which applies the Examples task itself.
     const explainConfig = lightTaskConfig(state, 'explanations');
-    state.readerHelpBusy = true;
+    if (laneTaken(state, 'explain')) return; // taken while the replace dialog was open
+    const freeLane = takeLane(state, 'explain');
     try {
       try { persistReaderStory(story); await releaseSavedInference(); }
       catch (error) { toast(error.message, { error: true }); renderPendingReaderResult(); return; }
@@ -215,7 +229,7 @@ export function createReaderRequests({
           clearLoading(); recordSelectionLookup(passage, 'examples'); showOperationResult(op); return;
         }
         const result = decodeHelp(await readerAi(kind, helpInput, helpInstructions(action, locale, explaining), helpRequest.loading, {
-          ...explainConfig, onTaskStarted
+          ...explainConfig, alongside: true, onTaskStarted
         }), action, explaining);
         clearLoading();
         const item = { id: crypto.randomUUID?.() || `help-${Date.now()}`, kind, action, passage: passage.text, start: passage.start, end: passage.end, chapterId: passage.chapterId, versionId: passage.versionId, text: result.explanation || '', followUp, profile: passage.profile, createdAt: new Date().toISOString(), providerId: explainConfig.providerId, model: explainConfig.model, promptVersion: PROMPT_VERSION, ...explainingField };
@@ -248,7 +262,7 @@ export function createReaderRequests({
         // The learner may have kept reading during the request: the re-render keeps where they are now, not where they asked.
         try { await savePendingReaderResult(); }
         catch { if (state.readerId === story.id) renderPendingReaderResult(); return; }
-        if (action === 'initial') await completeDefinePending();
+        if (action === 'initial') await completeDefinePending('explain');
         if (!followUpEdit && state.readerId === story.id && activeChapter().id === chapter.id && activeVersion().id === version.id) {
           const panel = readerPanel(), current = panel.scrollTop;
           renderSavedHelp(chapter, version); panel.scrollTop = current;
@@ -282,7 +296,7 @@ export function createReaderRequests({
           const retry=document.createElement('button'); retry.type='button'; retry.className='secondary-btn'; retry.textContent=state.pendingReaderRequestId ? t('Finish request') : t('Retry');
           const retrySelection=JSON.parse(JSON.stringify(passage));
           retry.addEventListener('click', async () => {
-            if (state.readerHelpBusy || state.requestId) return;
+            if (laneTaken(state, 'explain') || state.requestId) return;
             if (state.readerId !== retrySelection.storyId) return;
             retry.disabled=true;
             try {
@@ -302,7 +316,7 @@ export function createReaderRequests({
           $('reader-help-section').hidden = false;
         }
       } finally { clearLoading(); }
-    } finally { if (action === 'initial') clearDefinePending(); state.readerHelpBusy = false; renderReaderGeneration(); }
+    } finally { if (action === 'initial') clearDefinePending('explain'); freeLane(); renderReaderGeneration(); }
   }
   return {
     decodeHelp, explainSelection, readerAi, releaseInvalidReaderResponse, releaseSavedInference, renderPendingReaderResult,

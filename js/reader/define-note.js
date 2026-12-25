@@ -1,5 +1,6 @@
 // Reader → Define (PED-002): an on-demand vocabulary note for the selection, its popover and pending underline.
 // The code is the former js/reader-help.js section, moved verbatim; app.js calls createDefineNote where it used to be.
+import { helpAccess, otherLaneRunning, takeLane } from './help-lanes.js';
 import { explanationLanguage, localize, t } from '../core/i18n.js';
 import { DEFINE_INSTRUCTIONS, PROMPT_VERSION, defineInstructions } from '../generation/prompts.js';
 import { languageKey, languageName, resolveLocale } from '../core/locales.js';
@@ -60,15 +61,17 @@ export function createDefineNote({
     if (story.id !== passage.storyId || !version) return;
     if (openNoteForSelection(passage)) { $('selection-toolbar').hidden = true; return; }
     if (runtime.backgroundRun) await stopBackgroundContext();
-    // Define also works while a shown chapter's vocabulary notes are still arriving (any chapter of any story):
-    // the running operation has already saved its chapter, and the learner's note is kept and prevails.
-    const notesOp = runtime.pipeline?.busy ? runtime.pipeline.records.find(op => op.earlyApplied) : null, alongside = Boolean(notesOp);
-    if (state.checkpointBlocked || (runtime.pipeline?.records.length && !alongside) || state.readerHelpBusy || state.readerEditBusy || (state.requestId && !alongside)) { toast(t('Another AI request is still running. Wait for it to finish.')); return; }
+    // Define also works next to Explain and Check yourself, and while a shown chapter's vocabulary notes are still
+    // arriving (any chapter of any story): that operation has already saved its chapter, and the learner's note prevails.
+    const { blocked, alongside } = helpAccess(state, runtime, 'define');
+    if (blocked) { toast(t('Another AI request is still running. Wait for it to finish.')); return; }
     if (!validTextRange(version.story, passage.start, passage.end) || version.story.slice(passage.start, passage.end) !== passage.text) { toast(t('Select the word again to define it.')); return; }
-    const config = { ...lightTaskConfig(state, 'notes'), ...(alongside ? { alongsideNotes: true } : {}) };
-    // The status bar keeps showing the notes' progress; the note popover shows this request.
-    const setStatus = value => { if (!alongside) setReaderGeneration(value); };
-    state.readerHelpBusy = true;
+    const config = { ...lightTaskConfig(state, 'notes'), alongside: true };
+    // The status bar keeps showing what was already running; the note popover shows this request.
+    const quiet = () => alongside || otherLaneRunning(state, 'define');
+    const ownStatus = () => !alongside && runtime.readerGeneration?.kind === 'define' && runtime.readerGeneration.storyId === story.id;
+    const setStatus = value => { if (!quiet()) setReaderGeneration(value); };
+    const freeLane = takeLane(state, 'define');
     try {
       try { persistReaderStory(story); await releaseSavedInference(); }
       catch (error) { toast(error.message, { error: true }); renderPendingReaderResult(); return; }
@@ -95,7 +98,7 @@ export function createDefineNote({
         try { value = JSON.parse(String(raw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
         catch { throw new Error('The AI response was not valid JSON.'); }
         const note = { ...validateDefinedNote(value, { title: version.title || story.title, story: version.story }, story.language, passage, explaining, version.asWritten === true), createdAt: new Date().toISOString(), providerId: config.providerId, model: config.model, promptVersion: PROMPT_VERSION };
-        state.pendingReaderResult = { story, saved: false, alongsideNotes: alongside, preview: `${note.word} — ${note.meaning}`, readerLocation: { chapterId: chapter.id, versionId: version.id, helpId: '' }, apply() {
+        state.pendingReaderResult = { story, saved: false, alongsideNotes: quiet(), preview: `${note.word} — ${note.meaning}`, readerLocation: { chapterId: chapter.id, versionId: version.id, helpId: '' }, apply() {
           const undoActivity = markStoryActivity(story);
           const before = version.glossary;
           version.glossary = [...(before || []), note];
@@ -109,18 +112,18 @@ export function createDefineNote({
         const panel = readerPanel(), current = panel.scrollTop;
         updateReader(true); panel.scrollTop = current;
         // The opened note is the result, so the reader status bar's Ready / View result is not needed.
-        if (openNoteForSelection(passage) && !alongside && runtime.readerGeneration?.storyId === story.id) setReaderGeneration(null);
+        if (openNoteForSelection(passage) && ownStatus()) setReaderGeneration(null);
       } catch (error) {
         const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
         try { await releaseInvalidReaderResponse(); } catch {}
-        if (!alongside && runtime.readerGeneration?.storyId === story.id) {
+        if (ownStatus()) {
           setReaderGeneration(cancelled
             ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish cancelled request.') } : null)
             : { ...runtime.readerGeneration, phase: 'error', message: t('Request stopped.') });
         }
         if (cancelled) { if (defineInProgress()) closeWordNote(); if (!state.pendingReaderRequestId) toast(t('Request cancelled')); return; }
         // The note popover (or a toast after leaving the chapter) carries the failure and Retry, not the status bar.
-        if (!alongside && !state.pendingReaderRequestId && runtime.readerGeneration?.storyId === story.id && !runtime.pipeline?.records.length) setReaderGeneration(null);
+        if (!state.pendingReaderRequestId && ownStatus() && !runtime.pipeline?.records.length) setReaderGeneration(null);
         if (!sameView()) { toast(localize(`Could not define: ${error.message}`)); return; }
         if (runtime.pipeline?.records.length && !alongside) { closeWordNote(); renderCheckpointRecovery(); return; }
         const retrySelection = JSON.parse(JSON.stringify(passage));
@@ -132,7 +135,7 @@ export function createDefineNote({
           item.append(note); popover.append(retry);
         });
       }
-    } finally { clearDefinePending(); state.readerHelpBusy = false; renderReaderGeneration(); }
+    } finally { clearDefinePending(); freeLane(); renderReaderGeneration(); }
   }
   return {
     defineSelection

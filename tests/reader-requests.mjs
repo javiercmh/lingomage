@@ -566,3 +566,53 @@ for (const code of ['not_found', 'service']) {
   assert.equal(starts, 1);
 }
 console.log('PASS failed reader release remains recoverable; already-released host requests clear without new inference');
+
+// 13. Reader tools run side by side: a second tool's request starts while the first runs, and replies are saved one
+// after another. A second request of the same tool is refused, as is any second one with concurrent requests off.
+{
+  const { helpAccess, takeLane } = await import('../js/reader/help-lanes.js');
+  const state = { readerHelpBusy: false }, runtime = {};
+  const free = takeLane(state, 'explain');
+  assert.equal(helpAccess(state, runtime, 'question').blocked, false, 'Check yourself runs next to Explain');
+  assert.equal(helpAccess(state, runtime, 'define').blocked, false);
+  assert.equal(helpAccess(state, runtime, 'explain').blocked, true);
+  state.concurrentRequests = false;
+  assert.equal(helpAccess(state, runtime, 'question').blocked, true);
+  state.concurrentRequests = true;
+  free();
+  assert.equal(state.readerHelpBusy, false);
+  runtime.pipeline = { busy: true, records: [{ kind: 'examples' }] };
+  state.requestId = 'examples-request';
+  assert.deepEqual(helpAccess(state, runtime, 'question'), { blocked: false, alongside: true }, 'Examples does not block Check yourself');
+  runtime.pipeline.records = [{ kind: 'continue' }];
+  assert.equal(helpAccess(state, runtime, 'question').blocked, true, 'a chapter not yet shown still does');
+
+  const finish = {}, acknowledged = [], saved = [];
+  let releaseFirstAck;
+  resetBridgeAi({
+    wait: id => new Promise(resolve => { finish[id] = resolve; }),
+    acknowledge: id => new Promise(resolve => { acknowledged.push(id); if (id === 'first') releaseFirstAck = resolve; else resolve(); })
+  });
+  let starts = 0;
+  const harness = makeHarness({ deps: { aiSession: { start: async () => ['first', 'second'][starts++] }, persistReaderStory: story => saved.push(story.id) } });
+  const config = { providerId: 'mock', model: 'mock', alongside: true };
+  const ask = async name => {
+    const reply = await harness.req.readerAi('define', {}, 'fixture', harness.dom.$('reader-help'), config);
+    harness.state.pendingReaderResult = { story: { id: name }, saved: false, alongsideNotes: true, apply: () => () => {} };
+    await harness.req.savePendingReaderResult();
+    return reply;
+  };
+  const tick = () => new Promise(resolve => setImmediate(resolve));
+  const one = ask('one'), two = ask('two');
+  await tick();
+  assert.equal(starts, 2, 'both requests run at once');
+  finish.first('1'); await tick();
+  finish.second('2'); await tick();
+  assert.deepEqual(saved, ['one'], 'the second reply waits while the first is being released');
+  releaseFirstAck();
+  assert.deepEqual(await Promise.all([one, two]), ['1', '2']);
+  assert.deepEqual(saved, ['one', 'two']);
+  assert.deepEqual(acknowledged, ['first', 'second']);
+  assert.equal(harness.state.pendingReaderRequestId, null);
+  console.log('PASS reader tools run side by side and their replies are saved one after another');
+}
