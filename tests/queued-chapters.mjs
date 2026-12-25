@@ -116,4 +116,11 @@ function recovery(op) {
   await api.resumeCheckpoint(op);
   assert.equal(runs[0].effortPending, true);
 }
+{ // After a restart the Create form shows the queued story's language: it is saved as a locale.
+  const createGenerationResults = await loadFactory('js/generation/generation-results.js', 'createGenerationResults');
+  const { $ } = stubDom(), runtime = {};
+  const saved = [{ id: 'op', kind: 'create', language: 'de-DE', input: { difficulty: 'B2', scope: 'scene', topic: 'Markt' } }];
+  createGenerationResults(deps({ $, state: {}, runtime, readingDescription: language => language, workspaceStorage: { load: () => ({ status: 'ok', value: saved }) } })).initializePipeline();
+  assert.deepEqual([$('language').value, $('topic').value], ['de', 'Markt']);
+}
 console.log('queued chapters: ok');

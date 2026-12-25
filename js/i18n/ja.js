@@ -566,7 +566,7 @@ export default {
   'Back online. You can try again now.': 'オンラインに戻りました。もう一度お試しいただけます。',
   'Back online. Your unfinished request is ready to retry.': 'オンラインに戻りました。未完了のリクエストを再試行できます。',
   'Open LingoMage to try again once you’re connected.': '接続できたら LingoMage を開いて再試行してください。',
-  'The AI service could not be reached. Resume the rebuild to try again.': 'AIサービスに接続できませんでした。再構築を再開すると再試行します。',
+  'The AI service could not be reached. Resume the rebuild to try again.': 'AIサービスに接続できませんでした。作り直しを再開すると再試行します。',
   'story context': '物語の文脈',
   'Retrying…': '再試行中…',
   '{name__} stopped.': '{name__}が止まりました。',

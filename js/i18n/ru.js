@@ -566,7 +566,7 @@ export default {
   'Back online. You can try again now.': 'Снова в сети. Теперь можно повторить.',
   'Back online. Your unfinished request is ready to retry.': 'Снова в сети. Незавершённый запрос можно повторить.',
   'Open LingoMage to try again once you’re connected.': 'Откройте LingoMage и повторите, когда появится соединение.',
-  'The AI service could not be reached. Resume the rebuild to try again.': 'Не удалось связаться с ИИ-сервисом. Возобновите пересборку, чтобы повторить.',
+  'The AI service could not be reached. Resume the rebuild to try again.': 'Не удалось связаться с ИИ-сервисом. Возобновите создание памяти, чтобы повторить.',
   'story context': 'контекст истории',
   'Retrying…': 'Повторяем…',
   '{name__} stopped.': 'Остановлено: {name__}.',

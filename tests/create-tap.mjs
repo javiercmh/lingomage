@@ -6,7 +6,7 @@ import { loadFactory, deps, stubDom, bridge } from './support/factory-harness.mj
 const createCreateFlow = await loadFactory('js/screens/create-flow.js', 'createCreateFlow');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
-function harness({ background = false } = {}) {
+function harness({ background = false, model = 'm' } = {}) {
   let finishModels, failModels, calls = 0, releaseBackground;
   const started = [], statuses = [], toasts = [], stopped = [];
   Object.assign(bridge.ai, {
@@ -17,7 +17,7 @@ function harness({ background = false } = {}) {
   const { $ } = stubDom();
   $('loading-card').hidden = true; $('story-form').hidden = false; $('language').value = 'de'; $('difficulty').value = 'A1';
   const runtime = { pipeline: { records: [] }, backgroundRun: background ? {} : null, creatingStory: false };
-  const state = { providerId: 'chatgpt', model: 'm', models: [], languageLocales: {}, requestId: background ? 'context' : null };
+  const state = { providerId: 'chatgpt', model, models: [], languageLocales: {}, requestId: background ? 'context' : null };
   createCreateFlow(deps({
     $, state, runtime, signals: { ranked: () => [] }, LANGUAGES: { de: 'German' }, PROFILE_DEFINITIONS: { version: '1' }, guideFor: () => '', noteParts: () => 1,
     createProgressRoot: () => ({ dataset: {} }), storyInput: () => '{"topic":"Markt"}', toast: message => toasts.push(message),
@@ -59,6 +59,17 @@ function harness({ background = false } = {}) {
   assert.deepEqual(h.card(), { card: true, form: false });
   h.background(); await tick(); h.models(); await run;
   assert.equal(h.started.length, 1);
+}
+{ // A service that cannot be reached may fail the model list only as 'models' (iOS): the chosen model is still used, so
+  // the run can save the request for Retry. With no chosen model there is nothing to save.
+  const h = harness();
+  const run = h.$('story-form').dispatch('submit'); await tick();
+  h.fail(Object.assign(new Error('Could not load models.'), { code: 'models' })); await run;
+  assert.equal(h.started.length, 1); assert.equal(h.started[0].config.model, 'm');
+  const empty = harness({ model: '' });
+  const stoppedRun = empty.$('story-form').dispatch('submit'); await tick();
+  empty.fail(Object.assign(new Error('Could not load models.'), { code: 'models' })); await stoppedRun;
+  assert.equal(empty.started.length, 0); assert.match(empty.$('form-error').textContent, /Could not load models/);
 }
 console.log('PASS Generate shows the card at once, ignores a second tap, and can be cancelled before the first request');
 { // No reading level: Story settings opens calmly, the field itself says so and takes focus; nothing starts and no generation failure is reported.

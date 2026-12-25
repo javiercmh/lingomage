@@ -2,6 +2,7 @@
 // and creating the pipeline from data/generation-checkpoints.json.
 // The code is the former app.js section, moved verbatim; app.js calls createGenerationResults where it used to be.
 import { localize, t } from '../core/i18n.js';
+import { languageKey } from '../core/locales.js';
 import { MAX_BROKEN_RESENDS, createPipeline } from './generation-pipeline.js';
 import { ai, readFile } from '../bridge.js';
 import { continueChapterNumber, continuePrefixEntries, continueResultPathId, pathLabel } from '../core/story-model.js';
@@ -250,9 +251,10 @@ export function createGenerationResults({
     const pendingCreate=records.find(op=>op.kind === 'create');
     if (pendingCreate) {
       $('topic').value=pendingCreate.input.topic || '';
-      $('language').value=pendingCreate.language;
-      fillLevelOptions($('difficulty'),pendingCreate.language,pendingCreate.input.difficulty);
-      $('difficulty-description').textContent=t(readingDescription(pendingCreate.language,pendingCreate.input.difficulty));
+      const language=languageKey(pendingCreate.language); // saved as a locale; the form offers language codes
+      $('language').value=language;
+      fillLevelOptions($('difficulty'),language,pendingCreate.input.difficulty);
+      $('difficulty-description').textContent=t(readingDescription(language,pendingCreate.input.difficulty));
       setScope($('reading-scope'),pendingCreate.input.scope);
     }
     renderCheckpointRecovery();
