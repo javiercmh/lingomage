@@ -100,9 +100,11 @@ export function createDefineNote({
         const note = { ...validateDefinedNote(value, { title: version.title || story.title, story: version.story }, story.language, passage, explaining, version.asWritten === true), createdAt: new Date().toISOString(), providerId: config.providerId, model: config.model, promptVersion: PROMPT_VERSION };
         state.pendingReaderResult = { story, saved: false, alongsideNotes: quiet(), preview: `${note.word} — ${note.meaning}`, readerLocation: { chapterId: chapter.id, versionId: version.id, helpId: '' }, apply() {
           const undoActivity = markStoryActivity(story);
-          const before = version.glossary;
-          version.glossary = [...(before || []), note];
-          return () => { if (before === undefined) delete version.glossary; else version.glossary = before; undoActivity(); };
+          // Found again: a generation saving meanwhile (Examples, rebuilt notes) replaces the story's chapter objects.
+          const live = normalizeChapters(story).find(item => item.id === chapter.id)?.versions.find(item => item.id === version.id) || version;
+          const before = live.glossary;
+          live.glossary = [...(before || []), note];
+          return () => { if (before === undefined) delete live.glossary; else live.glossary = before; undoActivity(); };
         } };
         try { await savePendingReaderResult(); }
         catch { if (state.readerId === story.id) { closeWordNote(); renderPendingReaderResult(); } return; }
@@ -115,7 +117,7 @@ export function createDefineNote({
         if (openNoteForSelection(passage) && ownStatus()) setReaderGeneration(null);
       } catch (error) {
         const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
-        try { await releaseInvalidReaderResponse(); } catch {}
+        if (!error.released) try { await releaseInvalidReaderResponse(); } catch {}
         if (ownStatus()) {
           setReaderGeneration(cancelled
             ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish cancelled request.') } : null)

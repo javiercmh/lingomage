@@ -136,6 +136,12 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   assert.equal(state.activeChapterRequest, null);
   console.log('PASS continuation uses saved memory and recent prose, original topics, shared ending/glossary guidance and fresh notes');
 
+  state.readerHelpBusy = true;
+  await submit();
+  assert.equal(story3.chapters.length, 4, 'no chapter starts while a reader tool writes into the story');
+  assert.match(dom.$('reader-edit-error').textContent, /Another AI request is still running/);
+  state.readerHelpBusy = false;
+
   state.readerChapter = 0;
   dom.$('reader-prompt').value = '   ';
   await submit();

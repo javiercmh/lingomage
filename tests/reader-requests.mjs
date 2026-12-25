@@ -616,3 +616,70 @@ console.log('PASS failed reader release remains recoverable; already-released ho
   assert.equal(harness.state.pendingReaderRequestId, null);
   console.log('PASS reader tools run side by side and their replies are saved one after another');
 }
+
+// 14. Check yourself started while an explanation is written, with the real tools: both results are saved whichever
+// reply comes first, a cancelled explanation leaves the question's reply alone, and a chapter replaced meanwhile
+// (as when Examples saves) still receives the question.
+{
+  const createStoryQuestion = await loadFactory('js/reader/story-question.js', 'createStoryQuestion');
+  const tick = async () => { for (let i = 0; i < 4; i++) await new Promise(resolve => setImmediate(resolve)); };
+  const answers = {
+    explain: JSON.stringify({ translation: 'fog', explanation: 'Meaning' }),
+    question: JSON.stringify({ question: 'Warum?', translation: 'Why?', answer: [1], sample: 'Der Nebel.', words: [{ word: 'Nebel', meaning: 'fog', form: 'Nebel' }] })
+  };
+  for (const scenario of ['explanation first', 'question first', 'explanation cancelled', 'chapter replaced']) {
+    const story = { id: 'S', language: 'de', difficulty: 'A1', chapters: [{ id: 'C', help: [], versions: [{ id: 'V', title: 'Nebel', story: 'Nebel fällt.' }] }] };
+    const version = () => story.chapters[0].versions[0];
+    let persisted, releaseSlow;
+    const finish = {}, acknowledged = [];
+    resetBridgeAi({
+      wait: id => new Promise((resolve, reject) => { finish[id] = { resolve: () => resolve(answers[id]), reject }; }),
+      acknowledge: id => new Promise(resolve => {
+        acknowledged.push(id);
+        if (id === 'question') assert.equal(persisted.chapters[0].versions[0].questions?.length, 1, 'acknowledged only once saved');
+        if (id === 'explain' && scenario === 'explanation cancelled') releaseSlow = resolve; else resolve();
+      })
+    });
+    const view = {
+      readerStory: () => story, normalizeChapters: value => value.chapters,
+      activeChapter: () => story.chapters[0], activeVersion: version,
+      readerPanel: () => ({ scrollTop: 0, scrollTo() {}, getBoundingClientRect: () => ({ top: 0, bottom: 800 }) }),
+      persistReaderStory: value => { persisted = structuredClone(value); }
+    };
+    const harness = makeHarness({
+      state: { readerId: 'S', readerHelpBusy: false, readerSelection: { storyId: 'S', text: 'Nebel', start: 0, end: 5, chapterId: 'C', versionId: 'V', profile: {} } },
+      deps: { ...view, aiSession: { start: async args => JSON.parse(args.input).kind === 'question' ? 'question' : 'explain' } }
+    });
+    const { renderStoryQuestion } = createStoryQuestion(deps({
+      $: harness.dom.$, state: harness.state, runtime: harness.runtime, LANGUAGES, ...view,
+      createInlineListenButton: () => document.createElement('button'),
+      readerAi: harness.req.readerAi, releaseInvalidReaderResponse: harness.req.releaseInvalidReaderResponse,
+      releaseSavedInference: harness.req.releaseSavedInference, savePendingReaderResult: harness.req.savePendingReaderResult
+    }));
+    renderStoryQuestion(version(), 'de-DE');
+    const explaining = harness.req.explainSelection();
+    await tick();
+    const asking = harness.dom.$('story-question-open').dispatch('click');
+    await tick();
+    assert.deepEqual(Object.keys(finish).sort(), ['explain', 'question'], 'both requests are running');
+    if (scenario === 'explanation cancelled') {
+      finish.explain.reject(Object.assign(Error('cancelled'), { code: 'generation_cancelled' })); await tick();
+      finish.question.resolve(); await tick();
+      releaseSlow();
+    } else {
+      const order = scenario === 'question first' ? ['question', 'explain'] : ['explain', 'question'];
+      for (const id of order) {
+        // Examples cannot run while an explanation is written, so the chapters are only replaced once it is saved.
+        if (id === 'question' && scenario === 'chapter replaced') story.chapters = structuredClone(story.chapters);
+        finish[id].resolve(); await tick();
+      }
+    }
+    await Promise.all([explaining, asking]);
+    assert.equal(persisted.chapters[0].versions[0].questions?.[0].text, 'Warum?', scenario);
+    assert.equal(persisted.chapters[0].help.length, scenario === 'explanation cancelled' ? 0 : 1, scenario);
+    assert.deepEqual(acknowledged.sort(), ['explain', 'question'], scenario);
+    assert.equal(harness.state.pendingReaderRequestId, null, scenario);
+    assert.equal(harness.state.readerHelpBusy, false, scenario);
+  }
+  console.log('PASS Check yourself and an explanation written at the same time are both saved, in either order');
+}

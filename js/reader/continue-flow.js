@@ -169,6 +169,8 @@ export function createContinueFlow({
   $('reader-edit-submit').addEventListener('click', async () => {
     if (state.readerEditBusy) return;
     if (state.checkpointBlocked || runtime.pipeline?.records.length) { keepDraft(); dialog.close(); if (runtime.pipeline?.records.length) showPendingRecovery(); else showStorageErrors(); return; }
+    // A chapter waits for the reader tools: it changes the story they are writing into.
+    if (state.readerHelpBusy) { $('reader-edit-error').textContent = t('Another AI request is still running. Wait for it to finish.'); return; }
     const prompt = $('reader-prompt').value.trim();
     const story = readerStory(), chapters = pathChapters(story), chapter = chapters[state.readerChapter], version = activeVersion(chapter), mode = dialog.dataset.mode;
     // The story idea that Rewrite of a first chapter starts with is sent once, as `topic`; the box keeps it if the request fails.

@@ -297,25 +297,28 @@ export function createStoryQuestion({
         const question = decodeQuestion(await readerAi('question', input, questionInstructions(locale, explaining, story.difficulty), $('story-question-progress'), config), { asked: help ? [] : asked, sentences: ranges, locale, notes: list(version.glossary), explaining, requireTranslation: !help });
         if (help) question.text = help.question;
         const item = { ...question, createdAt: new Date().toISOString(), providerId: config.providerId, model: config.model, promptVersion: PROMPT_VERSION };
+        let target = version;
         state.pendingReaderResult = { story, saved: false, alongsideNotes: quiet(), preview: [question.text, question.sample].join('\n\n'), readerLocation: { chapterId, versionId, helpId: '' }, apply() {
-          const undoActivity = markStoryActivity(story), before = version.questions;
+          // Found again: a generation saving meanwhile (Examples, rebuilt notes) replaces the story's chapter objects.
+          target = normalizeChapters(story).find(entry => entry.id === chapterId)?.versions.find(entry => entry.id === versionId) || version;
+          const undoActivity = markStoryActivity(story), before = target.questions;
           const saved = list(before), same = help ? saved.findIndex(entry => string(entry?.text, MAX_QUESTION) === help.question) : -1;
           // The help of a plan's question puts that question first, where it was.
-          version.questions = same >= 0 ? saved.with(same, item) : help ? [item, ...saved] : [...saved, item];
-          return () => { if (before === undefined) delete version.questions; else version.questions = before; undoActivity(); };
+          target.questions = same >= 0 ? saved.with(same, item) : help ? [item, ...saved] : [...saved, item];
+          return () => { if (before === undefined) delete target.questions; else target.questions = before; undoActivity(); };
         } };
         try { await savePendingReaderResult(); }
         catch { if (sameView()) renderPendingReaderResult(); return false; }
         writing = null; done = true;
         if (sameView()) {
-          shown = { ...shown, version };
+          shown = { ...shown, version: target };
           if (help?.row === 'hint') { hinting = true; paint(); if (open) reveal(); $('story-question-hint').focus({ preventScroll: true }); }
           else if (help) { sampling = true; paint(); if (open) revealResult(); }
           else { showQuestion(questions().length - 1); if (open) reveal(); }
         }
       } catch (error) {
         const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
-        try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
+        if (!error.released) try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
         if (sameView() && open) $('story-question').focus({ preventScroll: true }); // its Cancel button goes away
         if (!cancelled) failed = { id: versionId, help, text: recoverySummary({ kind: 'question', error: error.message, failure: failureInfo(error, 'question') }) };
       }
@@ -344,7 +347,7 @@ export function createStoryQuestion({
         if (sameView() && draftKey() === key) { sampling = true; paint(); if (open) revealResult(); }
       } catch (error) {
         const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
-        try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
+        if (!error.released) try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
         if (sameView() && open) $('story-question').focus({ preventScroll: true });
         if (!cancelled) failed = { id: versionId, check: true, text: recoverySummary({ kind: 'check', error: error.message, failure: failureInfo(error, 'check') }) };
       }

@@ -30,9 +30,18 @@ export function createReaderRequests({
   const freeSlot = () => { for (const resume of slotWaiters.splice(0)) resume(); };
   async function claimSlot(id) {
     while (state.pendingReaderResult || (state.pendingReaderRequestId && ![id, unreleased].includes(state.pendingReaderRequestId))) await new Promise(resume => slotWaiters.push(resume));
+    // A request that could not be released gets one more try before it loses the slot.
+    const stale = state.pendingReaderRequestId;
+    if (stale && stale !== id) ai.acknowledge(stale).catch(() => {});
     state.pendingReaderRequestId = id;
   }
-  async function readerAi(kind, input, instructions, requestPanel, config = { providerId: state.providerId, model: state.model, reasoning: storyEffort(state) }) {
+  // An error from readerAi is marked released: the caller must not release again, or it could take the reply of
+  // another tool that has the slot by then.
+  async function readerAi(...args) {
+    try { return await requestReader(...args); }
+    catch (error) { error.released = true; throw error; }
+  }
+  async function requestReader(kind, input, instructions, requestPanel, config = { providerId: state.providerId, model: state.model, reasoning: storyEffort(state) }) {
     if (config.signal?.stopped || config.signal?.cancelledByUser) throw new Error('Request cancelled.');
     workspaceStorage.assertWritable();
     // alongside: a reader tool's request. It may run next to other tools' requests and to a generation, which owns
@@ -271,7 +280,7 @@ export function createReaderRequests({
       } catch (error) {
         clearLoading();
         const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
-        try { await releaseInvalidReaderResponse(); } catch {}
+        if (!error.released) try { await releaseInvalidReaderResponse(); } catch {}
         if (runtime.readerGeneration?.storyId === story.id) {
           setReaderGeneration(cancelled
             ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish cancelled request.') } : null)
