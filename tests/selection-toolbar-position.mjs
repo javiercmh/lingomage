@@ -36,11 +36,9 @@ const bar = dom.$('reader-navigation-bar');
 bar.closest = selector => selector === '.reader-panel' ? panel : null;
 let barTop = 200;
 bar.getBoundingClientRect = () => ({ top: barTop, bottom: barTop + 66 });
-const anchor = dom.$('reader-player-anchor'), player = dom.$('reader-player');
-anchor.hidden = true; stickyTop.set(anchor, 74);
-let anchorTop = 300;
-anchor.getBoundingClientRect = () => ({ top: anchorTop });
-player.getBoundingClientRect = () => ({ bottom: anchorTop + 54 });
+const player = dom.$('reader-player');
+player.hidden = true;
+player.getBoundingClientRect = () => ({ top: 700, bottom: 754 });
 
 createReaderSelection(deps({
   $: dom.$, state: { readerSelection: null }, SPEECH_LANGUAGES: { de: 'de-DE' },
@@ -76,13 +74,12 @@ assert.deepEqual(shown(), { top: '170px', visibility: '' }, 'below the selection
 scrollTo(80);
 assert.equal(shown().visibility, 'hidden', 'a selection behind the floating bar counts as out of view');
 
-anchor.hidden = false; anchorTop = 116;
-scrollTo(200);
-assert.deepEqual(shown(), { top: '230px', visibility: '' }, 'below the selection rather than over the pinned player');
-scrollTo(140);
+// The listening player covers the bottom of the reader.
+player.hidden = false;
+scrollTo(710);
 assert.equal(shown().visibility, 'hidden', 'a selection behind the player counts as out of view');
-anchorTop = 300;
-scrollTo(200);
-assert.deepEqual(shown(), { top: '138px', visibility: '' }, 'a player still in the text flow covers nothing above it');
+rect = { left: 100, right: 160, width: 60, top: 120, bottom: 690, height: 570 };
+listeners.scroll.forEach(fn => fn());
+assert.deepEqual(shown(), { top: '640px', visibility: '' }, 'below a tall selection, but never over the player');
 
 console.log('PASS selection toolbar position');

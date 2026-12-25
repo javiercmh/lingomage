@@ -8,7 +8,7 @@ import { createSettingsPersistence } from './workspace-storage.js';
 import { LANGUAGE_LOCALES, validLocaleFor } from './locales.js';
 
 export function createSettingsControls({
-  $, enabledLanguages, LANGUAGES, levelDefinition, LEVELS, paintNotificationControls, renderPlayerFollow,
+  $, enabledLanguages, LANGUAGES, levelDefinition, LEVELS, paintNotificationControls, renderPlayerRate,
   setReaderTextSize, state, STORY_GUIDES, syncDisplayLanguage, syncLanguageSettings, syncModelControls, syncTheme = () => {}, workspaceStorage
 }) {
   // What this version loads into runtime state. Every other entry in settings.json is preserved by saves.
@@ -23,10 +23,7 @@ export function createSettingsControls({
   };
   const settingsPersistence=createSettingsPersistence({storage:workspaceStorage,state,admit:SETTINGS_ADMIT,
     onRollback:() => syncSettingsControls(),
-    onReapply:({changes}) => {
-      syncSettingsControls();
-      if (state.player && changes.some(change => change.path.join('.') === 'readingPreferences.followAlong')) { state.following = state.followAlong; renderPlayerFollow(); }
-    },
+    onReapply:() => syncSettingsControls(),
     onError:info => settingsFeedback.show(info),
     onSaved:() => { if (!settingsPersistence.pending) settingsFeedback.clear(); }});
   const settingsFeedback = createSettingsFeedback({$, document, persistence:settingsPersistence, readerOpen:() => $('reader-dialog').open});
@@ -45,10 +42,8 @@ export function createSettingsControls({
     $('reader-title').classList.toggle('hide-furigana', !state.furigana);
     document.querySelectorAll('#reader-help .story-text').forEach(node=>node.classList.toggle('hide-furigana', !state.furigana));
     $('language-setup').hidden=Boolean(enabledLanguages().length) || state.languageSetupDismissed;
-    $('player-rate').value=String(state.speechRate);
+    renderPlayerRate();
     if (state.player && state.playerRate !== state.speechRate) { state.playerRate=state.speechRate; state.player.setRate(state.speechRate); }
-    // During playback `following` may differ from the preference (manual scroll); otherwise it mirrors the saved Follow setting.
-    if (!state.player) { state.following=state.followAlong; renderPlayerFollow(); }
     $('background-context').checked = state.backgroundStoryContext;
     $('split-notes').checked = state.splitNotes;
     $('concurrent-requests').checked = state.concurrentRequests;

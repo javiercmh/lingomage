@@ -26,8 +26,8 @@ export function createReaderSelection({
     const selection = window.getSelection(), range = selection.getRangeAt(0);
     return { ...value, sentence: sentenceContext(version.story, value.start, value.end), storyId: story.id, chapterId: chapter.id, versionId: version.id, language: story.language, languageTag: resolveLocale(story.language) || SPEECH_LANGUAGES[story.language] || 'en', profile: profileSnapshot(story), rect: range.getBoundingClientRect() };
   }
-  // The lowest point covered at the top of the reader: the status bar inset, or a pinned chapter bar or listening
-  // player. Read from their positions, since this can run before the reader has updated the bar's floating style.
+  // The lowest point covered at the top of the reader: the status bar inset, or a pinned chapter bar.
+  // Read from its position, since this can run before the reader has updated the bar's floating style.
   function coveredTop() {
     const bar = $('reader-navigation-bar'), panel = bar.closest('.reader-panel');
     if (!panel) return 0;
@@ -38,16 +38,16 @@ export function createReaderSelection({
     // The panel's top padding is 12px plus the safe-area inset (css/style.css).
     let covered = Math.max(0, padding - 12);
     if (pinned(bar)) covered = bar.getBoundingClientRect().bottom;
-    const anchor = $('reader-player-anchor');
-    if (!anchor.hidden && pinned(anchor)) covered = Math.max(covered, $('reader-player').getBoundingClientRect().bottom);
     return covered;
   }
   function positionSelectionToolbar(rect = state.readerSelection?.rect) {
     const toolbar = $('selection-toolbar'); if (!rect || toolbar.hidden) return;
     const gap = 10, margin = 8, vw = window.innerWidth, vh = window.visualViewport?.height || window.innerHeight;
-    const topLimit = coveredTop() + margin;
+    const topLimit = coveredTop() + margin, player = $('reader-player');
+    // The listening player covers the bottom of the reader.
+    const bottomLimit = player.hidden ? vh : Math.min(vh, player.getBoundingClientRect().top);
     // Scrolled out of view: out of sight, but still open so that scrolling back brings it back.
-    toolbar.style.visibility = rect.bottom <= topLimit || rect.top >= vh ? 'hidden' : '';
+    toolbar.style.visibility = rect.bottom <= topLimit || rect.top >= bottomLimit ? 'hidden' : '';
     // Layout size: the opening animation scales the bounding rectangle.
     const { width: shownWidth, height: shownHeight } = toolbar.getBoundingClientRect();
     const width = toolbar.offsetWidth || shownWidth, height = toolbar.offsetHeight || shownHeight;
@@ -55,7 +55,7 @@ export function createReaderSelection({
     // Prefer above the selection; fall back to below, clear of mobile selection handles.
     const above = rect.top - height - gap, handles = matchMedia('(pointer: coarse)').matches ? 26 : 0;
     const below = rect.bottom + gap + handles;
-    const top = above >= topLimit ? above : Math.min(below, vh - height - margin);
+    const top = above >= topLimit ? above : Math.min(below, bottomLimit - height - margin);
     toolbar.style.left = `${Math.round(left)}px`;
     toolbar.style.top = `${Math.round(Math.max(topLimit, top))}px`;
     toolbar.classList.toggle('below-selection', above < topLimit);
@@ -73,12 +73,10 @@ export function createReaderSelection({
       passage.kind !== 'title' &&
       speech.available &&
       state.playerEnabled &&
+      !state.player && // its place belongs to the player, and tapping a sentence already moves playback
       shouldShowListenFromHereChip(passage.text, passage.languageTag || passage.language)
     );
     chip.hidden = !show;
-    if (!show) return;
-    const label = $('selection-listen-chip-label');
-    if (label) label.textContent = state.player ? t('Jump here') : t('Listen from this sentence');
   }
   function showSelectionToolbar() {
     const passage = selectedPassage(); const toolbar = $('selection-toolbar');
@@ -93,7 +91,7 @@ export function createReaderSelection({
     $('selection-speak').title = !speech.available
       ? t('Speech is available in App².')
       : state.playerEnabled && passage.kind !== 'title'
-        ? (state.player ? t('Speak selected text (hold to jump here)') : t('Speak selected text (hold to listen from here)'))
+        ? t('Speak selected text (hold to listen from here)')
         : t('Speak selected text');
     positionSelectionToolbar(passage.rect);
     updateListenChip(passage);
@@ -207,7 +205,7 @@ export function createReaderSelection({
         if (!speakHoldOrigin) return;
         $('selection-speak').classList.add('is-holding');
         const hint = $('selection-hold-hint');
-        $('selection-hold-hint-label').textContent = state.player ? t('Hold to jump here') : t('Hold to listen from here');
+        $('selection-hold-hint-label').textContent = t('Hold to listen from here');
         hint.style.setProperty('--speak-hold-fill', `${HOLD_FIRE_MS - HOLD_HINT_DELAY_MS}ms`);
         hint.hidden = false;
       }, HOLD_HINT_DELAY_MS);

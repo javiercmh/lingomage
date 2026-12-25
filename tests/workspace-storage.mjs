@@ -33,7 +33,7 @@ const h=fixture({'data/stories.json':JSON.stringify([legacy]),'data/settings.jso
 h.storage.load('data/stories.json');h.storage.load('data/settings.json');
 h.storage.save('data/stories.json',h.storage.entries.get('data/stories.json').value);assert.deepEqual(JSON.parse(h.files.get('data/stories.json')),[legacy]);
 h.failWrite(true);assert.throws(()=>h.storage.save('data/stories.json',[]),/not saved/);assert.deepEqual(h.storage.entries.get('data/stories.json').value,[legacy]);
-const state={providerId:'mock',model:'original',reasoning:'',languageOrder:['de'],targetLanguages:{de:'enabled'},standardizedLevels:{de:'A1'},learnerProfiles:{},languageExpectations:{},languageSetupDismissed:false,furigana:true,readerFontSize:19,speechRate:1,followAlong:true};
+const state={providerId:'mock',model:'original',reasoning:'',languageOrder:['de'],targetLanguages:{de:'enabled'},standardizedLevels:{de:'A1'},learnerProfiles:{},languageExpectations:{},languageSetupDismissed:false,furigana:true,readerFontSize:19,speechRate:1};
 const snapshot=settingsSnapshot(state);state.model='unsaved';state.targetLanguages.de='changed';state.readerFontSize=30;restoreSettingsSnapshot(state,snapshot);assert.deepEqual(settingsSnapshot(state),snapshot);
 console.log('PASS workspace storage: missing/valid/invalid states, preserved corrupt bytes, blocked writes, explicit reload, write failure, additive legacy data and settings rollback snapshots');
 
@@ -74,21 +74,21 @@ assert(validStories([{...legacy,title:null,topic:null,practice:null,words:null,g
 const admit={targetLanguages:code=>['de','ja'].includes(code),standardizedLevels:(code,level)=>code==='de'&&['A1','A2'].includes(level)||code==='ja'&&level==='N5',learnerProfiles:(code,value)=>['de','ja'].includes(code)&&typeof value==='string',languageExpectations:(code,value)=>['de','ja'].includes(code)&&typeof value==='string',languageOrder:code=>['de','ja'].includes(code)};
 const longProfile='p'.repeat(900);
 const stored={futureTop:{keep:true},model:'m1',theme:'light',targetLanguages:{de:'enabled',ja:'enabled',pt:'enabled'},languageOrder:['pt','ja','de','sv'],standardizedLevels:{de:'A2',ja:'N0',pt:'B1'},learnerProfiles:{de:longProfile,pt:'future'},languageExpectations:{ja:'formal',pt:'tu'},readingPreferences:{fontSize:12,speechRate:1.15,futurePreference:7}};
-const runtime=()=>({providerId:'',model:'m1',reasoning:'',languageOrder:['ja','de'],targetLanguages:{de:'enabled',ja:'enabled'},standardizedLevels:{de:'A2'},learnerProfiles:{de:longProfile.slice(0,600)},languageExpectations:{ja:'formal'},languageSetupDismissed:false,furigana:true,readerFontSize:15,speechRate:1,followAlong:true});
+const runtime=()=>({providerId:'',model:'m1',reasoning:'',languageOrder:['ja','de'],targetLanguages:{de:'enabled',ja:'enabled'},standardizedLevels:{de:'A2'},learnerProfiles:{de:longProfile.slice(0,600)},languageExpectations:{ja:'formal'},languageSetupDismissed:false,furigana:true,readerFontSize:15,speechRate:1});
 function mergeFixture(change=()=>{}) {
   const h=fixture({'data/settings.json':JSON.stringify(stored)});h.storage.load('data/settings.json');
   const live=runtime(),persistence=createSettingsPersistence({storage:h.storage,state:live,admit});persistence.remember();change(live);persistence.save();
   return {h,live,saved:JSON.parse(h.files.get('data/settings.json')),persistence};
 }
 {
-  const {saved,live}=mergeFixture(state=>{state.followAlong=false;});
+  const {saved,live}=mergeFixture(state=>{state.furigana=false;});
   assert.deepEqual(saved.futureTop,{keep:true});assert.equal(saved.theme,'light');
   assert.deepEqual(saved.targetLanguages,{pt:'enabled',de:'enabled',ja:'enabled'});
   assert.deepEqual(saved.standardizedLevels,{ja:'N0',pt:'B1',de:'A2'});
   assert.equal(saved.learnerProfiles.de,longProfile,'untouched legacy text is not truncated');assert.equal(saved.learnerProfiles.pt,'future');
   assert.equal(saved.languageExpectations.pt,'tu');
   assert.deepEqual(saved.languageOrder,['pt','ja','de','sv'],'unknown codes keep their place');
-  assert.deepEqual(saved.readingPreferences,{fontSize:12,speechRate:1.15,futurePreference:7,furigana:true,followAlong:false});
+  assert.deepEqual(saved.readingPreferences,{fontSize:12,speechRate:1.15,futurePreference:7,furigana:false});
   assert.equal(live.standardizedLevels.ja,undefined,'retired and future values never become active runtime settings');
   assert.equal(live.readerFontSize,15);
 }
@@ -117,9 +117,9 @@ function mergeFixture(change=()=>{}) {
   const calls={rollback:0,reapply:[],errors:[],saved:0};
   const watched=createSettingsPersistence({storage:h.storage,state:live,admit,onRollback:()=>calls.rollback++,onReapply:details=>calls.reapply.push(details.changes.map(change=>change.path.join('.'))),onError:info=>calls.errors.push(info),onSaved:()=>calls.saved++});
   watched.remember();
-  h.failWrite(true);live.speechRate=1.5;live.followAlong=false;
+  h.failWrite(true);live.speechRate=1.5;live.furigana=false;
   assert.throws(()=>watched.save(),error=>error.code==='write_failed');
-  assert.equal(live.speechRate,1,'state is rolled back');assert.equal(live.followAlong,true);
+  assert.equal(live.speechRate,1,'state is rolled back');assert.equal(live.furigana,true);
   assert.equal(calls.errors.at(-1).retryable,true);assert.equal(calls.errors.at(-1).code,'write_failed');assert.equal(watched.pending.changes.length,2);
   // An unrelated failure adds to the pending change instead of replacing it.
   live.readerFontSize=25;assert.throws(()=>watched.save(),/not saved/);assert.equal(watched.pending.changes.length,3);
@@ -128,8 +128,8 @@ function mergeFixture(change=()=>{}) {
   assert.equal(JSON.parse(h.files.get('data/settings.json')).readingPreferences.speechRate,1.15,'nothing was written');
   h.failWrite(false);
   assert.equal(watched.retry(),true);
-  assert.equal(watched.pending,null);assert.equal(live.speechRate,1.5);assert.equal(live.followAlong,false);assert.equal(live.readerFontSize,25);
-  assert.deepEqual(calls.reapply.at(-1).sort(),['readingPreferences.followAlong','readingPreferences.fontSize','readingPreferences.speechRate']);
+  assert.equal(watched.pending,null);assert.equal(live.speechRate,1.5);assert.equal(live.furigana,false);assert.equal(live.readerFontSize,25);
+  assert.deepEqual(calls.reapply.at(-1).sort(),['readingPreferences.fontSize','readingPreferences.furigana','readingPreferences.speechRate']);
   const written=JSON.parse(h.files.get('data/settings.json'));
   assert.equal(written.readingPreferences.speechRate,1.5);assert.equal(written.readingPreferences.fontSize,25);assert.equal(written.readingPreferences.futurePreference,7);
   assert.equal(calls.saved,1);
@@ -212,7 +212,7 @@ console.log('PASS glossary alias migration: term/text normalized once, conflicts
 {
   assert.equal(validSettings({shareVocabularyNotes:true}),true);assert.equal(validSettings({}),true);
   assert.equal(validSettings({shareVocabularyNotes:'yes'}),false);
-  const state={providerId:'',model:'',reasoning:'',targetLanguages:{},languageOrder:[],learnerProfiles:{},languageExpectations:{},standardizedLevels:{},furigana:true,readerFontSize:19,speechRate:1,followAlong:true};
+  const state={providerId:'',model:'',reasoning:'',targetLanguages:{},languageOrder:[],learnerProfiles:{},languageExpectations:{},standardizedLevels:{},furigana:true,readerFontSize:19,speechRate:1};
   assert.equal(settingsSnapshot(state).shareVocabularyNotes,false,'absent means off');
   state.shareVocabularyNotes=true;const snapshot=settingsSnapshot(state);assert.equal(snapshot.shareVocabularyNotes,true);
   state.shareVocabularyNotes=false;restoreSettingsSnapshot(state,snapshot);assert.equal(state.shareVocabularyNotes,true,'a rollback restores the saved choice');

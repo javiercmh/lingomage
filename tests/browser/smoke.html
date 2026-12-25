@@ -192,11 +192,11 @@ document.querySelector('#run').addEventListener('click',async event=>{
    failSettingsWrites(true);
    slider.value='27';fire(slider,'input');fire(slider,'change');
    furigana.checked=!startFurigana;fire(furigana,'change');
-   change('player-rate','1.5');field('player-follow').click();
+   field('player-speeds').querySelector('[data-rate="1.5"]').click();
    const notice=field('reader-settings-error'),retry=notice.querySelector('button');
    assert(!notice.hidden && field('reader-dialog').contains(notice) && notice.getAttribute('role')==='alert','No visible, announced settings error inside the reader');
    assert(retry && retry.textContent==='Retry save' && retry.offsetHeight>=44,'A failed write offers no 44px Retry save');
-   assert(slider.value===startSize && furigana.checked===startFurigana && field('player-rate').value==='1' && field('player-follow').getAttribute('aria-pressed')==='false','A failed save left a reader control out of step with the saved preferences');
+   assert(slider.value===startSize && furigana.checked===startFurigana && field('player-rate-value').textContent==='1×','A failed save left a reader control out of step with the saved preferences');
    assert(doc().activeElement===slider,'A failed save moved keyboard focus');
    assert(field('expectations-ja').value==='informal tone','A failed save discarded unrelated typing');
    assert(await read('data/settings.json')===stored,'A failed write changed the file');
@@ -204,8 +204,8 @@ document.querySelector('#run').addEventListener('click',async event=>{
    failSettingsWrites(false);retry.click();
    assert(notice.hidden,'Retry save did not clear the notice');
    const saved=JSON.parse(await read('data/settings.json')).readingPreferences;
-   assert(saved.fontSize===27 && saved.speechRate===1.5 && saved.followAlong===true && saved.furigana===!startFurigana,'Retry save did not write the intended changes');
-   assert(slider.value==='27' && furigana.checked===!startFurigana && field('player-rate').value==='1.5','Retry save did not apply the intended changes to the controls');
+   assert(saved.fontSize===27 && saved.speechRate===1.5 && saved.followAlong===false && saved.furigana===!startFurigana,'Retry save did not write the intended changes');
+   assert(slider.value==='27' && furigana.checked===!startFurigana && field('player-rate-value').textContent==='1.5×','Retry save did not apply the intended changes to the controls');
    await closeReader();
    // Page-level failures: Add and Stop learning keep focus and report in the page; one Retry repeats both.
    tab('profile');field('profile-languages-link').click();const add=doc().querySelector('.language-add[data-code="ru"]');add.focus();failSettingsWrites(true);add.click();

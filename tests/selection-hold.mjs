@@ -109,7 +109,7 @@ assert.equal(swallowed, false, 'the next tap is an ordinary click');
 state.player = {}; state.playerUnits = [{ source: 'story', start: 0, end: 6 }, { source: 'story', start: 7, end: 12 }];
 await select();
 await press(); await advance(250);
-assert.equal(dom.$('selection-hold-hint-label').textContent, 'Hold to jump here', 'during playback the hold jumps');
+assert.equal(dom.$('selection-hold-hint-label').textContent, 'Hold to listen from here', 'the same words during playback');
 await release();
 
 // Title selections have no sentence to listen from.

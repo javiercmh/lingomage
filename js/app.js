@@ -122,7 +122,7 @@ const state = {
   languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', lightModel: '',
   photoModel: '', imagesSupported: false, deviceTextRecognition: false, lightTasks: null, splitNotes: true, concurrentRequests: true,
   pullToCheckUpdates: true, noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true, aiNoticeSeen: false, weeklyReadingDays: 0, readingReminder: null,
-  shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1, followAlong: true,
+  shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1,
   // AI models offered by the host
   models: [],
   modelsUnloaded: false,
@@ -890,7 +890,7 @@ const {
   syncDisplayLanguage: () => displayLanguage.syncDisplayLanguage(), syncModelControls: () => modelSheet.paint(),
   syncTheme: () => themeControl.syncTheme(),
   $, enabledLanguages, LANGUAGES, levelDefinition, LEVELS, paintNotificationControls,
-  renderPlayerFollow: (...args) => renderPlayerFollow(...args),
+  renderPlayerRate: (...args) => renderPlayerRate(...args),
   setReaderTextSize: (...args) => setReaderTextSize(...args), state, STORY_GUIDES,
   syncLanguageSettings, workspaceStorage
 });
@@ -1002,7 +1002,7 @@ const {
   showStorageErrors, signals, state, stopBackgroundContext, storyInput, syncCreateSettingsSummary, toast
 });
 const {
-  renderPlayerFollow, runReaderPlayer
+  closePlayerPanel, renderPlayerRate, runReaderPlayer
 } = createReaderPlayerUi({
   $, SPEECH_LANGUAGES, clearExplanationSelection, closeWordNote, readerPanel, state,
   stopSpeech: (...args) => stopSpeech(...args), toast, trackedSpeech, trySaveSettings
@@ -1119,7 +1119,6 @@ state.theme = normalizeTheme(settings.theme);
 state.furigana = settings.readingPreferences?.furigana !== false;
 state.readerFontSize = Math.max(15, Math.min(30, Number(settings.readingPreferences?.fontSize) || 19));
 state.speechRate = SPEECH_RATES.includes(Number(settings.readingPreferences?.speechRate)) ? Number(settings.readingPreferences.speechRate) : 1;
-state.followAlong = settings.readingPreferences?.followAlong !== false;
 state.backgroundStoryContext = settings.backgroundStoryContext !== false;
 state.shareVocabularyNotes = settings.shareVocabularyNotes === true;
 state.pullToCheckUpdates = settings.pullToCheckUpdates !== false;
@@ -1187,6 +1186,7 @@ function closeReaderLayer() {
   const dialog = openDialog();
   if (dialog) cancelDialog(dialog);
   else if (!$('word-note-popover').hidden) closeWordNote(true);
+  else if (closePlayerPanel()) return true;
   else if (!$('reader-actions-menu').hidden) closeReaderActions(true);
   else if (document.querySelector('.reader-floating-panel:not([hidden])')) closeReaderPanels(true);
   else if (state.explanationSelectionMode) clearExplanationSelection();

@@ -165,7 +165,7 @@ const snap = settingsSnapshot({
   notifyWhenReady: false, targetLanguages: { 'es-CL': 'enabled' }, languageOrder: ['es-CL'],
   learnerProfiles: {}, languageExpectations: {}, languageLocales: { es: 'es-MX' },
   languageSetupDismissed: false, backgroundStoryContext: true, shareVocabularyNotes: false,
-  standardizedLevels: { 'es-CL': 'B1' }, furigana: true, readerFontSize: 19, speechRate: 1, followAlong: true
+  standardizedLevels: { 'es-CL': 'B1' }, furigana: true, readerFontSize: 19, speechRate: 1
 });
 assert.deepEqual(snap.languageLocales, { es: 'es-MX' });
 const merged = mergeSettings(

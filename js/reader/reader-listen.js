@@ -61,6 +61,7 @@ export function createReaderListen({
   async function startListening(options = {}) {
     const story = readerStory(); if (!story || !speech.available || readerSpeechStop) return;
     if (state.player) {
+      state.following = true;
       state.player.seek(typeof options.startIndex === 'number' ? options.startIndex : 0);
       if (state.player.snapshot.state === 'paused') state.player.resume();
       return;

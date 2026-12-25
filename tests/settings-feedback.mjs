@@ -10,7 +10,7 @@ function harness({stored = '{}', reader = false} = {}) {
   let failWrite = false, writes = 0;
   const storage = createWorkspaceStorage({read: path => files.get(path) ?? '', exists: path => files.has(path), write: (path, value) => { if (failWrite) return false; writes++; files.set(path, JSON.stringify(value)); return true; }});
   storage.load('data/settings.json');
-  const state = {providerId: '', model: 'm', reasoning: '', languageOrder: ['de'], targetLanguages: {}, standardizedLevels: {}, learnerProfiles: {}, languageExpectations: {}, languageSetupDismissed: false, furigana: true, readerFontSize: 19, speechRate: 1, followAlong: true};
+  const state = {providerId: '', model: 'm', reasoning: '', languageOrder: ['de'], targetLanguages: {}, standardizedLevels: {}, learnerProfiles: {}, languageExpectations: {}, languageSetupDismissed: false, furigana: true, readerFontSize: 19, speechRate: 1};
   const events = {rollbacks: 0, reapplied: 0};
   const view = {reader};
   const persistence = createSettingsPersistence({storage, state, admit: {},

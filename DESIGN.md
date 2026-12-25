@@ -166,9 +166,9 @@ Every rule here is a product assumption, not evidence of usability or learning e
 
 #### Selection toolbar
 
-- A compact floating toolbar (14px corners, 44px targets) centered above the selection, below it when there is no room, clamped to the viewport and above floating bars. It never covers the status bar or the reader's pinned chapter bar and listening player, and is out of sight while the selection is scrolled away. Actions: Speak, Translate, Define, Explain, Copy; all five fit one row at 320px. Title selections omit Define and Explain. No Select all.
+- A compact floating toolbar (14px corners, 44px targets) centered above the selection, below it when there is no room, clamped to the viewport and above floating bars. It never covers the status bar, the reader's pinned chapter bar or the listening player, and is out of sight while the selection is scrolled away. Actions: Speak, Translate, Define, Explain, Copy; all five fit one row at 320px. Title selections omit Define and Explain. No Select all.
 - Actions follow [Loading](#loading)'s press and busy rules. Copy clears the selection on success; failures keep it and show an error.
-- **Holding Speak** on story text listens from that sentence (during playback, jumps to it). The hold is long enough not to happen by accident. Because the finger covers the button, progress shows above the toolbar: a pill that says what holding will do and fills until playback starts. It appears only once a press is longer than a tap (a one-time tip after the listen-from-here button also teaches the gesture); releasing early speaks the selection, and moving away cancels. Under reduced motion it does not fill.
+- **Holding Speak** on story text listens from that sentence, also during playback. The hold is long enough not to happen by accident. Because the finger covers the button, progress shows above the toolbar: a pill that says what holding will do and fills until playback starts. It appears only once a press is longer than a tap (a one-time tip after the listen-from-here button also teaches the gesture); releasing early speaks the selection, and moving away cancels. Under reduced motion it does not fill.
 - **Translate** sends only the selected text to the device translator after a tap; it is disabled until availability is confirmed. **Speak** reads the selection in the story locale.
 
 #### Explanations and follow-ups
@@ -184,8 +184,10 @@ Every rule here is a product assumption, not evidence of usability or learning e
 #### Listening
 
 - **Title Listen** reads the title, a pause, then the whole chapter as one playback, following [Listen buttons](#listen-buttons). Closing the reader, changing chapter or other speech stops it; it never resumes later.
-- **Player:** floats under the navigation row. Collapsed: a pill with previous sentence, Pause/Resume (the one filled control), next sentence, position, Stop and an expand chevron. Expanded: a sentence slider, speed and Follow; it collapses after a few idle seconds or a tap in the text.
-- The spoken sentence is highlighted without changing the text. Follow keeps it in view and turns off for that playback when the learner scrolls. Position is announced only after the learner moves it.
+- **Player:** a pill at the bottom of the reader with speed, previous sentence, Pause/Resume (the one filled control), next sentence and position. Pausing adds a close button at its right end. Pause/Resume never moves, whatever else changes. The player closes by itself at the end of the chapter, and other bottom bars and messages sit above it.
+- **Speed and position are buttons,** plain like previous and next; a fill means their panel is open. Each opens a panel above the pill, one at a time: the speeds, or a sentence slider that says what it does and shows the chosen sentence above the slider, where the finger does not cover it. Playback moves on release. A panel closes on its own button, a tap in the text, scrolling, Back or Escape, never on a timer; previous and next leave the slider open.
+- **Following:** the spoken sentence is highlighted without changing the text. Every playback starts by keeping it in view, between the chapter bar and the player. Scrolling by hand stops that and offers a button to follow again, in the same place as the panels, with an arrow when the sentence is off screen. Playing, stepping or jumping also follows again. The page holds still while text is selected or a note or menu is open.
+- **Listen from a selection:** with nothing playing, a longer selection offers a button to listen from its sentence. During playback the player has that place, and tapping a sentence moves to it. Position is announced only after the learner moves it.
 
 #### Storylines
 

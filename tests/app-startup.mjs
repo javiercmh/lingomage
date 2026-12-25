@@ -52,10 +52,9 @@ const before = app.file('data/settings.json');
 app.failWrites('data/settings.json');
 app.el('furigana-toggle').checked = false; app.dispatch('furigana-toggle', 'change');
 app.el('reader-text-size').value = '27'; app.dispatch('reader-text-size', 'input'); app.dispatch('reader-text-size', 'change');
-app.dispatch('player-rate', 'change', {target: {value: '1.5'}});
-app.dispatch('player-follow', 'click');
+app.dispatch('player-speeds', 'click', {target: {closest: () => ({dataset: {rate: '1.5'}})}});
 assert.equal(app.el('furigana-toggle').checked, true); assert.equal(app.el('reader-text-size').value, '19');
-assert.equal(app.el('player-rate').value, '1'); assert.equal(app.el('player-follow').attributes['aria-pressed'], 'false', 'Follow toggle and saved preference agree');
+assert.equal(app.el('player-rate-value').textContent, '1×');
 assert.equal(app.file('data/settings.json'), before, 'nothing was written');
 const notice = app.el('settings-write-error');
 assert.equal(notice.hidden, false); assert.match(textOf(notice), /Could not save data\/settings\.json/);
@@ -68,9 +67,9 @@ app.failWrites('data/settings.json', false);
 app.click(retry);
 assert.equal(notice.hidden, true, 'the notice clears after a successful retry');
 const saved = settingsFile(app);
-assert.equal(saved.readingPreferences.furigana, false); assert.equal(saved.readingPreferences.fontSize, 27); assert.equal(saved.readingPreferences.speechRate, 1.5); assert.equal(saved.readingPreferences.followAlong, true);
+assert.equal(saved.readingPreferences.furigana, false); assert.equal(saved.readingPreferences.fontSize, 27); assert.equal(saved.readingPreferences.speechRate, 1.5); assert.equal(saved.readingPreferences.followAlong, false, 'a retired preference stays in the file');
 assert.equal(saved.readingPreferences.futurePreference, 7); assert.deepEqual(saved.futureTop, {a: 1});
-assert.equal(app.el('furigana-toggle').checked, false); assert.equal(app.el('reader-text-size').value, '27'); assert.equal(app.el('player-rate').value, '1.5');
+assert.equal(app.el('furigana-toggle').checked, false); assert.equal(app.el('reader-text-size').value, '27'); assert.equal(app.el('player-rate-value').textContent, '1.5×');
 
 // An unrelated settings save leaves a failed-generation recovery panel (and its focus and alert) untouched.
 const checkpoint = {id: 'op-1', kind: 'create', stage: 'prose', language: 'de', config: {}, input: {topic: 'x'}, request: null, promptVersion: 'older', safeguardVersion: 'older', error: 'The AI response could not be used.', createdAt: 'then'};
