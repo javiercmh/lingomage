@@ -46,7 +46,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 ### Switch or checkbox
 
 - An option that applies immediately uses the shared `switch` (a native checkbox with `role="switch"` in a `switch-row` label). A saved preference in Settings uses `settings-check`.
-- **Quiet switch:** where the option is secondary to what the surface is for, use the same switch smaller and muted (pale blue when on, no box around the row), so it never draws attention from the main content.
+- **Quiet switch:** where the option is secondary to what the surface is for, use the same switch smaller, with no box around the row, so it never draws attention from the main content. Off is muted; on is solid accent, so the state is unmistakable.
 - A switch that mirrors a Settings option stays in sync with it both ways.
 
 ### Dialogs, sheets, popovers and menus
@@ -207,7 +207,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 - **States:** working (with Cancel) only while a request is live; cancelling shows cleanup, then briefly confirms. A failure offers Review, which focuses the recovery panel. A saved non-chapter result offers View result and hides after a few seconds (paused while hovered, focused or hidden). A ready chapter the learner has not opened keeps a dismissible bar (× or horizontal swipe) offering to open it.
 - **Chapter requests:** submitting closes the sheet and shows a status card with an action-specific heading, the target, Cancel and the step checklist. The current chapter stays visible; a failed prompt is kept: its sheet reopens with the reason, unless a recovery panel covers the failure or something else is open.
 - **Progress:** the checklist lists steps in order with the unfinished step last; split steps count their parts. Time left is one quiet line under the checklist, shown only once enough earlier runs exist; it says when the chapter will be ready to read, or that the run is taking longer than usual, and disappears once the chapter opens.
-- **Waiting note:** under the time left, while the wait is unknown or at least a minute, one [quiet switch](#switch-or-checkbox) row with a muted bell offers a notification when it's ready. It mirrors Settings and follows [Permission request](#permission-request).
+- **Waiting note:** under the time left, on every new, continued or rewritten chapter until it can be read, however short the wait, one [quiet switch](#switch-or-checkbox) row with a muted bell offers a notification for when the chapter can be read, not when its notes finish. It mirrors Settings and follows [Permission request](#permission-request).
 - **Vocabulary warm-up** ([PED-006](docs/pedagogy/PED-006-vocabulary-warm-up.md)): from the saved language plan until the chapter can be read (for a new story that is drafted first, from its language edit, with only the words it uses), the plan's words show as [reveal cards](#reveal-card) in a [carousel](#carousel) directly under the progress bar, under a short heading presenting them as this story's words. The checklist collapses to one muted line with a chevron, and the waiting note moves below the cards.
   - Each card: the headword, or a phrase or sentence in smaller type (with furigana per the reader setting), the meaning on the back, and a [listen button](#listen-buttons) in its corner. Grammar focuses are never shown.
   - Revealing or listening adds nothing to Worth another look (PED-006).
