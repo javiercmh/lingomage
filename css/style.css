@@ -622,6 +622,7 @@ html:lang(ja) { word-break: auto-phrase; }
 .word-note-form { opacity: 0.75; font-size: 0.85em; }
 .recovery-panel { margin: 12px 0; padding: 14px 16px; border: 1px solid var(--warn-border); border-radius: 14px; background: var(--warn-bg); }
 .recovery-panel.recovery-neutral { border-color: var(--line); background: var(--card); }
+.waiting-help .help-question { margin-top: 0; padding-top: 0; border-top: 0; }
 .recovery-panel p { margin: 0 0 10px; }
 .recovery-panel button { width: auto; min-height: 44px; padding: 8px 14px; }
 .reader-recovery { margin-top: 10px; }

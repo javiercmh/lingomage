@@ -59,10 +59,10 @@ export function createCreateFlow({
         state.model = ''; state.models = [];
       }
       state.providerId = provider.id;
-      // Offline, the request is still saved with the chosen model, so it can be retried later. A host may report an
-      // unreachable service only as 'models'; the run that follows names the real failure.
+      // Offline, the request is still saved with the chosen model, so it can be retried later. A list that
+      // failed or timed out does not stop the run: the request that follows names the real failure.
       try { const modelsResult = await orCancelled(ai.models(provider.id)); state.models = modelsResult.models || []; state.modelsUnloaded = false; }
-      catch (error) { if (!(connectionError(error) || error?.code === 'models') || !state.model) throw error; if (!state.models.length) state.modelsUnloaded = true; }
+      catch (error) { if (!(connectionError(error) || ['models', 'timeout'].includes(error?.code)) || !state.model) throw error; if (!state.models.length) state.modelsUnloaded = true; }
       const model = state.models.find(item => item.id === state.model) || (!state.models.length && state.model ? { id: state.model } : null);
       if (!model) throw new Error(String(state.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model before generating.');
       state.model = model.id;

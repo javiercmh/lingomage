@@ -62,10 +62,16 @@ function harness({ background = false, model = 'm' } = {}) {
 }
 { // A service that cannot be reached may fail the model list only as 'models' (iOS): the chosen model is still used, so
   // the run can save the request for Retry. With no chosen model there is nothing to save.
-  const h = harness();
-  const run = h.$('story-form').dispatch('submit'); await tick();
-  h.fail(Object.assign(new Error('Could not load models.'), { code: 'models' })); await run;
-  assert.equal(h.started.length, 1); assert.equal(h.started[0].config.model, 'm');
+  for (const code of ['models', 'timeout']) {
+    const h = harness();
+    const run = h.$('story-form').dispatch('submit'); await tick();
+    h.fail(Object.assign(new Error('Could not load models.'), { code })); await run;
+    assert.equal(h.started.length, 1, code); assert.equal(h.started[0].config.model, 'm');
+  }
+  const refused = harness();
+  const refusedRun = refused.$('story-form').dispatch('submit'); await tick();
+  refused.fail(Object.assign(new Error('Sign in again.'), { code: 'authentication' })); await refusedRun;
+  assert.equal(refused.started.length, 0);
   const empty = harness({ model: '' });
   const stoppedRun = empty.$('story-form').dispatch('submit'); await tick();
   empty.fail(Object.assign(new Error('Could not load models.'), { code: 'models' })); await stoppedRun;

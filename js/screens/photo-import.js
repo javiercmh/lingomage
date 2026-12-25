@@ -1,6 +1,7 @@
 // Library → Import story → Photos: reads the text of photographed pages with the Photo import model, one request per photo,
-// or with the device's own text recognition where the host offers it (js/core/photo-model.js). The result is plain text
-// the learner checks and edits (js/screens/import-dialog.js) before it becomes a story, so nothing here is saved and a
+// or with the device's own text recognition where the host offers it (js/core/photo-model.js). Photos that found no connection
+// are saved until read (photo-draft.js). The result is plain text
+// the learner checks and edits (js/screens/import-dialog.js) before it becomes a story, so the text is not saved and a
 // request is acknowledged as soon as its text is held in memory. Photos leave the device only as downscaled JPEGs sent
 // to the learner's own AI provider; the device's recognition keeps them on the device.
 import { t } from '../core/i18n.js';

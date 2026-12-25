@@ -6,6 +6,7 @@ import { languageKey, selectedLocale } from '../core/locales.js';
 import { markStoryActivity } from './library-activity.js';
 import { photoModelChoice } from '../core/photo-model.js';
 import { modelParts } from '../core/model-suggestions.js';
+import { createPhotoDraft } from './photo-draft.js';
 import { PHOTO_MAX_COUNT, createPhotoReader, joinPhotoTexts, preparePhoto, unclearCount } from './photo-import.js';
 import { TEXT_IMPORT_MAX_BYTES, blocksText, decodeText, detectLanguage, fitChapters, htmlDocumentBlocks, importedStory, markdownBlocks, readSource, splitChapters, splitOptions, suggestedOption, textBlocks, textFormat, wordCount } from './text-import.js';
 
@@ -19,16 +20,21 @@ export function createImportDialog({
   // Photos being read: the prepared images, one result each, and the text the learner is checking.
   let photos = null;
   const reader = createPhotoReader({ ai, aiSession, state, textRecognition });
+  const photoDraft = createPhotoDraft();
   const hasPhotos = () => Boolean(state.imagesSupported || state.deviceTextRecognition);
   function syncImportSubtitle() {
     const subtitle = $('import-story-subtitle');
-    if (subtitle) subtitle.textContent = t(hasPhotos() ? 'Text, photos or a LingoMage file' : 'Text or a LingoMage file');
+    // Shown even before the model list says whether photos can be read: offline it cannot load.
+    const waiting = photoDraft.load();
+    if (subtitle) subtitle.textContent = waiting ? `${photoCount(waiting.images.length)} · ${t('Waiting')}` : t(hasPhotos() ? 'Text, photos or a LingoMage file' : 'Text or a LingoMage file');
   }
   function openImportDialog(trigger = $('import-story')) {
     lastTrigger = trigger || null;
     state.importTrigger = trigger || null;
     state.importFromCreate = trigger?.id === 'import-story';
-    draft = null; photos = null; pastedText = ''; step = 'choose'; expanded = false;
+    draft = null; pastedText = ''; expanded = false;
+    // Photos still waiting for a connection are what the learner came back for; Back leads to the other sources.
+    photos = photoDraft.load(); step = photos ? 'photos' : 'choose';
     dialog.showModal(); render();
   }
 
@@ -259,12 +265,20 @@ export function createImportDialog({
     } catch (error) { console.warn(error); toast(localize(error.userMessage || 'Could not read this photo.')); }
     finally { state.importingStory = false; input.value = ''; }
   });
+  function forgetPhotos(current) { photoDraft.clear(); current.saved = false; syncImportSubtitle(); }
   async function runPhotos() {
     const current = photos, choice = photoModelChoice(state);
-    if (!current || choice.problem) { if (choice.problem) toast(photoProblem(choice.problem)); return; }
+    // With no model list the problem is the connection, not the choice.
+    if (!current || choice.problem) { if (choice.problem) toast(state.modelsUnloaded ? localize(UNREACHABLE_MESSAGE) : photoProblem(choice.problem)); return; }
     current.modelName = choice.device ? t('On-device text recognition') : modelParts(choice.model, choice.providerId).label || choice.model.id;
     const repaint = () => { if (photos === current && step === 'photos') render(); };
     await reader.read(current.images, current.results, choice, repaint);
+    if (current.results.every(result => result.status === 'done')) { if (current.saved) forgetPhotos(current); }
+    else if (current.saved || current.results.some(result => result.failure?.category === 'connection')) {
+      // Saved even when the sheet was closed meanwhile: the reading was still asked for.
+      try { current.saved = await photoDraft.save(current); } catch (error) { console.warn(error); }
+      syncImportSubtitle();
+    }
     if (photos !== current || !dialog.open) return;
     if (current.results.every(result => result.status === 'done')) { current.text = joinPhotoTexts(current.results.map(result => result.text)); if (step === 'photos') show('text'); }
     else repaint();
@@ -290,7 +304,8 @@ export function createImportDialog({
     if (busy) body.append(button('import-photo-cancel', t('Cancel'), () => { reader.cancel(); }));
     if (!busy && (failed || stopped)) {
       body.append(button('primary-btn', t('Try again'), runPhotos));
-      if (results.some(result => result.status === 'done' && result.text)) body.append(button('secondary-btn', t('Continue without the rest'), () => { photos.text = joinPhotoTexts(results.map(result => result.text)); show('text'); }));
+      if (photos.saved) body.append(button('secondary-btn', t('Discard'), () => { forgetPhotos(photos); photos = null; show('choose'); }));
+      if (results.some(result => result.status === 'done' && result.text)) body.append(button('secondary-btn', t('Continue without the rest'), () => { forgetPhotos(photos); photos.text = joinPhotoTexts(results.map(result => result.text)); show('text'); }));
     }
   }
   function renderPhotoText() {

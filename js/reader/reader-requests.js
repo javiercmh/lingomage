@@ -13,6 +13,7 @@ import { markStoryActivity } from '../screens/library-activity.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { timingEntry } from '../generation/generation-timing.js';
 import { helpContext, overlappingHelp, resolvedHelpContext, savedFollowUps, validTextRange } from './help-context.js';
+import { addWaiting, removeWaiting } from './waiting-help.js';
 import { helpAccess, laneTaken, takeLane, toastBlocked } from './help-lanes.js';
 import { clearDefinePending, completeDefinePending, markDefinePending } from './pending-underline.js';
 import { frenchSpacing, languageKey, languageName, resolveLocale } from '../core/locales.js';
@@ -223,6 +224,9 @@ export function createReaderRequests({
         if ($('selection-listen-chip')) $('selection-listen-chip').hidden = true;
       }
       const box = $('reader-help');
+      // What a later Retry needs if no connection is there now.
+      const waiting = { kind: 'explain', requestKind: kind, action, followUp, passage: passage.text, start: passage.start, end: passage.end, ...(existingHelp ? { helpId: existingHelp.id } : {}), ...(passage.profile ? { profile: passage.profile } : {}) };
+      const liveVersion = () => normalizeChapters(story).find(item => item.id === chapter.id)?.versions.find(item => item.id === version.id) || version;
       const helpRequest = { storyId: story.id, chapterId: chapter.id, versionId: version.id, helpId: existingHelp?.id || '', action, loading: createHelpLoading(action, followUp) };
       state.activeHelpRequest = helpRequest;
       setReaderGeneration({ storyId: story.id, pathId: story.activePathId, chapterId: chapter.id, versionId: version.id, helpId: existingHelp?.id, phase: 'working', message: action === 'initial' ? t('Explaining selection…') : action === 'detail' ? t('Writing more detail…') : t('Generating examples…') });
@@ -262,18 +266,20 @@ export function createReaderRequests({
         } : undefined, apply() {
           // Saved with the explanation in the one write; the returned rollback restores the previous value or its absence.
           const undoActivity = markStoryActivity(story);
+          // The answer arrived, so the request no longer waits for a connection.
+          const restoreWaiting = removeWaiting(liveVersion(), waiting);
           if (existingHelp) {
             const before = { ...existingHelp };
             const followUps = [...retainedHistory, item];
             Object.assign(existingHelp, { followUps });
             // Retain the legacy latest-detail fields for older readers.
             if (action === 'detail') Object.assign(existingHelp, { more: item.text, detailProvenance: item });
-            return () => { for (const key of Object.keys(existingHelp)) delete existingHelp[key]; Object.assign(existingHelp, before); undoActivity(); };
+            return () => { for (const key of Object.keys(existingHelp)) delete existingHelp[key]; Object.assign(existingHelp, before); undoActivity(); restoreWaiting(); };
           }
           const before = chapter.help || [];
           const replaced = new Set(overlappingHelp(chapter, version.id, item.start, item.end));
           chapter.help = [...before.filter(entry => !replaced.has(entry)), item];
-          return () => { chapter.help = before; undoActivity(); };
+          return () => { chapter.help = before; undoActivity(); restoreWaiting(); };
         } };
         // The learner may have kept reading during the request: the re-render keeps where they are now, not where they asked.
         try { await savePendingReaderResult(); }
@@ -295,6 +301,15 @@ export function createReaderRequests({
             ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish cancelled request.') } : null)
             : { ...runtime.readerGeneration, ...stoppedStatus(error, t('Request stopped.')) });
         }
+        const failure = failureInfo(error,action);
+        // Saved with the story, the request and its Retry are still there after the app closes. An edit of an
+        // earlier follow-up and Examples keep their own place (the edit form; the saved operation).
+        let kept = false;
+        if (!cancelled && failure.category === 'connection' && !followUpEdit && action !== 'examples' && !state.pendingReaderRequestId) {
+          const target = liveVersion(), before = target.waiting;
+          addWaiting(target, { ...waiting, createdAt: new Date().toISOString(), failure });
+          try { persistReaderStory(story); kept = true; } catch { if (before) target.waiting = before; else delete target.waiting; }
+        }
         if (state.readerId === story.id && activeChapter().id === chapter.id && activeVersion().id === version.id) {
           renderSavedHelp(chapter, version);
           const card = existingHelp ? [...box.querySelectorAll('.help-card')].find(node => node.dataset.helpId === existingHelp.id) : null;
@@ -306,10 +321,11 @@ export function createReaderRequests({
           }
           if (cancelled) { if (!state.pendingReaderRequestId) toast(t('Request cancelled')); return; }
           if (runtime.pipeline?.records.length) { renderCheckpointRecovery(); return; }
+          if (kept) { $('reader-help-section').hidden = false; return; }
           const recovery = document.createElement('section'); recovery.className='recovery-panel help-request-recovery';
-          const failure = failureInfo(error,action), waiting = failure.category === 'connection';
-          if (waiting) recovery.classList.add('recovery-neutral');
-          const note = document.createElement('p'); note.setAttribute('role', waiting ? 'status' : 'alert');
+          const offlineWait = failure.category === 'connection';
+          if (offlineWait) recovery.classList.add('recovery-neutral');
+          const note = document.createElement('p'); note.setAttribute('role', offlineWait ? 'status' : 'alert');
           bindConnectionText(note, () => recoverySummary({kind:action === 'initial' ? 'explain' : action,error:error.message,failure})); recovery.append(note);
           appendFailureDetails(recovery, failureInfo(error,action));
           const actions=document.createElement('div'); actions.className='recovery-actions';

@@ -1,5 +1,6 @@
 // Reader: story-text activation (vocabulary notes, explained passages), saved help cards with follow-ups and examples,
 // explanation selection mode, help locating in the text, and the loading and chapter status cards. PED-002.
+import { removeWaiting, waitingCard, waitingRequests } from './waiting-help.js';
 import { laneTaken, takenReason, toastBlocked } from './help-lanes.js';
 import { localize, t } from '../core/i18n.js';
 import { applyExplainedMarks } from './reader-text.js';
@@ -13,7 +14,7 @@ import {
 export function createHelpCards({
   $, activeChapter, activeVersion, cancelGeneration, closeWordNote, createInlineListenButton, explainSelection,
   enableConcurrentRequests, pendingDeletionBlocked, persistReaderStory, profileSnapshot, readerPanel, readerStory, revealCard,
-  showWordNote, SPEECH_LANGUAGES, state, toast, wireLongPress
+  showWordNote, SPEECH_LANGUAGES, state, toast, wireLongPress, defineSelection
 }) {
   // A press outside an open vocabulary note only closes it: the click that follows on story text does not open
   // another note or jump to an explanation. Controls outside the story still act on the same press.
@@ -247,6 +248,24 @@ export function createHelpCards({
       finally { draft.running = false; draft.syncControls(); }
     });
   }
+  // Explain and Define requests still waiting for a connection, under the explanation they follow up, if any.
+  function renderWaitingHelp(chapter, version, box) {
+    if (state.explanationSelectionMode) return;
+    const story = readerStory();
+    for (const entry of waitingRequests(chapter, version)) {
+      const selected = () => ({ text: entry.passage, start: entry.start, end: entry.end, sentence: entry.sentence || '', storyId: story.id, chapterId: chapter.id, versionId: version.id, helpId: entry.helpId || '', profile: entry.profile || profileSnapshot(story) });
+      const card = waitingCard(entry, {
+        retry: () => entry.kind === 'define' ? defineSelection(selected()) : explainSelection(entry.requestKind || 'explain', entry.action || 'initial', entry.followUp || '', selected()),
+        discard: () => {
+          const restore = removeWaiting(version, entry);
+          try { persistReaderStory(story); } catch (error) { restore(); toast(error.message, { error: true }); }
+          renderSavedHelp(chapter, version);
+        }
+      });
+      const followed = entry.helpId ? [...box.querySelectorAll('.help-card')].find(node => node.dataset.helpId === entry.helpId) : null;
+      (followed || box).append(card);
+    }
+  }
   function renderSavedHelp(chapter, version) {
     const box = $('reader-help'), section = $('reader-help-section'); box.textContent = '';
     // Cards follow the text: by selection start, then end; equal ranges keep the newest first. Stored order is unchanged.
@@ -396,6 +415,7 @@ export function createHelpCards({
         event.preventDefault();toggleExplanationSelection(item.id);
       }, false, isHelpText);
     });
+    renderWaitingHelp(chapter, version, box);
     section.hidden = !box.childElementCount;
     syncExplanationSelection();
     if (typeof refreshExplainedMarks === 'function') refreshExplainedMarks(chapter, version);

@@ -1,6 +1,7 @@
 // Reader → Define (PED-002): an on-demand vocabulary note for the selection, its popover and pending underline.
 // The code is the former js/reader-help.js section, moved verbatim; app.js calls createDefineNote where it used to be.
 import { bindConnectionText, connectionError } from '../core/connection.js';
+import { addWaiting, removeWaiting } from './waiting-help.js';
 import { helpAccess, otherLaneRunning, takeLane, toastBlocked } from './help-lanes.js';
 import { explanationLanguage, localize, t } from '../core/i18n.js';
 import { DEFINE_INSTRUCTIONS, PROMPT_VERSION, defineInstructions } from '../generation/prompts.js';
@@ -16,7 +17,7 @@ import { validTextRange } from './help-context.js';
 export function createDefineNote({
   $, activeChapter, activeVersion, closeWordNote, enableConcurrentRequests, LANGUAGES, normalizeChapters, persistReaderStory, readerAi,
   readerPanel, readerStory, releaseInvalidReaderResponse, releaseSavedInference, renderCheckpointRecovery,
-  renderPendingReaderResult, renderReaderGeneration, runtime, savePendingReaderResult, setReaderGeneration,
+  renderPendingReaderResult, renderReaderGeneration, renderSavedHelp, runtime, savePendingReaderResult, setReaderGeneration,
   showWordNote, state, stopBackgroundContext, toast, updateReader
 }) {
   // Define (PED-002): an on-demand vocabulary note for the selection, saved with the chapter's notes and
@@ -60,7 +61,14 @@ export function createDefineNote({
     const chapter = normalizeChapters(story).find(item => item.id === passage.chapterId);
     const version = chapter?.versions.find(item => item.id === passage.versionId);
     if (story.id !== passage.storyId || !version) return;
-    if (openNoteForSelection(passage)) { $('selection-toolbar').hidden = true; return; }
+    const waiting = { kind: 'define', passage: passage.text, start: passage.start, end: passage.end, ...(passage.sentence ? { sentence: passage.sentence } : {}), ...(passage.profile ? { profile: passage.profile } : {}) };
+    const liveVersion = () => normalizeChapters(story).find(item => item.id === chapter.id)?.versions.find(item => item.id === version.id) || version;
+    if (openNoteForSelection(passage)) {
+      $('selection-toolbar').hidden = true;
+      // A note that arrived meanwhile answers the waiting request.
+      if (version.waiting) { const restore = removeWaiting(liveVersion(), waiting); try { persistReaderStory(story); renderSavedHelp(chapter, liveVersion()); } catch { restore(); } }
+      return;
+    }
     if (runtime.backgroundRun) await stopBackgroundContext();
     // Define also works next to Explain and Check yourself, and while a shown chapter's vocabulary notes are still
     // arriving (any chapter of any story): that operation has already saved its chapter, and the learner's note prevails.
@@ -102,14 +110,15 @@ export function createDefineNote({
         state.pendingReaderResult = { story, saved: false, alongsideNotes: quiet(), preview: `${note.word} — ${note.meaning}`, readerLocation: { chapterId: chapter.id, versionId: version.id, helpId: '' }, apply() {
           const undoActivity = markStoryActivity(story);
           // Found again: a generation saving meanwhile (Examples, rebuilt notes) replaces the story's chapter objects.
-          const live = normalizeChapters(story).find(item => item.id === chapter.id)?.versions.find(item => item.id === version.id) || version;
-          const before = live.glossary;
+          const live = liveVersion();
+          const before = live.glossary, restoreWaiting = removeWaiting(live, waiting);
           live.glossary = [...(before || []), note];
-          return () => { if (before === undefined) delete live.glossary; else live.glossary = before; undoActivity(); };
+          return () => { if (before === undefined) delete live.glossary; else live.glossary = before; undoActivity(); restoreWaiting(); };
         } };
         try { await savePendingReaderResult(); }
         catch { if (state.readerId === story.id) { closeWordNote(); renderPendingReaderResult(); } return; }
         if (!sameView()) return;
+        renderSavedHelp(activeChapter(), activeVersion());
         await completeDefinePending();
         if (!sameView()) return;
         const panel = readerPanel(), current = panel.scrollTop;
@@ -127,11 +136,18 @@ export function createDefineNote({
         if (cancelled) { if (defineInProgress()) closeWordNote(); if (!state.pendingReaderRequestId) toast(t('Request cancelled')); return; }
         // The note popover (or a toast after leaving the chapter) carries the failure and Retry, not the status bar.
         if (!state.pendingReaderRequestId && ownStatus() && !runtime.pipeline?.records.length) setReaderGeneration(null);
+        const failure = failureInfo(error, 'define');
+        // Saved with the story, the request and its Retry are still there after the app closes.
+        if (failure.category === 'connection' && !state.pendingReaderRequestId) {
+          const target = liveVersion(), before = target.waiting;
+          addWaiting(target, { ...waiting, createdAt: new Date().toISOString(), failure });
+          try { persistReaderStory(story); if (sameView()) renderSavedHelp(activeChapter(), activeVersion()); }
+          catch { if (before) target.waiting = before; else delete target.waiting; }
+        }
         if (!sameView()) { toast(localize(connectionError(error) ? UNREACHABLE_MESSAGE : `Could not define: ${error.message}`)); return; }
         if (runtime.pipeline?.records.length && !alongside) { closeWordNote(); renderCheckpointRecovery(); return; }
         const retrySelection = JSON.parse(JSON.stringify(passage));
         showDefinePopover(passage, (item, popover) => {
-          const failure = failureInfo(error, 'define');
           const note = document.createElement('span'); note.setAttribute('role', failure.category === 'connection' ? 'status' : 'alert');
           bindConnectionText(note, () => recoverySummary({ kind: 'define', error: error.message, failure }));
           const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'word-note-view'; retry.textContent = t('Retry');

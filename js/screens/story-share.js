@@ -30,7 +30,7 @@ export function storyForExport(story) {
   if (copy.paths?.length) copy.activePathId = copy.paths[0].id; else delete copy.activePathId;
   for (const chapter of copy.chapters || []) {
     omit(chapter, LEARNER_FIELDS);
-    for (const version of chapter.versions || []) omit(version, LEARNER_FIELDS);
+    for (const version of chapter.versions || []) omit(version, [...LEARNER_FIELDS, 'waiting']);
     if (chapter.help) chapter.help = [];
   }
   return copy;

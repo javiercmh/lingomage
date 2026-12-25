@@ -971,7 +971,7 @@ const {
   renderSavedHelp, showExplanationForHelp
 } = createHelpCards({
   $, activeChapter, activeVersion, cancelGeneration, closeWordNote, createInlineListenButton,
-  explainSelection: (...args) => explainSelection(...args), pendingDeletionBlocked, persistReaderStory,
+  defineSelection: (...args) => defineSelection(...args), explainSelection: (...args) => explainSelection(...args), pendingDeletionBlocked, persistReaderStory,
   profileSnapshot, readerPanel, readerStory, revealCard, showWordNote, SPEECH_LANGUAGES, state, toast,
   wireLongPress, enableConcurrentRequests
 });
@@ -1040,7 +1040,7 @@ const {
 } = createDefineNote({
   $, activeChapter, activeVersion, closeWordNote, LANGUAGES, normalizeChapters, persistReaderStory, readerAi,
   readerPanel, readerStory, releaseInvalidReaderResponse, releaseSavedInference, renderCheckpointRecovery,
-  renderPendingReaderResult, renderReaderGeneration, runtime, savePendingReaderResult, setReaderGeneration,
+  renderPendingReaderResult, renderReaderGeneration, renderSavedHelp, runtime, savePendingReaderResult, setReaderGeneration,
   showWordNote, state, stopBackgroundContext, toast, updateReader, enableConcurrentRequests
 });
 createReaderSelection({
