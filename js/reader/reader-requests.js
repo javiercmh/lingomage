@@ -193,25 +193,38 @@ export function createReaderRequests({
     if (action === 'examples') return { ...value, examples: value.examples.map(example => ({ ...example, translation: spaced(example.translation) })) };
     return { ...value, explanation: spaced(value.explanation), ...(value.contextTranslation ? { contextTranslation: spaced(value.contextTranslation) } : {}) };
   }
-  // The same checks as the pipeline's Examples; Japanese gets its kanji readings from a second request and stays without
-  // them if that one fails.
-  async function readExamples(raw, locale, explaining, loading, config) {
-    const content = validateExamples(parseContent(raw), locale, { requireHighlight: true, explaining });
-    if (baseLanguage(locale) !== 'ja') return content;
-    let released = false;
+  // Japanese examples get their kanji readings from a second request, after they are saved: without them (failed,
+  // cancelled or closed meanwhile) the examples stay as they are.
+  async function addExampleReadings({ story, chapter, version, helpId, item, config }) {
+    const content = { examples: item.examples };
+    let request = null;
+    const viewing = () => state.readerId === story.id && activeChapter().id === chapter.id && activeVersion().id === version.id;
+    const repaint = () => { if (!viewing()) return; const panel = readerPanel(), current = panel.scrollTop; renderSavedHelp(activeChapter(), activeVersion()); panel.scrollTop = current; };
     try {
       const plan = readingPlan(content, 'examples');
-      if (!plan.spans.length) return content;
-      released = true;
+      if (!plan.spans.length) return;
+      request = { storyId: story.id, chapterId: chapter.id, versionId: version.id, helpId, action: 'examples', loading: createHelpLoading('examples', '', { title: t('Adding kanji readings…') }) };
+      state.activeHelpRequest = request; repaint();
+      const raw = await readerAi('examples', { kind: 'readings', languageCode: 'ja', spans: plan.spans }, READING_INSTRUCTIONS, request.loading, { ...config, alongside: true });
+      const { examples } = attachReadings(content, plan, parseContent(raw), 'examples');
+      // The explanation may have been deleted meanwhile; its readings are then dropped.
+      const help = normalizeChapters(story).find(entry => entry.id === chapter.id)?.help?.find(entry => entry.id === helpId);
+      const before = help?.followUps;
+      if (before?.some(entry => entry.id === item.id)) {
+        help.followUps = before.map(entry => entry.id === item.id ? { ...entry, examples } : entry);
+        try { persistReaderStory(story); } catch (error) { help.followUps = before; throw error; }
+      }
       await releaseInvalidReaderResponse();
-      const readings = await readerAi('examples', { kind: 'readings', languageCode: 'ja', spans: plan.spans }, READING_INSTRUCTIONS, loading, { ...config, alongside: true });
-      return attachReadings(content, plan, parseContent(readings), 'examples');
     } catch (error) {
-      if (error.message === 'Request cancelled.') throw error;
-      console.error('Could not add readings to examples', error);
-      // Another tool's reply may have the place by now: wait before these are saved.
-      if (released) await claimSlot(null);
-      return content;
+      if (error.message === 'Request cancelled.') toast(t('Request cancelled'));
+      else console.error('Could not add readings to examples', error);
+      // An error from readerAi has released its request already.
+      if (!error.released) try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
+    } finally {
+      if (request) {
+        if (state.activeHelpRequest === request) state.activeHelpRequest = null;
+        request.loading.remove(); repaint();
+      }
     }
   }
   async function explainSelection(kind = 'explain', action = 'initial', followUp = '', selected = state.readerSelection, onTaskStarted, followUpEdit) {
@@ -277,7 +290,7 @@ export function createReaderRequests({
         const raw = await readerAi(action === 'examples' ? 'examples' : kind, helpInput, helpInstructions(action, locale, explaining), helpRequest.loading, {
           ...config, alongside: true, onTaskStarted
         });
-        const result = action === 'examples' ? await readExamples(raw, locale, explaining, helpRequest.loading, config) : decodeHelp(raw, action, explaining);
+        const result = action === 'examples' ? validateExamples(parseContent(raw), locale, { requireHighlight: true, explaining }) : decodeHelp(raw, action, explaining);
         clearLoading();
         const item = { id: crypto.randomUUID?.() || `help-${Date.now()}`, kind, action, passage: passage.text, start: passage.start, end: passage.end, chapterId: passage.chapterId, versionId: passage.versionId, text: result.explanation || '', followUp, profile: passage.profile, createdAt: new Date().toISOString(), providerId: config.providerId, model: config.model, promptVersion: PROMPT_VERSION, ...explainingField };
         if (action === 'examples') item.examples = result.examples;
@@ -320,6 +333,7 @@ export function createReaderRequests({
           renderSavedHelp(chapter, version); panel.scrollTop = current;
         }
         recordSelectionLookup(passage, action === 'initial' ? 'explain' : action);
+        if (action === 'examples' && baseLanguage(locale) === 'ja') await addExampleReadings({ story, chapter, version, helpId: existingHelp.id, item, config });
       } catch (error) {
         clearLoading();
         // Refused before it started for lack of a connection: close the question sheet, so Retry is not behind it.

@@ -743,34 +743,55 @@ console.log('PASS failed reader release remains recoverable; already-released ho
   console.log('PASS examples run beside a stopped generation');
 }
 
-// Japanese examples beside a stopped generation: readings are added when they arrive, and left out when they fail.
-for (const fails of [false, true]) {
-  const help = { id: 'H', kind: 'explain', passage: '本', start: 0, end: 1, versionId: 'V', text: 'Book.' };
+// Japanese examples beside a stopped generation: saved before their request is released, then given their readings.
+// Without readings (failed, cancelled, not saved, explanation deleted) nothing saved is lost.
+for (const outcome of ['added', 'failed', 'cancelled', 'unsaved', 'deleted']) {
+  const old = { id: 'OLD', action: 'examples', examples: [] }, other = { id: 'OTHER', action: 'detail', text: 'More.' };
+  const help = { id: 'H', kind: 'explain', passage: '本', start: 0, end: 1, versionId: 'V', text: 'Book.', followUps: [old, other] };
   const story = { id: 'S', language: 'ja', chapters: [{ id: 'C', help: [help], versions: [{ id: 'V', story: '本' }] }] };
-  const selected = { storyId: 'S', chapterId: 'C', versionId: 'V', text: '本', start: 0, end: 1, helpId: 'H', profile: {} };
+  const selected = { storyId: 'S', chapterId: 'C', versionId: 'V', text: '本', start: 0, end: 1, helpId: 'H', profile: {}, replaceExamplesIndex: 0, replaceExamplesId: 'OLD' };
   const examples = Array.from({ length: 3 }, () => ({ sentence: '本を読む。', translation: 'I read a book.', highlight: '本' }));
-  let asked = 0, started = 0;
-  resetBridgeAi({ wait: async () => {
-    if (++asked === 1) return JSON.stringify({ examples });
-    if (fails) throw Error('Service failed');
-    return JSON.stringify({ readings: Array.from({ length: 6 }, (_, id) => ({ id, reading: 'よみ' })) });
-  } });
-  const { state, runtime, req } = makeHarness({
+  let asked = 0, started = 0, durable, atReadings;
+  const released = [], loadings = [];
+  const saved = () => durable.chapters[0].help[0]?.followUps;
+  const hasReadings = entry => Boolean(entry.examples[0].segments?.some(part => part.reading));
+  resetBridgeAi({
+    acknowledge: async id => { released.push([id, saved()?.[0].examples.length, saved() ? hasReadings(saved()[0]) : null]); },
+    wait: async () => {
+      if (++asked === 1) return JSON.stringify({ examples });
+      atReadings = structuredClone(durable);
+      if (outcome === 'failed') throw Error('Service failed');
+      if (outcome === 'deleted') { story.chapters[0].help = []; durable = structuredClone(story); }
+      if (outcome === 'cancelled') { await loadings.at(-1).childNodes.at(-1).dispatch('click'); throw Error('Stopped'); }
+      return JSON.stringify({ readings: Array.from({ length: 6 }, (_, id) => ({ id, reading: 'よみ' })) });
+    }
+  });
+  const harness = makeHarness({
     state: { readerId: 'S', readerSelection: selected },
     deps: {
       readerStory: () => story, normalizeChapters: value => value.chapters,
       activeChapter: () => story.chapters[0], activeVersion: () => story.chapters[0].versions[0],
-      persistReaderStory() {}, aiSession: { start: async () => `ja-${++started}` }
+      persistReaderStory: value => { if (outcome === 'unsaved' && asked === 2) throw Error('disk'); durable = structuredClone(value); },
+      createHelpLoading: (...args) => { const loading = harness.cards.createHelpLoading(...args); loadings.push(loading); return loading; },
+      aiSession: { start: async () => `ja-${++started}` }
     }
   });
+  const { state, runtime, req } = harness;
   runtime.pipeline = { busy: false, records: [{ kind: 'create' }] };
   await req.explainSelection('explain', 'examples', '', selected);
-  const saved = help.followUps.at(-1).examples;
-  assert.equal(saved.length, 3, `saved, readings ${fails ? 'failed' : 'ok'}`);
-  assert.equal(Boolean(saved[0].segments?.some(part => part.reading)), !fails);
-  assert.equal(state.pendingReaderResult, null);
-  assert.equal(state.pendingReaderRequestId, null);
-  console.log(`PASS Japanese examples beside a stopped generation, readings ${fails ? 'failing' : 'succeeding'}`);
+  assert.equal(atReadings.chapters[0].help[0].followUps[0].examples.length, 3, 'saved before the readings are asked for');
+  assert.deepEqual(released[0], ['ja-1', 3, false], 'released only after they are saved');
+  assert.deepEqual(released.slice(1).map(([id]) => id), ['ja-2'], 'the readings request is released once');
+  if (outcome === 'deleted') assert.deepEqual(story.chapters[0].help, []);
+  else {
+    assert.deepEqual(help.followUps.map(entry => entry.id === 'OTHER'), [false, true], 'the regenerated set keeps its place');
+    assert.equal(hasReadings(help.followUps[0]), outcome === 'added');
+    assert.deepEqual(saved(), structuredClone(help.followUps));
+  }
+  if (outcome === 'added') assert.equal(released[1][2], true, 'readings are saved before their request is released');
+  assert.equal(state.pendingReaderResult, null); assert.equal(state.pendingReaderRequestId, null);
+  assert.equal(state.activeHelpRequest, null); assert.equal(state.readerHelpBusy, false);
+  console.log(`PASS Japanese examples beside a stopped generation, readings ${outcome}`);
 }
 
 // 16. Define saves its note into the chapter version that is there when the reply arrives, also when a generation
