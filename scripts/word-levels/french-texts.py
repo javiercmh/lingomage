@@ -1,21 +1,30 @@
 #!/usr/bin/env python3
-"""Collects the reading passages of official DELF and DALF sample papers for ranges.mjs (development only; needs
-`pip install pymupdf`).
+"""Collects the reading passages of official French sample papers for ranges.mjs (development only; needs
+`pip install pymupdf`; the one scanned paper also needs the Codex CLI, signed in with `codex login`).
 
 Usage: python scripts/word-levels/french-texts.py .reference-texts
 
-Writes .reference-texts/levelled/fr-exams.json: [{id, level, group, text}]. The papers are France Éducation
-international's, so they stay local and are never committed; they are downloaded once, slowly, from the Fondation
-Esprit Francophonie, which publishes them for candidates.
+Writes .reference-texts/levelled/fr-exams.json: [{id, level, source, group, text}]. The papers are France Éducation
+international's DELF and DALF samples (downloaded from the Fondation Esprit Francophonie and delfdalf.fr, which publish
+them for candidates) and the C1 and C2 certificate papers of Castilla y León's official language schools (from the
+region's education portal). They stay local and are never committed; each is downloaded once, slowly.
 
 One text is the reading material of one exercise: several notices read for the same questions are one text. Only the
 candidate's reading section is used: no instructions, questions, listening or speaking material. Each passage is named
-by the words it starts and ends with; a passage whose layout interleaves questions is given in several pieces.
+by the words it starts and ends with; a passage whose layout interleaves questions is given in several pieces. The
+scanned paper is named by the page areas of its columns instead, and a model transcribes each passage once (ChatGPT
+plan allowance); the transcript is kept beside the download and reused, so later runs give the same text. C2 has few complete texts, so
+its cloze texts are used too, with the gaps filled from the paper's own answer key.
 """
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
+import unicodedata
 import urllib.request
 from pathlib import Path
 
@@ -149,13 +158,87 @@ PAPERS = {
 }
 
 
+DELFDALF = 'http://www.delfdalf.fr/_media/'
+CYL = 'https://www.educa.jcyl.es/es/temas/idiomas-bilinguismo/ensenanzas-idiomas-eoi/'
+CYL_2020 = CYL + 'evaluacion-pruebas-certificacion.ficheros/'
+CYL_2021 = CYL + 'evaluacion-pruebas-certificacion/modelos-pruebas-certificacion-2020-2021.ficheros/'
+CYL_2022 = CYL + 'evaluacion-pruebas-certificacion/modelos-pruebas-certificacion-castilla-leon.ficheros/'
+
+# paper: (level, source, URL, [passage, ...]), passages as above
+MORE_PAPERS = {
+    'c1-old-1': ('C1', 'delf-exams', DELFDALF + 'exemple-1-sujet-complet-dalf-c1-3.pdf', [
+        [('Après les écoles littéraires', 'sa valeur d’ensemble.'), ('On comprend qu', 'tempérament qui s’analyse.')],
+        [('Au cours des années 1970', 'conforment à celles-ci.')],
+        [('Rosalie Little Thunder', 'nous survivrons.»')],
+    ]),
+    'c1-old-2': ('C1', 'delf-exams', DELFDALF + 'exemple-2-sujet-complet-dalf-c1-3.pdf', [
+        [('Plaisir. Le voilà', 'à 50 ans. […]'), ('L’indispensable travail', 'dans l’existence: 30 ans, l’entrée'),
+         ('dans l’âge adulte, et 70 ans', 'qu’on se le dise ! […]')],
+        [('Si tout se passe bien', 'frappent à sa porte.')],
+        [('Plusieurs organisations veulent', 'est donc nécessaire ! […]')],
+        [('L’eau martienne. Voilà', 'on devrait le voir.»')],
+        [('Entretien avec Marcello Coradini', 'pour les bactéries. […]')],
+        [('De l’eau. Gelée', 'affirmer le chercheur.[…]')],
+    ]),
+    'c1-old-3': ('C1', 'delf-exams', DELFDALF + 'exemple-3-sujet-dalf-c1-document-candidat-production-ecrite-sciences.pdf', [
+        [('C’est une nouvelle façon de rechercher', 'un ancêtre commun. […]')],
+        [('Le code-barre génétique', 'en éviter les pièges ?')],
+    ]),
+    'c2-old-1': ('C2', 'delf-exams', DELFDALF + 'exemple-1-sujet-complet-dalf-c2-3.pdf', [
+        [('Abandonnez sans état', 'Jeux pour s’entraîner'), ('à raisonner (Retz)', 'd’être en vacances !')],
+        [('A qui profite le temps estival', 'reste un écolier !')],
+        [('« L’oubli est normal', 'plus facilement accessible ».')],
+    ]),
+    'c1-cyl-2020': ('C1', 'eoi-exams', CYL_2020 + '1451157-FRANC%C3%89S_C1.pdf', [
+        [('De quoi vous réconcilier', 'autant que vous le souhaitez!')],
+    ]),
+    'c1-cyl-2021': ('C1', 'eoi-exams', CYL_2021 + '1523956-FRANC%C3%89S%20C1%20JUNIO%2021.pdf', [
+        [('Plus de la moitié de l’épargne', 'parcours de vie, en somme.')],
+    ]),
+    'c1-cyl-2022': ('C1', 'eoi-exams', CYL_2022 + '1585298-FRANC%C3%89S%20C1%20JUNIO%2022.pdf', [
+        [('Il s’appelle Alexandre Devermont', 'soufre ou la harissa.'), ('Donc il était là', 'déglutir. Non vraiment.')],
+    ]),
+    'c2-cyl-2021': ('C2', 'eoi-exams', CYL_2021 + '1523958-FRANC%C3%89S%20C2%20JUNIO%2021.pdf', [
+        [('Le Figaro. - On évoque', 'symbolisation des conflits. […]')],
+        [('Vidocq naît en 1775', 'le pionnier des'), ('agences de détective privé', 'autres billevesées.')],
+        [('On les envierait presque', 'pas de vagues...')],
+    ]),
+    'c2-cyl-2022': ('C2', 'eoi-exams', CYL_2022 + '1585299-FRANC%C3%89S%20C2%20JUNIO%2022.pdf', [
+        [('Avec la pandémie, on assiste', 'une immersion totale.'), ('Si ces capacités accrues', 'implicitement…')],
+        [('Les milliardaires français savent', 'voire déficitaires…'), ('En 2016, Xavier Niel', 'de grande surface…')],
+    ]),
+}
+
+# (paper, passage number): the words of gaps 1, 2, … in the answer key. Gap 0 is the example, printed beside its gap.
+GAPS = {
+    ('c2-cyl-2021', 2): ['et fait du tintouin.', 'mais la discipline ne le botte pas.', 'n’importe quoi',
+                         'pour nourrir sa marmaille', 'il se fait la belle', 'c’est un bon gars', 'contre une grâce',
+                         'il se nippe en', 'mais respect quand même', 'Malin comme un singe', 'un brin mégalo',
+                         'puis acquitté'],
+    ('c2-cyl-2021', 3): ['comme bon', 'rien n’y a fait', 'en bonne et due forme', 'en loucedé', 'lequel a créé',
+                         'Et ce', 'en catimini', 'contre', 'Et de rappeler'],
+    ('c2-cyl-2022', 2): ['à laquelle', 'pourvu', 'quel que soit', 'de rentrer bredouille', 'moins', 'Après', 'que',
+                         'repartis'],
+}
+
+# The scanned paper: paper: (level, source, URL, [passage, ...]); passage: [(page, (left, top, right, bottom)), ...]
+SCANNED = {
+    'c2-old-2': ('C2', 'delf-exams', DELFDALF + 'exemple-2-sujet-complet-dalf-c2-3.pdf', [
+        [(3, (75, 412, 216, 656)), (3, (220, 412, 363, 656)), (3, (365, 412, 515, 656))],
+        [(4, (73, 183, 219, 512)), (4, (231, 183, 378, 512)), (4, (386, 183, 528, 512)),
+         (5, (75, 83, 222, 605)), (5, (231, 83, 385, 354)), (5, (388, 83, 533, 198))],
+        [(6, (82, 176, 225, 580)), (6, (235, 176, 372, 430)), (6, (385, 176, 523, 372))],
+    ]),
+}
+
+
 def clean(line):
     return re.sub(r'\s+', ' ', line).strip()
 
 
 # Page furniture and answer boxes that fall between two columns of a passage.
 JUNK = re.compile(
-    r'^(?:[ABC](?: *\[\])?|\(\)|\(?\)?|\.{4,}|…+|[\d,]+ points?|\d|\.\.\. .*points?|Page \d.*|SUJET.DÉMO.*|Sujet.démo.*|'
+    r'^(?:[ABC](?: *\[\])?|\(\)|\(?\)?|\.{4,}|…+|[\d,]+ points?|\d{1,3}|DOCUMENT DU CANDIDAT|.PREUVES COLLECTIVES|\.\.\. .*points?|Page \d.*|SUJET.DÉMO.*|Sujet.démo.*|'
     r'DOCUMENT R.SERV.*|D O C U M.*|DELF .*(?:public|junior|scolaire|Prim).*|DELF A\d ?|P[MA]{2}\d+s\d+.*|'
     r'DALF C\d.*|Document \d+|Compr[ée]hension des .crits.*)$', re.I)
 
@@ -163,14 +246,16 @@ JUNK = re.compile(
 def passage_lines(pdf):
     lines = []
     for sheet in pymupdf.open(pdf):
-        text = re.sub(r'\xad\s*', '', sheet.get_text())
+        # Some papers store accents as separate marks.
+        text = re.sub(r'\xad\s*', '', unicodedata.normalize('NFC', sheet.get_text()))
         lines += [line for line in map(clean, text.split('\n')) if line and not JUNK.match(line)]
     return '\n'.join(lines)
 
 
 def cut(text, first, last):
     def find(words, start):
-        return re.compile(r'\s+'.join(map(re.escape, words.split()))).search(text, start)
+        pattern = r'\s+'.join(map(re.escape, words.split()))
+        return re.compile(re.sub("['’]", "['’]", pattern)).search(text, start)
     begin = find(first, 0)
     end = begin and find(last, begin.start())
     if not end:
@@ -204,13 +289,87 @@ def fetched(path, url):
     return path
 
 
+def filled(text, words):
+    for number, word in enumerate(words, 1):
+        text, found = re.subn(rf'_+\s*\(\s*{number}\s*\)(?:\s*_+)?', lambda _: word, text)
+        if found != 1:
+            raise SystemExit(f'Gap {number} ({word!r}) found {found} times')
+    return re.sub(r'_+\s*\(\s*0\s*\)(?:\s*_+)?\s*|(?<=! )0\. ', '', text)
+
+
+TRANSCRIBER = 'gpt-6-luna'
+TRANSCRIPTION = '''The attached images are consecutive columns of one printed French article, in reading order.
+Transcribe them exactly as printed, with the same spelling, accents and punctuation. Never translate, correct, summarize
+or explain anything, and leave nothing out. Put each heading on its own line. Join the lines of one paragraph into a
+single line, also when it runs on into the next column, and join a word that was hyphenated across a line break. Leave
+out footnote numbers, bullets, arrows and end-of-article marks. Reply with the transcription only.'''
+
+
+def transcribed(images):
+    codex = shutil.which('codex')
+    if not codex:
+        raise SystemExit('The scanned paper needs the Codex CLI: install it and run `codex login`.')
+    with tempfile.TemporaryDirectory() as temporary:
+        # A home of its own, holding only the login: no personal instructions or settings reach the request.
+        home, reply = Path(temporary, 'home'), Path(temporary, 'reply.txt')
+        home.mkdir()
+        login = Path(os.environ.get('CODEX_HOME') or Path.home() / '.codex') / 'auth.json'
+        if login.exists():
+            shutil.copy(login, home / 'auth.json')
+        subprocess.run([codex, 'exec', '--ephemeral', '--skip-git-repo-check', '--sandbox', 'read-only',
+                        '--model', TRANSCRIBER, '--cd', temporary, '--output-last-message', str(reply),
+                        '--image', *images, '--', '-'],
+                       input=TRANSCRIPTION, text=True, encoding='utf-8', check=True, capture_output=True,
+                       env={**os.environ, 'CODEX_HOME': str(home)}, timeout=600)
+        # A refreshed login goes back, or the next one would be signed out.
+        if login.exists():
+            shutil.copy(home / 'auth.json', login)
+        return reply.read_text(encoding='utf-8').strip() if reply.exists() else ''
+
+
+def recognised(transcript, pdf, areas):
+    """The text of a scanned passage, one paragraph or heading per line, from its columns."""
+    if transcript.exists():
+        return transcript.read_text(encoding='utf-8')
+    pages = pymupdf.open(pdf)
+    with tempfile.TemporaryDirectory() as temporary:
+        columns = []
+        for number, (page, area) in enumerate(areas):
+            columns.append(f'{temporary}/{number:02}.png')
+            pages[page - 1].get_pixmap(dpi=300, clip=pymupdf.Rect(area)).save(columns[-1])
+        text = unicodedata.normalize('NFC', transcribed(columns))
+    text = '\n'.join(filter(None, map(clean, text.split('\n'))))
+    # A refusal or a cut-off reply is much shorter than the columns it was read from.
+    if len(text.split()) < 60 * len(areas):
+        raise SystemExit(f'Incomplete transcription of {transcript.stem}: {text[:200]!r}')
+    transcript.write_text(text, encoding='utf-8')
+    return text
+
+
 def main(folder):
     texts = []
-    for paper, (level, sub, name, passages) in PAPERS.items():
-        body = passage_lines(fetched(folder / 'fr' / 'delf' / f'{level}__{name}', f'{FILES}{sub}/{name}'))
+    def add(paper, level, source, number, pieces):
+        texts.append({'id': f'{paper}-{number}', 'level': level, 'source': source, 'group': paper,
+                      'text': reflow(pieces)})
+
+    cache = folder / 'fr' / 'delf'
+    listed = [(paper, level, 'delf-exams', cache / f'{level}__{name}', f'{FILES}{sub}/{name}', passages)
+              for paper, (level, sub, name, passages) in PAPERS.items()]
+    listed += [(paper, level, source, cache / f'{level}__{paper}.pdf', url, passages)
+               for paper, (level, source, url, passages) in MORE_PAPERS.items()]
+    for paper, level, source, path, url, passages in listed:
+        body = passage_lines(fetched(path, url))
         for number, pieces in enumerate(passages, 1):
-            text = reflow([cut(body, first, last) for first, last in pieces])
-            texts.append({'id': f'{paper}-{number}', 'level': level, 'group': paper, 'text': text})
+            cuts = [cut(body, first, last) for first, last in pieces]
+            if (paper, number) in GAPS:
+                cuts = filled('\f'.join(cuts), GAPS[paper, number]).split('\f')
+            add(paper, level, source, number, cuts)
+    for paper, (level, source, url, passages) in SCANNED.items():
+        pdf = fetched(cache / f'{level}__{paper}.pdf', url)
+        for number, areas in enumerate(passages, 1):
+            # Already one paragraph per line: reflow() is for lines a layout wrapped.
+            texts.append({'id': f'{paper}-{number}', 'level': level, 'source': source, 'group': paper,
+                          'text': recognised(cache / f'{paper}-{number}.txt', pdf, areas)})
     (folder / 'levelled' / 'fr-exams.json').write_text(json.dumps(texts, ensure_ascii=False, indent=1), encoding='utf-8')
     for text in texts:
         print(f"{text['id']}: {len(text['text'].split())} words")

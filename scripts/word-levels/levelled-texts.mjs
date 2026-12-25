@@ -93,7 +93,7 @@ export async function levelledTexts(folder) {
   for (const {level, text} of await linguaTexts(folder)) texts.push({language: 'fr', source: 'lingua', rank: CEFR.indexOf(level), text});
   const frenchExams = path.join(folder, 'fr-exams.json');
   if (!fs.existsSync(frenchExams)) throw Error(`Missing ${frenchExams}: run scripts/word-levels/french-texts.py first.`);
-  for (const {level, text, group} of JSON.parse(fs.readFileSync(frenchExams, 'utf8'))) texts.push({language: 'fr', source: 'delf-exams', rank: CEFR.indexOf(level), text, group});
+  for (const {level, source, text, group} of JSON.parse(fs.readFileSync(frenchExams, 'utf8'))) texts.push({language: 'fr', source, rank: CEFR.indexOf(level), text, group});
   const passages = new Set();
   for (const {level, examId, exercises} of JSON.parse(await local(path.join(folder, 'ic-uned-rc-es.json'), CERVANTES)).exams) {
     const rank = CEFR.indexOf(level);
