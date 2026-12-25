@@ -59,8 +59,8 @@
   --dot-off: rgba(255, 255, 255, .15);
   --switch-quiet-track: rgba(255, 255, 255, .12);
   --switch-quiet-thumb: #cbd5e1;
-  --switch-quiet-on-track: rgba(122, 167, 255, .35);
-  --switch-quiet-on-thumb: #dbe7ff;
+  --switch-quiet-on-track: var(--accent-strong);
+  --switch-quiet-on-thumb: #fff;
   --switch-quiet-on-ink: #c7d7f5;
   --gloss-underline: rgba(169, 197, 255, .62);
   --gloss-hover: #dbeafe;
@@ -158,8 +158,8 @@
   --dot-off: rgba(15, 23, 42, .18);
   --switch-quiet-track: rgba(15, 23, 42, .18);
   --switch-quiet-thumb: #ffffff;
-  --switch-quiet-on-track: rgba(37, 99, 235, .42);
-  --switch-quiet-on-thumb: #ffffff;
+  --switch-quiet-on-track: var(--accent-strong);
+  --switch-quiet-on-thumb: #fff;
   --switch-quiet-on-ink: #1e40af;
   --gloss-underline: rgba(37, 99, 235, .55);
   --gloss-hover: #1e40af;
