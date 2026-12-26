@@ -196,11 +196,13 @@ export function createOnboarding({
     if (session.explained) cards.push(card('breath', el('p', '', t('Everything is suddenly quiet and still, like a person who stops breathing to listen. The house seems to wait for what comes next.')), actions()));
     if (session.connect && step() === 6) cards.push(connectCard());
     cards.find(node => node.dataset.help === fresh)?.classList.add('reveal-pulse');
+    // The way back that every explanation in a story has is the one to learn.
+    cards.find(node => node.dataset.help === waiting())?.querySelector('.help-show-in-text').classList.add('onboarding-next');
     const lesson = waiting() === 'ink' ? t('This is an explanation. In every story, explanations wait below the text.')
       : waiting() === 'breath' ? t('With an AI service, you can define any word and explain any phrase or sentence.') : '';
     help.hidden = !cards.length;
     help.replaceChildren(el('h3', '', t('Explanations')), ...cards,
-      ...(lesson ? [el('p', 'helper', lesson), button('primary-btn onboarding-back onboarding-next', t('Back to the story'), () => backToStory(waiting()))] : []));
+      ...(lesson ? [el('p', 'helper', lesson)] : []));
   }
   // The explanation the story waits for: returning from it continues.
   const waiting = () => step() === 1 && session.ink ? 'ink' : step() === 3 && session.explained ? 'breath' : '';

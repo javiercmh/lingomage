@@ -1168,7 +1168,6 @@ export default {
   '“And you can already read <level>.”': '„Und du verstehst schon <level>.“',
   '“{language}, good. To write you a story, I need an [AI service|service], through your account or an [API key|key]. {Connect one and I’ll begin|connect}.”': '„{language}, gut. Um dir eine Geschichte zu schreiben, brauche ich einen [KI-Dienst|service], über dein Konto oder einen [API-Schlüssel|key]. {Verbinde einen, dann fange ich an|connect}.“',
   'The ink begins to move.': 'Die Tinte setzt sich in Bewegung.',
-  'Back to the story': 'Zurück zur Geschichte',
   'The ink has not dried yet. So someone was writing here just now, even though nobody lives in the house.': 'Die Tinte ist noch nicht getrocknet. Also hat hier gerade eben jemand geschrieben, obwohl niemand im Haus wohnt.',
   'This is an explanation. In every story, explanations wait below the text.': 'Das ist eine Erklärung. In jeder Geschichte stehen die Erklärungen unter dem Text.',
   'Now tap the highlighted words.': 'Tippe jetzt auf die markierte Stelle.',

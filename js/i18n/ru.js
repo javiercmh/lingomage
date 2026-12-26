@@ -1168,7 +1168,6 @@ export default {
   '“And you can already read <level>.”': '«И вы уже читаете <level>».',
   '“{language}, good. To write you a story, I need an [AI service|service], through your account or an [API key|key]. {Connect one and I’ll begin|connect}.”': '«{language}, хорошо. Чтобы написать вам историю, мне нужен [сервис ИИ|service]: через ваш аккаунт или [ключ API|key]. {Подключите его, и я начну|connect}».',
   'The ink begins to move.': 'Чернила приходят в движение.',
-  'Back to the story': 'Назад к истории',
   'The ink has not dried yet. So someone was writing here just now, even though nobody lives in the house.': 'Чернила ещё влажные. Значит, кто-то писал здесь только что, хотя в доме никто не живёт.',
   'This is an explanation. In every story, explanations wait below the text.': 'Это объяснение. В каждой истории объяснения находятся под текстом.',
   'Now tap the highlighted words.': 'Теперь нажмите на выделенные слова.',

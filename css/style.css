@@ -1794,6 +1794,8 @@ select.field.target-explanation { padding-right: 40px; }
 /* The one thing that continues the story glows. */
 .onboarding-next { border-radius: 4px; animation: onboarding-glow 1.7s ease-in-out infinite; }
 .primary-btn.onboarding-next { border-radius: 12px; }
+.help-show-in-text.onboarding-next { border-radius: 10px; }
+.onboarding-help .help-context-footer:has(.onboarding-next) { padding: 6px 10px 10px; }
 .selection-toolbar .small-btn.onboarding-next { border-radius: 10px; }
 .onboarding-ink > .onboarding-next { animation: onboarding-ink .5s both, onboarding-glow 1.7s 1.2s ease-in-out infinite; animation-delay: calc(var(--i) * 45ms), 1.6s; }
 @keyframes onboarding-glow { 0%, 100% { box-shadow: 0 0 0 3px rgba(122, 167, 255, .4), 0 0 10px 3px rgba(122, 167, 255, .2); } 50% { box-shadow: 0 0 0 5px rgba(122, 167, 255, .7), 0 0 26px 10px rgba(122, 167, 255, .45); } }
