@@ -55,4 +55,31 @@ for (const code of Object.keys(DISPLAY_LANGUAGES).filter(code => code !== 'en'))
   assert.deepEqual(saved().standardizedLevels, { ja: 'N4', de: 'B1' });
   assert.equal(app.el('onboarding-story').children.length, 7, 'then the AI service');
 }
+// A replay can change what was set up before it: remove a language and pick another level.
+{
+  const app = await boot({ 'data/settings.json': JSON.stringify({ onboarding: 'done', targetLanguages: { ja: 'enabled', de: 'enabled' }, languageOrder: ['ja', 'de'], standardizedLevels: { ja: 'N4', de: 'B1' } }) });
+  const saved = () => JSON.parse(app.store.get('file:data/settings.json'));
+  const below = () => app.el('onboarding-below').children, paragraphs = () => app.el('onboarding-story').children;
+  const press = async node => { node.handlers.click.forEach(run => run({})); await new Promise(resolve => setTimeout(resolve, 460)); };
+  const gapIn = paragraph => paragraph.children.flatMap(node => node.children || []).find(node => node.dataset?.gap);
+  await press(app.el('settings-tutorial'));
+  assert.equal(app.el('onboarding-dialog').open, true);
+  assert.equal(paragraphs().length, 1, 'starts with the reading part');
+  await press(paragraphs()[0].children.find(node => node.dataset?.card === 'ink'));
+  await press(app.el('onboarding-help').children[1].children[0].children[1].children[0]);
+  await press(below()[1]);
+  assert.equal(paragraphs().length, 7, 'both levels are known');
+  await press(gapIn(paragraphs()[5]));
+  assert.equal(saved().standardizedLevels.de, 'B1', 'kept until another is chosen');
+  const marked = below().at(-1).children.filter(node => node.attributes['aria-pressed'] === 'true').map(node => node.dataset.choice);
+  assert.deepEqual(marked, ['B1']);
+  await press(below().at(-1).children[3]);
+  assert.deepEqual(saved().standardizedLevels, { ja: 'N4', de: 'B2' });
+  await press(gapIn(paragraphs()[3]));
+  await press(below()[1].children.find(node => node.dataset.choice === 'ja'));
+  assert.deepEqual(Object.keys(saved().targetLanguages), ['de']);
+  await press(below()[2]);
+  assert.equal(paragraphs().length, 6, 'one language, one level');
+  assert.equal(saved().standardizedLevels.ja, 'N4', 'a removed language keeps its level, as in My languages');
+}
 console.log('PASS onboarding: fresh installs only, resumable, saved, and complete tutorial markers in every language');

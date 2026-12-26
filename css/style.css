@@ -1775,6 +1775,7 @@ select.field.target-explanation { padding-right: 40px; }
 .onboarding-choice { display: flex; min-height: 46px; align-items: center; gap: 12px; padding: 8px 15px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; font-weight: 600; text-align: left; }
 .onboarding-choice b { flex: none; min-width: 26px; color: var(--accent-text); font-size: 13px; font-weight: 750; }
 .onboarding-choice[aria-pressed="true"] { border-color: var(--accent-fill); background: var(--accent-fill); color: #fff; }
+.onboarding-choice[aria-pressed="true"] b { color: inherit; }
 .onboarding-below > .primary-btn { margin-top: 4px; }
 .onboarding-choice.is-taken { visibility: hidden; }
 .onboarding-fly { position: fixed; z-index: 40; padding: 8px 14px; border-radius: 14px; background: var(--accent-fill); color: #fff; font-size: 15px; font-weight: 650; pointer-events: none; transition: transform .4s cubic-bezier(.3, .8, .3, 1); }
