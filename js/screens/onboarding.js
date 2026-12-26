@@ -52,24 +52,28 @@ export function createOnboarding({
   };
   const LEVEL_TEXT = () => [t('simple sentences'), t('short everyday texts'), t('everyday stories'), t('detailed stories'), t('complex stories'), t('almost any text')];
 
-  const language = () => state.languageOrder.find(code => state.targetLanguages[code]) || '';
+  // In the order they were chosen; Create starts with the first.
+  const languages = () => state.languageOrder.filter(code => state.targetLanguages[code]);
   const levels = code => LEVELS[code]?.levels || [];
   // Languages are written in lower case inside a sentence, except in German and English.
   const inSentence = name => ['es', 'fr', 'ru'].includes(appLanguage()) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
-  const levelIndex = () => levels(language()).findIndex(level => level.id === state.standardizedLevels[language()]);
+  const levelIndex = code => levels(code).findIndex(level => level.id === state.standardizedLevels[code]);
+  // The language whose level is asked next.
+  const unlevelled = () => languages().find(code => levelIndex(code) < 0);
+  const languageList = () => new Intl.ListFormat(appLanguage(), { type: 'conjunction' }).format(languages().map(code => inSentence(t(LANGUAGES[code]))));
 
-  // 1 word and explanation, 2 Define a word, 3 Explain a phrase, 4 language, 5 level, 6 AI service, 7 done.
+  // 1 word and explanation, 2 Define a word, 3 Explain a phrase, 4 languages, 5 their levels, 6 AI service, 7 done.
   function step() {
     if (!session.read) return 1;
     if (!session.held) return 2;
     if (!session.told) return 3;
-    if (!language()) return 4;
-    if (levelIndex() < 0) return 5;
+    if (!session.chosen || !languages().length) return 4;
+    if (unlevelled()) return 5;
     return state.aiConnected ? 7 : 6;
   }
 
   /* Text */
-  function paragraph(text, fresh) {
+  function paragraph({ text, code }, fresh) {
     const node = el('p', fresh && !calm() ? 'onboarding-ink' : '');
     let index = 0;
     const add = child => { child.style.setProperty('--i', index++); node.append(child); return child; };
@@ -85,7 +89,7 @@ export function createOnboarding({
         else add(el('span', 'onboarding-hold', words)).dataset.hold = id;
       } else if (part[0] === '<') {
         const end = part.indexOf('>') + 1, kept = add(el('span', 'onboarding-keep'));
-        kept.append(gap(part.slice(1, end - 1)), part.slice(end));
+        kept.append(gap(part.slice(1, end - 1), code), part.slice(end));
       } else for (const piece of part.split(/(\s+)/)) {
         if (piece.trim()) add(el('span', '', piece)); else node.append(piece);
       }
@@ -106,13 +110,13 @@ export function createOnboarding({
     node.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); run(); } });
     return node;
   }
-  function gap(kind) {
-    const filled = kind === 'language' ? (language() ? inSentence(t(LANGUAGES[language()])) : '')
-      : levelIndex() >= 0 ? `${LEVEL_TEXT()[levelIndex()]} (${state.standardizedLevels[language()]})` : '';
+  function gap(kind, code) {
+    const filled = kind === 'language' ? languageList()
+      : levelIndex(code) >= 0 ? `${LEVEL_TEXT()[levelIndex(code)]} (${state.standardizedLevels[code]})` : '';
     // A choice made here can be taken back by tapping it; one made earlier is changed in My languages.
-    const own = filled && session.picked[kind];
+    const own = filled && (kind === 'language' ? session.chosen && session.own : session.levelled.has(code));
     const node = el('span', `onboarding-gap${filled ? ' is-filled' : ''}`, filled);
-    if (own) pressable(node, () => undo(kind));
+    if (own) pressable(node, () => undo(kind, code));
     if (!filled) node.setAttribute('aria-label', t('Gap'));
     if (own) node.setAttribute('aria-label', t('{answer}. Change', { answer: filled }));
     node.dataset.gap = kind;
@@ -120,28 +124,37 @@ export function createOnboarding({
   }
 
   /* Page */
-  // The whole story, one paragraph for each step.
-  const pages = () => [
-    t('Mia finds an old [grimoire|book] in her grandmother’s attic. The house has been empty for years. Still, {the ink on the first page is wet|ink}.'),
-    t('She runs a finger along the line, and the letters *shiver|define*.'),
-    t('The whole house *holds its breath|explain*.'),
-    t('New words appear on the page: “I write stories for whoever opens me. You want to read in <language>.”'),
-    t('“And you can already read <level>.”'),
-    t('“{language}, good. To write you a story, I need an [AI service|service], through your account or an [API key|key]. {Connect one and I’ll begin|connect}.”', { language: language() ? t(LANGUAGES[language()]) : '…' }),
-    t('The ink begins to move.')
-  ];
+  // The whole story: one paragraph for each step, and one level sentence for each language.
+  function pages() {
+    const codes = languages(), list = languageList();
+    return [
+      t('Mia finds an old [grimoire|book] in her grandmother’s attic. The house has been empty for years. Still, {the ink on the first page is wet|ink}.'),
+      t('She runs a finger along the line, and the letters *shiver|define*.'),
+      t('The whole house *holds its breath|explain*.'),
+      t('New words appear on the page: “I write stories for whoever opens me. You want to read in <language>.”'),
+      ...(codes.length < 2 ? [{ text: t('“And you can already read <level>.”'), code: codes[0] }]
+        : codes.map(code => ({ text: t('“In {language}, you can already read <level>.”', { language: appLanguage() === 'ru' ? t(LANGUAGES[code]) : inSentence(t(LANGUAGES[code])) }), code }))),
+      t('“{language}, good. To write you a story, I need an [AI service|service], through your account or an [API key|key]. {Connect one and I’ll begin|connect}.”', { language: list ? list.charAt(0).toUpperCase() + list.slice(1) : '…' }),
+      t('The ink begins to move.')
+    ].map(item => typeof item === 'string' ? { text: item } : item);
+  }
+  // How many paragraphs have been reached.
+  function reached() {
+    const now = step(), codes = languages(), extra = Math.max(0, codes.length - 1);
+    return now < 5 ? now : now === 5 ? 5 + codes.indexOf(unlevelled()) : now + extra;
+  }
   const plain = text => text.replace(/[[{*]([^|\]}*]+)\|\w+[\]}*]/g, '$1').replace(/<\w+>/g, '………');
   function paint({ focus = '', still = false } = {}) {
     closeNote(); hideToolbar();
-    const now = step(), fresh = now > painted;
-    painted = now;
-    const text = pages(), shown = text.slice(0, now);
+    const now = step(), count = reached(), fresh = count > painted;
+    painted = count;
+    const text = pages(), shown = text.slice(0, count);
     // A paragraph is written once: painting the same step again shows it without the animation.
     story.replaceChildren(...shown.map((item, index) => paragraph(item, fresh && index === shown.length - 1)));
     story.lang = appLanguage();
     // What is still to come is blurred. It makes the page as long as a real one, so explanations are below the fold;
     // the opening is repeated only for its length.
-    rest.replaceChildren(...(now === 7 ? [] : [...text.slice(now), ...text.slice(0, 2)]).map(item => el('p', '', plain(item))));
+    rest.replaceChildren(...(now === 7 ? [] : [...text.slice(count), ...text.slice(0, 2)]).map(item => el('p', '', plain(item.text))));
     if (now === 6 && !options) loadOptions(); // ready before the card opens
     const stage = now < 4 ? 1 : now < 6 ? 2 : 3;
     [...$('onboarding-progress').children].forEach((dot, index) => dot.classList.toggle('is-on', index < stage));
@@ -158,15 +171,15 @@ export function createOnboarding({
   /* Explanations: the reader's own cards, kept below the text in the order of their passages. */
   const passage = id => story.querySelector(`[data-card="${id}"]`);
   function card(id, ...content) {
-    const node = el('article', 'help-card'), mark = passage(id), text = mark.parentElement.textContent;
+    const node = el('article', 'help-card'), marker = new RegExp(`[{*]([^|{*]+)\\|${id === 'breath' ? 'explain' : id}[}*]`);
     node.tabIndex = -1; node.dataset.help = id;
-    const before = document.createRange(); before.setStart(mark.parentElement, 0); before.setEndBefore(mark);
-    const start = before.toString().length, end = start + mark.textContent.length;
+    const source = pages().find(item => marker.test(item.text)).text, [marked, words] = source.match(marker);
+    const text = plain(source), start = plain(source.slice(0, source.indexOf(marked))).length, end = start + words.length;
     const found = helpContext(text, start, end), from = start - found.selectionStart;
     const quote = el('p', 'help-quote story-text'); quote.lang = appLanguage();
     renderHighlightedText(quote, text, null, start, end, from + found.sentence.length - found.sentence.trimStart().length, from + found.sentence.length);
     const context = el('div', 'help-context'), footer = el('div', 'help-context-footer');
-    footer.append(createShowInTextButton(mark.textContent, () => backToStory(id)));
+    footer.append(createShowInTextButton(words, () => backToStory(id)));
     context.append(quote, footer);
     node.append(context, ...content);
     return node;
@@ -218,24 +231,29 @@ export function createOnboarding({
     if (now === 4) {
       // The language someone reads the app in comes last: it is the least likely one to learn.
       const codes = Object.keys(LANGUAGES).sort((a, b) => a.startsWith(appLanguage()) - b.startsWith(appLanguage()));
-      return [hint(t('Fill the gap: what do you want to learn?')), choices('', codes.map(code => ({ label: inSentence(t(LANGUAGES[code])), run: () => pickLanguage(code) })))];
+      const next = button('primary-btn', INTRO[appLanguage()].next, () => { session.chosen = true; paint(); });
+      next.disabled = !languages().length;
+      return [hint(t('Fill the gap: what do you want to learn? You can choose several.')),
+        choices('', codes.map(code => ({ id: code, pressed: !!state.targetLanguages[code], label: inSentence(t(LANGUAGES[code])), run: () => toggleLanguage(code) }))), next];
     }
     if (now === 5) {
-      const script = { ja: t('You need to read hiragana and katakana.'), ru: t('You need to read Cyrillic.') }[language()];
+      const code = unlevelled(), script = { ja: t('You need to read hiragana and katakana.'), ru: t('You need to read Cyrillic.') }[code];
       return [hint(t('Fill the gap: what fits you best?')), ...(script ? [el('p', 'helper onboarding-script', script)] : []),
-        choices('is-levels', levels(language()).map((level, index) => ({ code: level.id, label: LEVEL_TEXT()[index], run: () => pickLevel(level.id) })))];
+        choices('is-levels', levels(code).map((level, index) => ({ code: level.id, label: LEVEL_TEXT()[index], run: () => pickLevel(code, level.id) })))];
     }
     if (now === 6) return [hint(t('Tap the highlighted words to connect.'))];
     const lines = el('div', 'onboarding-lines'); lines.setAttribute('aria-hidden', 'true');
     lines.append(el('span'), el('span'), el('span'));
-    return [lines, button('primary-btn onboarding-next', state.stories.length ? t('Create a story') : t('Write my first story'), () => finish())];
+    return [lines, ...(languages().length > 1 ? [el('p', 'helper onboarding-script', t('Each story is in one language. You choose it in Create.'))] : []),
+      button('primary-btn onboarding-next', state.stories.length ? t('Create a story') : t('Write my first story'), () => finish())];
   }
   // One thing glows at a time: whatever continues the story.
   function point() {
     const now = step();
     const next = now === 1 && !session.ink ? story.querySelector(session.noted ? '[data-card="ink"]' : '[data-note="book"]')
       : now === 2 || (now === 3 && !session.explained) ? story.querySelector('[data-hold]')
-        : now === 4 ? story.querySelector('[data-gap="language"]') : now === 5 ? story.querySelector('[data-gap="level"]')
+        : now === 4 ? (languages().length ? below.querySelector('.primary-btn') : story.querySelector('[data-gap="language"]'))
+          : now === 5 ? story.querySelector('.onboarding-gap:not(.is-filled)')
           : now === 6 && !session.connect ? story.querySelector('[data-card="connect"]') : null;
     story.querySelectorAll('.onboarding-next').forEach(node => node.classList.remove('onboarding-next'));
     next?.classList.add('onboarding-next');
@@ -311,7 +329,8 @@ export function createOnboarding({
     const group = el('div', `onboarding-choices ${className}`.trim());
     group.setAttribute('role', 'group');
     for (const item of items) {
-      const choice = button('onboarding-choice', undefined, () => fly(choice, item.label, item.run));
+      const choice = button('onboarding-choice', undefined, () => item.pressed ? item.run() : fly(choice, item.label, item.run));
+      if (item.pressed !== undefined) { choice.setAttribute('aria-pressed', String(item.pressed)); choice.dataset.choice = item.id; }
       if (item.code) choice.append(el('b', '', item.code));
       choice.append(el('span', '', item.label));
       group.append(choice);
@@ -320,7 +339,7 @@ export function createOnboarding({
   }
   let flying = false;
   function fly(from, label, done) {
-    const target = story.querySelector('.onboarding-gap:not(.is-filled)');
+    const target = story.querySelector('.onboarding-gap:not(.is-filled)') || story.querySelector('[data-gap="language"]');
     if (flying) return;
     if (calm() || !target) { done(); return; }
     flying = true;
@@ -332,24 +351,32 @@ export function createOnboarding({
     ghost.style.transform = `translate(${end.left - start.left}px, ${end.top - start.top - 6}px)`;
     setTimeout(() => { flying = false; ghost.remove(); if (dialog.open) done(); }, 420);
   }
-  function save() { const saved = trySaveSettings(); onLanguagesChanged(language()); return saved; }
-  function pickLanguage(code) {
-    state.targetLanguages[code] = 'enabled';
-    state.languageOrder = [code, ...state.languageOrder.filter(item => item !== code)];
-    session.picked.language = true;
+  function save() { const saved = trySaveSettings(); onLanguagesChanged(languages()[0] || ''); return saved; }
+  function toggleLanguage(code) {
+    session.own = true;
+    if (state.targetLanguages[code]) {
+      delete state.targetLanguages[code];
+      if (session.levelled.delete(code)) delete state.standardizedLevels[code];
+    } else {
+      const before = languages();
+      state.targetLanguages[code] = 'enabled';
+      state.languageOrder = [...before, code, ...state.languageOrder.filter(item => item !== code && !before.includes(item))];
+    }
+    save(); paint();
+    below.querySelector(`[data-choice="${code}"]`)?.focus({ preventScroll: true });
+    reveal(below.lastElementChild, 'nearest'); // a longer list can push Continue out of view
+  }
+  function pickLevel(code, id) {
+    state.standardizedLevels[code] = id;
+    session.levelled.add(code);
     save(); paint();
   }
-  function pickLevel(id) {
-    state.standardizedLevels[language()] = id;
-    session.picked.level = true;
-    save(); paint();
-  }
-  function undo(kind) {
-    const code = language();
-    if (session.picked.level) { delete state.standardizedLevels[code]; session.picked.level = false; }
-    if (kind === 'language') { delete state.targetLanguages[code]; session.picked.language = false; }
+  // The languages open again with the choice kept; a level is asked again for its language only.
+  function undo(kind, code) {
+    if (kind === 'language') session.chosen = false;
+    else { delete state.standardizedLevels[code]; session.levelled.delete(code); save(); }
     session.connect = false;
-    painted = 0; save(); paint();
+    painted = 0; paint();
   }
 
   /* AI service */
@@ -406,12 +433,14 @@ export function createOnboarding({
   $('onboarding-restore').addEventListener('click', () => openRestore());
 
   /* Opening and closing */
-  const blank = () => ({ noted: false, ink: false, read: false, defined: false, held: false, explained: false, told: false, connect: false, picked: { language: false, level: false } });
+  const blank = () => ({ noted: false, ink: false, read: false, defined: false, held: false, explained: false, told: false, connect: false,
+    // Languages: confirmed, chosen in this tutorial, and those whose level was.
+    chosen: languages().length > 0, own: false, levelled: new Set() });
   function open({ again = false } = {}) {
     if (state.storageBlocked) return;
     replay = again; session = blank(); options = null; chosen = appLanguage();
-    // Interrupted after choosing a language: the reading part is done.
-    if (!again && language()) { session.noted = session.ink = session.read = session.held = session.told = true; session.picked = { language: true, level: levelIndex() >= 0 }; }
+    // Interrupted after choosing a language: the reading part is done, and the languages are confirmed once one has a level.
+    if (!again && languages().length) { session.noted = session.ink = session.read = session.held = session.told = true; session.own = true; session.levelled = new Set(languages().filter(code => levelIndex(code) >= 0)); session.chosen = session.levelled.size > 0; }
     if (!dialog.open) dialog.showModal();
     show(again || state.onboarding === 'story' ? 'story' : 'language');
   }
@@ -421,7 +450,7 @@ export function createOnboarding({
     state.onboarding = 'done';
     if (first) trySaveSettings();
     dialog.close();
-    onFinish({ language: language(), leave });
+    onFinish({ leave });
   }
   // Back closes a note, then returns to the display languages, or to Settings when replaying.
   function stepBack() {
@@ -438,7 +467,7 @@ export function createOnboarding({
   return {
     open,
     // An AI service was connected or removed.
-    sync() { if (dialog.open && session && !$('onboarding-reader').hidden) { if (step() !== painted) paint(); else if (session.connect) loadOptions(); } },
+    sync() { if (dialog.open && session && !$('onboarding-reader').hidden) { if (reached() !== painted) paint(); else if (session.connect) loadOptions(); } },
     canGoBack: () => dialog.open && ($('onboarding-language').hidden || !note.hidden),
     back: stepBack
   };

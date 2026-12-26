@@ -8,13 +8,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 let run = 0;
 
 function createElement(registry, document, id = '') {
-  const values = {id, children: [], dataset: {}, style: {}, hidden: false, open: false, disabled: false, value: '', textContent: '', className: '', checked: false, handlers: {}, attributes: {}, classes: new Set()};
+  const values = {id, children: [], dataset: {}, style: {setProperty() {}}, hidden: false, open: false, disabled: false, value: '', textContent: '', className: '', checked: false, handlers: {}, attributes: {}, classes: new Set()};
   const stub = function () {};
   const element = new Proxy(stub, {
     get(_, key) {
       if (key === Symbol.toPrimitive) return () => '';
       if (key === 'then') return undefined;
       if (key === 'options' || key === 'childNodes') return values.children;
+      if (key === 'lastElementChild') return values.children.at(-1) ?? null;
       if (key === 'append') return (...nodes) => { values.children.push(...nodes); };
       if (key === 'replaceChildren') return (...nodes) => { values.children = nodes; };
       if (key === 'showModal') return () => { values.open = true; };

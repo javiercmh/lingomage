@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.17.1",
+  "version": "1.17.2",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -314,6 +314,7 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.17.2": ["Choose several languages in the tutorial, with a reading level for each"],
       "1.17.1": ["Practise Define on a word and Explain on a phrase in the tutorial, with explanations that look like those in your stories"],
       "1.17.0": [
         "Start by choosing your display language",

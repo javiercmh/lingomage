@@ -31,9 +31,28 @@ assert.equal((await boot({ 'data/stories.json': '{broken' })).el('onboarding-dia
 const source = readFileSync(new URL('../js/screens/onboarding.js', import.meta.url), 'utf8');
 const markers = text => [...text.matchAll(/\|(\w+)[\]}*]|<(language|level)>/g)].map(match => match[1] || match[2]).sort();
 const texts = [...source.matchAll(/(?<![\w.$])t\('([^'\n]+)'/g)].map(match => match[1]).filter(text => markers(text).length);
-assert.deepEqual(texts.flatMap(markers).sort(), ['book', 'connect', 'define', 'explain', 'ink', 'key', 'language', 'level', 'service'], 'the story has each marker once');
+assert.deepEqual(texts.flatMap(markers).sort(), ['book', 'connect', 'define', 'explain', 'ink', 'key', 'language', 'level', 'level', 'service'], 'each marker once, and the level for one language and for several');
 for (const code of Object.keys(DISPLAY_LANGUAGES).filter(code => code !== 'en')) {
   const catalog = (await import(`../js/i18n/${code}.js`)).default;
   for (const text of texts) assert.deepEqual(markers(catalog[text]), markers(text), `${code}: ${text}`);
+}
+// Several languages: resumed at the choice, confirmed together, then one level each.
+{
+  const app = await boot({ 'data/settings.json': JSON.stringify({ onboarding: 'story', targetLanguages: { ja: 'enabled' }, languageOrder: ['ja', 'de', 'es'] }) });
+  const saved = () => JSON.parse(app.store.get('file:data/settings.json'));
+  const controls = () => app.el('onboarding-below').children;
+  const press = async node => { node.handlers.click.forEach(run => run({})); await new Promise(resolve => setTimeout(resolve, 460)); };
+  const chip = code => controls()[1].children.find(node => node.dataset.choice === code);
+  assert.equal(chip('ja').attributes['aria-pressed'], 'true');
+  await press(chip('ru')); await press(chip('de')); await press(chip('ru'));
+  assert.deepEqual(Object.keys(saved().targetLanguages), ['ja', 'de'], 'a second tap takes a language back');
+  assert.deepEqual(saved().languageOrder.filter(code => saved().targetLanguages[code]), ['ja', 'de'], 'in the order they were chosen');
+  await press(controls()[2]);
+  assert.equal(app.el('onboarding-story').children.length, 5, 'one level sentence at a time');
+  await press(controls().at(-1).children[1]);
+  assert.equal(app.el('onboarding-story').children.length, 6);
+  await press(controls().at(-1).children[2]);
+  assert.deepEqual(saved().standardizedLevels, { ja: 'N4', de: 'B1' });
+  assert.equal(app.el('onboarding-story').children.length, 7, 'then the AI service');
 }
 console.log('PASS onboarding: fresh installs only, resumable, saved, and complete tutorial markers in every language');
