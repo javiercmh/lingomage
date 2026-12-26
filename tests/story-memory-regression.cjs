@@ -67,6 +67,14 @@ const loading={querySelector:()=>({textContent:''})};
  assert.equal(m2.events.find(e=>e.id==='E2').importance,'major');assert.deepEqual(m2.facts,[]);assert.deepEqual(m2.situation,['Mia opens the bakery.'],'lists the answer does not mention stay as they are');
  assert.deepEqual(r2.report.rejected,['correction of B1: unknown belief']);assert.equal(r2.report.droppedLinks,2);
  assert.deepEqual(m1.events.length,2,'the previous memory is not modified');
+ { // Someone known by a description is remembered, and gets the name once a chapter gives it.
+  const met=c.applyUpdate(emptyMemory(),JSON.stringify({newCharacters:[{ref:'c1',name:'the neighbour at supper',asWritten:'his neighbour',about:'made room'}]}),{chunk:'He thanked his neighbour.'});
+  assert.equal(met.memory.characters[0].name,'the neighbour at supper');
+  const named=c.applyUpdate(met.memory,JSON.stringify({characterUpdates:[{id:'C1',name:'Mia',asWritten:'Mia'}]}),{chunk:'“I am Mia,” she said.'});
+  assert.deepEqual(named.memory.characters,[{id:'C1',name:'Mia',asWritten:'Mia',about:'made room'}]);assert.equal(named.report.droppedLinks,0);
+  const wrong=c.applyUpdate(met.memory,JSON.stringify({characterUpdates:[{id:'C1',name:'Otto'}]}),{chunk:'“I am Mia,” she said.'});
+  assert.equal(wrong.memory.characters[0].name,'the neighbour at supper');assert.equal(wrong.report.rejected.length,1);
+ }
  const ru1=c.applyUpdate(emptyMemory(),JSON.stringify({newCharacters:[{ref:'c1',name:'Natasha',asWritten:'Наташа'}]}),{chunk:'Мы ждали Наташи весь вечер.'});
  assert.equal(ru1.memory.characters.length,1,'inflected names match by stem');
 

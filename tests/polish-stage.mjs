@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
-import {B2_PERSPECTIVES, B2_TONES, C1_PERSPECTIVES, C1_TONES, C2_FIRST_VOICES, C2_THIRD_VOICES, NARRATIVE_VOICES, literaryVoices, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, chapterInput, chapterInstructions, followsChapters, polishInstructions, recentStoryNames, storyInstructions, storyPerspective, storyTones} from '../js/generation/prompts.js';
+import {B2_PERSPECTIVES, B2_TONES, C1_PERSPECTIVES, C1_TONES, C2_FIRST_VOICES, C2_THIRD_VOICES, NARRATIVE_VOICES, literaryVoices, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, chapterInput, chapterInstructions, followsChapters, polishInstructions, recentStoryNames, storyInstructions, storyPerspective, storyTones, storylineBefore, writerPlan} from '../js/generation/prompts.js';
 import {decodePlan} from '../js/generation/story-generation.js';
 import {validatePolish} from '../js/generation/learning-validation.js';
 import {progressSteps} from '../js/generation/generation-progress.js';
@@ -12,9 +12,9 @@ import {validCheckpoints} from '../js/core/workspace-storage.js';
 const draft = {title: 'Der Zug', story: 'Anna wartet am Bahnhof. Der Zug kommt nicht.'};
 const polished = {title: 'Der Zug', story: 'Anna tritt am Bahnhof auf der Stelle. Vom Zug keine Spur.'};
 const plan = {vocabulary: [], grammar: [], guidance: ''};
-async function run({difficulty = 'C1', kind = 'create', reply = polished, retryBroken = false, levelCheck, lookedUpWords, plannedBefore} = {}) {
+async function run({difficulty = 'C1', kind = 'create', reply = polished, retryBroken = false, levelCheck, lookedUpWords, plannedBefore, storyline, planned = plan} = {}) {
   const inputs = []; let durable = [], time = 0, result = null;
-  const replies = {'language-plan': plan, [kind]: draft, polish: reply, notes: {glossary: [{word: 'Zug', meaning: 'train', at: [1, 'Zug']}]}};
+  const replies = {'language-plan': planned, [kind]: draft, polish: reply, notes: {glossary: [{word: 'Zug', meaning: 'train', at: [1, 'Zug']}]}};
   const records = [];
   const pipeline = createPipeline({
     records, levelCheck, now: () => time += 1000, persist(value) { durable = structuredClone(value); },
@@ -25,7 +25,7 @@ async function run({difficulty = 'C1', kind = 'create', reply = polished, retryB
     },
     apply(op) { result = op.result; }
   });
-  const op = pipeline.create({planned: kind !== 'examples', kind, language: 'de', ...(kind === 'create' ? {} : {target: {}}), ...(lookedUpWords ? {lookedUpWords} : {}), ...(plannedBefore ? {plannedBefore} : {}), input: {language: 'German', languageCode: 'de', difficulty, levelDescription:'Level guide', scopeDescription:'Scene guide', languageExpectations: 'Austrian German', topic: 'A train'}, config: {providerId: 'p', model: 'main', light: {model: 'light', reasoning: ''}, retryBroken}, instructions: 'Story'});
+  const op = pipeline.create({planned: kind !== 'examples', kind, language: 'de', ...(kind === 'create' ? {} : {target: {}}), ...(lookedUpWords ? {lookedUpWords} : {}), ...(plannedBefore ? {plannedBefore} : {}), ...(storyline ? {storyline} : {}), input: {language: 'German', languageCode: 'de', difficulty, levelDescription:'Level guide', scopeDescription:'Scene guide', languageExpectations: 'Austrian German', topic: 'A train'}, config: {providerId: 'p', model: 'main', light: {model: 'light', reasoning: ''}, retryBroken}, instructions: 'Story'});
   let error; try { await pipeline.run(op); } catch (e) { error = e; }
   return {op, inputs, error, durable, result, kinds: inputs.map(item => item.kind)};
 }
@@ -133,11 +133,18 @@ for (const level of ['B2', 'N2']) {
 { // C2 (PED-004): voice, register and unstated meaning at every stage, not harder words; other levels keep their prompts.
   const c2 = {plan: planInstructions('en-US', 'en', 'C2'), story: storyInstructions('English', 'C2', 'Guide.', 'en-US'), polish: polishInstructions('English', 'en-US', 'C2'), notes: notesInstructions('standard', 'en-US', 'en', 'C2')};
   for (const text of ['the narrative voice', 'that of the earlier prose', 'suggestedVoices', 'suggestedPerspective', 'equally distinctive voice', 'differ in register', 'that nobody states', 'must not give away']) assert.ok(c2.plan.includes(text), text);
-  for (const text of ['distinct voice', 'shift of register', 'Never state or explain it', 'without a dictionary', 'never obscure words', 'deliberately elliptical or irregular', 'wishes about style or tone come first']) assert.ok(c2.story.includes(text), text);
-  assert.doesNotMatch(c2.story, /Prefer clear references/);
-  assert.match(c2.story, /at least as rich and precise as in a C1 story/);
-  for (const text of ['Protect what the story leaves unsaid', 'only where it belongs to that voice', 'Keep the plot', 'no pile-up of idioms']) assert.ok(c2.polish.includes(text), text);
-  assert.doesNotMatch(c2.polish, /less common verb|no archaic/);
+  for (const text of ['distinct voice', 'shift of register', 'Never state or explain it', 'without a dictionary', 'Never use obscure words', 'deliberately elliptical', 'what is at stake are clear at first reading', 'wishes about style or tone come first']) assert.ok(c2.story.includes(text), text);
+  { // C2 adds to C1 and drops none of its rules, except the limit to contemporary standard language.
+    const c1 = {plan: planInstructions('en-US', 'en', 'C1'), story: storyInstructions('English', 'C1', 'Guide.', 'en-US'), polish: polishInstructions('English', 'en-US', 'C1')};
+    const sentences = text => text.replaceAll('C1', 'C2').split(/(?<=[.!?]) /);
+    const lost = key => sentences(c1[key]).filter(sentence => !c2[key].includes(sentence));
+    assert.deepEqual(lost('story'), ['Follow the perspective and tone in languagePlan.guidance when present, keeping contemporary standard language.']);
+    assert.deepEqual(lost('polish').map(text => text.slice(0, 40)), ['Every change must be natural in its cont']);
+    assert.ok(lost('plan').every(text => /suggestedTones|contemporary standard language/.test(text)), lost('plan').join(' | '));
+    for (const level of ['C1', 'C2', 'N1']) assert.doesNotMatch(planInstructions('', 'en', level), /familiar surrounding language|nearby clue/);
+  }
+  for (const text of ['Protect the motive or feeling the story leaves unsaid', 'only where it belongs to that voice', 'Keep the plot', 'no pile-up of idioms']) assert.ok(c2.polish.includes(text), text);
+  assert.doesNotMatch(c2.polish, /no archaic/);
   assert.match(c2.notes, /never reveal what the story leaves unstated/);
   for (const level of ['B2', 'C1', 'N1', '']) {
     if (!level) assert.equal(planInstructions('en-US', 'en', level).split(' story holds ')[0], planInstructions('en-US').split(' story holds ')[0]);
@@ -175,7 +182,7 @@ for (const level of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'N5', 'N4', 'N3', 'N2',
   assert.match(prompt, /Let the misunderstanding carry forward if it serves the story/);
   assert.match(prompt, /Keep established facts consistent across narration and dialogue, making changes clear/);
   assert.equal(prompt.includes('Keep the plot easy to follow at this level'), ['B1', 'B2', 'N3', 'N2'].includes(level), level);
-  if (level !== 'C2') assert.match(planInstructions('', 'en', level), /enough clues to understand consequential mistakes/);
+  assert.match(planInstructions('', 'en', level), /Give every character who speaks a name.*enough clues to understand consequential mistakes/);
   for (const text of [prompt, polishInstructions(language, '', level)]) assert.match(text, /Preserve the turn, its consequence/);
 }
 assert.equal(new Set(Array.from({length: 300}, (_, i) => narrativeVoice(`story-${i}`))).size, NARRATIVE_VOICES.length, 'every voice can come up');
@@ -263,6 +270,22 @@ for (const language of ['German', 'English', 'Spanish', 'Russian', 'Japanese']) 
   assert.match(inputs[0].instructions, /plannedBefore lists the vocabulary already planned/);
   for (const later of inputs.slice(1)) { assert.equal(later.plannedBefore, undefined); assert.doesNotMatch(later.instructions, /plannedBefore/); }
   assert.doesNotMatch(planInstructions('de-DE', 'en', 'C1'), /plannedBefore/);
+}
+{ // The storyline (PED-004) goes from one plan to the next and to no other request.
+  const storyline = {question: 'q', change: 'c', next: 'n'}, story = {names: [], characters: [], goal: '', turn: '', payoff: '', events: ['e'], openThread: ''};
+  const {op, inputs} = await run({kind: 'continue', storyline, planned: {...plan, story: {storyline, ...story}}});
+  assert.deepEqual(inputs[0].storyline, storyline);
+  assert.deepEqual(op.plan.story.storyline, storyline, 'the plan is saved with it');
+  for (const later of inputs.slice(1)) { assert.equal(later.storyline, undefined); assert.equal(later.languagePlan.story?.storyline, undefined, later.kind); assert.doesNotMatch(later.instructions, /storyline/); }
+  assert.deepEqual(inputs[1].languagePlan.story, story, 'the writer gets the other facts');
+  assert.equal(writerPlan(plan), plan); assert.equal(writerPlan(null), null);
+  for (const kind of ['continue', 'rewrite']) for (const level of ['A1', 'B1', 'C2']) assert.match(planInstructions('', 'en', level, {kind}), /storyline, an object of short English notes.*prompt always comes first.*has had no name returns/);
+  assert.doesNotMatch(planInstructions('', 'en', 'C2'), /storyline/);
+  for (const value of [undefined, 'text', {change: 'c'}]) assert.equal(decodePlan(JSON.stringify({...plan, story: {...story, storyline: value}}), 'de').story.storyline, undefined);
+  const chapters = [1, 2].map(n => ({id: `c${n}`, versions: [{id: `v${n}`, ...(n === 1 ? {languagePlan: {story: {storyline}}} : {})}]})), entries = [1, 2].map(n => ({chapterId: `c${n}`, versionId: `v${n}`}));
+  assert.deepEqual(storylineBefore(chapters, entries.slice(0, 1)), storyline);
+  assert.equal(storylineBefore(chapters, entries), null, 'an older chapter’s storyline is out of date');
+  assert.equal(storylineBefore(chapters, []), null);
 }
 console.log('PASS polish stage: every level, level-check findings, English story plan, saved draft, one visible writing step, length check and locale prompt');
 
