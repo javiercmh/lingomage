@@ -1,4 +1,5 @@
 // Pure help-context helpers and safe text/highlight rendering for reader explanation cards. PED-002.
+import { localize, t } from '../core/i18n.js';
 import { getCanonicalSelection, japaneseSegments } from './reader-text.js';
 
 // PED-002: retain the exact fragment and locate it in canonical context.
@@ -72,6 +73,18 @@ export function renderHighlightedText(container, canonical, segments, highlightS
       event.clipboardData?.setData('text/plain', selection.text); event.preventDefault();
     });
   }
+}
+
+// The way from an explanation back to its passage, in the corner of the quoted context.
+export function createShowInTextButton(quoted, run) {
+  const chars = Array.from(String(quoted || '').replace(/\s+/g, ' ').trim());
+  const passage = chars.length > 60 ? `${chars.slice(0, 59).join('').trimEnd()}…` : chars.join('');
+  const show = document.createElement('button'); show.type = 'button'; show.className = 'help-show-in-text';
+  show.setAttribute('aria-label', passage ? localize(`Show in text: “${passage}”`) : t('Show in text'));
+  const label = document.createElement('span'); label.textContent = t('Show in text');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', 'M12 19V5M6 11l6-6 6 6'); svg.append(path);
+  show.append(label, svg); show.addEventListener('click', run); return show;
 }
 
 // Render a deliberately small formatting subset without interpreting HTML.

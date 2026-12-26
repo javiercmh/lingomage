@@ -1776,13 +1776,16 @@ select.field.target-explanation { padding-right: 40px; }
 .onboarding-choice b { flex: none; min-width: 26px; color: var(--accent-text); font-size: 13px; font-weight: 750; }
 .onboarding-choice.is-taken { visibility: hidden; }
 .onboarding-fly { position: fixed; z-index: 40; padding: 8px 14px; border-radius: 14px; background: var(--accent-fill); color: #fff; font-size: 15px; font-weight: 650; pointer-events: none; transition: transform .4s cubic-bezier(.3, .8, .3, 1); }
-.onboarding-below .help-card p { margin: 8px 0 0; font-size: 15px; }
-.onboarding-below .help-card .helper { font-size: 13px; }
-.onboarding-below .help-card .onboarding-quote { margin: 0; color: var(--accent-ink); font-weight: 650; }
-.onboarding-below .help-card .primary-btn, .onboarding-below .help-card .service-picker-list { margin-top: 14px; }
-.onboarding-below .help-card .share-row svg { flex: none; width: 18px; height: 18px; }
-.onboarding-below .help-card .share-row .service-picker-chevron { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.onboarding-below .help-card .onboarding-link { margin: 8px 0 -8px -8px; }
+.reader-panel .onboarding-rest { margin: 12px 0 0; font-size: 19px; line-height: 1.85; white-space: normal; opacity: .55; filter: blur(5px); user-select: none; -webkit-user-select: none; pointer-events: none; }
+.onboarding-rest p { margin: 0 0 12px; }
+.onboarding-help { margin: 20px 0 24px; }
+.onboarding-help > h3 { margin: 0 2px; color: var(--ink); font-size: 19px; font-weight: 700; }
+.onboarding-help > * { scroll-margin: 24px; }
+.onboarding-help > .helper { margin: 0 2px; }
+.onboarding-help .service-picker-list { margin-top: 14px; }
+.onboarding-help .help-card .share-row svg { flex: none; width: 18px; height: 18px; }
+.onboarding-help .help-card .share-row .service-picker-chevron { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.onboarding-help .help-card .onboarding-link { margin: 8px 0 -8px -8px; }
 .onboarding-lines { display: grid; gap: 12px; margin: 4px 0 10px; }
 .onboarding-lines span { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--skeleton-base) 0%, var(--skeleton-shine) 50%, var(--skeleton-base) 100%); background-size: 200% 100%; animation: skeleton-shimmer 1.3s linear infinite; }
 .onboarding-lines span:last-child { width: 60%; }

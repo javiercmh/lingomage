@@ -1,7 +1,8 @@
 // First launch: choose the display language, then a short tutorial story that teaches the reader's own gestures (word
-// note, explanation, press and hold), asks for a language and level as gaps in the text, and leads to an AI service.
+// note, explanation, press and hold to Define and to Explain), asks for a language and level as gaps in the text, and leads to an AI service.
 // Settings replays it. The story is interface text (js/i18n), not a saved story: nothing here makes an AI request.
 import { DISPLAY_LANGUAGES, appLanguage, resolveAppLanguage, t } from '../core/i18n.js';
+import { createShowInTextButton, helpContext, renderHighlightedText } from '../reader/help-context.js';
 
 // Shown before a catalog is loaded for the language being tapped, so each one carries its own wording.
 const INTRO = {
@@ -19,14 +20,14 @@ export function needsOnboarding(settings, stories) {
   return !stories.length && settings.languageSetupDismissed !== true && !Object.keys(settings.targetLanguages || {}).length;
 }
 
-// Tutorial text: [word|note], {phrase|card}, *held word* and <gap>.
+// Tutorial text: [word|note], {phrase|card}, *words to press and hold|define or explain* and <gap>.
 const TOKENS = /(\[[^\]]+\]|\{[^}]+\}|\*[^*]+\*|<(?:language|level)>[^\s\p{L}]*)/u;
 
 export function createOnboarding({
   $, LANGUAGES, LEVELS, state, trySaveSettings, reload, aiOptions, connectAi, openAiSetup, openRestore, restoreAvailable,
   onLanguagesChanged, onFinish
 }) {
-  const dialog = $('onboarding-dialog'), story = $('onboarding-story'), below = $('onboarding-below'), note = $('onboarding-note');
+  const dialog = $('onboarding-dialog'), story = $('onboarding-story'), rest = $('onboarding-rest'), below = $('onboarding-below'), help = $('onboarding-help'), note = $('onboarding-note');
   const toolbar = $('onboarding-toolbar');
   let chosen = 'en', replay = false, session = null, painted = 0, options = null, optionsRun = 0;
   const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
@@ -45,6 +46,7 @@ export function createOnboarding({
 
   const NOTES = {
     book: () => t('a book of magic spells'),
+    shiver: () => t('tremble, as if from cold or fear'),
     service: () => t('an AI that can write your stories, such as ChatGPT. You use your own account.'),
     key: () => t('a secret code from an AI service, such as Gemini, that lets LingoMage use your account there. Keep it private, like a password.')
   };
@@ -56,13 +58,14 @@ export function createOnboarding({
   const inSentence = name => ['es', 'fr', 'ru'].includes(appLanguage()) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
   const levelIndex = () => levels(language()).findIndex(level => level.id === state.standardizedLevels[language()]);
 
-  // 1 word and explanation, 2 press and hold, 3 language, 4 level, 5 AI service, 6 done.
+  // 1 word and explanation, 2 Define a word, 3 Explain a phrase, 4 language, 5 level, 6 AI service, 7 done.
   function step() {
     if (!session.read) return 1;
     if (!session.held) return 2;
-    if (!language()) return 3;
-    if (levelIndex() < 0) return 4;
-    return state.aiConnected ? 6 : 5;
+    if (!session.told) return 3;
+    if (!language()) return 4;
+    if (levelIndex() < 0) return 5;
+    return state.aiConnected ? 7 : 6;
   }
 
   /* Text */
@@ -72,14 +75,14 @@ export function createOnboarding({
     const add = child => { child.style.setProperty('--i', index++); node.append(child); return child; };
     for (const part of text.split(TOKENS)) {
       if (!part) continue;
-      const body = part.slice(1, -1).split('|');
-      if (part[0] === '[') {
-        const word = add(button('gloss-note-trigger', body[0], () => showNote(word, body[1])));
-        word.dataset.note = body[1];
-      } else if (part[0] === '{') {
-        add(pressable(el('mark', 'explained-expression', body[0]), () => openCard(body[1]))).dataset.card = body[1];
-      } else if (part[0] === '*') {
-        add(el('span', 'onboarding-hold', part.slice(1, -1)));
+      const [words, id] = part.slice(1, -1).split('|');
+      if (part[0] === '[') noteWord(words, id, add);
+      else if (part[0] === '{') cardPhrase(words, id, add);
+      else if (part[0] === '*') {
+        // Once defined or explained, the words look and work as they do in a story.
+        if (id === 'define' && session.defined) noteWord(words, 'shiver', add);
+        else if (id === 'explain' && session.explained) cardPhrase(words, 'breath', add);
+        else add(el('span', 'onboarding-hold', words)).dataset.hold = id;
       } else if (part[0] === '<') {
         const end = part.indexOf('>') + 1, kept = add(el('span', 'onboarding-keep'));
         kept.append(gap(part.slice(1, end - 1)), part.slice(end));
@@ -88,6 +91,13 @@ export function createOnboarding({
       }
     }
     return node;
+  }
+  function noteWord(words, id, add) {
+    const word = add(button('gloss-note-trigger', words, () => showNote(word, id)));
+    word.dataset.note = id;
+  }
+  function cardPhrase(words, id, add) {
+    add(pressable(el('mark', 'explained-expression', words), () => openCard(id))).dataset.card = id;
   }
   // A <button> cannot break across lines inside a sentence.
   function pressable(node, run) {
@@ -110,62 +120,112 @@ export function createOnboarding({
   }
 
   /* Page */
-  function paint({ focus = '' } = {}) {
+  // The whole story, one paragraph for each step.
+  const pages = () => [
+    t('Mia finds an old [grimoire|book] in her grandmother’s attic. The house has been empty for years. Still, {the ink on the first page is wet|ink}.'),
+    t('She runs a finger along the line, and the letters *shiver|define*.'),
+    t('The whole house *holds its breath|explain*.'),
+    t('New words appear on the page: “I write stories for whoever opens me. You want to read in <language>.”'),
+    t('“And you can already read <level>.”'),
+    t('“{language}, good. To write you a story, I need an [AI service|service], through your account or an [API key|key]. {Connect one and I’ll begin|connect}.”', { language: language() ? t(LANGUAGES[language()]) : '…' }),
+    t('The ink begins to move.')
+  ];
+  const plain = text => text.replace(/[[{*]([^|\]}*]+)\|\w+[\]}*]/g, '$1').replace(/<\w+>/g, '………');
+  function paint({ focus = '', still = false } = {}) {
     closeNote(); hideToolbar();
     const now = step(), fresh = now > painted;
     painted = now;
-    const text = [t('Mia finds an old [grimoire|book] in her grandmother’s attic. The house has been empty for years. Still, {the ink on the first page is wet|ink}.')];
-    if (now >= 2) text.push(t('She runs a finger along the line, and the letters *shiver*.'));
-    if (now >= 3) text.push(t('New words appear on the page: “I write stories for whoever opens me. You want to read in <language>.”'));
-    if (now >= 4) text.push(t('“And you can already read <level>.”'));
-    if (now >= 5) text.push(t('“{language}, good. To write you a story, I need an [AI service|service], through your account or an [API key|key]. {Connect one and I’ll begin|connect}.”', { language: t(LANGUAGES[language()]) }));
-    if (now === 6) text.push(t('The ink begins to move.'));
+    const text = pages(), shown = text.slice(0, now);
     // A paragraph is written once: painting the same step again shows it without the animation.
-    story.replaceChildren(...text.map((item, index) => paragraph(item, fresh && index === text.length - 1)));
+    story.replaceChildren(...shown.map((item, index) => paragraph(item, fresh && index === shown.length - 1)));
     story.lang = appLanguage();
-    if (session.explained && session.tried) markHeld(now === 2);
-    if (now === 5 && !options) loadOptions(); // ready before the card opens
-    const stage = now < 3 ? 1 : now < 5 ? 2 : 3;
+    // What is still to come is blurred. It makes the page as long as a real one, so explanations are below the fold;
+    // the opening is repeated only for its length.
+    rest.replaceChildren(...(now === 7 ? [] : [...text.slice(now), ...text.slice(0, 2)]).map(item => el('p', '', plain(item))));
+    if (now === 6 && !options) loadOptions(); // ready before the card opens
+    const stage = now < 4 ? 1 : now < 6 ? 2 : 3;
     [...$('onboarding-progress').children].forEach((dot, index) => dot.classList.toggle('is-on', index < stage));
     $('onboarding-progress').setAttribute('aria-label', t('Part {n} of {m}', { n: stage, m: 3 }));
     below.replaceChildren(...controls(now));
+    paintHelp(focus);
     point();
-    const target = focus === 'card' ? below.querySelector('.help-card') : null;
-    target?.focus({ preventScroll: true });
-    if (target || (fresh && now > 1)) reveal(below.lastElementChild);
+    if (focus) revealHelp(focus);
+    else if (fresh && now > 1 && !still) reveal(below.lastElementChild);
   }
-  const reveal = node => node?.scrollIntoView({ block: 'end', behavior: calm() ? 'auto' : 'smooth' });
+  const reveal = (node, block = 'end') => node?.scrollIntoView({ block, behavior: calm() ? 'auto' : 'smooth' });
   function hint(text) { const node = el('p', 'onboarding-hint', text); node.setAttribute('role', 'status'); return node; }
-  function card(quote, ...content) {
-    const node = el('article', 'help-card reveal-pulse');
-    node.tabIndex = -1;
-    node.append(el('p', 'onboarding-quote', quote), ...content);
+
+  /* Explanations: the reader's own cards, kept below the text in the order of their passages. */
+  const passage = id => story.querySelector(`[data-card="${id}"]`);
+  function card(id, ...content) {
+    const node = el('article', 'help-card'), mark = passage(id), text = mark.parentElement.textContent;
+    node.tabIndex = -1; node.dataset.help = id;
+    const before = document.createRange(); before.setStart(mark.parentElement, 0); before.setEndBefore(mark);
+    const start = before.toString().length, end = start + mark.textContent.length;
+    const found = helpContext(text, start, end), from = start - found.selectionStart;
+    const quote = el('p', 'help-quote story-text'); quote.lang = appLanguage();
+    renderHighlightedText(quote, text, null, start, end, from + found.sentence.length - found.sentence.trimStart().length, from + found.sentence.length);
+    const context = el('div', 'help-context'), footer = el('div', 'help-context-footer');
+    footer.append(createShowInTextButton(mark.textContent, () => backToStory(id)));
+    context.append(quote, footer);
+    node.append(context, ...content);
     return node;
   }
-  const back = run => button('primary-btn onboarding-next', t('Back to the story'), run);
-  const quoteOf = id => story.querySelector(`[data-card="${id}"]`)?.textContent || '';
+  // What a saved explanation offers in the reader; both need an AI service, so here they only show where they are.
+  function actions() {
+    const row = el('div', 'help-actions');
+    for (const label of [t('Explain further'), t('Generate examples')]) { const item = button('small-btn', label, () => {}); item.disabled = true; row.append(item); }
+    return row;
+  }
+  function paintHelp(fresh = '') {
+    const cards = [];
+    if (session.ink) cards.push(card('ink', el('p', '', t('The ink has not dried yet. So someone was writing here just now, even though nobody lives in the house.')), actions()));
+    if (session.explained) cards.push(card('breath', el('p', '', t('Everything is suddenly quiet and still, like a person who stops breathing to listen. The house seems to wait for what comes next.')), actions()));
+    if (session.connect && step() === 6) cards.push(connectCard());
+    cards.find(node => node.dataset.help === fresh)?.classList.add('reveal-pulse');
+    const lesson = waiting() === 'ink' ? t('This is an explanation. In every story, explanations wait below the text.')
+      : waiting() === 'breath' ? t('With an AI service, you can define any word and explain any phrase or sentence.') : '';
+    help.hidden = !cards.length;
+    help.replaceChildren(el('h3', '', t('Explanations')), ...cards,
+      ...(lesson ? [el('p', 'helper', lesson), button('primary-btn onboarding-back onboarding-next', t('Back to the story'), () => backToStory(waiting()))] : []));
+  }
+  // The explanation the story waits for: returning from it continues.
+  const waiting = () => step() === 1 && session.ink ? 'ink' : step() === 3 && session.explained ? 'breath' : '';
+  function backToStory(id) {
+    if (id && id === waiting()) { session[id === 'ink' ? 'read' : 'told'] = true; paint(); return; }
+    const mark = passage(id);
+    reveal(mark, 'center');
+    mark.classList.remove('mark-pulse'); mark.getBoundingClientRect(); mark.classList.add('mark-pulse');
+  }
+  function revealHelp(id) {
+    const node = help.querySelector(`[data-help="${id}"]`), end = help.lastElementChild;
+    if (!node) return;
+    node.focus({ preventScroll: true });
+    // As much as fits, down to what continues the story; a longer card starts at its top.
+    const tall = end.getBoundingClientRect().bottom - node.getBoundingClientRect().top > $('onboarding-scroll').clientHeight - 40;
+    if (tall) reveal(node, 'start'); else reveal(end);
+  }
 
   function controls(now) {
-    if (now === 1) return session.ink
-      ? [card(quoteOf('ink'), el('p', '', t('Someone was writing here just now, even though nobody lives in the house.')),
-        el('p', 'helper', t('This is an explanation. In every story, explanations wait below the text.')), back(() => { session.read = true; paint(); }))]
-      : [hint(session.noted ? t('Now tap the highlighted words.') : t('Tap the underlined word to see what it means.'))];
-    if (now === 2) return session.explained
-      ? [card(story.querySelector('.onboarding-hold').textContent, el('p', '', t('They tremble as if they were cold or afraid. The book seems to be alive.')),
-        el('p', 'helper', t('With an AI service, this works for any word or sentence. Define adds a short note instead.')), back(() => { session.held = true; paint(); }))]
-      : [hint(t('Your turn: press and hold “{word}”, then tap Explain.', { word: story.querySelector('.onboarding-hold').textContent })),
-        button('onboarding-link', t('Continue without trying'), () => { session.held = true; paint(); })];
-    if (now === 3) {
+    if (now === 1) return session.ink ? [] : [hint(session.noted ? t('Now tap the highlighted words.') : t('Tap the underlined word to see what it means.'))];
+    if (now === 2 || now === 3) {
+      if (session.explained) return [];
+      const words = story.querySelector(`[data-hold="${now === 2 ? 'define' : 'explain'}"]`).textContent;
+      return [hint(now === 2 ? t('Your turn: press and hold “{word}”, then tap Define.', { word: words })
+        : t('Now a phrase: press and hold a word in “{phrase}”, drag the ends to select it all, then tap Explain.', { phrase: words })),
+      button('onboarding-link', t('Continue without trying'), () => { closeNote(); session.held = session.told = true; paint(); })];
+    }
+    if (now === 4) {
       // The language someone reads the app in comes last: it is the least likely one to learn.
       const codes = Object.keys(LANGUAGES).sort((a, b) => a.startsWith(appLanguage()) - b.startsWith(appLanguage()));
       return [hint(t('Fill the gap: what do you want to learn?')), choices('', codes.map(code => ({ label: inSentence(t(LANGUAGES[code])), run: () => pickLanguage(code) })))];
     }
-    if (now === 4) {
+    if (now === 5) {
       const script = { ja: t('You need to read hiragana and katakana.'), ru: t('You need to read Cyrillic.') }[language()];
       return [hint(t('Fill the gap: what fits you best?')), ...(script ? [el('p', 'helper onboarding-script', script)] : []),
         choices('is-levels', levels(language()).map((level, index) => ({ code: level.id, label: LEVEL_TEXT()[index], run: () => pickLevel(level.id) })))];
     }
-    if (now === 5) return session.connect ? [connectCard()] : [hint(t('Tap the highlighted words to connect.'))];
+    if (now === 6) return [hint(t('Tap the highlighted words to connect.'))];
     const lines = el('div', 'onboarding-lines'); lines.setAttribute('aria-hidden', 'true');
     lines.append(el('span'), el('span'), el('span'));
     return [lines, button('primary-btn onboarding-next', state.stories.length ? t('Create a story') : t('Write my first story'), () => finish())];
@@ -174,9 +234,9 @@ export function createOnboarding({
   function point() {
     const now = step();
     const next = now === 1 && !session.ink ? story.querySelector(session.noted ? '[data-card="ink"]' : '[data-note="book"]')
-      : now === 2 && !session.explained ? story.querySelector('.onboarding-hold')
-        : now === 3 ? story.querySelector('[data-gap="language"]') : now === 4 ? story.querySelector('[data-gap="level"]')
-          : now === 5 && !session.connect ? story.querySelector('[data-card="connect"]') : null;
+      : now === 2 || (now === 3 && !session.explained) ? story.querySelector('[data-hold]')
+        : now === 4 ? story.querySelector('[data-gap="language"]') : now === 5 ? story.querySelector('[data-gap="level"]')
+          : now === 6 && !session.connect ? story.querySelector('[data-card="connect"]') : null;
     story.querySelectorAll('.onboarding-next').forEach(node => node.classList.remove('onboarding-next'));
     next?.classList.add('onboarding-next');
   }
@@ -205,18 +265,16 @@ export function createOnboarding({
   }
   function openCard(id) {
     closeNote();
-    if (id === 'ink' && step() === 1) { session.ink = true; paint({ focus: 'card' }); }
-    else if (id === 'connect' && step() === 5) { session.connect = true; loadOptions(); paint({ focus: 'card' }); }
+    if (id === 'ink' && step() === 1) { session.ink = true; paint({ focus: id }); }
+    else if (id === 'connect' && step() === 6) { session.connect = true; loadOptions(); paint({ focus: id }); }
+    else revealHelp(id);
   }
 
-  /* Press and hold: the browser's own selection with the reader's toolbar, whose Explain answers without AI. */
-  function markHeld(pulse) {
-    const held = story.querySelector('.onboarding-hold');
-    held.classList.add('explained-expression'); held.classList.toggle('mark-pulse', pulse);
-  }
+  /* Press and hold: the browser's own selection with the reader's toolbar, whose actions answer without AI. */
   function heldSelection() {
-    const held = story.querySelector('.onboarding-hold'), selection = window.getSelection?.();
-    if (!dialog.open || !session || $('onboarding-reader').hidden || step() !== 2 || session.explained || !held || !selection || selection.isCollapsed || !selection.rangeCount) return null;
+    const held = story.querySelector('[data-hold]'), selection = window.getSelection?.(), now = session && step();
+    if (!dialog.open || $('onboarding-reader').hidden || (now !== 2 && now !== 3) || !held || !selection || selection.isCollapsed || !selection.rangeCount) return null;
+    // Part of a phrase is enough: dragging the ends is hard for some, and the answer is about the whole phrase.
     return selection.getRangeAt(0).intersectsNode(held) ? held : null;
   }
   function hideToolbar() { toolbar.hidden = true; }
@@ -224,6 +282,7 @@ export function createOnboarding({
     const held = heldSelection();
     if (!held) { hideToolbar(); return; }
     toolbar.hidden = false;
+    for (const [id, on] of [['onboarding-define', step() === 2], ['onboarding-explain', step() === 3]]) { $(id).disabled = !on; $(id).classList.toggle('onboarding-next', on); }
     const rect = held.getBoundingClientRect(), width = toolbar.offsetWidth, height = toolbar.offsetHeight;
     toolbar.style.left = `${Math.max(8, Math.min(window.innerWidth - width - 8, rect.left + rect.width / 2 - width / 2))}px`;
     toolbar.style.top = `${rect.top - height - 10 >= 8 ? rect.top - height - 10 : rect.bottom + 36}px`;
@@ -235,8 +294,16 @@ export function createOnboarding({
   $('onboarding-explain').addEventListener('click', () => {
     if (!heldSelection()) return;
     window.getSelection().removeAllRanges();
-    session.explained = session.tried = true;
-    paint({ focus: 'card' });
+    session.explained = true;
+    paint({ focus: 'breath' });
+  });
+  $('onboarding-define').addEventListener('click', () => {
+    if (!heldSelection()) return;
+    window.getSelection().removeAllRanges();
+    session.defined = session.held = true;
+    paint({ still: true });
+    // The new note opens on its word, as Define does in the reader, while the next line appears below it.
+    showNote(story.querySelector('[data-note="shiver"]'), 'shiver');
   });
 
   /* Gaps */
@@ -291,17 +358,17 @@ export function createOnboarding({
     const found = await aiOptions();
     if (run !== optionsRun) return;
     options = found;
-    if (dialog.open && session && step() === 5 && session.connect) { below.replaceChildren(...controls(5)); reveal(below.lastElementChild); }
+    for (const row of options?.rows || []) row.addEventListener('click', () => connectAi(row.dataset.service));
+    if (dialog.open && session && step() === 6 && session.connect) { paintHelp(); revealHelp('connect'); }
   }
   function connectCard() {
     const content = [el('p', 'helper', t('LingoMage sends your prompts, selected text and story context to the service you add. Requests can use your plan or credits there.'))];
     if (options?.rows) {
       const list = el('div', 'service-picker-list');
-      for (const row of options.rows) { row.addEventListener('click', () => connectAi(row.dataset.service)); list.append(row); }
-      content.push(list);
+      list.append(...options.rows); content.push(list);
     } else if (options?.canOpen) content.push(button('primary-btn', t('Set up AI'), () => openAiSetup()));
     else if (options) content.push(el('p', '', t('Open App² → Settings → AI, then connect an AI service. Return here when it’s ready.')));
-    return card(quoteOf('connect'), ...content, button('onboarding-link', t('Not now'), () => finish()));
+    return card('connect', ...content, button('onboarding-link', t('Not now'), () => finish()));
   }
 
   /* Display language */
@@ -339,12 +406,12 @@ export function createOnboarding({
   $('onboarding-restore').addEventListener('click', () => openRestore());
 
   /* Opening and closing */
-  const blank = () => ({ noted: false, ink: false, read: false, explained: false, tried: false, held: false, connect: false, picked: { language: false, level: false } });
+  const blank = () => ({ noted: false, ink: false, read: false, defined: false, held: false, explained: false, told: false, connect: false, picked: { language: false, level: false } });
   function open({ again = false } = {}) {
     if (state.storageBlocked) return;
     replay = again; session = blank(); options = null; chosen = appLanguage();
     // Interrupted after choosing a language: the reading part is done.
-    if (!again && language()) { session.noted = session.ink = session.read = session.explained = session.held = true; session.picked = { language: true, level: levelIndex() >= 0 }; }
+    if (!again && language()) { session.noted = session.ink = session.read = session.held = session.told = true; session.picked = { language: true, level: levelIndex() >= 0 }; }
     if (!dialog.open) dialog.showModal();
     show(again || state.onboarding === 'story' ? 'story' : 'language');
   }

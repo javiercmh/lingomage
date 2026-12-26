@@ -27,11 +27,11 @@ assert.equal((await boot({ 'data/settings.json': '{"targetLanguages":{"de":"enab
 assert.equal((await boot({ 'data/settings.json': '{"onboarding":"done"}' })).el('onboarding-dialog').open, false);
 assert.equal((await boot({ 'data/stories.json': '{broken' })).el('onboarding-dialog').open, false);
 
-// The same markers in every language: [word|note], {phrase|card}, *held word*, <gap>.
+// The same markers in every language: [word|note], {phrase|card}, *held words|action*, <gap>.
 const source = readFileSync(new URL('../js/screens/onboarding.js', import.meta.url), 'utf8');
-const markers = text => [...text.matchAll(/\|(\w+)[\]}]|(\*)[^*]+\*|<(language|level)>/g)].map(match => match[1] || match[2] || match[3]).sort();
+const markers = text => [...text.matchAll(/\|(\w+)[\]}*]|<(language|level)>/g)].map(match => match[1] || match[2]).sort();
 const texts = [...source.matchAll(/(?<![\w.$])t\('([^'\n]+)'/g)].map(match => match[1]).filter(text => markers(text).length);
-assert.deepEqual(texts.flatMap(markers).sort(), ['*', 'book', 'connect', 'ink', 'key', 'language', 'level', 'service'], 'the story has each marker once');
+assert.deepEqual(texts.flatMap(markers).sort(), ['book', 'connect', 'define', 'explain', 'ink', 'key', 'language', 'level', 'service'], 'the story has each marker once');
 for (const code of Object.keys(DISPLAY_LANGUAGES).filter(code => code !== 'en')) {
   const catalog = (await import(`../js/i18n/${code}.js`)).default;
   for (const text of texts) assert.deepEqual(markers(catalog[text]), markers(text), `${code}: ${text}`);

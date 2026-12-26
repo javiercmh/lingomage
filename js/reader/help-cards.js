@@ -7,7 +7,7 @@ import { applyExplainedMarks } from './reader-text.js';
 import { resolveLocale } from '../core/locales.js';
 import { createReaderActivation, glossaryForTrigger, normalizeReaderControls } from './reader-activation.js';
 import {
-  exampleHighlightRange, helpContext, overlappingHelp, renderDetailText, renderHighlightedText, resolvedHelpContext, savedFollowUps,
+  createShowInTextButton, exampleHighlightRange, helpContext, overlappingHelp, renderDetailText, renderHighlightedText, resolvedHelpContext, savedFollowUps,
   validTextRange
 } from './help-context.js';
 
@@ -160,16 +160,6 @@ export function createHelpCards({
     panel.openReadyButton = openReady;
     panel.append(actions, panel.requestHost); return panel;
   }
-  function createShowInTextButton(item) {
-    const chars = Array.from(String(item.passage || '').replace(/\s+/g, ' ').trim());
-    const passage = chars.length > 60 ? `${chars.slice(0, 59).join('').trimEnd()}…` : chars.join('');
-    const show = document.createElement('button'); show.type = 'button'; show.className = 'help-show-in-text';
-    show.setAttribute('aria-label', passage ? localize(`Show in text: “${passage}”`) : t('Show in text'));
-    const label = document.createElement('span'); label.textContent = t('Show in text');
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', 'M12 19V5M6 11l6-6 6 6'); svg.append(path);
-    show.append(label, svg); show.addEventListener('click', () => showPassageInText(item.id)); return show;
-  }
   function deleteFollowUp(story, item, index) {
     if (pendingDeletionBlocked()) throw new Error('Finish or save the current AI response before deleting.');
     const before = { ...item };
@@ -315,7 +305,7 @@ export function createHelpCards({
       if (hasContext && !state.explanationSelectionMode) {
         const context = document.createElement('div'); context.className = 'help-context';
         const footer = document.createElement('div'); footer.className = 'help-context-footer';
-        footer.append(createShowInTextButton(item)); context.append(quote, footer); card.append(context);
+        footer.append(createShowInTextButton(item.passage, () => showPassageInText(item.id))); context.append(quote, footer); card.append(context);
       } else card.append(quote);
       if (hasContext && item.contextTranslation) { const translation = document.createElement('p'); translation.className = 'help-context-translation help-text-selectable'; translation.textContent = item.contextTranslation; translation.lang = item.explanationLanguage || 'en'; card.append(translation); }
       if (item.followUp) { const initialQuestion = document.createElement('p'); initialQuestion.className = 'help-question help-text-selectable'; initialQuestion.textContent = item.followUp; card.append(initialQuestion); }
