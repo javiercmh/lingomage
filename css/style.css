@@ -1766,6 +1766,9 @@ select.field.target-explanation { padding-right: 40px; }
 .onboarding-gap.is-filled { display: inline; min-width: 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; border-bottom-style: solid; background: var(--explained-bg); }
 .onboarding-below { display: grid; gap: 12px; }
 .onboarding-below > * { scroll-margin-bottom: 24px; }
+/* Changing an earlier answer inside the story; it is interface, not story text. */
+.onboarding-editing { margin: 4px 0 22px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.45; user-select: none; -webkit-user-select: none; }
+.reader-panel #onboarding-story .onboarding-editing p { margin: 0; }
 .onboarding-hint { display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; color: var(--accent-text); font-size: 14px; line-height: 1.45; }
 .onboarding-hint::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .onboarding-script { margin: 0; }

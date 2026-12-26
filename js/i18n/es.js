@@ -1169,6 +1169,7 @@ export default {
   'Each story is in one language. You choose it in Create.': 'Cada historia está en un solo idioma. Lo eliges en «Crear».',
   '“And you can already read <level>.”': '«Y ya puedes leer <level>».',
   '“{language}, good. To write you a story, I need an [AI service|service], through your account or an {API key|key}. {Connect one and I’ll begin|connect}.”': '«{language}, muy bien. Para escribirte una historia necesito un [servicio de IA|service], con tu cuenta o con una {clave de API|key}. {Conecta uno y empiezo|connect}».',
+  '“{language}, good. To write you a story, I need an [AI service|service], through your account or an {API key|key}. You have already connected one, so I can begin.”': '«{language}, muy bien. Para escribirte una historia necesito un [servicio de IA|service], con tu cuenta o con una {clave de API|key}. Ya tienes uno conectado, así que puedo empezar».',
   'The ink begins to move.': 'La tinta empieza a moverse.',
   'The ink has not dried yet. So someone was writing here just now, even though nobody lives in the house.': 'La tinta aún no se ha secado. Es decir, alguien acaba de escribir aquí, aunque nadie vive en la casa.',
   'This is an explanation. In every story, explanations wait below the text.': 'Esto es una explicación. En cada historia, las explicaciones están debajo del texto.',

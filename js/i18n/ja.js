@@ -1169,6 +1169,7 @@ export default {
   'Each story is in one language. You choose it in Create.': '物語は1つにつき1つの言語です。「作成」で選べます。',
   '“And you can already read <level>.”': '「もう読めるのは<level>。」',
   '“{language}, good. To write you a story, I need an [AI service|service], through your account or an {API key|key}. {Connect one and I’ll begin|connect}.”': '「{language}ですね。物語を書くには、[AIサービス|service]が必要です。あなたのアカウントか{APIキー|key}で使えます。{接続してくれたら、書き始めます|connect}。」',
+  '“{language}, good. To write you a story, I need an [AI service|service], through your account or an {API key|key}. You have already connected one, so I can begin.”': '「{language}ですね。物語を書くには、[AIサービス|service]が必要です。あなたのアカウントか{APIキー|key}で使えます。もう接続されているので、書き始められます。」',
   'The ink begins to move.': 'インクが動き始めます。',
   'The ink has not dried yet. So someone was writing here just now, even though nobody lives in the house.': 'インクがまだ湿っています。つまり、家にはだれも住んでいないのに、ついさっきまでだれかがここに書いていたのです。',
   'This is an explanation. In every story, explanations wait below the text.': 'これが解説です。どの物語でも、解説は本文の下にあります。',

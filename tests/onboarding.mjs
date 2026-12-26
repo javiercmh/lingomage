@@ -31,7 +31,7 @@ assert.equal((await boot({ 'data/stories.json': '{broken' })).el('onboarding-dia
 const source = readFileSync(new URL('../js/screens/onboarding.js', import.meta.url), 'utf8');
 const markers = text => [...text.matchAll(/\|(\w+)[\]}*]|<(language|level)>/g)].map(match => match[1] || match[2]).sort();
 const texts = [...source.matchAll(/(?<![\w.$])t\('([^'\n]+)'/g)].map(match => match[1]).filter(text => markers(text).length);
-assert.deepEqual(texts.flatMap(markers).sort(), ['book', 'connect', 'define', 'explain', 'ink', 'key', 'language', 'level', 'level', 'service'], 'each marker once, and the level for one language and for several');
+assert.deepEqual(texts.flatMap(markers).sort(), ['book', 'connect', 'define', 'explain', 'ink', 'key', 'key', 'language', 'level', 'level', 'service', 'service'], 'each marker once, except where the story has two versions: one or several languages, and an AI service missing or connected');
 for (const code of Object.keys(DISPLAY_LANGUAGES).filter(code => code !== 'en')) {
   const catalog = (await import(`../js/i18n/${code}.js`)).default;
   for (const text of texts) assert.deepEqual(markers(catalog[text]), markers(text), `${code}: ${text}`);
@@ -55,7 +55,7 @@ for (const code of Object.keys(DISPLAY_LANGUAGES).filter(code => code !== 'en'))
   assert.deepEqual(saved().standardizedLevels, { ja: 'N4', de: 'B1' });
   assert.equal(app.el('onboarding-story').children.length, 7, 'then the AI service');
 }
-// A replay can change what was set up before it: remove a language and pick another level.
+// A replay asks everything again, and any answer can be changed without losing the rest of the story.
 {
   const app = await boot({ 'data/settings.json': JSON.stringify({ onboarding: 'done', targetLanguages: { ja: 'enabled', de: 'enabled' }, languageOrder: ['ja', 'de'], standardizedLevels: { ja: 'N4', de: 'B1' } }) });
   const saved = () => JSON.parse(app.store.get('file:data/settings.json'));
@@ -68,18 +68,33 @@ for (const code of Object.keys(DISPLAY_LANGUAGES).filter(code => code !== 'en'))
   await press(paragraphs()[0].children.find(node => node.dataset?.card === 'ink'));
   await press(app.el('onboarding-help').children[1].children[0].children[1].children[0]);
   await press(below()[1]);
-  assert.equal(paragraphs().length, 7, 'both levels are known');
-  await press(gapIn(paragraphs()[5]));
-  assert.equal(saved().standardizedLevels.de, 'B1', 'kept until another is chosen');
-  const marked = below().at(-1).children.filter(node => node.attributes['aria-pressed'] === 'true').map(node => node.dataset.choice);
-  assert.deepEqual(marked, ['B1']);
-  await press(below().at(-1).children[3]);
-  assert.deepEqual(saved().standardizedLevels, { ja: 'N4', de: 'B2' });
-  await press(gapIn(paragraphs()[3]));
-  await press(below()[1].children.find(node => node.dataset.choice === 'ja'));
-  assert.deepEqual(Object.keys(saved().targetLanguages), ['de']);
+  const chosen = panel => panel.children.filter(node => node.attributes['aria-pressed'] === 'true').map(node => node.dataset.choice);
+  const panel = () => paragraphs().find(node => node.className.includes('onboarding-editing'));
+  // Nothing is skipped: the languages are asked with the present ones selected, then each level.
+  assert.equal(paragraphs().length, 4);
+  assert.deepEqual(chosen(below()[1]).sort(), ['de', 'ja']);
   await press(below()[2]);
-  assert.equal(paragraphs().length, 6, 'one language, one level');
+  assert.equal(paragraphs().length, 5); assert.deepEqual(chosen(below().at(-1)), ['N4']);
+  await press(below().at(-1).children[1]);
+  assert.equal(paragraphs().length, 6); assert.deepEqual(chosen(below().at(-1)), ['B1']);
+  await press(below().at(-1).children[2]);
+  assert.equal(paragraphs().length, 7, 'the AI service part');
+  // Changing an answer opens the choices below its sentence and keeps the rest of the story.
+  await press(gapIn(paragraphs()[5]));
+  assert.equal(paragraphs().indexOf(panel()), 6); assert.equal(paragraphs().length, 8);
+  assert.equal(saved().standardizedLevels.de, 'B1', 'kept until another is chosen');
+  await press(panel().children.at(-1).children[3]);
+  assert.deepEqual(saved().standardizedLevels, { ja: 'N4', de: 'B2' });
+  assert.equal(panel(), undefined); assert.equal(paragraphs().length, 7);
+  await press(gapIn(paragraphs()[3]));
+  assert.equal(paragraphs().indexOf(panel()), 4);
+  await press(panel().children[1].children.find(node => node.dataset.choice === 'ja'));
+  await press(panel().children[1].children.find(node => node.dataset.choice === 'fr'));
+  assert.deepEqual(Object.keys(saved().targetLanguages).sort(), ['de', 'fr']);
   assert.equal(saved().standardizedLevels.ja, 'N4', 'a removed language keeps its level, as in My languages');
+  await press(panel().children[2]);
+  assert.equal(paragraphs().indexOf(panel()), 6, 'the added language is asked for its level in place');
+  await press(panel().children.at(-1).children[0]);
+  assert.equal(saved().standardizedLevels.fr, 'A1'); assert.equal(panel(), undefined); assert.equal(paragraphs().length, 7);
 }
 console.log('PASS onboarding: fresh installs only, resumable, saved, and complete tutorial markers in every language');
