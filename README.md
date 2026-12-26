@@ -5,11 +5,12 @@
 Read stories and get help in **English, French, German, Japanese, Russian or Spanish**. LingoMage is a free app for Android 8 or later. **[Download the latest release](https://github.com/javiercmh/lingomage/releases/latest)**.
 
 <p align="center">
-  <img src="docs/images/create-mia-story.jpg" width="32%" alt="Creating a Japanese story about Mia buying bread and meeting a friend, at level N5">
-  <img src="docs/images/explain-selection.jpg" width="32%" alt="Explaining the selected Japanese form 青く, highlighted in its sentence with furigana, with an optional question box">
-  <img src="docs/images/reader-context-examples.jpg" width="32%" alt="Reading a Japanese story with furigana, an open vocabulary note and an explanation below the text">
+  <img src="docs/images/create-mia-story.jpg" width="24%" alt="Creating a Japanese story about Mia buying bread and meeting a friend, at level N5">
+  <img src="docs/images/reader-context-examples.jpg" width="24%" alt="Reading a Japanese story with furigana, an open vocabulary note and an explanation below the text">
+  <img src="docs/images/explain-selection.jpg" width="24%" alt="Explaining the selected Japanese form 青く, highlighted in its sentence with furigana, with an optional question box">
+  <img src="docs/images/check-yourself.jpg" width="24%" alt="Answering a question about the Japanese story in Check yourself, with feedback and one correction">
 </p>
-<p align="center"><sub><b>Create a story</b> · <b>Ask about any passage</b> · <b>Read with help</b></sub></p>
+<p align="center"><sub><b>Create a story</b> · <b>Read with help</b> · <b>Ask about any passage</b> · <b>Practise with a question</b></sub></p>
 
 ## Get started
 
