@@ -4,7 +4,7 @@ import { storyContext } from './story-context.js';
 import { connectionError, modelUsable } from '../core/connection.js';
 import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
-import { chapterInstructions, plannedWordsBefore, scopeGuide, storylineBefore } from '../generation/prompts.js';
+import { chapterInstructions, patternsBefore, plannedWordsBefore, scopeGuide, storylineBefore } from '../generation/prompts.js';
 import { chapterLoadingCopy, hasStoryContext, progressSummary } from '../generation/generation-progress.js';
 import { discardFailureMessage, failureInfo, REFUSED_MESSAGE, stoppedStatus, UNREACHABLE_MESSAGE } from '../generation/generation-errors.js';
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
@@ -191,6 +191,7 @@ export function createContinueFlow({
     const instructions = chapterInstructions(LANGUAGES[key] || languageName(story.language), difficulty, guideFor(key, difficulty), mode, locale);
     const memoryEntries = mode === 'continue' ? (continueMode === 'append' ? entries : entries.slice(0, rewriteIndex + 1)) : entries.slice(0, rewriteIndex);
     const plannedBefore = plannedWordsBefore(normalizeChapters(story), memoryEntries), storyline = storylineBefore(normalizeChapters(story), memoryEntries);
+    const earlierPatterns = mode === 'continue' ? patternsBefore(normalizeChapters(story), memoryEntries) : []; // a rewrite keeps its chapter’s events
     const target = {
       storyId: story.id, pathId: path.id, entries, chapterId: chapter.id, sourceVersionId: sourceVersion.id, index: rewriteIndex,
       ...(mode === 'continue' && continueMode !== 'append' ? { continueMode, baseEntries: memoryEntries } : {})
@@ -235,7 +236,7 @@ export function createContinueFlow({
         if (runtime.readerGeneration) { runtime.readerGeneration.message = proseStageMessage; renderReaderGeneration(); }
         loading.querySelector('strong').textContent = proseStageMessage;
         const { signal, ...memory } = memoryConfig;
-        return runContentOperation({kind:mode,language:locale,input,instructions,config:needsContext ? {...config,memory} : config,timings:request.timings,target,...(plannedBefore.length ? {plannedBefore} : {}),...(storyline ? {storyline} : {}),...(needsContext ? {needsContext:true} : {})});
+        return runContentOperation({kind:mode,language:locale,input,instructions,config:needsContext ? {...config,memory} : config,timings:request.timings,target,...(plannedBefore.length ? {plannedBefore} : {}),...(storyline ? {storyline} : {}),...(earlierPatterns.length ? {earlierPatterns} : {}),...(needsContext ? {needsContext:true} : {})});
       });
       showOperationResult(op);
     } catch (error) {

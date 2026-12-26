@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.17.4",
+  "version": "1.17.5",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -314,6 +314,7 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.17.5": ["New chapters follow on from each other with more variety, bring back the people who matter, and give recurring characters names"],
       "1.17.4": ["Change your languages and levels when you replay the tutorial", "Read in the tutorial what an API key is and how it differs from a subscription"],
       "1.17.3": ["The tutorial returns from explanations the way your stories do"],
       "1.17.2": ["Choose several languages in the tutorial, with a reading level for each"],

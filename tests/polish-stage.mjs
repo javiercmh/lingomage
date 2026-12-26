@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
-import {B2_PERSPECTIVES, B2_TONES, C1_PERSPECTIVES, C1_TONES, C2_FIRST_VOICES, C2_THIRD_VOICES, NARRATIVE_VOICES, literaryVoices, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, chapterInput, chapterInstructions, followsChapters, polishInstructions, recentStoryNames, storyInstructions, storyPerspective, storyTones, storylineBefore, writerPlan} from '../js/generation/prompts.js';
+import {B2_PERSPECTIVES, B2_TONES, C1_PERSPECTIVES, C1_TONES, C2_FIRST_VOICES, C2_THIRD_VOICES, NARRATIVE_VOICES, literaryVoices, localeGuide, narrativeVoice, patternsBefore, notesInstructions, planInput, planInstructions, chapterInput, chapterInstructions, followsChapters, polishInstructions, recentStoryNames, storyInstructions, storyPerspective, storyTones, storylineBefore, writerPlan} from '../js/generation/prompts.js';
 import {decodePlan} from '../js/generation/story-generation.js';
 import {validatePolish} from '../js/generation/learning-validation.js';
 import {progressSteps} from '../js/generation/generation-progress.js';
@@ -12,7 +12,7 @@ import {validCheckpoints} from '../js/core/workspace-storage.js';
 const draft = {title: 'Der Zug', story: 'Anna wartet am Bahnhof. Der Zug kommt nicht.'};
 const polished = {title: 'Der Zug', story: 'Anna tritt am Bahnhof auf der Stelle. Vom Zug keine Spur.'};
 const plan = {vocabulary: [], grammar: [], guidance: ''};
-async function run({difficulty = 'C1', kind = 'create', reply = polished, retryBroken = false, levelCheck, lookedUpWords, plannedBefore, storyline, planned = plan} = {}) {
+async function run({difficulty = 'C1', kind = 'create', reply = polished, retryBroken = false, levelCheck, lookedUpWords, plannedBefore, storyline, earlierPatterns, planned = plan} = {}) {
   const inputs = []; let durable = [], time = 0, result = null;
   const replies = {'language-plan': planned, [kind]: draft, polish: reply, notes: {glossary: [{word: 'Zug', meaning: 'train', at: [1, 'Zug']}]}};
   const records = [];
@@ -25,7 +25,7 @@ async function run({difficulty = 'C1', kind = 'create', reply = polished, retryB
     },
     apply(op) { result = op.result; }
   });
-  const op = pipeline.create({planned: kind !== 'examples', kind, language: 'de', ...(kind === 'create' ? {} : {target: {}}), ...(lookedUpWords ? {lookedUpWords} : {}), ...(plannedBefore ? {plannedBefore} : {}), ...(storyline ? {storyline} : {}), input: {language: 'German', languageCode: 'de', difficulty, levelDescription:'Level guide', scopeDescription:'Scene guide', languageExpectations: 'Austrian German', topic: 'A train'}, config: {providerId: 'p', model: 'main', light: {model: 'light', reasoning: ''}, retryBroken}, instructions: 'Story'});
+  const op = pipeline.create({planned: kind !== 'examples', kind, language: 'de', ...(kind === 'create' ? {} : {target: {}}), ...(lookedUpWords ? {lookedUpWords} : {}), ...(plannedBefore ? {plannedBefore} : {}), ...(storyline ? {storyline} : {}), ...(earlierPatterns ? {earlierPatterns} : {}), input: {language: 'German', languageCode: 'de', difficulty, levelDescription:'Level guide', scopeDescription:'Scene guide', languageExpectations: 'Austrian German', topic: 'A train'}, config: {providerId: 'p', model: 'main', light: {model: 'light', reasoning: ''}, retryBroken}, instructions: 'Story'});
   let error; try { await pipeline.run(op); } catch (e) { error = e; }
   return {op, inputs, error, durable, result, kinds: inputs.map(item => item.kind)};
 }
@@ -272,7 +272,7 @@ for (const language of ['German', 'English', 'Spanish', 'Russian', 'Japanese']) 
   assert.doesNotMatch(planInstructions('de-DE', 'en', 'C1'), /plannedBefore/);
 }
 { // The storyline (PED-004) goes from one plan to the next and to no other request.
-  const storyline = {question: 'q', change: 'c', next: 'n'}, story = {names: [], characters: [], goal: '', turn: '', payoff: '', events: ['e'], openThread: ''};
+  const storyline = {question: 'q', change: 'c', next: 'n', pattern: 'p'}, story = {names: [], characters: [], goal: '', turn: '', payoff: '', events: ['e'], openThread: ''};
   const {op, inputs} = await run({kind: 'continue', storyline, planned: {...plan, story: {storyline, ...story}}});
   assert.deepEqual(inputs[0].storyline, storyline);
   assert.deepEqual(op.plan.story.storyline, storyline, 'the plan is saved with it');
@@ -280,12 +280,25 @@ for (const language of ['German', 'English', 'Spanish', 'Russian', 'Japanese']) 
   assert.deepEqual(inputs[1].languagePlan.story, story, 'the writer gets the other facts');
   assert.equal(writerPlan(plan), plan); assert.equal(writerPlan(null), null);
   for (const kind of ['continue', 'rewrite']) for (const level of ['A1', 'B1', 'C2']) assert.match(planInstructions('', 'en', level, {kind}), /storyline, an object of short English notes.*prompt always comes first.*has had no name returns/);
-  assert.doesNotMatch(planInstructions('', 'en', 'C2'), /storyline/);
+  for (const level of ['A1', 'B1', 'C2']) assert.match(planInstructions('', 'en', level, {kind: 'continue'}), /Prefer the people the story already has to new ones/);
+  assert.doesNotMatch(planInstructions('', 'en', 'C2'), /storyline|already has to new ones/);
   for (const value of [undefined, 'text', {change: 'c'}]) assert.equal(decodePlan(JSON.stringify({...plan, story: {...story, storyline: value}}), 'de').story.storyline, undefined);
   const chapters = [1, 2].map(n => ({id: `c${n}`, versions: [{id: `v${n}`, ...(n === 1 ? {languagePlan: {story: {storyline}}} : {})}]})), entries = [1, 2].map(n => ({chapterId: `c${n}`, versionId: `v${n}`}));
   assert.deepEqual(storylineBefore(chapters, entries.slice(0, 1)), storyline);
   assert.equal(storylineBefore(chapters, entries), null, 'an older chapter’s storyline is out of date');
   assert.equal(storylineBefore(chapters, []), null);
+  { // What earlier chapters were like reaches the planner only; plans without a pattern give their turn.
+    const {inputs} = await run({kind: 'continue', earlierPatterns: ['calm']});
+    assert.deepEqual(inputs[0].earlierPatterns, ['calm']);
+    assert.equal(inputs[0].instructions, planInstructions('de-DE', 'en', 'C1', {kind: 'continue', earlierPatterns: true}));
+    assert.match(inputs[0].instructions, /clearly different pattern.*Different does not mean more dramatic/);
+    for (const later of inputs.slice(1)) { assert.equal(later.earlierPatterns, undefined); assert.doesNotMatch(later.instructions, /earlierPatterns/); }
+    assert.doesNotMatch(planInstructions('', 'en', 'C1', {kind: 'continue'}), /earlierPatterns/);
+    const told = [{storyline, turn: 't'}, {turn: 'old turn'}, undefined].map((story, i) => ({id: `c${i}`, versions: [{id: 'v', languagePlan: {story}}]})), path = told.map(chapter => ({chapterId: chapter.id, versionId: 'v'}));
+    assert.deepEqual(patternsBefore(told, path), ['p', 'old turn']);
+    assert.deepEqual(patternsBefore(told, path, 1), ['old turn']);
+    assert.deepEqual(patternsBefore(told, []), []);
+  }
 }
 console.log('PASS polish stage: every level, level-check findings, English story plan, saved draft, one visible writing step, length check and locale prompt');
 

@@ -11,7 +11,7 @@ function decodeStory(value) {
   const note = item => (typeof item === 'string' ? item : item && typeof item === 'object' ? Object.values(item).filter(part => typeof part === 'string').join(': ') : '').trim().slice(0, 400);
   const notes = (items, maximum) => (Array.isArray(items) ? items : []).map(note).filter(Boolean).slice(0, maximum);
   const story = { names: notes(value?.names, 20), characters: notes(value?.characters, 8), goal: note(value?.goal), turn: note(value?.turn), payoff: note(value?.payoff), events: notes(value?.events, 12), openThread: note(value?.openThread) };
-  const line = Object.fromEntries(['question', 'change', 'next'].map(key => [key, note(value?.storyline?.[key])]));
+  const line = Object.fromEntries(['question', 'change', 'next', 'pattern'].map(key => [key, note(value?.storyline?.[key])]));
   if (line.question) story.storyline = line;
   return story.events.length ? story : null;
 }

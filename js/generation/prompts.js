@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-26.4';
+export const PROMPT_VERSION = '2026-12-26.5';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -222,22 +222,25 @@ const upperVoicePlan = difficulty => difficulty === 'B2' || difficulty === 'N2' 
 const PLANNED_BEFORE = ' plannedBefore lists the vocabulary already planned for earlier chapters: plan none of it again, unless the learner explicitly asks to practise it or it corrects a gap.';
 // The storyline (PED-004): what a later chapter is a step in. Chapters planned without one were complete small stories
 // after which nothing had changed. It is kept in the plan and handed to the next one; only the planner sees it.
-const STORYLINE = ' For this chapter, story begins with one more field, storyline, an object of short English notes that only the planner of later chapters sees: question (what a reader of this story wants to find out next, as large or small as suits its genre and tone), change (what is different after this chapter, so that the next one could not have come before it) and next (where this may lead). Decide it first, and let goal, turn and events bring the change about. Vary the chapters: some raise the tension, others are calm, funny or let people get to know each other. Pass over time in which nothing happens.';
+const STORYLINE = ' For this chapter, story begins with one more field, storyline, an object of short English notes that only the planner of later chapters sees: question (what a reader of this story wants to find out next, as large or small as suits its genre and tone), change (what is different after this chapter, so that the next one could not have come before it), next (where this may lead) and pattern (in general words, without names: the mood of this chapter, what sets it going, who acts and how it turns out). Decide it first, and let goal, turn and events bring the change about. Pass over time in which nothing happens.';
 const CARRY_STORYLINE = ' The storyline in the input was planned with the chapter before: follow it, or leave it for something better that has grown out of the story. When its question has been answered, find a new one. Without one, find the question in what originalIdea, storyMemory and recentProse leave unsettled. prompt always comes first.';
+// Asked only to vary the chapters, the planner repeated one conflict; it needs to see what the earlier ones were like.
+const VARY_PATTERN = ' earlierPatterns says what the chapters before were like, the newest last: give this one a clearly different pattern, in its mood, in what sets it going and in who acts, and never let the same person make the same move again. Different does not mean more dramatic: a chapter may be tense, funny, calm, strange or sad, as the story allows.';
+const BRING_BACK = ' Prefer the people the story already has to new ones, and come back in time to those who matter and to what earlier chapters left open.';
 const NAME_RETURNING = ' When someone who has had no name returns and matters again, let the story give the name in passing and use it from then on, unless being nameless is the point.';
 // What the plan is for, when it is not a new story: its input does not say so itself.
 const PLAN_PART = {
-  continue: ` This plan is for the next chapter of a story already under way. ${NEXT_CHAPTER} ${KEEP_MANNER} ${ORIGINAL_IDEA} Prefer vocabulary that recentProse does not use.${STORYLINE}${CARRY_STORYLINE}${NAME_RETURNING}`,
+  continue: ` This plan is for the next chapter of a story already under way. ${NEXT_CHAPTER} ${KEEP_MANNER} ${ORIGINAL_IDEA} Prefer vocabulary that recentProse does not use.${STORYLINE}${CARRY_STORYLINE}${BRING_BACK}${NAME_RETURNING}`,
   rewrite: ` This plan is for another version of currentChapter, not for a new chapter. Follow prompt where it asks for a change; otherwise keep the chapter’s main events and its part in the story. Never retell what storyMemory or recentProse already told. ${KEEP_MANNER} ${ORIGINAL_IDEA}${STORYLINE}${CARRY_STORYLINE} Describe in change what currentChapter does as you plan it here.${NAME_RETURNING}`
 };
 // kind: the operation the plan is for. story: false for a draft-first story, whose plan holds language only; lookedUp: its input carries lookedUpWords;
-// plannedBefore: its input carries plannedBefore.
-export const planInstructions = (locale = '', explanation = 'en', difficulty = '', { kind = 'create', story = true, lookedUp = false, plannedBefore = false } = {}) => {
+// plannedBefore, earlierPatterns: its input carries them.
+export const planInstructions = (locale = '', explanation = 'en', difficulty = '', { kind = 'create', story = true, lookedUp = false, plannedBefore = false, earlierPatterns = false } = {}) => {
   const base = SIMPLIFY_LEVELS.has(difficulty)
     ? planStart(story) + `Plan for ${difficulty}. ${beginnerGuide(difficulty)} ${introductory(difficulty) ? 'For vocabulary choose three or four everyday words that a beginner will need again and the story cannot do without' + (story ? ', and plan events in which each of them returns.' : '.') : 'Choose only a few useful words.'} Plan at most one simple grammar focus, or none. Always plan explicit practice wishes; then correct forms of gaps only when they fit this level. Never mention mistakes outside gaps. Leave harder focuses out. ${story ? 'In guidance suggest a simple action and words to reuse, with no repetition quota.' : 'Leave guidance empty.'}`
       : planStart(story) + (story ? PLAN_PRACTICE : PLAN_PRACTICE.replace('Without gaps, do not write “Priority focuses”.', 'Without gaps, leave guidance empty.'))
         + (LITERARY_LEVELS.has(difficulty) ? LITERARY_PLAN : (ADVANCED_LEVELS.has(difficulty) ? '' : PLAN_SUPPORT + (story ? FLAG_TERMS : '')) + (story ? upperVoicePlan(difficulty) : ''));
-  return inLanguage(`${base}${story ? '' : PLAN_ALONE}${lookedUp ? LOOKED_UP : ''}${plannedBefore ? PLANNED_BEFORE : ''}${locale ? ` ${localeGuide(resolveLocale(locale))}` : ''}`, explanation, locale) + (story ? storyPlan(difficulty) : '') + (PLAN_PART[kind] || '');
+  return inLanguage(`${base}${story ? '' : PLAN_ALONE}${lookedUp ? LOOKED_UP : ''}${plannedBefore ? PLANNED_BEFORE : ''}${locale ? ` ${localeGuide(resolveLocale(locale))}` : ''}`, explanation, locale) + (story ? storyPlan(difficulty) : '') + (PLAN_PART[kind] || '') + (earlierPatterns ? VARY_PATTERN : '');
 };
 // Uniform deterministic hash (FNV-1a + avalanche) so seeded picks and shortlists have no low-bit bias.
 function hashSeed(seed) {
@@ -360,6 +363,14 @@ export function plannedWordsBefore(chapters, entries, limit = MAX_PLANNED_BEFORE
 export function storylineBefore(chapters, entries) {
   const entry = (entries || []).at(-1);
   return chapters.find(chapter => chapter.id === entry?.chapterId)?.versions?.find(item => item.id === entry.versionId)?.languagePlan?.story?.storyline || null;
+}
+// What the last chapters before a new one were like, oldest first; a plan without a pattern gives its turn instead.
+export const MAX_EARLIER_PATTERNS = 6;
+export function patternsBefore(chapters, entries, limit = MAX_EARLIER_PATTERNS) {
+  return (entries || []).map(entry => {
+    const story = chapters.find(chapter => chapter.id === entry.chapterId)?.versions?.find(item => item.id === entry.versionId)?.languagePlan?.story;
+    return story?.storyline?.pattern || story?.turn || '';
+  }).filter(Boolean).slice(-limit);
 }
 // What the writer and the editor get of the plan: a storyline they knew would be told instead of followed.
 export function writerPlan(plan) {
