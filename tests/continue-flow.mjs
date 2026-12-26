@@ -45,13 +45,14 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
     id: 'S', language: 'de', topic: 'A mountain mystery', practice: 'Hiking vocabulary', difficulty: 'beginner',
     chapters: [chapter('one'), chapter('two'), chapter('three')]
   };
+  story3.chapters.forEach((item, index) => { item.versions[0].languagePlan = { vocabulary: [{ word: `Wort ${index + 1}`, meaning: 'word' }] }; });
   const state = {
     stories: [story3], readerId: 'S', readerChapter: 0, model: 'mock', providerId: 'mock',
     languageExpectations: {}
   };
   const runtime = {};
 
-  let requested, generationInstructions;
+  let requested, generationInstructions, plannedBefore;
   let readerAiImpl = async (kind, input, instructions, loading) => {
     if (kind === 'summary') {
       state.pendingReaderRequestId = 'r';
@@ -107,6 +108,7 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
     operationPlan: () => ({}),
     aiSession: { run: fn => fn() },
     runContentOperation: async planned => {
+      plannedBefore = planned.plannedBefore;
       const spec = await runContextStep({ state, normalizeChapters: model.normalizeChapters, prepareStoryMemory: memory.prepareStoryMemory, recentProse: memory.recentProse, releaseSavedInference: req.releaseSavedInference, releaseInvalidReaderResponse: req.releaseInvalidReaderResponse }, planned);
       // The status card follows the saved stage (js/generation/checkpoint-recovery.js).
       if (planned.needsContext) state.activeChapterRequest.loading.querySelector('strong').textContent = spec.kind === 'continue' ? 'Writing the next chapter…' : 'Rewriting this chapter…';
@@ -126,6 +128,7 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   await submit();
   assert.ok(requested.storyMemory.events.some(item => item.event === 'Text three'));
   assert.equal(requested.recentProse, 'Text three');
+  assert.deepEqual(plannedBefore, ['Wort 3', 'Wort 2', 'Wort 1'], 'a new chapter knows the words planned before it');
   assert.equal(requested.priorActiveChapters, undefined);
   assert.equal(requested.precedingChapters, undefined);
   assert.equal(story3.chapters.length, 4);
@@ -167,6 +170,7 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   assert.equal(model.selectedPath(story3).entries.length, 1);
   assert.equal(requested.storyMemory.events.length, 0);
   assert.equal(requested.currentChapter.story, 'Text one');
+  assert.equal(plannedBefore, undefined, 'a rewritten first chapter follows none');
   assert.equal(story3.paths[0].entries.length, 5);
   console.log('PASS chapter-only rewrite preserves original and all later chapters');
 
@@ -184,6 +188,7 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   assert.equal(requested.storyMemory.events[0].event, 'Text one');
   assert.equal(requested.recentProse, 'Text one');
   assert.equal(requested.currentChapter.story, 'Text two');
+  assert.deepEqual(plannedBefore, ['Wort 1'], 'a rewrite skips only the words of the chapters before it');
   assert.equal(model.selectedPath(story3).entries.length, 2);
   assert.equal(JSON.stringify(story3.paths[0].entries), untouchedOriginal);
 

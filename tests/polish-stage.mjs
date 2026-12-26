@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
-import {B2_PERSPECTIVES, B2_TONES, C1_PERSPECTIVES, C1_TONES, C2_FIRST_VOICES, C2_THIRD_VOICES, NARRATIVE_VOICES, literaryVoices, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, polishInstructions, recentStoryNames, storyInstructions, storyPerspective, storyTones} from '../js/generation/prompts.js';
+import {B2_PERSPECTIVES, B2_TONES, C1_PERSPECTIVES, C1_TONES, C2_FIRST_VOICES, C2_THIRD_VOICES, NARRATIVE_VOICES, literaryVoices, localeGuide, narrativeVoice, notesInstructions, planInput, planInstructions, chapterInput, chapterInstructions, followsChapters, polishInstructions, recentStoryNames, storyInstructions, storyPerspective, storyTones} from '../js/generation/prompts.js';
 import {decodePlan} from '../js/generation/story-generation.js';
 import {validatePolish} from '../js/generation/learning-validation.js';
 import {progressSteps} from '../js/generation/generation-progress.js';
@@ -12,7 +12,7 @@ import {validCheckpoints} from '../js/core/workspace-storage.js';
 const draft = {title: 'Der Zug', story: 'Anna wartet am Bahnhof. Der Zug kommt nicht.'};
 const polished = {title: 'Der Zug', story: 'Anna tritt am Bahnhof auf der Stelle. Vom Zug keine Spur.'};
 const plan = {vocabulary: [], grammar: [], guidance: ''};
-async function run({difficulty = 'C1', kind = 'create', reply = polished, retryBroken = false, levelCheck, lookedUpWords} = {}) {
+async function run({difficulty = 'C1', kind = 'create', reply = polished, retryBroken = false, levelCheck, lookedUpWords, plannedBefore} = {}) {
   const inputs = []; let durable = [], time = 0, result = null;
   const replies = {'language-plan': plan, [kind]: draft, polish: reply, notes: {glossary: [{word: 'Zug', meaning: 'train', at: [1, 'Zug']}]}};
   const records = [];
@@ -25,7 +25,7 @@ async function run({difficulty = 'C1', kind = 'create', reply = polished, retryB
     },
     apply(op) { result = op.result; }
   });
-  const op = pipeline.create({planned: kind !== 'examples', kind, language: 'de', ...(kind === 'create' ? {} : {target: {}}), ...(lookedUpWords ? {lookedUpWords} : {}), input: {language: 'German', languageCode: 'de', difficulty, levelDescription:'Level guide', scopeDescription:'Scene guide', languageExpectations: 'Austrian German', topic: 'A train'}, config: {providerId: 'p', model: 'main', light: {model: 'light', reasoning: ''}, retryBroken}, instructions: 'Story'});
+  const op = pipeline.create({planned: kind !== 'examples', kind, language: 'de', ...(kind === 'create' ? {} : {target: {}}), ...(lookedUpWords ? {lookedUpWords} : {}), ...(plannedBefore ? {plannedBefore} : {}), input: {language: 'German', languageCode: 'de', difficulty, levelDescription:'Level guide', scopeDescription:'Scene guide', languageExpectations: 'Austrian German', topic: 'A train'}, config: {providerId: 'p', model: 'main', light: {model: 'light', reasoning: ''}, retryBroken}, instructions: 'Story'});
   let error; try { await pipeline.run(op); } catch (e) { error = e; }
   return {op, inputs, error, durable, result, kinds: inputs.map(item => item.kind)};
 }
@@ -38,7 +38,7 @@ for (const kind of ['create', 'continue', 'rewrite']) for (const difficulty of [
   assert.equal(inputs[2].story, draft.story);
   assert.equal(inputs[2].languageExpectations, 'Austrian German');
   assert.deepEqual(inputs[2].languagePlan, plan);
-  assert.equal(inputs[0].instructions, planInstructions('de-DE', 'en', difficulty));
+  assert.equal(inputs[0].instructions, planInstructions('de-DE', 'en', difficulty, {kind}));
   assert.equal(inputs[2].instructions, polishInstructions('German', 'de-DE', difficulty));
   assert.equal(inputs[3].instructions, notesInstructions('standard', 'de-DE', 'en', difficulty));
   assert.equal(inputs[2].notification, inputs[1].notification, 'the learner sees one writing step');
@@ -229,6 +229,38 @@ for (const language of ['German', 'English', 'Spanish', 'Russian', 'Japanese']) 
       assert.doesNotMatch(later.instructions, /lookedUpWords/);
     }
   }
+}
+{ // A next chapter must not tell the story idea again: the planner and the writer both learn what the request is for.
+  const plans = Object.fromEntries(['create', 'continue', 'rewrite'].map(kind => [kind, planInstructions('de-DE', 'en', 'C1', {kind})]));
+  assert.equal(plans.create, planInstructions('de-DE', 'en', 'C1'));
+  assert.doesNotMatch(plans.create, /next chapter of a story|another version of currentChapter/);
+  for (const text of [plans.continue, chapterInstructions('German', 'C1', 'Guide.', 'continue')]) {
+    assert.match(text, /The brief for this chapter is prompt.*already happened: never tell it again.*move on to a later time/);
+    assert.match(text, /originalIdea.*not the brief for this chapter/);
+  }
+  { // The first idea is one field of the memory for every request of a later chapter; op.input keeps it as it was.
+    const {op, inputs} = await run({kind: 'continue'});
+    for (const input of inputs.slice(0, 2)) { assert.equal(input.topic, undefined); assert.equal(input.storyMemory.originalIdea, 'A train'); }
+    assert.equal(inputs[2].topic, '', 'the editor gets no brief that this chapter does not have');
+    assert.equal(op.input.topic, 'A train');
+    assert.equal((await run({kind: 'create'})).inputs[0].topic, 'A train');
+    assert.equal((await run({kind: 'rewrite'})).inputs[0].topic, 'A train', 'a rewritten first chapter still tells the idea');
+    assert.equal(followsChapters({kind: 'rewrite', target: {index: 1}}), true);
+    assert.deepEqual(chapterInput({topic: 'x', prompt: 'y', storyMemory: {events: []}}, true), {prompt: 'y', storyMemory: {originalIdea: 'x', events: []}});
+  }
+  assert.match(plans.continue, /This plan is for the next chapter of a story already under way/);
+  assert.match(plans.continue, /Plan words this chapter’s own events need and recentProse does not use/);
+  assert.match(plans.rewrite, /another version of currentChapter, not for a new chapter/);
+  for (const text of [plans.rewrite, chapterInstructions('German', 'C1', 'Guide.', 'rewrite')]) assert.doesNotMatch(text, /move on to a later time/);
+  for (const kind of ['continue', 'rewrite']) for (const difficulty of ['A1', 'B1', 'C1']) assert.equal((await run({kind, difficulty})).inputs[0].instructions, planInstructions('de-DE', 'en', difficulty, {kind}), `${kind} ${difficulty}`);
+}
+{ // The words of earlier chapters reach the planner of a later one, and no other stage.
+  const {inputs} = await run({kind: 'continue', plannedBefore: ['verspätet']});
+  assert.deepEqual(inputs[0].plannedBefore, ['verspätet']);
+  assert.equal(inputs[0].instructions, planInstructions('de-DE', 'en', 'C1', {kind: 'continue', plannedBefore: true}));
+  assert.match(inputs[0].instructions, /plannedBefore lists the vocabulary already planned/);
+  for (const later of inputs.slice(1)) { assert.equal(later.plannedBefore, undefined); assert.doesNotMatch(later.instructions, /plannedBefore/); }
+  assert.doesNotMatch(planInstructions('de-DE', 'en', 'C1'), /plannedBefore/);
 }
 console.log('PASS polish stage: every level, level-check findings, English story plan, saved draft, one visible writing step, length check and locale prompt');
 

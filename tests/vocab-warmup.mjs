@@ -24,6 +24,23 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.deepEqual(warmupCards(undefined), []);
 }
 
+// 1b. A later chapter never shows a word planned for an earlier one; with none left there is no warm-up.
+{
+  const { plannedWordsBefore } = await import('../js/generation/prompts.js');
+  const version = (id, ...words) => ({ id, languagePlan: { vocabulary: words.map(word => ({ word, meaning: 'x' })) } });
+  const chapters = [{ id: 'c1', versions: [version('v1', 'briskly', 'to linger'), version('v1b', 'other path')] },
+    { id: 'c2', versions: [version('v2', 'Briskly', 'ledger')] }, { id: 'c3', versions: [{ id: 'v3' }] }];
+  const entries = [{ chapterId: 'c1', versionId: 'v1' }, { chapterId: 'c2', versionId: 'v2' }, { chapterId: 'c3', versionId: 'v3' }];
+  assert.deepEqual(plannedWordsBefore(chapters, entries), ['Briskly', 'ledger', 'to linger'], 'newest first, once each, only the versions followed');
+  assert.deepEqual(plannedWordsBefore(chapters, entries, 2), ['Briskly', 'ledger']);
+  assert.deepEqual(plannedWordsBefore(chapters, []), []);
+  assert.equal(warmupVisible(op({ kind: 'continue', plannedBefore: ['買う'] })), true);
+  assert.equal(warmupVisible(op({ kind: 'continue', plannedBefore: ['買う', '友達', 'パン'] })), false);
+  const view = createVocabWarmup(deps({ SPEECH_LANGUAGES, state: { furigana: true }, toast() {} })), root = view.createView();
+  view.paint(root, op({ kind: 'continue', plannedBefore: ['買う'] }));
+  assert.deepEqual(root.warmup.cards.map(card => card.front), ['友達', 'パン']);
+}
+
 // 2. Visible only for Create, Continue and Rewrite with a plan, until the chapter can be read or the run is cancelled.
 {
   assert.equal(warmupVisible(op()), true);

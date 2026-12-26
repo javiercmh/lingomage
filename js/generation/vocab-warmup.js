@@ -7,6 +7,7 @@ import { japaneseSegments } from '../reader/reader-text.js';
 import { speakSelection } from '../reader/reader-speech.js';
 import { speech } from '../bridge.js';
 import { baseLanguage, languageKey, resolveLocale } from '../core/locales.js';
+import { plannedWordKey } from './prompts.js';
 
 const KINDS = new Set(['create', 'continue', 'rewrite']);
 
@@ -21,7 +22,11 @@ export function warmupCards(plan, used = null) {
 
 // A draft-first story (op.method) is written before its words are placed: only the planned words its language edit used
 // (op.usedWords) are cards, so it shows none before that edit.
-const operationCards = op => warmupCards(op.plan, op.method ? op.usedWords || [] : null);
+// Words planned for earlier chapters (op.plannedBefore) are never cards again, even when the planner repeats one.
+function operationCards(op) {
+  const before = new Set((Array.isArray(op.plannedBefore) ? op.plannedBefore : []).map(plannedWordKey));
+  return warmupCards(op.plan, op.method ? op.usedWords || [] : null).filter(card => !before.has(plannedWordKey(card.front)));
+}
 // Shown from the saved plan until the chapter can be read (an early-opened chapter or the final result), and
 // never for a run being cancelled. Examples and notes rebuilds have no plan.
 // A held run (its chapter became readable while the warm-up was on screen) keeps the warm-up until the learner opens it.
