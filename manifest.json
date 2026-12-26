@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.16.1",
+  "version": "1.16.2",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -312,6 +312,7 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.16.2": ["New and rewritten chapters keep the story's narrator, tense, tone and style, unless you ask for a change"],
       "1.16.1": ["Continue a story without the new chapter telling the first one again", "Warm up with new words in each new chapter instead of earlier chapters' words"],
       "1.16.0": [
         "A simpler listening player at the bottom, with speed and a jump to any sentence",
