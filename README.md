@@ -5,17 +5,20 @@
 Supports **English, French, German, Japanese, Russian and Spanish**. LingoMage is a free app for Android 8 or later. **[Download the latest release](https://github.com/javiercmh/lingomage/releases/latest)**.
 
 <p align="center">
-  <img src="docs/images/create-mia-story.jpg" width="31%" alt="Creating a Japanese story about Mia buying bread and meeting a friend, at level N5">
-  <img src="docs/images/explain-selection.jpg" width="31%" alt="Explaining the selected Japanese form 青く highlighted in its sentence with furigana, one-tap prompt buttons and an optional question box">
-  <img src="docs/images/reader-context-examples.jpg" width="31%" alt="Reading Chapter 3 with furigana, a vocabulary note and an explanation with examples">
+  <img src="docs/images/tutorial.jpg" width="24%" alt="The first-launch tutorial, a short story with underlined words and highlighted phrases, with a gap in the text filled with Japanese as the language to learn">
+  <img src="docs/images/create-mia-story.jpg" width="24%" alt="Creating a Japanese story about Mia buying bread and meeting a friend, at level N5">
+  <img src="docs/images/explain-selection.jpg" width="24%" alt="Explaining the selected Japanese form 青く, highlighted in its sentence with furigana, with an optional question box">
+  <img src="docs/images/reader-context-examples.jpg" width="24%" alt="Reading a Japanese story with furigana, an open vocabulary note and an explanation below the text">
 </p>
-<p align="center"><sub><b>Create a story</b> · <b>Ask about any passage</b> · <b>Read with help</b></sub></p>
+<p align="center"><sub><b>Learn by reading</b> · <b>Create a story</b> · <b>Ask about any passage</b> · <b>Read with help</b></sub></p>
 
 ## Get started
 
 1. On your phone, open the [latest release](https://github.com/javiercmh/lingomage/releases/latest), download the file ending in `.apk` and open it. Android may ask you to allow installs from your browser.
-2. Open LingoMage and connect an AI service in **Settings → AI services and models**.
-3. Set your languages and levels in **Profile → My languages**, and create your first story.
+2. Open LingoMage and follow the short tutorial. It helps you choose your languages and levels and connect an AI service.
+3. Create your first story.
+
+You can change these later in **Profile → My languages** and **Settings → AI services and models**.
 
 Later versions install over it and keep your data.
 
