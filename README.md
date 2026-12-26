@@ -5,11 +5,12 @@
 Read stories and get help in **English, French, German, Japanese, Russian or Spanish**. LingoMage is a free app for Android 8 or later. **[Download the latest release](https://github.com/javiercmh/lingomage/releases/latest)**.
 
 <p align="center">
-  <img src="docs/images/create-mia-story.jpg" width="32%" alt="Creating a Japanese story about Mia buying bread and meeting a friend, at level N5">
-  <img src="docs/images/reader-context-examples.jpg" width="32%" alt="Reading a Japanese story with furigana, an open vocabulary note and an explanation below the text">
-  <img src="docs/images/check-yourself.jpg" width="32%" alt="Answering a question about the Japanese story in Check yourself, with feedback and one correction">
+  <img src="docs/images/create-mia-story.jpg" width="24%" alt="Creating a Japanese story about Mia buying bread and meeting a friend, at level N5">
+  <img src="docs/images/reader-context-examples.jpg" width="24%" alt="Reading a Japanese story with furigana, an open vocabulary note and an explanation below the text">
+  <img src="docs/images/check-yourself.jpg" width="24%" alt="Answering a question about the Japanese story in Check yourself, with feedback and one correction">
+  <img src="docs/images/profile.jpg" width="24%" alt="Profile with a reached goal of 5 reading days and a chart of the last 7 days, above a revisit card for the looked-up word 公園 with its reading and meaning">
 </p>
-<p align="center"><sub><b>Create a story</b> · <b>Read with help</b> · <b>Practise with a question</b></sub></p>
+<p align="center"><sub><b>Create a story</b> · <b>Read with help</b> · <b>Practise with a question</b> · <b>Keep a goal and revisit words</b></sub></p>
 
 ## Get started
 
@@ -33,7 +34,8 @@ LingoMage also runs in [App²](https://github.com/javiercmh/appapp), which lets 
 | 📖 **Read and listen** | Change text size, toggle Japanese furigana, listen to chapters with follow-along audio, and tap **Define** for on-demand word notes. |
 | 💡 **Get explanations** | Select any passage and tap **Explain** for one-tap focused prompts, custom questions, follow-ups and examples. |
 | ➕ **Continue and branch** | Add chapters, start parallel storylines or rewrite a chapter while keeping the original. |
-| 🔁 **Review your lookups** | See the words you look up most, with every meaning and sentence. |
+| 🔁 **Review your lookups** | Revisit words you looked up with quick recall cards, and see every meaning and sentence. |
+| 🎯 **Set a reading goal** | Choose how many days a week you want to read, see your last 7 days and turn on reminders. |
 | 📴 **Read offline and share** | Stories and explanations are saved on your phone and can be shared or backed up. |
 
 Reading levels are targets you choose, not official assessments.
