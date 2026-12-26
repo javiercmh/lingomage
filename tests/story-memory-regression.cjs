@@ -67,6 +67,7 @@ const loading={querySelector:()=>({textContent:''})};
  assert.equal(m2.events.find(e=>e.id==='E2').importance,'major');assert.deepEqual(m2.facts,[]);assert.deepEqual(m2.situation,['Mia opens the bakery.'],'lists the answer does not mention stay as they are');
  assert.deepEqual(r2.report.rejected,['correction of B1: unknown belief']);assert.equal(r2.report.droppedLinks,2);
  assert.deepEqual(m1.events.length,2,'the previous memory is not modified');
+ assert.match((await import('../js/generation/story-memory.js')).SUMMARY_INSTRUCTIONS,/how the text refers to that person, in brackets: he, she, they or any other form.*Never infer it from a name or a role/);
  { // Someone known by a description is remembered, and gets the name once a chapter gives it.
   const met=c.applyUpdate(emptyMemory(),JSON.stringify({newCharacters:[{ref:'c1',name:'the neighbour at supper',asWritten:'his neighbour',about:'made room'}]}),{chunk:'He thanked his neighbour.'});
   assert.equal(met.memory.characters[0].name,'the neighbour at supper');
