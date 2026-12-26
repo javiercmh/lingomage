@@ -154,7 +154,7 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   await submit();
   assert.equal(story3.chapters.length, 5);
   assert.equal(requested.prompt, '');
-  assert.ok(generationInstructions.includes('If prompt is empty, continue naturally'));
+  assert.ok(generationInstructions.includes('when it is empty, decide what happens next'));
   assert.equal(story3.chapters[4].versions[0].prompt, '');
 
   dom.$('reader-prompt').value = 'Next';

@@ -235,8 +235,8 @@ for (const language of ['German', 'English', 'Spanish', 'Russian', 'Japanese']) 
   assert.equal(plans.create, planInstructions('de-DE', 'en', 'C1'));
   assert.doesNotMatch(plans.create, /next chapter of a story|another version of currentChapter/);
   for (const text of [plans.continue, chapterInstructions('German', 'C1', 'Guide.', 'continue')]) {
-    assert.match(text, /The brief for this chapter is prompt.*already happened: never tell it again.*move on to a later time/);
-    assert.match(text, /originalIdea.*not the brief for this chapter/);
+    assert.match(text, /prompt is the brief for this chapter.*already happened: never tell it again.*move on to a later time/);
+    assert.match(text, /originalIdea is what the learner asked for when the story began: background/);
   }
   { // The first idea is one field of the memory for every request of a later chapter; op.input keeps it as it was.
     const {op, inputs} = await run({kind: 'continue'});
@@ -248,8 +248,10 @@ for (const language of ['German', 'English', 'Spanish', 'Russian', 'Japanese']) 
     assert.equal(followsChapters({kind: 'rewrite', target: {index: 1}}), true);
     assert.deepEqual(chapterInput({topic: 'x', prompt: 'y', storyMemory: {events: []}}, true), {prompt: 'y', storyMemory: {originalIdea: 'x', events: []}});
   }
+  for (const kind of ['continue', 'rewrite']) for (const text of [plans[kind], chapterInstructions('German', 'C1', 'Guide.', kind)]) assert.equal(text.split('Keep the narrator, perspective, tense, tone, style').length, 2, `${kind} keeps the manner of the earlier chapters, said once`);
+  assert.doesNotMatch(plans.create, /Keep the narrator, perspective/);
   assert.match(plans.continue, /This plan is for the next chapter of a story already under way/);
-  assert.match(plans.continue, /Plan words this chapter’s own events need and recentProse does not use/);
+  assert.match(plans.continue, /Prefer vocabulary that recentProse does not use/);
   assert.match(plans.rewrite, /another version of currentChapter, not for a new chapter/);
   for (const text of [plans.rewrite, chapterInstructions('German', 'C1', 'Guide.', 'rewrite')]) assert.doesNotMatch(text, /move on to a later time/);
   for (const kind of ['continue', 'rewrite']) for (const difficulty of ['A1', 'B1', 'C1']) assert.equal((await run({kind, difficulty})).inputs[0].instructions, planInstructions('de-DE', 'en', difficulty, {kind}), `${kind} ${difficulty}`);
