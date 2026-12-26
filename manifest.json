@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.16.4",
+  "version": "1.17.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -63,6 +63,7 @@
     "js/reader/define-note.js",
     "js/screens/language-settings.js",
     "js/screens/languages-page.js",
+    "js/screens/onboarding.js",
     "js/screens/library-view.js",
     "js/reader/reader-player-ui.js",
     "js/screens/import-dialog.js",
@@ -212,6 +213,7 @@
       "js/reader/define-note.js",
       "js/screens/language-settings.js",
       "js/screens/languages-page.js",
+      "js/screens/onboarding.js",
       "js/screens/library-view.js",
       "js/reader/reader-player-ui.js",
       "js/screens/import-dialog.js",
@@ -312,6 +314,12 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.17.0": [
+        "Start by choosing your display language",
+        "Learn the reader in a short story: tap words, open explanations, and press and hold to explain a word",
+        "Choose your language and level, and connect an AI service, inside that story",
+        "Replay the tutorial from Settings"
+      ],
       "1.16.4": ["Checking for updates in the standalone app is quick: nothing downloads until you tap Update"],
       "1.16.3": ["Stories are planned with shorter, clearer instructions to the AI"],
       "1.16.2": ["New and rewritten chapters keep the story's narrator, tense, tone and style, unless you ask for a change"],

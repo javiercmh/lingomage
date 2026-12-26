@@ -8,7 +8,7 @@ import { bindAiSetupButton, canOpenAiSetup, paintAiCard } from '../core/ai-setup
 
 export function createModelSettings({
   $, modelSheet, PREFERRED_MODEL, setReadyNotifications, openLanguages, state,
-  trySaveSettings
+  trySaveSettings, onAiConnection = () => {}
 }) {
   let modelRefreshVersion = 0;
   // Host-aware wording: inside an integrated host (App² 12+ or a standalone build) services live in LingoMage Settings.
@@ -17,6 +17,8 @@ export function createModelSettings({
   // A missing story model is chosen in LingoMage Settings on every host; a missing service on integrated hosts too.
   let cardKind = '';
   function card(kind, options) { cardKind = kind; paintAiCard($, kind, options); }
+  // Known only once the host has answered; a failed check keeps the last answer.
+  function connection(connected) { state.aiConnected = connected; onAiConnection(); }
   $('ai-setup-card-open').addEventListener('click', () => {
     if (cardKind !== 'connect' || ai.hostSettings) { window.dispatchEvent(new Event('lingomage:services')); return; }
     ai.openSettings().catch(error => { $('ai-setup-card-text').textContent = error?.message || String(error); });
@@ -28,12 +30,13 @@ export function createModelSettings({
     // The device's own text recognition does not depend on an AI service: photos can be imported without one.
     state.deviceTextRecognition = (await textRecognition.availability().catch(() => null))?.available === true;
     if (refreshVersion !== modelRefreshVersion) return;
-    if (!ai.available) { createNote(''); card('connect', { canOpen: !!ai.hostSettings }); $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close(); return; }
+    if (!ai.available) { connection(false); createNote(''); card('connect', { canOpen: !!ai.hostSettings }); $('ai-setup').hidden = false; $('model-controls').hidden = true; modelSheet.close(); return; }
     try {
       const {providers} = await ai.providers();
       if (refreshVersion !== modelRefreshVersion) return;
       const connected = providers?.filter(provider => provider.connected) || [];
       const provider = connected.find(item => item.id === state.providerId) || connected[0];
+      connection(Boolean(provider));
       if (!provider) {
         state.models = []; state.modelsUnloaded = false; createNote('');
         card('connect', { canOpen: !!ai.hostSettings });

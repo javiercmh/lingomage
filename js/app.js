@@ -17,6 +17,8 @@ import { createReadingReminders } from './tracking/reading-reminders.js';
 import { createWordHelp } from './screens/word-help.js';
 import { createLanguageSettings } from './screens/language-settings.js';
 import { createLanguagesPage } from './screens/languages-page.js';
+import { canOpenAiSetup } from './core/ai-setup.js';
+import { createOnboarding, needsOnboarding } from './screens/onboarding.js';
 import { createImportDialog } from './screens/import-dialog.js';
 import { createShareDialog } from './screens/share-dialog.js';
 import { createReaderPlayerUi } from './reader/reader-player-ui.js';
@@ -123,6 +125,8 @@ const state = {
   photoModel: '', imagesSupported: false, deviceTextRecognition: false, lightTasks: null, splitNotes: true, concurrentRequests: true,
   pullToCheckUpdates: true, noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true, aiNoticeSeen: false, weeklyReadingDays: 0, readingReminder: null,
   shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1,
+  // First launch: '' not started, 'story' in the tutorial, 'done'. aiConnected is null until the host has answered.
+  onboarding: '', aiConnected: null,
   // AI models offered by the host
   models: [],
   modelsUnloaded: false,
@@ -453,6 +457,37 @@ const backupSheet = createBackupSheet({
   openFallback: () => openService('backup'),
 });
 backupSheet.reportRestore();
+function serviceTitle(id, name) {
+  const names = { chatgpt: 'ChatGPT', openrouter: 'OpenRouter', gemini: 'Gemini', claude: 'Claude', custom: t('Custom endpoint') };
+  if (id === 'custom' && (!name || name === 'Custom endpoint')) return t('Custom endpoint');
+  return name || names[id.startsWith('custom') ? 'custom' : id] || id;
+}
+// A service to connect, as listed in Settings and in the tutorial.
+function servicePickerRow({ id, name, canAdd }) {
+  const kind = id.startsWith('custom') ? 'custom' : id;
+  const summaries = {
+    chatgpt: t('Sign in with your ChatGPT account'),
+    openrouter: t('Connect with an OpenRouter API key'),
+    gemini: t('Connect with a Google AI Studio API key'),
+    claude: t('Connect with a Claude API key'),
+    custom: t('Use your own compatible server')
+  };
+  const row = document.createElement('button');
+  row.type = 'button';
+  row.className = 'share-row share-row-btn service-picker-row';
+  row.dataset.service = id;
+  row.setAttribute('aria-haspopup', 'dialog');
+  const text = document.createElement('span');
+  text.className = 'share-row-text';
+  const title = document.createElement('b');
+  title.textContent = canAdd ? t('Custom endpoint') : serviceTitle(id, name);
+  const helper = document.createElement('small');
+  helper.className = 'helper';
+  helper.textContent = summaries[kind] || '';
+  text.append(title, helper);
+  row.append(serviceIcon(kind, 'service-picker-icon'), text, chevronSvg('service-picker-chevron'));
+  return row;
+}
 async function refreshServices() {
   if (!ai.hostSettings || state.storageBlocked) return;
   const revision = ++serviceRevision;
@@ -465,20 +500,11 @@ async function refreshServices() {
     if (revision !== serviceRevision) return;
     lastListing = listing;
     if (listing) { status.providers = servicesToProviders(listing); serviceDetail.update(listing.services); }
-    const names = { chatgpt: 'ChatGPT', openrouter: 'OpenRouter', gemini: 'Gemini', claude: 'Claude', custom: t('Custom endpoint') };
-    const summaries = {
-      chatgpt: t('Sign in with your ChatGPT account'),
-      openrouter: t('Connect with an OpenRouter API key'),
-      gemini: t('Connect with a Google AI Studio API key'),
-      claude: t('Connect with a Claude API key'),
-      custom: t('Use your own compatible server')
-    };
     const rows = [], available = [], enabledNames = [], connectedNames = [];
     const focused = document.activeElement?.dataset.service;
     for (const { id, name, connected, enabled, canAdd, status: serviceStatus } of status.providers || []) {
       const kind = id.startsWith('custom') ? 'custom' : id;
-      const defaultName = names[kind] || id;
-      const baseTitle = (id === 'custom' && (!name || name === 'Custom endpoint')) ? t('Custom endpoint') : (name || defaultName);
+      const baseTitle = serviceTitle(id, name);
       const isConnected = Boolean(connected && !canAdd);
       if (isConnected) {
         const isEnabled = enabled !== false;
@@ -501,21 +527,7 @@ async function refreshServices() {
         row.addEventListener('click', () => openService('provider', id));
         rows.push(row);
       } else {
-        const pickerTitle = (canAdd || id === 'custom') && (!name || canAdd || name === 'Custom endpoint') ? t('Custom endpoint') : baseTitle;
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'share-row share-row-btn service-picker-row';
-        row.dataset.service = id;
-        row.setAttribute('aria-haspopup', 'dialog');
-        const text = document.createElement('span');
-        text.className = 'share-row-text';
-        const title = document.createElement('b');
-        title.textContent = pickerTitle;
-        const helper = document.createElement('small');
-        helper.className = 'helper';
-        helper.textContent = summaries[kind] || '';
-        text.append(title, helper);
-        row.append(serviceIcon(kind, 'service-picker-icon'), text, chevronSvg('service-picker-chevron'));
+        const row = servicePickerRow({ id, name, canAdd });
         row.addEventListener('click', () => {
           $('service-picker-dialog')?.close?.();
           openService('provider', id);
@@ -1097,12 +1109,38 @@ const {
   refreshModels
 } = createModelSettings({
   $, modelSheet, openLanguages: languagesPage.openLanguages, PREFERRED_MODEL, setReadyNotifications, setView, state,
-  trySaveSettings
+  trySaveSettings, onAiConnection: () => { placeTutorialRow(); onboarding.sync(); }
 });
 const displayLanguage = createDisplayLanguage({
   $, state, syncLanguageSettings, trySaveSettings, reload: () => window.location.reload(),
   blockedReason: () => unsavedWorkReason({state, pipeline: runtime.pipeline, persistence: settingsPersistence})
 });
+// The tutorial row heads Settings until an AI service is connected; afterwards it closes the reading group.
+function placeTutorialRow() {
+  const first = state.aiConnected !== true;
+  $(first ? 'settings-tutorial-first' : 'settings-tutorial-later').append($('settings-tutorial'));
+  $('settings-tutorial-first').hidden = !first; $('settings-tutorial-later').hidden = first;
+  $('settings-tutorial-summary').textContent = first ? t('Learn the reader and connect an AI service') : t('Practise notes and explanations again');
+}
+const onboarding = createOnboarding({
+  $, LANGUAGES, LEVELS, state, trySaveSettings, reload: () => window.location.reload(),
+  // Service rows where the host lists them, else its AI setup, else written directions.
+  aiOptions: async () => {
+    if (ai.hostSettings) await refreshServices();
+    if (lastListing) return { rows: servicesToProviders(lastListing).map(servicePickerRow) };
+    return { canOpen: Boolean(ai.hostSettings) || await canOpenAiSetup() };
+  },
+  // The tutorial's card already says what is sent, so the first-service notice does not repeat it.
+  connectAi: id => { state.aiNoticeSeen = true; trySaveSettings(); return openService('provider', id); },
+  openAiSetup: () => {
+    if (ai.hostSettings) openServicesSection(); else ai.openSettings().catch(error => toast(error?.message || String(error), { error: true }));
+  },
+  restoreAvailable: async () => { await refreshServices(); return Boolean(ai.hostSettings) && !$('host-backup').hidden; },
+  openRestore: () => backupSheet.open(),
+  onLanguagesChanged: code => { renderTargetLanguageSettings(); populateTargetPicker(code); },
+  onFinish: ({ leave }) => { if (leave) setView('create'); }
+});
+$('settings-tutorial').addEventListener('click', () => onboarding.open({ again: true }));
 const themeControl = createThemeControl({ $, state, trySaveSettings });
 $('reader-level').addEventListener('change', () => { $('reader-level-description').textContent = t(readingDescription(readerStory().language, $('reader-level').value)); describeScope($('reader-scope')); });
 $('reader-share').addEventListener('click', () => {
@@ -1130,6 +1168,7 @@ $('concurrent-requests').checked = state.concurrentRequests;
 syncNoteDensity();
 $('background-context').checked = state.backgroundStoryContext;
 state.languageSetupDismissed = settings.languageSetupDismissed === true;
+state.onboarding = settings.onboarding || '';
 state.languageOrder = [...new Set([...(Array.isArray(settings.languageOrder) ? settings.languageOrder : []), ...Object.keys(LANGUAGES)])].filter(code => Object.hasOwn(LANGUAGES, code));
 const admitted = (field, map) => Object.entries(map || {}).filter(([code, value]) => SETTINGS_ADMIT[field](code, value));
 state.targetLanguages = Object.fromEntries(admitted('targetLanguages', settings.targetLanguages));
@@ -1177,11 +1216,14 @@ window.visualViewport?.addEventListener('resize',scheduleRecoveryVisibility);
 initializePipeline();
 showStorageErrors();
 readingReminders.sync(); // only after unreadable stores are known and the language is set
+placeTutorialRow();
 refreshModels().finally(() => syncImportSubtitle());
 paintNotificationControls();
+// A launch straight into Settings is not interrupted; the tutorial then waits for the next start.
+if (!state.storageBlocked && needsOnboarding(settings, state.stories) && !(window.chimeraSettingsRequested || window.app2SettingsRequested || window.app2OpenSettingsRequested)) onboarding.open();
 
 // What Android Back closes, topmost first. The reader asks for its own layers; the rest is guarded by backNavigation.
-const openDialog = () => [...document.querySelectorAll('dialog[open]')].filter(dialog => dialog.id !== 'reader-dialog').at(-1);
+const openDialog = () => [...document.querySelectorAll('dialog[open]')].filter(dialog => !['reader-dialog', 'onboarding-dialog'].includes(dialog.id)).at(-1);
 function closeReaderLayer() {
   const dialog = openDialog();
   if (dialog) cancelDialog(dialog);
@@ -1199,10 +1241,11 @@ const backNavigation = createBackNavigation({
   readerOpen: () => $('reader-dialog').open || Boolean(state.readerHistoryEntry),
   currentView: activeView,
   // Create is the main screen: from any other one, Back returns there before it closes the app.
-  isOpen: () => Boolean(openDialog() || state.storyMenu || state.storySelectionMode || (activeView() || 'create') !== 'create'),
+  isOpen: () => Boolean(openDialog() || onboarding.canGoBack() || state.storyMenu || state.storySelectionMode || (activeView() || 'create') !== 'create'),
   closeTop() {
     const dialog = openDialog();
     if (dialog) cancelDialog(dialog);
+    else if (onboarding.canGoBack()) onboarding.back();
     else if (state.storyMenu) closeStoryMenu(true);
     else if (state.storySelectionMode) leaveStorySelection(true);
     else if (settingsOpen()) $('settings-back').click();

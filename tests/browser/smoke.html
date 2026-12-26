@@ -41,7 +41,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
   const info=await fetch('/__bridge/info').then(response=>response.json());
   assert(marker.disposable===true && info.mockAi===true && !info.liveAi,'Use scripts/browser_smoke.py; existing workspaces are not safe test targets');
   // Each run starts fresh; the marker and mock guard above are mandatory.
-  for(const [path,value] of [['data/stories.json',[]],['data/settings.json',{}],['data/generation-checkpoints.json',[]]])await write(path,value);
+  for(const [path,value] of [['data/stories.json',[]],['data/settings.json',{onboarding:'done'}],['data/generation-checkpoints.json',[]]])await write(path,value);
   await reload();await until(()=>field('story-model-open').dataset.model==='development-mock','Mock model did not initialize');pass('Startup discovers the offline model');
   const viewport=doc().querySelector('meta[name="viewport"]').content;
   assert(!/user-scalable=no|maximum-scale=1(?:,|$)/.test(viewport),'Zoom remains restricted');

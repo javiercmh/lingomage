@@ -4,7 +4,7 @@
 export const FIELD_SELECTOR = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
 // Targets that keep Android's native menu. All other chrome is unselectable.
 export const NATIVE_MENU_SELECTOR = `${FIELD_SELECTOR}, .help-text-selectable, .word-note-popover, .form-error`;
-export const READER_TEXT_SELECTOR = '#reader-story, #reader-title';
+export const READER_TEXT_SELECTOR = '#reader-story, #reader-title, #onboarding-story';
 
 const elementOf = node => (node && node.nodeType === 3 ? node.parentElement : node) || null;
 const insideNative = node => Boolean(elementOf(node)?.closest?.(NATIVE_MENU_SELECTOR));
