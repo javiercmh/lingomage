@@ -137,7 +137,7 @@ export function createOnboarding({
         : codes.map(code => ({ text: t('“In {language}, you can already read <level>.”', { language: appLanguage() === 'ru' ? t(LANGUAGES[code]) : inSentence(t(LANGUAGES[code])) }), code }))),
       (session.already ? t('“{language}, good. To write you a story, I need an [AI service|service], through your account or an {API key|key}. You have already connected one, so I can begin.”', { language: opening })
         : t('“{language}, good. To write you a story, I need an [AI service|service], through your account or an {API key|key}. {Connect one and I’ll begin|connect}.”', { language: opening })),
-      t('The ink begins to move.')
+      t('The book turns to an empty page. “Now tell me: what should your story be about?”')
     ].map(item => typeof item === 'string' ? { text: item } : item);
   }
   // How many paragraphs have been reached.
@@ -253,12 +253,9 @@ export function createOnboarding({
     }
     if (now === 4) return languageControls();
     if (now === 5) return levelControls(unanswered());
-    if (now === 6 && session.already) return [changeable(), button('primary-btn', INTRO[appLanguage()].next, () => { session.ready = true; paint(); })];
-    if (now === 6) return [hint(t('Tap “{phrase}” to choose a service.', { phrase: passage('connect').textContent })), changeable()];
-    const lines = el('div', 'onboarding-lines'); lines.setAttribute('aria-hidden', 'true');
-    lines.append(el('span'), el('span'), el('span'));
-    return [lines, changeable(), ...(languages().length > 1 ? [el('p', 'helper onboarding-script', t('Each story is in one language. You choose it in Create.'))] : []),
-      button('primary-btn onboarding-next', state.stories.length ? t('Create a story') : t('Write my first story'), () => finish())];
+    if (now === 6 && session.already) return [button('primary-btn', INTRO[appLanguage()].next, () => { session.ready = true; paint(); })];
+    if (now === 6) return [hint(t('Tap “{phrase}” to choose a service.', { phrase: passage('connect').textContent }))];
+    return [button('primary-btn onboarding-next', state.stories.length ? t('Create a story') : t('Write my first story'), () => finish())];
   }
   function languageControls() {
     // The language someone reads the app in comes last: it is the least likely one to learn.
@@ -274,7 +271,6 @@ export function createOnboarding({
       choices('is-levels', `[data-gap="level"][data-code="${code}"]`, levels(code).map((level, index) => ({ code: level.id, pressed: level.id === state.standardizedLevels[code], label: LEVEL_TEXT()[index],
         run: () => answer(() => { state.standardizedLevels[code] = level.id; session.answered.add(code); save(); }) })))];
   }
-  const changeable = () => el('p', 'helper onboarding-script', t('To change a language or level, tap it in the text.'));
   // One thing glows at a time: whatever continues the story.
   function point() {
     const now = step(), asked = session.changing || (now === 4 ? 'language' : now === 5 ? unanswered() : '');
