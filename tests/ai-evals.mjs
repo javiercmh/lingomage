@@ -139,7 +139,7 @@ const readJson = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name),
 
 // ---- output directory safety -----------------------------------------------------------------------------------
 {
-  for (const bad of ['', '../x', 'a/../../b', ROOT, path.join(ROOT, 'data'), path.join(ROOT, 'js'), path.join(ROOT, 'dist'), path.join(ROOT, '.javiercmh', 'x'), path.join(ROOT, 'docs/evaluation/generation-tests/ai-evals'), path.dirname(ROOT), os.homedir(), '/', os.tmpdir()]) {
+  for (const bad of ['', '../x', 'a/../../b', ROOT, path.join(ROOT, 'data'), path.join(ROOT, 'js'), path.join(ROOT, 'dist'), path.join(ROOT, '.cache', 'x'), path.join(ROOT, 'docs/evaluation/generation-tests/ai-evals'), path.dirname(ROOT), os.homedir(), '/', os.tmpdir()]) {
     assert.throws(() => resolveOutputDir(bad), undefined, `should reject ${JSON.stringify(bad)}`);
   }
   assert.ok(resolveOutputDir(path.join(ROOT, 'docs/evaluation/generation-tests/ai-evals/runs/example')).dir.endsWith('runs/example'));
