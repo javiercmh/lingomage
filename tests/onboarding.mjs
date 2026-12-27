@@ -31,7 +31,7 @@ assert.equal((await boot({ 'data/stories.json': '{broken' })).el('onboarding-dia
 const source = readFileSync(new URL('../js/screens/onboarding.js', import.meta.url), 'utf8');
 const markers = text => [...text.matchAll(/\|(\w+)[\]}*]|<(language|level)>/g)].map(match => match[1] || match[2]).sort();
 const texts = [...source.matchAll(/(?<![\w.$])t\('([^'\n]+)'/g)].map(match => match[1]).filter(text => markers(text).length);
-assert.deepEqual(texts.flatMap(markers).sort(), ['book', 'connect', 'define', 'explain', 'ink', 'key', 'key', 'language', 'level', 'level', 'service', 'service'], 'each marker once, except where the story has two versions: one or several languages, and an AI service missing or connected');
+assert.deepEqual(texts.flatMap(markers).sort(), ['book', 'connect', 'define', 'explain', 'key', 'key', 'language', 'level', 'level', 'service', 'service'], 'each marker once, except where the story has two versions: one or several languages, and an AI service missing or connected');
 for (const code of Object.keys(DISPLAY_LANGUAGES).filter(code => code !== 'en')) {
   const catalog = (await import(`../js/i18n/${code}.js`)).default;
   for (const text of texts) assert.deepEqual(markers(catalog[text]), markers(text), `${code}: ${text}`);
@@ -65,9 +65,12 @@ for (const code of Object.keys(DISPLAY_LANGUAGES).filter(code => code !== 'en'))
   await press(app.el('settings-tutorial'));
   assert.equal(app.el('onboarding-dialog').open, true);
   assert.equal(paragraphs().length, 1, 'starts with the reading part');
-  await press(paragraphs()[0].children.find(node => node.dataset?.card === 'ink'));
-  await press(app.el('onboarding-help').children[1].children[0].children[1].children[0]);
-  await press(below()[1]);
+  await press(paragraphs()[0].children.find(node => node.dataset?.note === 'book'));
+  assert.equal(paragraphs().length, 2, 'reading the word note continues the story');
+  // Skip step skips one exercise, not both.
+  await press(below()[0].children.at(-1));
+  assert.equal(paragraphs().length, 3, 'defining skipped, explaining still to try');
+  await press(below()[0].children.at(-1));
   const chosen = panel => panel.children.filter(node => node.attributes['aria-pressed'] === 'true').map(node => node.dataset.choice);
   const panel = () => paragraphs().find(node => node.className.includes('onboarding-editing'));
   // Nothing is skipped: the languages are asked with the present ones selected, then each level.
@@ -96,5 +99,20 @@ for (const code of Object.keys(DISPLAY_LANGUAGES).filter(code => code !== 'en'))
   assert.equal(paragraphs().indexOf(panel()), 6, 'the added language is asked for its level in place');
   await press(panel().children.at(-1).children[0]);
   assert.equal(saved().standardizedLevels.fr, 'A1'); assert.equal(panel(), undefined); assert.equal(paragraphs().length, 7);
+}
+// Putting the AI service off still finishes the story, and the service can be opened again from there.
+{
+  const app = await boot({ 'data/settings.json': JSON.stringify({ onboarding: 'story', targetLanguages: { de: 'enabled' }, languageOrder: ['de'], standardizedLevels: { de: 'B1' } }) });
+  const paragraphs = () => app.el('onboarding-story').children, below = () => app.el('onboarding-below').children;
+  const press = async node => { node.handlers.click.forEach(run => run({})); await new Promise(resolve => setTimeout(resolve, 20)); };
+  const connect = () => paragraphs()[5].children.find(node => node.dataset?.card === 'connect');
+  const later = () => app.el('onboarding-help').children.at(-1).children.at(-1);
+  assert.equal(paragraphs().length, 6);
+  await press(connect()); await press(later());
+  assert.equal(paragraphs().length, 7, 'the ending'); assert.equal(app.el('onboarding-dialog').open, true);
+  await press(connect());
+  assert.equal(paragraphs().length, 6, 'choosing a service again');
+  await press(later()); await press(below().at(-1));
+  assert.equal(app.el('onboarding-dialog').open, false);
 }
 console.log('PASS onboarding: fresh installs only, resumable, saved, and complete tutorial markers in every language');

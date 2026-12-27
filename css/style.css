@@ -1740,11 +1740,13 @@ select.field.target-explanation { padding-right: 40px; }
 /* First launch: display language and the tutorial story (js/screens/onboarding.js), on the reader's own styles. */
 .onboarding-page { display: flex; flex-direction: column; min-height: 100%; max-width: 600px; margin: 0 auto; }
 .onboarding-page[hidden] { display: none; }
+#onboarding-reader { position: relative; }
 .onboarding-hero { display: grid; justify-items: center; gap: 16px; margin: clamp(16px, 6vh, 56px) 0 24px; text-align: center; }
 .onboarding-hero .brand-mark { width: 80px; height: 80px; border-radius: 24px; }
 .onboarding-hero .brand-mark svg { width: 60px; height: 60px; }
 .onboarding-hero .logo-spark { transform-box: fill-box; transform-origin: center; animation: onboarding-spark 2.6s ease-in-out infinite; }
 .reader-panel .onboarding-hero h2 { margin: 0; }
+#onboarding-language-hint { margin: -8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
 .onboarding-languages { display: grid; gap: 8px; }
 .onboarding-language { display: flex; min-height: 52px; align-items: center; gap: 12px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font-size: 16px; font-weight: 600; text-align: left; }
 .onboarding-language[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-tint); }
@@ -1752,9 +1754,10 @@ select.field.target-explanation { padding-right: 40px; }
 .onboarding-language:focus-visible, .onboarding-choice:focus-visible, .onboarding-link:focus-visible, .onboarding-gap:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .onboarding-foot { display: grid; gap: 4px; margin-top: auto; padding-top: 20px; }
 .onboarding-link { min-height: 44px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; color: var(--accent); font-size: 14px; font-weight: 600; }
-.onboarding-bar { display: flex; min-height: 44px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.onboarding-progress { display: flex; gap: 6px; }
-.onboarding-progress i { width: 22px; height: 4px; border-radius: 2px; background: var(--dot-off); transition: background .4s; }
+.onboarding-bar { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+#onboarding-skip { flex: none; white-space: nowrap; }
+.onboarding-progress { display: flex; flex: 0 1 162px; gap: 6px; }
+.onboarding-progress i { flex: 1; height: 4px; border-radius: 2px; background: var(--dot-off); transition: background .4s; }
 .onboarding-progress i.is-on { background: var(--accent); }
 #onboarding-title:focus { outline: none; }
 .reader-panel #onboarding-story { margin: 0; font-size: 19px; line-height: 1.85; white-space: normal; }
@@ -1769,10 +1772,17 @@ select.field.target-explanation { padding-right: 40px; }
 /* Changing an earlier answer inside the story; it is interface, not story text. */
 .onboarding-editing { margin: 4px 0 22px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.45; user-select: none; -webkit-user-select: none; }
 .reader-panel #onboarding-story .onboarding-editing p { margin: 0; }
-.onboarding-hint { display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; color: var(--accent-text); font-size: 14px; line-height: 1.45; }
-.onboarding-hint::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.onboarding-coach { display: grid; margin-top: 6px; padding: 14px 16px; border: 1px solid var(--accent); border-radius: 14px; background: var(--accent-tint-hover); color: var(--ink); user-select: none; -webkit-user-select: none; }
+.onboarding-coach p, .reader-panel #onboarding-story .onboarding-coach p { margin: 0; }
+.onboarding-coach .onboarding-coach-text { font-size: 18px; font-weight: 700; line-height: 1.35; }
+.onboarding-coach .onboarding-coach-more { margin-top: 4px; color: var(--ink-soft); font-size: 15px; line-height: 1.4; }
+.onboarding-coach.is-bubble { position: absolute; z-index: 4; right: 0; left: 0; margin: 0; border: 0; background: var(--accent-fill); color: #fff; box-shadow: var(--shadow-pop); }
+.onboarding-coach.is-bubble::before { content: ''; position: absolute; top: -7px; left: calc(var(--tip, 50%) - 9px); width: 18px; height: 18px; border-radius: 3px; background: inherit; transform: rotate(45deg); }
+.onboarding-coach.is-bubble .onboarding-coach-more { color: #fff; }
+.onboarding-coach .onboarding-link { justify-self: start; margin: 4px 0 -8px -8px; color: #fff; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.onboarding-coach .primary-btn { margin-top: 12px; background: #fff; color: #1d4ed8; box-shadow: none; }
+.onboarding-coach .onboarding-link:focus-visible, .onboarding-coach .primary-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .onboarding-script { margin: 0; }
-.onboarding-below > .onboarding-link { justify-self: start; }
 .onboarding-choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .onboarding-choices.is-levels { display: grid; }
 .onboarding-choice { display: flex; min-height: 46px; align-items: center; gap: 12px; padding: 8px 15px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; font-weight: 600; text-align: left; }
@@ -1795,6 +1805,7 @@ select.field.target-explanation { padding-right: 40px; }
 /* The one thing that continues the story glows. */
 .onboarding-next { border-radius: 4px; animation: onboarding-glow 1.7s ease-in-out infinite; }
 .primary-btn.onboarding-next { border-radius: 12px; }
+.onboarding-choices.onboarding-next { margin: -4px; padding: 4px; border-radius: 18px; }
 .help-show-in-text.onboarding-next { border-radius: 10px; }
 .onboarding-help .help-context-footer:has(.onboarding-next) { padding: 6px 10px 10px; }
 .selection-toolbar .small-btn.onboarding-next { border-radius: 10px; }
