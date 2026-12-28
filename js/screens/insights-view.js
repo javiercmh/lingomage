@@ -1,23 +1,24 @@
 // Profile → Reading insights (PED-010): one disclosure per question, its answer in the row and the chart inside,
 // filtered by language and period. Only languages being learned are shown; a note names the others that have figures. Figures come from js/tracking/reading-insights.js; opening it records nothing.
 import { appLanguage, t, tn } from '../core/i18n.js';
-import { learningLanguages, baseLanguage, selectedLocale } from '../core/locales.js';
+import { learningLanguages, baseLanguage } from '../core/locales.js';
 import { loadWordLists } from '../generation/level-analysis.js';
 import { storyCounts } from '../tracking/consultation-signals.js';
+import { wordPieces } from '../tracking/reading-exposure.js';
 import { formatDuration } from '../tracking/usage-stats.js';
 import {
   chartBuckets, firstMet, firstReadingDay, insightLanguages, lookupRate, metWords, periodRange, previousRange, readParagraphs,
-  readingMs, readingPace, rememberedWords, returningWords, trendParts, wordsRead
+  readingMs, readingPace, trendParts, wordsRead
 } from '../tracking/reading-insights.js';
 
-const LISTED = 5;
+const JAPANESE_EXAMPLE = '本を読みました。';
 
 export function createInsightsView({
-  $, LANGUAGES, LEVELS, SPEECH_LANGUAGES, openLanguages, openLookupDetail, readFile, setView, signals, startRevisit, state, usage
+  $, LANGUAGES, LEVELS, openLanguages, readFile, setView, signals, state, usage
 }) {
   const PERIODS = [['7d', t('Last 7 days')], ['30d', t('Last 30 days')], ['year', t('Last 12 months')], ['all', t('All time')]];
   let language = 'all', period = '30d', run = 0;
-  const open = new Set(['amount']), expanded = new Set();
+  const open = new Set(['amount']);
   const cache = new Map(); // words per paragraph, for this session
   const listSizes = new Map(); // language → words in each level's list
   let paragraphs = new Map(); // language → paragraphs read; null when they could not be counted
@@ -102,25 +103,27 @@ export function createInsightsView({
     }
     return list;
   }
-  // Looked-up words; a row opens the same detail sheet as Worth another look.
-  function wordRows(id, entries) {
-    const box = element('div'), list = element('ol', 'lookup-list insight-words');
-    const shown = expanded.has(id) ? entries : entries.slice(0, LISTED);
-    for (const { key, code, item } of shown) {
-      const row = element('li', 'lookup-item'), node = button('lookup-row', '', () => openLookupDetail(code, key, node));
-      const text = element('span', 'lookup-text'), word = element('span', 'lookup-word', item.word);
-      word.lang = selectedLocale(code, state.languageLocales) || SPEECH_LANGUAGES[code] || code; text.append(word);
-      if (item.meaning) { const meaning = element('span', 'lookup-meaning', item.meaning); meaning.lang = item.meanings?.find(entry => entry.text === item.meaning)?.lang || 'en'; text.append(meaning); }
-      node.append(text);
-      if (codes().length > 1) node.append(element('span', 'helper insight-tag', name(code)));
-      row.append(node); list.append(row);
+  // Opens the explanation of what is counted as a word, from every card that counts words.
+  function wordInfo(id) {
+    const node = button('insight-info', '', () => openWordInfo(id));
+    node.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg>';
+    node.append(element('span', '', t('What counts as a word?')));
+    return node;
+  }
+  let infoFrom = '';
+  function openWordInfo(id) {
+    const parts = [helper(t('Every word in the text counts each time it appears, short ones too.'))], heading = value => element('h3', 'settings-section-label', value);
+    if (codes().includes('ja')) {
+      parts.push(heading(name('ja')), helper(t('Japanese is written without spaces, so your device splits the text into short pieces. Particles count, and one verb can count as several. Compare Japanese numbers only with each other.')));
+      const pieces = wordPieces(JAPANESE_EXAMPLE, 'ja');
+      if (pieces.length) {
+        const example = element('p', 'word-example'), split = element('span', '', pieces.join(' · ')); split.lang = 'ja';
+        example.append(split, element('small', 'helper', wordsText(pieces.length))); parts.push(example);
+      }
     }
-    box.append(list);
-    if (shown.length < entries.length) box.append(button('small-btn insight-action', t('Show all'), () => {
-      expanded.add(id); refreshCard(id);
-      $('insights-content').querySelector(`[data-question="${id}"]`)?.querySelectorAll('.lookup-row')[LISTED]?.focus({ preventScroll: true });
-    }));
-    return box;
+    parts.push(heading(t('New words and levels')), helper(t('Here each word counts once, whatever its form: “go” and “went” are one word. Most names are left out, except in German.')));
+    infoFrom = id;
+    $('word-info-body').replaceChildren(...parts); $('word-info-dialog').showModal(); $('word-info-close').focus();
   }
 
   const recorded = () => insightLanguages(usage.data, signals.data, state.languageOrder);
@@ -146,7 +149,7 @@ export function createInsightsView({
     const counts = storyCounts(data, { ...range, codes: chosen });
     list.push({ id: 'amount', question: t('How much am I reading?'), answer: words ? join(sentence(`${wordsText(words)} · ${formatDuration(ms)}`), before && comparison(words, total(before), before.days)) : formatDuration(ms),
       body: () => {
-        const buckets = chartBuckets(range, firstDay), nodes = words ? [barChart(buckets, buckets.map(total), wordsText, t('Words read'))] : [];
+        const buckets = chartBuckets(range, firstDay), nodes = words ? [barChart(buckets, buckets.map(total), wordsText, t('Words read')), wordInfo('amount')] : [];
         if (Object.values(counts).some(Boolean)) {
           const figures = element('div', 'stories-figures');
           for (const [field, label] of [['generated', t('Generated')], ['read', t('Started')], ['completed', t('Finished')]]) {
@@ -172,38 +175,28 @@ export function createInsightsView({
         body: () => {
           const of = add(met.map(entry => entry.total));
           return [barRows([['once', t('Met once')], ['some', t('2 to 5 times')], ['many', t('6 times or more')]].map(([field, label]) => { const value = add(met.map(entry => entry.often[field])); return { label, value, of, text: number(value) }; })),
-            helper(t('Meeting a word again in new stories can help it stay. Stories you deleted are not counted.'))];
+            helper(t('Meeting a word again in new stories can help it stay. Stories you deleted are not counted.')), wordInfo('new')];
         } });
     }
-    const kept = chosen.flatMap(code => rememberedWords(data, code, range));
-    list.push(kept.length ? { id: 'remembered', question: t('Which words are staying with me?'), answer: counted(kept.length, '{n} word remembered.', '{n} words remembered.'),
-      body: () => [wordRows('remembered', kept), helper(t('Your last two answers on revisit cards were that you knew it, and you have not looked it up since. It is your own answer, not a test.'))] }
-      : { id: 'remembered', question: t('Which words are staying with me?'), answer: t('Words you knew twice in a row on revisit cards appear here.') });
-    const returning = chosen.flatMap(code => returningWords(data, code, range));
-    if (returning.length) list.push({ id: 'returning', question: t('Which words keep tripping me up?'), answer: counted(returning.length, '{n} word looked up on more than one day.', '{n} words looked up on more than one day.'),
-      body: () => [wordRows('returning', returning), ...chosen.map(code => ({ code, due: learningLanguages(state).includes(code) ? signals.revisitQueue(code).length : 0 })).filter(entry => entry.due).map(({ code, due }) => {
-        const label = tn(due, 'Revisit {n} word', 'Revisit {n} words');
-        return button('small-btn small-btn-strong insight-action', one ? label : `${label} · ${name(code)}`, () => { setView('profile'); startRevisit(code); $('my-lookups').scrollIntoView?.({ block: 'start' }); });
-      })] });
     // Rates are compared within one language only, so all languages together show one row each.
     const rate = (id, question, valueOf, format, each, note) => {
       const rows = chosen.map(code => ({ code, value: valueOf(code, range) })).filter(row => row.value !== null);
       if (!rows.length) return;
-      const notes = [helper(note)];
+      const notes = [helper(note), wordInfo(id)];
       if (!one) { list.push({ id, question, answer: each, body: () => [barRows(rows.map(row => ({ ...row, label: name(row.code), text: number(row.value) })), { bars: false }), ...notes] }); return; }
       const value = rows[0].value, previous = before && valueOf(one, before);
       list.push({ id, question, answer: join(format(value), previous && comparison(Math.round(value), Math.round(previous), before.days)),
         body: () => [trendChart(trendParts(range, firstDay), part => valueOf(one, part), number, question) || helper(t('Choose a longer period to see a trend.')), ...notes] });
     };
-    rate('help', t('Do I need less help than before?'), (code, at) => lookupRate(data, code, at), value => counted(value, '{n} lookup per 1,000 words.', '{n} lookups per 1,000 words.'),
+    rate('help', t('How much help do I need?'), (code, at) => lookupRate(data, code, at), value => counted(value, '{n} lookup per 1,000 words.', '{n} lookups per 1,000 words.'),
       t('Lookups per 1,000 words, for each language.'), t('Harder stories raise this too, so it is not a score.'));
-    if (!pending) rate('pace', t('Am I reading faster?'), (code, at) => paragraphs.get(code) ? readingPace(paragraphs.get(code), at) : null, value => counted(value, '{n} word per minute.', '{n} words per minute.'),
+    if (!pending) rate('pace', t('How fast am I reading?'), (code, at) => paragraphs.get(code) ? readingPace(paragraphs.get(code), at) : null, value => counted(value, '{n} word per minute.', '{n} words per minute.'),
       t('Words per minute, for each language.'), t('Your first silent read of each passage. Harder stories slow it down, and languages cannot be compared with each other.'));
     if (one && met[0]?.levels.some(Boolean)) {
       const names = LEVELS[one]?.levels.map(level => level.id) || [], sizes = listSizes.get(one) || [];
       list.push({ id: 'levels', question: t('What level are the words I meet?'), answer: counted(add(met[0].levels.filter(Boolean)), '{n} different word from the level lists.', '{n} different words from the level lists.'),
         body: () => [barRows(sizes.map((size, level) => ({ label: names[level], value: met[0].levels[level] || 0, of: size, text: t('{count} of {total}', { count: number(met[0].levels[level] || 0), total: number(size) }) }))),
-          helper(t('How much of each level\'s word list you met. The lists are a guide, not an official count.'))] });
+          helper(t('How much of each level\'s word list you met. The lists are a guide, not an official count.')), wordInfo('levels')] });
     }
     return list;
   }
@@ -225,10 +218,6 @@ export function createInsightsView({
     sync(open.has(id));
     heading.append(toggle); card.append(heading, inside);
     return card;
-  }
-  function refreshCard(id) {
-    const old = $('insights-content').querySelector(`[data-question="${id}"]`), entry = questions().find(item => item.id === id);
-    if (old && entry) old.replaceWith(questionCard(entry));
   }
   function renderQuestions() {
     const content = $('insights-content'), focused = content.contains(document.activeElement) ? document.activeElement.closest?.('[data-question]')?.dataset.question : '';
@@ -261,7 +250,7 @@ export function createInsightsView({
   }
   function chooseLanguage(code, fromRow = false) {
     if (code === language) return;
-    language = code; expanded.clear();
+    language = code;
     for (const chip of $('insights-languages').children) chip.setAttribute('aria-pressed', String(chip.dataset.language === code));
     renderQuestions();
     if (!fromRow) return;
@@ -289,16 +278,20 @@ export function createInsightsView({
     }
   }
   function renderInsights() {
-    paragraphs = new Map(); expanded.clear();
+    paragraphs = new Map();
     usage.observe();
     renderFilters(); renderQuestions(); renderHidden(); countWords();
   }
   function stopInsights() { run++; }
 
   $('insights-period').replaceChildren(...PERIODS.map(([value, label]) => Object.assign(element('option', '', label), { value })));
-  $('insights-period').addEventListener('change', () => { period = $('insights-period').value; expanded.clear(); renderQuestions(); });
+  $('insights-period').addEventListener('change', () => { period = $('insights-period').value; renderQuestions(); });
   $('insights-hidden-toggle').addEventListener('click', () => showHidden($('insights-hidden-body').hidden));
   $('insights-hidden-languages').addEventListener('click', () => openLanguages('insights', $('insights-hidden-languages')));
+  $('word-info-close').addEventListener('click', () => $('word-info-dialog').close());
+  $('word-info-dialog').addEventListener('click', event => { if (event.target === event.currentTarget) event.currentTarget.close(); });
+  // The card may have been drawn again meanwhile, so its button is looked up.
+  $('word-info-dialog').addEventListener('close', () => $('insights-content').querySelector(`[data-question="${infoFrom}"]`)?.querySelector('.insight-info')?.focus({ preventScroll: true }));
   $('open-insights').addEventListener('click', () => { setView('insights'); $('insights-title').focus({ preventScroll: true }); });
   $('insights-back').addEventListener('click', () => { setView('profile'); $('open-insights').focus({ preventScroll: true }); });
   return { renderInsights, stopInsights };

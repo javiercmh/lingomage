@@ -878,14 +878,14 @@ const revisitCards = createVocabWarmup({ SPEECH_LANGUAGES, state, toast,
   onReveal: ({ language, word }) => signals.revisit(language, word) });
 const readingReminders = createReadingReminders({ state, usage });
 const {
-  endRevisit, openLookupDetail, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startRevisit, startStatsRefresh, stopStatsRefresh
+  endRevisit, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startStatsRefresh, stopStatsRefresh
 } = createStatsView({
   $, LANGUAGES: LANGUAGE_LABELS, SPEECH_LANGUAGES, revisitCards, signals, state, toast,
   trySaveSettings: () => trySaveSettings(), syncReminders: () => readingReminders.sync(), syncStories: () => syncStoryRecord(true), usage, wordHelp: { panel: card => wordHelp.panel(card), sentence: (entry, code) => wordHelp.sentence(entry, code) },
   writeWithWords: (...args) => writeWithWords(...args)
 });
 const { renderInsights, stopInsights } = createInsightsView({
-  $, LANGUAGES: LANGUAGE_LABELS, LEVELS, SPEECH_LANGUAGES, openLanguages: languagesPage.openLanguages, openLookupDetail, readFile, setView, signals, startRevisit, state, usage
+  $, LANGUAGES: LANGUAGE_LABELS, LEVELS, openLanguages: languagesPage.openLanguages, readFile, setView, signals, state, usage
 });
 const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, state, toast });
 const {

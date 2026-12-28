@@ -1230,14 +1230,13 @@ select.field.target-explanation { padding-right: 40px; }
 .insight-track { display: block; height: 8px; overflow: hidden; border-radius: 4px; background: var(--tint-strong); }
 .insight-track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
 .insight-subhead { margin: 16px 0 0; }
-.insight-words .lookup-item + .lookup-item { border-top: 1px solid var(--line); }
-.insight-words .lookup-row { display: grid; width: 100%; min-height: 52px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; }
-.insight-words .lookup-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 10px; }
-.insight-words .lookup-text { display: grid; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
-.insight-words .lookup-word { font-weight: 650; }
-.insight-words .lookup-meaning { color: var(--muted); font-size: 14px; }
-.insight-tag { margin: 0; }
-.insight-action { width: 100%; margin-top: 10px; }
+/* What is counted as a word. */
+.insight-info { display: flex; min-height: 44px; align-items: center; gap: 7px; margin: 4px 0 -8px; padding: 0; border: 0; background: transparent; color: var(--accent-text); font: inherit; font-size: 13px; font-weight: 600; text-align: left; }
+.insight-info svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.insight-info:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 10px; }
+#word-info-body .helper { margin: 0; }
+#word-info-body .settings-section-label { margin: 18px 0 6px; }
+.word-example { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--tint); color: var(--ink); font-size: 17px; }
 /* Only while a language no longer learned has figures. */
 .insights-hidden { margin: 14px 2px 0; }
 .insights-hidden-toggle { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; text-align: left; }

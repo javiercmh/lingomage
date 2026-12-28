@@ -364,9 +364,6 @@ assert.equal(lookups().querySelector('.lookup-languages'), null, 'one language n
   dom.dispatch(chip('de'), 'click');
   assert.equal(dom.document.activeElement, chip('de'));
   assert.match(lookups().textContent, /a-meaning/); assert.doesNotMatch(lookups().textContent, /f1-meaning/);
-  two.startRevisit('fr');
-  assert.equal(chip('fr').getAttribute('aria-pressed'), 'true');
-  assert.equal(dom.document.activeElement, lookups().querySelector('.warmup-card'));
 }
 view.renderLookups();
 

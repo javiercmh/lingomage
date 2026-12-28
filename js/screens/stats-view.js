@@ -249,11 +249,6 @@ export function createStatsView({
     return round;
   }
   function focusCard(code) { rounds.get(code)?.view.querySelector('.warmup-card')?.focus({ preventScroll: true }); }
-  function startRevisit(code) {
-    lookupLanguage = code; lookupTabs.set(code, 'cards');
-    if (!rounds.has(code) || rounds.get(code).done) openRound(code);
-    renderLookups(); focusCard(code);
-  }
   // Leaving Profile ends the rounds; the chosen language stays.
   function endRevisit() { rounds.clear(); lookupTabs.clear(); }
   function languageChips(codes) {
@@ -403,6 +398,6 @@ export function createStatsView({
     if (opener?.isConnected) opener.focus();
   });
   return {
-    endRevisit, openLookupDetail, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startRevisit, startStatsRefresh, stopStatsRefresh
+    endRevisit, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startStatsRefresh, stopStatsRefresh
   };
 }

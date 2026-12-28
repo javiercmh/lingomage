@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { createTreeDom } from './support/tree-dom.mjs';
 import { deps, loadFactory } from './support/factory-harness.mjs';
+import { wordCount, wordPieces } from '../js/tracking/reading-exposure.js';
 import * as insights from '../js/tracking/reading-insights.js';
-import { createSignalsTracker } from '../js/tracking/consultation-signals.js';
 import { parseWordLevels } from '../js/analysis/word-levels.js';
 import { parseFrequencyList } from '../js/analysis/word-frequency.js';
 
@@ -34,22 +34,6 @@ const all = { from: '', to: TODAY };
 assert.equal(insights.lookupCount(signals, 'de', { from: '2026-12-10', to: TODAY }), 4);
 assert.equal(insights.lookupRate(signals, 'de', { from: '2026-12-10', to: TODAY }), 4);
 assert.equal(insights.lookupRate(signals, 'de', { from: '2026-12-21', to: TODAY }), null, 'no rate from too little reading');
-// Remembered needs two answers in a row; a word looked up on several days returns until then.
-assert.deepEqual(insights.rememberedWords(signals, 'de', all).map(entry => entry.key), ['c']);
-assert.deepEqual(insights.rememberedWords(signals, 'de', { from: '2026-12-27', to: TODAY }), []);
-assert.deepEqual(insights.returningWords(signals, 'de', all).map(entry => entry.key), ['a']);
-
-// A new lookup ends the run, so the word is no longer remembered.
-{
-  let now = Date.UTC(2026, 11, 20, 12), disk = { version: 1, languages: {} };
-  const tracker = createSignalsTracker({ clock: { now: () => now }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) }, persistence: { load: () => ({ status: 'valid', value: disk }), save: value => { disk = structuredClone(value); } } });
-  tracker.record({ language: 'de', kind: 'note', word: 'Fluss', meaning: 'river', action: 'note' });
-  for (const run of [1, 2]) { now += 86400000; tracker.revisit('de', 'Fluss', run); }
-  assert.equal(insights.rememberedWords(tracker.data, 'de', all).length, 1);
-  now += 86400000; tracker.record({ language: 'de', kind: 'note', word: 'Fluss', meaning: 'river', action: 'note' });
-  assert.equal(insights.rememberedWords(tracker.data, 'de', all).length, 0);
-}
-
 // Words met: dictionary forms of paragraphs probably read, with the level of the list they stand in.
 const frequency = parseFrequencyList(`the ${'\n'.repeat(500)}girl sees saw see lamp anna`, 'en');
 const lists = { frequency, words: parseWordLevels({ levels: 'the girl see\nlamp', forms: 's|ee ees aw', frequency }, 'en') };
@@ -75,14 +59,13 @@ dom.window.scrollTo = () => {};
 const createInsightsView = await loadFactory('js/screens/insights-view.js', 'createInsightsView');
 const elements = new Map();
 const $ = id => {
-  if (!elements.has(id)) { const node = dom.document.createElement(id === 'insights-period' ? 'select' : 'div'); node.id = id; dom.document.body.append(node); elements.set(id, node); }
+  if (!elements.has(id)) { const node = dom.document.createElement(id === 'insights-period' ? 'select' : id === 'word-info-dialog' ? 'dialog' : 'div'); node.id = id; dom.document.body.append(node); elements.set(id, node); }
   return elements.get(id);
 };
 const usage = { data: { version: 1, days: { '2026-12-20': { app: 900000, languages: { de: { reading: 600000 }, ja: { reading: 120000 } } } } }, status: {}, observe() {}, today: () => TODAY };
-const store = { data: { version: 1, languages: { ...structuredClone(signals.languages), ja: { reading: { '2026-12-20': { words: 100, paragraphs: 1 } } } } }, status: {}, revisitQueue: code => code === 'de' ? [{}, {}] : [] };
-const calls = [];
-const view = createInsightsView(deps({ $, LANGUAGES: { de: 'German', ja: 'Japanese' }, LEVELS: {}, SPEECH_LANGUAGES: {}, signals: store, usage, state: { stories: [], languageOrder: ['ja', 'de'], languageLocales: {} },
-  readFile() { throw new Error('missing'); }, setView: name => calls.push(name), startRevisit: code => calls.push(code), openLookupDetail: (code, key) => calls.push(`${code}/${key}`) }));
+const store = { data: { version: 1, languages: { ...structuredClone(signals.languages), ja: { reading: { '2026-12-20': { words: 100, paragraphs: 1 } } } } }, status: {} };
+const view = createInsightsView(deps({ $, LANGUAGES: { de: 'German', ja: 'Japanese' }, LEVELS: {}, signals: store, usage, state: { stories: [], languageOrder: ['ja', 'de'], languageLocales: {} },
+  readFile() { throw new Error('missing'); }, setView() {} }));
 view.renderInsights();
 const content = $('insights-content'), question = id => content.querySelector(`[data-question="${id}"]`), chips = $('insights-languages');
 const tick = () => new Promise(resolve => setTimeout(resolve, 20));
@@ -103,11 +86,17 @@ dom.dispatch(chips.children[2], 'click');
 assert.equal(question('languages'), null);
 assert.match(question('help').textContent, /lookups per 1,000 words/);
 assert.equal(question('help').querySelector('.insight-toggle').getAttribute('aria-expanded'), 'true');
-assert.match(question('remembered').textContent, /1 word remembered/);
-dom.dispatch(question('returning').querySelector('.insight-toggle'), 'click');
-dom.dispatch(question('returning').querySelector('.lookup-row'), 'click');
-dom.dispatch(question('returning').querySelector('.insight-action'), 'click');
-assert.deepEqual(calls, ['de/a', 'profile', 'de']);
+Object.assign($('word-info-dialog'), { showModal() { this.open = true; }, close() { this.open = false; } });
+// What counts as a word: Japanese is explained only when it is among the figures.
+dom.dispatch(question('help').querySelector('.insight-info'), 'click');
+assert.equal($('word-info-dialog').open, true); assert.match($('word-info-body').textContent, /counts each time/); assert.doesNotMatch($('word-info-body').textContent, /Japanese/);
+$('word-info-dialog').close(); dom.dispatch($('word-info-dialog'), 'close');
+assert.equal(dom.document.activeElement, question('help').querySelector('.insight-info'));
+dom.dispatch(chips.children[0], 'click'); dom.dispatch(question('amount').querySelector('.insight-info'), 'click');
+assert.match($('word-info-body').textContent, /Japanese is written without spaces/);
+assert.match($('word-info-body').textContent, new RegExp(`${wordPieces('本を読みました。', 'ja').length} words`), 'the example is counted as the figures are');
+assert.equal(wordPieces('本を読みました。', 'ja').length, wordCount('本を読みました。', 'ja'));
+$('word-info-dialog').close();
 // No wording claims that a word is known or learned.
 assert.doesNotMatch(content.textContent, /\b(learned|mastered|known)\b/i);
 // A period without reading says so once.
@@ -122,8 +111,8 @@ view.stopInsights();
     return nodes.get(id);
   };
   const learner = { stories: [], languageOrder: ['ja', 'de'], targetLanguages: { ja: 'enabled', de: 'enabled' }, languageLocales: {} };
-  const page = createInsightsView(deps({ $: el, LANGUAGES: { de: 'German', ja: 'Japanese' }, LEVELS: {}, SPEECH_LANGUAGES: {}, signals: store, usage, state: learner,
-    readFile() { throw new Error('missing'); }, setView() {}, startRevisit() {}, openLookupDetail() {}, openLanguages: (from, trigger) => opened.push([from, trigger.id]) }));
+  const page = createInsightsView(deps({ $: el, LANGUAGES: { de: 'German', ja: 'Japanese' }, LEVELS: {}, signals: store, usage, state: learner,
+    readFile() { throw new Error('missing'); }, setView() {}, openLanguages: (from, trigger) => opened.push([from, trigger.id]) }));
   const show = async () => { page.renderInsights(); await tick(); return el('insights-content').textContent; };
   const both = await show();
   assert.equal(el('insights-hidden').hidden, true, 'no note while nothing is hidden');

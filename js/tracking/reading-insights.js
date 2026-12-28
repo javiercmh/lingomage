@@ -1,6 +1,5 @@
 // Figures for Profile → Reading insights (PED-010), derived from data/usage.json, data/learning-signals.json and the
-// saved stories. Pure: nothing is recorded. "Read" means probably read (PED-005) and "remembered" is the learner's own
-// answer on revisit cards (PED-009); neither says that a word is known.
+// saved stories. Pure: nothing is recorded. "Read" means probably read (PED-005); it never says that a word is known.
 import { periodStart, chaptersOf } from './consultation-signals.js';
 import { shiftDateKey } from './usage-stats.js';
 import { paragraphRanges, wordCount } from './reading-exposure.js';
@@ -9,8 +8,6 @@ import { languageKey } from '../core/locales.js';
 
 // Below this many words a rate says little. Product assumption.
 export const MIN_RATE_WORDS = 300;
-// Remembered answers in a row before a word counts as remembered. Product decision, 2026-12-28.
-export const REMEMBERED_RUN = 2;
 const PERIOD_DAYS = {'7d':7, '30d':30};
 const within = (date, {from = '', to = ''}) => Boolean(date) && !(from && date < from) && !(to && date > to);
 const dayNumber = key => Date.parse(`${key}T00:00:00Z`) / 86400000;
@@ -70,18 +67,6 @@ export function lookupRate(signals, code, range) {
   const words = wordsRead(signals, code, range);
   return words >= MIN_RATE_WORDS ? lookupCount(signals, code, range) / words * 1000 : null;
 }
-
-// A lookup ends the run of remembered answers, so a run also means: not looked up since.
-export const isRemembered = item => (item.knew || 0) >= REMEMBERED_RUN;
-const lastAnswer = item => (item.answers || []).map(answer => answer.date).sort().at(-1) || item.revisited;
-const entriesOf = (signals, code) => Object.entries(signals.languages[code]?.items || {}).map(([key, item]) => ({key, code, item}));
-export const rememberedWords = (signals, code, range) => entriesOf(signals, code)
-  .filter(({item}) => isRemembered(item) && within(lastAnswer(item), range))
-  .sort((a, b) => lastAnswer(b.item).localeCompare(lastAnswer(a.item)));
-// Looked up on more than one day, the last time in the period, and not remembered since.
-export const returningWords = (signals, code, range) => entriesOf(signals, code)
-  .filter(({item}) => (item.days || []).length > 1 && !isRemembered(item) && within(item.last, range))
-  .sort((a, b) => b.item.days.length - a.item.days.length || b.item.last.localeCompare(a.item.last));
 
 // The words of the paragraphs the learner probably read, per chapter version. `lists` is called only when a paragraph
 // was not counted before, and `pause` between chapters so a long history never holds up the page. `cache` keeps the

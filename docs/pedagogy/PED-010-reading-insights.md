@@ -7,15 +7,16 @@
 
 ## Decision and learner need
 
-The learner asked for a detailed view of their reading that can be filtered, with figures per language, words met and words learned, and chose this design from three rendered options (2026-12-28).
+The learner asked for a detailed view of their reading that can be filtered, with figures per language and words met, and chose this design from three rendered options (2026-12-28).
 
 - **Questions with answers.** Each figure answers a question a learner might ask, in a sentence, with the chart inside. The alternatives were totals first and vocabulary first.
-- **"Remembered", not "learned"** (learner decision, 2026-12-28): the last two answers on [revisit cards](PED-009-revisit-cards.md) were that the word was known, and it was not looked up since. Two in a row is a product assumption. The page says that this is the learner's own answer.
+- **No lists of single words** (learner decision, 2026-12-28): the questions about remembered words and words looked up on several days were removed. Looked-up words have their place in Worth another look ([PED-005](PED-005-consultation-signals.md), [PED-009](PED-009-revisit-cards.md)).
+- **Questions ask how much, not whether it got better** (learner decision, 2026-12-28): the ones about help and speed presume no progress.
+- **What counts as a word is explained** from every card that counts words. For Japanese it shows a sentence split as the figures are, because the pieces are shorter than words in a dictionary.
 - **Not looking a word up is never shown as knowing it** ([PED-005](PED-005-consultation-signals.md)).
 - **Only the learner's own past** is the reference: no other learners, no targets, no lost streaks. Rates are compared within one language only.
 - **Only languages being learned** (learner decision, 2026-12-28), as in the revisit cards and the word list. Figures of a stopped language are hidden, not deleted, and return when it is added again. A closed note names the hidden languages, and only when there are any, since it would puzzle everyone else. Reading days stay independent of language ([PED-008](PED-008-weekly-reading-rhythm.md)).
 - **Words carry no count.** Totals of words are shown; a single word never shows how often it was looked up.
-- **A next step where there is one:** words looked up on several days lead to the revisit cards.
 
 ## Evidence and limits
 
@@ -34,9 +35,10 @@ All read as abstracts only; details in [learner motivation](../research/learner-
 ## Alternatives and revisit conditions
 
 - Left out: vocabulary size or coverage, which reading and lookups cannot estimate; a forecast of level.
-- Revisit if learners read the comparisons as judgement, if "remembered" is taken for proof, or if deleted stories make the word counts misleading (counts would then have to be recorded).
+- Revisit if learners read the comparisons as judgement, or if deleted stories make the word counts misleading (counts would then have to be recorded).
 
 ## Decision history
 
 - 2026-12-28: created; replaces the Stories card on Profile.
 - 2026-12-28: shows only languages being learned, with a note naming hidden ones, at the learner's request.
+- 2026-12-28: removed the questions about remembered and repeatedly looked-up words, reworded those about help and speed, and explained what counts as a word, at the learner's request.

@@ -65,6 +65,11 @@ export function wordCount(text, language = '') {
   if (language.startsWith('ja')) return Math.ceil(value.replace(/\s/g, '').length / 2);
   return value.split(/\s+/).filter(Boolean).length;
 }
+// The pieces `wordCount` counts, to show an example; none where it can only estimate.
+export function wordPieces(text, language) {
+  if (typeof Intl === 'undefined' || !Intl.Segmenter) return [];
+  return [...new Intl.Segmenter(language, {granularity:'word'}).segment(text)].filter(part => part.isWordLike).map(part => part.segment);
+}
 export const requiredDwellMs = words => Math.max(MIN_DWELL_MS, words / READ_WPM * 60000);
 
 // Visible share of a box within a viewport, relative to the smaller of the two heights.
