@@ -127,19 +127,20 @@ export function createCreateFlow({
     $('form-error').textContent = '';
     $('topic').focus();
   }
-  // Words picked in Profile, added to the prompt as a line the learner can edit. A line added earlier and left as it
+  // Words picked in Profile, added to the prompt as a last line the learner can edit, with the cursor where the
+  // story idea goes. A line added earlier and left as it
   // was is replaced. False when nothing was added: Create then shows what is in the way.
   let wordsLine = '';
   function writeWithWords(code, words) {
     const topic = $('topic');
     if (runtime.creatingStory || $('story-form').hidden || topic.disabled) { setView('create'); return false; }
-    const line = t('Practise these words: {words}', { words: words.join(baseLanguage(code) === 'ja' ? '、' : ', ') });
+    const line = t('Include the following vocabulary: {words}', { words: words.join(baseLanguage(code) === 'ja' ? '、' : ', ') });
     const written = topic.value.split('\n').filter(part => !wordsLine || part !== wordsLine).join('\n').trimEnd();
-    const value = written ? `${written}\n${line}` : line;
+    const value = `${written}\n${line}`; // the first line stays free for the story idea
     if (topic.maxLength > 0 && value.length > topic.maxLength) { toast(t('These words don’t fit in your story prompt. Shorten it or pick fewer words.')); return false; }
     setView('create');
     if ($('language').value !== code) { $('language').value = code; $('language').dispatchEvent(new Event('change')); }
-    wordsLine = line; topic.value = value; topic.focus(); topic.setSelectionRange?.(value.length, value.length);
+    wordsLine = line; topic.value = value; topic.focus(); topic.setSelectionRange?.(written.length, written.length);
     return true;
   }
   function renderRecoveryPanel(container, pending, savedLabel) {

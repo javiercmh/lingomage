@@ -33,12 +33,17 @@ function harness({ background = false, model = 'm' } = {}) {
 { // Words picked in Profile join the prompt as one line, after the learner's own text; a second pick replaces it.
   const h = harness(), topic = h.$('topic'); topic.value = 'Ein Markt am Meer'; topic.maxLength = 1200; topic.disabled = false;
   assert.equal(h.flow.writeWithWords('de', ['zögern', 'heimlich']), true);
-  assert.equal(topic.value, 'Ein Markt am Meer\nPractise these words: zögern, heimlich');
+  assert.equal(topic.value, 'Ein Markt am Meer\nInclude the following vocabulary: zögern, heimlich');
   h.flow.writeWithWords('de', ['das Tau']);
-  assert.equal(topic.value, 'Ein Markt am Meer\nPractise these words: das Tau');
+  assert.equal(topic.value, 'Ein Markt am Meer\nInclude the following vocabulary: das Tau');
   topic.value = 'Practise das Tau and more'; h.flow.writeWithWords('ja', ['縁側', '湯気']);
-  assert.equal(topic.value, 'Practise das Tau and more\nPractise these words: 縁側、湯気', 'an edited line is the learner’s own');
+  assert.equal(topic.value, 'Practise das Tau and more\nInclude the following vocabulary: 縁側、湯気', 'an edited line is the learner’s own');
   assert.equal(h.$('language').value, 'ja');
+  // Without an idea yet, the first line is left free and the cursor waits there.
+  topic.value = ''; topic.setSelectionRange = (from, to) => { topic.cursor = [from, to]; }; h.flow.writeWithWords('de', ['das Tau']);
+  assert.equal(topic.value, '\nInclude the following vocabulary: das Tau'); assert.deepEqual(topic.cursor, [0, 0]);
+  topic.value = `Ein Markt${topic.value}`; h.flow.writeWithWords('de', ['heimlich']);
+  assert.equal(topic.value, 'Ein Markt\nInclude the following vocabulary: heimlich'); assert.deepEqual(topic.cursor, [9, 9], 'the cursor follows the idea');
   const kept = topic.value; topic.maxLength = 60;
   assert.equal(h.flow.writeWithWords('ja', ['縁'.repeat(80)]), false); assert.equal(topic.value, kept); assert.equal(h.toasts.length, 1);
   h.runtime.creatingStory = true; topic.maxLength = 1200;

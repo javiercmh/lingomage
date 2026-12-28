@@ -1112,7 +1112,7 @@ export default {
   'Couldn’t delete all of your reading data. You’re still learning {language}.': 'Не удалось удалить все данные о чтении. Вы всё ещё изучаете этот язык ({language}).',
   'Reading data deleted.': 'Данные о чтении удалены.',
   'Write a story with {n} words': {one: 'Написать историю с {n} словом', few: 'Написать историю с {n} словами', many: 'Написать историю с {n} словами', other: 'Написать историю с {n} словами'},
-  'Practise these words: {words}': 'Потренировать эти слова: {words}',
+  'Include the following vocabulary: {words}': 'Используй следующие слова: {words}',
   'These words don’t fit in your story prompt. Shorten it or pick fewer words.': 'Эти слова не помещаются в описание. Сократите его или выберите меньше слов.',
   'Didn’t know': 'Не вспомнилось',
   'Knew it': 'Вспомнилось',

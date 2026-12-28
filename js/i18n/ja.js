@@ -1112,7 +1112,7 @@ export default {
   'Couldn’t delete all of your reading data. You’re still learning {language}.': '読書データをすべて削除できませんでした。{language}の学習は続いています。',
   'Reading data deleted.': '読書データを削除しました。',
   'Write a story with {n} words': {other: '{n}語を使って物語を書く'},
-  'Practise these words: {words}': '練習したい言葉：{words}',
+  'Include the following vocabulary: {words}': '次の語彙を使ってください：{words}',
   'These words don’t fit in your story prompt. Shorten it or pick fewer words.': 'これらの言葉は説明欄に入りきりません。説明を短くするか、言葉を減らしてください。',
   'Didn’t know': '分からなかった',
   'Knew it': '分かった',

@@ -1112,7 +1112,7 @@ export default {
   'Couldn’t delete all of your reading data. You’re still learning {language}.': 'Deine Lesedaten konnten nicht vollständig gelöscht werden. Du lernst {language} weiterhin.',
   'Reading data deleted.': 'Lesedaten gelöscht.',
   'Write a story with {n} words': {one: 'Geschichte mit {n} Wort schreiben', other: 'Geschichte mit {n} Wörtern schreiben'},
-  'Practise these words: {words}': 'Übe diese Wörter: {words}',
+  'Include the following vocabulary: {words}': 'Verwende folgende Wörter: {words}',
   'These words don’t fit in your story prompt. Shorten it or pick fewer words.': 'Diese Wörter passen nicht mehr in deine Beschreibung. Kürze sie oder wähle weniger Wörter.',
   'Didn’t know': 'Nicht gewusst',
   'Knew it': 'Gewusst',
