@@ -4,6 +4,7 @@
 // revealing or listening is not a lookup (PED-006).
 import { localize, t } from '../core/i18n.js';
 import { japaneseSegments } from '../reader/reader-text.js';
+import { renderHighlightedText } from '../reader/help-context.js';
 import { speakSelection } from '../reader/reader-speech.js';
 import { speech } from '../bridge.js';
 import { baseLanguage, languageKey, resolveLocale } from '../core/locales.js';
@@ -70,7 +71,8 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
     const head = document.createElement('div'); head.className = 'warmup-head';
     const title = document.createElement('h3'); title.textContent = heading;
     const count = document.createElement('span'); count.className = 'warmup-count sr-only'; // the dots show position visually
-    head.append(title, count);
+    if (heading) head.append(title); else head.classList.add('is-bare');
+    head.append(count);
     if (onClose) {
       const done = document.createElement('button'); done.type = 'button'; done.className = 'small-btn small-btn-quiet warmup-done'; done.textContent = t('Close');
       done.addEventListener('click', onClose); head.append(done);
@@ -269,7 +271,8 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
       const back = document.createElement('span'); back.className = 'warmup-back';
       card.append(front, back);
       // Revisit cards: a word read in another form than the headword is shown as it stood, with its reading.
-      if (item.form) {
+      const { sentence } = item;
+      if (item.form && !sentence?.segments) {
         const form = document.createElement('span'); form.className = 'warmup-form is-waiting'; form.lang = front.lang;
         for (const segment of item.form) {
           if (!segment.reading) { form.append(document.createTextNode(segment.text)); continue; }
@@ -278,6 +281,17 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
         }
         form.classList.toggle('hide-furigana', state.furigana === false);
         card.append(form);
+      }
+      // Revisit cards ask about the word in the sentence it was looked up in; the headword then comes with the meaning.
+      // Every reading in the sentence waits for the answer too.
+      if (sentence) {
+        card.classList.add('has-sentence');
+        const context = document.createElement('span'); context.className = 'warmup-context'; context.lang = front.lang;
+        if (sentence.title) { const where = document.createElement('span'); where.className = 'warmup-where'; where.textContent = sentence.title; context.append(where); }
+        const line = document.createElement('span'), { offset = 0, source = sentence.text, text, range } = sentence; line.className = 'warmup-sentence is-unrevealed';
+        line.classList.toggle('is-long', [...text].length > (baseLanguage(view.language) === 'ja' ? 50 : 110));
+        renderHighlightedText(line, source, sentence.segments, offset + range[0], offset + range[1], offset, offset + text.length, { hideFurigana: state.furigana === false });
+        context.append(line); card.append(context);
       }
       card.addEventListener('click', () => flip(root, index));
       const speaker = document.createElement('button'); speaker.type = 'button'; speaker.className = 'icon-btn inline-listen warmup-listen';
@@ -299,6 +313,10 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
     delete root.dataset.signature;
   }
 
+  // What a hidden card says: the word, or the form asked about and its sentence.
+  function asked({ front, sentence }) {
+    return sentence ? `${sentence.text.slice(...sentence.range)}: ${sentence.text.replace(/[.。．]\s*$/u, '')}` : front;
+  }
   // What a revealed card says to a screen reader; revisit cards add the reading.
   function spoken(word) {
     const reading = word.form ? word.form.map(part => part.reading || part.text).join('') : word.answerReading ? word.reading : '';
@@ -326,8 +344,11 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
       card.dataset.revealed = String(revealed);
       // A reading kept for the answer side shows, and is read out, only once revealed.
       card.children[0].classList.toggle('is-unrevealed', Boolean(word.answerReading) && !revealed);
-      card.children[2]?.classList.toggle('is-waiting', !revealed);
-      card.setAttribute('aria-label', revealed ? spoken(word) : localize(`${word.front}. Show the meaning`));
+      card.querySelector('.warmup-form')?.classList.toggle('is-waiting', !revealed);
+      if (word.sentence) { card.children[0].hidden = !revealed; card.querySelector('.warmup-sentence').classList.toggle('is-unrevealed', !revealed); }
+      // Russian stress, like Japanese readings, waits for the answer.
+      if (word.sentence?.stressed) card.querySelector('.help-highlight').textContent = revealed ? word.sentence.stressed : word.sentence.text.slice(...word.sentence.range);
+      card.setAttribute('aria-label', revealed ? spoken(word) : localize(`${asked(word)}. Show the meaning`));
     });
     live.textContent = view.revealed ? spoken(item) : '';
     if (answers) {
@@ -341,6 +362,8 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
     next.setAttribute('aria-label', view.index === view.cards.length - 1 ? t('Back to the first card') : t('Next card'));
   }
 
+  // A view put back on the page has lost its scroll position: brings the learner's card into view again.
+  const restore = root => goTo(root, root.warmup.index, true);
   const wasShown = opId => shown.has(opId);
   // The chapter can be read: the warm-up stays and shows the ready message with Read beside it.
   function offer(opId, storyId, { message, onRead }) {
@@ -366,5 +389,5 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
       if (root.kept) { const host = root.kept; root.remove?.(); host.hidden = true; delete host.dataset?.storyId; }
     }
   }
-  return { createView, paint, show, wasShown, offer, keep, release };
+  return { createView, paint, restore, show, wasShown, offer, keep, release };
 }

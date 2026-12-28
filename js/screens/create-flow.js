@@ -11,7 +11,7 @@ import { recentStoryNames, storyInstructions, storyMethod } from '../generation/
 import { lightModelChoice } from '../core/light-model.js';
 import { editEffort, storyEffort } from '../core/model-suggestions.js';
 import { parallelLimitFor } from '../generation/generation-pipeline.js';
-import { languageKey } from '../core/locales.js';
+import { baseLanguage, languageKey } from '../core/locales.js';
 import { recoverySummary, failureInfo, appendFailureDetails, discardFailureMessage, stoppedStatus, UNREACHABLE_MESSAGE } from '../generation/generation-errors.js';
 import { saveBeforeAcknowledge } from '../core/request-lifecycle.js';
 import { selectedLocale } from '../core/locales.js';
@@ -127,6 +127,21 @@ export function createCreateFlow({
     $('form-error').textContent = '';
     $('topic').focus();
   }
+  // Words picked in Profile, added to the prompt as a line the learner can edit. A line added earlier and left as it
+  // was is replaced. False when nothing was added: Create then shows what is in the way.
+  let wordsLine = '';
+  function writeWithWords(code, words) {
+    const topic = $('topic');
+    if (runtime.creatingStory || $('story-form').hidden || topic.disabled) { setView('create'); return false; }
+    const line = t('Practise these words: {words}', { words: words.join(baseLanguage(code) === 'ja' ? '、' : ', ') });
+    const written = topic.value.split('\n').filter(part => !wordsLine || part !== wordsLine).join('\n').trimEnd();
+    const value = written ? `${written}\n${line}` : line;
+    if (topic.maxLength > 0 && value.length > topic.maxLength) { toast(t('These words don’t fit in your story prompt. Shorten it or pick fewer words.')); return false; }
+    setView('create');
+    if ($('language').value !== code) { $('language').value = code; $('language').dispatchEvent(new Event('change')); }
+    wordsLine = line; topic.value = value; topic.focus(); topic.setSelectionRange?.(value.length, value.length);
+    return true;
+  }
   function renderRecoveryPanel(container, pending, savedLabel) {
     container.textContent = ''; container.hidden = !pending;
     if (!pending) return;
@@ -184,6 +199,6 @@ export function createCreateFlow({
     return !state.pendingGeneration;
   }
   return {
-    editCreateRequest, finishGeneratedRequest, renderGenerationRecovery
+    editCreateRequest, finishGeneratedRequest, renderGenerationRecovery, writeWithWords
   };
 }

@@ -813,6 +813,7 @@ function showSettingsPage(page, restoreFocus = false) {
 function paintSettingsBack() {
   const origin = languagesPage.originView() || (aiFromCreate ? 'create' : null) || (settingsPage === 'overview' ? settingsOrigin : null);
   $('settings-back-label').textContent = origin === 'profile' ? t('Back to Profile') : origin === 'create' ? t('Back to Create')
+    : origin === 'insights' ? t('Back to Reading insights')
     : origin === 'library' ? t('Back to Library') : t('Back to Settings');
 }
 for (const page of settingsDestinations) {
@@ -880,10 +881,11 @@ const {
   endRevisit, openLookupDetail, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startRevisit, startStatsRefresh, stopStatsRefresh
 } = createStatsView({
   $, LANGUAGES: LANGUAGE_LABELS, SPEECH_LANGUAGES, revisitCards, signals, state, toast,
-  trySaveSettings: () => trySaveSettings(), syncReminders: () => readingReminders.sync(), syncStories: () => syncStoryRecord(true), usage, wordHelp: { panel: card => wordHelp.panel(card) }
+  trySaveSettings: () => trySaveSettings(), syncReminders: () => readingReminders.sync(), syncStories: () => syncStoryRecord(true), usage, wordHelp: { panel: card => wordHelp.panel(card), sentence: (entry, code) => wordHelp.sentence(entry, code) },
+  writeWithWords: (...args) => writeWithWords(...args)
 });
 const { renderInsights, stopInsights } = createInsightsView({
-  $, LANGUAGES: LANGUAGE_LABELS, LEVELS, SPEECH_LANGUAGES, openLookupDetail, readFile, setView, signals, startRevisit, state, usage
+  $, LANGUAGES: LANGUAGE_LABELS, LEVELS, SPEECH_LANGUAGES, openLanguages: languagesPage.openLanguages, openLookupDetail, readFile, setView, signals, startRevisit, state, usage
 });
 const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, state, toast });
 const {
@@ -898,7 +900,12 @@ const {
   enabledLanguages, renderTargetLanguageSettings, syncLanguageSettings
 } = createLanguageSettings({
   $, LANGUAGES: LANGUAGE_LABELS, applyStorageBlock, fillLevelOptions, levelDefinition, populateDifficulty, populateTargetPicker,
-  readingDescription, state, trySaveSettings
+  readingDescription, state, toast, trySaveSettings,
+  readingData: {
+    has: code => Boolean(signals.data.languages[code]) || Object.values(usage.data.days).some(day => day.languages[code]),
+    // Both files are tried, so what can be deleted is.
+    clear: code => [signals.clearLanguage(code), usage.clearLanguage(code)].every(Boolean)
+  }
 });
 const {
   noteParts, syncNoteDensity, SETTINGS_ADMIT, settingsFeedback,
@@ -1011,7 +1018,7 @@ const {
   setView, showOperationResult, state, stopBackgroundContext, toast, workspaceStorage
 });
 const {
-  editCreateRequest, finishGeneratedRequest, renderGenerationRecovery
+  editCreateRequest, finishGeneratedRequest, renderGenerationRecovery, writeWithWords
 } = createCreateFlow({
   $, closeReader, fillScopeOptions, setView, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeScope, guideFor, noteParts, notifyStopped, openReader,
   persistReaderStory, populateDifficulty, readingDescription, renderCheckpointRecovery, renderReaderGeneration,

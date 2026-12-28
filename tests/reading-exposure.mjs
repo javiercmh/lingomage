@@ -520,8 +520,8 @@ function harness(paragraphs, visible = () => 1) {
       }, { strict: true }));
 
       renderLookups();
-      const row = dom.$('lookups-content').querySelector('.lookup-row');
-      assert.ok(row, 'each row is a button that opens its detail sheet');
+      const row = dom.$('lookups-content').querySelector('.lookup-open');
+      assert.ok(row, 'each row has a button that opens its detail sheet');
       await row.dispatch('click');
       assert.equal(dialog.open, true);
       assert.equal(dom.$('lookup-detail-word').textContent, 'Brot');

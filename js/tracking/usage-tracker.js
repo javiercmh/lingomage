@@ -28,6 +28,7 @@ export function mergeUsage(target, source) {
   for (const [key, day] of Object.entries(source.days)) {
     const into = target.days[key] ||= {app: 0, languages: {}};
     into.app += day.app;
+    if (day.reading) into.reading = (into.reading || 0) + day.reading;
     for (const [code, activities] of Object.entries(day.languages)) {
       const language = Object.hasOwn(into.languages, code) ? into.languages[code] : (into.languages[code] = {});
       for (const [name, ms] of Object.entries(activities)) language[name] = (Object.hasOwn(language, name) ? language[name] : 0) + ms;
@@ -148,6 +149,27 @@ export function createUsageTracker({clock = defaultClock, calendar = localCalend
     checkpoint() { change(() => {}); },
     // Settles without saving so a view includes the open interval.
     observe() { settle(); return data; },
+    // Forgets one language: its reading time stays on each day without saying in which language, so the day still
+    // counts as a reading day (learner decision, 2026-12-28). True once it is on disk; otherwise nothing changes.
+    clearLanguage(language) {
+      settle();
+      const kept = {data: structuredClone(data), pending: structuredClone(pending)};
+      try {
+        if (!load()) { notify(); return false; }
+        for (const day of Object.values(data.days)) {
+          const ms = day.languages[language]?.[READING] || 0;
+          if (ms) day.reading = (day.reading || 0) + ms;
+          delete day.languages[language];
+        }
+        persistence.save(data);
+        pending = emptyUsage(); saveError = null; notify();
+        return true;
+      } catch (error) {
+        ({data, pending} = kept);
+        saveError = {message: error.message, code: error.code || 'write_failed'}; notify();
+        return false;
+      }
+    },
     retrySave() { settle(); return save(); },
     retryLoad() { settle(); return save(); },
     get status() { return status(); },

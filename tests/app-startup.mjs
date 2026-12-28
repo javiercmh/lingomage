@@ -104,6 +104,33 @@ assert.ok(findAll(app.el('target-language-add'), node => node.className === 'lan
 assert.equal(app.el('settings-write-error').hidden, false);
 app.failWrites('data/settings.json', false); app.click(app.buttonWithText(app.el('settings-write-error'), 'Retry save'));
 assert.equal(settingsFile(app).targetLanguages.ru, 'enabled', 'Retry repeats the Add'); assert.equal(settingsFile(app).targetLanguages.pt, 'enabled');
+// Stopping a language with reading data asks first; the data goes only when ticked, and only that language's.
+{
+  const item = word => ({kind: 'note', word, meaning: 'm', counts: {note: 1}, days: ['2026-10-01'], first: '2026-10-01', last: '2026-10-01', contexts: []});
+  const files = {...base, 'data/settings.json': JSON.stringify({targetLanguages: {de: 'enabled', ru: 'enabled'}, languageOrder: ['de', 'ru', 'en', 'ja', 'es-CL', 'fr']}),
+    'data/learning-signals.json': JSON.stringify({version: 1, languages: {de: {items: {haus: item('Haus')}}, ru: {items: {дом: item('дом')}}}}),
+    'data/usage.json': JSON.stringify({version: 1, days: {'2026-10-01': {app: 90000, languages: {de: {reading: 60000}, ru: {reading: 30000}}}}})};
+  const open = async () => {
+    const app = await bootApp({files}), read = name => JSON.parse(app.file(`data/${name}.json`));
+    app.click(findAll(app.el('target-language-options'), node => node.className === 'language-remove')[0]);
+    return {app, read, dialog: app.el('stop-learning-dialog'), tick: () => { app.el('stop-learning-erase').checked = true; app.dispatch('stop-learning-erase', 'change'); }};
+  };
+  let h = await open();
+  assert.equal(h.dialog.open, true); assert.match(h.app.el('stop-learning-title').textContent, /German/);
+  assert.equal(h.app.el('stop-learning-erase').checked, false); assert.match(h.app.el('stop-learning-data').textContent, /hidden and comes back/);
+  app = h.app; app.dispatch('stop-learning-cancel', 'click');
+  assert.equal(h.dialog.open, false); assert.equal(h.read('settings').targetLanguages.de, 'enabled');
+  h = await open(); h.app.dispatch('stop-learning-confirm', 'click');
+  assert.deepEqual(h.read('settings').targetLanguages, {ru: 'enabled'}); assert.ok(h.read('learning-signals').languages.de, 'kept unless ticked'); assert.ok(h.read('usage').days['2026-10-01'].languages.de);
+  h = await open(); h.tick(); assert.equal(h.app.el('stop-learning-confirm').textContent, 'Stop and delete data'); assert.match(h.app.el('stop-learning-data').textContent, /can’t be undone/);
+  h.app.failWrites('data/usage.json'); h.app.dispatch('stop-learning-confirm', 'click');
+  assert.equal(h.dialog.open, true); assert.match(h.app.el('stop-learning-error').textContent, /still learning German/); assert.equal(h.read('settings').targetLanguages.de, 'enabled');
+  h.app.failWrites('data/usage.json', false); h.app.dispatch('stop-learning-confirm', 'click');
+  assert.equal(h.dialog.open, false); assert.deepEqual(h.read('settings').targetLanguages, {ru: 'enabled'});
+  assert.deepEqual(Object.keys(h.read('learning-signals').languages), ['ru']); assert.deepEqual(h.read('usage').days['2026-10-01'], {app: 90000, reading: 60000, languages: {ru: {reading: 30000}}});
+  h.app.click(findAll(h.app.el('target-language-add'), node => node.className === 'language-add').find(node => node.dataset.code === 'de'));
+  assert.equal(h.read('settings').targetLanguages.de, 'enabled'); assert.equal(h.read('learning-signals').languages.de, undefined, 'added again after deletion, it starts afresh');
+}
 // Host failures render through the real app: accurate wording, the code in Technical details, and an explicit Retry (nothing resumes by itself).
 {
   const {failureInfo} = await import('../js/generation/generation-errors.js'), {SAFEGUARD_VERSION} = await import('../js/generation/learning-validation.js');

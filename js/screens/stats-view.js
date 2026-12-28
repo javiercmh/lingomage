@@ -6,10 +6,10 @@ import { insightLanguages } from '../tracking/reading-insights.js';
 import { speech, canScheduleWhileClosed, needsExactAlarmAccess, hasNotificationPermission, openNotificationSettings, requestExactNotificationPermission, requestNotificationPermission } from '../bridge.js';
 import { normalizeReminder, weekdayIndex } from '../tracking/reading-reminders.js';
 import { prepareSpeechOptions } from '../reader/reader-speech.js';
-import { selectedLocale } from '../core/locales.js';
+import { learningLanguages, selectedLocale } from '../core/locales.js';
 
 export function createStatsView({
-  $, LANGUAGES, SPEECH_LANGUAGES, revisitCards, signals, wordHelp, state, toast, trySaveSettings, syncReminders, usage, syncStories = () => {}
+  $, LANGUAGES, SPEECH_LANGUAGES, revisitCards, signals, wordHelp, state, toast, trySaveSettings, syncReminders, usage, syncStories = () => {}, writeWithWords
 }) {
   // The week card is replaced only when its figures change, so focus and screen readers are undisturbed.
   let statsTimer = 0;
@@ -197,10 +197,9 @@ export function createStatsView({
     weekSignature = ''; renderStats(); $('week-content').querySelector('button')?.focus();
   });
   renderUsageStatus(usage.status);
-  // "Worth another look" (PED-005): per-language disclosure with the top items and an in-app clear confirmation.
+  // "Worth another look" (PED-005): one language at a time, as revisit cards or as a short list.
   const LOOKUP_LIMIT = 10;
-  const lookupOpen = new Map(); // language → open; a single language starts open.
-  let confirmingLookupClear = '';
+  const PICK_LIMIT = 5; // as many words as a story plan holds
   function renderLookupStatus(status) {
     const message = status.blocked ? localize(`${status.loadError} New lookups won't be saved until it loads.`)
       : status.saveError ? t("Couldn't save your lookups. They're kept until saving works.") : '';
@@ -214,108 +213,139 @@ export function createStatsView({
     if (ok) { syncStories(); renderInsightsButton(); renderLookups(); }
   });
   renderLookupStatus(signals.status);
-  // Revisit cards (PED-009). While they are open the whole list is hidden, since its meanings would give the answers away.
-  // Due cards open by themselves in place of the list (learner decision, 2026-12-23). Closing or finishing them
-  // shows the list until the learner leaves Profile.
-  let revisiting = null, revisitSessions = 0, revisitView = null, revisitCardsFor = null;
-  const revisitPassed = new Set();
+  // One language is shown at a time, chosen with the chips; until the learner chooses, it is the first one with due words.
+  // Cards (PED-009) and the list are separate tabs, because the list's meanings would give the answers away. Due cards
+  // come first (learner decision, 2026-12-23). A language's round and tab last until the learner leaves Profile.
+  let lookupLanguage = '', revisitSessions = 0;
+  const lookupTabs = new Map(), lookupPicks = new Map(), rounds = new Map(); // language → {cards, view, fresh, done}
+  const lookupText = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value });
+  const lookupButton = (className, label, onClick) => { const node = lookupText('button', className, label); node.type = 'button'; node.addEventListener('click', onClick); return node; };
+  const localeFor = code => selectedLocale(code, state.languageLocales) || SPEECH_LANGUAGES[code] || code;
   // The card for one due word. The reading is the one of the context its meaning comes from, for the answer side only:
   // on the headword itself when it stood in that form, else beside the form it had.
-  function revisitCard(item) {
+  function revisitCard(item, code) {
     const ruby = item.meanings?.find(entry => entry.text === item.meaning)?.ruby;
     const stood = ruby?.map(part => part.text).join('');
     const reading = stood === item.word ? ruby.map(part => part.reading || part.text).join('') : '';
-    return { front: item.word, back: item.meaning, reading, answerReading: Boolean(reading), ...(ruby && !reading ? { form: ruby } : {}), run: item.knew || 0 };
+    const sentence = wordHelp.sentence?.(item, code);
+    return { front: item.word, back: item.meaning, reading, answerReading: Boolean(reading), ...(ruby && !reading ? { form: ruby } : {}), ...(sentence ? { sentence } : {}), run: item.knew || 0 };
   }
-  function openRevisit(code) {
-    const items = signals.revisitQueue(code);
-    if (!items.length) return;
-    revisiting = code; lookupOpen.set(code, true); revisitCardsFor = items.map(revisitCard);
-    revisitView = revisitCards.createView({ label: t('Revisit words'), heading: t('Revisit words'), onClose: closeRevisit,
+  // `again` goes through the same cards once more. It saves nothing: the meanings were on screen a moment ago.
+  function openRound(code, again = null) {
+    const cards = again || signals.revisitQueue(code).map(item => revisitCard(item, code));
+    if (!cards.length) return null;
+    const round = { cards, fresh: true, done: false };
+    const finish = () => { round.done = true; renderLookups(); $('lookups-content').querySelector('.revisit-end')?.querySelector('button')?.focus({ preventScroll: true }); };
+    round.view = revisitCards.createView({ label: t('Revisit words'), heading: '',
       helpFor: card => wordHelp.panel({ language: code, word: card.front }),
-      onDone: () => { closeRevisit(); toast(t('All cards answered.')); },
-      onUndo: ({ card }) => signals.undoRevisit(code, card.front, card.run),
-      // The run before this session travels with the card, so changing an answer never counts twice.
+      onDone: finish,
+      onUndo: ({ card }) => { if (!again) signals.undoRevisit(code, card.front, card.run); },
+      // The run before this round travels with the card, so changing an answer never counts twice.
       onAnswer: ({ card, knew, done }) => {
-        signals.revisit(code, card.front, knew ? card.run + 1 : 0);
-        if (done) { closeRevisit(); toast(t('All cards answered.')); }
+        if (!again) signals.revisit(code, card.front, knew ? card.run + 1 : 0);
+        if (done) finish();
       } });
+    rounds.set(code, round);
+    return round;
   }
+  function focusCard(code) { rounds.get(code)?.view.querySelector('.warmup-card')?.focus({ preventScroll: true }); }
   function startRevisit(code) {
-    revisitPassed.delete(code); openRevisit(code); renderLookups();
-    revisitView?.querySelector('.warmup-card')?.focus({ preventScroll: true });
+    lookupLanguage = code; lookupTabs.set(code, 'cards');
+    if (!rounds.has(code) || rounds.get(code).done) openRound(code);
+    renderLookups(); focusCard(code);
   }
-  function closeRevisit() {
-    const code = revisiting; revisitPassed.add(code); revisiting = null; revisitView = null; renderLookups();
-    const content = $('lookups-content');
-    (content.querySelector(`[data-revisit="${code}"]`) || content.querySelector(`[data-key="lookups-${code}"]`))?.focus({ preventScroll: true });
+  // Leaving Profile ends the rounds; the chosen language stays.
+  function endRevisit() { rounds.clear(); lookupTabs.clear(); }
+  function languageChips(codes) {
+    const chips = lookupText('div', 'language-chips lookup-languages', '');
+    chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', t('Filter by language'));
+    for (const code of codes) {
+      const chip = lookupButton('language-chip', LANGUAGES[code] || code, () => {
+        if (lookupLanguage === code) return;
+        const at = chips.scrollLeft; lookupLanguage = code; renderLookups();
+        const shown = $('lookups-content').querySelector('.lookup-languages'); shown.scrollLeft = at;
+        shown.querySelector(`[data-language="${code}"]`)?.focus({ preventScroll: true });
+      });
+      chip.dataset.language = code; chip.setAttribute('aria-pressed', String(code === lookupLanguage)); chips.append(chip);
+    }
+    return chips;
   }
-  // Leaving Profile ends the cards.
-  function endRevisit() { revisiting = null; revisitView = null; revisitCardsFor = null; revisitPassed.clear(); }
+  function lookupSwitch(code, tab) {
+    const group = lookupText('div', 'segmented lookup-tabs', '');
+    group.setAttribute('role', 'radiogroup'); group.setAttribute('aria-labelledby', 'my-lookups-title');
+    const choose = name => {
+      if (name === tab) return;
+      lookupTabs.set(code, name); renderLookups();
+      $('lookups-content').querySelector(`[data-tab="${name}"]`)?.focus({ preventScroll: true });
+    };
+    for (const [name, label] of [['cards', t('Cards')], ['list', t('Words')]]) {
+      const option = lookupButton('segment', label, () => choose(name));
+      option.dataset.tab = name; option.setAttribute('role', 'radio'); option.setAttribute('aria-checked', String(name === tab)); option.tabIndex = name === tab ? 0 : -1;
+      option.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+        event.preventDefault(); choose(name === 'cards' ? 'list' : 'cards');
+      });
+      group.append(option);
+    }
+    return group;
+  }
   function renderLookups() {
     const content = $('lookups-content'); content.textContent = '';
-    const text = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value });
-    const card = document.createElement('section'); card.className = 'panel stats-section lookup-section'; content.append(card);
-    const codes = [...new Set([...state.languageOrder, ...Object.keys(signals.data.languages)])].filter(code => signals.ranked(code, 1).length);
-    if (!revisiting) { const due = codes.find(code => !revisitPassed.has(code) && signals.revisitQueue(code).length); if (due) openRevisit(due); }
-    if (revisiting) {
-      card.classList.add('is-revisiting'); card.append(revisitView); $('lookups-footer').hidden = true;
+    const codes = learningLanguages(state).filter(code => signals.ranked(code, 1).length);
+    const card = lookupText('section', 'panel stats-section lookup-section', '');
+    if (!codes.length) { $('lookups-footer').hidden = true; card.append(lookupText('p', 'helper lookup-empty', t('Words you look up while reading appear here.'))); content.append(card); return; }
+    if (!codes.includes(lookupLanguage)) lookupLanguage = codes.find(code => signals.revisitQueue(code).length) || codes[0];
+    const code = lookupLanguage;
+    if (!lookupTabs.has(code)) lookupTabs.set(code, rounds.has(code) || signals.revisitQueue(code).length ? 'cards' : 'list');
+    const tab = lookupTabs.get(code);
+    if (codes.length > 1) content.append(languageChips(codes));
+    card.append(lookupSwitch(code, tab)); content.append(card);
+    $('lookups-footer').hidden = tab !== 'list';
+    if (tab === 'list') renderLookupList(card, code); else renderRound(card, code);
+  }
+  function renderRound(card, code) {
+    const round = rounds.get(code) || openRound(code);
+    if (round && !round.done) {
+      card.append(round.view);
       // Shown once attached, so the carousel can be placed.
-      if (revisitCardsFor) { revisitCards.show(revisitView, { id: `revisit-${++revisitSessions}`, language: revisiting, cards: revisitCardsFor }); revisitCardsFor = null; }
+      if (round.fresh) { round.fresh = false; revisitCards.show(round.view, { id: `revisit-${++revisitSessions}`, language: code, cards: round.cards }); }
+      else revisitCards.restore(round.view);
       return;
     }
-    $('lookups-footer').hidden = !codes.length;
-    if (!codes.length) { card.append(text('p', 'helper lookup-empty', t('Words you look up while reading appear here.'))); return; }
-    const list = document.createElement('ul'); list.className = 'stats-list'; card.append(list);
-    for (const code of codes) {
-      const ranked = signals.ranked(code, LOOKUP_LIMIT), label = LANGUAGES[code] || code, key = `lookups-${code}`;
-      const item = document.createElement('li'); item.className = 'stats-group stats-language';
-      const toggle = document.createElement('button'), body = document.createElement('div');
-      toggle.type = 'button'; toggle.className = 'stats-language-toggle'; toggle.dataset.key = key;
-      body.id = key; body.className = 'lookup-body'; body.hidden = !(lookupOpen.get(code) ?? codes.length === 1); toggle.setAttribute('aria-controls', key);
-      const chevron = text('span', 'stats-chevron', ''); chevron.setAttribute('aria-hidden', 'true');
-      toggle.append(text('span', '', label), chevron);
-      const sync = () => toggle.setAttribute('aria-expanded', String(!body.hidden));
-      toggle.addEventListener('click', () => { body.hidden = !body.hidden; lookupOpen.set(code, !body.hidden); sync(); });
-      sync();
-      const entries = document.createElement('ol'); entries.className = 'lookup-list';
-      for (const entry of ranked) {
-        const row = document.createElement('li'); row.className = 'lookup-item';
-        const open = document.createElement('button'); open.type = 'button'; open.className = 'lookup-row'; open.dataset.lookup = entry.key;
-        const words = document.createElement('span'); words.className = 'lookup-text';
-        const word = text('span', 'lookup-word', entry.word); word.lang = selectedLocale(code, state.languageLocales) || SPEECH_LANGUAGES[code] || code;
-        words.append(word);
-        if (entry.meaning) { const meaning = text('span', 'lookup-meaning', entry.meaning); meaning.lang = entry.meanings?.find(item => item.text === entry.meaning)?.lang || 'en'; words.append(meaning); }
-        open.append(words);
-        open.addEventListener('click', () => openLookupDetail(code, entry.key, open));
-        row.append(open);
-        entries.append(row);
-      }
-      const due = signals.revisitQueue(code).length;
-      if (due) {
-        const revisit = text('div', 'revisit-start', ''), button = text('button', 'small-btn small-btn-strong', tn(due, 'Revisit {n} word', 'Revisit {n} words'));
-        button.type = 'button'; button.dataset.revisit = code; button.addEventListener('click', () => startRevisit(code));
-        revisit.append(button, text('p', 'helper', t('Recall each meaning, then tap to check.'))); body.append(revisit);
-      }
-      body.append(entries);
-      const clear = document.createElement('div'); clear.className = 'lookup-clear';
-      if (confirmingLookupClear === code) {
-        const question = text('p', 'helper', localize(`Clear ${label} lookups? This can't be undone.`));
-        const yes = text('button', 'danger-btn', t('Clear')), no = text('button', 'secondary-btn', t('Cancel'));
-        yes.type = no.type = 'button';
-        yes.addEventListener('click', () => { confirmingLookupClear = ''; if (!signals.clearLanguage(code)) toast(t("Couldn't clear lookups.")); renderLookups(); $('my-lookups-title').focus(); });
-        no.addEventListener('click', () => { confirmingLookupClear = ''; renderLookups(); content.querySelector(`[data-clear="${code}"]`)?.focus(); });
-        clear.append(question, yes, no);
-      } else {
-        const button = text('button', 'small-btn lookup-clear-btn', t('Clear list')); button.type = 'button'; button.dataset.clear = code;
-        button.setAttribute('aria-label', localize(`Clear ${label} lookups`));
-        button.disabled = signals.status.blocked;
-        button.addEventListener('click', () => { confirmingLookupClear = code; renderLookups(); content.querySelector('.lookup-clear .danger-btn')?.focus(); });
-        clear.append(button);
-      }
-      body.append(clear);
-      item.append(toggle, body); list.append(item);
+    const due = signals.revisitQueue(code).length, end = lookupText('div', 'revisit-end', '');
+    const start = again => { openRound(code, again); renderLookups(); focusCard(code); };
+    end.append(lookupText('p', 'revisit-end-title', round ? t('All cards answered.') : t('No words to revisit right now.')));
+    if (due) end.append(lookupButton('small-btn small-btn-strong', tn(due, 'Revisit {n} word', 'Revisit {n} words'), () => start(null)));
+    if (round) end.append(lookupButton('small-btn small-btn-quiet', t('Go through them again'), () => start(round.cards)));
+    card.append(end);
+  }
+  // The list doubles as a picker: ticked words go into the Create prompt. Picks last until they are used.
+  function renderLookupList(card, code) {
+    const text = lookupText;
+    const entries = signals.ranked(code, LOOKUP_LIMIT), picked = lookupPicks.get(code) || new Set(); lookupPicks.set(code, picked);
+    for (const word of [...picked]) if (!entries.some(entry => entry.word === word)) picked.delete(word);
+    const list = text('ol', 'lookup-list lookup-picker', ''), boxes = [];
+    const write = lookupButton('primary-btn lookup-write', '', () => { if (writeWithWords(code, entries.map(entry => entry.word).filter(word => picked.has(word)))) picked.clear(); });
+    const sync = () => {
+      for (const box of boxes) box.disabled = !box.checked && picked.size >= PICK_LIMIT;
+      write.hidden = !picked.size; write.textContent = tn(picked.size, 'Write a story with {n} word', 'Write a story with {n} words');
+    };
+    card.append(text('p', 'helper lookup-hint', t('Pick up to {n} words for a new story.', { n: PICK_LIMIT })));
+    for (const entry of entries) {
+      const row = text('li', 'lookup-item', ''), words = text('span', 'lookup-text', ''), word = text('span', 'lookup-word', entry.word); word.lang = localeFor(code);
+      words.append(word);
+      if (entry.meaning) { const meaning = text('span', 'lookup-meaning', entry.meaning); meaning.lang = entry.meanings?.find(item => item.text === entry.meaning)?.lang || 'en'; words.append(meaning); }
+      const open = lookupButton('lookup-open', '', () => openLookupDetail(code, entry.key, open)); open.dataset.lookup = entry.key;
+      const label = text('label', 'lookup-pick', ''), box = document.createElement('input'); box.type = 'checkbox'; box.checked = picked.has(entry.word);
+      box.addEventListener('change', () => { if (box.checked) picked.add(entry.word); else picked.delete(entry.word); sync(); });
+      boxes.push(box); label.append(box, words);
+      open.setAttribute('aria-label', t('Details: {word}', { word: entry.word }));
+      open.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+      row.append(label, open);
+      list.append(row);
     }
+    card.append(list);
+    sync(); card.append(write);
   }
   // Detail for one row of "Worth another look": every meaning with its sentence, recent context
   // sentences for selections, and when it was looked up. Read-only; opening it or listening records nothing.

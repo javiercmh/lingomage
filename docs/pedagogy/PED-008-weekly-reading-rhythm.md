@@ -52,3 +52,4 @@ Revisit if learners find the goal or the run stressful or ignore them, if readin
 - 2026-12-24: added the story counts at the learner's request, with a period drop-down chosen from rendered options.
 - 2026-12-24: at the learner's request, Finished needs reading time for the whole text instead of a marked last paragraph.
 - 2026-12-28: the Stories card left Profile for Reading insights (PED-010), at the learner's request.
+- 2026-12-28: reading days count in any language, whether or not it is still learned or its reading data was deleted, at the learner's request.

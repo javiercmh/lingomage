@@ -377,7 +377,7 @@ for (const [gap, score] of [[DAY, 4], [2 * 60 * 60 * 1000, 2]]) {
 }
 
 console.log('PASS consultation signals: recording, ranking, exposure, optional-store safety');
-// --- Story counts: one record per chapter, kept past deletion and Clear list ------------------------------
+// --- Story counts: one record per chapter, kept past story deletion ------------------------------
 {
   const h = harness();
   const version = (id, extra = {}) => ({id, story: 'Eins.\nZwei.', createdAt: '2026-11-01T12:00:00.000Z', ...extra});
@@ -409,9 +409,10 @@ console.log('PASS consultation signals: recording, ranking, exposure, optional-s
   assert.equal(h.tracker.syncChapters([own, text, shared]), false, 'syncing again changes nothing');
   assert.equal(h.disk.writes, writes);
   h.tracker.syncChapters([]);
+  assert.deepEqual(counts(), {generated: 3, read: 1, completed: 1}, 'deleted stories stay counted');
   assert.equal(h.tracker.clearLanguage('de'), true);
-  assert.deepEqual(counts(), {generated: 3, read: 1, completed: 1}, 'deleted stories and cleared lookups stay counted');
-  assert.deepEqual(Object.keys(h.stored().languages.de), ['chapters']);
+  assert.equal(h.stored().languages.de, undefined, 'deleting reading data leaves nothing of the language');
+  assert.equal(h.tracker.clearLanguage('de'), true, 'a repeated call is already done');
 }
 // Reading marks saved before the record existed count once it is made.
 {

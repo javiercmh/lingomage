@@ -18,17 +18,32 @@ function harness({ background = false, model = 'm' } = {}) {
   $('loading-card').hidden = true; $('story-form').hidden = false; $('language').value = 'de'; $('difficulty').value = 'A1';
   const runtime = { pipeline: { records: [] }, backgroundRun: background ? {} : null, creatingStory: false };
   const state = { providerId: 'chatgpt', model, models: [], languageLocales: {}, requestId: background ? 'context' : null };
-  createCreateFlow(deps({
-    $, state, runtime, signals: { ranked: () => [] }, LANGUAGES: { de: 'German' }, PROFILE_DEFINITIONS: { version: '1' }, guideFor: () => '', noteParts: () => 1,
+  const views = [];
+  const flow = createCreateFlow(deps({
+    $, setView: name => views.push(name), state, runtime, signals: { ranked: () => [] }, LANGUAGES: { de: 'German' }, PROFILE_DEFINITIONS: { version: '1' }, guideFor: () => '', noteParts: () => 1,
     createProgressRoot: () => ({ dataset: {} }), storyInput: () => '{"topic":"Markt"}', toast: message => toasts.push(message),
     setReaderGeneration: value => statuses.push(value), renderCheckpointRecovery() {}, renderReaderGeneration() {},
     notifyStopped: kind => stopped.push(kind), showOperationResult() {}, runContentOperation: async spec => { started.push(spec); return {}; },
     stopBackgroundContext: () => new Promise(resolve => { releaseBackground = () => { runtime.backgroundRun = null; state.requestId = null; resolve(); }; })
   }));
-  return { $, runtime, started, statuses, toasts, stopped, calls: () => calls, models: () => finishModels(), fail: error => failModels(error), background: () => releaseBackground(),
+  return { $, flow, views, runtime, started, statuses, toasts, stopped, calls: () => calls, models: () => finishModels(), fail: error => failModels(error), background: () => releaseBackground(),
     card: () => ({ card: !$('loading-card').hidden, form: !$('story-form').hidden }) };
 }
 
+{ // Words picked in Profile join the prompt as one line, after the learner's own text; a second pick replaces it.
+  const h = harness(), topic = h.$('topic'); topic.value = 'Ein Markt am Meer'; topic.maxLength = 1200; topic.disabled = false;
+  assert.equal(h.flow.writeWithWords('de', ['zögern', 'heimlich']), true);
+  assert.equal(topic.value, 'Ein Markt am Meer\nPractise these words: zögern, heimlich');
+  h.flow.writeWithWords('de', ['das Tau']);
+  assert.equal(topic.value, 'Ein Markt am Meer\nPractise these words: das Tau');
+  topic.value = 'Practise das Tau and more'; h.flow.writeWithWords('ja', ['縁側', '湯気']);
+  assert.equal(topic.value, 'Practise das Tau and more\nPractise these words: 縁側、湯気', 'an edited line is the learner’s own');
+  assert.equal(h.$('language').value, 'ja');
+  const kept = topic.value; topic.maxLength = 60;
+  assert.equal(h.flow.writeWithWords('ja', ['縁'.repeat(80)]), false); assert.equal(topic.value, kept); assert.equal(h.toasts.length, 1);
+  h.runtime.creatingStory = true; topic.maxLength = 1200;
+  assert.equal(h.flow.writeWithWords('ja', ['湯気']), false); assert.equal(topic.value, kept); assert.equal(h.views.at(-1), 'create');
+}
 { // The card is there before anything is awaited; a second tap starts nothing.
   const h = harness();
   const first = h.$('story-form').dispatch('submit');

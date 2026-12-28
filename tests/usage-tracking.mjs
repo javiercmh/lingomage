@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createWorkspaceStorage, validUsage, emptyUsage, USAGE_PATH} from '../js/core/workspace-storage.js';
-import {createUsageTracker, HEARTBEAT_MS, MAX_GAP_MS} from '../js/tracking/usage-tracker.js';
-import {summarize, formatDuration, hasUsage, shiftDateKey, rangeBounds, localCalendar} from '../js/tracking/usage-stats.js';
+import {createUsageTracker, mergeUsage, HEARTBEAT_MS, MAX_GAP_MS} from '../js/tracking/usage-tracker.js';
+import {summarize, weekSummary, formatDuration, hasUsage, shiftDateKey, rangeBounds, localCalendar} from '../js/tracking/usage-stats.js';
 import {createReaderPlayer} from '../js/reader/reader-player.js';
 import {bootApp} from './support/app-harness.mjs';
 
@@ -444,6 +444,21 @@ const totalOf = days => Object.values(days).reduce((sum, item) => sum + item.app
   assert.equal(all.app, 6 * 366 * 2 * HOUR); assert.ok(week.app <= 7 * 2 * HOUR && today.app <= 2 * HOUR);
   assert.ok(Object.keys(days).length === 2196 && text.length < 400000, `compact: ${text.length} bytes`);
   assert.ok(elapsed < 1500, `validate, summarize and one whole-file save took ${elapsed.toFixed(0)} ms`);
+}
+
+// --- Deleting one language's time -----------------------------------------------------------------------
+{
+  let stored = {version: 1, days: {'2026-10-01': {app: 90000, languages: {ru: {reading: 60000}, de: {reading: 30000}}}}}, fail = true;
+  const tracker = createUsageTracker({persistence: {load: () => ({status: 'valid', value: stored}), save(value) { if (fail) throw new Error('disk'); stored = structuredClone(value); }}, scheduler: {every: () => () => {}}});
+  assert.equal(tracker.clearLanguage('ru'), false);
+  assert.ok(tracker.data.days['2026-10-01'].languages.ru, 'a failed deletion changes nothing');
+  fail = false; assert.equal(tracker.clearLanguage('ru'), true);
+  assert.deepEqual(stored.days['2026-10-01'], {app: 90000, reading: 60000, languages: {de: {reading: 30000}}});
+  assert.equal(validUsage(stored), true); assert.equal(validUsage({version: 1, days: {'2026-10-01': {app: 1, reading: 2, languages: {}}}}), false);
+  tracker.clearLanguage('de'); assert.equal(stored.days['2026-10-01'].reading, 90000);
+  assert.equal(weekSummary(stored, '2026-10-01').count, 1, 'the day still counts as a reading day');
+  assert.equal(mergeUsage(structuredClone(stored), stored).days['2026-10-01'].reading, 180000);
+  assert.equal(tracker.data.days['2026-10-01'].languages.ru, undefined);
 }
 
 // --- Seeds, manifest ownership and packaging ------------------------------------------------------------------------------------------------

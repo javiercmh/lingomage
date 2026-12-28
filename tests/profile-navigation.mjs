@@ -59,6 +59,10 @@ assert.match(appJs, /name === 'settings' \|\| name === 'insights' \? 'profile'/,
   page.openLanguages('create', dom.$('create-languages-footer-link'));
   page.returnToOrigin();
   assert.equal(focused, 'create-story-settings', 'a link that is gone hands focus to Story settings');
+  dom.$('insights-title').focus = () => { focused = 'insights-title'; };
+  page.openLanguages('insights', dom.$('insights-hidden-languages'));
+  page.returnToOrigin();
+  assert.equal(focused, 'insights-title', 'once no language is hidden, the note is gone and the heading takes focus');
   page.openLanguages('profile', trigger);
   page.forgetOrigin();
   assert.equal(page.returnToOrigin(), false);

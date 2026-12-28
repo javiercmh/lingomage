@@ -13,6 +13,7 @@ The learner asked for a detailed view of their reading that can be filtered, wit
 - **"Remembered", not "learned"** (learner decision, 2026-12-28): the last two answers on [revisit cards](PED-009-revisit-cards.md) were that the word was known, and it was not looked up since. Two in a row is a product assumption. The page says that this is the learner's own answer.
 - **Not looking a word up is never shown as knowing it** ([PED-005](PED-005-consultation-signals.md)).
 - **Only the learner's own past** is the reference: no other learners, no targets, no lost streaks. Rates are compared within one language only.
+- **Only languages being learned** (learner decision, 2026-12-28), as in the revisit cards and the word list. Figures of a stopped language are hidden, not deleted, and return when it is added again. A closed note names the hidden languages, and only when there are any, since it would puzzle everyone else. Reading days stay independent of language ([PED-008](PED-008-weekly-reading-rhythm.md)).
 - **Words carry no count.** Totals of words are shown; a single word never shows how often it was looked up.
 - **A next step where there is one:** words looked up on several days lead to the revisit cards.
 
@@ -38,3 +39,4 @@ All read as abstracts only; details in [learner motivation](../research/learner-
 ## Decision history
 
 - 2026-12-28: created; replaces the Stories card on Profile.
+- 2026-12-28: shows only languages being learned, with a note naming hidden ones, at the learner's request.

@@ -1,7 +1,7 @@
 // Profile → Reading insights (PED-010): one disclosure per question, its answer in the row and the chart inside,
-// filtered by language and period. Figures come from js/tracking/reading-insights.js; opening it records nothing.
+// filtered by language and period. Only languages being learned are shown; a note names the others that have figures. Figures come from js/tracking/reading-insights.js; opening it records nothing.
 import { appLanguage, t, tn } from '../core/i18n.js';
-import { baseLanguage, selectedLocale } from '../core/locales.js';
+import { learningLanguages, baseLanguage, selectedLocale } from '../core/locales.js';
 import { loadWordLists } from '../generation/level-analysis.js';
 import { storyCounts } from '../tracking/consultation-signals.js';
 import { formatDuration } from '../tracking/usage-stats.js';
@@ -13,7 +13,7 @@ import {
 const LISTED = 5;
 
 export function createInsightsView({
-  $, LANGUAGES, LEVELS, SPEECH_LANGUAGES, openLookupDetail, readFile, setView, signals, startRevisit, state, usage
+  $, LANGUAGES, LEVELS, SPEECH_LANGUAGES, openLanguages, openLookupDetail, readFile, setView, signals, startRevisit, state, usage
 }) {
   const PERIODS = [['7d', t('Last 7 days')], ['30d', t('Last 30 days')], ['year', t('Last 12 months')], ['all', t('All time')]];
   let language = 'all', period = '30d', run = 0;
@@ -123,7 +123,8 @@ export function createInsightsView({
     return box;
   }
 
-  const all = () => insightLanguages(usage.data, signals.data, state.languageOrder);
+  const recorded = () => insightLanguages(usage.data, signals.data, state.languageOrder);
+  const all = () => { const learning = learningLanguages(state); return recorded().filter(code => learning.includes(code)); };
   const codes = () => language === 'all' ? all() : [language];
   // A fact about the period before, never a judgement. Differences under 5% count as the same.
   function comparison(now, before, days, format = number) {
@@ -180,7 +181,7 @@ export function createInsightsView({
       : { id: 'remembered', question: t('Which words are staying with me?'), answer: t('Words you knew twice in a row on revisit cards appear here.') });
     const returning = chosen.flatMap(code => returningWords(data, code, range));
     if (returning.length) list.push({ id: 'returning', question: t('Which words keep tripping me up?'), answer: counted(returning.length, '{n} word looked up on more than one day.', '{n} words looked up on more than one day.'),
-      body: () => [wordRows('returning', returning), ...chosen.map(code => ({ code, due: signals.revisitQueue(code).length })).filter(entry => entry.due).map(({ code, due }) => {
+      body: () => [wordRows('returning', returning), ...chosen.map(code => ({ code, due: learningLanguages(state).includes(code) ? signals.revisitQueue(code).length : 0 })).filter(entry => entry.due).map(({ code, due }) => {
         const label = tn(due, 'Revisit {n} word', 'Revisit {n} words');
         return button('small-btn small-btn-strong insight-action', one ? label : `${label} · ${name(code)}`, () => { setView('profile'); startRevisit(code); $('my-lookups').scrollIntoView?.({ block: 'start' }); });
       })] });
@@ -232,7 +233,7 @@ export function createInsightsView({
   function renderQuestions() {
     const content = $('insights-content'), focused = content.contains(document.activeElement) ? document.activeElement.closest?.('[data-question]')?.dataset.question : '';
     const list = questions();
-    content.replaceChildren(...(list.length ? list.map(questionCard) : [helper(t('Nothing in this period.'))]));
+    content.replaceChildren(...(list.length ? list.map(questionCard) : [helper(all().length ? t('Nothing in this period.') : t('No reading yet in the languages you’re learning.'))]));
     if (focused) content.querySelector(`[data-question="${focused}"]`)?.querySelector('.insight-toggle')?.focus({ preventScroll: true });
   }
   function renderFilters() {
@@ -245,6 +246,18 @@ export function createInsightsView({
       return chip;
     }));
     $('insights-period').value = period;
+    $('insights-period-row').hidden = !available.length;
+  }
+  function renderHidden() {
+    const shown = all(), hidden = recorded().filter(code => !shown.includes(code)), count = hidden.length;
+    $('insights-hidden').hidden = !count;
+    if (!count) { showHidden(false); return; }
+    $('insights-hidden-title').textContent = tn(count, '{n} language is hidden', '{n} languages are hidden', { n: number(count) });
+    const languages = new Intl.ListFormat(appLanguage(), { type: 'unit' }).format(hidden.map(name));
+    $('insights-hidden-text').textContent = tn(count, 'You’re not learning this language now: {languages}. Add it again to see its figures here.', 'You’re not learning these languages now: {languages}. Add one again to see its figures here.', { languages });
+  }
+  function showHidden(show) {
+    $('insights-hidden-body').hidden = !show; $('insights-hidden-toggle').setAttribute('aria-expanded', String(show));
   }
   function chooseLanguage(code, fromRow = false) {
     if (code === language) return;
@@ -278,12 +291,14 @@ export function createInsightsView({
   function renderInsights() {
     paragraphs = new Map(); expanded.clear();
     usage.observe();
-    renderFilters(); renderQuestions(); countWords();
+    renderFilters(); renderQuestions(); renderHidden(); countWords();
   }
   function stopInsights() { run++; }
 
   $('insights-period').replaceChildren(...PERIODS.map(([value, label]) => Object.assign(element('option', '', label), { value })));
   $('insights-period').addEventListener('change', () => { period = $('insights-period').value; expanded.clear(); renderQuestions(); });
+  $('insights-hidden-toggle').addEventListener('click', () => showHidden($('insights-hidden-body').hidden));
+  $('insights-hidden-languages').addEventListener('click', () => openLanguages('insights', $('insights-hidden-languages')));
   $('open-insights').addEventListener('click', () => { setView('insights'); $('insights-title').focus({ preventScroll: true }); });
   $('insights-back').addEventListener('click', () => { setView('profile'); $('open-insights').focus({ preventScroll: true }); });
   return { renderInsights, stopInsights };

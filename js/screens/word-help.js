@@ -8,7 +8,7 @@ import { failureInfo, recoverySummary } from '../generation/generation-errors.js
 import { lightTaskConfig } from '../core/light-model.js';
 import { baseLanguage, languageKey, languageName, resolveLocale, selectedLocale } from '../core/locales.js';
 import { exampleHighlightRange, renderDetailText, renderHighlightedText } from '../reader/help-context.js';
-import { stripRussianStress } from '../reader/reader-text.js';
+import { stripRussianStress, withRussianStress } from '../reader/reader-text.js';
 
 // Where `form` stands in `text`, as a whole word where the script separates words.
 export function findForm(text, form, language) {
@@ -52,6 +52,29 @@ export function lookupPlace(entry, language, stories, normalizeChapters) {
     }
   }
   return sentences.length ? { sentence: sentences[0], range: mark(sentences[0], []) } : null;
+}
+
+function stressedForm(form, word, glossary = []) {
+  const same = (a, b) => stripRussianStress(String(a || '')).toLocaleLowerCase() === stripRussianStress(b).toLocaleLowerCase();
+  for (const note of glossary.filter(item => same(item.word, word))) {
+    const saved = Object.entries(note.formStress || {}).find(([key]) => same(key, form))?.[1] || (same(note.word, form) ? note.stress : null);
+    if (saved?.length) return withRussianStress(stripRussianStress(form), saved);
+  }
+  return '';
+}
+
+// The sentence a revisit card asks about: the one the shown meaning was saved with, with the word marked in it. Null
+// when it was not saved, when the word's form cannot be found in it, or when the word is the whole sentence.
+export function cardSentence(entry, language, stories, normalizeChapters) {
+  const meaning = entry.meanings?.find(item => item.text === entry.meaning);
+  if (!meaning?.sentence) return null;
+  const place = lookupPlace({ word: entry.word, meaning: entry.meaning, meanings: [meaning] }, language, stories, normalizeChapters);
+  const range = place.range || findForm(place.sentence, meaning.ruby?.map(part => part.text).join(''), language);
+  if (!range || !/[\p{L}\p{N}]/u.test(place.sentence.slice(0, range[0]) + place.sentence.slice(range[1]))) return null;
+  const { story, version, offset = 0 } = place;
+  // Russian: the marked form with its stress, from the chapter's note, for the answer side.
+  const form = place.sentence.slice(...range), stressed = baseLanguage(language) === 'ru' ? stressedForm(form, entry.word, version?.glossary) : '';
+  return { text: place.sentence, range, title: story?.title || '', ...(stressed ? { stressed } : {}), ...(version ? { source: version.story, segments: version.storySegments, offset } : {}) };
 }
 
 // The part of a chapter shown around a sentence: a short sentence before it and some of what follows.
@@ -243,5 +266,5 @@ export function createWordHelp({
     root.append(tabs, body); paint();
     return root;
   }
-  return { panel };
+  return { panel, sentence: (entry, language) => cardSentence(entry, language, state.stories, normalizeChapters) };
 }

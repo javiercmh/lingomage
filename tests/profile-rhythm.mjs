@@ -285,21 +285,90 @@ assert.equal(other.dataset.revealed, 'true', 'the meaning stays');
 dom.dispatch(missed, 'click');
 assert.deepEqual(toasts, []);
 dom.dispatch(lookups().querySelector('.warmup-forward'), 'click');
-assert.ok(lookups().querySelector('.lookup-list'), 'all answered: the list is back');
-assert.deepEqual(toasts, ['All cards answered.']);
-// Nothing is due again today, so put the words back for the close and leave checks.
-for (const entry of Object.values(signals.data.languages.de.items)) { delete entry.revisited; delete entry.knew; }
-view.renderLookups();
-dom.dispatch(lookups().querySelector('[data-revisit="de"]'), 'click');
-dom.dispatch(lookups().querySelector('.warmup-done'), 'click');
+assert.match(lookups().querySelector('.revisit-end').textContent, /All cards answered\./);
+assert.equal(lookups().querySelector('.small-btn-strong'), null, 'nothing more is due');
+// Going through them again saves nothing: the meanings were just on screen.
+const lookupTab = name => lookups().querySelectorAll('.segment').find(node => node.dataset.tab === name);
+{
+  const before = structuredClone(signals.data);
+  dom.dispatch(lookups().querySelector('.small-btn-quiet'), 'click');
+  dom.dispatch(lookups().querySelectorAll('.warmup-card')[0], 'click');
+  dom.dispatch(answers().children[0], 'click');
+  dom.dispatch(lookups().querySelectorAll('.warmup-undo')[0], 'click');
+  dom.dispatch(answers().children[1], 'click');
+  assert.deepEqual(signals.data, before);
+}
+// The list is its own tab; a round keeps its place while the list is open.
+dom.dispatch(lookupTab('list'), 'click');
 assert.match(lookups().textContent, /Fluss-meaning/);
+assert.equal(lookups().querySelector('.vocab-warmup'), null);
 assert.equal($('lookups-footer').hidden, false);
-assert.equal(dom.document.activeElement, lookups().querySelector('[data-revisit="de"]'));
-// Closed cards stay closed through a repaint, and open again on the next visit to Profile.
-view.renderLookups();
-assert.ok(lookups().querySelector('.lookup-list'));
+assert.equal(dom.document.activeElement, lookupTab('list'));
+dom.dispatch(lookupTab('cards'), 'click');
+assert.equal(lookups().querySelectorAll('.warmup-undo')[0].hidden, true);
+assert.equal(lookups().querySelector('.vocab-warmup').warmup.index, 1, 'the second card is still open');
+// Nothing due on the next visit: the list comes first, and Cards says so.
 view.endRevisit(); view.renderLookups();
-assert.ok(lookups().querySelector('.vocab-warmup'));
+assert.ok(lookups().querySelector('.lookup-list'));
+dom.dispatch(lookupTab('cards'), 'click');
+assert.match(lookups().textContent, /No words to revisit right now\./);
+for (const entry of Object.values(signals.data.languages.de.items)) { delete entry.revisited; delete entry.knew; }
+view.endRevisit(); view.renderLookups();
+assert.ok(lookups().querySelector('.vocab-warmup'), 'due cards open by themselves');
+assert.equal(lookups().querySelector('.lookup-languages'), null, 'one language needs no choice');
+
+// Several languages: one at a time, the first with due words until the learner chooses; another set follows a finished one.
+{
+  const many = { version: 1, languages: { de: { items: { a: item('a', { revisited: '2026-12-23' }) } }, fr: { items: Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`f${i}`, item(`f${i}`)])) }, ru: { items: { r: item('r') } } } };
+  const own = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, 23, 12) }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) }, persistence: { load: () => ({ status: 'valid', value: many }), save() {} } });
+  const cards = createVocabWarmup({ SPEECH_LANGUAGES: {}, state, toast() {}, onReveal: ({ language, word }) => own.revisit(language, word) });
+  const sentence = entry => entry.word === 'f0' ? { text: 'Il f0x ici.', range: [3, 6], title: 'La clé', stressed: 'f0\u0301x' } : null;
+  const sent = [];
+  const two = createStatsView(deps({ writeWithWords: (code, words) => { sent.push([code, words]); return sent.length > 1; }, wordHelp: { ...wordHelp, sentence }, $, LANGUAGES: { de: 'German', fr: 'French' }, SPEECH_LANGUAGES: {}, state: { ...state, languageOrder: ['de', 'fr', 'ru'], targetLanguages: { de: 'enabled', fr: 'enabled' } }, usage, signals: own, revisitCards: cards, toast() {}, trySaveSettings: () => true }));
+  two.renderLookups();
+  assert.deepEqual(lookups().querySelectorAll('.language-chip').map(node => node.dataset.language), ['de', 'fr'], 'a language no longer learned is not shown');
+  const chip = code => lookups().querySelectorAll('.language-chip').find(node => node.dataset.language === code);
+  assert.equal(chip('fr').getAttribute('aria-pressed'), 'true');
+  // A word with a saved sentence is asked about there; its headword and meaning come with the answer.
+  const asked = lookups().querySelectorAll('.warmup-card')[0];
+  assert.match(asked.querySelector('.warmup-context').textContent, /La cléIl f0x ici\./);
+  assert.equal(asked.querySelector('.help-highlight').textContent, 'f0x');
+  assert.equal(asked.children[0].hidden, true);
+  assert.equal(asked.getAttribute('aria-label'), 'f0x: Il f0x ici. Show the meaning');
+  dom.dispatch(asked, 'click'); assert.equal(asked.children[0].hidden, false);
+  assert.equal(asked.querySelector('.help-highlight').textContent, 'f0\u0301x', 'stress comes with the answer');
+  dom.dispatch(asked, 'click'); assert.equal(asked.querySelector('.help-highlight').textContent, 'f0x');
+  dom.dispatch(asked, 'click');
+  assert.equal(lookups().querySelectorAll('.warmup-card')[1].querySelector('.warmup-context'), null, 'no sentence: the plain card');
+  for (let i = 0; i < 5; i++) {
+    if (i) dom.dispatch(lookups().querySelectorAll('.warmup-card')[i], 'click');
+    dom.dispatch(lookups().querySelector('.warmup-answers').children[1], 'click');
+  }
+  assert.equal(lookups().querySelector('.small-btn-strong').textContent, 'Revisit 5 words');
+  assert.equal(dom.document.activeElement, lookups().querySelector('.small-btn-strong'));
+  dom.dispatch(lookupTab('list'), 'click');
+  // The list is a picker for a new story: at most five words, in list order, kept until Create has taken them.
+  const boxes = () => lookups().querySelectorAll('input'), tick = (n, on = true) => { boxes()[n].checked = on; dom.dispatch(boxes()[n], 'change'); };
+  const write = () => lookups().querySelector('.lookup-write');
+  assert.equal(boxes().length, 10); assert.equal(write().hidden, true);
+  const listed = lookups().querySelectorAll('.lookup-word').map(node => node.textContent);
+  [4, 0, 1, 2, 3].forEach(n => tick(n));
+  assert.equal(write().textContent, 'Write a story with 5 words');
+  assert.equal(boxes()[5].disabled, true); assert.equal(boxes()[0].disabled, false);
+  tick(4, false); assert.equal(boxes()[5].disabled, false);
+  dom.dispatch(write(), 'click'); assert.deepEqual(sent[0], ['fr', listed.slice(0, 4)]);
+  two.endRevisit(); two.renderLookups(); if (!boxes().length) dom.dispatch(lookupTab('list'), 'click');
+  assert.equal(boxes().filter(box => box.checked).length, 4, 'nothing was taken: the picks stay');
+  dom.dispatch(write(), 'click'); two.renderLookups();
+  assert.equal(boxes().filter(box => box.checked).length, 0);
+  dom.dispatch(chip('de'), 'click');
+  assert.equal(dom.document.activeElement, chip('de'));
+  assert.match(lookups().textContent, /a-meaning/); assert.doesNotMatch(lookups().textContent, /f1-meaning/);
+  two.startRevisit('fr');
+  assert.equal(chip('fr').getAttribute('aria-pressed'), 'true');
+  assert.equal(dom.document.activeElement, lookups().querySelector('.warmup-card'));
+}
+view.renderLookups();
 
 // 5. Readings are saved as they stood in the text and show on the answer side only.
 {

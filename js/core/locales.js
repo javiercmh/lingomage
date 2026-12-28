@@ -62,6 +62,12 @@ export function languageKey(code) {
   return STORAGE_KEYS[base] || String(code || '').trim();
 }
 
+// The languages being learned, in the learner's order; all of them until one is chosen, as in Create.
+export function learningLanguages({ languageOrder = [], targetLanguages = {} }) {
+  const chosen = languageOrder.filter(code => targetLanguages[code]);
+  return chosen.length ? chosen : [...languageOrder];
+}
+
 export function languageName(code) {
   const base = baseLanguage(code);
   return NAMES[base] || String(code || '');

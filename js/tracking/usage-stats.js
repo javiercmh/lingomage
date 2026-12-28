@@ -62,7 +62,8 @@ export function summarize(usage, range, today, languageOrder = []) {
 // assumptions.
 export const READING_DAY_MS = 60000;
 const readingOn = (usage, key) => {
-  const ms = Object.values(usage.days[key]?.languages || {}).reduce((sum, activities) => sum + (activities.reading || 0), 0);
+  const day = usage.days[key];
+  const ms = Object.values(day?.languages || {}).reduce((sum, activities) => sum + (activities.reading || 0), day?.reading || 0);
   return ms >= READING_DAY_MS ? ms : 0;
 };
 // The last 7 days, oldest first. With no reading day among them `count` is 0 and Profile shows no figure, so a break

@@ -104,8 +104,8 @@ function dateKey(key) {
 export function validUsage(value) {
   if (!object(value) || value.version !== USAGE_VERSION || !object(value.days)) return false;
   return Object.entries(value.days).every(([key, day]) => {
-    if (!dateKey(key) || !object(day) || !wholeMs(day.app) || !object(day.languages)) return false;
-    let total = 0;
+    if (!dateKey(key) || !object(day) || !wholeMs(day.app) || !object(day.languages) || !(absent(day.reading) || wholeMs(day.reading))) return false;
+    let total = day.reading || 0; // reading whose language was deleted
     for (const [code, activities] of Object.entries(day.languages)) {
       if (!/^[A-Za-z][A-Za-z0-9-]{0,15}$/.test(code) || !object(activities)) return false;
       for (const [name, ms] of Object.entries(activities)) {

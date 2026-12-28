@@ -5,7 +5,7 @@ import { baseLanguage, defaultLocaleFor, hasMultipleLocales, localeLabel, locale
 
 export function createLanguageSettings({
   $, LANGUAGES, applyStorageBlock, fillLevelOptions, levelDefinition, populateDifficulty, populateTargetPicker,
-  readingDescription, state, trySaveSettings
+  readingData, readingDescription, state, toast, trySaveSettings
 }) {
   const SVG_NS = 'http://www.w3.org/2000/svg';
   function languageIcon(className, viewBox, shapes) {
@@ -113,6 +113,37 @@ export function createLanguageSettings({
     grip.addEventListener('pointermove', onMove); grip.addEventListener('pointerup', onUp); grip.addEventListener('pointercancel', onCancel); document.addEventListener('keydown', onKey);
     place();
   }
+  function stopLearning(code) {
+    delete state.targetLanguages[code]; setLanguageOrder(enabledLanguages());
+    if (!savePreferences()) return false;
+    renderTargetLanguageSettings(openLanguagePanels(), `add-${code}`); populateTargetPicker();
+    return true;
+  }
+  // A language with reading data asks first. The data is kept unless the learner ticks the box, which also changes
+  // the button and the line that says what happens to the data. It is deleted before the language goes, so a failure leaves the dialog open to try again.
+  let stopping = '';
+  const dialog = $('stop-learning-dialog'), erase = $('stop-learning-erase'), confirm = $('stop-learning-confirm'), stopError = $('stop-learning-error');
+  const describeStop = () => {
+    confirm.textContent = erase.checked ? t('Stop and delete data') : t('Stop learning');
+    $('stop-learning-data').textContent = erase.checked
+      ? t('Your looked-up words, card answers, words read and reading times in this language are deleted. This can’t be undone.')
+      : t('Your reading data is hidden and comes back if you add this language again.');
+  };
+  function askToStop(code) {
+    stopping = code; erase.checked = false; stopError.textContent = ''; describeStop();
+    $('stop-learning-title').textContent = t('Stop learning {language}?', { language: LANGUAGES[code] });
+    dialog.showModal(); $('stop-learning-cancel').focus();
+  }
+  erase.addEventListener('change', () => { stopError.textContent = ''; describeStop(); });
+  $('stop-learning-cancel').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  confirm.addEventListener('click', () => {
+    const code = stopping, erased = erase.checked;
+    if (erased && !readingData.clear(code)) { stopError.textContent = t('Couldn’t delete all of your reading data. You’re still learning {language}.', { language: LANGUAGES[code] }); return; }
+    dialog.close(); // first, so that focus can move to the language's Add row
+    stopLearning(code);
+    if (erased) toast(t('Reading data deleted.'));
+  });
   function renderTargetLanguageSettings(expanded = new Set(), focusAfter = '') {
     const container = $('target-language-options'), addList = $('target-language-add'); container.textContent = ''; addList.textContent = '';
     const enabled = enabledLanguages(), available = state.languageOrder.filter(code => !state.targetLanguages[code]);
@@ -201,11 +232,7 @@ export function createLanguageSettings({
       expectations.addEventListener('change', savePreferences);
       const expectationsHint = document.createElement('p'); expectationsHint.className = 'helper'; expectationsHint.textContent = multiLocale ? t('Tone, style, or extra preferences. Takes priority over region.') : t('Regional variety, tone, or spelling.');
       const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'language-remove'; remove.textContent = t('Stop learning'); remove.setAttribute('aria-label', localize(`Stop learning ${LANGUAGES[code]}`));
-      remove.addEventListener('click', () => {
-        delete state.targetLanguages[code]; setLanguageOrder(enabledLanguages());
-        if (!savePreferences()) return;
-        renderTargetLanguageSettings(openLanguagePanels(), `add-${code}`); populateTargetPicker();
-      });
+      remove.addEventListener('click', () => { if (readingData.has(code)) askToStop(code); else stopLearning(code); });
       settings.append(levelLabel, level, description, ...localeNodes, explanationLabel, explanation, explanationHint, expectationsLabel, expectations, expectationsHint, remove);
       row.append(header, settings); container.append(row);
     });

@@ -114,4 +114,42 @@ assert.doesNotMatch(content.textContent, /\b(learned|mastered|known)\b/i);
 $('insights-period').value = '7d'; dom.dispatch($('insights-period'), 'change');
 assert.equal(content.textContent, 'Nothing in this period.');
 view.stopInsights();
+// Only languages being learned are shown. A stopped one leaves a note that names it, and nothing else changes for it.
+{
+  const nodes = new Map(), opened = [];
+  const el = id => {
+    if (!nodes.has(id)) { const node = dom.document.createElement(id === 'insights-period' ? 'select' : 'div'); node.id = id; dom.document.body.append(node); nodes.set(id, node); }
+    return nodes.get(id);
+  };
+  const learner = { stories: [], languageOrder: ['ja', 'de'], targetLanguages: { ja: 'enabled', de: 'enabled' }, languageLocales: {} };
+  const page = createInsightsView(deps({ $: el, LANGUAGES: { de: 'German', ja: 'Japanese' }, LEVELS: {}, SPEECH_LANGUAGES: {}, signals: store, usage, state: learner,
+    readFile() { throw new Error('missing'); }, setView() {}, startRevisit() {}, openLookupDetail() {}, openLanguages: (from, trigger) => opened.push([from, trigger.id]) }));
+  const show = async () => { page.renderInsights(); await tick(); return el('insights-content').textContent; };
+  const both = await show();
+  assert.equal(el('insights-hidden').hidden, true, 'no note while nothing is hidden');
+  delete learner.targetLanguages.de;
+  const one = await show();
+  assert.match(one, /100 words · 2 minutes/, 'totals leave the stopped language out');
+  assert.doesNotMatch(one, /German/);
+  assert.equal(el('insights-languages').hidden, true);
+  assert.equal(el('insights-hidden').hidden, false);
+  assert.equal(el('insights-hidden-title').textContent, '1 language is hidden');
+  assert.equal(el('insights-hidden-body').hidden, true, 'the note starts closed');
+  dom.dispatch(el('insights-hidden-toggle'), 'click');
+  assert.equal(el('insights-hidden-body').hidden, false); assert.equal(el('insights-hidden-toggle').getAttribute('aria-expanded'), 'true');
+  assert.match(el('insights-hidden-text').textContent, /German/); assert.doesNotMatch(el('insights-hidden-text').textContent, /Japanese/);
+  dom.dispatch(el('insights-hidden-languages'), 'click');
+  assert.deepEqual(opened, [['insights', 'insights-hidden-languages']]);
+  // Everything recorded is hidden: the page says so instead of speaking of the period.
+  learner.targetLanguages = { fr: 'enabled' }; learner.languageOrder.push('fr');
+  assert.match(await show(), /No reading yet in the languages/);
+  assert.equal(el('insights-period-row').hidden, true); assert.equal(el('insights-hidden-title').textContent, '2 languages are hidden');
+  // Added again: the same figures as before, and no note.
+  learner.targetLanguages = { ja: 'enabled', de: 'enabled' };
+  assert.equal(await show(), both); assert.equal(el('insights-hidden').hidden, true);
+  // With no language chosen, everything recorded shows.
+  learner.targetLanguages = {};
+  assert.equal(await show(), both); assert.equal(el('insights-hidden').hidden, true);
+  page.stopInsights();
+}
 console.log('reading insights: ok');

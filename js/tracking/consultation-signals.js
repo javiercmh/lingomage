@@ -558,12 +558,10 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       return !blocked && save();
     },
     readingTotals(language) { return data.languages[language]?.reading || {}; },
+    // Everything recorded about reading this language. True once it is gone from disk, so a failed call can be repeated.
     clearLanguage(language) {
-      if (blocked || !data.languages[language]) return false;
-      // Clearing lookups keeps the chapter record, which holds no words.
-      const {chapters} = data.languages[language];
-      if (chapters) data.languages[language] = {chapters}; else delete data.languages[language];
-      revision++;
+      if (blocked) return false;
+      if (data.languages[language]) { delete data.languages[language]; revision++; }
       return save();
     },
     retrySave() { return save(); },

@@ -1,4 +1,4 @@
-// Settings → My languages, also opened from Profile and Create. Back returns to whichever screen opened it, at the
+// Settings → My languages, also opened from Profile, Reading insights and Create. Back returns to whichever screen opened it, at the
 // same scroll position; opened from the Settings overview it behaves like any other Settings page.
 export function createLanguagesPage({ $, setView, showSettingsPage }) {
   let origin = null;
@@ -14,8 +14,8 @@ export function createLanguagesPage({ $, setView, showSettingsPage }) {
     showSettingsPage('overview');
     setView(view);
     window.scrollTo(0, scrollY);
-    // A Create link can be gone by now (it depends on how many languages are enabled).
-    const target = trigger.getClientRects().length ? trigger : $('create-story-settings');
+    // The link can be gone by now: it may depend on which languages are enabled.
+    const target = trigger.getClientRects().length ? trigger : $(view === 'insights' ? 'insights-title' : 'create-story-settings');
     target.focus({ preventScroll: true });
     return true;
   }

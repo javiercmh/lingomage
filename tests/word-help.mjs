@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { loadFactory, deps } from './support/factory-harness.mjs';
 import { createTreeDom } from './support/tree-dom.mjs';
 import { createSignalsTracker, mergeSignals } from '../js/tracking/consultation-signals.js';
-import { excerptBounds, findForm, lookupPlace } from '../js/screens/word-help.js';
+import { cardSentence, excerptBounds, findForm, lookupPlace } from '../js/screens/word-help.js';
 import { validSignals, emptySignals } from '../js/core/workspace-storage.js';
 
 assert.deepEqual(findForm('Она знала, что он прав.', 'он', 'ru'), [15, 17], 'a whole word, not a part of another');
@@ -27,6 +27,21 @@ const chapters = item => item.chapters;
   const gone = lookupPlace(entry, 'de', [], chapters);
   assert.deepEqual([gone.sentence, gone.story, gone.range], ['Er ging heim.', undefined, null]);
   assert.equal(lookupPlace({ word: 'x', meaning: 'y' }, 'de', [story], chapters), null);
+}
+
+// A revisit card asks in the sentence its meaning was saved with, only when the word can be marked there.
+{
+  const card = cardSentence(entry, 'de', [story], chapters);
+  assert.deepEqual([card.text.slice(...card.range), card.title, card.source.slice(card.offset)], ['ging', 'Der Weg', 'Er ging heim.']);
+  assert.equal(cardSentence(entry, 'de', [], chapters), null, 'the form is unknown once the story is gone');
+  assert.equal(cardSentence({ word: 'gehen', meaning: 'to go', contexts: [{ sentence: 'Wir gehen.' }] }, 'de', [], chapters), null, 'another sentence may show another sense');
+  assert.equal(cardSentence({ word: 'Er ging heim.', meaning: 'x', meanings: [{ text: 'x', sentence: 'Er ging heim.' }] }, 'de', [], chapters), null, 'a whole sentence has no context');
+  const ja = cardSentence({ word: '諦める', meaning: 'give up', meanings: [{ text: 'give up', sentence: '彼は諦めていない。', ruby: [{ text: '諦', reading: 'あきら' }, { text: 'めて' }] }] }, 'ja', [], chapters);
+  assert.equal(ja.text.slice(...ja.range), '諦めて', 'the reading kept with the lookup names the form');
+  const ruStory = note => ({ id: 'r', title: 'Река', language: 'ru', chapters: [{ id: 'c', versions: [{ id: 'v', story: 'Мы шли к воде.', glossary: [{ word: 'вода', forms: ['воде'], ...note }] }] }] });
+  const ru = note => cardSentence({ word: 'вода', meaning: 'water', meanings: [{ text: 'water', sentence: 'Мы шли к воде.' }] }, 'ru', [ruStory(note)], chapters);
+  assert.equal(ru({ stress: [3], formStress: { воде: [3] } }).stressed, 'воде\u0301');
+  assert.equal(ru({ stress: [3] }).stressed, undefined, 'the headword’s stress is never guessed onto another form');
 }
 
 // A lookup saves where its sentence stood, so a sentence two stories share opens the one it came from.
