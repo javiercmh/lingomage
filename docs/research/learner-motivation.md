@@ -35,6 +35,8 @@ Review date: 2026-12-23. Scoped, not systematic. Discovery used Consensus search
 | `sailerHomner2019Gamification` ([DOI](https://doi.org/10.1007/s10648-019-09498-w)) | Meta-analysis | Small effects: cognitive g = .49, motivational .36, behavioural .25; the latter two were less stable in rigorous studies | Mostly courses; many different designs |
 | `liEtAl2024GamificationMotivation` ([DOI](https://doi.org/10.1007/s11423-023-10337-7)) | Meta-analysis, 35 interventions, 2,500 participants | Small effect on intrinsic motivation (g = 0.26), minimal on competence | Other meta-analyses report large effects with high heterogeneity |
 | `kaliisaEtAl2024Dashboards` ([DOI](https://doi.org/10.1145/3636555.3636884)) | Systematic review, 38 studies | No evidence of achievement gains; modest motivation effects; larger participation effects | Course dashboards; many comparisons confounded with engagement |
+| `borrellaPonceCueto2025Dashboard` ([DOI](https://doi.org/10.3390/app152111493)) | Randomized trial in an online course, 8,745 learners: no dashboard, dashboard, dashboard with actionable feedback | With feedback, more learners paid for certification; mixed effects on engagement; no effect on grades | Credit-bearing course; added 2026-12-28 |
+| `junn2025ReadingSpeed` ([DOI](https://doi.org/10.64152/10125/67485)) | Evaluation report, Japanese university students, one year of digital extensive reading | Total words read correlated moderately with IELTS reading; gains in speed did not go with gains in scores | Correlational, one programme; added 2026-12-28 |
 | `vanDenBroekEtAl2025GamifiedRetrieval` ([DOI](https://doi.org/10.1016/j.chb.2025.108862)) | Experiment, 166 adults, vocabulary retrieval | Points and progress bars raised enjoyment and felt competence, **not** delayed recall | Online experiment; each participant practised once with and once without gamified feedback |
 
 ## Learning: retrieval of words met in reading
@@ -65,4 +67,4 @@ Added 2026-12-24 through web search, not Consensus; read as search summaries of 
 
 ## Decision link
 
-[PED-008](../pedagogy/PED-008-weekly-reading-rhythm.md) (reading days, goal and reminders) and [PED-009](../pedagogy/PED-009-revisit-cards.md) (revisit cards).
+[PED-008](../pedagogy/PED-008-weekly-reading-rhythm.md) (reading days, goal and reminders), [PED-009](../pedagogy/PED-009-revisit-cards.md) (revisit cards) and [PED-010](../pedagogy/PED-010-reading-insights.md) (Reading insights).

@@ -227,7 +227,7 @@ function timedThrough(lang, mark, paragraphWords) {
     && times.reduce((sum, ms) => sum + ms, 0) >= requiredDwellMs(paragraphWords.reduce((sum, words) => sum + words, 0));
 }
 // Stories saved before chapters existed have the single chapter the story model derives for them.
-const chaptersOf = story => story.chapters?.length ? story.chapters
+export const chaptersOf = story => story.chapters?.length ? story.chapters
   : [{id:`chapter-${story.id}`, versions:[{id:`legacy-${story.id}`, story:story.story, createdAt:story.createdAt}]}];
 // Written by the AI for this learner: not imported text, and not a chapter that arrived in a story file.
 const generatedHere = (story, version) => !version.asWritten && Boolean(version.createdAt)
@@ -243,11 +243,11 @@ export function periodStart(period, today) {
   return new Date(Date.UTC(year - 1, month - 1, day + 1)).toISOString().slice(0, 10);
 }
 // Among generated chapters, how many were generated, first read and first finished from `from` to `to`. Each is
-// counted by its own day, so in a period `read` can exceed `generated`.
-export function storyCounts(signals, {from = '', to = ''} = {}) {
+// counted by its own day, so in a period `read` can exceed `generated`. `codes` limits it to some languages.
+export function storyCounts(signals, {from = '', to = '', codes = Object.keys(signals.languages)} = {}) {
   const counts = {generated:0, read:0, completed:0};
   const within = date => Boolean(date) && !(from && date < from) && !(to && date > to);
-  for (const lang of Object.values(signals.languages)) for (const entry of Object.values(lang.chapters || {})) {
+  for (const code of codes) for (const entry of Object.values(signals.languages[code]?.chapters || {})) {
     if (!entry.generated) continue;
     for (const field of Object.keys(counts)) if (within(entry[field])) counts[field]++;
   }
@@ -479,9 +479,9 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       if (changed) recorded();
       return changed;
     },
-    storyCounts(period) {
+    storyCounts(period, codes) {
       const from = periodStart(period, today());
-      return storyCounts(data, from ? {from, to:today()} : {});
+      return storyCounts(data, {...(from ? {from, to:today()} : {}), ...(codes ? {codes} : {})});
     },
     // Adds reading time per paragraph for one chapter version: `silent`, `audio`, `first` (the first-read part
     // of silent), `shown` and `firstShown` (their parts with furigana shown) are {paragraphIndex: wholeMs}.

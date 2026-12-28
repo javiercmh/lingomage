@@ -22,6 +22,8 @@ export function parseWordLevels({levels, forms, frequency = null}, language) {
   const base = baseOf(language), fold = word => base === 'ru' ? word.replace(/ё/g, 'е') : base === 'fr' ? word.replace(/œ/g, 'oe') : word;
   const graded = new Map(), lemmas = new Map(), families = new Map();
   String(levels || '').split('\n').forEach((line, level) => { for (const word of line.split(' ')) if (word && !graded.has(word)) graded.set(word, level); });
+  const listSizes = [];
+  for (const level of graded.values()) listSizes[level] = (listSizes[level] || 0) + 1;
   if (!graded.size) throw new Error(`Empty word-level list for ${language}`);
   for (const line of String(forms || '').split('\n')) {
     const bar = line.indexOf('|');
@@ -70,5 +72,6 @@ export function parseWordLevels({levels, forms, frequency = null}, language) {
   };
   // Every dictionary form a written form can belong to, itself included.
   const lemmasOf = word => { const key = keyOf(word); return [key, ...(lemmas.get(key) || [])]; };
-  return {language, size: graded.size, lookup, lemmasOf};
+  // listedLevel is the list a dictionary form stands in, before frequency lowers it; listSizes counts the words of each list.
+  return {language, size: graded.size, lookup, lemmasOf, listedLevel: lemma => graded.get(lemma), listSizes};
 }

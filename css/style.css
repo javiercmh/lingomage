@@ -1172,10 +1172,6 @@ select.field.target-explanation { padding-right: 40px; }
 .stats-list .lookup-item .lookup-meaning { color: var(--muted); font-size: 14px; font-weight: 400; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lookup-empty { margin: 0; }
 .week-section { margin-bottom: 10px; padding-bottom: 12px; }
-.stories-section { margin-bottom: 10px; padding-bottom: 12px; }
-.stories-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.stories-head .field { width: auto; max-width: 100%; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 12px 38px; background-position: right 14px center; font-size: 14px; }
-.stories-section .stories-head h4 { margin: 0; }
 .stories-figures { display: flex; justify-content: space-around; margin-top: 12px; text-align: center; }
 .stories-figure { display: flex; flex: 1; min-width: 0; flex-direction: column; margin: 0; }
 .stories-figure b { font-size: 28px; font-weight: 720; font-variant-numeric: tabular-nums; }
@@ -1208,6 +1204,63 @@ select.field.target-explanation { padding-right: 40px; }
 .week-reminder-day[aria-pressed="true"] { border-color: transparent; background: var(--accent-fill); color: #fff; }
 .week-reminder-time { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 680; }
 .week-reminder-time .field { width: auto; margin: 0; }
+/* The way from Profile to Reading insights (PED-010). */
+.profile-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
+.profile-section-head .profile-section-title { margin-bottom: 0; }
+.insights-btn { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; background: var(--accent-fill); color: #fff; box-shadow: 0 6px 16px rgba(45,93,190,.25); font-size: 14px; font-weight: 680; transition: transform .12s, background .16s; }
+.insights-btn:hover { background: var(--accent-fill-hover); }
+.insights-btn:active { transform: scale(.98); }
+.insights-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.insights-btn svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+/* Reading insights (PED-010) */
+#insights-title { margin: 12px 0 16px; outline: none; }
+#view-insights .language-chips { margin-top: 0; }
+.insights-period { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 2px 12px; }
+.insights-period .helper { margin: 0; font-size: 14px; }
+.insights-period .field { width: auto; max-width: 100%; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 12px 38px; background-position: right 14px center; font-size: 14px; }
+.insight-card { margin-bottom: 10px; padding: 4px 16px; }
+.insight-heading { margin: 0; font: inherit; }
+.insight-toggle { display: flex; width: calc(100% + 12px); min-height: 64px; align-items: center; gap: 12px; margin: 0 -6px; padding: 10px 6px; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; }
+.insight-toggle:focus-visible, .insight-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 10px; }
+.insight-text { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.insight-text b { display: block; font-size: 15px; font-weight: 680; }
+.insight-text .helper { display: block; margin: 3px 0 0; font-size: 13px; }
+.insight-body { padding: 2px 0 14px; }
+.insight-body > .helper { margin: 10px 0 0; }
+.insight-caption { margin: 2px 0 8px; color: var(--muted); font-size: 13px; }
+.insight-caption b { color: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums; }
+.insight-bars { display: flex; height: 96px; gap: 5px; border-bottom: 1px solid var(--line); }
+.insight-bars.is-dense { gap: 2px; }
+.insight-bar { display: flex; flex: 1; min-width: 0; align-items: flex-end; justify-content: center; padding: 0; border: 0; background: transparent; }
+.insight-bar i { width: min(22px, 100%); border-radius: 4px 4px 0 0; background: var(--accent); opacity: .55; }
+.insight-bar[aria-pressed="true"] i { opacity: 1; }
+.insight-bar:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-radius: 4px; }
+.insight-axis { display: flex; justify-content: space-between; margin-top: 6px; color: var(--muted); font-size: 11px; }
+.insight-axis.is-full { gap: 5px; }
+.insight-axis.is-full span { flex: 1; min-width: 0; text-align: center; }
+.insight-line { position: relative; }
+.insight-line svg { display: block; width: 100%; }
+.insight-base { stroke: var(--line); }
+.insight-trend { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.insight-dot { position: absolute; display: grid; width: 44px; height: 44px; place-items: center; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: transparent; }
+.insight-dot::before { content: ''; width: 10px; height: 10px; border: 2px solid var(--accent); border-radius: 50%; background: var(--card-solid); }
+.insight-dot[aria-pressed="true"]::before { background: var(--accent); }
+.insight-dot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -10px; }
+.insight-rows { display: grid; gap: 4px; }
+.insight-row { display: grid; width: 100%; min-height: 44px; align-content: center; gap: 7px; padding: 6px 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; }
+.insight-row-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.insight-row-head b { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.insight-track { display: block; height: 8px; overflow: hidden; border-radius: 4px; background: var(--tint-strong); }
+.insight-track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
+.insight-subhead { margin: 16px 0 0; }
+.insight-words .lookup-item + .lookup-item { border-top: 1px solid var(--line); }
+.insight-words .lookup-row { display: grid; width: 100%; min-height: 52px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; }
+.insight-words .lookup-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 10px; }
+.insight-words .lookup-text { display: grid; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+.insight-words .lookup-word { font-weight: 650; }
+.insight-words .lookup-meaning { color: var(--muted); font-size: 14px; }
+.insight-tag { margin: 0; }
+.insight-action { width: 100%; margin-top: 10px; }
 .revisit-start { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 4px 0 8px 14px; }
 .revisit-start .small-btn { min-height: 44px; }
 .revisit-start .helper { margin: 0; }

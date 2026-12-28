@@ -14,11 +14,11 @@ assert.ok(!html.includes('id="view-stats"') && !html.includes('data-view="settin
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(ids.length, new Set(ids).size, 'element ids are unique');
 
-const profile = html.slice(html.indexOf('id="view-profile"'), html.indexOf('id="view-settings"'));
+const profile = html.slice(html.indexOf('id="view-profile"'), html.indexOf('id="view-insights"'));
 const settings = html.slice(html.indexOf('id="view-settings"'), html.indexOf('</main>'));
 const at = (text, needle) => { const index = text.indexOf(needle); assert.ok(index >= 0, `missing ${needle}`); return index; };
 assert.ok(at(profile, 'id="my-lookups"') < at(profile, 'id="profile-languages-link"'), 'progress precedes the My languages row');
-for (const id of ['open-settings', 'usage-notice', 'week-content']) at(profile, `id="${id}"`);
+for (const id of ['open-settings', 'open-insights', 'usage-notice', 'week-content']) at(profile, `id="${id}"`);
 for (const id of ['target-language-options', 'target-language-add', 'language-order-status', 'explanation-language']) at(settings, `id="${id}"`);
 assert.match(profile, /id="open-settings"[^>]*aria-label="Settings"/, 'gear has an accessible name');
 for (const id of ['settings-back', 'story-model-open', 'light-model-open', 'ai-setup']) at(settings, `id="${id}"`);
@@ -26,7 +26,7 @@ assert.match(settings, /Back to Profile/);
 assert.ok(!profile.includes('target-language-options'), 'language controls live on the Settings page only');
 assert.ok(!/avatar|identity/i.test(profile), 'no avatar or identity banner');
 
-assert.match(appJs, /name === 'settings' \? 'profile'/, 'Settings keeps the Profile tab current');
+assert.match(appJs, /name === 'settings' \|\| name === 'insights' \? 'profile'/, 'Settings and Reading insights keep the Profile tab current');
 
 {
   const createModelSettings = await loadFactory('js/generation/model-settings.js', 'createModelSettings');

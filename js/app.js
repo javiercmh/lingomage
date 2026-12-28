@@ -13,6 +13,7 @@ import { createDisplayLanguage } from './core/display-language.js';
 import { createThemeControl, normalizeTheme } from './core/theme.js';
 import { unsavedWorkReason } from './core/settings-feedback.js';
 import { createStatsView } from './screens/stats-view.js';
+import { createInsightsView } from './screens/insights-view.js';
 import { createReadingReminders } from './tracking/reading-reminders.js';
 import { createWordHelp } from './screens/word-help.js';
 import { createLanguageSettings } from './screens/language-settings.js';
@@ -220,7 +221,7 @@ function setView(name) {
   const from = activeView();
   if (name === 'settings' && from && from !== 'settings') settingsOrigin = from;
   if (name !== 'library' && state.storySelectionMode) leaveStorySelection();
-  const tabView = name === 'settings' ? 'profile' : name; // Settings is reached from Profile, which keeps its tab.
+  const tabView = name === 'settings' || name === 'insights' ? 'profile' : name; // Both are reached from Profile, which keeps its tab.
   document.querySelectorAll('.tab').forEach(tab => {
     const active = tab.dataset.view === tabView;
     tab.classList.toggle('active', active);
@@ -232,6 +233,7 @@ function setView(name) {
   if (name === 'library') renderLibrary();
   if (name === 'settings') { refreshServices(); refreshUpdates(); }
   if (name === 'profile') { renderStats(); renderLookups(); startStatsRefresh(); } else { stopStatsRefresh(); endRevisit(); }
+  if (name === 'insights') renderInsights(); else stopInsights();
   if (name === 'profile' || name === 'settings') { renderTargetLanguageSettings(); if (state.storageBlocked) showStorageErrors(); }
   window.scrollTo(0, 0);
   history.replaceState?.({ ...history.state, lingomageView: name, lingomageSettingsOrigin: settingsOrigin }, '');
@@ -875,10 +877,13 @@ const revisitCards = createVocabWarmup({ SPEECH_LANGUAGES, state, toast,
   onReveal: ({ language, word }) => signals.revisit(language, word) });
 const readingReminders = createReadingReminders({ state, usage });
 const {
-  endRevisit, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startStatsRefresh, stopStatsRefresh
+  endRevisit, openLookupDetail, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startRevisit, startStatsRefresh, stopStatsRefresh
 } = createStatsView({
   $, LANGUAGES: LANGUAGE_LABELS, SPEECH_LANGUAGES, revisitCards, signals, state, toast,
   trySaveSettings: () => trySaveSettings(), syncReminders: () => readingReminders.sync(), syncStories: () => syncStoryRecord(true), usage, wordHelp: { panel: card => wordHelp.panel(card) }
+});
+const { renderInsights, stopInsights } = createInsightsView({
+  $, LANGUAGES: LANGUAGE_LABELS, LEVELS, SPEECH_LANGUAGES, openLookupDetail, readFile, setView, signals, startRevisit, state, usage
 });
 const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, state, toast });
 const {
@@ -1249,6 +1254,7 @@ const backNavigation = createBackNavigation({
     else if (state.storyMenu) closeStoryMenu(true);
     else if (state.storySelectionMode) leaveStorySelection(true);
     else if (settingsOpen()) $('settings-back').click();
+    else if (activeView() === 'insights') $('insights-back').click();
     else setView('create');
   }
 });
@@ -1256,7 +1262,7 @@ new MutationObserver(backNavigation.schedule).observe(document.body, { subtree: 
 
 // A recreated page keeps the current tab and reader entry, rather than returning to Create.
 const restoredNavigation = history.state;
-if (['create', 'library', 'profile', 'settings'].includes(restoredNavigation?.lingomageView)) setView(restoredNavigation.lingomageView);
+if (['create', 'library', 'profile', 'insights', 'settings'].includes(restoredNavigation?.lingomageView)) setView(restoredNavigation.lingomageView);
 if (['create', 'library', 'profile'].includes(restoredNavigation?.lingomageSettingsOrigin)) { settingsOrigin = restoredNavigation.lingomageSettingsOrigin; paintSettingsBack(); history.replaceState?.({ ...history.state, lingomageSettingsOrigin: settingsOrigin }, ''); }
 const restoredStory = state.stories.find(story => story.id === restoredNavigation?.lingomageReader);
 if (restoredStory) {

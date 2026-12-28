@@ -53,15 +53,19 @@ export function wordsInStory(planned, { title = '', story = '' }, language, { wo
   });
 }
 
+// The packaged word lists of one language; throws when one is missing or unreadable.
+export function loadWordLists(readFile, language) {
+  const read = folder => readFile(`data/${folder}/${language}.txt`);
+  const frequency = parseFrequencyList(read('word-frequency'), language);
+  return { language, frequency, words: parseWordLevels({ levels: read('word-levels'), forms: read('word-forms'), frequency }, language) };
+}
 // The pipeline's level check (PED-004): reads the packaged lists of one language at a time and measures a draft on
 // the device. `check` returns null whenever a list is missing or unreadable, so a story never depends on it.
 export function createLevelAnalysis({ readFile }) {
   let cached = null, ranges = null;
   function listsFor(language) {
     if (cached?.language === language) return cached;
-    const read = folder => readFile(`data/${folder}/${language}.txt`);
-    const frequency = parseFrequencyList(read('word-frequency'), language);
-    cached = { language, frequency, words: parseWordLevels({ levels: read('word-levels'), forms: read('word-forms'), frequency }, language) };
+    cached = loadWordLists(readFile, language);
     return cached;
   }
   // summary is saved with the story; findings go to the editor only and quote this draft.

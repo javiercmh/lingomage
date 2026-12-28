@@ -2,6 +2,7 @@
 // The code is the former app.js section, moved verbatim; app.js calls createStatsView where it used to be.
 import { appLanguage, localize, t, tn } from '../core/i18n.js';
 import { weekSummary, formatDuration } from '../tracking/usage-stats.js';
+import { insightLanguages } from '../tracking/reading-insights.js';
 import { speech, canScheduleWhileClosed, needsExactAlarmAccess, hasNotificationPermission, openNotificationSettings, requestExactNotificationPermission, requestNotificationPermission } from '../bridge.js';
 import { normalizeReminder, weekdayIndex } from '../tracking/reading-reminders.js';
 import { prepareSpeechOptions } from '../reader/reader-speech.js';
@@ -167,40 +168,16 @@ export function createStatsView({
     card.append(row);
     if (focusedKey) content.querySelector(`[data-key="${focusedKey}"]`)?.focus({ preventScroll: true });
   }
-  // Stories (PED-008): generated, started and finished chapters in a chosen period. No card before the first
-  // generated story. Figures are replaced in place, so an open period list and its focus are not disturbed.
-  const PERIODS = [['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['year', 'Last 12 months'], ['all', 'All time']];
-  const FIGURES = [['generated', 'Generated'], ['read', 'Started'], ['completed', 'Finished']];
-  let storyPeriod = '30d', storySignature = '';
-  function renderStories() {
-    const content = $('stories-content'), any = signals.storyCounts('all').generated > 0, counts = signals.storyCounts(storyPeriod);
-    const signature = JSON.stringify([any, storyPeriod, counts, appLanguage()]);
-    if (signature === storySignature) return;
-    const rebuild = !storySignature || JSON.parse(storySignature)[3] !== appLanguage() || !content.children.length;
-    storySignature = signature;
-    if (!any) { content.textContent = ''; return; }
-    if (rebuild) {
-      content.textContent = '';
-      const card = element('section', 'panel stats-section stories-section'), head = element('div', 'stories-head'), select = element('select', 'field');
-      select.setAttribute('aria-label', t('Period'));
-      for (const [value, label] of PERIODS) { const option = element('option', '', t(label)); option.value = value; select.append(option); }
-      select.value = storyPeriod;
-      select.addEventListener('change', () => { storyPeriod = select.value; renderStories(); });
-      head.append(element('h4', 'settings-section-label', t('Stories')), select);
-      card.append(head, element('div', 'stories-figures')); content.append(card);
-    }
-    const figures = content.querySelector('.stories-figures'); figures.textContent = '';
-    // Never a row of zeros.
-    if (!Object.values(counts).some(Boolean)) { figures.append(element('p', 'helper stories-empty', t('Nothing in this period.'))); return; }
-    for (const [field, label] of FIGURES) {
-      const figure = element('p', 'stories-figure'); figure.append(element('b', '', String(counts[field])), element('small', 'helper', t(label))); figures.append(figure);
-    }
+  // The way to Reading insights (PED-010). Hidden before any reading, and while a history file is unreadable, since the
+  // figures would then be wrong; the notices here offer the retry.
+  function renderInsightsButton() {
+    $('open-insights').hidden = Boolean(usage.status.blocked || signals.status.blocked) || !insightLanguages(usage.data, signals.data).length;
   }
   function renderStats() {
     if (!$('view-profile').classList.contains('active')) return;
     usage.observe();
     renderWeek();
-    renderStories();
+    renderInsightsButton();
     if ($('week-goal-dialog').open) renderReminders();
   }
   function renderUsageStatus(status) {
@@ -234,7 +211,7 @@ export function createStatsView({
   $('lookups-retry').addEventListener('click', () => {
     const blocked = signals.status.blocked, ok = blocked ? signals.retryLoad() : signals.retrySave();
     $('lookups-retry-note').textContent = ok ? '' : blocked ? t('Still unreadable. Repair data/learning-signals.json, then try again.') : t("Still couldn't save.");
-    if (ok) { syncStories(); renderStories(); renderLookups(); }
+    if (ok) { syncStories(); renderInsightsButton(); renderLookups(); }
   });
   renderLookupStatus(signals.status);
   // Revisit cards (PED-009). While they are open the whole list is hidden, since its meanings would give the answers away.
@@ -396,6 +373,6 @@ export function createStatsView({
     if (opener?.isConnected) opener.focus();
   });
   return {
-    endRevisit, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startStatsRefresh, stopStatsRefresh
+    endRevisit, openLookupDetail, renderLookupStatus, renderLookups, renderStats, renderUsageStatus, startRevisit, startStatsRefresh, stopStatsRefresh
   };
 }

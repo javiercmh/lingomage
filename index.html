@@ -64,10 +64,9 @@
       <div class="library-heading profile-heading"><h1>Profile</h1><button id="open-settings" class="icon-btn" type="button" aria-label="Settings"><svg class="gear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.63-.95l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.59.23-1.14.55-1.63.95l-2.39-.96a.49.49 0 0 0-.61.22L2.64 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.05.31-.08.63-.08.94s.03.63.08.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.21.37.3.61.22l2.39-.96c.49.4 1.04.72 1.63.95l.36 2.54c.04.24.24.42.49.42h3.84c.25 0 .45-.18.49-.42l.36-2.54c.59-.23 1.14-.55 1.63-.95l2.39.96c.24.09.49-.01.61-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7"/></svg></button></div>
       <section id="checkpoint-recovery-profile" class="recovery-panel" hidden></section>
       <section id="my-practice" aria-labelledby="my-practice-title">
-      <h3 id="my-practice-title" class="profile-section-title">My practice</h3>
+      <div class="profile-section-head"><h3 id="my-practice-title" class="profile-section-title">My practice</h3><button id="open-insights" class="insights-btn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20v-9"/></svg><span>See insights</span></button></div>
       <aside id="usage-notice" class="recovery-panel" role="alert" hidden><p id="usage-notice-message" class="form-error"></p><button id="usage-retry" class="secondary-btn" type="button">Retry save</button></aside>
       <div id="week-content" class="stats-content"></div>
-      <div id="stories-content" class="stats-content"></div>
       </section>
       <section id="my-lookups" aria-labelledby="my-lookups-title">
       <h3 id="my-lookups-title" class="profile-section-title" tabindex="-1">Worth another look</h3>
@@ -76,6 +75,14 @@
       <p id="lookups-footer" class="helper stats-footer">Ordered by your lookups and what you have read since.</p>
       </section>
       <div class="panel settings-panel profile-languages"><button type="button" class="model-row settings-destination" id="profile-languages-link"><span class="share-row-text"><b>My languages</b><small class="helper" id="profile-languages-link-summary"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+    </section>
+
+    <section id="view-insights" class="view">
+      <button id="insights-back" class="secondary-btn back-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span>Back to Profile</span></button>
+      <h1 id="insights-title" tabindex="-1">Reading insights</h1>
+      <div id="insights-languages" class="language-chips" role="group" aria-label="Filter by language" hidden></div>
+      <div class="insights-period"><label class="helper" for="insights-period">Period</label><select id="insights-period" class="field"></select></div>
+      <div id="insights-content"></div>
     </section>
 
     <section id="view-settings" class="view">

@@ -222,19 +222,15 @@ today = '2026-12-23'; const recorded = usage.data; usage.data = { version: 1, da
 assert.match(words(), /Your reading days of the last 7 days appear here\./);
 usage.data = recorded;
 
-// Stories: no card before a generated story, then figures for the chosen period, never a row of zeros.
+// The way to Reading insights: hidden before any reading and while the lookup history is unreadable.
 {
-  const stories = () => $('stories-content');
-  assert.equal(stories().children.length, 0);
-  signals.syncChapters([{ id: 's1', language: 'de', story: 'Eins.', createdAt: '2026-10-01T12:00:00.000Z' }]);
-  view.renderStats();
-  const select = stories().querySelector('select');
-  assert.equal(select.value, '30d');
-  assert.match(stories().textContent, /Nothing in this period\./);
-  select.value = 'all'; dom.dispatch(select, 'change');
-  assert.match(stories().textContent, /1Generated0Started0Finished$/);
-  view.renderStats();
-  assert.equal(stories().querySelector('select'), select, 'a refresh keeps the same control');
+  view.renderStats(); assert.equal($('open-insights').hidden, false);
+  usage.data = { version: 1, days: {} }; view.renderStats();
+  assert.equal($('open-insights').hidden, true, 'nothing read yet');
+  usage.data = recorded; usage.status.blocked = true; view.renderStats();
+  assert.equal($('open-insights').hidden, true, 'an unreadable file would show wrong figures');
+  usage.status.blocked = false; view.renderStats();
+  view.renderStats(); assert.equal($('open-insights').hidden, false);
 }
 
 // Open cards hide the whole list, so nothing on screen or in a label gives a meaning away before it is revealed.
