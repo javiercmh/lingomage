@@ -885,7 +885,7 @@ const {
   writeWithWords: (...args) => writeWithWords(...args)
 });
 const { renderInsights, stopInsights } = createInsightsView({
-  $, LANGUAGES: LANGUAGE_LABELS, LEVELS, openLanguages: languagesPage.openLanguages, readFile, setView, signals, state, usage
+  $, LANGUAGES: LANGUAGE_LABELS, openLanguages: languagesPage.openLanguages, readFile, setView, signals, state, usage
 });
 const vocabWarmup = createVocabWarmup({ SPEECH_LANGUAGES, state, toast });
 const {

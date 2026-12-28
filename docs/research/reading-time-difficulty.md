@@ -66,7 +66,7 @@ Text length in words and characters, the chapter's level and its generation sett
 - German, Spanish, Russian: syllables per word (Russian exact; Spanish and German rule-based). No adapted Flesch score is computed (see [Adapted Flesch formulas](#adapted-flesch-formulas));
 - Japanese: words in the frequency list's own units (see [Japanese words](#japanese-words)), morae from the stored kana readings, morae per word, kanji share, characters per sentence, comma-to-period ratio and run lengths per script (after Tateisi et al. 1988).
 
-Rows also carry the level and framework, the first reading day, each time field, first-read words and characters per minute and lookups per action. Chapter and language rows pool first-read pace as a ratio of sums over paragraphs marked probably read. Word frequency uses `data/word-frequency/<language>.txt`, or `--frequency <dir>`; a regional code such as `es-CL` uses its base language's list, and a language without a list gets empty frequency columns. `windowZipf` is empty for texts under 80 words, so use it on chapters rather than paragraphs.
+Rows also carry the level and framework, the first reading day, each time field, silent words and characters per minute and lookups per action. Speed uses the silent time of paragraphs read on a single day without chapter audio; chapter and language rows pool it as a ratio of sums. The first-read time is no measure of speed, because it ends when a paragraph counts as read, at 400 wpm; speeds computed from it before 2026-12-28 are invalid. Word frequency uses `data/word-frequency/<language>.txt`, or `--frequency <dir>`; a regional code such as `es-CL` uses its base language's list, and a language without a list gets empty frequency columns. `windowZipf` is empty for texts under 80 words, so use it on chapters rather than paragraphs.
 
 ## Adapted Flesch formulas
 
@@ -150,13 +150,23 @@ Eighty words is a compromise: shorter stretches are noisier (20 words: 127 of 16
 
 One story is a noisy sample: the same prompt gave C1/N1 stories whose `windowContentZipf` varied with a standard deviation of about 0.11, more than the usual step between levels (about 0.09). Idioms made of common words count as easy, because words are scored one at a time.
 
+### Level lines
+
+Reading insights draws dotted lines at the median difficulty of texts that people gave each level (`LEVEL_LINES`), computed on 2026-12-28 with `scripts/evaluation/level-scores.mjs` from the texts behind the [level ranges](level-indicators.md#ranges): 505 German, 897 English, 1,158 Spanish, 463 French, 149 Japanese and 1,608 Russian. The app's own stories never define a level.
+
+- **Narration only.** `narrationDifficulty` is `overallDifficulty` with the length of narrated sentences, as in the level check. Speech is short at every level and fills more of a story than of an article. Vocabulary counts all words. Without this step the app's GPT-6.2 Sol stories lay further below the graded texts (German B2: 0.92 against 3.38; now 1.46 against 3.09).
+- **Shared lines.** C1 and C2 share one, and so do neighbours closer than 0.3, about the spread of a mean of three of the app's stories: A1 and A2 in English and French, N3 and N2 in Japanese, B2 to C2 in Russian. French B1 and B2 lie barely further apart than that (0.303), so their order means little.
+- **How well it separates.** Half of the texts set the lines and three of the others were judged: their mean lands nearest to its own line in 75% (English, Russian), 69% (Japanese), 60% (French), 59% (German) and 55% (Spanish) of draws, and within one line in 88% to 99%.
+- **Stories still land lower.** Most of the texts are articles and exam passages. By the median, Sol stories land on their own line up to B1 in German and at every level in Russian except B2, and Japanese ones do except N2, which lands on N1. German B2 lands on B1 and C1 on B2. English stories land one line low at B1 and B2 and two at C1; Spanish ones land one line low at A2 and B1 and two at B2 and C1. Published graded stories do so too: German B1 novels in simple language land on A2. The card therefore says that a story can land below its level.
+- **French stories.** Those tested came from GPT-6 Luna only and hardly rise after A2 (B1 0.64, B2 0.47, C1 1.32), while the DELF and DALF passages rise at every level. The stories, not the measure, are flat.
+
 ### Limits
 
 Levels are what the model was asked for, not confirmed by readers; only two topics; pairs share stories, so the counts are not independent; forms are ranked separately, so inflected forms of easy words look rare, most of all in Russian. None of this shows how hard a text feels to a reader.
 
 ## Open questions for analysis
 
-- Does first-read words per minute, pooled over a learner's paragraphs in one language (a ratio of sums, which steadies as data accumulates), fall when lookups per 100 words rise?
+- Does silent words per minute, pooled over a learner's paragraphs in one language (a ratio of sums, which steadies as data accumulates), fall when lookups per 100 words rise?
 - Does it change with the chapter's level, given that levels may not match perceived difficulty (`arai2022PerceivedDifficulty`)?
 - Do characters per minute behave better than words per minute, especially for German and Japanese (`kramerMcLean2019CharacterRate`)?
 - Does a learner's pace drift over weeks (`readStarted`), and does that track anything else we can see?

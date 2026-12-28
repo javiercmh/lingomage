@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {paragraphRanges} from '../../js/tracking/reading-exposure.js';
+import {singleReadMs} from '../../js/tracking/reading-insights.js';
 import {textFeatures, segmentsIn} from '../../js/analysis/text-features.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
 
@@ -43,6 +44,7 @@ export function paragraphRows(stories, signals, {all = false, frequency = {}} = 
           const segments = version.storySegments ? segmentsIn(version.storySegments, range.start, range.end) : null;
           const features = textFeatures(range.text, story.language, {segments, frequency: frequency[story.language] || null});
           const times = Object.fromEntries(Object.entries(TIME).map(([column, field]) => [column, lang[field]?.[mark]?.[range.index] || 0]));
+          const singleMs = singleReadMs(lang, mark, range.index);
           const lookups = lang.paragraphLookups?.[mark]?.[range.index] || {};
           const lookupTotal = Object.values(lookups).reduce((sum, n) => sum + n, 0);
           rows.push({
@@ -51,7 +53,8 @@ export function paragraphRows(stories, signals, {all = false, frequency = {}} = 
             readStarted: lang.readStarted?.[mark] ?? '', paragraphIndex: range.index,
             probablyRead: lang.readMarks?.[mark]?.[range.index] !== undefined,
             ...flatFeatures(features), ...times,
-            firstReadWpm: perMinute(features.words, times.firstMs), firstReadCpm: perMinute(features.characters, times.firstMs),
+            // Speed only from paragraphs read on one day without audio. firstMs cannot give one: it ends at the time READ_WPM sets.
+            singleReadMs: singleMs, silentWpm: perMinute(features.words, singleMs), silentCpm: perMinute(features.characters, singleMs),
             lookups: lookupTotal, lookupsPer100Words: features.words ? Math.round(lookupTotal / features.words * 1000) / 10 : '',
             ...Object.fromEntries(ACTIONS.map(action => [`lookup_${action}`, lookups[action] || 0]))
           });
@@ -78,15 +81,16 @@ export function chapterRows(stories, signals, options = {}) {
     const version = story.chapters[first.chapterIndex].versions.find(item => item.id === first.versionId);
     const features = textFeatures(version.story, story.language, {segments: version.storySegments || null, frequency: options.frequency?.[story.language] || null});
     const times = Object.fromEntries(Object.keys(TIME).map(column => [column, sum(paragraphs, column)]));
-    const read = paragraphs.filter(row => row.probablyRead);
+    const read = paragraphs.filter(row => row.probablyRead), timed = read.filter(row => row.singleReadMs > 0);
     const lookups = sum(paragraphs, 'lookups');
     rows.push({
       language: first.language, storyId: first.storyId, chapterIndex: first.chapterIndex, chapterId: first.chapterId, versionId: first.versionId,
       level: first.level, framework: first.framework, readStarted: first.readStarted,
       paragraphs: paragraphs.length, paragraphsRead: read.length,
       ...flatFeatures(features), ...times,
-      // First-read pace over paragraphs marked probably read only (ratio of sums).
-      firstReadWpm: perMinute(sum(read, 'words'), sum(read, 'firstMs')), firstReadCpm: perMinute(sum(read, 'characters'), sum(read, 'firstMs')),
+      // Ratio of sums over the paragraphs that give a speed.
+      paragraphsTimed: timed.length, singleReadMs: sum(timed, 'singleReadMs'),
+      silentWpm: perMinute(sum(timed, 'words'), sum(timed, 'singleReadMs')), silentCpm: perMinute(sum(timed, 'characters'), sum(timed, 'singleReadMs')),
       lookups, lookupsPer100Words: features.words ? Math.round(lookups / features.words * 1000) / 10 : '',
       ...Object.fromEntries(ACTIONS.map(action => [`lookup_${action}`, sum(paragraphs, `lookup_${action}`)]))
     });
@@ -94,7 +98,7 @@ export function chapterRows(stories, signals, options = {}) {
   return rows;
 }
 
-// One pooled row per language: ratio of sums over paragraphs marked probably read, which steadies as data grows.
+// One pooled row per language: ratio of sums over paragraphs that give a speed, which steadies as data grows.
 export function languageRows(stories, signals, options) {
   const byLanguage = new Map();
   for (const row of paragraphRows(stories, signals, options)) {
@@ -102,12 +106,12 @@ export function languageRows(stories, signals, options) {
     byLanguage.get(row.language).push(row);
   }
   return [...byLanguage].map(([language, rows]) => {
-    const read = rows.filter(row => row.probablyRead && row.firstMs > 0);
+    const read = rows.filter(row => row.singleReadMs > 0);
     return {
       language, chapterVersions: new Set(rows.map(row => `${row.storyId}/${row.versionId}`)).size,
       paragraphs: rows.length, paragraphsReadTimed: read.length, wordsRead: sum(read, 'words'),
-      firstReadMinutes: Math.round(sum(read, 'firstMs') / 600) / 100,
-      pooledFirstReadWpm: perMinute(sum(read, 'words'), sum(read, 'firstMs')), pooledFirstReadCpm: perMinute(sum(read, 'characters'), sum(read, 'firstMs')),
+      silentMinutes: Math.round(sum(read, 'singleReadMs') / 600) / 100,
+      pooledSilentWpm: perMinute(sum(read, 'words'), sum(read, 'singleReadMs')), pooledSilentCpm: perMinute(sum(read, 'characters'), sum(read, 'singleReadMs')),
       lookupsPer100Words: sum(rows, 'words') ? Math.round(sum(rows, 'lookups') / sum(rows, 'words') * 1000) / 10 : ''
     };
   });

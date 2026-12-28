@@ -75,6 +75,8 @@ function nameTest(tokens, language, names, words) {
 // Japanese readers print labels, exclamations and speech without quotation marks (にんじん, おなかすいたね). Only a sentence
 // that closes with 。 after a verb, an adjective or です/だ is narration there; nearly all narration of the app's stories is.
 const JAPANESE_STATEMENT = /[うくすつぬぶむぐるただいん][。．]$/u;
+const isNarration = (part, base) => !part.dialogue && (base !== 'ja' || JAPANESE_STATEMENT.test(part.text));
+export const narratedSentences = (text, language) => sentencesOf(text, language).filter(part => isNarration(part, baseOf(language))).map(part => part.text);
 // The word list cuts a name in hiragana wherever it looks like other words (ゆい|とけ|ん for ゆいとけん). Names from the plan
 // stay whole where a particle, a title or punctuation follows, so that はな is not cut out of はなします.
 const NAME_FOLLOWED = '(?=[はがをにへともでのや、。！？!?」』\\s]|さん|くん|ちゃん|さま|から|まで|より|です|だ|$)', NAME_PRECEDED = '(?<![ぁ-ゖ])|(?<=[はがをにへともでのや])';
@@ -88,7 +90,8 @@ function tokenizer(language, names, frequency) {
 
 const round = (value, places = 3) => Number.isFinite(value) ? Math.round(value * 10 ** places) / 10 ** places : null;
 const percentile = (values, share) => { const sorted = [...values].sort((a, b) => a - b); return sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(share * sorted.length))] : null; };
-const VARIETY_WINDOW = 50, MIN_NARRATION = 4;
+const VARIETY_WINDOW = 50;
+export const MIN_NARRATION = 4;
 function variety(words) {
   const size = Math.min(VARIETY_WINDOW, words.length);
   let total = 0, count = 0;
@@ -101,7 +104,7 @@ function variety(words) {
 export function analyzeText(story, language, level, {words, frequency}, {title = '', names = [], planned = []} = {}) {
   const rank = levelRank(level);
   if (rank === null || !words || !frequency) return null;
-  const base = baseOf(language), parts = [...sentencesOf(title, language).map(part => ({...part, narrated: false})), ...sentencesOf(story, language).map(part => ({...part, narrated: !part.dialogue && (base !== 'ja' || JAPANESE_STATEMENT.test(part.text))}))];
+  const base = baseOf(language), parts = [...sentencesOf(title, language).map(part => ({...part, narrated: false})), ...sentencesOf(story, language).map(part => ({...part, narrated: isNarration(part, base)}))];
   const tokensOf = tokenizer(base, names, frequency);
   const sentences = parts.map(({text: sentence, narrated, around = ''}) => ({
     text: sentence, narrated, around: tokensOf(around).length, tokens: tokensOf(sentence).map((token, index) => ({text: token.text, first: index === 0}))

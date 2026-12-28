@@ -1,0 +1,71 @@
+// LEVEL_LINES of js/analysis/difficulty.js: the middle narrationDifficulty of the texts that people gave each level.
+//   node scripts/evaluation/level-scores.mjs [.reference-texts/levelled]
+// Uses the same texts as scripts/word-levels/ranges.mjs, which says how to get them. Also prints how often three texts
+// that did not set the lines land nearest to their own, and where the app's benchmark stories and published graded
+// stories (readers.json, when present) land.
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {narrationDifficulty} from '../../js/analysis/text-features.js';
+import {CEFR, JLPT, levelledTexts, loadLists} from '../word-levels/levelled-texts.mjs';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const folder = path.resolve(process.argv[2] || path.join(root, '.reference-texts/levelled'));
+const runs = path.join(root, 'docs/evaluation/generation-tests/story-benchmark/runs'), SINCE = '2026-12-12', MIN_WORDS = 40, MAX_LETTERS = 20000;
+const median = values => { const sorted = [...values].sort((a, b) => a - b), at = (sorted.length - 1) / 2; return (sorted[Math.floor(at)] + sorted[Math.ceil(at)]) / 2; };
+const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+const lists = {}, score = (text, language) => text.split(/\s+/).length < MIN_WORDS && language !== 'ja' ? null : narrationDifficulty(text.slice(0, MAX_LETTERS), language, (lists[language] ??= loadLists(language)).frequency);
+
+const texts = [];
+for (const {language, rank, text} of await levelledTexts(folder)) {
+  const value = score(text, language);
+  // Japanese has no level of its own at C2, so N1 stands for both.
+  if (value !== null) texts.push({language, level: Math.min(rank, 4), score: value});
+}
+// C1 and C2 always share a line. Neighbours closer than MIN_GAP do too, starting with the closest: about the spread of a
+// mean of three stories, so such a mean could not tell them apart.
+const MIN_GAP = 0.3;
+function linesOf(items, groups = [[0], [1], [2], [3], [4]]) {
+  const lines = groups.map(levels => ({levels, score: median(items.filter(item => levels.includes(item.level)).map(item => item.score))}));
+  const gaps = lines.slice(1).map((line, index) => line.score - lines[index].score), least = Math.min(...gaps), at = gaps.indexOf(least);
+  return least >= MIN_GAP ? lines : linesOf(items, [...groups.slice(0, at), [...groups[at], ...groups[at + 1]], ...groups.slice(at + 2)]);
+}
+const nearest = (lines, value) => lines.reduce((best, line, index) => Math.abs(line.score - value) < Math.abs(lines[best].score - value) ? index : best, 0);
+const nameOf = (line, language) => { const own = language === 'ja' ? JLPT : CEFR, last = line.levels.at(-1) === 4 ? 'C2' : own[line.levels.at(-1)], first = own[line.levels[0]]; return first === last ? first : `${first}–${last}`; };
+let seed = 1;
+const random = () => (seed = seed * 48271 % 2147483647) / 2147483647, shuffled = values => values.map(value => [random(), value]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
+
+const fixed = {};
+for (const language of [...new Set(texts.map(text => text.language))].sort()) {
+  const own = texts.filter(text => text.language === language), lines = fixed[language] = linesOf(own), groups = lines.map(line => line.levels);
+  let right = 0, near = 0, total = 0;
+  // Half of each level sets the lines, the other half is judged, fifty times over.
+  for (let round = 0; round < 50; round++) {
+    const halves = [0, 1, 2, 3, 4].map(level => shuffled(own.filter(text => text.level === level)));
+    const setting = halves.flatMap(list => list.slice(0, Math.ceil(list.length / 2))), judged = halves.map(list => list.slice(Math.ceil(list.length / 2)));
+    const half = groups.map(levels => ({levels, score: median(setting.filter(text => levels.includes(text.level)).map(text => text.score))}));
+    judged.forEach((pool, level) => { for (let draw = 0; draw < 40; draw++) {
+      const found = nearest(half, mean(Array.from({length: 3}, () => pool[Math.floor(random() * pool.length)].score))), group = groups.findIndex(levels => levels.includes(level));
+      total++; if (found === group) right++; if (Math.abs(found - group) <= 1) near++;
+    } });
+  }
+  console.log(`${language}: [${lines.map(line => `['${nameOf(line, language)}', ${line.score.toFixed(3)}]`).join(', ')}]  (${own.length} texts; three unseen ones: ${Math.round(right / total * 100)}% nearest to their own line, ${Math.round(near / total * 100)}% within one)`);
+}
+
+const placed = (title, items) => {
+  console.log(`\n${title}: median score, nearest line`);
+  for (const language of Object.keys(fixed)) {
+    const groups = Map.groupBy(items.filter(item => item.language === language), item => item.level);
+    if (groups.size) console.log(`${language}: ${[...groups].sort((a, b) => a[0].localeCompare(b[0])).map(([level, list]) => { const value = median(list.map(item => item.score)); return `${level} ${value.toFixed(2)} → ${nameOf(fixed[language][nearest(fixed[language], value)], language)} (${list.length})`; }).join(', ')}`);
+  }
+};
+const stories = [];
+for (const run of fs.readdirSync(runs).filter(name => name >= SINCE)) for (const file of fs.readdirSync(path.join(runs, run), {recursive: true}).filter(name => name.endsWith('.json'))) {
+  const item = JSON.parse(fs.readFileSync(path.join(runs, run, file), 'utf8')), language = item.language?.slice(0, 2);
+  if (typeof item.story !== 'string' || !item.level || /-(parcel|tree)$/.test(item.id || '')) continue;
+  const value = score(item.story, language);
+  if (value !== null) stories.push({language, level: item.level, model: item.model, score: value});
+}
+for (const model of new Set(stories.map(story => story.model))) placed(`Benchmark stories, ${model}`, stories.filter(story => story.model === model));
+const readers = path.join(folder, '../readers.json');
+if (fs.existsSync(readers)) placed('Published graded stories', JSON.parse(fs.readFileSync(readers, 'utf8')).filter(item => fixed[item.language]).map(item => ({language: item.language, level: `${item.source} ${item.level}`, score: score(item.text, item.language)})).filter(item => item.score !== null));

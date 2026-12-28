@@ -1204,25 +1204,44 @@ select.field.target-explanation { padding-right: 40px; }
 .insight-text .helper { display: block; margin: 3px 0 0; font-size: 13px; }
 .insight-body { padding: 2px 0 14px; }
 .insight-body > .helper { margin: 10px 0 0; }
-.insight-caption { margin: 2px 0 8px; color: var(--muted); font-size: 13px; }
-.insight-caption b { color: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums; }
 .insight-bars { display: flex; height: 96px; gap: 5px; border-bottom: 1px solid var(--line); }
 .insight-bars.is-dense { gap: 2px; }
 .insight-bar { display: flex; flex: 1; min-width: 0; align-items: flex-end; justify-content: center; padding: 0; border: 0; background: transparent; }
-.insight-bar i { width: min(22px, 100%); border-radius: 4px 4px 0 0; background: var(--accent); opacity: .55; }
-.insight-bar[aria-pressed="true"] i { opacity: 1; }
+.is-few .insight-bars { height: 114px; }
+.is-few .insight-bar { flex-direction: column; align-items: center; justify-content: flex-end; }
+.insight-bar-value { margin-bottom: 4px; color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.insight-bars { position: relative; }
+.insight-tip { position: absolute; z-index: 2; display: grid; width: max-content; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-popover); color: var(--muted); box-shadow: 0 6px 16px rgba(0, 0, 0, .28); font-size: 12px; line-height: 1.35; text-align: center; pointer-events: none; }
+.insight-tip b { color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
+.insight-bar i { width: min(22px, 100%); border-radius: 4px 4px 0 0; background: var(--accent); }
+.has-tip .insight-bar:not([aria-pressed="true"]) i { opacity: .45; }
 .insight-bar:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-radius: 4px; }
 .insight-axis { display: flex; justify-content: space-between; margin-top: 6px; color: var(--muted); font-size: 11px; }
 .insight-axis.is-full { gap: 5px; }
-.insight-axis.is-full span { flex: 1; min-width: 0; text-align: center; }
+.insight-axis.is-full > span { flex: 1; min-width: 0; text-align: center; }
+.insight-axis.is-full span span { display: block; }
 .insight-line { position: relative; }
 .insight-line svg { display: block; width: 100%; }
 .insight-base { stroke: var(--line); }
-.insight-trend { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.insight-level { stroke: var(--muted); stroke-dasharray: 1 5; stroke-linecap: round; stroke-width: 1.5; opacity: .6; vector-effect: non-scaling-stroke; }
+.insight-chart.has-levels { position: relative; padding-left: 50px; }
+.insight-scale { position: absolute; top: 0; left: 0; width: 42px; color: var(--muted); font-size: 12px; text-align: right; }
+.insight-scale span { position: absolute; right: 0; transform: translateY(-50%); white-space: nowrap; }
+.insight-trend { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .insight-dot { position: absolute; display: grid; width: 44px; height: 44px; place-items: center; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: transparent; }
 .insight-dot::before { content: ''; width: 10px; height: 10px; border: 2px solid var(--accent); border-radius: 50%; background: var(--card-solid); }
 .insight-dot[aria-pressed="true"]::before { background: var(--accent); }
 .insight-dot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -10px; }
+.insight-dot span { position: absolute; bottom: 31px; color: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* A language with its figure and direction; its chart opens below. */
+.insight-rate { display: flex; width: 100%; min-height: 52px; align-items: center; gap: 12px; padding: 4px 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; text-align: left; }
+.insight-rate > span:first-child { flex: 0 0 30%; min-width: 0; overflow-wrap: anywhere; }
+.insight-rate b { min-width: 34px; white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.insight-rate:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 10px; }
+.insight-spark { position: relative; flex: 1; min-width: 0; color: var(--muted); font-size: 12px; }
+.insight-spark svg { display: block; width: 100%; height: 32px; }
+.insight-spark i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--accent); }
+.insight-rate-body { padding: 0 0 12px; }
 .insight-rows { display: grid; gap: 4px; }
 .insight-row { display: grid; width: 100%; min-height: 44px; align-content: center; gap: 7px; padding: 6px 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; }
 .insight-row-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
@@ -1231,10 +1250,11 @@ select.field.target-explanation { padding-right: 40px; }
 .insight-track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
 .insight-subhead { margin: 16px 0 0; }
 /* What is counted as a word. */
-.insight-info { display: flex; min-height: 44px; align-items: center; gap: 7px; margin: 4px 0 -8px; padding: 0; border: 0; background: transparent; color: var(--accent-text); font: inherit; font-size: 13px; font-weight: 600; text-align: left; }
+.insight-info { display: flex; min-height: 44px; align-items: center; gap: 7px; margin: 4px 2px 0; padding: 0; border: 0; background: transparent; color: var(--accent-text); font: inherit; font-size: 13px; font-weight: 600; text-align: left; }
 .insight-info svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .insight-info:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 10px; }
 #word-info-body .helper { margin: 0; }
+#word-info-body .helper + .helper { margin-top: 12px; }
 #word-info-body .settings-section-label { margin: 18px 0 6px; }
 .word-example { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--tint); color: var(--ink); font-size: 17px; }
 /* Only while a language no longer learned has figures. */

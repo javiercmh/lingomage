@@ -4,7 +4,9 @@ import { periodStart, chaptersOf } from './consultation-signals.js';
 import { shiftDateKey } from './usage-stats.js';
 import { paragraphRanges, wordCount } from './reading-exposure.js';
 import { frequencyTokens } from '../analysis/word-frequency.js';
-import { languageKey } from '../core/locales.js';
+import { levelLines } from '../analysis/difficulty.js';
+import { narrationDifficulty } from '../analysis/text-features.js';
+import { baseLanguage, languageKey } from '../core/locales.js';
 
 // Below this many words a rate says little. Product assumption.
 export const MIN_RATE_WORDS = 300;
@@ -32,12 +34,19 @@ export function chartBuckets({from, to}, firstDay) {
   }
   return out;
 }
-// Equal parts of a period for a trend line; none for less than a month.
-export function trendParts({from, to}, firstDay, count = 6) {
-  const start = from && firstDay ? [from, firstDay].sort()[1] : from || firstDay || to, days = dayNumber(to) - dayNumber(start) + 1;
-  if (days < 28) return [];
-  const at = index => shiftDateKey(start, Math.round(index * days / count));
-  return Array.from({length:count}, (_, index) => ({from:at(index), to:shiftDateKey(at(index + 1), -1)}));
+// Points of a trend line, each covering at least `least` words however many days that took, so that a language read
+// rarely gets a line too. `days` are {date, words, amount}; words left over join the last point.
+export function trendPoints(days, {count = 6, least = MIN_RATE_WORDS} = {}) {
+  const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date)), points = [];
+  const enough = Math.max(least, sorted.reduce((sum, day) => sum + day.words, 0) / count);
+  let open = null;
+  for (const {date, words, amount} of sorted) {
+    open ||= {from:date, to:date, words:0, amount:0};
+    open.to = date; open.words += words; open.amount += amount;
+    if (open.words >= enough) { points.push(open); open = null; }
+  }
+  if (open && points.length) { const last = points.at(-1); last.to = open.to; last.words += open.words; last.amount += open.amount; }
+  return points;
 }
 
 export const readingMs = (usage, code, range) => Object.entries(usage.days)
@@ -54,18 +63,33 @@ export function insightLanguages(usage, signals, order = []) {
 }
 
 // One lookup per word and session; words looked up before sessions were kept count once per day.
-export function lookupCount(signals, code, range) {
-  let total = 0;
+function lookupDays(signals, code, range) {
+  const days = new Map(), add = date => { if (within(date, range)) days.set(date, (days.get(date) || 0) + 1); };
   for (const item of Object.values(signals.languages[code]?.items || {})) {
     const sessions = item.sessions || [], dated = new Set(sessions.map(session => session.date));
-    total += sessions.filter(session => within(session.date, range)).length;
-    total += (item.days || []).filter(day => !dated.has(day) && within(day, range)).length;
+    for (const session of sessions) add(session.date);
+    for (const day of item.days || []) if (!dated.has(day)) add(day);
   }
-  return total;
+  return days;
+}
+export const lookupCount = (signals, code, range) => [...lookupDays(signals, code, range).values()].reduce((sum, count) => sum + count, 0);
+export function lookupTrend(signals, code, range) {
+  const lookups = lookupDays(signals, code, range), reading = signals.languages[code]?.reading || {};
+  const dates = new Set([...lookups.keys(), ...Object.keys(reading).filter(date => within(date, range))]);
+  return trendPoints([...dates].map(date => ({date, words:reading[date]?.words || 0, amount:lookups.get(date) || 0})))
+    .map(({from, to, words, amount}) => ({from, to, value:amount / words * 1000}));
 }
 export function lookupRate(signals, code, range) {
   const words = wordsRead(signals, code, range);
   return words >= MIN_RATE_WORDS ? lookupCount(signals, code, range) / words * 1000 : null;
+}
+
+// Silent time of a paragraph probably read on one day only and never with chapter audio, else 0: rereading on a later
+// day and the voice's pace would distort the speed. `paragraphFirstTime` cannot measure speed: it ends once the
+// paragraph counts as read, which READ_WPM decides, so it hardly ever gives less than that.
+export function singleReadMs(lang, mark, index) {
+  const day = lang.readMarks?.[mark]?.[index], started = lang.readStarted?.[mark];
+  return day && (!started || started === day) && !lang.paragraphAudioTime?.[mark]?.[index] ? lang.paragraphTime?.[mark]?.[index] || 0 : 0;
 }
 
 // The words of the paragraphs the learner probably read, per chapter version. `lists` is called only when a paragraph
@@ -87,32 +111,29 @@ export async function readParagraphs({signals, stories, code, lists, cache, paus
         if (entry?.text !== text) { entry = {text, count:wordCount(text, code), words:dictionaryWords(text, code, lists())}; cache.set(key, entry); worked = true; }
         // A mark holds the latest day; the day time was first counted for the version is the first.
         const started = lang.readStarted?.[mark];
-        out.push({first:started && started < last ? started : last, last, count:entry.count, words:entry.words, ms:lang.paragraphFirstTime?.[mark]?.[index] || 0});
+        out.push({first:started && started < last ? started : last, last, count:entry.count, words:entry.words, ms:singleReadMs(lang, mark, index)});
       }
       if (worked) await pause();
     }
   }
   return out;
 }
-// Dictionary forms with the level of the graded list they stand in (undefined: in none). A capitalized word that no list
+// Dictionary forms. A capitalized word that no list
 // grades is most likely a name, except in German, where every noun is capitalized.
 export function dictionaryWords(text, code, {words, frequency}) {
   return frequencyTokens(text, code, frequency).flatMap(({text:token}) => {
     const {lemma, listed} = words.lookup(token);
-    return !listed && code !== 'de' && /^\p{Lu}/u.test(token) ? [] : [{lemma, level:listed ? words.listedLevel(lemma) : undefined}];
+    return !listed && code !== 'de' && /^\p{Lu}/u.test(token) ? [] : [{lemma}];
   });
 }
 
 export function metWords(paragraphs, range) {
   const met = new Map();
   for (const paragraph of paragraphs) if (within(paragraph.first, range) || within(paragraph.last, range))
-    for (const {lemma, level} of paragraph.words) { const entry = met.get(lemma); if (entry) entry.count++; else met.set(lemma, {count:1, level}); }
-  const often = {once:0, some:0, many:0}, levels = [];
-  for (const {count, level} of met.values()) {
-    often[count === 1 ? 'once' : count < 6 ? 'some' : 'many']++;
-    if (level !== undefined) levels[level] = (levels[level] || 0) + 1;
-  }
-  return {total:met.size, often, levels};
+    for (const {lemma} of paragraph.words) met.set(lemma, (met.get(lemma) || 0) + 1);
+  const often = {once:0, some:0, many:0};
+  for (const count of met.values()) often[count === 1 ? 'once' : count < 6 ? 'some' : 'many']++;
+  return {total:met.size, often};
 }
 // How many words were met for the first time ever in the range.
 export function firstMet(paragraphs, range) {
@@ -120,9 +141,46 @@ export function firstMet(paragraphs, range) {
   for (const paragraph of paragraphs) for (const {lemma} of paragraph.words) if (!(first.get(lemma) <= paragraph.first)) first.set(lemma, paragraph.first);
   return [...first.values()].filter(date => within(date, range)).length;
 }
-// Words per minute of first silent reads.
+// Words per minute of silent reading, by the day it was read.
+const timed = (paragraphs, range) => paragraphs.filter(paragraph => paragraph.ms > 0 && within(paragraph.first, range));
 export function readingPace(paragraphs, range) {
   let words = 0, ms = 0;
-  for (const paragraph of paragraphs) if (paragraph.ms > 0 && within(paragraph.first, range)) { words += paragraph.count; ms += paragraph.ms; }
+  for (const paragraph of timed(paragraphs, range)) { words += paragraph.count; ms += paragraph.ms; }
   return words >= MIN_RATE_WORDS ? words / (ms / 60000) : null;
 }
+export const paceTrend = (paragraphs, range) => trendPoints(timed(paragraphs, range).map(({first, count, ms}) => ({date:first, words:count, amount:ms})))
+  .map(({from, to, words, amount}) => ({from, to, value:words / (amount / 60000)}));
+
+// Fewer texts than this do not show a level: one alone is often a step off. Product assumption.
+export const MIN_LEVEL_TEXTS = 3;
+// Difficulty (js/analysis/difficulty.js) of every chapter version of which the learner probably read at least half, by the
+// first day; null for a language without level lines. `cache` keeps the scores for the session.
+export async function readTexts({signals, stories, code, lists, cache, pause = async () => {}}) {
+  const lang = signals.languages[code] || {}, base = baseLanguage(code), out = [];
+  if (!levelLines(base)) return null;
+  for (const story of stories) {
+    if (languageKey(story.language) !== code) continue;
+    for (const version of chaptersOf(story).flatMap(chapter => chapter.versions || [])) {
+      const mark = `${story.id}/${version.id}`, marks = lang.readMarks?.[mark];
+      if (!marks || !version.story) continue;
+      const ranges = paragraphRanges(version.story), share = ranges.reduce((sum, range) => sum + (marks[range.index] ? range.text.length : 0), 0);
+      if (share < ranges.reduce((sum, range) => sum + range.text.length, 0) / 2) continue;
+      const key = `difficulty/${code}/${mark}`;
+      let entry = cache.get(key);
+      if (entry?.text !== version.story) {
+        entry = {text:version.story, score:narrationDifficulty(version.story, base, lists().frequency)};
+        cache.set(key, entry); await pause();
+      }
+      if (entry.score !== null) out.push({date:[lang.readStarted?.[mark], ...Object.values(marks)].filter(Boolean).sort()[0], score:entry.score});
+    }
+  }
+  return out;
+}
+const textsIn = (texts, range) => texts.filter(text => within(text.date, range));
+// The mean difficulty; js/analysis/difficulty.js says which level that is closest to.
+export function meanDifficulty(texts, range) {
+  const read = textsIn(texts, range);
+  return read.length >= MIN_LEVEL_TEXTS ? read.reduce((sum, text) => sum + text.score, 0) / read.length : null;
+}
+export const difficultyTrend = (texts, range) => trendPoints(textsIn(texts, range).map(({date, score}) => ({date, words:1, amount:score})), {least:MIN_LEVEL_TEXTS})
+  .map(({from, to, words, amount}) => ({from, to, value:amount / words}));

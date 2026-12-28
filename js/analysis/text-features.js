@@ -7,6 +7,7 @@
 // simple equal-weight summary; a study of real readers should fit its own weights on the parts.
 import {frequencyTokens, frequencyMeasures} from './word-frequency.js';
 import {overallDifficulty} from './difficulty.js';
+import {MIN_NARRATION, narratedSentences} from './level-check.js';
 
 const segmenter = (language, granularity) => new Intl.Segmenter(language, {granularity});
 export function words(text, language) {
@@ -135,4 +136,14 @@ export function textFeatures(text, language, {segments = null, frequency = null}
     Object.assign(features, {syllables: total, syllablesPerWord: round(total / list.length)});
   }
   return features;
+}
+
+// overallDifficulty with the length of the narrated sentences only, as in the level check: lines of speech are short at
+// every level, and stories hold far more of them than the graded texts that set LEVEL_LINES. Vocabulary counts all
+// words. null for a text told almost only in speech.
+export function narrationDifficulty(text, language, frequency) {
+  const lang = String(language || '').slice(0, 2), lengths = narratedSentences(text, lang).map(sentence => frequencyTokens(sentence, lang, frequency).length).filter(Boolean);
+  if (lengths.length < MIN_NARRATION) return null;
+  const {windowContentZipf} = frequencyMeasures(frequencyTokens(text, lang, frequency));
+  return overallDifficulty({windowContentZipf, wordsPerSentence: lengths.reduce((sum, length) => sum + length, 0) / lengths.length}, lang);
 }
