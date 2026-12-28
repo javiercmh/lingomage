@@ -123,9 +123,9 @@ for (const [message, kind, expected] of [['Request cancelled. Resume to explicit
   const createGenerationBar = await loadFactory('js/generation/generation-bar.js', 'createGenerationBar');
   const story = { id: 'story' };
   for (const [kind, visits] of [['explain', 0], ['define', 0], [undefined, 1]]) {
-    const dom = stubDom(); dom.$('reader-dialog').open = true;
+    const dom = stubDom(); dom.$('reader-dialog').open = true; dom.$('reader-panel').scrollBy = () => {};
     const before = { one: document.querySelector, all: document.querySelectorAll };
-    document.querySelector = selector => selector === '.help-request-recovery' ? dom.$('help-retry') : selector === '.reader-panel' ? { scrollBy() {}, scrollTop: 0 } : null;
+    document.querySelector = selector => selector === '.help-request-recovery' ? dom.$('help-retry') : null;
     globalThis.getComputedStyle ??= () => ({});
     document.querySelectorAll = () => [];
     let visited = 0;

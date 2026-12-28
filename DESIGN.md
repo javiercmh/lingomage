@@ -173,7 +173,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 #### Story text and vocabulary notes
 
 - **Paragraphs:** line breaks as written; any run of blank lines shows as one half-line gap. Display only: saved text, offsets, copy and speech keep the original.
-- **Readings:** Japanese readings are ruby above contiguous kanji runs (kana, okurigana and punctuation plain). Legacy annotations are normalized only when they align uniquely; never guess. Russian notes show stress only on the wording from the text, in the note heading.
+- **Readings:** Japanese readings are ruby above contiguous kanji runs (kana, okurigana and punctuation plain). Legacy annotations are normalized only when they align uniquely; never guess. In the story and title they are drawn by the stylesheet, not text, so they never get in the way of selecting (PED-002). Russian notes show stress only on the wording from the text, in the note heading.
 - **Glossary links:** a subtle dotted underline on the occurrence each note was written for, on every part of it (both *füge* and *hinzu* in *Ich füge Salz hinzu*, each opening the same note); other occurrences stay plain and selectable. One tap never shows two explanations of one meaning; homographs keep separate notes. A Japanese match across ruby segments is one button (PED-002).
 - **Note popover:** a [popover](#dialogs-sheets-popovers-and-menus) anchored to the word with a [listen button](#listen-buttons) per headword. A tap on story text while it is open only closes it.
 - **Saved explanations** are highlighted with a soft blue background and solid underline, distinct from the glossary underline; the newest owns overlapping text. Tapping a highlight reveals and pulses its card.
@@ -181,6 +181,7 @@ Every rule here is a product assumption, not evidence of usability or learning e
 
 #### Selection toolbar
 
+- **Long press on Japanese text** takes the whole underlined word, otherwise the kanji sharing one reading; pressing the reading counts as pressing its word. The handles then move freely.
 - A compact floating toolbar (14px corners, 44px targets) centered above the selection, below it when there is no room, clamped to the viewport and above floating bars. It never covers the status bar, the reader's pinned chapter bar or the listening player, and is out of sight while the selection is scrolled away. Actions: Speak, Translate, Define, Explain, Copy; all five fit one row at 320px. Title selections omit Define and Explain. No Select all.
 - Actions follow [Loading](#loading)'s press and busy rules. Copy clears the selection on success; failures keep it and show an error.
 - **Holding Speak** on story text listens from that sentence, also during playback. The hold is long enough not to happen by accident. Because the finger covers the button, progress shows above the toolbar: a pill that says what holding will do and fills until playback starts. It appears only once a press is longer than a tap (a one-time tip after the listen-from-here button also teaches the gesture); releasing early speaks the selection, and moving away cancels. Under reduced motion it does not fill.

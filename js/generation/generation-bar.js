@@ -338,7 +338,7 @@ export function createGenerationBar({
   // Scroll the reader only as far as needed to show the bottom of a card; taller cards align at their top.
   function revealCard(card) {
     if (!card) return;
-    const panel = document.querySelector('.reader-panel');
+    const panel = readerPanel(); // the tutorial has a .reader-panel of its own, earlier in the page
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     requestAnimationFrame(() => {
       const bars = [...document.querySelectorAll('.reader-generation-bar, .reader-panel .explanation-selection-toolbar')].filter(bar => !bar.hidden && bar.getClientRects().length > 0);

@@ -4,9 +4,10 @@
 // that module) moved up beside the toolbar; app.js calls createReaderSelection where the section used to be.
 import { localize, t } from '../core/i18n.js';
 import { getCanonicalSelection } from './reader-text.js';
+import { glossaryForTrigger } from './reader-activation.js';
 import { helpContext, renderHighlightedText, validTextRange } from './help-context.js';
 import { speakSelection } from './reader-speech.js';
-import { shouldShowListenFromHereChip, speechUnits, unitIndexForOffset } from './reader-player.js';
+import { canonicalOffsetFromPoint, canonicalRange, shouldShowListenFromHereChip, speechUnits, unitIndexForOffset } from './reader-player.js';
 import { resolveLocale } from '../core/locales.js';
 import { speech, translation } from '../bridge.js';
 
@@ -184,6 +185,36 @@ export function createReaderSelection({
   }
   let selectionTimer;
   document.addEventListener('selectionchange', () => { cancelSpeakHold(); clearTimeout(selectionTimer); selectionTimer = setTimeout(showSelectionToolbar, 180); });
+  // A long press on Japanese text takes the underlined word under the finger, else the kanji sharing one reading. Android's
+  // own choice splits compounds and words with okurigana, and takes the next word when the finger is on the right half of a
+  // character. The word is one selection unit only while the finger is down, so Android still selects it and keeps its
+  // handles (a selection set by script loses them), which can then move freely.
+  function japaneseWordAt(root, x, y) {
+    // The browser finds no position on a reading, so look on the characters below it too.
+    const carets = [y, y + parseFloat(getComputedStyle(root).fontSize) * .75].map(at => canonicalOffsetFromPoint(root, x, at));
+    for (const at of carets.flatMap(caret => [caret, caret - 1])) {
+      const range = at >= 0 ? canonicalRange(root, at, at + 1) : null, rect = range?.getBoundingClientRect();
+      // The reading above a character belongs to it.
+      if (!rect || x < rect.left || x > rect.right || y < rect.top - rect.height || y > rect.bottom) continue;
+      const element = range.startContainer.parentElement, trigger = element.closest('.gloss-note-trigger'), ruby = element.closest('ruby');
+      // The ruby rather than the note inside it, so the reading is part of the held word.
+      if (!trigger) return ruby;
+      if (glossaryForTrigger(trigger)?.surface !== trigger.textContent) return trigger.closest('.noted-word') || trigger;
+      return ruby?.textContent === trigger.textContent ? ruby : trigger;
+    }
+    return null;
+  }
+  let heldWord = null;
+  function releaseHeldWord() { heldWord?.classList.remove('held-word'); heldWord = null; }
+  document.addEventListener('pointerdown', event => {
+    releaseHeldWord();
+    if (event.pointerType !== 'touch' || !(resolveLocale(readerStory()?.language) || '').startsWith('ja')) return;
+    const root = [$('reader-story'), $('reader-title')].find(item => item.contains(event.target));
+    heldWord = root ? japaneseWordAt(root, event.clientX, event.clientY) : null;
+    heldWord?.classList.add('held-word');
+  }, true);
+  // contextmenu follows Android's selection of the word.
+  for (const type of ['contextmenu', 'pointerup', 'pointercancel']) document.addEventListener(type, releaseHeldWord, true);
   let selectionPressedButton = null;
   let selectionPressOrigin = null;
   let selectionPressCancelled = false;

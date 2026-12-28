@@ -20,11 +20,13 @@ const path = require('node:path');
       const dom = stubDom();
       const scrolls = [];
       const panel = { scrollBy: options => scrolls.push(options), classList: { toggle() {} }, style: { setProperty() {}, removeProperty() {} } };
+      // The tutorial's panel comes first in the page and is hidden; scrolling it leaves the learner where they were.
+      const tutorialPanel = { scrollBy() { assert.fail('revealing a card scrolled the tutorial, not the reader'); } };
       const classes = new Set();
       const make = rect => ({ getBoundingClientRect: () => rect, setAttribute() {}, focus() {}, classList: { add: name => classes.add(name), remove: name => classes.delete(name) } });
       let navigation = null;
       globalThis.getComputedStyle = () => ({ top: '24px' });
-      globalThis.document = { ...dom.document, querySelector: selector => selector === '.reader-panel' ? panel : navigation, querySelectorAll: () => [{ hidden: false, offsetParent: null, getClientRects: () => [{}], getBoundingClientRect: () => ({ top: 700 }) }] };
+      globalThis.document = { ...dom.document, querySelector: selector => selector === '.reader-panel' ? tutorialPanel : navigation, querySelectorAll: () => [{ hidden: false, offsetParent: null, getClientRects: () => [{}], getBoundingClientRect: () => ({ top: 700 }) }] };
       globalThis.window = { addEventListener() {}, removeEventListener() {}, innerHeight: 800, matchMedia: () => ({ matches: false }) };
       globalThis.requestAnimationFrame = fn => fn();
       globalThis.setTimeout = () => 0;

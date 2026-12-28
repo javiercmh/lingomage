@@ -511,6 +511,13 @@ html:lang(ja) { word-break: auto-phrase; }
 .furigana-control input { width: 20px; height: 20px; accent-color: var(--accent-strong); }
 .story-text ruby { user-select: text; -webkit-user-select: text; }
 .story-text ruby rt, .reader-title ruby rt { user-select: none; -webkit-user-select: none; }
+/* Drawn, not text, and transparent to touch: selecting then works as if the readings were not there (reader-text.js). */
+rt[data-reading] { pointer-events: none; }
+rt[data-reading]::before { content: attr(data-reading); }
+/* The word under a held finger is selected whole (reader-selection.js). */
+.held-word, .held-word * { user-select: all !important; -webkit-user-select: all !important; }
+/* Inline padding moves nothing; it lets a press on the reading reach the word below. */
+.held-word, .held-word .gloss-note-trigger { padding-top: .9em; }
 /* Hidden readings keep their space so toggling furigana never moves the text. */
 .story-text.hide-furigana ruby rt, .reader-title.hide-furigana ruby rt { visibility: hidden; }
 /* A run of blank lines between paragraphs shows as one short gap (js/reader/paragraph-gaps.js). */

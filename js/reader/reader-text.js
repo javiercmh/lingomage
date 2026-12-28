@@ -275,22 +275,35 @@ export function annotatedText(container, canonical, segments, { glossary = [], l
     trigger.addEventListener('click', event => onNote(event, controls.get(match), match.notes, canonical.slice(match.start, match.end)));
     return trigger;
   };
+  const nodes = []; // what goes directly in the container, with its canonical range
   for (const part of parts) {
     const partStart = offset, partEnd = offset + part.text.length;
-    const target = part.reading ? document.createElement('ruby') : container;
+    const ruby = part.reading ? document.createElement('ruby') : null;
+    const place = (node, start, end) => { if (ruby) ruby.append(node); else nodes.push({ node, start, end }); };
     let cursor = partStart;
     for (const { match, start: spanStart, end: spanEnd } of spans) {
       const start = Math.max(partStart, spanStart), end = Math.min(partEnd, spanEnd);
       if (end <= start) continue;
-      if (start > cursor) target.append(document.createTextNode(canonical.slice(cursor, start)));
-      target.append(triggerFor(match, start, end)); cursor = end;
+      if (start > cursor) place(document.createTextNode(canonical.slice(cursor, start)), cursor, start);
+      place(triggerFor(match, start, end), start, end); cursor = end;
     }
-    if (cursor < partEnd) target.append(document.createTextNode(canonical.slice(cursor, partEnd)));
-    if (part.reading) {
-      const reading = document.createElement('rt'); reading.textContent = part.reading; target.append(reading); container.append(target);
+    if (cursor < partEnd) place(document.createTextNode(canonical.slice(cursor, partEnd)), cursor, partEnd);
+    if (ruby) {
+      // The stylesheet draws the reading from its attribute. As real text it blocks Android's selection: a long press
+      // on it selects nothing and a dragged handle stops at it or jumps.
+      const reading = document.createElement('rt'); reading.dataset.reading = part.reading; ruby.append(reading);
+      nodes.push({ node: ruby, start: partStart, end: partEnd });
     }
     offset = partEnd;
   }
+  // A noted word drawn in several pieces (借 with its reading, then りる) gets one element, so a long press can take it whole.
+  if (language.startsWith('ja')) for (const match of matches.filter(item => !item.inner)) {
+    const first = nodes.findIndex(item => item.start === match.start), last = nodes.findIndex(item => item.end === match.end);
+    if (first < 0 || last <= first) continue;
+    const word = document.createElement('span'); word.className = 'noted-word';
+    for (const { node } of nodes.splice(first, last - first + 1, { node: word, start: match.start, end: match.end })) word.append(node);
+  }
+  for (const { node } of nodes) container.append(node);
   container.addEventListener('copy', event => {
     const selection = getCanonicalSelection(container);
     if (!selection) return;
