@@ -158,11 +158,15 @@ Reading insights draws dotted lines at the median difficulty of texts that peopl
 - **Shared lines.** C1 and C2 share one, and so do neighbours closer than 0.3, about the spread of a mean of three of the app's stories: A1 and A2 in English and French, N3 and N2 in Japanese, B2 to C2 in Russian. French B1 and B2 lie barely further apart than that (0.303), so their order means little.
 - **How well it separates.** Half of the texts set the lines and three of the others were judged: their mean lands nearest to its own line in 75% (English, Russian), 69% (Japanese), 60% (French), 59% (German) and 55% (Spanish) of draws, and within one line in 88% to 99%.
 - **Stories still land lower.** Most of the texts are articles and exam passages. By the median, Sol stories land on their own line up to B1 in German and at every level in Russian except B2, and Japanese ones do except N2, which lands on N1. German B2 lands on B1 and C1 on B2. English stories land one line low at B1 and B2 and two at C1; Spanish ones land one line low at A2 and B1 and two at B2 and C1. Published graded stories do so too: German B1 novels in simple language land on A2. The card therefore says that a story can land below its level.
-- **French stories.** Those tested came from GPT-6 Luna only and hardly rise after A2 (B1 0.64, B2 0.47, C1 1.32), while the DELF and DALF passages rise at every level. The stories, not the measure, are flat.
+- **French stories, and a newer prompt.** French stories rise less than others, with GPT-6 Luna (41 stories) and with GPT-6.2 Sol. Twelve Sol stories of 2026-12-29 (prompt 2026-12-26.5, `-rain` and `-school`, two per level) scored A1 -0.90, A2 -0.17, B1 0.92, B2 0.68, C1 1.21 and C2 1.30, while the DELF and DALF passages rise at every level. The prompt seems to be part of it: on the same two topics, Spanish Sol stories fell from 1.33 (prompt 2026-12-15.3) to 1.05 at B2 and from 2.80 to 1.81 at C1, both C1 stories lower than before; B1 did not fall (0.77 and 0.94). Two stories per level cannot settle it. With a trial line for B2 and C1, “Make the language richer at this level, not the plot more tangled”, close to a rule dropped in prompt 2026-12-16.7, all four C1 stories of the same cases scored higher (French 1.21 to 1.83, Spanish 1.81 to 2.06), but B2 showed no clear change (0.68 to 0.46, 1.05 to 1.42). The benchmark stories placed on the lines above are from prompts up to 2026-12-17.5, so current stories may land lower. The score also sees neither grammar nor idioms made of common words: a French B2 story with past conditionals and subjunctives scored below a B1 one.
 
 ### Limits
 
 Levels are what the model was asked for, not confirmed by readers; only two topics; pairs share stories, so the counts are not independent; forms are ranked separately, so inflected forms of easy words look rare, most of all in Russian. None of this shows how hard a text feels to a reader.
+
+### Reading speed
+
+`singleReadMs` (`scripts/reading-analysis/analyze.mjs`) takes the silent time of paragraphs read on a single day and never with chapter audio. `paragraphFirstTime` is not a speed: it ends when the paragraph counts as read, which 400 wpm decides, and is shared among the paragraphs on screen, so it gave 400 wpm or a multiple of it.
 
 ## Open questions for analysis
 

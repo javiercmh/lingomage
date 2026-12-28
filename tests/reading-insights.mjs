@@ -6,6 +6,7 @@ import { deps, loadFactory } from './support/factory-harness.mjs';
 import { createExposureTracker, wordCount, wordPieces } from '../js/tracking/reading-exposure.js';
 import { LEVEL_LINES, levelLines, nearestLevel } from '../js/analysis/difficulty.js';
 import * as insights from '../js/tracking/reading-insights.js';
+import { singleReadMs } from '../scripts/reading-analysis/analyze.mjs';
 import { parseWordLevels } from '../js/analysis/word-levels.js';
 import { parseFrequencyList } from '../js/analysis/word-frequency.js';
 
@@ -46,14 +47,12 @@ const read = { languages: { 'en': { readMarks: { 's/v': { 0: '2026-12-10', 1: '2
 let loads = 0; const cache = new Map();
 const collect = () => insights.readParagraphs({ signals: read, stories: [story], code: 'en', cache, lists: () => { loads++; return lists; } });
 const paragraphs = await collect();
-assert.deepEqual(paragraphs.map(({ first, last, count, ms }) => [first, last, count, ms]), [['2026-12-10', '2026-12-10', 3, 60000], ['2026-12-10', '2026-12-27', 5, 0]]);
+assert.deepEqual(paragraphs.map(({ first, last }) => [first, last]), [['2026-12-10', '2026-12-10'], ['2026-12-10', '2026-12-27']]);
 const loaded = loads; await collect(); assert.equal(loads, loaded, 'counted paragraphs need no lists again');
 assert.deepEqual(insights.metWords(paragraphs, all), { total: 4, often: { once: 1, some: 3, many: 0 } });
 assert.equal(insights.metWords(paragraphs, { from: '2026-12-20', to: TODAY }).total, 4, 'rereading counts in its own period');
 assert.equal(insights.firstMet(paragraphs, { from: '2026-12-20', to: TODAY }), 0, 'but is not a first time');
-assert.equal(insights.readingPace(paragraphs, all), null);
-assert.equal(insights.singleReadMs({ ...read.languages.en, paragraphAudioTime: { 's/v': { 0: 5 } } }, 's/v', 0), 0, 'the voice sets the pace of what was heard');
-assert.equal(insights.readingPace([{ first: TODAY, count: 400, ms: 240000 }, { first: TODAY, count: 90, ms: 0 }], all), 100);
+assert.equal(singleReadMs({ ...read.languages.en, paragraphAudioTime: { 's/v': { 0: 5 } } }, 's/v', 0), 0, 'the voice sets the pace of what was heard');
 
 // Level of what was read: a mean difficulty, named after the line it lies closest to.
 assert.equal(nearestLevel(.9, 'de'), 'B1'); assert.equal(nearestLevel(0, 'fr-FR'), 'A1–A2'); assert.equal(nearestLevel(9, 'es-CL'), 'C1–C2'); assert.equal(nearestLevel(-9, 'ja'), 'N5'); assert.equal(levelLines('it'), null);
@@ -90,7 +89,8 @@ view.renderInsights();
 const content = $('insights-content'), question = id => content.querySelector(`[data-question="${id}"]`), chips = $('insights-languages');
 const tick = () => new Promise(resolve => setTimeout(resolve, 20));
 assert.deepEqual([...chips.children].map(chip => chip.dataset.language), ['all', 'ja', 'de'], 'languages in the learner’s order');
-assert.match(question('new').textContent, /Counting words/);
+assert.match(question('new').textContent, /Counting words/); assert.match(question('level').textContent, /Counting words/, 'its place is kept, so nothing below moves');
+assert.deepEqual(content.children.map(card => card.dataset.question), ['amount', 'new', 'level', 'help', 'languages']);
 await tick();
 assert.equal(question('new'), null, 'nothing to count, so no question');
 assert.match(question('amount').textContent, /1,100 words · 12 minutes/);
@@ -171,7 +171,7 @@ assert.equal(content.textContent, 'Nothing in this period.'); assert.equal($('in
     readFile: name => fs.readFileSync(new URL(name, root), 'utf8'), setView() {}, openLanguages() {} }));
   page.renderInsights();
   const card = () => el('insights-content').querySelector('[data-question="level"]');
-  for (let wait = 0; wait < 100 && !card(); wait++) await tick();
+  for (let wait = 0; wait < 100 && (!card() || card().getAttribute('aria-busy')); wait++) await tick();
   assert.match(card().textContent, /Around (A1|A2)\./);
   dom.dispatch(card().querySelector('.insight-toggle'), 'click');
   assert.equal(card().querySelectorAll('.insight-dot').length, 1); assert.match(card().querySelector('.insight-scale').textContent, /A1A2B1B2C1–C2/);
@@ -218,7 +218,7 @@ view.stopInsights();
   assert.equal(await show(), both); assert.equal(el('insights-hidden').hidden, true);
   page.stopInsights();
 }
-// The speed shown is the speed read, however many paragraphs fit the screen.
+// The speed in the reading-time analysis is the speed read, however many paragraphs fit the screen.
 for (const onScreen of [1, 2, 3]) {
   let now = 0; const stored = {}, marks = {}, list = Array.from({ length: 20 }, (_, index) => ({ index, words: 50, text: '' })), total = 1000 / 100 * 60000;
   const at = () => Math.min(Math.floor(now / total * 20), 20 - onScreen);
@@ -227,7 +227,7 @@ for (const onScreen of [1, 2, 3]) {
   while (now < total) { now += 1000; tracker.interacted(); tracker.sample(); }
   tracker.stop();
   const lang = { readMarks: { 's/v': marks }, readStarted: { 's/v': TODAY }, paragraphTime: { 's/v': stored } };
-  const pace = insights.readingPace(list.map(({ index, words }) => ({ first: TODAY, count: words, ms: insights.singleReadMs(lang, 's/v', index) })), all);
+  const pace = total && list.reduce((sum, { words }) => sum + words, 0) / (list.reduce((sum, { index }) => sum + singleReadMs(lang, 's/v', index), 0) / 60000);
   assert.ok(Math.abs(pace - 100) < 5, `100 words per minute with ${onScreen} on screen, not ${pace}`);
 }
 console.log('reading insights: ok');

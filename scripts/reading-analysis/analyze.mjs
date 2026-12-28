@@ -9,11 +9,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {paragraphRanges} from '../../js/tracking/reading-exposure.js';
-import {singleReadMs} from '../../js/tracking/reading-insights.js';
 import {textFeatures, segmentsIn} from '../../js/analysis/text-features.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
 
 const DEFAULT_FREQUENCY = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../data/word-frequency');
+
+// Silent time of a paragraph probably read on one day only and never with chapter audio, else 0: rereading on a later
+// day and the voice's pace would distort the speed. `paragraphFirstTime` cannot measure speed: it ends once the
+// paragraph counts as read, which READ_WPM decides, so it hardly ever gives less than that.
+export function singleReadMs(lang, mark, index) {
+  const day = lang.readMarks?.[mark]?.[index], started = lang.readStarted?.[mark];
+  return day && (!started || started === day) && !lang.paragraphAudioTime?.[mark]?.[index] ? lang.paragraphTime?.[mark]?.[index] || 0 : 0;
+}
 
 const TIME = {silentMs: 'paragraphTime', audioMs: 'paragraphAudioTime', firstMs: 'paragraphFirstTime', furiganaMs: 'paragraphFuriganaTime', firstFuriganaMs: 'paragraphFirstFuriganaTime'};
 const ACTIONS = ['note', 'listen', 'explain', 'detail', 'examples', 'translate'];

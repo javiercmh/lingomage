@@ -2,7 +2,7 @@
 // saved stories. Pure: nothing is recorded. "Read" means probably read (PED-005); it never says that a word is known.
 import { periodStart, chaptersOf } from './consultation-signals.js';
 import { shiftDateKey } from './usage-stats.js';
-import { paragraphRanges, wordCount } from './reading-exposure.js';
+import { paragraphRanges } from './reading-exposure.js';
 import { frequencyTokens } from '../analysis/word-frequency.js';
 import { levelLines } from '../analysis/difficulty.js';
 import { narrationDifficulty } from '../analysis/text-features.js';
@@ -84,14 +84,6 @@ export function lookupRate(signals, code, range) {
   return words >= MIN_RATE_WORDS ? lookupCount(signals, code, range) / words * 1000 : null;
 }
 
-// Silent time of a paragraph probably read on one day only and never with chapter audio, else 0: rereading on a later
-// day and the voice's pace would distort the speed. `paragraphFirstTime` cannot measure speed: it ends once the
-// paragraph counts as read, which READ_WPM decides, so it hardly ever gives less than that.
-export function singleReadMs(lang, mark, index) {
-  const day = lang.readMarks?.[mark]?.[index], started = lang.readStarted?.[mark];
-  return day && (!started || started === day) && !lang.paragraphAudioTime?.[mark]?.[index] ? lang.paragraphTime?.[mark]?.[index] || 0 : 0;
-}
-
 // The words of the paragraphs the learner probably read, per chapter version. `lists` is called only when a paragraph
 // was not counted before, and `pause` between chapters so a long history never holds up the page. `cache` keeps the
 // words of each paragraph for the session. Stories that were deleted have no text left to count.
@@ -108,10 +100,10 @@ export async function readParagraphs({signals, stories, code, lists, cache, paus
         if (!last) continue;
         const key = `${code}/${mark}/${index}`;
         let entry = cache.get(key);
-        if (entry?.text !== text) { entry = {text, count:wordCount(text, code), words:dictionaryWords(text, code, lists())}; cache.set(key, entry); worked = true; }
+        if (entry?.text !== text) { entry = {text, words:dictionaryWords(text, code, lists())}; cache.set(key, entry); worked = true; }
         // A mark holds the latest day; the day time was first counted for the version is the first.
         const started = lang.readStarted?.[mark];
-        out.push({first:started && started < last ? started : last, last, count:entry.count, words:entry.words, ms:singleReadMs(lang, mark, index)});
+        out.push({first:started && started < last ? started : last, last, words:entry.words});
       }
       if (worked) await pause();
     }
@@ -141,15 +133,6 @@ export function firstMet(paragraphs, range) {
   for (const paragraph of paragraphs) for (const {lemma} of paragraph.words) if (!(first.get(lemma) <= paragraph.first)) first.set(lemma, paragraph.first);
   return [...first.values()].filter(date => within(date, range)).length;
 }
-// Words per minute of silent reading, by the day it was read.
-const timed = (paragraphs, range) => paragraphs.filter(paragraph => paragraph.ms > 0 && within(paragraph.first, range));
-export function readingPace(paragraphs, range) {
-  let words = 0, ms = 0;
-  for (const paragraph of timed(paragraphs, range)) { words += paragraph.count; ms += paragraph.ms; }
-  return words >= MIN_RATE_WORDS ? words / (ms / 60000) : null;
-}
-export const paceTrend = (paragraphs, range) => trendPoints(timed(paragraphs, range).map(({first, count, ms}) => ({date:first, words:count, amount:ms})))
-  .map(({from, to, words, amount}) => ({from, to, value:words / (amount / 60000)}));
 
 // Fewer texts than this do not show a level: one alone is often a step off. Product assumption.
 export const MIN_LEVEL_TEXTS = 3;

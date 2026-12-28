@@ -9,7 +9,7 @@ import { wordPieces } from '../tracking/reading-exposure.js';
 import { formatDuration } from '../tracking/usage-stats.js';
 import {
   chartBuckets, firstMet, firstReadingDay, insightLanguages, lookupRate, metWords, periodRange, previousRange, readParagraphs,
-  difficultyTrend, lookupTrend, paceTrend, readTexts, readingMs, readingPace, meanDifficulty, wordsRead
+  difficultyTrend, lookupTrend, readTexts, readingMs, meanDifficulty, wordsRead
 } from '../tracking/reading-insights.js';
 
 const MIN_POINTS = 3; // fewer do not show a direction
@@ -216,6 +216,7 @@ export function createInsightsView({
     return now > before ? t('Up from {before} in the {n} days before.', { before: format(before), n: days }) : t('Down from {before} in the {n} days before.', { before: format(before), n: days });
   }
 
+  // In the order of PED-010: how much, what is new, how hard, how much help.
   // The questions of the current filter: {id, question, answer, body?}. `body` builds the inside when it is opened; a
   // question without one is only a line. Questions without anything to show are left out, so there is no row of zeros.
   function questions() {
@@ -239,11 +240,6 @@ export function createInsightsView({
         }
         return nodes;
       } });
-    if (!one) {
-      const times = chosen.map(code => ({ code, value: readingMs(usage.data, code, range), words: wordsRead(data, code, range) })).filter(row => row.value >= 60000).sort((a, b) => b.value - a.value);
-      if (times.length) list.push({ id: 'languages', question: t('Which languages am I reading?'), answer: t('Mostly {language}, {time}.', { language: name(times[0].code), time: formatDuration(times[0].value) }).replace(/\.+$/, '.'),
-        body: () => [barRows(times.map(row => ({ code: row.code, label: name(row.code), value: row.value, text: formatDuration(row.value) }))), helper(t('Tap a language to see only that one.'))] });
-    }
     // Questions about the text itself wait until its words are counted.
     const pending = chosen.some(code => !paragraphs.has(code)), readable = chosen.filter(code => paragraphs.get(code));
     const countedText = (at, valueOf) => add(readable.map(code => valueOf(paragraphs.get(code), at)));
@@ -258,22 +254,8 @@ export function createInsightsView({
             helper(t('Meeting a word again in new stories can help it stay. Stories you deleted are not counted.'))];
         } });
     }
-    // Rates are compared within one language only, so all languages together show one row each.
-    const rate = (id, question, valueOf, trendOf, format, each, note) => {
-      const rows = chosen.map(code => ({ code, value: valueOf(code, range) })).filter(row => row.value !== null).map(row => ({ ...row, text: number(row.value), points: trendOf(row.code, range) }));
-      if (!rows.length) return;
-      const drawn = rows.some(row => row.points.length >= MIN_POINTS);
-      const notes = [helper(drawn ? t('Each point covers at least 300 words you read.') : period === 'all' ? t('Too little yet') : t('Choose a longer period to see a trend.')), helper(note)];
-      if (!one) { list.push({ id, question, answer: each, body: () => [rateRows(id, rows, (points, code) => trendChart(points, format, name(code))), ...(drawn ? [helper(t('The number beside a language is its average for the period.'))] : []), ...notes] }); return; }
-      const value = rows[0].value, previous = before && valueOf(one, before);
-      list.push({ id, question, answer: join(format(value), previous && comparison(Math.round(value), Math.round(previous), before.days)),
-        body: () => [...(drawn ? [trendChart(rows[0].points, format, question)] : []), ...notes] });
-    };
-    rate('help', t('How much help do I need?'), (code, at) => lookupRate(data, code, at), (code, at) => lookupTrend(data, code, at), value => counted(value, '{n} lookup per 1,000 words.', '{n} lookups per 1,000 words.'),
-      t('Lookups per 1,000 words, for each language.'), t('Harder stories raise this too, so it is not a score.'));
-    if (!pending) rate('pace', t('How fast am I reading?'), (code, at) => paragraphs.get(code) ? readingPace(paragraphs.get(code), at) : null, (code, at) => paceTrend(paragraphs.get(code), at), value => counted(value, '{n} word per minute.', '{n} words per minute.'),
-      t('Words per minute, for each language.'), t('Passages you read silently, without coming back on a later day. Harder stories slow it down, and languages cannot be compared with each other.'));
     // How difficult the texts were, never what the learner can read.
+    if (pending) list.push({ id: 'level', question: t('What level am I reading?'), answer: t('Counting words…'), busy: true });
     const read = pending ? [] : chosen.filter(code => texts.get(code)).map(code => ({ code, value: meanDifficulty(texts.get(code), range) }))
       .filter(row => row.value !== null).map(row => ({ code: row.code, text: nearestLevel(row.value, row.code), points: difficultyTrend(texts.get(row.code), range) }));
     if (read.length) {
@@ -282,6 +264,20 @@ export function createInsightsView({
       list.push({ id: 'level', question, answer: one ? t('Around {level}.', { level: read[0].text }) : t('Difficulty of the stories, for each language.'),
         body: () => [one ? levelChart(read[0].points, one, question) : rateRows('level', read, (points, code) => levelChart(points, code, name(code)), places, 1),
           helper(t('Each point is the average of at least 3 chapters.')), note, levelInfo()] });
+    }
+    // Compared within one language only, so all languages together show one row each.
+    const rows = chosen.map(code => ({ code, value: lookupRate(data, code, range) })).filter(row => row.value !== null).map(row => ({ ...row, text: number(row.value), points: lookupTrend(data, row.code, range) }));
+    if (rows.length) {
+      const question = t('How much help do I need?'), format = value => counted(value, '{n} lookup per 1,000 words.', '{n} lookups per 1,000 words.'), drawn = rows.some(row => row.points.length >= MIN_POINTS);
+      const notes = [helper(drawn ? t('Each point covers at least 300 words you read.') : period === 'all' ? t('Too little yet') : t('Choose a longer period to see a trend.')), helper(t('Harder stories raise this too, so it is not a score.'))];
+      const value = rows[0].value, previous = one && before && lookupRate(data, one, before);
+      list.push({ id: 'help', question, answer: one ? join(format(value), previous && comparison(Math.round(value), Math.round(previous), before.days)) : t('Lookups per 1,000 words, for each language.'),
+        body: () => [...(one ? drawn ? [trendChart(rows[0].points, format, question)] : [] : [rateRows('help', rows, (points, code) => trendChart(points, format, name(code))), ...(drawn ? [helper(t('The number beside a language is its average for the period.'))] : [])]), ...notes] });
+    }
+    if (!one) {
+      const times = chosen.map(code => ({ code, value: readingMs(usage.data, code, range), words: wordsRead(data, code, range) })).filter(row => row.value >= 60000).sort((a, b) => b.value - a.value);
+      if (times.length) list.push({ id: 'languages', question: t('Which languages am I reading?'), answer: t('Mostly {language}, {time}.', { language: name(times[0].code), time: formatDuration(times[0].value) }).replace(/\.+$/, '.'),
+        body: () => [barRows(times.map(row => ({ code: row.code, label: name(row.code), value: row.value, text: formatDuration(row.value) }))), helper(t('Tap a language to see only that one.'))] });
     }
     return list;
   }
