@@ -520,7 +520,7 @@ class Handler(SimpleHTTPRequestHandler):
                     'de': ([('Markt', 'market'), ('kaufen', 'to buy'), ('frisch', 'fresh')], ('zum Markt', 'zu + dem: going to a place.')),
                     'en': ([('market', 'an open place where people buy and sell goods'), ('stroll', 'to walk slowly and comfortably'), ('outing', 'a short trip taken for enjoyment')], ('pick up', 'phrasal verb: to take or buy something')),
                     'ja': ([('公園', 'park', 'こうえん'), ('買う', 'to buy', 'かう'), ('パン', 'bread')], ('〜に行く', 'に marks where someone goes.')),
-                    'ru': ([('рынок', 'market'), ('купить', 'to buy'), ('свежий', 'fresh')], ('на рынок', 'на + accusative: going to a place.')),
+                    'ru': ([('рынок', 'market', 'ры\u0301нок'), ('купить', 'to buy', 'купи\u0301ть'), ('свежий', 'fresh', 'све\u0301жий')], ('на рынок', 'на + accusative: going to a place.')),
                     'fr': ([('marché', 'market'), ('acheter', 'to buy'), ('frais', 'fresh')], ('aller au marché', 'au = à + le: going to a place.')),
                     'es-CL': ([('feria', 'market'), ('comprar', 'to buy'), ('fresco', 'fresh')], ('ir a la feria', 'ir a + place: going somewhere.')),
                 }

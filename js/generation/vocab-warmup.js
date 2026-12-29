@@ -3,7 +3,7 @@
 // decision 2026-12-05). It reads the checkpoint and never changes it and makes no request. Nothing is scored, and
 // revealing or listening is not a lookup (PED-006).
 import { localize, t } from '../core/i18n.js';
-import { japaneseSegments } from '../reader/reader-text.js';
+import { japaneseSegments, withRussianStress } from '../reader/reader-text.js';
 import { renderHighlightedText } from '../reader/help-context.js';
 import { speakSelection } from '../reader/reader-speech.js';
 import { speech } from '../bridge.js';
@@ -19,7 +19,7 @@ export function warmupCards(plan, used = null) {
   const text = value => typeof value === 'string' ? value.trim() : '';
   return (Array.isArray(plan?.vocabulary) ? plan.vocabulary : [])
     .filter(item => text(item?.word) && text(item?.meaning) && (!used || used.includes(item.word)))
-    .map(item => ({ front: text(item.word), back: text(item.meaning), reading: text(item.reading) }));
+    .map(item => ({ front: text(item.word), back: text(item.meaning), reading: text(item.reading), ...(Array.isArray(item.stress) ? { stress: item.stress } : {}) }));
 }
 
 // A draft-first story (op.method) is written before its words are placed: only the planned words its language edit used
@@ -376,7 +376,8 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
       card.children[0].classList.toggle('is-unrevealed', Boolean(word.answerReading) && !revealed);
       card.querySelector('.warmup-form')?.classList.toggle('is-waiting', !revealed);
       if (word.sentence) { card.children[0].hidden = !revealed; card.querySelector('.warmup-sentence').classList.toggle('is-unrevealed', !revealed); }
-      // Russian stress, like Japanese readings, waits for the answer.
+      // Russian stress waits for the answer, on the headword and on the form marked in a revisit card's sentence.
+      if (word.stress && baseLanguage(view.language) === 'ru') card.children[0].textContent = revealed ? withRussianStress(word.front, word.stress) : word.front;
       if (word.sentence?.stressed) card.querySelector('.help-highlight').textContent = revealed ? word.sentence.stressed : word.sentence.text.slice(...word.sentence.range);
       card.setAttribute('aria-label', revealed ? spoken(word) : localize(`${asked(word)}. Show the meaning`));
     });

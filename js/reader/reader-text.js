@@ -404,6 +404,18 @@ export function stripRussianStress(text) {
   return text.normalize('NFC').replace(/\u0301/gu, '');
 }
 
+// Zero-based positions, in the unmarked text, of vowels followed by a combining acute.
+export function russianStressPositions(accented) {
+  const letters = Array.from(stripRussianStress(accented)), stress = [];
+  let position = -1;
+  for (const letter of accented.normalize('NFC')) {
+    if (letter === '\u0301') {
+      if (/[аеёиоуыэюя]/iu.test(letters[position] || '') && stress.at(-1) !== position) stress.push(position);
+    } else position++;
+  }
+  return stress;
+}
+
 export function withRussianStress(word, positions) {
   if (!Array.isArray(positions)) return word;
   return Array.from(word, (letter, index) =>

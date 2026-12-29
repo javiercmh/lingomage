@@ -1,5 +1,5 @@
 import { SIMPLIFY_LEVELS } from './prompts.js';
-import { glossaryRanges, resolveGlossaryForms, stripRussianStress, withRussianStress } from '../reader/reader-text.js';
+import { glossaryRanges, resolveGlossaryForms, russianStressPositions, stripRussianStress, withRussianStress } from '../reader/reader-text.js';
 import { frenchSpacing } from '../core/locales.js';
 import { FRENCH_ELISION, unelided } from '../analysis/word-frequency.js';
 const baseLanguage = code => String(code || '').trim().split('-')[0].toLowerCase();
@@ -89,17 +89,6 @@ export function validatePolish(value, prose, language, difficulty = '') {
   const minimum = SIMPLIFY_LEVELS.has(difficulty) ? 0.4 : 0.7;
   if (ratio < minimum || ratio > 1.5) invalid('The revised chapter must keep about the same length.');
   return polished;
-}
-// Zero-based positions, in the unmarked text, of vowels followed by a combining acute.
-function russianStressPositions(accented) {
-  const letters = Array.from(stripRussianStress(accented)), stress = [];
-  let position = -1;
-  for (const letter of accented.normalize('NFC')) {
-    if (letter === '\u0301') {
-      if (/[аеёиоуыэюя]/iu.test(letters[position] || '') && stress.at(-1) !== position) stress.push(position);
-    } else position++;
-  }
-  return stress;
 }
 // Word anchors (PED-002): the app numbers every word of the chapter and the notes request carries those numbers,
 // so each note names the occurrences it explains instead of a spelling. Numbers count word-like segments of the

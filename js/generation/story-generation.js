@@ -1,5 +1,6 @@
 
 import { baseLanguage } from '../core/locales.js';
+import { russianStressPositions, stripRussianStress } from '../reader/reader-text.js';
 
 function canonicalScript(text, language) {
   const allowed = baseLanguage(language) === 'ru' ? /\p{Script=Cyrillic}/u : /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々〆]/u;
@@ -28,10 +29,18 @@ export function decodePlan(text, language) {
   if (['ja', 'ru'].includes(base) && plan.vocabulary.some(item => !canonicalScript(item.word, base))) throw new Error('Planned headwords must use canonical target-language script. Discard this attempt to plan again.');
   // PED-006: a Japanese headword may carry a kana reading for the warm-up's furigana. It is display support only, so an
   // unusable reading is dropped instead of failing the plan; the warm-up then shows the headword without furigana.
+  // A Russian headword's reading is the word with its stress marked. It is kept as positions, as in vocabulary notes, and
+  // only when it is otherwise the same word; the headword itself is always saved unmarked.
   const vocabulary = plan.vocabulary.map(item => {
     const entry = { word: item.word, meaning: item.meaning };
     const reading = typeof item.reading === 'string' ? item.reading.trim() : '';
     if (base === 'ja' && reading && reading.length <= 600 && /\p{Script=Han}/u.test(item.word) && /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(reading)) entry.reading = reading;
+    if (base === 'ru') {
+      entry.word = stripRussianStress(item.word).trim();
+      const same = stripRussianStress(reading).toLowerCase() === entry.word.toLowerCase();
+      const stress = russianStressPositions(same ? reading : item.word.trim());
+      if (stress.length) entry.stress = stress;
+    }
     return entry;
   });
   const story = decodeStory(plan.story);

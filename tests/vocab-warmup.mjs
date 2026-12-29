@@ -195,8 +195,31 @@ const text = node => (node.children || []).map(child => child.nodeType === 3 ? c
   assert.deepEqual(decoded.vocabulary, [{ word: '友達', meaning: 'friend', reading: 'ともだち' }, { word: 'パン', meaning: 'bread' }, { word: '会う', meaning: 'to meet' }, { word: '朝', meaning: 'morning' }]);
   assert.deepEqual(decodePlan(JSON.stringify({ vocabulary: [{ word: 'Markt', meaning: 'market', reading: 'まると' }], grammar: [], guidance: '' }), 'de').vocabulary, [{ word: 'Markt', meaning: 'market' }]);
   // Prompt contract: the plan asks for whole-headword hiragana readings for Japanese only, and short glosses.
-  for (const phrase of ['For Japanese only, give every headword that contains kanji a reading field', 'hiragana reading of the whole headword', 'omit reading for kana-only headwords and for other languages', 'short contextual English gloss']) assert.ok(PLAN_INSTRUCTIONS.includes(phrase), phrase);
+  for (const phrase of ['For Japanese only, give every headword that contains kanji a reading field', 'hiragana reading of the whole headword', 'omit reading for kana-only headwords', 'For Russian only, give every headword a reading field', 'Omit reading for other languages', 'short contextual English gloss']) assert.ok(PLAN_INSTRUCTIONS.includes(phrase), phrase);
   assert.ok(!/warm-up/i.test(PLAN_INSTRUCTIONS), 'the model is asked for the format only; it is not told about the warm-up (prompt 2026-12-05.2)');
+}
+
+// 6b. Russian stress: kept as positions when the reading is the same word, dropped otherwise; the headword stays unmarked.
+// The card shows it only once revealed, and speech and the accessible name keep the plain word.
+{
+  const decoded = decodePlan(JSON.stringify({ vocabulary: [
+    { word: 'рынок', meaning: 'market', reading: 'ры\u0301нок' },
+    { word: 'идти домой', meaning: 'to go home', reading: 'идти\u0301 домо\u0301й' },
+    { word: 'купи\u0301ть', meaning: 'to buy' },
+    { word: 'хлеб', meaning: 'bread', reading: 'ры\u0301нок' },
+    { word: 'ёлка', meaning: 'fir tree', reading: 'ёлка' }
+  ], grammar: [], guidance: '' }), 'ru-RU');
+  assert.deepEqual(decoded.vocabulary, [{ word: 'рынок', meaning: 'market', stress: [1] }, { word: 'идти домой', meaning: 'to go home', stress: [3, 8] },
+    { word: 'купить', meaning: 'to buy', stress: [3] }, { word: 'хлеб', meaning: 'bread' }, { word: 'ёлка', meaning: 'fir tree' }]);
+  const view = createVocabWarmup(deps({ SPEECH_LANGUAGES: { ru: 'ru-RU' }, state: { furigana: false }, toast() {} })), root = view.createView();
+  view.paint(root, op({ language: 'ru', plan: decoded }));
+  const card = root.parts.track.children[0].children[0], front = () => card.children[0].textContent;
+  assert.equal(front(), 'рынок', 'the stress is not given away before the tap');
+  await card.dispatch('click');
+  assert.equal(front(), 'ры\u0301нок');
+  assert.equal(card.getAttribute('aria-label'), 'рынок: market');
+  await card.dispatch('click');
+  assert.equal(front(), 'рынок', 'hiding the meaning hides the stress');
 }
 
 // 7. While the warm-up shows, the checklist collapses to one line that expands it; without a plan it stays full.
