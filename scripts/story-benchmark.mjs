@@ -4,11 +4,13 @@
 //   node scripts/story-benchmark.mjs distance [--set test] [--run <folder name or path>] [--against <folder name or path>]
 //   node scripts/story-benchmark.mjs level-plot --out <file.svg> --run <name or path> [--against <name or path>] [--labels "pipeline,one prompt"]
 //   node scripts/story-benchmark.mjs style [--run <folder name>]
+//   node scripts/story-benchmark.mjs dialogue [--set test] [--run <folder name>]
 //   node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json
 //   node scripts/story-benchmark.mjs plot --out <file.html> [--run <folder name>]
 //   node scripts/story-benchmark.mjs compare [--set test] [--run <folder name>] [--baseline-run <folder name>]
 //   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es] [--levels C1,N1] [--scope chapter] [--set validation] [--topics letter,room] [--copies 2] [--endpoint http://localhost:8889]
 // style reads the newest saved version of every case, or one run: sentences, connections, speech and what repeats between stories.
+// dialogue describes what the people in the stories say, pooled by level, beside graded readers; it judges nothing.
 // readers measures downloaded graded readers (scripts/evaluation/published-readers.py) again; style shows their medians.
 // --language <code>, --levels C1,N1 and --scope scene|chapter limit generate to the cases a prompt change affects.
 // --set validation (default), test, stress or all: what generate writes and what score and style read. --topics picks some of them.
@@ -22,7 +24,8 @@
 // failures.jsonl beside the stories, because how often a model's reply is unusable is part of the result.
 import fs from 'node:fs';
 import path from 'node:path';
-import {RUNS, BASELINES, BASELINE_VERSION, currentBaseline, loadBaselines, MEASURES, currentPrompts, matchesCurrent, readingPrompt, loadRuns, latestRun, SETS, setOf, topicOf, fileOf, scoreStories, orderedPairs, newestStories, loadReference, styleTable, repetitionOf, loadReaders, measureReaders, listsOf} from './evaluation/story-benchmark.mjs';
+import {RUNS, BASELINES, BASELINE_VERSION, currentBaseline, loadBaselines, MEASURES, currentPrompts, matchesCurrent, readingPrompt, loadRuns, latestRun, SETS, setOf, topicOf, fileOf, scoreStories, orderedPairs, newestStories, loadReference, styleTable, dialogueTable, repetitionOf, loadReaders, measureReaders, listsOf} from './evaluation/story-benchmark.mjs';
+import {FEWEST_SPOKEN} from './evaluation/dialogue.mjs';
 import {plotPage} from './evaluation/story-plots.mjs';
 import {levelPlot} from './evaluation/level-plot.mjs';
 import {connect as connectTo, runAll, write, writeStory, writeBaseline} from './evaluation/live-stories.mjs';
@@ -78,6 +81,18 @@ function style() {
       const show = items => items.slice(0, 8).map(item => `${item.text} ${item.stories}`).join(', ') || 'none';
       console.log(`${language}, ${found.stories} stories. Names in several: ${show(found.names)}. Phrases in three or more, across topics: ${show(found.phrases)}.`);
     }
+  }
+}
+
+function dialogue() {
+  const name = option('--run'), run = name && loadRuns().find(item => path.basename(item.dir) === name);
+  if (name && !run) throw Error(`No saved run ${name}.`);
+  console.log(`What the people in the stories say, pooled by level. It describes and judges nothing.
+speechShare: % of all words. speechSentence, narrationSentence: words per sentence. hardSpeech: % of spoken words above A2 or N4 in the graded lists.
+Empty: under ${FEWEST_SPOKEN} sentences. Compare within one language; publishers' levels are their own.`);
+  for (const [group, stories] of groups((run ? run.stories : newestStories()).filter(inSet))) {
+    console.log(`\n${group}, set ${set}, prompts ${[...new Set(stories.map(story => story.promptVersion))].sort().join(', ')}. Chapters left out.`);
+    console.table(Object.fromEntries(Object.entries(dialogueTable(stories, loadReaders())).map(([key, row]) => [key, Object.fromEntries(Object.entries(row).map(([measure, value]) => [measure, value ?? '']))])));
   }
 }
 
@@ -147,7 +162,7 @@ function levelPlotFile() {
 
 function readers() {
   if (!option('--texts')) throw Error('Give --texts <file.json>.');
-  console.table(Object.fromEntries(Object.entries(measureReaders(option('--texts'))).map(([name, row]) => [name, Object.fromEntries(Object.entries(row).map(([key, value]) => [key, Array.isArray(value) ? value.join(' / ') : value]))])));
+  console.table(Object.fromEntries(Object.entries(measureReaders(option('--texts'))).map(([name, row]) => [name, Object.fromEntries(Object.entries(row).filter(([key]) => key !== 'dialogue').map(([key, value]) => [key, Array.isArray(value) ? value.join(' / ') : value]))])));
 }
 
 function plot() {
@@ -250,6 +265,6 @@ function compare() {
   }
 }
 
-const commands = {status, score, distance, 'level-plot': levelPlotFile, style, readers, plot, generate, readings, compare};
-if (!commands[command]) throw Error('Expected status, score, distance, level-plot, style, readers, plot, generate, readings or compare.');
+const commands = {status, score, distance, 'level-plot': levelPlotFile, style, dialogue, readers, plot, generate, readings, compare};
+if (!commands[command]) throw Error('Expected status, score, distance, level-plot, style, dialogue, readers, plot, generate, readings or compare.');
 await commands[command]();

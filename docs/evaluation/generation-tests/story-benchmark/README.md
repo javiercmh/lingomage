@@ -103,6 +103,7 @@ node scripts/story-benchmark.mjs distance           # distance from published te
 node scripts/story-benchmark.mjs distance --set test --run <new> --against <old>   # its change on shared cases
 node scripts/story-benchmark.mjs level-plot --set test --run <new> --against baselines/one-prompt-1 --labels "pipeline,one prompt" --out level-fit.svg   # --against takes a run name or a path
 node scripts/story-benchmark.mjs style              # sentences, connections, speech and repetition
+node scripts/story-benchmark.mjs dialogue           # what people say, by level, beside graded readers
 node scripts/story-benchmark.mjs plot --out p.html  # charts of the newest judged run
 
 python3 dev_server.py 8889 --chatgpt                # for the live commands below
@@ -112,11 +113,12 @@ node scripts/story-benchmark.mjs generate --baseline --set test --model gpt-6.2-
 node scripts/story-benchmark.mjs compare --set test           # the pipeline beside the control
 ```
 
-`generate`, `score`, `distance` and `style` use the validation set. Choose another with `--set test`, `stress` or `all`, and single topics with `--topics breakfast,dog`. Comparisons with runs before 2026-12-14 need `--set all`. `--run <folder>` reads another run. `generate` writes only missing stories.
+`generate`, `score`, `distance`, `style` and `dialogue` use the validation set. Choose another with `--set test`, `stress` or `all`, and single topics with `--topics breakfast,dog`. Comparisons with runs before 2026-12-14 need `--set all`. `--run <folder>` reads another run. `generate` writes only missing stories.
 
 - `score` counts, within each language, the pairs of levels where the higher one measures as harder. C1 (N1) against C2 has its own line, because C2 is not necessarily harder by these measures; totals recorded before 2026-12-12 include those pairs. Measures and limits: [reading time and difficulty](../../../research/reading-time-difficulty.md#which-measures-follow-the-level).
 - `distance` reads the newest story of every case, or one run or folder of saved stories (`--run`, `--against`).
 - `style` prints medians per language and level band beside published fiction and graded readers, and recycling of words above the level pooled over each group ([C2](../text-quality-measures.md#computed-measures)). It describes; it does not rate. Measures and limits: [story measures](../../../research/story-measures.md).
+- `dialogue` pools what people say by language and level: share, words per spoken and narrated sentence, harder words. It has no target and leaves out figures under 30 sentences. Evidence and limits: [dialogue](../../../research/story-measures.md#dialogue).
 - Neither says whether a story is correct, natural or enjoyable, and levels are what the model was asked for.
 
 ## Saved files

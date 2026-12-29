@@ -3,7 +3,7 @@
 - **Question:** Which measures, beyond vocabulary level and sentence length, can describe generated stories and compare them with published texts, for level and for quality?
 - **Reviewed:** 2026-12-13. Scoped review via Consensus, not systematic. How a story is checked against its level is in [level indicators](level-indicators.md); story quality, learner-text quality and judging are reviewed in [story quality](story-quality.md), [learner text quality](learner-text-quality.md) and [judging text quality](quality-judging.md).
 - **Access:** abstracts and Consensus search records, with excerpts for some; no full text read. These findings choose what the benchmark reports. They set no rule for stories or prompts.
-- **Used in:** `node scripts/story-benchmark.mjs style` ([benchmark](../evaluation/generation-tests/story-benchmark/README.md)).
+- **Used in:** `node scripts/story-benchmark.mjs style` and `dialogue` ([benchmark](../evaluation/generation-tests/story-benchmark/README.md)).
 
 ## Findings
 
@@ -71,6 +71,25 @@ Findings, checked on 2026-12-13 with level check 2026-12-13.3. Mapping publisher
 - **Sentence lengths are more even in LingoMage's Spanish and Russian stories.** Variation is 0.28 in Spanish beginner stories against 0.52 in inicial passages cut to the same length, and 0.35 against 0.62 in Russian at B1. German and English show no clear difference. One to four stories per group.
 
 Level names belong to each publisher and are not comparable between languages or publishers.
+
+## Dialogue
+
+- **Question (2026-12-29):** does what people say in stories get harder with level, and can that be measured?
+- **Decision:** it is described, not steered. `node scripts/story-benchmark.mjs dialogue` reports it by level beside graded readers. It has no target, stays out of the narration score, and changes nothing in the app, whose level check already counts hard words in speech.
+
+**What is counted** (`scripts/evaluation/dialogue.mjs`): only the words people say, without quoted titles and, in dash lines, without the narrator's words between them. `style` counts whole sentences that hold a quote, so its figures differ. Reported are the share of speech, words per spoken and per narrated sentence, and `hardSpeech`: spoken words above A2 or N4, one line for all levels. Only words in a graded list count as hard there, because published texts come without a list of their names; rare ungraded words are therefore missed too. Texts of a group are pooled, so long ones weigh more, and under 30 spoken sentences (a product assumption) nothing is reported.
+
+**Findings**
+
+- **Published speech grows with level, less than narration.** German readers go from 5.1 to 6.3 words per spoken sentence between A1 and B1, Sakura readers from 7.1 at A to 11 at H, where narration goes from 9.6 to 19.3. Between single texts, speech length follows level clearly in English (Spearman 0.63) and Sakura (0.68), weakly in German (0.31), and not reliably in the Spanish, French and Russian sets.
+- **LingoMage's speech grows from A1 to A2 or B1 and then stays level.** GPT-6.2 Sol low, 12 to 31 stories per level, French 5: speech stays at about 4 to 7 words from A2 to C2, while narration grows from about 8 to 11 words to 12 to 18. Whether that is a fault is open: there are almost no graded stories at C1 and C2, and speech in ten older books for adults varies widely by author.
+- **One story is too small a sample.** It has 8 to 15 spoken sentences, so its mean is uncertain by about one word, as much as the step between two levels.
+- **Little beyond the narration score.** Once that score is known, speech length still says something about level only in English (partial correlation 0.29, 95% interval 0.14 to 0.44).
+- **Not reported:** subordinate clauses and sentences without a verb (need a parser; the second was wrong in up to 8 of 20 samples in French), turns without a speaker (many published files lost their line breaks), and idioms (no lists).
+
+**Literature** (normal search, selected passages read, not whole papers): in 43 English textbooks the kind of text explained about 63% of the variation on the main dimension of style and the level about 3% (`leFoll2021TextbookRegister`, [DOI](https://doi.org/10.1075/rs.20009.lef)). For 100 single English textbook lines, a score from length, grammar and vocabulary correlated 0.95 with the judgments of three experts (`xuEtAl2026DialogueDifficulty`, [DOI](https://doi.org/10.1109/icassp55912.2026.11462256)).
+
+**Before it could steer anything** it needs dialogue with levels from people. Film subtitles exist in large numbers for many languages (`lisonTiedemann2016OpenSubtitles`, [DOI](https://doi.org/10.63317/3fi26b3nobqg); abstract only), but carry no learner level, are often translated, and leave out what the picture shows. They could show how long and how common everyday speech is, not what A2 speech is. Levels would have to come from learners or teachers who compare pairs of excerpts.
 
 ## Not adopted
 

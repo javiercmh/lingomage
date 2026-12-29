@@ -9,6 +9,7 @@ import {textFeatures} from '../../js/analysis/text-features.js';
 import {languageKey} from '../../js/core/locales.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
 import {parseWordLevels} from '../../js/analysis/word-levels.js';
+import {dialogueCounts, pooledDialogue} from './dialogue.mjs';
 import {STYLE_MEASURES, RECYCLING_MEASURES, styleMeasures, recycling, pooledRecycling, median, repetition} from './story-style.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -200,9 +201,18 @@ export function measureReaders(file) {
   const groups = Map.groupBy(read(file), item => `${item.language} ${item.source} ${item.level}`);
   const rows = Object.fromEntries([...groups].sort().flatMap(([name, items]) => {
     const found = items.map(item => measuresOf(item.text, item.language, readerLevel(item.level))).filter(item => item.words >= 40);
-    return found.length < FEWEST_READERS ? [] : [[name, {texts: found.length, ...Object.fromEntries(STYLE_MEASURES.map(key => [key, spread(found.map(item => item[key]))])), ...(readerLevel(items[0].level) ? pooledRecycling(found.map(item => item.recycling)) : {})}]];
+    return found.length < FEWEST_READERS ? [] : [[name, {texts: found.length, ...Object.fromEntries(STYLE_MEASURES.map(key => [key, spread(found.map(item => item[key]))])), ...(readerLevel(items[0].level) ? pooledRecycling(found.map(item => item.recycling)) : {}), dialogue: pooledDialogue(items.map(item => dialogueCounts(item.text, item.language, listsOf(item.language))))}]];
   }));
   fs.writeFileSync(READERS, `{\n${Object.entries(rows).map(([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`).join(',\n')}\n}\n`);
   return rows;
 }
 export const loadReaders = () => fs.existsSync(READERS) ? read(READERS) : {};
+// What people say in the stories, by language and level, with the graded readers of the language below. Descriptive only.
+export function dialogueTable(stories, readers = {}) {
+  const scenes = stories.filter(story => story.scope !== 'chapter');
+  return Object.fromEntries(Object.keys(LANGUAGES).flatMap(language => {
+    const own = Map.groupBy(scenes.filter(story => story.language === language), story => story.level), base = language.slice(0, 2);
+    const rows = [...own].sort(([a], [b]) => rankOf(a) - rankOf(b)).map(([level, found]) => [`${base} ${level}`, pooledDialogue(found.map(story => dialogueCounts(story.story, language, listsOf(language))))]);
+    return rows.length ? [...rows, ...Object.entries(readers).filter(([name, row]) => name.startsWith(base + ' ') && row.dialogue).map(([name, row]) => [`${base} readers ${name.slice(3)}`, row.dialogue])] : [];
+  }));
+}

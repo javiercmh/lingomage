@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {styleMeasures, recycling, pooledRecycling, median, repetition, peopleOf} from '../scripts/evaluation/story-style.mjs';
+import {spokenLines, dialogueCounts, pooledDialogue} from '../scripts/evaluation/dialogue.mjs';
 import {parseFrequencyList} from '../js/analysis/word-frequency.js';
 import {parseWordLevels} from '../js/analysis/word-levels.js';
 import {RUNS, BASELINES, BASELINE_FORMAT, baselineCases, currentBaseline, SETS, setOf, topicOf, fileOf, benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf, spread, readerLevel, styleTable, loadReference, loadReaders} from '../scripts/evaluation/story-benchmark.mjs';
@@ -82,6 +83,20 @@ assert.equal(orderedPairs([story('de', 'A2', 5), {...story('de', 'B1', 4), scope
   assert.deepEqual(['A2-B1', 'N4', 'inicial', 'L2', '4000'].map(readerLevel), ['A2', 'N4', null, null, null]);
 }
 
+// Dialogue: only what people say, without the narrator's words around it, pooled over a group.
+{
+  assert.deepEqual(spokenLines('“Come in,” said Ann. She read “The Old House” again. “It is late!”', 'en'), ['Come in,', 'It is late!'], 'a quoted title is no speech');
+  assert.deepEqual(spokenLines('—Ven aquí —dijo Ana—. Es tarde.\nAna sale.', 'es').map(line => line.replace(/\s+/g, ' ')), ['Ven aquí Es tarde.']);
+  assert.deepEqual(spokenLines('«Komm mit!», sagte er. Das Wort «Haus» ist kurz.', 'de'), ['Komm mit!']);
+  assert.deepEqual(spokenLines('ゆいは「行こう。」と言いました。「駅」は遠いです。', 'ja'), ['行こう。']);
+  const frequency = parseFrequencyList(`the a and ${"\n".repeat(550)}lamp`, 'en'), lists = {frequency, words: parseWordLevels({levels: 'the a and\n\nlamp', forms: '', frequency}, 'en')};
+  const one = dialogueCounts('The lamp fell. “The lamp and Nina,” said Ann.', 'en', lists);
+  assert.deepEqual([one.spoken, one.spokenWords, one.narrated, one.hard], [1, 4, 1, 1], 'a name is in no graded list, so it is not a harder word');
+  assert.deepEqual(pooledDialogue(Array(29).fill(one)).speechSentence, null, 'too few spoken sentences');
+  const pooled = pooledDialogue(Array(30).fill(one));
+  assert.deepEqual([pooled.texts, pooled.spoken, pooled.speechSentence, pooled.narrationSentence, pooled.hardSpeech], [30, 30, 4, 3, 25]);
+}
+
 // Saved stories stay complete and tied to the prompts stored beside them.
 for (const run of loadRuns()) {
   assert.ok(run.stories.length, `${run.dir} has stories`);
@@ -94,6 +109,6 @@ for (const run of loadRuns()) {
 // Graded readers: numbers only, and never mistaken for a published excerpt.
 assert.deepEqual(spread([3, 1, null, 2, undefined]), [1.2, 2, 2.8]); assert.equal(spread([null]), null);
 assert.ok(loadReference().every(item => item.story));
-assert.ok(Object.entries(loadReaders()).every(([name, row]) => /^(de|en|es|fr|ru|ja) [a-z-]+ [\w-]+$/.test(name) && Object.values(row).every(value => value === null || typeof value === 'number' || value.every(Number.isFinite))), 'no text is kept');
+assert.ok(Object.entries(loadReaders()).every(([name, row]) => /^(de|en|es|fr|ru|ja) [a-z-]+ [\w-]+$/.test(name) && Object.values(row).flatMap(value => value?.texts ? Object.values(value) : [value]).every(value => value === null || typeof value === 'number' || value.every(Number.isFinite))), 'no text is kept');
 assert.deepEqual(Object.keys(styleTable([], [], {'es cervantes inicial': {texts: 2, narrationWords: [1, 2, 3]}})), ['es readers cervantes inicial']);
 console.log('PASS story benchmark: fixed cases, prompt hash, level ordering and saved runs');
