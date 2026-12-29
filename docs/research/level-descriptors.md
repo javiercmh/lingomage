@@ -200,7 +200,7 @@ Rules in the level guides that no source here supports directly. They are produc
 | LA-11 | Participial and gerund phrases should be occasional at B1 and not stacked at B2 | Russian B1, B2 | [Counts in contemporary prose](#constructions-that-hinder-readers) fit; how many a reader can handle is unknown | Comprehension by number of phrases |
 | LA-12 | For people who start from zero, a story no harder than the middle published A1 or N5 text, with three or four returning words, is easier to follow | A1, N5 | Nothing on these limits; repetition helps vocabulary, but no number of encounters is established | Beginners reading stories under the old and new limits |
 
-Assumptions about measuring stories are in [level indicators](level-indicators.md): the word-frequency limits, judging short sentences by narration only and the borrowed ranges for Russian, and the vocabulary limits set by hand for Japanese N5, N4 and C2. Those about planning, editing and length are in [PED-004](../pedagogy/PED-004-level-guided-generation.md).
+Assumptions about measuring stories are in [level indicators](level-indicators.md): the word-frequency limits, judging short sentences by narration only and the borrowed ranges for Russian, and the vocabulary limits of Japanese N5 and N4, once borrowed, and of C2, taken from literature. Those about planning, editing and length are in [PED-004](../pedagogy/PED-004-level-guided-generation.md).
 
 ## Applied design
 

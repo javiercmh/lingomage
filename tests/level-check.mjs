@@ -131,6 +131,7 @@ assert.deepEqual(ranges.languages.ru.map(item => Boolean(item.assumed?.includes(
 // Spanish is measured at every level. Its A1 limits hold back a draft with short sentences but too many hard words.
 assert.ok(ranges.languages.es.every(item => item.texts >= 15 && !item.assumed));
 assert.deepEqual(ranges.languages.ja.map(item => Boolean(item.assumed)), [true, true, false, false, false, true], 'Japanese vocabulary is measured from N3 to N1');
+assert.ok(ranges.languages.ja[5].above[1] > ranges.languages.ja[4].above[1] && ranges.languages.ja[5].above[1] < 0.06, 'C2 counts the same words as N1, so its limit stays near');
 assert.equal(lists.ja.words.lookup('強い').lemma, '強い', 'an adjective is no stem of 強いる');
 assert.deepEqual(compareWithRange({...plain, above: 0.06}, 'es', 'A1', ranges).measures, ['above']);
 // Japanese sentence lengths come from graded readers: nine words a sentence is usual at N4 and long at N5.

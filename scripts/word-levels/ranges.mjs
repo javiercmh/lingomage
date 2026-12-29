@@ -53,8 +53,9 @@ measured.ru = LEVELS.map((_, rank) => {
 // Japanese sentence lengths are measured on graded readers (N5 to N3) and official exam passages (N3 to N1). The JLPT ends
 // there: the app's C2 scales the borrowed values by N1 and keeps a wide upper end, as fiction for adults runs longer still.
 // Vocabulary is measured from N3 to N1. The N5 and N4 books explain rare words with pictures, so their own limit would let
-// hard stories through, and C2 has no texts: LingoMage sets those limits itself. No vocabulary value comes from another language.
-const JA_WORDS = {0: {above: [0, 0.08], atLevel: [1, 1]}, 1: {above: [0, 0.117], atLevel: [0.057, 1]}, 5: {above: [0, 0.098], atLevel: [0.034, 1]}};
+// hard stories through: both keep the earlier mean of German, English and Spanish, for want of anything better. C2 has no
+// levelled texts: its limits are the 10th and 90th percentile of 126 excerpts of 14 literary stories (Aozora Bunko).
+const JA_WORDS = {0: {above: [0, 0.08], atLevel: [1, 1]}, 1: {above: [0, 0.117], atLevel: [0.057, 1]}, 5: {above: [0, 0.055], atLevel: [0.009, 1]}};
 const SENTENCES = ['sentenceWords', 'longSentence'], JA_UNITS = 1.6, top = readers.findLastIndex(list => list.length >= 15);
 measured.ja = LEVELS.map((_, rank) => {
   const borrowed = mean(rank), books = readers[rank], own = books.length >= 15 ? quantiles(books, rank) : null, highest = quantiles(readers[top]);

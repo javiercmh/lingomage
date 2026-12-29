@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-29.7",
+  "version": "2026-12-29.8",
   "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; sentenceAim is the median sentence length of A2, B1, N4 or N3; middle holds the medians of B2, C1 and C2, and plainZipf the 75th percentile at C2; assumed marks values borrowed from other languages or levels or set by LingoMage (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
   "languages": {
     "fr": [
@@ -48,7 +48,7 @@
       {"texts":34,"above":[0.015,0.106],"atLevel":[0.043,0.189],"sentenceWords":[11.7,19.8],"longSentence":[18,32],"variety":[0.656,0.751],"sentenceAim":14.6},
       {"texts":27,"above":[0.008,0.033],"atLevel":[0.025,0.078],"sentenceWords":[17.1,30.9],"longSentence":[25.7,49.2],"variety":[0.674,0.792]},
       {"texts":26,"above":[0,0.02],"atLevel":[0.015,0.057],"sentenceWords":[17.1,30.9],"longSentence":[25.7,49.2],"variety":[0.714,0.78]},
-      {"assumed":true,"above":[0,0.098],"atLevel":[0.034,1],"sentenceWords":[17.5,37.7],"longSentence":[28,66.1],"variety":[0.714,0.78]}
+      {"assumed":true,"above":[0,0.055],"atLevel":[0.009,1],"sentenceWords":[17.5,37.7],"longSentence":[28,66.1],"variety":[0.714,0.78]}
     ]
   }
 }
