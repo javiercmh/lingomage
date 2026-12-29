@@ -13,7 +13,7 @@ const quantile = (values, share) => { const sorted = [...values].sort((a, b) => 
 const round = (value, places) => Math.round(value * 10 ** places) / 10 ** places;
 const KEYS = {above: 3, atLevel: 3, sentenceWords: 1, longSentence: 1, clauses: 2, variety: 3}, LIMITS = ['above', 'sentenceWords', 'longSentence', 'clauses'];
 
-const found = {}, lists = {}, web = LEVELS.map(() => []), ruWhole = LEVELS.map(() => []);
+const WEBSITES = ['kwiziq-es', 'hablacultura'], found = {}, lists = {}, web = LEVELS.map(() => []), ruWhole = LEVELS.map(() => []);
 for (const {language, source, rank, text, names} of await levelledTexts(folder)) {
   const result = analyzeText(text, language, (language === 'ja' ? JLPT : LEVELS)[rank], lists[language] ??= loadLists(language), {names});
   if (!(result?.measures.words >= MIN_WORDS)) continue;
@@ -22,7 +22,7 @@ for (const {language, source, rank, text, names} of await levelledTexts(folder))
   if (rank >= 3) result.measures.contentZipf = frequencyMeasures(frequencyTokens(text, language, lists[language].frequency)).windowContentZipf;
   if (language === 'ru' && source !== 'ru-cefr-short') { ruWhole[rank].push(result.measures); continue; }
   (found[language] ??= LEVELS.map(() => []))[rank].push(result.measures);
-  if (language === 'es' && source !== 'cervantes-exams') web[rank].push(result.measures);
+  if (language === 'es' && WEBSITES.includes(source)) web[rank].push(result.measures);
 }
 const {ja: readers, ru: bundles, ...samples} = found;
 // A1 and N5 are for people who start from zero, so a draft may be as hard as the middle text of that level, not as its

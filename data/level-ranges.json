@@ -1,10 +1,10 @@
 {
-  "version": "2026-12-29.12",
+  "version": "2026-12-29.13",
   "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; sentenceAim is the median sentence length of A2, B1, N4 or N3; middle holds the medians of B2, C1 and C2, and plainZipf the 75th percentile at C2; assumed marks values borrowed from other languages or levels or set by LingoMage (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
   "languages": {
     "fr": [
-      {"texts":37,"above":[0.019,0.064],"atLevel":[1,1],"sentenceWords":[5.8,9.3],"longSentence":[10.3,17],"clauses":[0,0],"variety":[0.653,0.822]},
-      {"texts":57,"above":[0.013,0.118],"atLevel":[0.03,0.175],"sentenceWords":[7.4,14.3],"longSentence":[13,27],"clauses":[0.05,0.42],"variety":[0.722,0.828],"sentenceAim":11.1},
+      {"texts":48,"above":[0.015,0.056],"atLevel":[1,1],"sentenceWords":[5.8,8.4],"longSentence":[11,17],"clauses":[0,0],"variety":[0.661,0.84]},
+      {"texts":88,"above":[0.014,0.124],"atLevel":[0.03,0.182],"sentenceWords":[7.8,17.1],"longSentence":[14,31],"clauses":[0.06,0.5],"variety":[0.732,0.833],"sentenceAim":12},
       {"texts":155,"above":[0.026,0.104],"atLevel":[0.043,0.137],"sentenceWords":[9.7,22],"longSentence":[17.7,41],"clauses":[0.14,0.93],"variety":[0.721,0.833],"sentenceAim":14.8},
       {"texts":142,"above":[0.018,0.084],"atLevel":[0.032,0.112],"sentenceWords":[10,23.1],"longSentence":[18,43],"clauses":[0.18,1.01],"variety":[0.749,0.831],"middle":{"sentenceWords":17.1,"contentZipf":4.652}},
       {"texts":70,"above":[0.016,0.051],"atLevel":[0.027,0.076],"sentenceWords":[12.6,24.8],"longSentence":[23.6,45.4],"clauses":[0.24,1.25],"variety":[0.747,0.844],"middle":{"sentenceWords":17,"contentZipf":4.614}},
@@ -15,8 +15,8 @@
       {"texts":85,"above":[0.022,0.101],"atLevel":[0.054,0.158],"sentenceWords":[6.6,12.5],"longSentence":[10,21.6],"clauses":[0,0.2],"variety":[0.778,0.865],"sentenceAim":7.9},
       {"texts":82,"above":[0.022,0.11],"atLevel":[0.035,0.161],"sentenceWords":[7.1,15.8],"longSentence":[12,27],"clauses":[0,0.46],"variety":[0.784,0.875],"sentenceAim":10.1},
       {"texts":108,"above":[0.041,0.146],"atLevel":[0.069,0.2],"sentenceWords":[9.3,18.3],"longSentence":[15,39],"clauses":[0.07,0.67],"variety":[0.8,0.882],"middle":{"sentenceWords":14.2,"contentZipf":4.528}},
-      {"texts":87,"above":[0.024,0.1],"atLevel":[0.039,0.133],"sentenceWords":[12.5,18.9],"longSentence":[20,39],"clauses":[0.12,0.7],"variety":[0.802,0.884],"middle":{"sentenceWords":15.4,"contentZipf":4.606}},
-      {"texts":95,"above":[0.047,0.14],"atLevel":[0.051,0.141],"sentenceWords":[12.5,21.1],"longSentence":[20,39],"clauses":[0.12,0.71],"variety":[0.8,0.887],"middle":{"sentenceWords":15.2,"contentZipf":4.413,"plainZipf":4.509}}
+      {"texts":154,"above":[0.029,0.101],"atLevel":[0.043,0.135],"sentenceWords":[12.3,18.9],"longSentence":[19,39],"clauses":[0.11,0.67],"variety":[0.803,0.881],"middle":{"sentenceWords":15.4,"contentZipf":4.556}},
+      {"texts":138,"above":[0.047,0.138],"atLevel":[0.051,0.141],"sentenceWords":[12.3,21],"longSentence":[19,39],"clauses":[0.11,0.7],"variety":[0.798,0.883],"middle":{"sentenceWords":15.5,"contentZipf":4.414,"plainZipf":4.516}}
     ],
     "en": [
       {"texts":24,"above":[0.017,0.041],"atLevel":[1,1],"sentenceWords":[5.4,7.8],"longSentence":[9.3,13],"clauses":[0,0.04],"variety":[0.674,0.765]},
@@ -30,8 +30,8 @@
       {"texts":58,"above":[0.024,0.042],"atLevel":[1,1],"sentenceWords":[7.9,10],"longSentence":[14,19],"clauses":[0.04,0.17],"variety":[0.69,0.803]},
       {"texts":218,"above":[0.011,0.102],"atLevel":[0.028,0.161],"sentenceWords":[9,18.5],"longSentence":[17,36],"clauses":[0.04,0.48],"variety":[0.664,0.807],"sentenceAim":12.7},
       {"texts":362,"above":[0.022,0.11],"atLevel":[0.045,0.148],"sentenceWords":[9.2,28.6],"longSentence":[17,52],"clauses":[0.04,0.6],"variety":[0.679,0.808],"sentenceAim":17.3},
-      {"texts":502,"above":[0.016,0.069],"atLevel":[0.033,0.105],"sentenceWords":[14.4,33],"longSentence":[24,63],"clauses":[0.1,0.71],"variety":[0.701,0.812],"middle":{"sentenceWords":21.4,"contentZipf":4.619}},
-      {"texts":170,"above":[0.008,0.056],"atLevel":[0.01,0.079],"sentenceWords":[14.4,33],"longSentence":[24,63],"clauses":[0.1,0.71],"variety":[0.7,0.806],"middle":{"sentenceWords":19.3,"contentZipf":4.56}},
+      {"texts":540,"above":[0.016,0.068],"atLevel":[0.033,0.104],"sentenceWords":[14.3,33],"longSentence":[24,63],"clauses":[0.11,0.71],"variety":[0.702,0.811],"middle":{"sentenceWords":21.4,"contentZipf":4.621}},
+      {"texts":211,"above":[0.009,0.056],"atLevel":[0.013,0.078],"sentenceWords":[14.3,33],"longSentence":[24,63],"clauses":[0.11,0.71],"variety":[0.702,0.804],"middle":{"sentenceWords":20.7,"contentZipf":4.563}},
       {"texts":137,"above":[0.015,0.072],"atLevel":[0.015,0.072],"sentenceWords":[17.3,37.8],"longSentence":[30,73],"clauses":[0.17,0.75],"variety":[0.723,0.803],"middle":{"sentenceWords":23.7,"contentZipf":4.552,"plainZipf":4.647}}
     ],
     "ru": [
@@ -48,7 +48,7 @@
       {"texts":34,"above":[0.015,0.106],"atLevel":[0.043,0.189],"sentenceWords":[11.7,19.8],"longSentence":[18,32],"variety":[0.656,0.751],"sentenceAim":14.6},
       {"texts":27,"above":[0.008,0.033],"atLevel":[0.025,0.078],"sentenceWords":[17.1,30.9],"longSentence":[25.7,49.2],"variety":[0.674,0.792]},
       {"texts":26,"above":[0,0.02],"atLevel":[0.015,0.057],"sentenceWords":[17.1,30.9],"longSentence":[25.7,49.2],"variety":[0.714,0.78]},
-      {"assumed":true,"above":[0,0.055],"atLevel":[0.009,1],"sentenceWords":[17.5,37.7],"longSentence":[28,66.1],"variety":[0.714,0.78]}
+      {"assumed":true,"above":[0,0.055],"atLevel":[0.009,1],"sentenceWords":[18.2,37.7],"longSentence":[29.1,65.6],"variety":[0.714,0.78]}
     ]
   }
 }

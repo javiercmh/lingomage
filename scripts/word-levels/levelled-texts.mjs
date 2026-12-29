@@ -1,7 +1,8 @@
 // The texts that people gave a level, read the same way for the ranges (ranges.mjs) and for comparing measures
 // (scripts/evaluation/level-measures.mjs). They are downloaded into a local folder and never committed.
 // Japanese needs <folder>/ja.json from japanese-readers.py and <folder>/ja-exams.json from japanese-exams.py first, and
-// French needs <folder>/fr-exams.json from french-texts.py. Names in the texts come from <folder>/names.json (names.mjs).
+// French needs <folder>/fr-exams.json from french-texts.py. <folder>/picked-exams.json comes from picked-texts.mjs. Names in
+// the texts come from <folder>/names.json (names.mjs).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -148,6 +149,8 @@ export async function levelledTexts(folder, {names = true} = {}) {
       if (rank >= 0) texts.push({language: 'ru', source, rank, text, names: russianNames(text)});
     }
   }
+  // French A1 and A2, German C1 and C2, Spanish B2 and C1. Last, so that of two copies the one of the older sources stays.
+  for (const {language, level, source, group, text} of collected('picked-exams.json', 'picked-texts.mjs')) texts.push({language, source, rank: CEFR.indexOf(level), text, group});
   const kept = withoutCopies(texts);
   return names ? withNames(kept, collected('names.json', 'names.mjs')) : kept;
 }
