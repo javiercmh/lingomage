@@ -27,6 +27,8 @@ Every doc, what it contains, and when to read or update it. Update the matching 
 | [`docs/research/`](docs/research/README.md) | Evidence reviews per topic with sources, access levels and limits; `references.bib` holds citation keys | Citing or adding evidence |
 | [`docs/languages/`](docs/languages/README.md) | Per-language rules (script, readings, orthography), earlier designs, review criteria | Changing anything language-specific |
 
+“Search the literature” (or “ask the literature”) means a normal search: a scholarly index such as OpenAlex or Consensus, then read the best few papers, in full text where it is open, and answer with links, saying what was read only as an abstract. Run a full literature review, or a tool that writes one, only when asked for a “literature review”; if a question seems to need one, ask first. Evidence rules: [research policy](docs/research/README.md).
+
 Before calling a source, construct or measure new or missing, grep `docs/research/` (reviews and `references.bib`) and [`text-quality-measures.md`](docs/evaluation/generation-tests/text-quality-measures.md), including its "Not adopted" list, and say what you searched. That file's Evidence column maps each measure to its sources.
 
 **Product scope and evaluation**

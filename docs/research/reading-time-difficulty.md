@@ -42,6 +42,23 @@ Sources were found through the Consensus paper search on 2026-12-06. All DOIs an
 
 **Implications:** compare a learner only with their own pace in the same language, never across languages or learners; count characters as well as words; treat a slow chapter as "more effort", not "not understood"; do not use the generated level as ground truth for difficulty.
 
+## Which measures predict comprehension scores
+
+Added 2026-12-29 from a Consensus review of 2026-11-27. Its claims were checked against the original abstracts; figures marked * were seen only as excerpts in Consensus. All studies are in English.
+
+| Key | Design | Finding | Limit |
+| --- | --- | --- | --- |
+| `rafatbakhshAhmadi2023TestDifficulty` ([DOI](https://doi.org/10.1186/s40862-023-00214-4)) | 17,900 test takers, 63 passages of an Iranian university entrance exam, 16 text indices | Only content word overlap and Flesch Reading Ease correlated with observed difficulty; each explained about a tenth of the variance (11.8% and 10.2%*) | Academic texts, advanced learners |
+| `ahmedEtAl2025TextAudio` ([DOI](https://doi.org/10.2196/69772)) | 487 participants read or heard a health text, then answered questions and recalled it | Readability formulas followed perceived difficulty, not comprehension scores (Flesch −0.29 and −0.03*). More frequent content words went with better recall | Not a study of language learners; questions written by a model |
+| `kuleszEtAl2016ReaderText` ([DOI](https://doi.org/10.1037/edu0000126)) | 1,190 middle and high school students, standardized reading test | Vocabulary and background knowledge mattered most among reader traits, genre among passage features | School students, not L2 |
+| `crossleyEtAl2017AdultReadability` ([DOI](https://doi.org/10.1080/0163853x.2017.1296264)) | Adult readers' judgments of comprehension, processing and familiarity | Models with many language features predicted them better than traditional formulas | Judgments, not scores |
+
+**Implications:**
+- No single text measure predicts well how much a reader understands; the reader's vocabulary and knowledge count too. `overallDifficulty` orders texts and must not be read as expected comprehension.
+- How hard a text feels and how well it is understood are different outcomes. A difficulty rating and answers to questions would each need their own check.
+- Frequency remains a reasonable main feature. This gives no reason to bring back a [Flesch score](#adapted-flesch-formulas).
+- The review found no direct comparison of mean word frequency or a language model's surprisal with Flesch on comprehension scores.
+
 ## Toward generation
 
 `sauberliEtAl2026GazeGuided` steered language-model output with a gaze-prediction model and made texts measurably easier or harder (reading times and perceived difficulty), with native and non-native readers. This is the far end of the idea: a learner's own reading signal informing generation. It is an extrapolation and needs its own review before any design.

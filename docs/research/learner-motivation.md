@@ -17,6 +17,7 @@ Review date: 2026-12-23. Scoped, not systematic. Discovery used Consensus search
 | `asbergEtAl2025GoalSetting` ([DOI](https://doi.org/10.2196/66208)) | 1,704 students, digital health intervention | No strong or consistent effect of the goal-setting component | Health behaviour |
 | `wongEtAl2021GoalPlanning` ([DOI](https://doi.org/10.1016/j.chb.2021.106913)) | Two studies; video-based learning and five MOOCs | Guided goal planning helped persistence within a session, not across multi-week courses | Not language learning |
 | `heLoewen2022GoalsFeedback` ([DOI](https://doi.org/10.1016/j.system.2021.102719)) | Quasi-experiment, 63 learners, app vocabulary as coursework | Goal setting and checking: more words studied, **no difference in test scores** | Course requirement; bundled with teacher follow-up |
+| `vanJaarsveldEtAl2025GoalSetting` ([DOI](https://doi.org/10.3389/feduc.2024.1511605)) | Systematic review, 60 studies in higher education, 2010–2024 | Goal setting was done in very different ways, and only a few studies tested its effect in an experiment | Not language learning; no pooled effect; added 2026-12-29 |
 
 `moellerEtAl2012GoalSetting` ([review](instruction-feedback-listening-production.md)) found goal setting related to achievement in a taught programme; that is a correlation.
 
