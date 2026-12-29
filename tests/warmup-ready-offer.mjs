@@ -113,6 +113,7 @@ globalThis.document = harnessDocument;
   assert.match(notesText.textContent, /1 of 2/);
   assert.deepEqual([cancel.hidden, close.hidden], [false, true]);
   assert.deepEqual(states(), ['done', 'done', 'done', 'active']);
+  for (const stage of ['ready', 'applied']) { warmup.paint(root, { ...op, stage, earlyApplied: true }); assert.equal(root.hidden, false, 'not hidden while the run ends'); }
   const host = document.createElement('div'); host.hidden = true;
   assert.equal(warmup.keep('op1', host), true);
   assert.equal(host.hidden, false);

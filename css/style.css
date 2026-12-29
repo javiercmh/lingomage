@@ -391,6 +391,8 @@ html:lang(ja) { word-break: auto-phrase; }
 :is(.help-loading, .reader-chapter-status) .warmup-ready .warmup-ready-text { margin: 0 34px 0 0; font-size: 14px; }
 :is(.help-loading, .reader-chapter-status) .warmup-ready .warmup-ready-title { margin: 3px 34px 12px 0; font-size: 12px; line-height: 1.45; }
 :is(.help-loading, .reader-chapter-status) .warmup-ready .warmup-close { top: -12px; right: -12px; }
+/* Room that keeps the words in place when the shorter ready card is at the end of the page (holdPlace). */
+.reader-panel:has(.reader-chapter-status:not([hidden]) .vocab-warmup.is-ready:not([hidden]))::after { display: block; height: var(--ready-room, 0px); content: ''; }
 .reader-chapter-status.warmup-ready-host { padding: 14px 16px; border: 1px solid var(--accent-border); border-radius: 16px; background: linear-gradient(125deg, var(--accent-tint), var(--card) 60%); }
 @media (max-width: 440px) { .help-loading .vocab-warmup.is-ready, .reader-chapter-status .vocab-warmup.is-ready { padding-left: 36px; } .reader-chapter-status.warmup-ready-host { padding: 12px; } }
 .help-loading:has(.vocab-warmup.is-ready:not([hidden])) { display: block; }

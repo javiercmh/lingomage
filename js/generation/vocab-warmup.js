@@ -31,10 +31,11 @@ function operationCards(op) {
 }
 // Shown from the saved plan until the chapter can be read (an early-opened chapter or the final result), and
 // never for a run being cancelled. Examples and notes rebuilds have no plan.
-// A held run (its chapter became readable while the warm-up was on screen) keeps the warm-up until the learner opens it.
+// A held run (its chapter became readable while the warm-up was on screen) keeps the warm-up until the learner opens it,
+// also in the moment between its last step and keep(): hiding it there would shorten the page and move the reader.
 export function warmupVisible(op, held = false) {
   return Boolean(op && KINDS.has(op.kind) && (!op.earlyApplied || held) && (!op.discardRequested || held)
-    && !['ready', 'applied'].includes(op.stage) && operationCards(op).length);
+    && (held || !['ready', 'applied'].includes(op.stage)) && operationCards(op).length);
 }
 
 // The line under a ready card's progress bar: which note parts are still being written.

@@ -106,7 +106,12 @@ export function createGenerationResults({
     };
     if (runtime.readerGeneration && runtime.readerGeneration.storyId === story.id) { Object.assign(runtime.readerGeneration, ready); renderReaderGeneration(); }
     else setReaderGeneration(ready);
-    if (warmupShown(op.id)) { offerChapter(op, story, ready.message); return keepWarmup(op, 'warmup-ready-reader', options); }
+    if (warmupShown(op.id)) {
+      offerChapter(op, story, ready.message);
+      const kept = keepWarmup(op, 'warmup-ready-reader', options);
+      if (kept) $('reader-chapter-status').hidden = true; // its progress card is removed right after this
+      return kept;
+    }
     return false;
   }
   // The learner cancelled the notes from the ready card. runtime.readyKept tells the flow that ends the run to leave the
@@ -117,7 +122,25 @@ export function createGenerationResults({
     if (op.kind === 'create') { setReaderGeneration(null); runtime.readyKept = keepWarmup(op, 'warmup-ready-create', { stopped: true }); }
     else if (op.kind === 'continue') runtime.readyKept = offerReadyChapter(op, story, { stopped: true });
   }
-  function showEarlyResult(op, first) {
+  // The ready card is shorter than the waiting card and moves to another host when the run ends. In the reader, what the
+  // learner is looking at (the words, else the explanations below) stays at the same height on screen; at the end of the
+  // page that needs some room below the card (--ready-room), which goes away with the card.
+  function holdPlace(op, change) {
+    const panel = op.kind === 'continue' && $('reader-dialog').open && state.readerId === op.target?.storyId ? readerPanel() : null;
+    const anchor = [...(panel?.querySelectorAll?.('.warmup-track, #reader-help-section') || [])].find(item => elementInView(item, true));
+    if (!anchor) { change(); return; }
+    if (!panel.querySelector('.vocab-warmup.is-ready:not([hidden])')) panel.style.removeProperty('--ready-room');
+    const chapter = state.readerChapter, before = anchor.getBoundingClientRect().top;
+    change();
+    if (state.readerChapter !== chapter || !$('reader-dialog').open || !anchor.getClientRects().length) return; // another chapter opened
+    const top = panel.scrollTop + anchor.getBoundingClientRect().top - before;
+    const missing = Math.ceil(top - (panel.scrollHeight - panel.clientHeight));
+    if (missing > 0) panel.style.setProperty('--ready-room', `${(parseFloat(panel.style.getPropertyValue('--ready-room')) || 0) + missing}px`);
+    panel.scrollTop = top;
+  }
+  const showEarlyResult = (op, first) => holdPlace(op, () => earlyResult(op, first));
+  const showOperationResult = op => holdPlace(op, () => operationResult(op));
+  function earlyResult(op, first) {
     const story = state.stories.find(s => op.kind === 'create' ? s.operationId === op.id : s.id === op.target.storyId);
     if (!story) return;
     clearReplacedPositions(story, op);
@@ -176,7 +199,7 @@ export function createGenerationResults({
     if (state.readerId === story.id) openRewriteResult(story, op);
     toast(t('New storyline created. Vocabulary notes are on their way.'));
   }
-  function showOperationResult(op) {
+  function operationResult(op) {
     const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target.storyId);
     if (!story) return;
     if (!op.earlyApplied) notifyResult(op, story); // otherwise sent when the chapter became readable
@@ -252,7 +275,7 @@ export function createGenerationResults({
     if (entry.status === 'invalid') { state.checkpointBlocked=true; showStorageErrors(); return; }
     const records=entry.value;
     const levelAnalysis=createLevelAnalysis({readFile});
-    runtime.pipeline=createPipeline({records,persist:value=>workspaceStorage.save('data/generation-checkpoints.json',value),apply:applyContentOperation,applyPartial:(op,content,{first})=>{applyContentOperation(op,{content}); showEarlyResult(op,first);},discarded:op=>{clearNotesPending(op); const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target?.storyId); if(story) {refreshReaderInPlace(story.id); keepAfterCancel(op,story);}},parallel:true,prepareContext,levelCheck:levelAnalysis,plannedWordsUsed:levelAnalysis.plannedWordsUsed,onResend:announceResend,changed:()=>{if(runtime.pipeline && !runtime.pipeline.busy) state.requestId=null; renderCheckpointRecovery();},ai:{
+    runtime.pipeline=createPipeline({records,persist:value=>workspaceStorage.save('data/generation-checkpoints.json',value),apply:applyContentOperation,applyPartial:(op,content,{first})=>{applyContentOperation(op,{content}); showEarlyResult(op,first);},discarded:op=>{clearNotesPending(op); const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target?.storyId); if(story) holdPlace(op,()=>{refreshReaderInPlace(story.id); keepAfterCancel(op,story);});},parallel:true,prepareContext,levelCheck:levelAnalysis,plannedWordsUsed:levelAnalysis.plannedWordsUsed,onResend:announceResend,changed:()=>{if(runtime.pipeline && !runtime.pipeline.busy) state.requestId=null; renderCheckpointRecovery();},ai:{
       start:async args=>{workspaceStorage.assertWritable(); if (!String(args?.model || '').trim()) throw new Error('No AI model is selected. Open Settings and choose an AI model before generating.'); state.requestId='starting'; try {const id=await aiSession.start(args); state.requestId=id; return id;} catch(error){state.requestId=null;throw error;}},
       wait:async id=>{state.requestId=id; try {const text=await ai.wait(id); return text;} finally {if(state.requestId===id) state.requestId=null;}},
       acknowledge:id=>ai.acknowledge(id), cancel:id=>ai.cancel(id)
