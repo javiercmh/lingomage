@@ -319,7 +319,7 @@ assert.equal(lookups().querySelector('.lookup-languages'), null, 'one language n
 
 // Several languages: one at a time, the first with due words until the learner chooses; another set follows a finished one.
 {
-  const many = { version: 1, languages: { de: { items: { a: item('a', { revisited: '2026-12-23' }) } }, fr: { items: Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`f${i}`, item(`f${i}`)])) }, ru: { items: { r: item('r') } } } };
+  const many = { version: 1, languages: { de: { items: { a: item('a', { revisited: '2026-12-23' }) } }, fr: { items: Object.fromEntries(Array.from({ length: 34 }, (_, i) => [`f${i}`, item(`f${i}`)])) }, ru: { items: { r: item('r') } } } };
   const own = createSignalsTracker({ clock: { now: () => Date.UTC(2026, 11, 23, 12) }, calendar: { dateKey: ms => new Date(ms).toISOString().slice(0, 10) }, persistence: { load: () => ({ status: 'valid', value: many }), save() {} } });
   const cards = createVocabWarmup({ SPEECH_LANGUAGES: {}, state, toast() {}, onReveal: ({ language, word }) => own.revisit(language, word) });
   const sentence = entry => entry.word === 'f0' ? { text: 'Il f0x ici.', range: [3, 6], title: 'La clé', stressed: 'f0\u0301x' } : null;
@@ -354,15 +354,20 @@ assert.equal(lookups().querySelector('.lookup-languages'), null, 'one language n
   const listed = lookups().querySelectorAll('.lookup-word').map(node => node.textContent);
   listed.forEach((_, n) => tick(n));
   assert.equal(write().textContent, 'Write a story with 10 words'); assert.ok(boxes().every(box => !box.disabled), 'no limit');
-  // All words are one tap away, the ticked ones stay ticked, and focus goes to the first new row.
-  const total = own.ranked('fr').length, more = () => lookups().querySelector('.lookup-all');
-  assert.ok(total > 10); assert.equal(more().textContent, `Show all words (${total})`);
+  // Show more adds ten; fewer than five left over come along. Ticked words stay ticked and focus goes to the first new row.
+  const more = () => lookups().querySelector('.lookup-more');
+  assert.match(more().textContent, /^Show more10 of 34$/);
   dom.dispatch(more(), 'click');
-  assert.equal(boxes().length, total); assert.equal(more(), null); assert.equal(dom.document.activeElement, boxes()[10]);
+  assert.equal(boxes().length, 20); assert.match(more().textContent, /20 of 34/); assert.equal(dom.document.activeElement, boxes()[10]);
+  assert.ok(boxes().slice(0, 10).every(box => box.checked));
+  dom.dispatch(more(), 'click');
+  assert.equal(boxes().length, 34, 'the last four are not left for another tap'); assert.equal(more(), null); assert.equal(dom.document.activeElement, boxes()[20]);
+  two.renderLookups(); assert.equal(boxes().length, 34, 'a repaint keeps the length');
   tick(10); assert.equal(write().textContent, 'Write a story with 11 words');
   two.endRevisit(); two.renderLookups(); if (!boxes().length) dom.dispatch(lookupTab('list'), 'click');
-  assert.equal(boxes()[10].checked, true, 'a picked word beyond the first ten stays in sight');
+  assert.equal(boxes().length, 20, 'a new visit starts short'); assert.equal(boxes()[10].checked, true, 'but shows every picked word');
   for (let n = 4; n <= 10; n++) tick(n, false);
+  two.renderLookups(); assert.equal(boxes().length, 20, 'unticking does not shorten the list');
   dom.dispatch(write(), 'click'); assert.deepEqual(sent[0], ['fr', listed.slice(0, 4)]);
   two.endRevisit(); two.renderLookups(); if (!boxes().length) dom.dispatch(lookupTab('list'), 'click');
   assert.equal(boxes().filter(box => box.checked).length, 4, 'nothing was taken: the picks stay');

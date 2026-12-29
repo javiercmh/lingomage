@@ -1102,7 +1102,7 @@ export default {
   'No words to revisit right now.': 'Aucun mot à revoir pour le moment.',
   'Go through them again': 'Les revoir encore une fois',
   'Pick words for a new story.': 'Choisis des mots pour une nouvelle histoire.',
-  'Show all words ({n})': 'Afficher tous les mots ({n})',
+  'Show more': 'Afficher plus',
   'Details: {word}': 'Détails : {word}',
   'Stop learning {language}?': 'Arrêter d’apprendre cette langue ({language}) ?',
   'Your stories, reading days and settings for this language stay.': 'Tes histoires, tes jours de lecture et tes réglages pour cette langue sont conservés.',

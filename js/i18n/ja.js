@@ -1102,7 +1102,7 @@ export default {
   'No words to revisit right now.': '今復習する言葉はありません。',
   'Go through them again': 'もう一度復習する',
   'Pick words for a new story.': '新しい物語に使う言葉を選べます。',
-  'Show all words ({n})': 'すべての言葉を表示（{n}）',
+  'Show more': 'もっと見る',
   'Details: {word}': '詳細：{word}',
   'Stop learning {language}?': '{language}の学習をやめますか？',
   'Your stories, reading days and settings for this language stay.': 'この言語の物語、読書した日、設定は残ります。',

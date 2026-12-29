@@ -1102,7 +1102,7 @@ export default {
   'No words to revisit right now.': 'Сейчас нет слов для повторения.',
   'Go through them again': 'Пройти ещё раз',
   'Pick words for a new story.': 'Выберите слова для новой истории.',
-  'Show all words ({n})': 'Показать все слова ({n})',
+  'Show more': 'Показать ещё',
   'Details: {word}': 'Подробнее: {word}',
   'Stop learning {language}?': 'Больше не изучать этот язык ({language})?',
   'Your stories, reading days and settings for this language stay.': 'Ваши истории, дни чтения и настройки этого языка сохранятся.',

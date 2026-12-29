@@ -198,7 +198,7 @@ export function createStatsView({
   });
   renderUsageStatus(usage.status);
   // "Worth another look" (PED-005): one language at a time, as revisit cards or as a short list.
-  const LOOKUP_LIMIT = 10; // rows before the learner asks for all
+  const LOOKUP_STEP = 10, LOOKUP_REST = 5; // rows shown at first and added by each Show more; fewer than LOOKUP_REST left over come along
   function renderLookupStatus(status) {
     const message = status.blocked ? localize(`${status.loadError} New lookups won't be saved until it loads.`)
       : status.saveError ? t("Couldn't save your lookups. They're kept until saving works.") : '';
@@ -216,7 +216,7 @@ export function createStatsView({
   // Cards (PED-009) and the list are separate tabs, because the list's meanings would give the answers away. Due cards
   // come first (learner decision, 2026-12-23). A language's round and tab last until the learner leaves Profile.
   let lookupLanguage = '', revisitSessions = 0;
-  const lookupTabs = new Map(), lookupPicks = new Map(), lookupAll = new Set(), rounds = new Map(); // language → {cards, view, fresh, done}
+  const lookupTabs = new Map(), lookupPicks = new Map(), lookupShown = new Map(), rounds = new Map(); // language → {cards, view, fresh, done}
   const lookupText = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value });
   const lookupButton = (className, label, onClick) => { const node = lookupText('button', className, label); node.type = 'button'; node.addEventListener('click', onClick); return node; };
   const localeFor = code => selectedLocale(code, state.languageLocales) || SPEECH_LANGUAGES[code] || code;
@@ -249,7 +249,7 @@ export function createStatsView({
   }
   function focusCard(code) { rounds.get(code)?.view.querySelector('.warmup-card')?.focus({ preventScroll: true }); }
   // Leaving Profile ends the rounds; the chosen language stays.
-  function endRevisit() { rounds.clear(); lookupTabs.clear(); lookupAll.clear(); }
+  function endRevisit() { rounds.clear(); lookupTabs.clear(); lookupShown.clear(); }
   function languageChips(codes) {
     const chips = lookupText('div', 'language-chips lookup-languages', '');
     chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', t('Filter by language'));
@@ -319,7 +319,10 @@ export function createStatsView({
     const text = lookupText;
     const ranked = signals.ranked(code), picked = lookupPicks.get(code) || new Set(); lookupPicks.set(code, picked);
     for (const word of [...picked]) if (!ranked.some(entry => entry.word === word)) picked.delete(word);
-    const all = lookupAll.has(code) || ranked.slice(LOOKUP_LIMIT).some(entry => picked.has(entry.word)), entries = all ? ranked : ranked.slice(0, LOOKUP_LIMIT);
+    let shown = Math.max(lookupShown.get(code) || LOOKUP_STEP, Math.ceil((ranked.findLastIndex(entry => picked.has(entry.word)) + 1) / LOOKUP_STEP) * LOOKUP_STEP); // a ticked word is never hidden
+    lookupShown.set(code, shown); // the list never shortens during a visit
+    if (ranked.length - shown < LOOKUP_REST) shown = ranked.length;
+    const entries = ranked.slice(0, shown);
     const list = text('ol', 'lookup-list lookup-picker', '');
     const write = lookupButton('primary-btn lookup-write', '', () => { if (writeWithWords(code, entries.map(entry => entry.word).filter(word => picked.has(word)))) picked.clear(); });
     const sync = () => {
@@ -340,10 +343,15 @@ export function createStatsView({
       list.append(row);
     }
     card.append(list);
-    if (entries.length < ranked.length) card.append(lookupButton('small-btn small-btn-quiet lookup-all', t('Show all words ({n})', { n: ranked.length.toLocaleString(appLanguage()) }), () => {
-      lookupAll.add(code); renderLookups();
-      $('lookups-content').querySelector('.lookup-picker').children[LOOKUP_LIMIT]?.querySelector('input')?.focus({ preventScroll: true }); // the first row that was hidden
-    }));
+    if (shown < ranked.length) {
+      const more = lookupButton('lookup-more', '', () => {
+        lookupShown.set(code, shown + LOOKUP_STEP); renderLookups();
+        $('lookups-content').querySelector('.lookup-picker').children[shown]?.querySelector('input')?.focus({ preventScroll: true }); // the first row that was hidden
+      });
+      more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      more.append(text('span', '', t('Show more')), text('span', 'lookup-count', t('{n} of {m}', { n: shown.toLocaleString(appLanguage()), m: ranked.length.toLocaleString(appLanguage()) })));
+      card.append(more);
+    }
     sync(); card.append(write);
   }
   // Detail for one row of "Worth another look": every meaning with its sentence, recent context
