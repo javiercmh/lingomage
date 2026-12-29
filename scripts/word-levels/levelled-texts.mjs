@@ -149,8 +149,8 @@ export async function levelledTexts(folder, {names = true} = {}) {
       if (rank >= 0) texts.push({language: 'ru', source, rank, text, names: russianNames(text)});
     }
   }
-  // French A1 and A2, German C1 and C2, Spanish B2 and C1. Last, so that of two copies the one of the older sources stays.
-  for (const {language, level, source, group, text} of collected('picked-exams.json', 'picked-texts.mjs')) texts.push({language, source, rank: CEFR.indexOf(level), text, group});
+  // French A1 and A2, German C1 and C2, Spanish B2 and C1, Russian C2. Last, so that of two copies the one of the older sources stays.
+  for (const {language, level, source, group, text} of collected('picked-exams.json', 'picked-texts.mjs')) texts.push({language, source, rank: CEFR.indexOf(level), text, group, ...(language === 'ru' ? {names: russianNames(text)} : {})});
   const kept = withoutCopies(texts);
   return names ? withNames(kept, collected('names.json', 'names.mjs')) : kept;
 }

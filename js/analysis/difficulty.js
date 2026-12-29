@@ -37,7 +37,7 @@ export const LEVEL_LINES = {
   es: [['A1', -0.388], ['A2', 0.802], ['B1', 2.592], ['B2–C1', 3.612], ['C2', 4.359]],
   fr: [['A1', -0.176], ['A2', 0.676], ['B1', 1.785], ['B2', 2.106], ['C1', 2.337], ['C2', 3.724]],
   ja: [['N5', -1.110], ['N4', -0.317], ['N3', 0.312], ['N2–C2', 2.212]],
-  ru: [['A1', -0.613], ['A2', 0.077], ['B1', 0.903], ['B2', 1.630], ['C1', 1.912], ['C2', 2.024]]
+  ru: [['A1', -0.613], ['A2', 0.077], ['B1', 0.903], ['B2', 1.630], ['C1', 1.912], ['C2', 2.104]]
 };
 // How far a published text typically lies from the line of its own level, in the language's difficulty score: the mean
 // distance per level, averaged over levels. Printed by level-scores.mjs; update it whenever LEVEL_LINES changes.

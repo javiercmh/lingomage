@@ -38,9 +38,9 @@ const mean = rank => {
   return Object.fromEntries(Object.keys(KEYS).map(key => [key, [0, 1].map(end => found.reduce((sum, item) => sum + item[key][end], 0) / found.length)]));
 };
 // Russian vocabulary comes from RU-CEFR-Short bundles at every level; sentences, clauses and variety come from whole
-// texts (MSU Media Library, exams of SPbGU and the University of Warsaw). C2 has only 12, below the 15 asked elsewhere:
+// texts (MSU Media Library, exams of SPbGU and the University of Warsaw, a TRKI-IV book). C2 has only 13, below the 15 asked elsewhere:
 // rough, but closer than the values of other languages it borrowed before (level-indicators.md, Russian).
-const RU_C2_TEXTS = 12;
+const RU_C2_TEXTS = 13;
 measured.ru = LEVELS.map((_, rank) => {
   const {variety: _v, ...fromBundles} = quantiles(bundles[rank], rank), borrowed = mean(rank), whole = ruWhole[rank];
   if (whole.length >= (rank === 5 ? RU_C2_TEXTS : 15)) {

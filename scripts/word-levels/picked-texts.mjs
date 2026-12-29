@@ -21,6 +21,9 @@ export const PICKED = [
   ]},
   {language: 'es', folder: 'es/b2-c1-candidates', out: [
     'El cambio climático', 'EE. UU. vuelve' // only the file name gives the level
+  ]},
+  {language: 'ru', folder: 'ru/c1-c2-candidates', out: [
+    'warsaw', 'ECL', 'spbu-trki' // not decided yet
   ]}
 ];
 
