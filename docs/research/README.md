@@ -8,7 +8,7 @@ demonstrated learning effectiveness.
 
 1. State a focused question and identify the relevant language, proficiency,
    learner population, and learning outcome.
-2. Use Consensus for finding and cross-checking research, then inspect original publications. Consensus is discovery assistance, not evidence. Verification with a Consensus search is required before adopting a new or materially revised research claim (see [learning change policy](#learning-change-policy)).
+2. Search the scientific literature to find and cross-check research, then inspect original publications. Any scholarly index will do, such as OpenAlex or Consensus; record which one and the query. Search tools and their summaries are discovery assistance, not evidence. A literature search is required before adopting a new or materially revised research claim (see [learning change policy](#learning-change-policy)).
 3. Prioritize relevant reviews and well-designed primary studies; consider
    contradictory findings and limits to applicability.
 4. Record the evidence before turning it into a learning rule.
@@ -41,7 +41,7 @@ Any change to learning behavior (prompts, reading support, difficulty, a new act
 - the intended learning outcome and how it would be evaluated (see the [evaluation gates](../evaluation/learning-evaluation-plan.md#evaluation-gates): reviewed quality, comprehension, delayed retention and transfer are different things, and AI scoring is not proof of learning);
 - the conditions under which the decision will be revisited.
 
-Before adopting a new or materially revised research claim, verify it with a Consensus search, including contradictory findings and applicability gaps, then inspect the original abstract (including verbatim abstracts in Consensus) or full text. If Consensus access is unavailable, adoption is blocked: record the gap, do not substitute another source for the check. AI-generated summaries without reading the abstract remain provisional secondary summaries and may be cited only with that label.
+Before adopting a new or materially revised research claim, verify it with a search of the scientific literature, including contradictory findings and applicability gaps, then inspect the original abstract (including verbatim abstracts in a scholarly index) or full text. If no scholarly index can be searched, adoption is blocked: record the gap; a general web search or a model's own knowledge does not replace the check. AI-generated summaries without reading the abstract remain provisional secondary summaries and may be cited only with that label.
 
 Review is due when relevant feature work starts, when major new evidence appears, or when an evaluation contradicts a recorded decision. Keep existing bibliography keys stable; add new keys rather than renaming.
 
