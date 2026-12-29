@@ -29,7 +29,7 @@ export function overallDifficulty(features, language) {
 // (scripts/evaluation/level-scores.mjs). Levels closer than the spread of a mean of three stories share a line, because the
 // score cannot tell them apart; C1 and C2 always do. Most of these texts are articles and exam passages, so stories tend
 // to land lower than their level, most of all from B1 on (docs/research/reading-time-difficulty.md#level-lines).
-// Changing a line also changes PUBLISHED_DISTANCE (scripts/evaluation/published-distance.mjs).
+// Changing a line also changes PUBLISHED_DISTANCE.
 export const LEVEL_LINES = {
   de: [['A1', -0.418], ['A2', 0.255], ['B1', 1.147], ['B2', 3.163], ['C1–C2', 3.627]],
   en: [['A1', -0.266], ['A2', 0.299], ['B1', 1.879], ['B2', 4.069], ['C1–C2', 5.167]],
@@ -38,6 +38,9 @@ export const LEVEL_LINES = {
   ja: [['N5', -1.110], ['N4', -0.317], ['N3', 0.312], ['N2–C2', 2.212]],
   ru: [['A1', -0.666], ['A2', 0.077], ['B1', 0.903], ['B2–C2', 1.746]]
 };
+// How far a published text typically lies from the line of its own level, in the language's difficulty score: the mean
+// distance per level, averaged over levels. Printed by level-scores.mjs; update it whenever LEVEL_LINES changes.
+export const PUBLISHED_DISTANCE = {de: 0.975, en: 1.235, es: 1.314, fr: 0.969, ja: 0.692, ru: 0.635};
 export const levelLines = language => LEVEL_LINES[String(language || '').slice(0, 2)] || null;
 // The score of the line that covers one level, such as C1 in C1–C2; null for an unknown language or level.
 const RANK = {A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5, N5: 0, N4: 1, N3: 2, N2: 3, N1: 4};

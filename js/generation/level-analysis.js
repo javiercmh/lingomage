@@ -1,7 +1,7 @@
 import { baseLanguage } from '../core/locales.js';
 import { frequencyMeasures, frequencyTokens, parseFrequencyList } from '../analysis/word-frequency.js';
 import { parseWordLevels } from '../analysis/word-levels.js';
-import { lineOfLevel } from '../analysis/difficulty.js';
+import { lineOfLevel, PUBLISHED_DISTANCE } from '../analysis/difficulty.js';
 import { narrationDifficulty } from '../analysis/text-features.js';
 import { analyzeText, compareWithRange, levelFindings, plainParts, sentencesOf } from '../analysis/level-check.js';
 
@@ -69,6 +69,9 @@ const NEAR_LINE = 0.35;
 // How far above its line a C1 draft must score to be made easier. The hardest tenth of the published C1 texts starts 1.25
 // (English) to 1.64 (French) above it (published-distances.json); the lowest of these serves every language.
 const FAR_ABOVE = 1.25;
+// How strongly a draft below its line is edited: slightly under one typical distance of published texts, far from two.
+// Without this the edits moved every draft about as much, so near ones went past the line and far ones fell short.
+const strengthOf = (below, language) => { const distance = below / PUBLISHED_DISTANCE[language]; return distance < 1 ? 'slight' : distance < 2 ? 'clear' : 'far'; };
 export function createLevelAnalysis({ readFile }) {
   let cached = null, ranges = null;
   function listsFor(language) {
@@ -95,7 +98,7 @@ export function createLevelAnalysis({ readFile }) {
       const ease = tooHard && { ...(usual && average > usual ? { sentenceLength: { average: Math.round(average), atMost: Math.round(usual) } } : {}), wordsAboveLevel: found.wordsAboveLevel, hardestSentences: found.hardestSentences };
       return {
         summary: { reads: comparison?.reads || 'unknown', outside: comparison?.measures || [], measures: analysis.measures, ...(scored ? { difficulty } : {}), ...(reaches === null ? {} : { reaches }), ...(tooHard ? { tooHard } : {}) },
-        findings: { ...found, ...(enrich ? { enrich } : {}), ...(ease ? { ease } : {}) }
+        findings: { ...found, ...(enrich ? { enrich: { ...enrich, strength: strengthOf(line - difficulty, language) } } : {}), ...(ease ? { ease } : {}) }
       };
     } catch { return null; }
   };

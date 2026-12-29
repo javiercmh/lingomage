@@ -97,6 +97,14 @@ for (const difficulty of ['B1', 'N3', 'N2', '']) assert.deepEqual((await run({di
     assert.equal(/basic words with more exact|find the plainest wording/.test(input.instructions), plain.includes('words')); assert.equal(/subordinate clauses/.test(input.instructions), plain.includes('sentences')); assert.equal(/sentenceLength says/.test(input.instructions), plain.includes('sentences'));
     assert.doesNotMatch(input.instructions, /undefined|\.\.|  /);
   }
+  // How strongly to edit: a near draft gets a light edit, a far one a thorough edit, and 'clear' the wording without a strength.
+  for (const difficulty of ['B2', 'C1', 'C2']) for (const plain of [['sentences'], ['words'], ['sentences', 'words']]) {
+    const base = {reads: 'easier', plain, ...(plain.includes('sentences') ? {sentenceLength: {average: 11, usual: 17}} : {})}, text = strength => polishInstructions('German', 'de-DE', difficulty, {...base, strength});
+    assert.equal(text('clear'), polishInstructions('German', 'de-DE', difficulty, base));
+    assert.match(text('slight'), /leave every other sentence exactly as it is/); assert.doesNotMatch(text('slight'), /[Mm]ost (?:narrated )?sentences|Work through the whole narration|sharpen it/);
+    assert.match(text('far'), /rework nearly every sentence/); assert.equal(/count the words/.test(text('far')), plain.includes('sentences'));
+    for (const strength of ['slight', 'far']) assert.doesNotMatch(text(strength), /undefined|\.\.|  /);
+  }
   // A C1 draft far above its line is made easier, although it reaches the line, and stays prose for adults.
   const ease = {sentenceLength: {average: 20, atMost: 17}, wordsAboveLevel: [{word: 'Bahnhof', times: 1, rare: true}], hardestSentences: []};
   const far = (await run({difficulty: 'C1', levelCheck: (op, prose) => { const value = scored('inside', true)(op, prose); return {...value, summary: {...value.summary, tooHard: true}, findings: {...value.findings, ease}}; }})).inputs[2];

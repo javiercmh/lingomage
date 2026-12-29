@@ -3,11 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {narrationDifficulty} from '../../js/analysis/text-features.js';
-import {lineOfLevel} from '../../js/analysis/difficulty.js';
+import {lineOfLevel, PUBLISHED_DISTANCE} from '../../js/analysis/difficulty.js';
 
-// How far a published text typically lies from the line of its own level, in the language's difficulty score: the mean
-// distance per level, averaged over levels. Printed by level-scores.mjs; update it whenever LEVEL_LINES changes.
-export const PUBLISHED_DISTANCE = {de: 0.975, en: 1.235, es: 1.314, fr: 0.969, ja: 0.692, ru: 0.635};
+export {PUBLISHED_DISTANCE};
 // Every published text's distance from its line, per language and level, sorted. Written by level-scores.mjs --write.
 export const loadPublished = () => JSON.parse(fs.readFileSync(new URL('./published-distances.json', import.meta.url), 'utf8')).languages;
 const LEVELS = [['A1', 'N5'], ['A2', 'N4'], ['B1', 'N3'], ['B2', 'N2'], ['C1', 'N1'], ['C2']];

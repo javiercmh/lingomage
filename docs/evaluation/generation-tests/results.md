@@ -506,7 +506,28 @@ Question: can a C1 draft that is far too hard be brought back into the published
 
 All three moved from outside the published range to inside, at the same length. With these edits and the N1 rule applied to its two earlier N1 stories, Neon would have 98 of 105 stories inside, error 0.65 and bias 0.27 too hard, within what published texts get. Read by one AI model, no native reader: events, speech, idioms and endings stayed. The sentences became shorter than asked for (12 words in Russian, 17 in English), and a few Russian passages read choppily.
 
-Limits: three edits by one model, on the drafts that prompted the rule.
+Limits: three edits by one model, on the drafts that prompted the rule. The edits were told to write US English, which benchmark stories are not, so British words also changed in the English story.
+
+### How strongly to edit
+
+Question: does telling the editor how far a draft lies from its level bring the result closer? The saved edits of GPT-6.2 Sol (low) at B2 and above moved slightly easy drafts (under one unit of distance) by 0.98 on average, easy ones by 1.11 and far too easy ones by 1.58, so near drafts went past the line and far ones fell short. Prompt 2026-12-29.5 names three strengths. Eight saved drafts were edited again, 2026-12-29:
+
+| | Draft | Saved edit | New edit |
+| --- | --- | --- | --- |
+| Slight: Sol, German C2 fishing | −0.98 | 0.66 | −0.53 |
+| Slight: Sol, French B2 phone | −0.98 | 0.61 | −0.46 |
+| Slight: Neon, German C2 phone | −0.48 | 0.55 | 0.07 |
+| Slight: Neon, English C1 phone | −0.48 | 0.43 | 0.14 |
+| Slight: Neon, French B2 birthday | −0.28 | 0.46 | 0.13 |
+| Far: Sol, English C2 phone | −2.62 | −1.36 | −1.17 |
+| Far: Sol, English C2 fishing | −2.55 | −1.29 | −0.92 |
+| Far: Sol, English B2 phone | −2.75 | −1.30 | −1.27 |
+
+- **Slight works:** the error falls from 0.54 to 0.27, closer in all five, and 83 to 94% of the sentences stay as they were.
+- **Far helps a little:** 1.32 to 1.12; one of the two C2 stories moves inside the published range, and B2 stays the same. Sentences reach 14 to 16 words, where 16 (B2) and 19 (C2) are usual.
+- **Reading** (one AI model, no native reader): events and endings stayed. The light edits are hard to notice; one French line of speech lost its colloquial dropped *ne*. In one far edit, gestures became tags after speech (“Len said, putting …”), which reads somewhat mechanically.
+
+Limits: one edit per draft. Neon edited at high effort, its saved edits at medium. The edits were told a locale (US English for English), which benchmark stories are not, so British words also changed.
 
 ## Gemini equivalent of GPT-6.2 Sol low (2026-12-08)
 

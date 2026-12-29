@@ -57,10 +57,10 @@ for (const language of [...new Set(texts.map(text => text.language))].sort()) {
   console.log(`${language}: [${lines.map(line => `['${nameOf(line, language)}', ${line.score.toFixed(3)}]`).join(', ')}]  (${own.length} texts; three unseen ones: ${Math.round(right / total * 100)}% nearest to their own line, ${Math.round(near / total * 100)}% within one)`);
 }
 
-// PUBLISHED_DISTANCE of published-distance.mjs, and the distances behind it in that unit: what stories are held against.
+// PUBLISHED_DISTANCE of js/analysis/difficulty.js, and the distances behind it in that unit: what stories are held against.
 const raw = distances(places), spread = Object.fromEntries(Object.entries(raw.languages).map(([language, found]) => [language, found.error]));
 console.log(`\nPUBLISHED_DISTANCE: {${Object.entries(spread).map(([language, value]) => `${language}: ${value.toFixed(3)}`).join(', ')}}`);
-if (Object.entries(spread).some(([language, value]) => value.toFixed(3) !== PUBLISHED_DISTANCE[language]?.toFixed(3))) console.log('PUBLISHED_DISTANCE in published-distance.mjs is out of date.');
+if (Object.entries(spread).some(([language, value]) => value.toFixed(3) !== PUBLISHED_DISTANCE[language]?.toFixed(3))) console.log('PUBLISHED_DISTANCE in js/analysis/difficulty.js is out of date.');
 const saved = {};
 for (const {language, level, distance} of places) ((saved[language] ??= {})[level] ??= []).push(Number((distance / spread[language]).toFixed(3)));
 for (const levels of Object.values(saved)) for (const values of Object.values(levels)) values.sort((a, b) => a - b);

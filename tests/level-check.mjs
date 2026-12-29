@@ -186,6 +186,11 @@ assert.deepEqual(polishFindings('B1', {findings: {reads: 'easier'}}), {reads: 'e
   // Just below the line that N2 and N1 share, a draft reaches N1 only; Japanese C2 is never judged against it.
   const reaches = (level, short) => createLevelAnalysis({readFile})({language: 'ja', input: {difficulty: level}}, {title: '', story: '彼は窓の外を静かに眺めていた。'.repeat(short) + '長い会議が終わったあと、彼は誰もいない廊下を歩きながら、昨日の約束を思い出していた。'.repeat(2) + '古い商店街の角にある小さな喫茶店で、彼女は冷めかけた珈琲を前にしたまま、届かなかった手紙の意味を長いあいだ考え続けていた。'}).summary.reaches;
   assert.deepEqual([reaches('N1', 2), reaches('N2', 2), reaches('C2', 2), reaches('N1', 3)], [true, false, undefined, false]);
+  // The further a draft lies below its line, the stronger the edit it asks for.
+  const strength = (level, story) => createLevelAnalysis({readFile})({language: 'de', input: {difficulty: level}}, {title: '', story}).findings.enrich?.strength;
+  const plainStory = 'Mia sieht einen Karton und nimmt ihn mit nach Hause. '.repeat(6), richer = 'Die Verkäuferin legte den Karton auf den Tisch, weil sie wusste, dass der alte Nachbar noch einmal zurückkommen würde. '.repeat(4);
+  assert.deepEqual([strength('C1', plainStory), strength('A2', plainStory)], ['far', undefined]);
+  assert.ok(['slight', 'clear', undefined].includes(strength('B2', richer)));
   // Only a C1 text far above its line is too hard; its findings then carry the usual sentence length.
   const dense = 'Ungeachtet der unverkennbaren Zerknirschung, die sich in den verhärmten Gesichtszügen des Nachlassverwalters abzeichnete, beharrte die betagte Antiquarin, deren Langmut sprichwörtlich war, auf der unverzüglichen Rückerstattung der veruntreuten Kostbarkeiten. '.repeat(4);
   const hard = (level, story) => createLevelAnalysis({readFile})({language: 'de', input: {difficulty: level}}, {title: '', story});
