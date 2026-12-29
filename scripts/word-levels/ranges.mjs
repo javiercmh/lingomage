@@ -38,11 +38,12 @@ const mean = rank => {
   return Object.fromEntries(Object.keys(KEYS).map(key => [key, [0, 1].map(end => found.reduce((sum, item) => sum + item[key][end], 0) / found.length)]));
 };
 // Russian vocabulary comes from RU-CEFR-Short bundles at every level; sentences, clauses and variety come from whole
-// texts (MSU Media Library and SPbGU TRKI exams) where a level has at least 15 of them (A1 to C1), falling back to
-// borrowed values at C2.
+// texts (MSU Media Library, exams of SPbGU and the University of Warsaw). C2 has only 12, below the 15 asked elsewhere:
+// rough, but closer than the values of other languages it borrowed before (level-indicators.md, Russian).
+const RU_C2_TEXTS = 12;
 measured.ru = LEVELS.map((_, rank) => {
   const {variety: _v, ...fromBundles} = quantiles(bundles[rank], rank), borrowed = mean(rank), whole = ruWhole[rank];
-  if (whole.length >= 15) {
+  if (whole.length >= (rank === 5 ? RU_C2_TEXTS : 15)) {
     const {above: _a, atLevel: _l, ...fromWhole} = quantiles(whole, rank);
     return {texts: bundles[rank].length + whole.length, ...borrowed, ...fromBundles, ...fromWhole};
   }
@@ -76,8 +77,8 @@ for (const [language, levels] of Object.entries(languages)) for (const rank of [
   const pool = language === 'ru' && ruWhole[rank].length >= 15 ? ruWhole[rank] : found[language][rank];
   levels[rank].sentenceAim = round(quantile(pool.map(item => item.sentenceWords).filter(Number.isFinite), 0.5), 1);
 }
-// What a plain B2, C1 or C2 draft is enriched towards: the middle published text of the level. Russian has only five whole
-// C2 texts, so C1 stands in. plainZipf: words commoner than this are plain even at C2 (plainParts). Not used for Japanese.
+// What a plain B2, C1 or C2 draft is enriched towards: the middle published text of the level. Russian C2 still aims at its
+// C1 texts: with its own 12, much rarer words would be asked for, which no story has tested. plainZipf: words commoner than this are plain even at C2 (plainParts). Not used for Japanese.
 for (const [language, levels] of Object.entries(languages)) if (language !== 'ja') for (const rank of [3, 4, 5]) {
   const pool = language === 'ru' ? ruWhole[Math.min(rank, 4)] : found[language][rank], middle = (key, places, share = 0.5) => round(quantile(pool.map(item => item[key]).filter(Number.isFinite), share), places);
   levels[rank].middle = {sentenceWords: middle('sentenceWords', 1), contentZipf: middle('contentZipf', 3), ...(rank === 5 ? {plainZipf: middle('contentZipf', 3, 0.75)} : {})};
