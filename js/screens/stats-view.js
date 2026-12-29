@@ -198,8 +198,7 @@ export function createStatsView({
   });
   renderUsageStatus(usage.status);
   // "Worth another look" (PED-005): one language at a time, as revisit cards or as a short list.
-  const LOOKUP_LIMIT = 10;
-  const PICK_LIMIT = 5; // as many words as a story plan holds
+  const LOOKUP_LIMIT = 10; // rows before the learner asks for all
   function renderLookupStatus(status) {
     const message = status.blocked ? localize(`${status.loadError} New lookups won't be saved until it loads.`)
       : status.saveError ? t("Couldn't save your lookups. They're kept until saving works.") : '';
@@ -217,7 +216,7 @@ export function createStatsView({
   // Cards (PED-009) and the list are separate tabs, because the list's meanings would give the answers away. Due cards
   // come first (learner decision, 2026-12-23). A language's round and tab last until the learner leaves Profile.
   let lookupLanguage = '', revisitSessions = 0;
-  const lookupTabs = new Map(), lookupPicks = new Map(), rounds = new Map(); // language → {cards, view, fresh, done}
+  const lookupTabs = new Map(), lookupPicks = new Map(), lookupAll = new Set(), rounds = new Map(); // language → {cards, view, fresh, done}
   const lookupText = (tag, className, value) => Object.assign(document.createElement(tag), { className, textContent: value });
   const lookupButton = (className, label, onClick) => { const node = lookupText('button', className, label); node.type = 'button'; node.addEventListener('click', onClick); return node; };
   const localeFor = code => selectedLocale(code, state.languageLocales) || SPEECH_LANGUAGES[code] || code;
@@ -250,7 +249,7 @@ export function createStatsView({
   }
   function focusCard(code) { rounds.get(code)?.view.querySelector('.warmup-card')?.focus({ preventScroll: true }); }
   // Leaving Profile ends the rounds; the chosen language stays.
-  function endRevisit() { rounds.clear(); lookupTabs.clear(); }
+  function endRevisit() { rounds.clear(); lookupTabs.clear(); lookupAll.clear(); }
   function languageChips(codes) {
     const chips = lookupText('div', 'language-chips lookup-languages', '');
     chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', t('Filter by language'));
@@ -314,18 +313,19 @@ export function createStatsView({
     if (round) end.append(lookupButton('small-btn small-btn-quiet', t('Go through them again'), () => start(round.cards)));
     card.append(end);
   }
-  // The list doubles as a picker: ticked words go into the Create prompt. Picks last until they are used.
+  // The list doubles as a picker: ticked words, as many as the learner wants, go into the Create prompt. Picks last
+  // until they are used, so all words are listed again while one beyond the first rows is picked.
   function renderLookupList(card, code) {
     const text = lookupText;
-    const entries = signals.ranked(code, LOOKUP_LIMIT), picked = lookupPicks.get(code) || new Set(); lookupPicks.set(code, picked);
-    for (const word of [...picked]) if (!entries.some(entry => entry.word === word)) picked.delete(word);
-    const list = text('ol', 'lookup-list lookup-picker', ''), boxes = [];
+    const ranked = signals.ranked(code), picked = lookupPicks.get(code) || new Set(); lookupPicks.set(code, picked);
+    for (const word of [...picked]) if (!ranked.some(entry => entry.word === word)) picked.delete(word);
+    const all = lookupAll.has(code) || ranked.slice(LOOKUP_LIMIT).some(entry => picked.has(entry.word)), entries = all ? ranked : ranked.slice(0, LOOKUP_LIMIT);
+    const list = text('ol', 'lookup-list lookup-picker', '');
     const write = lookupButton('primary-btn lookup-write', '', () => { if (writeWithWords(code, entries.map(entry => entry.word).filter(word => picked.has(word)))) picked.clear(); });
     const sync = () => {
-      for (const box of boxes) box.disabled = !box.checked && picked.size >= PICK_LIMIT;
       write.hidden = !picked.size; write.textContent = tn(picked.size, 'Write a story with {n} word', 'Write a story with {n} words');
     };
-    card.append(text('p', 'helper lookup-hint', t('Pick up to {n} words for a new story.', { n: PICK_LIMIT })));
+    card.append(text('p', 'helper lookup-hint', t('Pick words for a new story.')));
     for (const entry of entries) {
       const row = text('li', 'lookup-item', ''), words = text('span', 'lookup-text', ''), word = text('span', 'lookup-word', entry.word); word.lang = localeFor(code);
       words.append(word);
@@ -333,13 +333,17 @@ export function createStatsView({
       const open = lookupButton('lookup-open', '', () => openLookupDetail(code, entry.key, open)); open.dataset.lookup = entry.key;
       const label = text('label', 'lookup-pick', ''), box = document.createElement('input'); box.type = 'checkbox'; box.checked = picked.has(entry.word);
       box.addEventListener('change', () => { if (box.checked) picked.add(entry.word); else picked.delete(entry.word); sync(); });
-      boxes.push(box); label.append(box, words);
+      label.append(box, words);
       open.setAttribute('aria-label', t('Details: {word}', { word: entry.word }));
       open.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
       row.append(label, open);
       list.append(row);
     }
     card.append(list);
+    if (entries.length < ranked.length) card.append(lookupButton('small-btn small-btn-quiet lookup-all', t('Show all words ({n})', { n: ranked.length.toLocaleString(appLanguage()) }), () => {
+      lookupAll.add(code); renderLookups();
+      $('lookups-content').querySelector('.lookup-picker').children[LOOKUP_LIMIT]?.querySelector('input')?.focus({ preventScroll: true }); // the first row that was hidden
+    }));
     sync(); card.append(write);
   }
   // Detail for one row of "Worth another look": every meaning with its sentence, recent context

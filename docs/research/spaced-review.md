@@ -33,6 +33,15 @@ Review date: 2026-10-19. Scoped, not systematic. Discovery used Consensus search
 
 `uchiharaEtAl2019Repetition` ([DOI](https://doi.org/10.1111/lang.12343); Language Learning 69(3)): abstract checked. 26 studies, 45 effect sizes, N = 1,918, correlational. Medium association (r = .34) between encounters and incidental learning. Moderators included learner variables (age, vocabulary knowledge), treatment variables (spacing, visual support, engagement, range of encounters) and methodological features. `webbEtAl2023IncidentalMetaAnalysis` ([DOI](https://doi.org/10.1017/S0261444822000507); Language Teaching 56(2)): abstract re-checked; the earlier review records full-text methods. Reading gains were partial and heterogeneous (17% immediate, 15% delayed for reading), with spacing listed among moderators. Neither study sets a required number of encounters or tests reuse across AI-generated stories.
 
+## How many words at once
+
+Searched 2026-12-29 in OpenAlex and Consensus: does practising a few words at a time teach more than practising many? All four read as abstracts only.
+
+- **Small sets have no advantage of their own.** With equal spacing, sets of 4, 10 and 20 English words were learned about equally well; spacing mattered more (`nakataWebb2016PartWhole`, [DOI](https://doi.org/10.1017/s0272263115000236)). One large stack of flashcards beat four small ones, because it spaces the repetitions, although most participants believed the opposite (`kornell2009Flashcards`, [DOI](https://doi.org/10.1002/acp.1537)).
+- **In reading,** learners of German learned more words the more new words a text held, up to one in fifteen, without a consistent effect on comprehension, time or enjoyment (`holley1973WordDensity`, [DOI](https://doi.org/10.1111/j.1944-9720.1973.tb02613.x)). One old study; it says nothing about denser texts.
+- **Choosing the words oneself** went with more motivation and engagement in the task over 14 weeks than set words (`wangEtAl2015Choice`, [DOI](https://doi.org/10.30397/tjtesol.201509_12(2).0001)). It did not change the general attitude to learning English.
+- **Limits:** flashcards are not stories. Many words in one story leave fewer uses of each, and [repeated encounters](#repeated-encounters-in-reading) go with learning. No study found tests how many chosen words a generated story should hold, so none supports a limit or a recommended number.
+
 ## Applicability and gaps
 
 - **Direct evidence:** none evaluating LingoMage, its AI-generated stories or an in-app review feature. Some studies involve Japanese as a target language; that does not validate this app or establish generalization across all four targets.

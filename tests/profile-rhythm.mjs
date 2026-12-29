@@ -347,15 +347,22 @@ assert.equal(lookups().querySelector('.lookup-languages'), null, 'one language n
   assert.equal(lookups().querySelector('.small-btn-strong').textContent, 'Revisit 5 words');
   assert.equal(dom.document.activeElement, lookups().querySelector('.small-btn-strong'));
   dom.dispatch(lookupTab('list'), 'click');
-  // The list is a picker for a new story: at most five words, in list order, kept until Create has taken them.
+  // The list is a picker for a new story: any number of words, in list order, kept until Create has taken them.
   const boxes = () => lookups().querySelectorAll('input'), tick = (n, on = true) => { boxes()[n].checked = on; dom.dispatch(boxes()[n], 'change'); };
   const write = () => lookups().querySelector('.lookup-write');
   assert.equal(boxes().length, 10); assert.equal(write().hidden, true);
   const listed = lookups().querySelectorAll('.lookup-word').map(node => node.textContent);
-  [4, 0, 1, 2, 3].forEach(n => tick(n));
-  assert.equal(write().textContent, 'Write a story with 5 words');
-  assert.equal(boxes()[5].disabled, true); assert.equal(boxes()[0].disabled, false);
-  tick(4, false); assert.equal(boxes()[5].disabled, false);
+  listed.forEach((_, n) => tick(n));
+  assert.equal(write().textContent, 'Write a story with 10 words'); assert.ok(boxes().every(box => !box.disabled), 'no limit');
+  // All words are one tap away, the ticked ones stay ticked, and focus goes to the first new row.
+  const total = own.ranked('fr').length, more = () => lookups().querySelector('.lookup-all');
+  assert.ok(total > 10); assert.equal(more().textContent, `Show all words (${total})`);
+  dom.dispatch(more(), 'click');
+  assert.equal(boxes().length, total); assert.equal(more(), null); assert.equal(dom.document.activeElement, boxes()[10]);
+  tick(10); assert.equal(write().textContent, 'Write a story with 11 words');
+  two.endRevisit(); two.renderLookups(); if (!boxes().length) dom.dispatch(lookupTab('list'), 'click');
+  assert.equal(boxes()[10].checked, true, 'a picked word beyond the first ten stays in sight');
+  for (let n = 4; n <= 10; n++) tick(n, false);
   dom.dispatch(write(), 'click'); assert.deepEqual(sent[0], ['fr', listed.slice(0, 4)]);
   two.endRevisit(); two.renderLookups(); if (!boxes().length) dom.dispatch(lookupTab('list'), 'click');
   assert.equal(boxes().filter(box => box.checked).length, 4, 'nothing was taken: the picks stay');
