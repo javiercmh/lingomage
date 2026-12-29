@@ -81,6 +81,13 @@ BASICS = {
 }
 
 
+# The stems of a Japanese verb before ます and before て or た, by its last syllable.
+GODAN = {'う': 'いっ', 'く': 'きい', 'ぐ': 'ぎい', 'す': 'し', 'つ': 'ちっ', 'ぬ': 'にん', 'ぶ': 'びん', 'む': 'みん', 'る': 'りっ'}
+# Everyday spellings that the JLPT list lacks, and greetings of the first lessons that it puts at N3 or N2.
+JAPANESE_SPELLINGS = {'友達': ['友だち'], '子供': ['子ども'], '僕': ['ぼく']}
+JAPANESE_BASICS = 'おはよう こんにちは こんばんは さようなら おやすみなさい ありがとう すみません'.split()
+
+
 def normalize(word, language):
     """The same key as normalizeWord in js/analysis/word-frequency.js."""
     word = unicodedata.normalize('NFKC' if language == 'ja' else 'NFC', word.strip()).lower()
@@ -128,7 +135,7 @@ def japanese(path, tokens):
                 # A short reading is too often another word: はし is a bridge and chopsticks.
                 if single(key) and (form == word or len(key) > 2):
                     levels[key] = min(5 - entry['level'], levels.get(key, 9))
-    tagger, forms = MeCab.Tagger(ipadic.MECAB_ARGS), {}
+    tagger, forms, known = MeCab.Tagger(ipadic.MECAB_ARGS), {}, set(tokens)
     for token in tokens:
         nodes = [line.split('\t') for line in tagger.parse(token).splitlines() if '\t' in line]
         if len(nodes) != 1:
@@ -140,6 +147,24 @@ def japanese(path, tokens):
         base = normalize(features[6], 'ja') if len(features) > 6 else '*'
         if base != '*' and base != token:
             forms.setdefault(base, set()).add(token)
+    for word in levels:
+        # MeCab reads many verb stems that stand alone as nouns (歩き, 泣き), so they are built here. Only for verbs
+        # written with a kanji: かり can be more than a form of かりる.
+        nodes = [line.split('\t')[1].split(',') for line in tagger.parse(word).splitlines() if '\t' in line]
+        if len(nodes) != 1 or nodes[0][:2] != ['動詞', '自立'] or nodes[0][6] != word or not any('一' <= c <= '鿿' for c in word):
+            continue
+        kind, endings = nodes[0][4], GODAN.get(word[-1], '')
+        if kind.startswith('五段'):
+            # 行く makes 行って, not 行いて.
+            stems = [word[:-1] + ending for ending in (endings[0] + 'っ' if '促音便' in kind and word[-1] == 'く' else endings)]
+        else:
+            stems = [word[:-1]] if kind.startswith('一段') else []
+        # 強い is an adjective, not a stem of 強いる.
+        forms.setdefault(word, set()).update(stem for stem in stems if len(stem) > 1 and stem in known and '\t形容詞' not in tagger.parse(stem))
+    for word, spellings in JAPANESE_SPELLINGS.items():
+        forms.setdefault(word, set()).update(spellings)
+    for word in JAPANESE_BASICS:
+        levels[word] = 0
     return levels, forms
 
 

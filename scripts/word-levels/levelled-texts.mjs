@@ -1,7 +1,8 @@
 // The texts that people gave a level, read the same way for the ranges (ranges.mjs) and for comparing measures
 // (scripts/evaluation/level-measures.mjs). They are downloaded into a local folder and never committed.
 // Japanese needs <folder>/ja.json from japanese-readers.py and <folder>/ja-exams.json from japanese-exams.py first, and
-// French needs <folder>/fr-exams.json from french-texts.py.
+// French needs <folder>/fr-exams.json from french-texts.py. Names in the texts come from <folder>/names.json (names.mjs).
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -83,8 +84,17 @@ export function withoutCopies(texts) {
   return texts.filter((_, index) => !dropped.has(index));
 }
 
-// [{language, source, rank, text, names?, group?}], rank 0 for A1 or N5. Texts of one group come from the same exam.
-export async function levelledTexts(folder) {
+// Published texts come without a list of their names, which would count as hard words. names.json keeps those found, by textKey.
+export const textKey = ({language, text}) => crypto.createHash('sha256').update(`${language} ${text}`).digest('hex').slice(0, 16);
+export function withNames(texts, found) {
+  const missing = texts.filter(item => !found[textKey(item)]).length;
+  if (missing) throw Error(`${missing} texts have no names yet: run scripts/word-levels/names.mjs again.`);
+  return texts.map(item => ({...item, names: [...new Set([...(item.names || []), ...found[textKey(item)]])]}));
+}
+
+// [{language, source, rank, text, names, group?}], rank 0 for A1 or N5. Texts of one group come from the same exam.
+// names: false leaves out the names of names.json, for the script that finds them.
+export async function levelledTexts(folder, {names = true} = {}) {
   const texts = [], collected = (name, script) => {
     const file = path.join(folder, name);
     if (!fs.existsSync(file)) throw Error(`Missing ${file}: run scripts/word-levels/${script} first.`);
@@ -138,5 +148,6 @@ export async function levelledTexts(folder) {
       if (rank >= 0) texts.push({language: 'ru', source, rank, text, names: russianNames(text)});
     }
   }
-  return withoutCopies(texts);
+  const kept = withoutCopies(texts);
+  return names ? withNames(kept, collected('names.json', 'names.mjs')) : kept;
 }

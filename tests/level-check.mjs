@@ -27,7 +27,7 @@ for (const [language, easy, hard] of [
   ['en', ['went', 'children', 'I’m', 'don’t', 'here’s'], ['parcel', 'shopkeeper', 'counter']],
   ['es', ['dijeron', 'tengo', 'cuántos'], ['etiqueta', 'mostrador']],
   ['ru', ['пошёл', 'моего', 'друзья', 'сказала'], ['перепутал', 'прилавке']],
-  ['ja', ['食べ', '買い', '友達', 'は'], ['受け取り', '行き先']]
+  ['ja', ['食べ', '買い', '友達', 'は', '歩き', '洗い', '友だち', 'こんにちは'], ['受け取り', '行き先']]
 ]) {
   for (const word of easy) assert.ok(lists[language].words.lookup(word).level === 0, `${word} is a first-level word`);
   for (const word of hard) assert.ok(lists[language].words.lookup(word).level > 0, `${word} is above the first level`);
@@ -130,6 +130,8 @@ assert.equal(compareWithRange(plain, 'it', 'A1', ranges), null);
 assert.deepEqual(ranges.languages.ru.map(item => Boolean(item.assumed?.includes('sentenceWords'))), [false, false, false, false, false, true]); assert.ok(ranges.languages.ru.every(item => !item.assumed?.includes('above')));
 // Spanish is measured at every level. Its A1 limits hold back a draft with short sentences but too many hard words.
 assert.ok(ranges.languages.es.every(item => item.texts >= 15 && !item.assumed));
+assert.deepEqual(ranges.languages.ja.map(item => Boolean(item.assumed)), [true, true, false, false, false, true], 'Japanese vocabulary is measured from N3 to N1');
+assert.equal(lists.ja.words.lookup('強い').lemma, '強い', 'an adjective is no stem of 強いる');
 assert.deepEqual(compareWithRange({...plain, above: 0.06}, 'es', 'A1', ranges).measures, ['above']);
 // Japanese sentence lengths come from graded readers: nine words a sentence is usual at N4 and long at N5.
 const japanese = {above: 0.03, atLevel: 0.05, sentenceWords: 9, longSentence: 13, variety: 0.6};

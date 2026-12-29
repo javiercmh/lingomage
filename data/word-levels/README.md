@@ -19,5 +19,5 @@ This folder is licensed differently from the rest of LingoMage. The German, Engl
 
 - German, English, Spanish and French: the sources give a word's frequency in textbooks of each level. A word gets the first level where it occurs at least 10 times per million words and at least 15% as often as at its most frequent level; other words are left out. Parts of speech are merged; French *œ* is written *oe*.
 - Russian: the list's own levels; a word with several levels keeps the lowest; ё is written е.
-- Japanese: the list's own levels, for the word and for readings longer than two characters. Particles, auxiliaries and endings are added at N5. The official JLPT publishes no vocabulary lists.
+- Japanese: the list's own levels, for the word and for readings longer than two characters. Particles, auxiliaries, endings and a few greetings are added at N5 (`JAPANESE_BASICS` in the build script). The official JLPT publishes no vocabulary lists.
 - All but Japanese: a short list of numbers, pronouns and question words is added at A1 (`BASICS` in the build script).

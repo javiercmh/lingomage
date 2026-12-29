@@ -1,6 +1,6 @@
 // Builds data/level-ranges.json from texts that people gave a CEFR level (development only; the texts are downloaded,
 // never committed). Run: node scripts/word-levels/ranges.mjs .reference-texts/levelled
-// levelled-texts.mjs names the scripts that collect the Japanese and French texts first.
+// levelled-texts.mjs names the scripts that collect the Japanese and French texts and the names in all texts first.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -51,13 +51,16 @@ measured.ru = LEVELS.map((_, rank) => {
   return {texts: bundles[rank].length, assumed: short ? ['variety'] : ['sentenceWords', 'longSentence', 'clauses', 'variety'], ...borrowed, ...fromBundles};
 });
 // Japanese sentence lengths are measured on graded readers (N5 to N3) and official exam passages (N3 to N1). The JLPT ends
-// there: the app's C2 scales the borrowed values by N1 and keeps a wide upper end, as fiction for adults runs longer still. Vocabulary stays borrowed everywhere: readers explain rare words with pictures and
-// count names as hard words, so their limit would let hard stories through.
+// there: the app's C2 scales the borrowed values by N1 and keeps a wide upper end, as fiction for adults runs longer still.
+// Vocabulary is measured from N3 to N1. The N5 and N4 books explain rare words with pictures, so their own limit would let
+// hard stories through, and C2 has no texts: LingoMage sets those limits itself. No vocabulary value comes from another language.
+const JA_WORDS = {0: {above: [0, 0.08], atLevel: [1, 1]}, 1: {above: [0, 0.117], atLevel: [0.057, 1]}, 5: {above: [0, 0.098], atLevel: [0.034, 1]}};
 const SENTENCES = ['sentenceWords', 'longSentence'], JA_UNITS = 1.6, top = readers.findLastIndex(list => list.length >= 15);
 measured.ja = LEVELS.map((_, rank) => {
   const borrowed = mean(rank), books = readers[rank], own = books.length >= 15 ? quantiles(books, rank) : null, highest = quantiles(readers[top]);
   const sentences = Object.fromEntries(SENTENCES.map(key => [key, own?.[key] || borrowed[key].map((value, end) => end && rank > 3 ? value * JA_UNITS : value * highest[key][end] / mean(top)[key][end])]));
-  return {...(own ? {texts: books.length} : {}), assumed: own ? ['above', 'atLevel', 'variety'] : true, ...borrowed, ...sentences};
+  const {variety} = own || highest;
+  return {...(own ? {texts: books.length} : {}), ...(own && !JA_WORDS[rank] ? {} : {assumed: own ? ['above', 'atLevel'] : true}), ...(own || borrowed), variety, ...sentences, ...JA_WORDS[rank]};
 });
 for (const levels of Object.values(measured)) {
   levels.forEach((item, rank) => { if (!item) levels[rank] = structuredClone({...levels[rank - 1], assumed: true, texts: undefined}); });
@@ -81,7 +84,7 @@ for (const [language, levels] of Object.entries(languages)) if (language !== 'ja
 const lines = Object.entries(languages).map(([language, levels]) => `    "${language}": [\n${levels.map(item => `      ${JSON.stringify(item)}`).join(',\n')}\n    ]`);
 fs.writeFileSync(path.join(DATA, 'level-ranges.json'), `{
   "version": ${JSON.stringify(LEVEL_CHECK_VERSION)},
-  "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; sentenceAim is the median sentence length of A2, B1, N4 or N3; middle holds the medians of B2, C1 and C2, and plainZipf the 75th percentile at C2; assumed marks values borrowed from other languages or levels (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
+  "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; sentenceAim is the median sentence length of A2, B1, N4 or N3; middle holds the medians of B2, C1 and C2, and plainZipf the 75th percentile at C2; assumed marks values borrowed from other languages or levels or set by LingoMage (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
   "languages": {\n${lines.join(',\n')}\n  }
 }\n`);
 for (const [language, levels] of Object.entries(languages)) levels.forEach((item, rank) => console.log(language, LEVELS[rank], JSON.stringify(item)));
