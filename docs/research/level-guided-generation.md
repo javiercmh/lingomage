@@ -52,6 +52,16 @@ No study was found that sets a length for beginning readers (search above: abstr
 
 Limits: the sources mix exam passages, sample chapters and whole booklets, some with two or three texts. The rule was chosen after seeing the figures. It describes what publishers do and says nothing about comprehension, motivation or learning.
 
+## Japanese polite and plain style at N5 and N4 (2026-12-29)
+
+Normal OpenAlex and Consensus search (not a systematic review). Hmeljak Sangawa (2016) and Tabata-Sandom (2013) were read via Consensus full-text excerpts; all other studies below were read as abstracts only.
+
+- **No direct study** was found comparing `です/ます` vs plain (`だ/である`) narration, or an all-polite vs mixed diet of stories, on N5/N4 reading comprehension or learning.
+- **Beginner simplification and graded readers** favor `です/ます` first for readability: Hmeljak Sangawa (2016, [DOI](https://doi.org/10.4312/ala.6.1.9-33)) found that JFL textbook rewriters prefer standard polite forms learned early in formal courses over colloquial/plain morphology learned later; graded-reader research (Tabata-Sandom 2013, [DOI](https://doi.org/10.64152/10125/66871); Mohar 2024, [DOI](https://doi.org/10.64152/10125/67468)) and NPO Tadoku guidelines similarly center early levels on `です/ます` and introduce plain narration progressively. Our published reference texts reflect this (N5: 41/49 polite, 6 mixed, 2 plain; N4: 31/33 polite, 1 mixed, 1 plain).
+- **Style consistency within a text:** Sumida (2026, [record](https://seika.repo.nii.ac.jp/records/2000213)) analyzed native polite/plain alternation in writing and argued that strict style unification remains effective at beginner and intermediate levels, reserving deliberate narration-level alternation for advanced learners.
+- **Pragmatics and written-register exposure:** Iwasaki (2008, [DOI](https://doi.org/10.1093/applin/amn047)), Ishida (2007, [PDF](http://nflrc.hawaii.edu/CJKProceedings/ishida/ishida.pdf)), Taguchi & Yoshimi (2019, [DOI](https://doi.org/10.4324/9781315177021-7)), Iwasaki (2016, [DOI](https://doi.org/10.1057/978-1-137-49892-2_7)) and Konishi (2024, [DOI](https://doi.org/10.15084/0002000277)) show that over-relying on `です/ます` alone leaves learners underprepared for plain forms, style-shifting and written registers.
+- **App decision:** leave N5/N4 narration style unspecified beyond per-story consistency (`KEEP_REGISTER`). Measured outputs show 0 mixed-narration errors across 105 GPT-6.2 Sol N5/N4 stories (N5: 56/59 polite; N4: 44/46 plain) and 12 benchmark `2026-12-29.1` scenes (Sol and Gemini 4 Neon), with casual plain dialogue between friends/family and polite dialogue toward strangers or shopkeepers. No prompt change is warranted without learner evidence.
+
 ## Open validation
 
 Qualified review across all four languages and low, middle and high levels; usability evaluation; learner comprehension and retention. Offline fixtures verify engineering behavior, not language suitability.
