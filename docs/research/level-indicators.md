@@ -148,6 +148,25 @@ Average rarity in place of the share, instead of beside it, caught fewer of the 
 
 A1 and N5 have no level below to test against, and the app never calls a text there too easy.
 
+<a id="literature"></a>
+### Published literature is not C2 by itself
+
+Asked on 2026-12-29 because Russian has few C2 texts. A normal search in OpenAlex and Consensus (scoped, not systematic) found no list of C2 books in any language. **Decision (owner, 2026-12-30):** literature without a level given by people sets no line or range, and the teacher-graded English texts below are not added either. Numbers only; no text was kept in the repository.
+
+- **The CEFR places novels at several levels:** simple ones at B1, plot-driven ones in plain language at B2, contemporary literature at C1, virtually all forms at C2 ([level descriptors](level-descriptors.md#c1-and-c2)). It describes readers, not texts.
+- **Teachers rarely call literature C2.** Four teachers graded 1,181 English excerpts from the [CLEAR corpus](https://github.com/scrosseye/CLEAR-Corpus), which was made for school grades 3 to 12, and disagreed at first on 37% of them (`zhangLu2025LinguisticComplexity`, [DOI](https://doi.org/10.1017/s0272263125101125)). Their [data](https://osf.io/bnh3p/?view_only=877f0181e2264e7d909e8447e7c14858) name no texts. We matched 946 excerpts to the corpus by its order and word counts; two measures not used for this agree (correlation 0.93 and 0.86).
+
+| Graded by the teachers | A1–A2 | B1 | B2 | C1 | C2 |
+| --- | --- | --- | --- | --- | --- |
+| Literature (349) | 9% | 46% | 26% | 16% | 3% |
+| Non-fiction (597) | 3% | 19% | 27% | 37% | 14% |
+
+- **Our score follows these levels loosely,** and less in literature (rank correlation 0.22) than in non-fiction (0.53). The middle score rises from 2.95 at A2 to 7.82 at C2, far above the English lines at every level: many excerpts are old, with long sentences, and teachers may grade differently from exam boards.
+- **Literature varies by author.** Against our C2 line, 71% of 132 sections by Kafka, Mann and Schnitzler reach it, but only 21% of 376 English ones (Joyce, Mansfield, O. Henry, Anderson) and 22% of 98 Spanish ones (mostly Quiroga, some for children).
+- **Studies that do assume C2 use native news, not novels:** 50 Russian news articles in Reynolds 2016 ([DOI](https://doi.org/10.18653/v1/w16-0534), passages read).
+
+Limits: the graded literature is mostly children's stories, myths and adventure tales, so adult novels may rate higher. Japanese C2 vocabulary is still measured on literature, because the JLPT ends at N1 ([above](#japanese-vocabulary)). For more Russian C2 texts, several teachers could grade short modern excerpts, demanding non-fiction included.
+
 ### Why the app does not use a regression
 
 A model with one score per text was built from the app's own measures plus word length and word frequency, trained on A1 to B2, and compared with the separate limits on 2026-12-13. On published texts it had not seen it was better at A2: with equal false alarms it caught 84% of Spanish B1 texts instead of 75%, 96% instead of 85% in Russian, 64% instead of 59% in German and 67% instead of 64% in English. At B1 only Russian gained.
