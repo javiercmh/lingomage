@@ -460,6 +460,7 @@ console.log('PASS editing first, middle and last follow-ups truncates saved hist
   assert.ok(detailPrompt.includes('Preserve Japanese in Japanese script without romaji'));
   assert.ok(helpInstructions('initial').includes('Return only one JSON object'));
   assert.ok(helpInstructions('examples').includes('Return only one JSON object'));
+  for (const phrase of ['following levelDescription when present', 'Take sourceText as the measure of that level', 'neither simpler nor harder', 'When followUp is not empty, it says what the learner wants examples of']) assert.ok(helpInstructions('examples').includes(phrase), phrase);
   assert.ok(helpInstructions('detail').includes('replacedAnswer') && !helpInstructions('initial').includes('replacedAnswer'), 'only Explain further is told which answer it replaces');
 
   // Examples validation via production learning-validation.js + reader-text.js.
@@ -719,23 +720,26 @@ console.log('PASS failed reader release remains recoverable; already-released ho
 // Examples asked while another generation waits unfinished are a plain request: that checkpoint keeps the slot.
 {
   const help = { id: 'H', kind: 'explain', passage: 'Brot', start: 0, end: 4, versionId: 'V', text: 'Bread.' };
-  const story = { id: 'S', language: 'de', chapters: [{ id: 'C', help: [help], versions: [{ id: 'V', story: 'Brot' }] }] };
+  const story = { id: 'S', language: 'de', chapters: [{ id: 'C', help: [help], versions: [{ id: 'V', story: 'Brot', difficulty: 'B1' }] }] };
   const selected = { storyId: 'S', chapterId: 'C', versionId: 'V', text: 'Brot', start: 0, end: 4, helpId: 'H', profile: {} };
   const examples = Array.from({ length: 3 }, () => ({ sentence: 'Das Brot ist warm.', translation: 'The bread is warm.', highlight: 'Brot' }));
   resetBridgeAi({ wait: async () => JSON.stringify({ examples }) });
-  let checkpoints = 0;
+  let checkpoints = 0; const inputs = [];
   const { runtime, req } = makeHarness({
     state: { readerId: 'S', readerSelection: selected },
     deps: {
       readerStory: () => story, normalizeChapters: value => value.chapters,
       activeChapter: () => story.chapters[0], activeVersion: () => story.chapters[0].versions[0],
-      persistReaderStory() {}, aiSession: { start: async () => 'examples' }, runContentOperation: async () => { checkpoints++; }
+      persistReaderStory() {}, aiSession: { start: async request => { inputs.push(JSON.parse(request.input)); return 'examples'; } }, runContentOperation: async () => { checkpoints++; },
+      guideFor: (language, level) => `${language} ${level} guide`
     }
   });
   const waiting = { kind: 'create', error: 'Service failed' };
   runtime.pipeline = { busy: false, records: [waiting] };
-  await req.explainSelection('explain', 'examples', '', selected);
+  await req.explainSelection('explain', 'examples', 'With other nouns', selected);
   assert.equal(checkpoints, 0);
+  assert.deepEqual([inputs[0].difficulty, inputs[0].levelDescription, inputs[0].followUp], ['B1', 'de B1 guide', 'With other nouns'], 'the level of the chapter and what the learner asked for');
+  assert.equal(help.followUps.at(-1).followUp, 'With other nouns');
   assert.equal(help.followUps.at(-1).examples.length, 3);
   assert.deepEqual(runtime.pipeline.records, [waiting]);
   await req.explainSelection('explain', 'examples', '', { ...selected, replaceExamplesIndex: 0, replaceExamplesId: help.followUps[0].id });

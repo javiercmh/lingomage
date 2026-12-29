@@ -386,6 +386,8 @@ export default {
   'More examples': 'Plus d’exemples',
   'What would you like explained?': 'Que veux-tu qu’on t’explique ?',
   'E.g. How is this form different? (optional)': 'Ex. : pourquoi cette forme ? (facultatif)',
+  'What would you like examples of?': 'De quoi veux-tu des exemples ?',
+  'E.g. With other nouns (optional)': 'Ex. : avec d’autres noms (facultatif)',
   'This passage is no longer highlighted.': 'Ce passage n’est plus surligné.',
   'Show saved explanation': 'Voir l’explication enregistrée',
   'Stopping chapter audio…': 'Arrêt de l’audio…',

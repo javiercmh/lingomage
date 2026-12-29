@@ -468,6 +468,7 @@ function harness(paragraphs, visible = () => 1) {
         setReaderGeneration() {},
         recordSelectionLookup(passage, action) { lookups.push([passage.text, action]); },
         runContentOperation: async () => ({ kind: 'examples' }),
+        guideFor: () => 'level guide',
         showOperationResult() {},
         toast: m => toasts.push(m)
       }, { strict: true }));

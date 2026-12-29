@@ -85,7 +85,7 @@ export function excerptBounds(text, start, end) {
 }
 
 export function createWordHelp({
-  createHelpLoading, createInlineListenButton, decodeHelp, ensureStoryPaths, LANGUAGES, normalizeChapters, openStory,
+  createHelpLoading, createInlineListenButton, decodeHelp, ensureStoryPaths, guideFor, LANGUAGES, normalizeChapters, openStory,
   profileSnapshot, readerAi, releaseInvalidReaderResponse, releaseSavedInference, runtime, signals, state,
   stopBackgroundContext
 }) {
@@ -107,8 +107,9 @@ export function createWordHelp({
     const sourceText = place?.range ? sentence : sentence ? `${entry.word}\n${sentence}` : entry.word;
     const [start, end] = place?.range || [0, entry.word.length];
     const level = state.standardizedLevels?.[language] || 'beginner';
+    const difficulty = action === 'examples' && place?.version?.difficulty || place?.story?.difficulty || level, levelDescription = action === 'examples' && guideFor?.(language, difficulty);
     return {
-      action, language: LANGUAGES[language] || languageName(locale), languageCode: locale, difficulty: place?.story?.difficulty || level,
+      action, language: LANGUAGES[language] || languageName(locale), languageCode: locale, difficulty, ...(levelDescription ? { levelDescription } : {}),
       sourceText, start, end, passage: sourceText.slice(start, end),
       profile: place?.story ? profileSnapshot(place.story) : { language: locale, readingStartingPoint: level, languageExpectations: state.languageExpectations?.[language] || '' },
       previousExplanation: JSON.stringify({ explanation: entry.meaning, followUps: [] })

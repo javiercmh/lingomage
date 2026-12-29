@@ -21,7 +21,7 @@ import { baseLanguage, frenchSpacing, languageKey, languageName, resolveLocale }
 
 export function createReaderRequests({
   $, activeChapter, activeVersion, aiSession, confirmReplaceHelp, enableConcurrentRequests, createHelpLoading, finishGeneratedRequest,
-  LANGUAGES, normalizeChapters, persistReaderStory, readerPanel, readerStory,
+  guideFor, LANGUAGES, normalizeChapters, persistReaderStory, readerPanel, readerStory,
   recordSelectionLookup, renderCheckpointRecovery, renderReaderGeneration, renderSavedHelp,
   runContentOperation, runtime, setReaderGeneration, showOperationResult, state,
   stopBackgroundContext, toast, updateReader, workspaceStorage
@@ -281,7 +281,9 @@ export function createReaderRequests({
         const promptHistory = followUpEdit ? retainedHistory.filter(entry => entry.action !== 'examples') : retainedHistory;
         const previousExplanation = existingHelp ? JSON.stringify({ explanation: existingHelp.text, followUps: promptHistory.map(entry => ({ action: entry.action || 'detail', question: entry.followUp || '', text: entry.text || '', examples: entry.examples })) }) : '';
         const key = languageKey(story.language), locale = resolveLocale(story.language), explaining = explanationLanguage(state, locale), explainingField = explanationField(state, locale);
-        const helpInput={ action, language:LANGUAGES[key] || languageName(story.language), languageCode:locale, difficulty:story.difficulty, sourceText:version.story, start:passage.start, end:passage.end, passage:passage.text, ...context, profile:passage.profile, followUp, previousExplanation, ...(action === 'detail' && replacedEntry?.text ? { replacedAnswer: replacedEntry.text } : {}) };
+        // Examples follow the level of the chapter they come from, described as it was for the story (PED-002).
+        const difficulty = action === 'examples' && version.difficulty || story.difficulty, levelDescription = action === 'examples' && guideFor?.(key, difficulty);
+        const helpInput={ action, language:LANGUAGES[key] || languageName(story.language), languageCode:locale, difficulty, ...(levelDescription ? { levelDescription } : {}), sourceText:version.story, start:passage.start, end:passage.end, passage:passage.text, ...context, profile:passage.profile, followUp, previousExplanation, ...(action === 'detail' && replacedEntry?.text ? { replacedAnswer: replacedEntry.text } : {}) };
         if (checkpointed) {
           const op=await runContentOperation({kind:'examples',language:locale,input:helpInput,instructions:helpInstructions(action, locale, explaining),config:{providerId,model,reasoning,light:lightModelChoice(state),retryBroken:state.retryBrokenReplies !== false,...explainingField},target:{storyId:story.id,chapterId:chapter.id,versionId:version.id,helpId:existingHelp.id,start:passage.start,end:passage.end,passage:passage.text,...(Number.isInteger(passage.replaceExamplesIndex) ? {replaceIndex:passage.replaceExamplesIndex,...(passage.replaceExamplesId ? {replaceId:passage.replaceExamplesId} : {})} : {})}});
           clearLoading(); recordSelectionLookup(passage, 'examples'); showOperationResult(op); return;

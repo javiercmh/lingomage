@@ -339,7 +339,12 @@ function treeDom() {
   const cancel = nodes.find(node => node.tagName === 'BUTTON' && node.textContent === 'Cancel');
   await cancel.dispatch('click'); assert.equal(form.hidden, true); assert.equal(calls.length, 0);
   const generate = nodes.find(node => node.tagName === 'BUTTON' && node.textContent === 'More examples');
-  await generate.dispatch('click'); assert.equal(calls[0][1], 'examples'); assert.equal(calls[0][3].helpId, 'H');
+  // More examples asks what they should show; opening it makes no request and closes the other form.
+  const wishForm = nodes.filter(node => node.tagName === 'FORM')[1], wish = dom.descendants(wishForm).find(node => node.tagName === 'INPUT');
+  await detail.dispatch('click'); await generate.dispatch('click');
+  assert.deepEqual([calls.length, wishForm.hidden, generate.hidden, form.hidden, detail.hidden], [0, false, true, true, false]);
+  wish.value = ' with other nouns ';
+  await wishForm.dispatch('submit'); assert.deepEqual(calls[0].slice(1, 3), ['examples', 'with other nouns']); assert.equal(calls[0][3].helpId, 'H');
   const input = nodes.find(node => node.tagName === 'INPUT');
   input.value = 'Why this ending?';
   await form.dispatch('submit'); assert.equal(calls[1][1], 'detail'); assert.equal(calls[1][2], 'Why this ending?');
@@ -355,6 +360,14 @@ function treeDom() {
     cards.renderSavedHelp({ id: 'C', help: [noSets] }, v);
     const labels = dom.descendants(dom.$('reader-help').childNodes[0]).filter(node => node.tagName === 'BUTTON').map(node => node.textContent);
     assert.ok(labels.includes('Generate examples') && !labels.includes('More examples'));
+    // The first set is asked for directly. A set asked for with a wish shows it, and Regenerate keeps it.
+    const all = () => dom.descendants(dom.$('reader-help').childNodes[0]), before = calls.length;
+    await all().find(node => node.textContent === 'Generate examples').dispatch('click');
+    assert.deepEqual(calls[before].slice(1, 3), ['examples', '']);
+    cards.renderSavedHelp({ id: 'C', help: [{ ...noSets, followUps: [{ id: 'E', action: 'examples', followUp: 'With other words', examples }] }] }, v);
+    assert.equal(all().find(node => node.className === 'help-examples-wish').textContent, 'With other words');
+    await all().find(node => node.getAttribute?.('aria-label') === 'Regenerate examples').dispatch('click');
+    assert.deepEqual([calls[before + 1][2], calls[before + 1][3].replaceExamplesId], ['With other words', 'E']);
     cards.renderSavedHelp({ id: 'C', help: [sample] }, v);
   }
 

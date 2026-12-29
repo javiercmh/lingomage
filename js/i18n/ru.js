@@ -386,6 +386,8 @@ export default {
   'More examples': 'Ещё примеры',
   'What would you like explained?': 'Что вам объяснить?',
   'E.g. How is this form different? (optional)': 'Например: почему эта форма?',
+  'What would you like examples of?': 'Какие примеры вам нужны?',
+  'E.g. With other nouns (optional)': 'Например: с другими словами',
   'This passage is no longer highlighted.': 'Этот фрагмент больше не выделен.',
   'Show saved explanation': 'Показать сохранённое объяснение',
   'Stopping chapter audio…': 'Останавливаем аудио главы…',

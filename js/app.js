@@ -1042,13 +1042,13 @@ const {
   savePendingReaderResult, decodeHelp
 } = createReaderRequests({
   $, activeChapter, activeVersion, aiSession, confirmReplaceHelp, createHelpLoading, finishGeneratedRequest,
-  LANGUAGES, normalizeChapters, persistReaderStory, readerPanel, readerStory, recordSelectionLookup,
+  guideFor, LANGUAGES, normalizeChapters, persistReaderStory, readerPanel, readerStory, recordSelectionLookup,
   renderCheckpointRecovery, renderReaderGeneration, renderSavedHelp, runContentOperation, runtime,
   setReaderGeneration, showOperationResult, state, stopBackgroundContext, toast, updateReader, workspaceStorage, enableConcurrentRequests
 });
 // Help under a revisit card that was not remembered (PED-009).
 const wordHelp = createWordHelp({
-  createHelpLoading, createInlineListenButton, decodeHelp, ensureStoryPaths, LANGUAGES, normalizeChapters,
+  createHelpLoading, createInlineListenButton, decodeHelp, ensureStoryPaths, guideFor, LANGUAGES, normalizeChapters,
   openStory: story => openReader(story), profileSnapshot, readerAi, releaseInvalidReaderResponse, releaseSavedInference,
   runtime, signals, state, stopBackgroundContext
 });

@@ -386,6 +386,8 @@ export default {
   'More examples': '例文をもっと',
   'What would you like explained?': '何を解説しますか？',
   'E.g. How is this form different? (optional)': '例：この形はどう違いますか？（任意）',
+  'What would you like examples of?': 'どんな例文がほしいですか？',
+  'E.g. With other nouns (optional)': '例：ほかの名詞で（任意）',
   'This passage is no longer highlighted.': 'この箇所はもう強調表示されていません。',
   'Show saved explanation': '保存済みの解説を表示',
   'Stopping chapter audio…': '章の音声を止めています…',

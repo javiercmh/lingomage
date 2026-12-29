@@ -725,6 +725,7 @@ button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px
 .help-actions .small-btn { color: var(--accent); flex: 1; white-space: nowrap; }
 .help-examples { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .help-examples h3 { margin: 0 0 12px; font-size: 15px; }
+.help-examples-wish { margin: 0 0 12px; color: var(--accent); font-weight: 650; overflow-wrap: anywhere; }
 .help-examples ol { margin: 0; padding-left: 24px; }
 .help-examples li { padding-left: 4px; }
 .help-example-line { display: flex; align-items: center; gap: 8px; }

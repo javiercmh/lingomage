@@ -59,7 +59,7 @@ export function createHelpCards({
     });
     return button;
   }
-  function renderHelpExamples(card, examples, passage, language = 'en', explaining = 'en', regenerate = null) {
+  function renderHelpExamples(card, examples, passage, language = 'en', explaining = 'en', regenerate = null, wish = '') {
     const section = document.createElement('section'); section.className = 'help-examples help-text-selectable';
     const title = document.createElement('h3'); title.textContent = t('Examples');
     const list = document.createElement('ol');
@@ -73,11 +73,14 @@ export function createHelpCards({
       line.append(sentence, createInlineListenButton(example.sentence, language));
       row.append(line, translation); list.append(row);
     }
+    // What the learner asked this set to show stands above its sentences.
+    const body = [list];
+    if (wish) { const asked = document.createElement('p'); asked.className = 'help-examples-wish'; asked.textContent = wish; body.unshift(asked); }
     if (regenerate) {
       const head = document.createElement('div'); head.className = 'help-examples-head';
       head.append(title, createRegenerateButton(t('Regenerate examples'), regenerate));
-      section.append(head, list);
-    } else section.append(title, list);
+      section.append(head, ...body);
+    } else section.append(title, ...body);
     card.append(section);
   }
   function toggleAllExplanations() {
@@ -198,6 +201,26 @@ export function createHelpCards({
     }, { once: true });
     dialog.showModal(); cancel.focus();
   }
+  // One optional line under a card's buttons, opened by `trigger`, whose name its submit button repeats. Opening one
+  // closes the card's other one; opening and cancelling make no request.
+  function createAskForm(id, trigger, { label: text, placeholder, run }) {
+    const form = document.createElement('form'); form.className = 'help-follow-up'; form.hidden = true; form.id = id; trigger.setAttribute('aria-controls', id);
+    const label = document.createElement('label'); label.className = 'field-label'; label.textContent = text; label.htmlFor = `${id}-input`;
+    const input = document.createElement('input'); input.type = 'text'; input.id = label.htmlFor; input.className = 'field'; input.maxLength = 500; input.placeholder = placeholder;
+    const actions = document.createElement('div'); actions.className = 'reader-edit-actions';
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary-btn'; cancel.textContent = t('Cancel');
+    const send = document.createElement('button'); send.type = 'submit'; send.className = 'primary-btn'; send.textContent = trigger.textContent;
+    actions.append(cancel, send); form.append(label, input, actions);
+    form.toggle = open => { form.hidden = !open; trigger.hidden = open; trigger.setAttribute('aria-expanded', String(open)); };
+    trigger.addEventListener('click', () => { form.other?.toggle(false); form.toggle(true); input.focus(); });
+    cancel.addEventListener('click', () => { form.toggle(false); trigger.focus(); });
+    form.addEventListener('submit', async event => {
+      event.preventDefault(); if (send.disabled) return;
+      send.disabled = true;
+      try { await run(input.value.trim()); } finally { send.disabled = false; }
+    });
+    return form;
+  }
   function renderFollowUpEdit(card, trigger, draft, removesLaterContent, selected) {
     const form = document.createElement('form'); form.className = 'help-edit-follow-up';
     form.id = `edit-follow-up-${draft.item.id}-${draft.index}`;
@@ -316,7 +339,7 @@ export function createHelpCards({
       for (const [index, followUp] of followUps.entries()) {
         if (followUp.action === 'examples') {
           renderHelpExamples(card, followUp.examples, item.passage, readerStory().language, followUp.explanationLanguage,
-            regenerating ? () => explainSelection('explain', 'examples', '', { ...selected(), replaceExamplesIndex: index, ...(followUp.id ? { replaceExamplesId: followUp.id } : {}) }) : null);
+            regenerating ? () => explainSelection('explain', 'examples', followUp.followUp || '', { ...selected(), replaceExamplesIndex: index, ...(followUp.id ? { replaceExamplesId: followUp.id } : {}) }) : null, followUp.followUp);
           continue;
         }
         const openEdit = () => {
@@ -373,28 +396,22 @@ export function createHelpCards({
       if (item.kind === 'explain' && !state.explanationSelectionMode) {
         const buttons = document.createElement('div'); buttons.className = 'help-actions';
         const detail = document.createElement('button'); detail.type = 'button'; detail.className = 'small-btn'; detail.textContent = t('Explain further'); detail.setAttribute('aria-expanded', 'false');
-        const examples = document.createElement('button'); examples.type = 'button'; examples.className = 'small-btn'; examples.textContent = t(followUps.some(entry => entry.action === 'examples') ? 'More examples' : 'Generate examples');
-        examples.addEventListener('click', async () => {
+        const hasExamples = followUps.some(entry => entry.action === 'examples');
+        const examples = document.createElement('button'); examples.type = 'button'; examples.className = 'small-btn'; examples.textContent = t(hasExamples ? 'More examples' : 'Generate examples');
+        const forms = [createAskForm(`follow-up-${item.id}`, detail, { label: t('What would you like explained?'), placeholder: t('E.g. How is this form different? (optional)'),
+          run: question => explainSelection('explain', 'detail', question, selected()) })];
+        // The first set needs no question; for more, the learner can say what the examples should show.
+        if (hasExamples) {
+          examples.setAttribute('aria-expanded', 'false');
+          forms.push(createAskForm(`more-examples-${item.id}`, examples, { label: t('What would you like examples of?'), placeholder: t('E.g. With other nouns (optional)'),
+            run: wish => explainSelection('explain', 'examples', wish, selected()) }));
+          forms[0].other = forms[1]; forms[1].other = forms[0];
+        } else examples.addEventListener('click', async () => {
           examples.disabled = true;
           try { await explainSelection('explain', 'examples', '', selected()); }
           finally { examples.disabled = false; }
         });
-        const form = document.createElement('form'); form.className = 'help-follow-up'; form.hidden = true; form.id = `follow-up-${item.id}`; detail.setAttribute('aria-controls', form.id);
-        const label = document.createElement('label'); label.className = 'field-label'; label.textContent = t('What would you like explained?'); label.htmlFor = `${form.id}-input`;
-        const input = document.createElement('input'); input.type = 'text'; input.id = label.htmlFor; input.className = 'field'; input.maxLength = 500; input.placeholder = t('E.g. How is this form different? (optional)');
-        const actions = document.createElement('div'); actions.className = 'reader-edit-actions';
-        const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary-btn'; cancel.textContent = t('Cancel');
-        const send = document.createElement('button'); send.type = 'submit'; send.className = 'primary-btn'; send.textContent = t('Explain further');
-        actions.append(cancel, send); form.append(label, input, actions);
-        detail.addEventListener('click', () => { form.hidden = false; detail.hidden = true; detail.setAttribute('aria-expanded', 'true'); input.focus(); });
-        cancel.addEventListener('click', () => { form.hidden = true; detail.hidden = false; detail.setAttribute('aria-expanded', 'false'); detail.focus(); });
-        form.addEventListener('submit', async event => {
-          event.preventDefault(); if (send.disabled) return;
-          send.disabled = true;
-          try { await explainSelection('explain', 'detail', input.value.trim(), selected()); }
-          finally { send.disabled = false; }
-        });
-        buttons.append(detail, examples); card.append(buttons, form);
+        buttons.append(detail, examples); card.append(buttons, ...forms);
       }
       if (stale) card.append(status);
       if (pendingMatches && pending.action !== 'initial' && pending.helpId === item.id) card.append(pending.loading);
