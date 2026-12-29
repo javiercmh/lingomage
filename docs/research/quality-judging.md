@@ -74,6 +74,29 @@ Status: recommendations from the literature, not yet tried.
 6. Thirty texts can show whether a question works in the reader's languages, not across five.
 7. Literary qualities (originality, suspense degree) stay with people (`chakrabartyEtAl2024ArtOrArtifice`, `matlinEtAl2025Suspense`).
 
+## Naturalness and flow: no new question
+
+**Decision, 2026-12-29:** people rate stories with the existing questions; none is added for naturalness or flow. J numbers refer to the [text quality measures](../evaluation/generation-tests/text-quality-measures.md).
+
+| Asked for | Already covered by | Why no separate rating |
+| --- | --- | --- |
+| Naturalness | J12, phrases that are wrong or unnatural for a native reader | A quoted phrase can be checked; a general impression cannot |
+| Flow, as how the text hangs together | J1 causal links, J9 clarity; computed C5 linked sentences | See the evidence below |
+| Flow, as the reader's absorption | Nothing, on purpose | It describes the reader, not the text, so it belongs in a study with learners |
+
+| Stable key | Access | Finding | Application and limit |
+| --- | --- | --- | --- |
+| `chhunEtAl2022HANNA` | excerpt | Story studies use coherence, narrative flow, overall quality and others, with no consensus on a set; agreement on its own six criteria was only moderate. | No established flow question to adopt. |
+| `maimonTsarfaty2023CoheSentia` | abstract | On 500 generated paragraphs, annotators agreed more when they scored coherence sentence by sentence, with reasons, than with one overall score. [DOI](https://doi.org/10.18653/v1/2023.emnlp-main.324) | If a question is ever needed, mark the breaks. Size of the difference not read. |
+| `bursteinEtAl2014InnerAnnotator` | abstract | **Against:** substantial agreement on a 4-point scale of discourse coherence, with annotators' own protocols. [DOI](https://doi.org/10.3115/v1/w14-4906) | Essays, not stories: an overall rating can be reliable, so agreement alone does not rule it out. |
+| `thissenEtAl2018ReadingFlow` | abstract | The Reading Flow Short Scale measures the reader's flow state; it relates to reading pleasure and to the fit between skill and challenge. [DOI](https://doi.org/10.3389/fpsyg.2018.02542) | 229 readers of self-chosen novels; a candidate for the learner study. |
+
+**Certainty:** moderate. The main reason is that the questions exist already; the evidence on agreement is mixed and comes from other kinds of text. The coverage by J1 and J9 is our judgement and untested.
+
+**Revisit** if raters in the quality study report breaks between sentences that J1, J9 and J12 do not catch. Then ask them to mark each break and say why.
+
+**Search, 2026-12-29:** Consensus, three queries (human evaluation of generated text and stories; cohesion and naturalness in second-language reading; processing fluency and narrative flow), first 20 results each; OpenAlex, seven wordings on coherence, naturalness, flow and rater agreement, first 25 of 64. Scoped, not systematic.
+
 ## Open questions
 
 - Does quoting the passage, on its own, raise agreement with people?

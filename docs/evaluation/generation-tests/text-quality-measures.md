@@ -146,6 +146,7 @@ The judge does not ask these questions:
 - **Literary qualities**, such as originality, whether an ending is earned, and subtext. The 14 binary tests of creative writing (`chakrabartyEtAl2024ArtOrArtifice`) are the reference here: experts agreed on them at a Fleiss κ of 0.41 on average, while LLM judges did not correlate positively with experts. These tests can serve a later expert rating. They are not judge questions.
 - **Degree of suspense** (`matlinEtAl2025Suspense`).
 - **Holistic 1–5 criteria** such as HANNA's coherence or engagement (`chhunEtAl2022HANNA`): people agreed on them with an ICC of only 0.28 to 0.56.
+- **An overall rating of naturalness or flow**, not asked of people either: J12, J1 and J9 cover the text side ([decision and evidence](../../research/quality-judging.md#naturalness-and-flow-no-new-question)).
 
 ## Published rating items
 
