@@ -414,6 +414,23 @@ Limits: one topic, one story per language and model, and the final version was t
 
 Limits: two topics, two stories per language and level; sentence length and word frequency only; only three English stories were read.
 
+### Three topics
+
+With the fishing topic (36 stories, prompt 2026-12-29.2, 2026-12-29) GPT-6.2 Sol (low) has three stories per language and level, 105 without Japanese C2.
+
+| | Birthday | Phone | Fishing | All | Published texts, 105 at a time |
+| --- | --- | --- | --- | --- | --- |
+| Inside the published range | 32 of 35 | 33 of 35 | 33 of 35 | 98 of 105 | 75 to 91 |
+| Error (MAE) | 0.59 | 0.63 | 0.55 | 0.59 | 0.83 to 1.17 |
+| Bias | 0.33 too easy | 0.39 too easy | 0.03 too hard | 0.23 too easy | 0.15 too easy to 0.36 too hard |
+
+- **One gap is found in all three topics: English C2**, 1.38 too easy with no story inside. The narrated sentences average 14 to 15 words, where 19 are usual. Two of the three stories follow the new C2 rule.
+- **No other language and level is flagged.** French A1 (1.15 too easy), Japanese N2 (1.00) and English B2 (0.94) are too easy in every topic but inside their ranges.
+- **The lean of A1 and N5** seen with two topics did not hold: 0.34 too easy, as usual for published texts.
+- **C2 with the new rule** (phone and fishing): 8 of 10 inside, 0.04 too hard on average; both stories outside are English.
+
+Limits: three stories per language and level show only large gaps; sentence length and word frequency only; not read for quality.
+
 ## Gemini equivalent of GPT-6.2 Sol low (2026-12-08)
 
 Question: which Gemini model and effort writes stories about as well as GPT-6.2 Sol low? Benchmark cases de-A2, de-B1, de-C1, ja-N4, ja-N3 and ja-N1 with the same app prompts, one story per case. Two Opus 5.5 reviewers scored shuffled, coded stories from 1 to 10 for naturalness, flow, story and level. The mean leaves out ja-N1, which Neon low lacks.
