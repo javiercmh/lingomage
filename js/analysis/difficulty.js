@@ -32,7 +32,7 @@ export function overallDifficulty(features, language) {
 // Changing a line also changes PUBLISHED_DISTANCE (scripts/evaluation/published-distance.mjs).
 export const LEVEL_LINES = {
   de: [['A1', -0.418], ['A2', 0.255], ['B1', 1.147], ['B2', 3.163], ['C1–C2', 3.627]],
-  en: [['A1', -0.377], ['A2', 0.236], ['B1', 1.870], ['B2', 4.064], ['C1–C2', 5.190]],
+  en: [['A1', -0.266], ['A2', 0.299], ['B1', 1.879], ['B2', 4.069], ['C1–C2', 5.167]],
   es: [['A1', -0.388], ['A2', 0.802], ['B1', 2.592], ['B2', 3.588], ['C1–C2', 3.933]],
   fr: [['A1–A2', 0.396], ['B1', 1.785], ['B2', 2.106], ['C1–C2', 2.673]],
   ja: [['N5', -1.110], ['N4', -0.317], ['N3', 0.312], ['N2–C2', 2.212]],

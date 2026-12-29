@@ -350,21 +350,21 @@ Limits: Sol's overall figure mixes prompts from 2026-12-13.17 on; nearly all A1 
 
 ### Pipeline and one prompt beside published texts
 
-The birthday topic at every level of six languages without Japanese C2, one story per level (35 per column), prompt 2026-12-29.1 against the one-prompt control, 2026-12-29. Lines of level check 2026-12-29.4. Neon ran through Antigravity. No request failed.
+The birthday topic at every level of six languages without Japanese C2, one story per level (35 per column), prompt 2026-12-29.1 against the one-prompt control, 2026-12-29. Lines of level check 2026-12-29.6. Neon ran through Antigravity. No request failed.
 
 | | Published texts, as many | Sol low, one prompt | Sol low, pipeline | Neon medium, one prompt | Neon medium, pipeline |
 | --- | --- | --- | --- | --- | --- |
 | Inside the published range | 23 to 32 | 27 | **32** | 23 | 29 |
-| Error (MAE) | 0.73 to 1.33 | 1.05 | **0.62** | 1.34 | 0.84 |
-| Bias | 0.35 too easy to 0.56 too hard | 0.96 too easy | **0.35 too easy** | 1.22 too hard | 0.61 too hard |
+| Error (MAE) | 0.73 to 1.33 | 1.03 | **0.59** | 1.34 | 0.84 |
+| Bias | 0.35 too easy to 0.56 too hard | 0.94 too easy | **0.33 too easy** | 1.22 too hard | 0.61 too hard |
 | Error by language: German | | 1.01 | 0.50 | 1.57 | 1.11 |
-| English | | 1.63 | 0.85 | 1.01 | 1.10 |
+| English | | 1.50 | 0.68 | 1.03 | 1.10 |
 | Spanish | | 1.10 | 0.51 | 0.64 | 0.28 |
 | French | | 1.11 | 0.56 | 1.22 | 0.52 |
 | Japanese, N5 to N1 | | 0.80 | 0.74 | 1.52 | 1.13 |
 | Russian | | 0.64 | 0.56 | 2.07 | 0.88 |
 
-The pipeline lowered the error by 0.44 ± 0.21 per case for Sol and by 0.50 ± 0.43 for Neon. For Sol's pipeline no problem was found overall; Neon's stays too hard on the whole. Neon's Japanese N1 story is far too hard (3.16) also against official N1 passages.
+The pipeline lowered the error by 0.44 ± 0.22 per case for Sol and by 0.51 ± 0.43 for Neon. For Sol's pipeline no problem was found overall; Neon's stays too hard on the whole. Neon's Japanese N1 story is far too hard (3.16) also against official N1 passages.
 
 **What the new Japanese texts changed.** With the earlier lines, Sol's pipeline had 31 of 36 inside and an error of 0.68, Neon's 28 and 1.06; the Japanese errors were 1.20 and 2.50. The N2 and N1 stories had looked too hard because the texts they were held against were too easy ([Japanese texts](../../research/level-indicators.md#ranges)). The stories are the same.
 
@@ -380,12 +380,12 @@ Question: does the rule of B2 and C1 (keep a draft that reaches its line, otherw
 | | Sol low: draft | Old edit | First | Final | Neon medium: draft | Old edit | First | Final |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | German | −1.61 | −1.30 | −0.42 | −0.56 | −0.19 | 1.86 | 0.48 | 0.11 |
-| English | −1.95 | −1.49 | 0.45 | −0.29 | −1.29 | 0.60 | −0.18 | −0.32 |
+| English | −1.96 | −1.50 | 0.48 | −0.28 | −1.30 | 0.63 | −0.17 | −0.31 |
 | Spanish | −1.89 | −0.74 | 0.01 | −0.11 | −1.14 | −0.16 | 0.33 | −0.05 |
 | French | −1.22 | −0.73 | 0.13 | −0.12 | −0.27 | 1.85 | 0.43 | 0.07 |
 | Russian | −1.66 | −0.94 | 1.16 | 0.05 | 0.38 | 1.86 | 0.38 (kept) | 0.38 (kept) |
-| Error (MAE) | 1.67 | 1.04 | 0.43 | **0.23** | 0.65 | 1.27 | 0.36 | **0.19** |
-| Inside the published range | 1 of 5 | 2 of 5 | 5 of 5 | 4 of 5 | 3 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| Error (MAE) | 1.67 | 1.04 | 0.44 | **0.22** | 0.66 | 1.27 | 0.36 | **0.18** |
+| Inside the published range | 1 of 5 | 2 of 5 | 5 of 5 | 4 of 5 | 2 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
 
 Sol's French story is just outside a narrow range that rests on 17 texts.
 
@@ -394,6 +394,25 @@ Sol's French story is just outside a narrow range that rests on 17 texts.
 **Reading the final edits against their drafts** (one AI model, no native reader): events and endings are kept, and the invented details of the first version are gone. Some of Neon's joined German sentences are stiff. Sol's Russian edit again cut a joke, and a few of its German changes are clumsy.
 
 Limits: one topic, one story per language and model, and the final version was tuned on the same drafts. Part of the change between the versions is chance, since each edit ran once. Most of the gain is sentence length, which is half of the score. The edits used saved drafts, not a new run. Japanese C2 is unchanged and was not run.
+
+### The phone topic
+
+36 stories by GPT-6.2 Sol (low), one per language and level, prompt 2026-12-29.2, 2026-12-29; Japanese C2 is not scored. No request failed. They are the first stories written with the rule for C2, not edits of saved drafts.
+
+| | Birthday | Phone | Both | Published texts, 70 at a time |
+| --- | --- | --- | --- | --- |
+| Inside the published range | 32 of 35 | 33 of 35 | 65 of 70 | 49 to 62 |
+| Error (MAE) | 0.59 | 0.63 | 0.61 | 0.81 to 1.21 |
+| Bias | 0.33 too easy | 0.39 too easy | 0.36 too easy | 0.21 too easy to 0.43 too hard |
+
+- **Slightly too easy overall.** With two topics the lean is larger than chance explains, though single stories lie closer to their lines than published texts do.
+- **By language**, both topics: English 0.73 too easy, Spanish 0.46, Japanese 0.43, French 0.30, German 0.11, Russian 0.09. None lies outside what is usual for 10 or 12 published texts.
+- **By level:** A1 and N5 are 0.58 too easy, which is outside the usual; A2 to C1 are not. C2 is 0.49 too easy over both topics, but its birthday stories still follow the old rule; the five phone stories average 0.06 too hard.
+- **Outside the range:** Russian A1 (1.66 too easy) and English C2 (1.36 too easy).
+
+**The measure misread English.** Speech in single quotes counted as narration until level check 2026-12-29.6 ([English single quotes](../../research/level-indicators.md#ranges)); with it, English was 1.01 too easy instead of 0.73. The editor had also been told too short an average for three drafts (English C1 birthday and phone, C2 phone). Edited again with the right numbers they scored almost the same: −0.58, −0.94 and −1.33, before −0.66, −0.88 and −1.36. So the saved stories stay. English C2 reaches about 15 words per narrated sentence where 19 are usual, whichever number the editor is given.
+
+Limits: two topics, two stories per language and level; sentence length and word frequency only; only three English stories were read.
 
 ## Gemini equivalent of GPT-6.2 Sol low (2026-12-08)
 

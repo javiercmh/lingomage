@@ -108,6 +108,9 @@ for (const [language, text, length] of [
   ['de', 'Er kommt heute sehr spät. «Ja!», sagt sie. Sie liest ein Buch. Er geht wieder weg. «Nein.» Es regnet hier oft.', 4.25],
   ['es', 'Ana llega a casa.\n—Hola —dice Ana. Está cansada.\nLuis lee un libro.\nEl perro duerme aquí.\nLa puerta está abierta.', 4],
   ['en', 'He walks very slowly home. “Yes,” she says. “Come in!” She reads a book. They eat some bread. It rains here often.', 4.25],
+  // British single quotes, curly or straight, beside apostrophes and a quoted term.
+  ['en', 'He walks very slowly home. ‘Yes, it’s late,’ she says. ‘Come in!’ She reads a book. They eat some bread. It rains here often.', 4.25],
+  ['en', "He takes the girls' money. 'Yes, it's late,' she says. 'Come in!' She reads the word 'cups' twice. They eat some bread. It rains here often.", 4.75],
   ['en', 'He comes. “Yes,” she says.', null]
 ]) assert.equal(analyzeText(text, language, 'A2', lists[language]).measures.sentenceWords, length, text);
 {
