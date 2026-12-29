@@ -47,6 +47,8 @@ export function createCreateFlow({
     // The card answers the tap at once; providers and the model list are looked up behind it.
     $('story-form').hidden = true; $('import-story').hidden = true; $('loading-card').hidden = false; { const root = createProgressRoot(); root.hidden = true; delete root.dataset.signature; }
     runtime.creatingStory = true; setReaderGeneration({storyId:null,phase:'working',message:t('Writing your story…')});
+    // The card is reused: without this it would keep the last run's heading, that its story is ready, until this one is saved.
+    $('loading-card-title').textContent = t('Creating your story');
     $('generation-status').textContent = ai.developmentMock ? t('Using the offline development response.') : t('Weaving your ideas into a story.');
     try {
       if (runtime.backgroundRun) await orCancelled(stopBackgroundContext());
