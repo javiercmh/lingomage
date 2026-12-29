@@ -45,7 +45,7 @@ The published texts that people gave a level ([level lines](../../../research/re
 - **Direction (bias)** is the average with its sign, printed in words. 0 is balanced, not perfect: stories that are too easy and too hard cancel out. It is never larger than the error, so read the two together.
 - **What published texts usually get.** Each of the three stands beside the middle 95% of 2,000 random draws of as many published texts from the same languages and levels.
 - **Problems.** They name what is worse than in those draws. That none was found is no proof of a fit, least of all with few stories. Under three stories there is none, and levels with under 40 published texts are marked, because their range is rough.
-- **Overall figures.** For error and bias, levels count the same within a language, and languages the same overall. Stress topics and chapters are left out.
+- **Overall figures.** For error and bias, levels count the same within a language, and languages the same overall. Stress topics, chapters and Japanese C2, which has no published texts, are left out.
 
 A change counts as an improvement when the error per case falls by more than its printed margin, or more stories lie inside the range, and no level, language or model gets clearly worse. An error already below that of published texts is no reason to push further. Compare the same cases on both sides, for each model separately.
 

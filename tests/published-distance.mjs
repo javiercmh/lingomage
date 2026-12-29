@@ -12,9 +12,11 @@ assert.ok(Object.values(PUBLISHED_DISTANCE).every(value => value > 0));
 
 const frequency = parseFrequencyList('the a and girl dog box door sees runs opens ' + Array.from({length: 300}, (_, i) => `w${i}`).join(' '), 'en');
 const text = 'The girl sees a dog and the dog runs. '.repeat(20), easy = placeStory({story: text, language: 'en', level: 'A1'}, frequency), hard = placeStory({story: text, language: 'en', level: 'C1'}, frequency);
-near((easy.distance - hard.distance) * PUBLISHED_DISTANCE.en, score('en', 'C1–C2') - score('en', 'A1–A2'), 'the same text lands lower for a higher level');
+near((easy.distance - hard.distance) * PUBLISHED_DISTANCE.en, score('en', 'C1–C2') - score('en', 'A1'), 'the same text lands lower for a higher level');
 near(rawDistance({story: text, language: 'en', level: 'A1'}, frequency) / PUBLISHED_DISTANCE.en, easy.distance, 'one unit is the typical distance of a published text');
 assert.equal(placeStory({story: text, language: 'en', level: 'X9'}, frequency), null, 'an unknown level has no distance');
+const japanese = parseFrequencyList(Array.from({length: 300}, (_, i) => `w${i}`).join(' ') + ' 犬 家 走る', 'ja'), tale = {story: '犬が家の前を走る。'.repeat(40), language: 'ja'};
+assert.ok(placeStory({...tale, level: 'N1'}, japanese)); assert.equal(placeStory({...tale, level: 'C2'}, japanese), null, 'the JLPT ends at N1');
 
 const at = (language, level, distance, id = `${language}-${level}`) => ({id, language, level, distance});
 const found = distances([at('de', 'A1', 1), at('de', 'A1', -1), at('de', 'A1', 0), at('de', 'B1', -2), at('en', 'A1', 0.4)]);
@@ -43,8 +45,8 @@ for (const [language, levels] of Object.entries(published)) {
   const {error} = distances(Object.entries(levels).flatMap(([level, values]) => values.map(value => at(language, level, value))));
   assert.ok(Math.abs(error - 1) < 0.002, `${language}: a published text is one unit off (${error}); run level-scores.mjs --write`);
 }
-const borrowed = publishedRange(published, 'ja', 'C2'); assert.ok(borrowed.borrowed && borrowed.texts === published.ja.N1 && borrowed.few); assert.equal(publishedRange(published, 'de', 'A2').few, false);
-assert.equal(publishedRange(published, 'de', 'X9'), null);
+assert.equal(publishedRange(published, 'ja', 'N1').few, true); assert.equal(publishedRange(published, 'de', 'A2').few, false);
+assert.equal(publishedRange(published, 'ja', 'C2'), null); assert.equal(publishedRange(published, 'de', 'X9'), null);
 
 // The verdict holds stories against as many published texts of the same levels.
 const even = {de: {A1: Array.from({length: 101}, (_, i) => (i - 50) / 25)}}, many = distance => Array.from({length: 12}, (_, i) => at('de', 'A1', distance(i), `s${i}`));
@@ -55,6 +57,6 @@ assert.deepEqual(levelFit(many(() => 1), even).verdict, ['too hard'], 'inside th
 assert.deepEqual(levelFit(many(() => -3), even).verdict, ['too few inside', 'too far off', 'too easy']);
 assert.equal(levelFit(many(() => 9).slice(0, 2), even).verdict, null, 'two stories get no verdict');
 
-const figure = levelPlot([{name: 'model <a>, before', model: 0, filled: false, items: [at('ja', 'C2', 3.4)]}, {name: 'model a, after', model: 0, filled: true, items: [at('ja', 'C2', 1), at('ja', 'N5', -1)]}], published);
-assert.equal(figure.match(/<title>/g).length, 3, 'every story is a dot'); assert.match(figure, /model &lt;a&gt;, before, C2: \+3\.4/); assert.match(figure, /C2\*/); assert.doesNotMatch(figure, /NaN|German/);
+const figure = levelPlot([{name: 'model <a>, before', model: 0, filled: false, items: [at('ja', 'N1', 3.4)]}, {name: 'model a, after', model: 0, filled: true, items: [at('ja', 'N1', 1), at('ja', 'N5', -1)]}], published);
+assert.equal(figure.match(/<title>/g).length, 3, 'every story is a dot'); assert.match(figure, /model &lt;a&gt;, before, N1: \+3\.4/); assert.doesNotMatch(figure, /C2/); assert.doesNotMatch(figure, /NaN|German/);
 console.log('PASS distance from published texts: unit, published ranges, verdict and figure');

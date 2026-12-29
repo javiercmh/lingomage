@@ -7,16 +7,17 @@ import {lineOfLevel} from '../../js/analysis/difficulty.js';
 
 // How far a published text typically lies from the line of its own level, in the language's difficulty score: the mean
 // distance per level, averaged over levels. Printed by level-scores.mjs; update it whenever LEVEL_LINES changes.
-export const PUBLISHED_DISTANCE = {de: 0.971, en: 1.250, es: 1.308, fr: 0.965, ja: 0.564, ru: 0.635};
+export const PUBLISHED_DISTANCE = {de: 0.975, en: 1.255, es: 1.314, fr: 0.969, ja: 0.696, ru: 0.635};
 // Every published text's distance from its line, per language and level, sorted. Written by level-scores.mjs --write.
 export const loadPublished = () => JSON.parse(fs.readFileSync(new URL('./published-distances.json', import.meta.url), 'utf8')).languages;
 const LEVELS = [['A1', 'N5'], ['A2', 'N4'], ['B1', 'N3'], ['B2', 'N2'], ['C1', 'N1'], ['C2']];
 const rank = level => LEVELS.findIndex(names => names.includes(level));
 const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
 
-// The score minus the line of the level: + too hard, − too easy. null when the text cannot be scored.
+// The score minus the line of the level: + too hard, − too easy. null when the text cannot be scored, and for Japanese C2:
+// the JLPT ends at N1, so no published text has that level. The app's own C2 (level-ranges.json) is an assumption.
 export function rawDistance({story, language, level}, frequency) {
-  const line = lineOfLevel(language, level), score = line === null ? null : narrationDifficulty(story, language, frequency);
+  const line = language.startsWith('ja') && level === 'C2' ? null : lineOfLevel(language, level), score = line === null ? null : narrationDifficulty(story, language, frequency);
   return Number.isFinite(score) ? score - line : null;
 }
 // The same in typical distances of published texts, so that languages can be averaged and gaps between levels do not matter.
@@ -39,12 +40,12 @@ export function distances(placed) {
 }
 
 // The published range of a level: the middle 80% of its published texts, a reference interval as in laboratory medicine.
-// Reasons and sources: docs/research/level-fit-measure.md. Japanese has no published C2 texts, so N1 stands in.
+// Reasons and sources: docs/research/level-fit-measure.md. null for a level without published texts.
 export const RANGE_SHARE = 0.8, FEW_TEXTS = 40, FEWEST_STORIES = 3;
 const quantile = (sorted, share) => { const at = share * (sorted.length - 1), low = Math.floor(at); return sorted[low] + (sorted[Math.ceil(at)] - sorted[low]) * (at - low); };
 export function publishedRange(published, language, level) {
-  const own = published[language]?.[level], texts = own || (language === 'ja' && level === 'C2' ? published.ja.N1 : null);
-  return texts && {texts, low: quantile(texts, (1 - RANGE_SHARE) / 2), high: quantile(texts, (1 + RANGE_SHARE) / 2), borrowed: !own, few: texts.length < FEW_TEXTS};
+  const texts = published[language]?.[level];
+  return texts ? {texts, low: quantile(texts, (1 - RANGE_SHARE) / 2), high: quantile(texts, (1 + RANGE_SHARE) / 2), few: texts.length < FEW_TEXTS} : null;
 }
 const insideCount = (items, ranges) => items.filter(({distance}, index) => distance >= ranges[index].low && distance <= ranges[index].high).length;
 

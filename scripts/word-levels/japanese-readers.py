@@ -19,9 +19,9 @@ from pathlib import Path
 import pymupdf
 
 TADOKU = 'https://tadoku.org/japanese/'
-# https://tadoku.org/japanese/levels/ names N5 for level 1 (level 0 has the same words and grammar), N4 for level 2,
-# N3 for level 3, N3 to N2 for level 4 and N2 to N1 for level 5. The wordless starter books are left out.
-TADOKU_LEVELS = {'l0': 'N5', 'l1': 'N5', 'l2': 'N4', 'l3': 'N3', 'l4': 'N2', 'l5': 'N1'}
+# https://tadoku.org/japanese/levels/ names N5 for level 1 (level 0 has the same words and grammar), N4 for level 2
+# and N3 for level 3. Levels 4 (N3 to N2) and 5 (N2 to N1) have no single level and are left out, as are the wordless books.
+TADOKU_LEVELS = {'l0': 'N5', 'l1': 'N5', 'l2': 'N4', 'l3': 'N3'}
 KC = 'https://www.jpf.go.jp/j/kansai/clip/'
 JAPANESE = re.compile(r'[぀-ヿ一-鿿々]')
 # Pages about the book rather than of it: reading advice, licence, credits.

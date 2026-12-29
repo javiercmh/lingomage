@@ -320,7 +320,7 @@ Limits: two topics and one story per case; no native reader and no blind round. 
 
 ## Sol and Neon beside published texts (2026-12-29)
 
-[Distance from published texts](story-benchmark/README.md#distance-from-published-texts), from saved stories; no new ones were written. Published texts themselves have an error (MAE) of 1. The level error is that of the average of a level, 0.22 for published texts; the benchmark no longer prints it.
+[Distance from published texts](story-benchmark/README.md#distance-from-published-texts), from saved stories; no new ones were written. Published texts themselves have an error (MAE) of 1. The level error is that of the average of a level, 0.22 for published texts; the benchmark no longer prints it. The figures up to the next heading use the lines before level check 2026-12-29.3, when Japanese N2 to C2 rested on unsuitable texts.
 
 **The same eight cases** (French and Spanish B2 and C1, rain and school), prompt 2026-12-26.5 against the rules of 2026-12-29.1:
 
@@ -350,21 +350,23 @@ Limits: Sol's overall figure mixes prompts from 2026-12-13.17 on; nearly all A1 
 
 ### Pipeline and one prompt beside published texts
 
-The birthday topic at every level of six languages, one story per level (36 per column), prompt 2026-12-29.1 against the one-prompt control, 2026-12-29. Neon ran through Antigravity. No request failed.
+The birthday topic at every level of six languages without Japanese C2, one story per level (35 per column), prompt 2026-12-29.1 against the one-prompt control, 2026-12-29. Lines of level check 2026-12-29.3. Neon ran through Antigravity. No request failed.
 
 | | Published texts, as many | Sol low, one prompt | Sol low, pipeline | Neon medium, one prompt | Neon medium, pipeline |
 | --- | --- | --- | --- | --- | --- |
-| Inside the published range | 24 to 33 | 27 | **31** | 22 | 28 |
-| Error (MAE) | 0.73 to 1.29 | 1.15 | **0.68** | 1.68 | 1.06 |
-| Bias | 0.34 too easy to 0.53 too hard | 0.74 too easy | **0.16 too easy** | 1.55 too hard | 0.87 too hard |
-| Error by language: German | | 1.03 | 0.48 | 1.56 | 1.12 |
-| English | | 1.67 | 0.78 | 1.09 | 1.07 |
-| Spanish | | 1.09 | 0.50 | 0.63 | 0.29 |
-| French | | 1.11 | 0.57 | 1.22 | 0.52 |
-| Japanese | | 1.38 | 1.20 | 3.50 | 2.50 |
+| Inside the published range | 23 to 32 | 27 | **32** | 23 | 29 |
+| Error (MAE) | 0.73 to 1.33 | 1.05 | **0.62** | 1.34 | 0.83 |
+| Bias | 0.35 too easy to 0.56 too hard | 0.96 too easy | **0.35 too easy** | 1.22 too hard | 0.61 too hard |
+| Error by language: German | | 1.01 | 0.50 | 1.57 | 1.11 |
+| English | | 1.63 | 0.85 | 1.01 | 1.10 |
+| Spanish | | 1.10 | 0.51 | 0.64 | 0.28 |
+| French | | 1.11 | 0.56 | 1.22 | 0.52 |
+| Japanese, N5 to N1 | | 0.79 | 0.73 | 1.52 | 1.11 |
 | Russian | | 0.64 | 0.56 | 2.07 | 0.88 |
 
-The pipeline lowered the error by 0.47 ± 0.22 per case for Sol and by 0.62 ± 0.42 for Neon. For Sol's pipeline no problem was found overall; Neon's stays too hard on the whole. Outside the range with both models: Japanese N1 and C2; with Neon also Japanese N2. On the 30 cases that Sol had written with prompt 2026-12-15.3 (no French), its error fell from 0.94 to 0.71 (−0.23 ± 0.21).
+The pipeline lowered the error by 0.44 ± 0.21 per case for Sol and by 0.51 ± 0.43 for Neon. For Sol's pipeline no problem was found overall; Neon's stays too hard on the whole. Neon's Japanese N1 story is far too hard (3.12) also against official N1 passages.
+
+**What the new Japanese texts changed.** With the earlier lines, Sol's pipeline had 31 of 36 inside and an error of 0.68, Neon's 28 and 1.06; the Japanese errors were 1.20 and 2.50. The N2 and N1 stories had looked too hard because the texts they were held against were too easy ([Japanese texts](../../research/level-indicators.md#ranges)). The stories are the same.
 
 Limits: one topic and one story per level, so nothing is said about single levels; sentence length and word frequency only; the app's level check steers the pipeline by similar measures; nobody has read these stories for quality. Stories and figure are kept in the research repository.
 

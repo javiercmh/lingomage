@@ -1,7 +1,7 @@
 // The texts that people gave a level, read the same way for the ranges (ranges.mjs) and for comparing measures
 // (scripts/evaluation/level-measures.mjs). They are downloaded into a local folder and never committed.
-// Japanese needs <folder>/ja.json, which japanese-readers.py collects first, and French needs <folder>/fr-exams.json
-// from french-texts.py.
+// Japanese needs <folder>/ja.json from japanese-readers.py and <folder>/ja-exams.json from japanese-exams.py first, and
+// French needs <folder>/fr-exams.json from french-texts.py.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -20,13 +20,6 @@ const RUSSIAN = 'https://raw.githubusercontent.com/Digital-Pushkin-Lab/RU-CEFR-S
 // Reading passages of Instituto Cervantes exams (CC BY-NC-SA 4.0). Longer texts only: the shorter ones are notices,
 // headlines and answers to match. Versions for schools are left out, because their levels overlap.
 const CERVANTES = 'https://zenodo.org/api/records/15790139/files/ic-uned-rc-es-without-images-without-keys.json/content', PASSAGE_WORDS = 80;
-// Empirical mapping of additional Japanese graded readers (from published-readers.py) onto JLPT N4 to N1.
-const EXTRA_JA_LEVELS = {
-  'sakura A': 'N4', 'sakura B': 'N3',
-  'sakura D': 'N2', 'sakura E': 'N2',
-  'sakura F': 'N1', 'sakura G': 'N1', 'sakura H': 'N1',
-  'tadoku-info L4': 'N1',
-};
 
 export function loadLists(language) {
   const read = folder => fs.readFileSync(path.join(DATA, folder, `${language}.txt`), 'utf8'), frequency = parseFrequencyList(read('word-frequency'), language);
@@ -65,20 +58,44 @@ async function linguaTexts(folder) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
+// The same text often comes from two sources, or twice from one with small changes, and would count twice. Two texts are
+// copies when at least half of the shorter one's runs of five words (ten characters in Japanese) also occur in the other.
+// Of copies with one level the first stays; copies with different levels both go, since nobody can say which is right.
+export function withoutCopies(texts) {
+  const runsOf = ({language, text}) => {
+    const units = text.toLowerCase().match(language === 'ja' ? /[\p{L}\p{N}]/gu : /[\p{L}\p{N}]+/gu) || [], size = language === 'ja' ? 10 : 5;
+    return new Set(units.slice(size - 1).map((_, at) => `${language} ${units.slice(at, at + size).join(' ')}`));
+  };
+  const runs = texts.map(runsOf), holders = new Map(), dropped = new Set();
+  runs.forEach((own, index) => {
+    const shared = new Map();
+    for (const run of own) {
+      const earlier = holders.get(run);
+      if (!earlier) { holders.set(run, [index]); continue; }
+      for (const other of earlier) shared.set(other, (shared.get(other) || 0) + 1);
+      earlier.push(index);
+    }
+    for (const [other, count] of shared) if (count >= Math.min(own.size, runs[other].size) / 2) {
+      if (texts[other].rank !== texts[index].rank) dropped.add(other);
+      dropped.add(index);
+    }
+  });
+  return texts.filter((_, index) => !dropped.has(index));
+}
+
 // [{language, source, rank, text, names?, group?}], rank 0 for A1 or N5. Texts of one group come from the same exam.
 export async function levelledTexts(folder) {
-  const texts = [], japanese = path.join(folder, 'ja.json');
-  if (!fs.existsSync(japanese)) throw Error(`Missing ${japanese}: run scripts/word-levels/japanese-readers.py first.`);
-  for (const {level, text} of JSON.parse(fs.readFileSync(japanese, 'utf8'))) texts.push({language: 'ja', source: 'readers', rank: JLPT.indexOf(level), text});
+  const texts = [], collected = (name, script) => {
+    const file = path.join(folder, name);
+    if (!fs.existsSync(file)) throw Error(`Missing ${file}: run scripts/word-levels/${script} first.`);
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  };
+  // Only books whose publisher names one level: Tadoku puts its levels 4 and 5 between two, and Sakura names none.
+  for (const {level, text} of collected('ja.json', 'japanese-readers.py')) if (JLPT.indexOf(level) < 3) texts.push({language: 'ja', source: 'readers', rank: JLPT.indexOf(level), text});
+  for (const {level, source, text, group} of collected('ja-exams.json', 'japanese-exams.py')) texts.push({language: 'ja', source, rank: JLPT.indexOf(level), text, group});
   const readersFile = path.join(path.dirname(folder), 'readers.json');
-  if (fs.existsSync(readersFile)) {
-    for (const {language, source, level, text} of JSON.parse(fs.readFileSync(readersFile, 'utf8'))) {
-      const mapped = language === 'ja' ? EXTRA_JA_LEVELS[`${source} ${level}`] : null;
-      if (mapped) texts.push({language: 'ja', source, rank: JLPT.indexOf(mapped), text});
-      // French stories with one CEFR level; those marked A1-A2 and the children's storybooks have none.
-      if (language === 'fr' && source === 'easyreaders' && CEFR.includes(level)) texts.push({language, source, rank: CEFR.indexOf(level), text});
-    }
-  }
+  // French stories with one CEFR level; those marked A1-A2 and the children's storybooks have none.
+  if (fs.existsSync(readersFile)) for (const {language, source, level, text} of JSON.parse(fs.readFileSync(readersFile, 'utf8'))) if (language === 'fr' && source === 'easyreaders' && CEFR.includes(level)) texts.push({language, source, rank: CEFR.indexOf(level), text});
   for (const [language, sets] of Object.entries(SETS)) {
     const seen = new Set();
     for (const set of sets) {
@@ -91,9 +108,7 @@ export async function levelledTexts(folder) {
     }
   }
   for (const {level, text} of await linguaTexts(folder)) texts.push({language: 'fr', source: 'lingua', rank: CEFR.indexOf(level), text});
-  const frenchExams = path.join(folder, 'fr-exams.json');
-  if (!fs.existsSync(frenchExams)) throw Error(`Missing ${frenchExams}: run scripts/word-levels/french-texts.py first.`);
-  for (const {level, source, text, group} of JSON.parse(fs.readFileSync(frenchExams, 'utf8'))) texts.push({language: 'fr', source, rank: CEFR.indexOf(level), text, group});
+  for (const {level, source, text, group} of collected('fr-exams.json', 'french-texts.py')) texts.push({language: 'fr', source, rank: CEFR.indexOf(level), text, group});
   const passages = new Set();
   for (const {level, examId, exercises} of JSON.parse(await local(path.join(folder, 'ic-uned-rc-es.json'), CERVANTES)).exams) {
     const rank = CEFR.indexOf(level);
@@ -123,5 +138,5 @@ export async function levelledTexts(folder) {
       if (rank >= 0) texts.push({language: 'ru', source, rank, text, names: russianNames(text)});
     }
   }
-  return texts;
+  return withoutCopies(texts);
 }

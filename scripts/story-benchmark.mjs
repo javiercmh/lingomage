@@ -112,7 +112,7 @@ function distance() {
       const own = items.filter(item => item.language === language);
       for (const level of Object.keys(levels.levels)) {
         const range = publishedRange(published, language, level);
-        rows.push([`${language} ${level}`, {...row(own.filter(item => item.level === level)), 'published texts lie between': between([range.low, range.high], lean), 'how many': `${range.texts.length}${range.borrowed ? ' (N1)' : ''}${range.few ? ' few' : ''}`}]);
+        rows.push([`${language} ${level}`, {...row(own.filter(item => item.level === level)), 'published texts lie between': between([range.low, range.high], lean), 'how many': `${range.texts.length}${range.few ? ' few' : ''}`}]);
       }
       rows.push([`${language} all`, row(own)]);
     }

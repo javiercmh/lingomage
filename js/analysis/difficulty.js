@@ -31,11 +31,11 @@ export function overallDifficulty(features, language) {
 // to land lower than their level, most of all from B1 on (docs/research/reading-time-difficulty.md#level-lines).
 // Changing a line also changes PUBLISHED_DISTANCE (scripts/evaluation/published-distance.mjs).
 export const LEVEL_LINES = {
-  de: [['A1', -0.370], ['A2', 0.301], ['B1', 1.222], ['B2', 3.085], ['C1–C2', 3.628]],
-  en: [['A1–A2', 0.057], ['B1', 1.953], ['B2', 3.982], ['C1–C2', 5.190]],
-  es: [['A1', -0.388], ['A2', 0.744], ['B1', 2.579], ['B2', 3.586], ['C1–C2', 3.933]],
-  fr: [['A1–A2', 0.359], ['B1', 1.817], ['B2', 2.120], ['C1–C2', 2.673]],
-  ja: [['N5', -1.110], ['N4', -0.635], ['N3–N2', 0.188], ['N1–C2', 1.373]],
+  de: [['A1', -0.418], ['A2', 0.255], ['B1', 1.147], ['B2', 3.163], ['C1–C2', 3.627]],
+  en: [['A1', -0.377], ['A2', 0.236], ['B1', 1.870], ['B2', 4.064], ['C1–C2', 5.190]],
+  es: [['A1', -0.388], ['A2', 0.802], ['B1', 2.592], ['B2', 3.588], ['C1–C2', 3.933]],
+  fr: [['A1–A2', 0.396], ['B1', 1.785], ['B2', 2.106], ['C1–C2', 2.673]],
+  ja: [['N5', -1.110], ['N4', -0.317], ['N3', 0.276], ['N2–C2', 2.227]],
   ru: [['A1', -0.666], ['A2', 0.077], ['B1', 0.903], ['B2–C2', 1.746]]
 };
 export const levelLines = language => LEVEL_LINES[String(language || '').slice(0, 2)] || null;

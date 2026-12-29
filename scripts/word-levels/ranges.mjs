@@ -1,6 +1,6 @@
 // Builds data/level-ranges.json from texts that people gave a CEFR level (development only; the texts are downloaded,
 // never committed). Run: node scripts/word-levels/ranges.mjs .reference-texts/levelled
-// Japanese needs <folder>/ja.json, which scripts/word-levels/japanese-readers.py collects first.
+// levelled-texts.mjs names the scripts that collect the Japanese and French texts first.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -50,9 +50,8 @@ measured.ru = LEVELS.map((_, rank) => {
   if (!short) for (const key of ['sentenceWords', 'longSentence', 'clauses']) delete fromBundles[key];
   return {texts: bundles[rank].length, assumed: short ? ['variety'] : ['sentenceWords', 'longSentence', 'clauses', 'variety'], ...borrowed, ...fromBundles};
 });
-// Japanese sentence lengths are measured on graded readers where a level has enough of them (N5 to N1). Above, the
-// borrowed values are scaled by the highest measured level; C2 keeps a wide upper end, since fiction for adults runs
-// longer than any graded reader. Vocabulary stays borrowed everywhere: readers explain rare words with pictures and
+// Japanese sentence lengths are measured on graded readers (N5 to N3) and official exam passages (N3 to N1). The JLPT ends
+// there: the app's C2 scales the borrowed values by N1 and keeps a wide upper end, as fiction for adults runs longer still. Vocabulary stays borrowed everywhere: readers explain rare words with pictures and
 // count names as hard words, so their limit would let hard stories through.
 const SENTENCES = ['sentenceWords', 'longSentence'], JA_UNITS = 1.6, top = readers.findLastIndex(list => list.length >= 15);
 measured.ja = LEVELS.map((_, rank) => {
