@@ -16,6 +16,7 @@ A transcript is kept beside the download and reused, so later runs give the same
 import concurrent.futures
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -33,7 +34,7 @@ PAPERS = {f'2009-{level}': (level, f'{SITE}pdf/{level}-mondai.pdf', pages) for l
           {'N1': range(8, 18), 'N2': range(9, 16), 'N3': range(10, 15)}.items()}
 PAPERS |= {f'{year}-{level}': (level, f'{SITE}sample{year}/pdf/{level}R.pdf', None) for year in (2012, 2018) for level in ('N1', 'N2', 'N3')}
 
-TRANSCRIBER = 'gpt-6-luna'
+TRANSCRIBER, EFFORT = 'gpt-6.2-sol', 'medium'  # smaller models left out whole passages
 TRANSCRIPTION = '''The attached images are consecutive pages of a Japanese reading exam. Transcribe its reading passages.
 A passage is a text that questions are asked about: an essay, an article, a letter or an e-mail in running sentences.
 Give each passage once, in the order of the exam. Two texts to be compared (A and B, or a question and its answers) are
@@ -45,6 +46,9 @@ Leave out: the small kana above kanji, note marks such as （注1）, circled nu
 themselves, the source in brackets at the end, instructions, introductions such as 以下は…, questions and answer choices.
 Set kind to "text" for running text and to "notice" for leaflets, tables, lists, timetables and advertisements.
 Texts with numbered gaps to fill in are no passages. Reply with the JSON only.'''
+LABEL = re.compile('（中略）|[ABＡＢ]|(相談者|回答者)：[ABＡＢ]?')  # lines that are no part of a passage
+# Misread places, corrected from the printed page.
+CORRECTIONS = {'2012-N1': [('強者だけです', '強者だからです')]}
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['passages'], 'properties': {'passages': {
     'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['kind', 'paragraphs'], 'properties': {
         'kind': {'type': 'string', 'enum': ['text', 'notice']}, 'paragraphs': {'type': 'array', 'items': {'type': 'string'}}}}}}}
@@ -74,7 +78,7 @@ def transcribed(pdf, pages):
         for page in pages or range(1, len(document) + 1):
             images.append(f'{temporary}/{page:02}.png')
             document[page - 1].get_pixmap(dpi=200).save(images[-1])
-        subprocess.run([codex, 'exec', '--ephemeral', '--skip-git-repo-check', '--sandbox', 'read-only', '--model', TRANSCRIBER,
+        subprocess.run([codex, 'exec', '--ephemeral', '--skip-git-repo-check', '--sandbox', 'read-only', '--model', TRANSCRIBER, '-c', f'model_reasoning_effort="{EFFORT}"',
                         '--cd', temporary, '--output-schema', str(schema), '--output-last-message', str(reply), '--image', *images, '--', '-'],
                        input=TRANSCRIPTION, text=True, encoding='utf-8', check=True, capture_output=True,
                        env={**os.environ, 'CODEX_HOME': str(home)}, timeout=900)
@@ -88,14 +92,19 @@ def main(folder):
     cache = folder / 'jp' / 'jlpt'
     files = {group: fetched(cache / f'{group}.pdf', url) for group, (_, url, _) in PAPERS.items()}
 
+    def corrected(group, text):
+        for wrong, right in CORRECTIONS.get(group, []):
+            text = text.replace(wrong, right)
+        return text
+
     def passages(group):
         transcript = cache / f'{group}.json'
         if not transcript.exists():
             transcript.write_text(json.dumps(transcribed(files[group], PAPERS[group][2]), ensure_ascii=False, indent=1), encoding='utf-8')
-        return json.loads(transcript.read_text(encoding='utf-8'))
+        return json.loads(corrected(group, transcript.read_text(encoding='utf-8')))
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
         found = dict(zip(PAPERS, pool.map(passages, PAPERS)))
-    texts = [{'id': f'{group}-{number}', 'level': PAPERS[group][0], 'source': 'jlpt', 'group': group, 'text': '\n'.join(item['paragraphs'])}
+    texts = [{'id': f'{group}-{number}', 'level': PAPERS[group][0], 'source': 'jlpt', 'group': group, 'text': '\n'.join(part for part in item['paragraphs'] if not LABEL.fullmatch(part))}
              for group, items in found.items() for number, item in enumerate(items, 1) if item['kind'] == 'text']
     (folder / 'levelled' / 'ja-exams.json').write_text(json.dumps(texts, ensure_ascii=False, indent=1), encoding='utf-8')
     for text in texts:

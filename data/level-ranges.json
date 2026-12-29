@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-29.3",
+  "version": "2026-12-29.4",
   "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; sentenceAim is the median sentence length of A2, B1, N4 or N3; middle holds the medians of B2 and C1; assumed marks values borrowed from other languages or levels (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
   "languages": {
     "fr": [
@@ -45,10 +45,10 @@
     "ja": [
       {"texts":49,"assumed":["above","atLevel","variety"],"above":[0.029,0.08],"atLevel":[1,1],"sentenceWords":[4,6.5],"longSentence":[7,10],"variety":[0.676,0.8]},
       {"texts":33,"assumed":["above","atLevel","variety"],"above":[0.028,0.117],"atLevel":[0.057,0.175],"sentenceWords":[6.8,12.5],"longSentence":[9.9,22.1],"variety":[0.718,0.82],"sentenceAim":10.2},
-      {"texts":33,"assumed":["above","atLevel","variety"],"above":[0.024,0.105],"atLevel":[0.042,0.143],"sentenceWords":[11.7,19.6],"longSentence":[17.9,32],"variety":[0.719,0.835],"sentenceAim":14.7},
-      {"texts":26,"assumed":["above","atLevel","variety"],"above":[0.023,0.102],"atLevel":[0.043,0.147],"sentenceWords":[17.1,30.9],"longSentence":[25.7,49.2],"variety":[0.743,0.84]},
-      {"texts":25,"assumed":["above","atLevel","variety"],"above":[0.015,0.075],"atLevel":[0.024,0.102],"sentenceWords":[17.1,30.9],"longSentence":[25.7,49.2],"variety":[0.759,0.843]},
-      {"assumed":true,"above":[0.032,0.098],"atLevel":[0.034,0.1],"sentenceWords":[17.1,37.7],"longSentence":[27.2,66.1],"variety":[0.788,0.855]}
+      {"texts":34,"assumed":["above","atLevel","variety"],"above":[0.024,0.105],"atLevel":[0.042,0.143],"sentenceWords":[11.7,19.8],"longSentence":[18,32],"variety":[0.719,0.835],"sentenceAim":14.7},
+      {"texts":27,"assumed":["above","atLevel","variety"],"above":[0.023,0.102],"atLevel":[0.043,0.147],"sentenceWords":[17.1,30.9],"longSentence":[25.7,49.2],"variety":[0.743,0.84]},
+      {"texts":26,"assumed":["above","atLevel","variety"],"above":[0.015,0.075],"atLevel":[0.024,0.102],"sentenceWords":[17.1,30.9],"longSentence":[25.7,49.2],"variety":[0.759,0.843]},
+      {"assumed":true,"above":[0.032,0.098],"atLevel":[0.034,0.1],"sentenceWords":[17.1,37.7],"longSentence":[27.3,66.1],"variety":[0.788,0.855]}
     ]
   }
 }

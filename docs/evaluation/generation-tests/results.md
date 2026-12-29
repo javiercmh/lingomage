@@ -350,21 +350,21 @@ Limits: Sol's overall figure mixes prompts from 2026-12-13.17 on; nearly all A1 
 
 ### Pipeline and one prompt beside published texts
 
-The birthday topic at every level of six languages without Japanese C2, one story per level (35 per column), prompt 2026-12-29.1 against the one-prompt control, 2026-12-29. Lines of level check 2026-12-29.3. Neon ran through Antigravity. No request failed.
+The birthday topic at every level of six languages without Japanese C2, one story per level (35 per column), prompt 2026-12-29.1 against the one-prompt control, 2026-12-29. Lines of level check 2026-12-29.4. Neon ran through Antigravity. No request failed.
 
 | | Published texts, as many | Sol low, one prompt | Sol low, pipeline | Neon medium, one prompt | Neon medium, pipeline |
 | --- | --- | --- | --- | --- | --- |
 | Inside the published range | 23 to 32 | 27 | **32** | 23 | 29 |
-| Error (MAE) | 0.73 to 1.33 | 1.05 | **0.62** | 1.34 | 0.83 |
+| Error (MAE) | 0.73 to 1.33 | 1.05 | **0.62** | 1.34 | 0.84 |
 | Bias | 0.35 too easy to 0.56 too hard | 0.96 too easy | **0.35 too easy** | 1.22 too hard | 0.61 too hard |
 | Error by language: German | | 1.01 | 0.50 | 1.57 | 1.11 |
 | English | | 1.63 | 0.85 | 1.01 | 1.10 |
 | Spanish | | 1.10 | 0.51 | 0.64 | 0.28 |
 | French | | 1.11 | 0.56 | 1.22 | 0.52 |
-| Japanese, N5 to N1 | | 0.79 | 0.73 | 1.52 | 1.11 |
+| Japanese, N5 to N1 | | 0.80 | 0.74 | 1.52 | 1.13 |
 | Russian | | 0.64 | 0.56 | 2.07 | 0.88 |
 
-The pipeline lowered the error by 0.44 ± 0.21 per case for Sol and by 0.51 ± 0.43 for Neon. For Sol's pipeline no problem was found overall; Neon's stays too hard on the whole. Neon's Japanese N1 story is far too hard (3.12) also against official N1 passages.
+The pipeline lowered the error by 0.44 ± 0.21 per case for Sol and by 0.50 ± 0.43 for Neon. For Sol's pipeline no problem was found overall; Neon's stays too hard on the whole. Neon's Japanese N1 story is far too hard (3.16) also against official N1 passages.
 
 **What the new Japanese texts changed.** With the earlier lines, Sol's pipeline had 31 of 36 inside and an error of 0.68, Neon's 28 and 1.06; the Japanese errors were 1.20 and 2.50. The N2 and N1 stories had looked too hard because the texts they were held against were too easy ([Japanese texts](../../research/level-indicators.md#ranges)). The stories are the same.
 
