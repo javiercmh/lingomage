@@ -37,6 +37,7 @@ Before calling a source, construct or measure new or missing, grep `docs/researc
 | --- | --- | --- |
 | [`docs/product/features.md`](docs/product/features.md) | What the app does now, confirmed requirements, defaults, what is out of scope | Adding or removing a feature |
 | [`docs/product/future-directions.md`](docs/product/future-directions.md) | Research-linked ideas not yet built (reading, retrieval, listening, writing, feedback) | Proposing a new learning feature |
+| [`docs/product/ios-publishing.md`](docs/product/ios-publishing.md) | Prerequisites, signing, build/upload steps and App Store Connect requirements for publishing the iOS Chimera | Preparing or handing off an iOS App Store / TestFlight release |
 | [`docs/evaluation/learning-evaluation-plan.md`](docs/evaluation/learning-evaluation-plan.md) | How learning would be measured: outcomes, evaluation gates, in-app check design, protocol (nothing implemented) | Making or testing any learning claim |
 | [`docs/evaluation/generation-tests/`](docs/evaluation/generation-tests/method.md) | Live model and prompt comparisons: `method.md`, `results.md`, `ai-evals.md` (opt-in learning-quality evals), `text-quality-measures.md` (what is computed or asked of a judge), `notes-prompt-experiment/` (pending), [`story-benchmark/`](docs/evaluation/generation-tests/story-benchmark/README.md) (saved stories per prompt version) | Running or interpreting model, prompt or AI-eval tests |
 | [`docs/README.md`](docs/README.md) | Documentation policy | Writing or reorganizing docs |
