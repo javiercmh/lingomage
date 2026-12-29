@@ -318,6 +318,36 @@ Most of the gain is sentence length, which is half of the score, so the score ov
 
 Limits: two topics and one story per case; no native reader and no blind round. The last column applies the condition to the saved drafts and edits, not to a new run. Sol's B2 "after" stories are edits of saved no-hint drafts, and Sol was not run through the finished prompt as a whole. Gemini ran through Antigravity.
 
+## Sol and Neon beside published texts (2026-12-29)
+
+[Distance from published texts](story-benchmark/README.md#distance-from-published-texts), from saved stories; no new ones were written. Published texts themselves: 1 for a single text, 0.22 for the average of a level.
+
+**The same eight cases** (French and Spanish B2 and C1, rain and school), prompt 2026-12-26.5 against the rules of 2026-12-29.1:
+
+| | Story before | Story after | Lean before | Lean after | Change per case |
+| --- | --- | --- | --- | --- | --- |
+| Sol low | 1.64 | 0.40 | −1.64 | −0.20 | −1.24 ± 0.35 |
+| Neon medium | 0.88 | 0.56 | +0.36 | +0.37 | −0.32 ± 0.51 |
+
+Sol improved clearly. Neon's change is smaller than its margin: French C1 improved from 1.26 to 0.18, and French B2 got worse, from 0.44 to 0.95 too hard. Those two B2 drafts already reach their line and are not edited, so the cause is the draft itself.
+
+**Sol, all languages**: the newest story of every case (299), with today's eight replacing the older French and Spanish B2 and C1. Story 1.03, average 0.94, lean −0.54. Before those eight: 1.15, 1.06, −0.68.
+
+| Language | Stories | Story | Average | Lean by level: A1/N5, A2/N4, B1/N3, B2/N2, C1/N1, C2 |
+| --- | --- | --- | --- | --- |
+| French | 12 | 0.81 | 0.81 | −1.31, −0.54, −0.92, +0.40, −0.28, −1.42 |
+| Spanish | 43 | 0.82 | 0.82 | −0.83, −0.62, −1.32, −0.39, −0.53, −1.22 |
+| Russian | 58 | 0.96 | 0.78 | −1.18, −0.40, −0.69, −1.32, +0.60, +0.49 |
+| German | 55 | 0.97 | 0.84 | −0.83, +0.01, −0.35, −1.66, −0.91, −1.31 |
+| Japanese | 73 | 1.24 | 1.06 | −0.77, +0.19, +0.25, +2.53, +1.42, +1.21 |
+| English | 58 | 1.39 | 1.31 | −0.91, −0.20, −0.83, −1.45, −1.99, −2.45 |
+
+A single story is about as far off as a single published text, but whole levels lie off their lines, mostly too easy. The largest are Japanese N2 (too hard; it shares its line with N3) and English C2 and C1 (too easy).
+
+**Neon has no overall figure for the current pipeline**: its current stories cover only the eight cases above. In December's model comparison (low effort, prompt 2026-12-07.9, one story per level, tickets; German, English and N5 to N3) its distance was 1.88, leaning +1.76 too hard; one German C2 story at +6.68 weighs heavily.
+
+Limits: Sol's overall figure mixes prompts from 2026-12-13.17 on; nearly all A1 to B1 and N5 to N3 stories (216 of 224) predate the draft-first method of 2026-12-19.1, and German, English and Russian B2 and C1 predate 2026-12-29.1. The "after" stories are saved drafts taken through the finished rules, not a new run; both sides are kept locally in `experiments/published-distance-2026-12-29/`. Two stories per level, so a margin says little about other topics.
+
 ## Gemini equivalent of GPT-6.2 Sol low (2026-12-08)
 
 Question: which Gemini model and effort writes stories about as well as GPT-6.2 Sol low? Benchmark cases de-A2, de-B1, de-C1, ja-N4, ja-N3 and ja-N1 with the same app prompts, one story per case. Two Opus 5.5 reviewers scored shuffled, coded stories from 1 to 10 for naturalness, flow, story and level. The mean leaves out ja-N1, which Neon low lacks.

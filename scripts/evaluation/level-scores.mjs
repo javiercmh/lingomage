@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {narrationDifficulty} from '../../js/analysis/text-features.js';
+import {rawDistance, distances, PUBLISHED_DISTANCE} from './published-distance.mjs';
 import {CEFR, JLPT, levelledTexts, loadLists} from '../word-levels/levelled-texts.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -16,11 +17,14 @@ const median = values => { const sorted = [...values].sort((a, b) => a - b), at 
 const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
 const lists = {}, score = (text, language) => text.split(/\s+/).length < MIN_WORDS && language !== 'ja' ? null : narrationDifficulty(text.slice(0, MAX_LETTERS), language, (lists[language] ??= loadLists(language)).frequency);
 
-const texts = [];
+const texts = [], places = [];
 for (const {language, rank, text} of await levelledTexts(folder)) {
   const value = score(text, language);
   // Japanese has no level of its own at C2, so N1 stands for both.
-  if (value !== null) texts.push({language, level: Math.min(rank, 4), score: value});
+  if (value === null) continue;
+  texts.push({language, level: Math.min(rank, 4), score: value});
+  const item = {language, level: (language === 'ja' ? JLPT : CEFR)[rank] || 'C2'}, distance = rawDistance({...item, story: text.slice(0, MAX_LETTERS)}, lists[language].frequency);
+  if (distance !== null) places.push({...item, distance});
 }
 // C1 and C2 always share a line. Neighbours closer than MIN_GAP do too, starting with the closest: about the spread of a
 // mean of three stories, so such a mean could not tell them apart.
@@ -51,6 +55,13 @@ for (const language of [...new Set(texts.map(text => text.language))].sort()) {
   }
   console.log(`${language}: [${lines.map(line => `['${nameOf(line, language)}', ${line.score.toFixed(3)}]`).join(', ')}]  (${own.length} texts; three unseen ones: ${Math.round(right / total * 100)}% nearest to their own line, ${Math.round(near / total * 100)}% within one)`);
 }
+
+// PUBLISHED_DISTANCE of published-distance.mjs, and how far off the average of a level is in that unit: what stories are held against.
+const raw = distances(places), spread = Object.fromEntries(Object.entries(raw.languages).map(([language, found]) => [language, found.story]));
+console.log(`\nPUBLISHED_DISTANCE: {${Object.entries(spread).map(([language, value]) => `${language}: ${value.toFixed(3)}`).join(', ')}}`);
+if (Object.entries(spread).some(([language, value]) => value.toFixed(3) !== PUBLISHED_DISTANCE[language]?.toFixed(3))) console.log('PUBLISHED_DISTANCE in published-distance.mjs is out of date.');
+const own = distances(places.map(item => ({...item, distance: item.distance / spread[item.language]})));
+console.log(`Average of a level, in that unit: ${own.average.toFixed(2)} (${Object.entries(own.languages).map(([language, found]) => `${language} ${found.average.toFixed(2)}`).join(', ')})`);
 
 const placed = (title, items) => {
   console.log(`\n${title}: median score, nearest line`);

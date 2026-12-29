@@ -163,7 +163,7 @@ export function newestStories(dir = RUNS) {
 const REFERENCE = path.join(RUNS, '../reference');
 export const loadReference = () => fs.readdirSync(REFERENCE).filter(name => name.endsWith('.json') && !['judgements.json', 'readers.json'].includes(name)).map(name => read(path.join(REFERENCE, name)));
 const loaded = new Map();
-function listsOf(language) {
+export function listsOf(language) {
   const base = language.slice(0, 2), text = folder => fs.readFileSync(path.join(ROOT, `data/${folder}/${base}.txt`), 'utf8');
   if (!loaded.has(base)) { const frequency = parseFrequencyList(text('word-frequency'), base); loaded.set(base, {frequency, words: parseWordLevels({levels: text('word-levels'), forms: text('word-forms'), frequency}, base)}); }
   return loaded.get(base);

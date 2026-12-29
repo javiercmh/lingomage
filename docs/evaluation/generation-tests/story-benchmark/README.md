@@ -28,11 +28,26 @@ Why two sets: prompts tuned and judged on the same topics may suit only those. U
 
 1. Choose the validation topics that show the problem (`--topics`) and write them twice (`--copies 2`), only for the languages and levels the change affects. The same prompts can give very different stories: two N5 breakfast stories averaged 7.6 and 10 words per sentence.
 2. Read them with the [questions below](#reading-the-stories), adjust the prompt and repeat.
-3. Once it is finished, write the test topics for those levels. Judge them as a group, never by one story.
+3. Once it is finished, write the test topics for those levels. Judge them as a group, never by one story, and compare their [distance from published texts](#distance-from-published-texts) with that of the stories from before the change, per model, language and level and overall.
 4. If a test story leads to another prompt change, move its topic to validation. Keep at least six test topics; add new ones if needed.
 5. Before a release, test three topics at every level, others than last time.
 
 Live runs use ChatGPT plan allowance: ask first, and say how many stories. Each needs two or three requests; from A1 to B1 and N5 to N3, three or four, where `--effort` is that of the plan and the draft and the edits run at high effort, as in the app.
+
+## Distance from published texts
+
+The published texts that people gave a level ([level lines](../../../research/reading-time-difficulty.md#level-lines)) are the reference for judging the pipeline. This measure says how far stories lie from them, per model, language and level and overall. `distance` prints it, and with `--against` the change on the cases both sides wrote. It is one part of judging a prompt change, beside reading the stories.
+
+- **What is measured.** The difficulty score of a story minus the line of its level, which is the middle score of the published texts of that level.
+- **Unit.** 1 is as far as a published text of the same language typically lies from the line of its own level (`PUBLISHED_DISTANCE` in `scripts/evaluation/published-distance.mjs`, printed by `scripts/evaluation/level-scores.mjs`). This makes languages comparable. Gaps between levels are not a unit, and the nearest level is not counted, because some levels lie so close together that a small shift changes the level.
+- **`story`** is how far off a single story is, whatever the direction. Published texts have 1, so a lower value is not a goal in itself.
+- **`average`** is how far off the average of a level is: the part a prompt can correct, and the main number. Published texts have 0.22. With one story per level it equals `story`, so write at least three.
+- **`lean`** is the average with its direction: + too hard, − too easy. It cancels out between levels; `average` does not.
+- **Overall figures.** Levels count the same within a language, and languages the same overall, however many stories each has. Stress topics and chapters are left out.
+
+A change counts as an improvement when `average` falls on the levels it was meant for, the change per case is larger than its printed margin, and no other level, language or model gets clearly worse. Compare the same cases on both sides, for each model separately: overall figures from different cases or languages are not comparable.
+
+Limits: the score sees only narrated sentence length and how common the words are. A prompt can lower the distance by lengthening sentences without making a better story. Most of the published texts are articles and exam passages, so a story may rightly lie somewhat below its line.
 
 ## Reading the stories
 
@@ -82,6 +97,8 @@ The draft is the saved control story of the same case, so the two differ only by
 ```sh
 node scripts/story-benchmark.mjs status             # runs and whether they match the current prompts
 node scripts/story-benchmark.mjs score              # text measures of the newest run
+node scripts/story-benchmark.mjs distance           # distance from published texts per model, language and level
+node scripts/story-benchmark.mjs distance --set test --run <new> --against <old>   # its change on shared cases
 node scripts/story-benchmark.mjs style              # sentences, connections, speech and repetition
 node scripts/story-benchmark.mjs plot --out p.html  # charts of the newest judged run
 
@@ -92,9 +109,10 @@ node scripts/story-benchmark.mjs generate --baseline --set test --model gpt-6.2-
 node scripts/story-benchmark.mjs compare --set test           # the pipeline beside the control
 ```
 
-`generate`, `score` and `style` use the validation set. Choose another with `--set test`, `stress` or `all`, and single topics with `--topics breakfast,dog`. Comparisons with runs before 2026-12-14 need `--set all`. `--run <folder>` reads another run. `generate` writes only missing stories.
+`generate`, `score`, `distance` and `style` use the validation set. Choose another with `--set test`, `stress` or `all`, and single topics with `--topics breakfast,dog`. Comparisons with runs before 2026-12-14 need `--set all`. `--run <folder>` reads another run. `generate` writes only missing stories.
 
 - `score` counts, within each language, the pairs of levels where the higher one measures as harder. C1 (N1) against C2 has its own line, because C2 is not necessarily harder by these measures; totals recorded before 2026-12-12 include those pairs. Measures and limits: [reading time and difficulty](../../../research/reading-time-difficulty.md#which-measures-follow-the-level).
+- `distance` reads the newest story of every case, or one run or folder of saved stories (`--run`, `--against`).
 - `style` prints medians per language and level band beside published fiction and graded readers, and recycling of words above the level pooled over each group ([C2](../text-quality-measures.md#computed-measures)). It describes; it does not rate. Measures and limits: [story measures](../../../research/story-measures.md).
 - Neither says whether a story is correct, natural or enjoyable, and levels are what the model was asked for.
 

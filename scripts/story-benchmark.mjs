@@ -1,6 +1,7 @@
 // Story benchmark (development only). See docs/evaluation/generation-tests/story-benchmark/README.md.
 //   node scripts/story-benchmark.mjs status
 //   node scripts/story-benchmark.mjs score [--run <folder name>]
+//   node scripts/story-benchmark.mjs distance [--set test] [--run <folder name or path>] [--against <folder name or path>]
 //   node scripts/story-benchmark.mjs style [--run <folder name>]
 //   node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json
 //   node scripts/story-benchmark.mjs plot --out <file.html> [--run <folder name>]
@@ -20,10 +21,11 @@
 // failures.jsonl beside the stories, because how often a model's reply is unusable is part of the result.
 import fs from 'node:fs';
 import path from 'node:path';
-import {RUNS, BASELINES, BASELINE_VERSION, currentBaseline, loadBaselines, MEASURES, currentPrompts, matchesCurrent, readingPrompt, loadRuns, latestRun, SETS, setOf, topicOf, fileOf, scoreStories, orderedPairs, newestStories, loadReference, styleTable, repetitionOf, loadReaders, measureReaders} from './evaluation/story-benchmark.mjs';
+import {RUNS, BASELINES, BASELINE_VERSION, currentBaseline, loadBaselines, MEASURES, currentPrompts, matchesCurrent, readingPrompt, loadRuns, latestRun, SETS, setOf, topicOf, fileOf, scoreStories, orderedPairs, newestStories, loadReference, styleTable, repetitionOf, loadReaders, measureReaders, listsOf} from './evaluation/story-benchmark.mjs';
 import {plotPage} from './evaluation/story-plots.mjs';
 import {connect as connectTo, runAll, write, writeStory, writeBaseline} from './evaluation/live-stories.mjs';
 import {levelCheck} from './evaluation/level-check.mjs';
+import {placeStory, distances, distanceChange, storiesIn} from './evaluation/published-distance.mjs';
 import {parseContent, readingPlan, attachReadings} from '../js/generation/learning-validation.js';
 
 const [command, ...args] = process.argv.slice(2);
@@ -74,6 +76,31 @@ function style() {
       const show = items => items.slice(0, 8).map(item => `${item.text} ${item.stories}`).join(', ') || 'none';
       console.log(`${language}, ${found.stories} stories. Names in several: ${show(found.names)}. Phrases in three or more, across topics: ${show(found.phrases)}.`);
     }
+  }
+}
+
+// Distance from published texts per model, language and level; with --against, the change on the cases both sides wrote. A side is a run's name
+// or a folder of saved stories; without --run, the newest story of each case.
+function distance() {
+  const side = name => {
+    const run = name && loadRuns().find(item => path.basename(item.dir) === name);
+    if (name && !run && !fs.existsSync(name)) throw Error(`No saved run or folder ${name}.`);
+    const stories = (run ? run.stories : name ? storiesIn(name) : newestStories()).filter(item => inSet(item) && (set !== 'all' || setOf(item) !== 'stress') && item.scope !== 'chapter');
+    return stories.flatMap(story => { const place = placeStory(story, listsOf(story.language).frequency); return place ? [{...place, id: story.id, group: `${story.model} ${story.effort}`, promptVersion: story.promptVersion}] : []; });
+  };
+  const show = value => Math.abs(value).toFixed(2), signed = value => (value < 0 ? '−' : '+') + show(value);
+  const row = item => ({stories: item.stories, story: show(item.story), average: show(item.average), lean: signed(item.lean)});
+  const table = found => console.table(Object.fromEntries([...Object.entries(found.languages).flatMap(([language, own]) => [...Object.entries(own.levels).map(([level, item]) => [`${language} ${level}`, row(item)]), [`${language} all`, row(own)]]), ['overall', row(found)]]));
+  const now = Map.groupBy(side(option('--run')), item => item.group), old = option('--against') && Map.groupBy(side(option('--against')), item => item.group);
+  if (!now.size) throw Error('No stories to measure.');
+  console.log('Distance from published texts of the level; 1 is as far off as a typical published text. story: a single story; average: the average of a level; lean: + too hard, − too easy.');
+  for (const [group, items] of now) {
+    console.log(`\n${group}, set ${set}, prompts ${[...new Set(items.map(item => item.promptVersion))].sort().join(', ')}`);
+    if (!old) { table(distances(items)); continue; }
+    const found = old.has(group) && distanceChange(old.get(group), items);
+    if (!found) { console.log('No cases in common.'); continue; }
+    console.log('Before:'); table(found.before); console.log('After:'); table(found.after);
+    console.log(`${found.cases} cases in common: distance ${signed(found.change)} per case${found.margin === null ? '' : ` (±${show(found.margin)})`}; less is better.`);
   }
 }
 
@@ -182,6 +209,6 @@ function compare() {
   }
 }
 
-const commands = {status, score, style, readers, plot, generate, readings, compare};
-if (!commands[command]) throw Error('Expected status, score, style, readers, plot, generate, readings or compare.');
+const commands = {status, score, distance, style, readers, plot, generate, readings, compare};
+if (!commands[command]) throw Error('Expected status, score, distance, style, readers, plot, generate, readings or compare.');
 await commands[command]();

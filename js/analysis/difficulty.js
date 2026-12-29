@@ -29,6 +29,7 @@ export function overallDifficulty(features, language) {
 // (scripts/evaluation/level-scores.mjs). Levels closer than the spread of a mean of three stories share a line, because the
 // score cannot tell them apart; C1 and C2 always do. Most of these texts are articles and exam passages, so stories tend
 // to land lower than their level, most of all from B1 on (docs/research/reading-time-difficulty.md#level-lines).
+// Changing a line also changes PUBLISHED_DISTANCE (scripts/evaluation/published-distance.mjs).
 export const LEVEL_LINES = {
   de: [['A1', -0.370], ['A2', 0.301], ['B1', 1.222], ['B2', 3.085], ['C1–C2', 3.639]],
   en: [['A1–A2', 0.057], ['B1', 1.953], ['B2', 3.982], ['C1–C2', 5.190]],
