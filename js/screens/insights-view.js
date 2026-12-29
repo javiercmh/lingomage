@@ -231,6 +231,9 @@ export function createInsightsView({
     list.push({ id: 'amount', question: t('How much am I reading?'), answer: words ? join(sentence(`${wordsText(words)} · ${formatDuration(ms)}`), before && comparison(words, total(before), before.days)) : formatDuration(ms),
       body: () => {
         const buckets = chartBuckets(range, firstDay), nodes = words ? [barChart(buckets, buckets.map(total), wordsText, t('Words read'))] : [];
+        // How the time divides between languages; time, because words of different languages are not comparable.
+        const times = chosen.map(code => ({ code, label: name(code), value: readingMs(usage.data, code, range) })).filter(row => row.value >= 60000).sort((a, b) => b.value - a.value);
+        if (times.length > 1) nodes.push(element('h3', 'settings-section-label insight-subhead', t('Languages')), barRows(times.map(row => ({ ...row, text: formatDuration(row.value) }))));
         if (Object.values(counts).some(Boolean)) {
           const figures = element('div', 'stories-figures');
           for (const [field, label] of [['generated', t('Generated')], ['read', t('Started')], ['completed', t('Finished')]]) {
@@ -273,11 +276,6 @@ export function createInsightsView({
       const value = rows[0].value, previous = one && before && lookupRate(data, one, before);
       list.push({ id: 'help', question, answer: one ? join(format(value), previous && comparison(Math.round(value), Math.round(previous), before.days)) : t('Lookups per 1,000 words, for each language.'),
         body: () => [...(one ? drawn ? [trendChart(rows[0].points, format, question)] : [] : [rateRows('help', rows, (points, code) => trendChart(points, format, name(code))), ...(drawn ? [helper(t('The number beside a language is its average for the period.'))] : [])]), ...notes] });
-    }
-    if (!one) {
-      const times = chosen.map(code => ({ code, value: readingMs(usage.data, code, range), words: wordsRead(data, code, range) })).filter(row => row.value >= 60000).sort((a, b) => b.value - a.value);
-      if (times.length) list.push({ id: 'languages', question: t('Which languages am I reading?'), answer: t('Mostly {language}, {time}.', { language: name(times[0].code), time: formatDuration(times[0].value) }).replace(/\.+$/, '.'),
-        body: () => [barRows(times.map(row => ({ code: row.code, label: name(row.code), value: row.value, text: formatDuration(row.value) }))), helper(t('Tap a language to see only that one.'))] });
     }
     return list;
   }

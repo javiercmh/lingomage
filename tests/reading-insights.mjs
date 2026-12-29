@@ -90,13 +90,13 @@ const content = $('insights-content'), question = id => content.querySelector(`[
 const tick = () => new Promise(resolve => setTimeout(resolve, 20));
 assert.deepEqual([...chips.children].map(chip => chip.dataset.language), ['all', 'ja', 'de'], 'languages in the learner’s order');
 assert.match(question('new').textContent, /Counting words/); assert.match(question('level').textContent, /Counting words/, 'its place is kept, so nothing below moves');
-assert.deepEqual(content.children.map(card => card.dataset.question), ['amount', 'new', 'level', 'help', 'languages']);
+assert.deepEqual(content.children.map(card => card.dataset.question), ['amount', 'new', 'level', 'help']);
 await tick();
 assert.equal(question('new'), null, 'nothing to count, so no question');
 assert.match(question('amount').textContent, /1,100 words · 12 minutes/);
 assert.equal(question('amount').querySelector('.insight-toggle').getAttribute('aria-expanded'), 'true');
-assert.match(question('languages').textContent, /Mostly German, 10 minutes/);
-assert.equal(question('languages').querySelector('.insight-rows'), null, 'a closed question is built when opened');
+assert.deepEqual(question('amount').querySelectorAll('.insight-row').map(row => row.textContent), ['German10 minutes', 'Japanese2 minutes'], 'the time of each language, most first');
+assert.equal(question('help').querySelector('.insight-rates'), null, 'a closed question is built when opened');
 // Many bars: a tap shows one's number and date, a second tap or a tap elsewhere closes it. Few bars carry their numbers and take no taps.
 {
   const amount = () => question('amount'), bars = () => amount().querySelectorAll('.insight-bar');
@@ -120,9 +120,9 @@ dom.dispatch(question('help').querySelector('.insight-toggle'), 'click');
 assert.equal(question('help').querySelectorAll('.insight-rate').length, 1);
 assert.equal(question('help').querySelector('.insight-track'), null); assert.equal(question('help').querySelector('button.insight-rate'), null, 'one day of reading has no direction');
 assert.match(question('help').textContent, /Choose a longer period/);
-// Choosing a language keeps the open questions and leaves out the one about languages.
-dom.dispatch(chips.children[2], 'click');
-assert.equal(question('languages'), null);
+// Tapping a language in the amount shows only that one, as its chip does; the open questions stay open.
+dom.dispatch(question('amount').querySelector('button.insight-row'), 'click');
+assert.equal(chips.children[2].getAttribute('aria-pressed'), 'true'); assert.equal(question('amount').querySelector('.insight-row'), null, 'one language has nothing to divide');
 assert.match(question('help').textContent, /lookups per 1,000 words/);
 assert.equal(question('help').querySelector('.insight-toggle').getAttribute('aria-expanded'), 'true');
 Object.assign($('word-info-dialog'), { showModal() { this.open = true; }, close() { this.open = false; } });
