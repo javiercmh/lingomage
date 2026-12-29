@@ -67,6 +67,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.doesNotMatch(first.instructions, /story holds the facts|an object described at the end/);
   assert.equal(h.started('draft').input, ['Write a story for a learner of German at CEFR level A2.', 'Prompt: a late train', 'Follow the prompt, also where it differs from the lines below.',
     `Tell the story in ${draftPerspective('A2', h.applied.id)}, unless the prompt asks for another perspective.`,
+    'Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly 110–185 words in all.',
     'Give the story an ending, even a partial one; other things may stay open.',
     'Choose fresh, varied everyday names rather than textbook defaults.'].join('\n'), 'a plain request that does not mention the plan');
   assert.equal(h.started('draft').instructions, DRAFT_INSTRUCTIONS);
@@ -131,13 +132,15 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
 
 { // What only some learners set is added to the plain request, and nothing else is.
   const base = { language: 'Japanese', languageCode: 'ja-JP', difficulty: 'N4', topic: '', scope: 'scene', scopeDescription: 'Scene: guide' };
-  assert.match(draftInput(base), /^Write a story for a learner of Japanese at JLPT level N4\.\nGive the story an ending/, 'no topic, no empty label');
+  assert.match(draftInput(base), /^Write a story for a learner of Japanese at JLPT level N4\.\nWrite a single scene: one place and one continuous stretch of time, with no time jumps, roughly 300–500 characters in all\.\nGive the story an ending/, 'no topic, no empty label');
   assert.match(draftInput(base), /fresh, varied everyday names/); assert.doesNotMatch(draftInput(base), /Do not use these names/);
   assert.match(DRAFT_INSTRUCTIONS, /people, animals and places/, 'the saved names cover all that a plan with story facts lists');
   const full = draftInput({ ...base, topic: 'Mia at sea', scope: 'chapter', scopeDescription: 'Chapter: guide', languageExpectations: 'polite speech' }, ['Mia', 'Ken']);
   assert.ok(full.includes('Prompt: Mia at sea') && full.includes('polite speech'));
   assert.match(full, /Write a chapter of up to 3 short connected scenes, roughly \d+–\d+ characters in all\./); assert.doesNotMatch(full, /Chapter: guide/, 'one line instead of the outline'); assert.match(full, /Give the story an ending/);
   assert.match(draftInput({ ...base, languageCode: 'de-DE', difficulty: 'B1', scope: 'chapter' }), /up to 5 short connected scenes, roughly 600–1000 words/);
+  assert.doesNotMatch(full, /single scene/); assert.doesNotMatch(draftInput({ ...base, difficulty: 'N3' }), /single scene/, 'only the beginner levels name a scene length');
+  for (const [languageCode, difficulty, length] of [['de-DE', 'A1', '80–135 words'], ['ja-JP', 'N5', '215–365 characters'], ['fr-FR', 'A2', '110–185 words']]) assert.ok(draftInput({ ...base, languageCode, difficulty }).includes(`roughly ${length} in all.`), difficulty);
   assert.match(full, /: Ken\.$/, 'recent names are avoided, except one the learner asks for');
   // Seeded POV distribution: ~25% first person at A1/N5, ~40% at A2-B1/N4-N3.
   const firstRate = level => Array.from({ length: 400 }, (_, i) => draftPerspective(level, `seed-${i}`)).filter(v => v === 'first person').length / 400;

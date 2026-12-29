@@ -13,19 +13,19 @@
 
   | Level | Scene | Chapter |
   | --- | --- | --- |
-  | A1 | 50–90 words | 150–250 words |
-  | A2 | 100–160 words | 300–500 words |
+  | A1 | 80–135 words | 240–400 words |
+  | A2 | 110–185 words | 300–500 words |
   | B1 | 200–320 words | 600–1,000 words |
   | B2 | 250–400 words | 800–1,200 words |
   | C1/C2 | 400–600 words | 1,200–2,000 words |
-  | Japanese N5 | 100–200 characters | 300–550 characters |
-  | Japanese N4 | 200–350 characters | 650–1,100 characters |
+  | Japanese N5 | 215–365 characters | 650–1,100 characters |
+  | Japanese N4 | 300–500 characters | 650–1,100 characters |
   | Japanese N3/N2 | 500–900 characters | 1,800–2,800 characters |
   | Japanese N1/C2 | 900–1,400 characters | 2,800–4,500 characters |
 
-  The learner sees the range for the chosen language, level and scope before writing, worded as approximate.
+  The learner sees the range for the chosen language, level and scope before writing, worded as approximate. Beginner scenes (A1, A2, N5, N4) end at the length of a typical published text of their level ([how](../research/level-guided-generation.md#beginner-scene-lengths-2026-12-29)); the other ranges are product choices.
 
-- **Draft first for new stories at A1–B1 and N5–N3.** A new story at these levels starts as a plain request with the language, level and topic, an ending, even a partial one, and fresh everyday names. The learner's own text goes first and wins over the rest. The language plan (vocabulary and grammar; no story facts) is made at the same time, and prefers words the learner has looked up most where they fit ([PED-005](PED-005-consultation-signals.md)), and neither sees the other. Then:
+- **Draft first for new stories at A1–B1 and N5–N3.** A new story at these levels starts as a plain request with the language, level and topic, an ending, even a partial one, and fresh everyday names. At A1, A2, N5 and N4 a scene is also asked for as one place and one continuous stretch of time, with its length. The learner's own text goes first and wins over the rest. The language plan (vocabulary and grammar; no story facts) is made at the same time, and prefers words the learner has looked up most where they fit ([PED-005](PED-005-consultation-signals.md)), and neither sees the other. Then:
   1. A **language edit** that does not know the level places planned words and constructions only where the draft already has room for them, never adds a sentence or event to carry one, keeps the tense, leaves the last sentence alone, and corrects contradictions in as few words as possible.
   2. The level check measures the result on the device.
   3. A **level edit** follows only when the text is outside its level. It uses the level's editor (below) with one rule above all others: change how the story is told, never what it tells. If the level cannot be reached that way, the story stays above it. In Japanese it also keeps the draft's polite or plain style.
@@ -188,3 +188,4 @@ Level choices confuse learners, the level check flags words or sentences that re
 - 2026-12-29: every level has its own reference line at the middle of its published texts, however close to the next; two share one only where the texts put them in the wrong order (owner decision; prompt 2026-12-29.6, [evidence](../research/reading-time-difficulty.md#level-lines)). Until then C1 and C2 shared a line in every language, which asked too little at C2 and too much at C1. C2 drafts are now enriched more often and more strongly, C1 drafts less. The limit for a C1 draft that is too hard is counted in typical distances of published texts (1.5) instead of points, and picks the same three saved drafts ([results](../evaluation/generation-tests/results.md#one-line-per-level)).
 - 2026-12-29: the limits of French C2 are measured on 50 exam texts instead of 17 (level check 2026-12-29.11, [evidence](../research/level-indicators.md#french)).
 - 2026-12-29: a plain Russian C2 draft is enriched towards the published C2 texts instead of the C1 texts: about 14 words per sentence instead of 12, and rarer words (owner decision; level check 2026-12-29.12). Five drafts edited with both targets came closer to published C2 texts this way ([evidence](../research/level-indicators.md#russian-c2)).
+- 2026-12-29: beginner scenes get lengths measured on published texts, and the draft request of a scene at A1, A2, N5 and N4 names that length and asks for one place without time jumps (owner decision; prompt 2026-12-29.7, [evidence](../research/level-guided-generation.md#beginner-scene-lengths-2026-12-29), [results](../evaluation/generation-tests/results.md#beginner-scene-length-2026-12-29)). Until then the draft of a scene was given no length, and the ranges had no source. A1 and N5 chapters grow to three scenes' worth, which is untested.

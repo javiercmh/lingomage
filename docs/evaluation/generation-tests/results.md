@@ -34,6 +34,23 @@ Question: do structural scope descriptions (A) or structure plus soft level-band
 
 Under C, scenes fell inside their ranges (for example 149 German words against 120–200, 565 Spanish words against 400–600); two chapters were just under the minimum (Japanese 893 against 900–1,600 characters, Russian 1,189 against 1,200–2,000 words). C chapters had 29–58 paragraphs against 13–33 under A. C was adopted (prompt `2026-11-26.5`). Limits: one sample per cell, one model, scenes in the old column are corpus texts from an earlier prompt; length only, no quality or learning judgement.
 
+## Beginner scene length (2026-12-29)
+
+Question: does naming the length in the draft request keep beginner scenes to one event of the wanted length? The 36 test-topic scenes at A1, A2, N5 and N4 of run 2026-12-29.1 were written again with GPT-6.2 Sol (plan reused, draft low, edits high), changing only the scene line of the draft request and the range in the level edit. Ranges and their source: [beginner scene lengths](../../research/level-guided-generation.md#beginner-scene-lengths-2026-12-29).
+
+| | Before | With length and one place |
+| --- | --- | --- |
+| Inside the new range | 28 of 36 | 34 of 36 |
+| Birthday stories that move from the shop to the grandmother's home | 12 of 12 | 0 of 12 |
+| Finished stories that read harder than their level | 11 | 13 |
+| Stories that needed a level edit | 15 | 19 |
+
+- **The gain is one event in one place.** Length was mostly right already. No scene jumps in time. The price: no birthday story shows the present being given.
+- **Cutting afterwards was dropped.** Asked to shorten 31 finished scenes to the old ranges, the edit met the length but broke five (missing steps, unclear speakers, a change from polite to plain Japanese).
+- **The old ranges were too short.** Named in the draft request, they gave 35 of 36 scenes inside them, but thin stories.
+
+Limits: one story per case and one model; read by one AI model; Gemini and chapters were not run. The line and ranges were revised once after reading stories on these same topics, so they are no longer an independent test for this change.
+
 ## Note density comparison (2026-11-26)
 
 Question: how do three notes selection rules (Fewer = production prompt `2026-11-26.2`; Standard; More, both with a shared closed-class skip list) and two models compare in note count, underlined share, coverage and accuracy? `scripts/compare-note-density.mjs` ran each rule with GPT-6 Luna and GPT-6.2 Sol, both low effort, with production splitting (3 parts), validation and merging, on eight frozen corpus chapters in two runs: beginners (de-A1-0, ja-N5-0, ru-A1-0, es-CL-A1-0; 44 requests) and advanced (de-C1-0, ja-N1-1, ru-C1-1, es-CL-C1-0; 80 requests). Judge: one anonymous GPT-6.2 Sol low review per model per chapter, comparing that model's three glossaries for errors, missing support for a learner who has just started the level, and redundant notes. "Underlined" is the share of `Intl.Segmenter` word tokens inside a displayed note under the reader's first-occurrence rule (`firstGlossaryMatches`); Japanese segmentation splits particles and endings, so compare its figures only within Japanese. Raw runs stay in the ignored `ai-evals/runs/`.

@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-29.6';
+export const PROMPT_VERSION = '2026-12-29.7';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -192,7 +192,7 @@ export function needsLevelEdit(difficulty, check = null) {
 export const DRAFT_INSTRUCTIONS = 'Reply only with a JSON object with the keys "title" (string), "story" (string) and "names" (every name used in the story, of people, animals and places, spelled as in the story, as an array of strings). The story holds the story text alone, without translations, readings, glossary or notes.';
 const FRENCH_PAST = 'Tell past events in the passé composé and the imparfait, never the passé simple.';
 export function draftInput(input, recentNames = [], seed = '') {
-  const { avoidNames } = planInput(input, 'create', '', recentNames), chapter = scopeKey(input.scope) === 'chapter' ? scopeLength(input.scope, input.languageCode, input.difficulty) : null;
+  const { avoidNames } = planInput(input, 'create', '', recentNames), length = scopeLength(input.scope, input.languageCode, input.difficulty), chapter = scopeKey(input.scope) === 'chapter' ? length : null;
   const pov = seed ? draftPerspective(input.difficulty, seed) : '';
   return [`Write a story for a learner of ${input.language} at ${/^N[1-5]$/.test(input.difficulty) ? 'JLPT' : 'CEFR'} level ${input.difficulty}.`,
     input.topic ? `Prompt: ${input.topic}\nFollow the prompt, also where it differs from the lines below.` : '',
@@ -200,6 +200,7 @@ export function draftInput(input, recentNames = [], seed = '') {
     chapter ? `Write a chapter of up to ${chapter.scenes} short connected scenes, roughly ${chapter.range.join('–')} ${chapter.unit} in all.` : '',
     pov ? `Tell the story in ${pov}, unless the prompt asks for another perspective.` : '',
     input.language === 'French' && ['A2', 'B1'].includes(input.difficulty) ? FRENCH_PAST : '',
+    !chapter && SIMPLIFY_LEVELS.has(input.difficulty) ? `Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly ${length.range.join('–')} ${length.unit} in all.` : '',
     'Give the story an ending, even a partial one; other things may stay open.',
     'Choose fresh, varied everyday names rather than textbook defaults.',
     avoidNames ? `Do not use these names for people, animals or invented places: ${avoidNames.join(', ')}.` : ''].filter(Boolean).join('\n');
@@ -430,14 +431,16 @@ export function planInput(input, kind, seed, recentNames = []) {
 
 // Scope guidance sent as scopeDescription (PED-004): structure first, with a soft length range by level band.
 // Ranges come from the 2026-11-26 scope comparison, where structure alone made chapters only ~1.6x a scene and
-// structure plus these ranges ~2.7x. Japanese counts characters. Guidance only: no length is validated.
+// structure plus ranges ~2.7x. Beginner scenes end at the length of a typical published text of the level, with 2.7
+// Japanese characters to a word (scripts/evaluation/scene-lengths.mjs). Japanese counts characters. Guidance only: no
+// length is validated.
 const SCOPE_STRUCTURE = {
   scene: 'Scene: one place and one continuous stretch of time, built around a single focused event. No scene breaks or time jumps.',
   chapter: 'Chapter: three to five connected scenes, each with its own place, time or step in the action, linked by short transitions, building one development. Clearly longer than a single scene.'
 };
 const SCOPE_RANGES = {
-  introductory: { scene: { words: [50, 90], characters: [100, 200] }, chapter: { words: [150, 250], characters: [300, 550] } },
-  beginner: { scene: { words: [100, 160], characters: [200, 350] }, chapter: { words: [300, 500], characters: [650, 1100] } },
+  introductory: { scene: { words: [80, 135], characters: [215, 365] }, chapter: { words: [240, 400], characters: [650, 1100] } },
+  beginner: { scene: { words: [110, 185], characters: [300, 500] }, chapter: { words: [300, 500], characters: [650, 1100] } },
   B1: { scene: { words: [200, 320] }, chapter: { words: [600, 1000] } },
   intermediate: { scene: { words: [250, 400], characters: [500, 900] }, chapter: { words: [800, 1200], characters: [1800, 2800] } },
   advanced: { scene: { words: [400, 600], characters: [900, 1400] }, chapter: { words: [1200, 2000], characters: [2800, 4500] } }

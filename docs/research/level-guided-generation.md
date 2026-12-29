@@ -39,7 +39,18 @@ Consensus search records; abstracts only unless stated.
 - More reading of the same story gives more encounters: a book-length treatment produced more incidental word learning and a higher pick-up rate than shorter tasks (`horstCobbMeara1998ClockworkOrange`); number of exposures was the strongest predictor of learning while reading five novel chapters (`godfroidEtAl2017NaturalReading`); words met fewer than eight times in a graded reader were not retained after three months (`waringTakaki2003GradedReader`). Learning across several sessions helped delayed retention (`webbEtAl2023IncidentalMetaAnalysis`), which favours a story continued over chapters.
 - Short texts: one small study of 7th graders and one conference paper on AI-generated texts favour shorter passages; weak evidence.
 - Language models follow vague length instructions poorly and degrade on longer targets (`zhangEtAl2025LIFEBench`, preprint); plain prompts met strict length targets under 30% of the time (`xieLee2025ExactLength`, preprint).
-- No study sets a chapter length for language learners. The app pairs structure with a soft range so Chapter is reliably longer than Scene without a validated quota; the ranges are product choices.
+- No study sets a chapter length for language learners. The app pairs structure with a soft range so Chapter is reliably longer than Scene without a validated quota; the ranges are product choices, except for beginner scenes since 2026-12-29 (next section).
+
+## Beginner scene lengths (2026-12-29)
+
+No study was found that sets a length for beginning readers (search above: abstracts only, not systematic). The scene lengths of A1, A2, N5 and N4 therefore follow publishing practice. Measured with `node scripts/evaluation/scene-lengths.mjs` on the published texts in `.reference-texts/`.
+
+- **Upper end:** the length of a typical complete text of the level: the median of each source, then the median of those, so that no large source dominates. A1: 138.5 words over 12 sources (medians 80 to 304). A2: 186 words over 9 (96 to 804). Rounded down to 135 and 185.
+- **Lower end:** 60% of the upper end, about the spread of the other ranges. A product choice.
+- **Japanese:** converted from words, so that every language gets about the same amount of story. In 27 children’s stories that Global Storybooks has in all six languages, a word is 2.7 Japanese characters (median; middle half 2.5 to 3.2). Their share of kanji is close to that of our N5 and N4 stories. N5 ends at 365 characters; the medians of the two N5 reader collections are 348 and 380. At N4 those are 465 and 831, for whole booklets, against 500 here.
+- **Left out:** ELG texts (cut to a fixed size), HablaCultura (single paragraphs) and RuAdapt (fragments bundled by our script). Exam passages of the Instituto Cervantes count from 80 words.
+
+Limits: the sources mix exam passages, sample chapters and whole booklets, some with two or three texts. The rule was chosen after seeing the figures. It describes what publishers do and says nothing about comprehension, motivation or learning.
 
 ## Open validation
 

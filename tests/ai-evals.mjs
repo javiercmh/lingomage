@@ -129,7 +129,7 @@ const readJson = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name),
   assert.equal(inputs['de-b1-parcel-continue'].recentProse, cases[4].source.story);
   assert.deepEqual(inputs['ja-n3-umbrella-rewrite'].currentChapter, {title: cases[5].source.title, story: cases[5].source.story});
   assert.ok(inputs['ja-n3-umbrella-rewrite'].prompt.includes('misunderstanding'));
-  assert.match(inputs['de-a1-parcel-create'].scopeDescription, /50–90 words/);
+  assert.match(inputs['de-a1-parcel-create'].scopeDescription, /80–135 words/);
   assert.equal(inputs['de-a1-parcel-create'].levelDescription, provenance.profiles.standardizedLevels.de.levels[0].guide);
   // Prompts come from the shipped functions, not from copies.
   for (const item of cases) assert.equal(buildInstructions(item, inputs[item.id], provenance.writer), item.kind === 'create' ? provenance.writer.storyInstructions(inputs[item.id].language, inputs[item.id].difficulty, inputs[item.id].levelDescription) : provenance.writer.chapterInstructions(inputs[item.id].language, inputs[item.id].difficulty, inputs[item.id].levelDescription, item.kind));

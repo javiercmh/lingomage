@@ -25,11 +25,11 @@ const story = (language='de', length='short') => {
 // Scope guidance (PED-004): structure first plus a soft length range by level band; nothing validates length.
 {
   const scene = prompts.scopeGuide('scene', 'de', 'A1'), chapter = prompts.scopeGuide('chapter', 'de', 'A1');
-  assert.ok(scene.startsWith('Scene: one place') && scene.includes('50–90 words') && scene.includes('soft guide, not a quota'));
-  assert.ok(chapter.startsWith('Chapter: three short connected scenes') && chapter.includes('150–250 words'));
-  assert.ok(prompts.scopeGuide('chapter', 'ja', 'N5').includes('300–550 characters'), 'Japanese counts characters');
-  assert.match(prompts.scopeGuide('scene','de','A2'), /100–160 words/);
-  assert.match(prompts.scopeGuide('scene','ja','N4'), /200–350 characters/);
+  assert.ok(scene.startsWith('Scene: one place') && scene.includes('80–135 words') && scene.includes('soft guide, not a quota'));
+  assert.ok(chapter.startsWith('Chapter: three short connected scenes') && chapter.includes('240–400 words'));
+  assert.ok(prompts.scopeGuide('chapter', 'ja', 'N5').includes('650–1,100 characters'), 'Japanese counts characters');
+  assert.match(prompts.scopeGuide('scene','de','A2'), /110–185 words/);
+  assert.match(prompts.scopeGuide('scene','ja','N4'), /300–500 characters/);
   assert.match(prompts.scopeGuide('scene','en','B1'), /200–320 words/);
   assert.ok(prompts.scopeGuide('scene', 'ru', 'C1').includes('400–600 words') && prompts.scopeGuide('chapter', 'es-CL', 'B2').includes('800–1,200 words'));
   assert.equal(prompts.scopeGuide('longer', 'de', 'A1'), chapter, 'saved Longer passage reads as Chapter');

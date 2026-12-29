@@ -24,10 +24,10 @@ app = await bootApp({files: {...base, 'data/settings.json': '{"targetLanguages":
   assert.equal(app.el('settings-languages-link-summary').textContent, 'German, Japanese');
   const helper = () => app.el('scope-description').textContent.replaceAll('\u2060', '').replaceAll('\u00a0', ' ');
   const choose = (id, value) => { app.el(id).value = value; app.dispatch(id, 'change'); };
-  choose('language', 'de'); assert.match(helper(), /50–90 words/);
-  app.click(app.buttonWithText(app.el('reading-scope-group'), 'Chapter')); assert.match(helper(), /150–250 words/);
+  choose('language', 'de'); assert.match(helper(), /80–135 words/);
+  app.click(app.buttonWithText(app.el('reading-scope-group'), 'Chapter')); assert.match(helper(), /240–400 words/);
   choose('difficulty', 'C1'); assert.match(helper(), /1,200–2,000 words/);
-  choose('language', 'ja'); assert.match(helper(), /300–550 characters/);
+  choose('language', 'ja'); assert.match(helper(), /650–1,100 characters/);
   choose('difficulty', ''); assert.doesNotMatch(helper(), /words|characters/);
 }
 
