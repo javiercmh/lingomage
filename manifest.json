@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.17.9",
+  "version": "1.18.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -318,6 +318,7 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.18.0": ["See how much you read, how many new words you meet, how hard your stories are and how often you look words up in Reading insights, on Profile", "Revisit words in the sentence where you looked them up", "Pick up to five looked-up words and write a new story with them", "Delete your reading data when you stop learning a language", "B2 and C1 stories use richer language where it was too plain"],
       "1.17.9": ["Tapping a highlighted passage or View saved explanation takes you to the explanation again", "Press and hold a Japanese word, or its furigana, to select the whole word, and drag the handles freely", "The tutorial shows more clearly what to tap or hold"],
       "1.17.8": ["The tutorial ends by asking what your first story should be about"],
       "1.17.7": ["New chapters remember how the story refers to each person: he, she, they or any other form"],
