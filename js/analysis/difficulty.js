@@ -31,7 +31,7 @@ export function overallDifficulty(features, language) {
 // to land lower than their level, most of all from B1 on (docs/research/reading-time-difficulty.md#level-lines).
 // Changing a line also changes PUBLISHED_DISTANCE (scripts/evaluation/published-distance.mjs).
 export const LEVEL_LINES = {
-  de: [['A1', -0.370], ['A2', 0.301], ['B1', 1.222], ['B2', 3.085], ['C1–C2', 3.639]],
+  de: [['A1', -0.370], ['A2', 0.301], ['B1', 1.222], ['B2', 3.085], ['C1–C2', 3.628]],
   en: [['A1–A2', 0.057], ['B1', 1.953], ['B2', 3.982], ['C1–C2', 5.190]],
   es: [['A1', -0.388], ['A2', 0.744], ['B1', 2.579], ['B2', 3.586], ['C1–C2', 3.933]],
   fr: [['A1–A2', 0.359], ['B1', 1.817], ['B2', 2.120], ['C1–C2', 2.673]],

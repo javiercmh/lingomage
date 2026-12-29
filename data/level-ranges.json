@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-29.1",
+  "version": "2026-12-29.2",
   "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; sentenceAim is the median sentence length of A2, B1, N4 or N3; middle holds the medians of B2 and C1; assumed marks values borrowed from other languages or levels (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
   "languages": {
     "fr": [

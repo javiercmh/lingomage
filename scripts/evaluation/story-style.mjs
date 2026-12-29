@@ -30,8 +30,7 @@ const baseOf = language => String(language || '').split('-')[0].toLowerCase();
 const sum = values => values.reduce((total, value) => total + value, 0);
 
 export function styleMeasures(text, language, {words, frequency}) {
-  // Books in German often quote as »…«, which the speech rule reads the other way round.
-  const base = baseOf(language), source = base === 'de' ? String(text || '').replace(/»([^«»]*)«/g, '„$1“') : String(text || '');
+  const base = baseOf(language), source = String(text || '');
   const tokensOf = part => frequencyTokens(part, base, frequency).map(token => token.text.toLocaleLowerCase(language));
   const sentences = sentencesOf(source, language).map(({text: sentence, dialogue}) => ({dialogue, tokens: tokensOf(sentence)})).filter(sentence => sentence.tokens.length);
   const all = sentences.flatMap(sentence => sentence.tokens);
@@ -49,7 +48,7 @@ export function styleMeasures(text, language, {words, frequency}) {
     speechWords: spoken.length >= FEWEST ? round(sum(spoken) / spoken.length) : null,
     // Standard deviation over mean, of narrated sentences: 0 means that all are equally long.
     sentenceVariation: narrated.length >= MIN_NARRATED ? round(Math.sqrt(sum(narrated.map(length => (length - mean) ** 2)) / (narrated.length - 1)) / mean, 2) : null,
-    speechShare: round(Math.min(1, sum(speechSpans(source).map(([start, end]) => tokensOf(source.slice(start, end)).length)) / all.length) * 100),
+    speechShare: round(Math.min(1, sum(speechSpans(source, language).map(([start, end]) => tokensOf(source.slice(start, end)).length)) / all.length) * 100),
     linkedSentences: sentences.length > 1 ? round(linked / (sentences.length - 1) * 100) : null,
     cause: per100(CONNECTIVES[base]?.cause), contrast: per100(CONNECTIVES[base]?.contrast), addition: per100(CONNECTIVES[base]?.addition),
     pronouns: per100(PRONOUNS[base])

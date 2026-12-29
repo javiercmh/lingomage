@@ -62,6 +62,8 @@ Still assumptions for Japanese: N2 (21 texts: 7 Tadoku/KC + 6 Sakura D + 8 Sakur
 
 **Russian.** Until level check 2026-12-13.4 every Russian value was borrowed from the other languages. Adding 168 whole texts from the MSU IRYaK Media Library (A1–B2) and SPbGU official TRKI reading subtests (B2–C2) on 2026-12-15 replaced the borrowed sentence, clause and variety ranges from A2 through C1 (B2 `sentenceWords` `[8.8, 15.2]` against `[11.6, 22.4]` borrowed; C1 `[9.1, 18.5]` against `[11.9, 23.1]`). Only A1 `variety` and C2 sentences/clauses/variety (5 TRKI-4 passages, below the 15-text threshold) remain borrowed. Names are recognized by a capital inside a sentence.
 
+**German quotation marks.** Since level check 2026-12-29.2 a German text whose first guillemet is » is read as quoting »inwards«, so its speech no longer counts as narration and the narration between two quotes no longer counts as speech. Only three of the published German texts are written that way: the ranges stayed the same and the C1–C2 line moved from 3.639 to 3.628. Other languages keep «outward» guillemets only.
+
 Limits: most are articles, notices and exam texts, not fiction with dialogue, so their sentences are longer. Names count as hard words in the German texts but not in stories, which makes the German vocabulary limit generous. The open Russian set (`readme_ru`) rates social-media and news sentences for readers in general and was not used. Learner essays were left out. Published stories for learners mostly fit the German and Spanish ranges ([story measures](story-measures.md#graded-readers)). The Spanish sources differ widely in sentence length.
 
 ## How well the measures tell levels apart

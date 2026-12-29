@@ -100,6 +100,9 @@ assert.equal(compareWithRange(plain, 'de', 'A1', ranges).reads, 'inside', 'the f
 assert.equal(compareWithRange({...plain, sentenceWords: null, longSentence: null, clauses: null}, 'de', 'B2', ranges).reads, 'inside');
 for (const [language, text, length] of [
   ['de', 'Er kommt heute sehr spät. „Ja!“, sagt sie. Sie liest ein Buch. Er geht wieder weg. „Nein.“ Es regnet hier oft.', 4.25],
+  // Both directions of guillemets, and the narration between two quotes stays narration.
+  ['de', 'Er kommt heute sehr spät. »Ja!«, sagt sie. Sie liest ein Buch. Er geht wieder weg. »Nein.« Es regnet hier oft.', 4.25],
+  ['de', 'Er kommt heute sehr spät. «Ja!», sagt sie. Sie liest ein Buch. Er geht wieder weg. «Nein.» Es regnet hier oft.', 4.25],
   ['es', 'Ana llega a casa.\n—Hola —dice Ana. Está cansada.\nLuis lee un libro.\nEl perro duerme aquí.\nLa puerta está abierta.', 4],
   ['en', 'He walks very slowly home. “Yes,” she says. “Come in!” She reads a book. They eat some bread. It rains here often.', 4.25],
   ['en', 'He comes. “Yes,” she says.', null]

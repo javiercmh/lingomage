@@ -5,7 +5,7 @@
 import {frequencyTokens, sentenceParts, unelided} from './word-frequency.js';
 import {UNKNOWN_LEVEL} from './word-levels.js';
 
-export const LEVEL_CHECK_VERSION = '2026-12-29.1';
+export const LEVEL_CHECK_VERSION = '2026-12-29.2';
 const RANKS = new Map([...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].entries(), ...['N5', 'N4', 'N3', 'N2', 'N1'].entries()].map(([rank, level]) => [level, rank]));
 export const levelRank = level => RANKS.get(level) ?? null;
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
@@ -32,9 +32,15 @@ const opensMainClause = (next, rest, words) => {
 
 // Speech: quoted text, and whole lines that open with a dash (Spanish, Russian). A sentence that touches it is dialogue.
 const SPEECH = /[„“"«「『][^„“”"«»「」『』]*[”“"»」』]|^[ \t]*[—–-].*$/gmu;
-export const speechSpans = text => [...String(text || '').matchAll(SPEECH)].map(match => [match.index, match.index + match[0].length]);
+// German books often turn the guillemets inwards (»Ja«). A German text whose first guillemet is » is read that way;
+// «Ja», as in Switzerland, stays as it is.
+const INWARD_SPEECH = /[„“"»「『][^„“”"«»「」『』]*[”“"«」』]|^[ \t]*[—–-].*$/gmu;
+export function speechSpans(text, language) {
+  const source = String(text || ''), inward = baseOf(language) === 'de' && source.match(/[«»]/)?.[0] === '»';
+  return [...source.matchAll(inward ? INWARD_SPEECH : SPEECH)].map(match => [match.index, match.index + match[0].length]);
+}
 export function sentencesOf(text, language) {
-  const source = String(text || ''), speech = speechSpans(source);
+  const source = String(text || ''), speech = speechSpans(source, language);
   return sentenceParts(source, language).filter(part => /[\p{L}\p{N}]/u.test(part.segment))
     .map(({segment, index}) => {
       const end = index + segment.trimEnd().length, inside = speech.filter(span => index < span[1] && span[0] < end);
