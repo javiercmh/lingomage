@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {parseWordLevels, UNKNOWN_LEVEL} from '../js/analysis/word-levels.js';
-import {analyzeText, compareWithRange, levelFindings, levelRank, LEVEL_CHECK_VERSION} from '../js/analysis/level-check.js';
+import {analyzeText, compareWithRange, levelFindings, levelRank, plainParts, LEVEL_CHECK_VERSION} from '../js/analysis/level-check.js';
 import {createLevelAnalysis} from '../js/generation/level-analysis.js';
 import {parseFrequencyList} from '../js/analysis/word-frequency.js';
 import {polishFindings, polishInstructions, needsPolish} from '../js/generation/prompts.js';
@@ -91,6 +91,11 @@ const plain = {above: 0, atLevel: 0, sentenceWords: 4, longSentence: 6, clauses:
 assert.equal(compareWithRange(plain, 'de', 'B2', ranges).reads, 'easier');
 assert.equal(compareWithRange({...plain, sentenceWords: 12}, 'de', 'B2', ranges).reads, 'inside', 'one plain measure is a style');
 assert.equal(compareWithRange(plain, 'de', 'A1', ranges).reads, 'inside', 'the first level cannot be too easy');
+// A plain B2 or C1 draft is told which part is plainer than the middle published text; the other levels have no such middle.
+{ const range = {middle: {sentenceWords: 17, contentZipf: 4.6}}, plainOf = (sentenceWords, zipf) => plainParts({sentenceWords}, zipf, range);
+  assert.deepEqual(plainOf(12.2, 4.5), {plain: ['sentences'], sentenceLength: {average: 12, usual: 17}}); assert.deepEqual(plainOf(18, 4.7), {plain: ['words']});
+  assert.deepEqual(plainOf(12, 4.7).plain, ['sentences', 'words']); assert.deepEqual(plainOf(null, 4.5), {plain: ['sentences', 'words']}); assert.equal(plainParts({sentenceWords: 5}, 5, {}), null);
+  for (const [language, levels] of Object.entries(ranges.languages)) assert.deepEqual(levels.map(level => Boolean(level.middle)), [0, 1, 2, 3, 4, 5].map(rank => language !== 'ja' && (rank === 3 || rank === 4))); }
 // Only narration is measured as sentences: not speech, not the title. A story told in speech is not judged by length.
 assert.equal(compareWithRange({...plain, sentenceWords: null, longSentence: null, clauses: null}, 'de', 'B2', ranges).reads, 'inside');
 for (const [language, text, length] of [

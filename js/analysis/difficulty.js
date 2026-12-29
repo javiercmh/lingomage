@@ -38,5 +38,11 @@ export const LEVEL_LINES = {
   ru: [['A1', -0.666], ['A2', 0.077], ['B1', 0.903], ['B2–C2', 1.746]]
 };
 export const levelLines = language => LEVEL_LINES[String(language || '').slice(0, 2)] || null;
+// The score of the line that covers one level, such as C1 in C1–C2; null for an unknown language or level.
+const RANK = {A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5, N5: 0, N4: 1, N3: 2, N2: 3, N1: 4};
+export const lineOfLevel = (language, level) => levelLines(language)?.find(([name]) => {
+  const [from, to = from] = name.split('–');
+  return RANK[level] >= RANK[from] && RANK[level] <= RANK[to];
+})?.[1] ?? null;
 // The name of the line a score lies closest to.
 export const nearestLevel = (score, language) => levelLines(language).reduce((best, line) => Math.abs(line[1] - score) < Math.abs(best[1] - score) ? line : best)[0];

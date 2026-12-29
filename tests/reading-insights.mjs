@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { createTreeDom } from './support/tree-dom.mjs';
 import { deps, loadFactory } from './support/factory-harness.mjs';
 import { createExposureTracker, wordCount, wordPieces } from '../js/tracking/reading-exposure.js';
-import { LEVEL_LINES, levelLines, nearestLevel } from '../js/analysis/difficulty.js';
+import { LEVEL_LINES, levelLines, lineOfLevel, nearestLevel } from '../js/analysis/difficulty.js';
 import * as insights from '../js/tracking/reading-insights.js';
 import { singleReadMs } from '../scripts/reading-analysis/analyze.mjs';
 import { parseWordLevels } from '../js/analysis/word-levels.js';
@@ -55,6 +55,7 @@ assert.equal(insights.firstMet(paragraphs, { from: '2026-12-20', to: TODAY }), 0
 assert.equal(singleReadMs({ ...read.languages.en, paragraphAudioTime: { 's/v': { 0: 5 } } }, 's/v', 0), 0, 'the voice sets the pace of what was heard');
 
 // Level of what was read: a mean difficulty, named after the line it lies closest to.
+assert.deepEqual([lineOfLevel('fr-FR', 'C1'), lineOfLevel('ru', 'C1'), lineOfLevel('es', 'B2'), lineOfLevel('it', 'B2'), lineOfLevel('de', 'X')], [LEVEL_LINES.fr[3][1], LEVEL_LINES.ru[3][1], LEVEL_LINES.es[3][1], null, null]);
 assert.equal(nearestLevel(.9, 'de'), 'B1'); assert.equal(nearestLevel(0, 'fr-FR'), 'A1–A2'); assert.equal(nearestLevel(9, 'es-CL'), 'C1–C2'); assert.equal(nearestLevel(-9, 'ja'), 'N5'); assert.equal(levelLines('it'), null);
 for (const lines of Object.values(LEVEL_LINES)) assert.ok(lines.every((line, index) => !index || line[1] - lines[index - 1][1] >= .3), 'levels the score cannot tell apart share a line');
 const scored = (day, level) => ({ date: `2026-12-${day}`, score: level });

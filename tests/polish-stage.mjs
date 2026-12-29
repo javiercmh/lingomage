@@ -64,13 +64,18 @@ for (const kind of ['create', 'continue', 'rewrite']) for (const difficulty of [
   assert.ok(inputs[3].chapter.story.includes('auf'));
 }
 assert.equal((await run({difficulty:'A1', reply:{title:'Zug',story:'Kurz.'}})).durable[0].prose.story, draft.story);
-for (const difficulty of ['B1', 'B2', 'N3', 'N2', '']) assert.deepEqual((await run({difficulty})).kinds, ['language-plan', 'create', 'notes']);
+for (const difficulty of ['B1', 'N3', 'N2', '']) assert.deepEqual((await run({difficulty})).kinds, ['language-plan', 'create', 'notes']);
+{ // B2 is always edited: enriched unless the check finds the draft too hard, and without adding to the story.
+  const plain = await run({difficulty: 'B2'});
+  assert.deepEqual(plain.kinds, ['language-plan', 'create', 'polish', 'notes']); assert.deepEqual(plain.inputs[2].findings, {reads: 'easier'});
+  assert.match(plain.inputs[2].instructions, /plainer than that of texts written for B2.*add no thought, feeling, explanation/); assert.doesNotMatch(plain.inputs[2].instructions, /reads harder than/);
+}
 { // The level check (PED-004): its findings reach the editor, and both measurements are kept.
   const summary = reads => ({reads, outside: [], measures: {words: 9}});
   const found = reads => ({summary: summary(reads), findings: {reads, wordsAboveLevel: [{word: 'Bahnhof', times: 1}], hardestSentences: [{text: 'Anna wartet am Bahnhof.', words: 4}]}});
   const check = reads => (op, prose) => prose.story === draft.story ? found(reads) : found('inside');
   for (const difficulty of ['B1', 'B2', 'N3', 'N2']) {
-    assert.deepEqual((await run({difficulty, levelCheck: check('inside')})).kinds, ['language-plan', 'create', 'notes'], 'a draft inside its range is left alone');
+    assert.deepEqual((await run({difficulty, levelCheck: check('inside')})).kinds, ['language-plan', 'create', ...(difficulty === 'B2' ? ['polish'] : []), 'notes'], 'a draft inside its range is left alone below B2');
     const harder = await run({difficulty, levelCheck: check('harder')});
     assert.deepEqual(harder.kinds, ['language-plan', 'create', 'polish', 'notes']);
     assert.equal(harder.inputs[2].findings.wordsAboveLevel[0].word, 'Bahnhof');
@@ -79,7 +84,18 @@ for (const difficulty of ['B1', 'B2', 'N3', 'N2', '']) assert.deepEqual((await r
     assert.ok(validCheckpoints(harder.durable));
     const easier = await run({difficulty, levelCheck: check('easier')});
     assert.deepEqual(easier.inputs[2].findings, {reads: 'easier'});
-    assert.match(easier.inputs[2].instructions, /reads easier than texts/);
+    assert.match(easier.inputs[2].instructions, difficulty === 'B2' ? /plainer than that of texts/ : /reads easier than texts/);
+  }
+  // B2 and C1 drafts that reach the reference line are not enriched; a B2 draft that reads too hard is still simplified.
+  const scored = (reads, reaches) => (op, prose) => { const value = check(reads)(op, prose); return {...value, summary: {...value.summary, reaches}}; };
+  for (const [difficulty, reads, reaches, edited] of [['B2', 'inside', true, false], ['B2', 'inside', false, true], ['B2', 'harder', true, true], ['C1', 'inside', true, false], ['C1', 'harder', true, false], ['C1', 'easier', false, true], ['C2', 'inside', true, true], ['N1', 'inside', true, true]])
+    assert.equal((await run({difficulty, levelCheck: scored(reads, reaches)})).kinds.includes('polish'), edited, `${difficulty} ${reads} ${reaches}`);
+  // The editor of a plain draft is asked only for the part that is too plain.
+  for (const difficulty of ['B2', 'C1']) for (const plain of [['sentences'], ['words'], ['sentences', 'words']]) {
+    const enrich = {plain, ...(plain.includes('sentences') ? {sentenceLength: {average: 11, usual: 17}} : {})}, input = (await run({difficulty, levelCheck: (op, prose) => { const value = scored('inside', false)(op, prose); return {...value, findings: {...value.findings, enrich}}; }})).inputs[2];
+    assert.deepEqual(input.findings, {reads: 'easier', ...enrich});
+    assert.equal(/basic words with more exact|find the plainest wording/.test(input.instructions), plain.includes('words')); assert.equal(/subordinate clauses/.test(input.instructions), plain.includes('sentences')); assert.equal(/sentenceLength says/.test(input.instructions), plain.includes('sentences'));
+    assert.doesNotMatch(input.instructions, /undefined|\.\.|  /);
   }
   const a1 = await run({difficulty: 'A1', levelCheck: check('inside')});
   assert.equal(a1.inputs[2].findings.hardestSentences.length, 1, 'A1 is always edited with its findings');
@@ -127,7 +143,8 @@ for (const level of ['C1', 'C2', 'N1']) {
 }
 for (const level of ['B2', 'N2']) {
   const prompt = storyInstructions('English', level, 'Guide.', 'en-US');
-  assert.match(prompt, /Allow more precise vocabulary where the context is clear/);
+  assert.match(prompt, level === 'B2' ? /do not simplify the narration or explain words in the story/ : /Allow more precise vocabulary where the context is clear/);
+  assert.equal(/familiar surrounding language|nearby clue/.test(planInstructions('', 'en', level)), level === 'N2');
   assert.doesNotMatch(prompt, /At beginner levels/);
 }
 { // C2 (PED-004): voice, register and unstated meaning at every stage, not harder words; other levels keep their prompts.
@@ -138,8 +155,11 @@ for (const level of ['B2', 'N2']) {
     const c1 = {plan: planInstructions('en-US', 'en', 'C1'), story: storyInstructions('English', 'C1', 'Guide.', 'en-US'), polish: polishInstructions('English', 'en-US', 'C1')};
     const sentences = text => text.replaceAll('C1', 'C2').split(/(?<=[.!?]) /);
     const lost = key => sentences(c1[key]).filter(sentence => !c2[key].includes(sentence));
-    assert.deepEqual(lost('story'), ['Follow the perspective and tone in languagePlan.guidance when present, keeping contemporary standard language.']);
-    assert.deepEqual(lost('polish').map(text => text.slice(0, 40)), ['Every change must be natural in its cont']);
+    // C2 has its own rule for richer language.
+    assert.deepEqual(lost('story'), ['Make the language richer at this level, not the plot more tangled.', 'Follow the perspective and tone in languagePlan.guidance when present, keeping contemporary standard language.']);
+    // C1 may add nothing to the story; C2 has its own rule for what stays unsaid.
+    assert.match(c1.polish, /add no thought, feeling, explanation/); assert.doesNotMatch(c1.polish, /natural asides/);
+    assert.deepEqual(lost('polish').map(text => text.slice(0, 40)), ['Develop most narrated sentences with sub', 'Change only how the draft is told: add n', 'Every change must be natural in its cont']);
     assert.ok(lost('plan').every(text => /suggestedTones|contemporary standard language/.test(text)), lost('plan').join(' | '));
     for (const level of ['C1', 'C2', 'N1']) assert.doesNotMatch(planInstructions('', 'en', level), /familiar surrounding language|nearby clue/);
   }
@@ -150,7 +170,7 @@ for (const level of ['B2', 'N2']) {
     if (!level) assert.equal(planInstructions('en-US', 'en', level).split(' story holds ')[0], planInstructions('en-US').split(' story holds ')[0]);
     if (level === 'B2') assert.match(planInstructions('en-US', 'en', level), /suggestedPerspective and suggestedTones.*formal and an informal side/);
     if (level === 'C1' || level === 'N1') assert.match(planInstructions('en-US', 'en', level), /suggestedPerspective and suggestedTones.*mild register shift/);
-    if (level !== 'B2') assert.equal(polishInstructions('English', 'en-US', level), polishInstructions('English', 'en-US'));
+    if (level !== 'B2' && level !== 'C1') assert.equal(polishInstructions('English', 'en-US', level), polishInstructions('English', 'en-US'));
     assert.equal(notesInstructions('standard', 'en-US', 'en', level), notesInstructions('standard', 'en-US'));
     assert.match(storyInstructions('English', level, 'Guide.', 'en-US'), /Prefer clear references/);
   }

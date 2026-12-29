@@ -5,7 +5,7 @@
 import {frequencyTokens, sentenceParts, unelided} from './word-frequency.js';
 import {UNKNOWN_LEVEL} from './word-levels.js';
 
-export const LEVEL_CHECK_VERSION = '2026-12-25.3';
+export const LEVEL_CHECK_VERSION = '2026-12-29.1';
 const RANKS = new Map([...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].entries(), ...['N5', 'N4', 'N3', 'N2', 'N1'].entries()].map(([rank, level]) => [level, rank]));
 export const levelRank = level => RANKS.get(level) ?? null;
 const baseOf = language => String(language || '').split('-')[0].toLowerCase();
@@ -171,7 +171,17 @@ export function compareWithRange(measures, language, level, ranges) {
   // One short or plain measure is a style; a text is too easy only when words and sentences agree. What stands around
   // quotes is often just who speaks, so its length can show a text as too hard but never as too easy.
   const under = levelRank(level) && !measures.aroundSpeech ? ['atLevel', 'sentenceWords'].filter(key => range[key] && measures[key] !== null && measures[key] < range[key][0]) : [];
-  return {reads: over.length ? 'harder' : under.length === 2 ? 'easier' : 'inside', measures: over.length ? over : under.length === 2 ? under : [], range};
+  const easy = under.length === 2;
+  return {reads: over.length ? 'harder' : easy ? 'easier' : 'inside', measures: over.length ? over : easy ? under : [], range};
+}
+
+// What makes a draft plainer than the middle published text of its level (range.middle, B2 and C1): its 'sentences', its
+// 'words' (contentZipf: how common they are) or both, with the sentence length to move towards. Null without a middle.
+export function plainParts(measures, contentZipf, range) {
+  if (!range?.middle) return null;
+  const {sentenceWords, contentZipf: usual} = range.middle, short = measures.sentenceWords !== null && measures.sentenceWords < sentenceWords;
+  const plain = [...(short ? ['sentences'] : []), ...(contentZipf > usual ? ['words'] : [])];
+  return {plain: plain.length ? plain : ['sentences', 'words'], ...(short ? {sentenceLength: {average: Math.round(measures.sentenceWords), usual: Math.round(sentenceWords)}} : {})};
 }
 
 const MAX_WORDS = 15, MAX_SENTENCES = 4;

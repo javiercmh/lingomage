@@ -1,7 +1,9 @@
 import { baseLanguage } from '../core/locales.js';
-import { frequencyTokens, parseFrequencyList } from '../analysis/word-frequency.js';
+import { frequencyMeasures, frequencyTokens, parseFrequencyList } from '../analysis/word-frequency.js';
 import { parseWordLevels } from '../analysis/word-levels.js';
-import { analyzeText, compareWithRange, levelFindings, sentencesOf } from '../analysis/level-check.js';
+import { lineOfLevel } from '../analysis/difficulty.js';
+import { narrationDifficulty } from '../analysis/text-features.js';
+import { analyzeText, compareWithRange, levelFindings, plainParts, sentencesOf } from '../analysis/level-check.js';
 
 // Parts of a dictionary entry that its use in a story need not repeat: articles, reflexive pronouns, the infinitive
 // particle and the usual placeholders for an object.
@@ -68,6 +70,7 @@ export function createLevelAnalysis({ readFile }) {
     cached = loadWordLists(readFile, language);
     return cached;
   }
+  // reaches: whether the text scores at least the reference line of its level; absent when it cannot be scored.
   // summary is saved with the story; findings go to the editor only and quote this draft.
   const check = (op, prose) => {
     try {
@@ -75,10 +78,13 @@ export function createLevelAnalysis({ readFile }) {
       ranges ||= JSON.parse(readFile('data/level-ranges.json'));
       const analysis = analyzeText(prose.story, language, level, listsFor(language), { title: prose.title, names: op.plan?.story?.names || [], planned: (op.plan?.vocabulary || []).map(item => item.word) });
       if (!analysis) return null;
+      const difficulty = narrationDifficulty(prose.story, language, listsFor(language).frequency), line = lineOfLevel(language, level);
+      const reaches = difficulty !== null && line !== null ? difficulty >= line : null;
       const comparison = compareWithRange(analysis.measures, language, level, ranges);
+      const enrich = reaches === false && plainParts(analysis.measures, frequencyMeasures(frequencyTokens(prose.story, language, listsFor(language).frequency)).windowContentZipf, comparison?.range);
       return {
-        summary: { reads: comparison?.reads || 'unknown', outside: comparison?.measures || [], measures: analysis.measures },
-        findings: levelFindings(analysis, comparison)
+        summary: { reads: comparison?.reads || 'unknown', outside: comparison?.measures || [], measures: analysis.measures, ...(reaches === null ? {} : { difficulty, reaches }) },
+        findings: { ...levelFindings(analysis, comparison), ...(enrich ? { enrich } : {}) }
       };
     } catch { return null; }
   };

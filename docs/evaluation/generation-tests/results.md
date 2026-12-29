@@ -282,6 +282,42 @@ This review makes no new inference requests, uses no AI judge and promotes no pr
 
 One sample per language from the retired Android design (100–150 words, five learner-chosen items) received a preliminary AI review (no qualified human reviewer). It found consistent script, agreement and glossary mapping with some extra vocabulary beyond beginner level, and confirmed the okurigana correction in a second Japanese sample (readings only above kanji runs). The record and samples are in Git history before commit `f47e17d` (`docs/validation/sample-review.md`, `docs/validation/samples/`).
 
+## Richer B2 and C1 (2026-12-29)
+
+Question: do B2 and C1 stories come closer to published texts when B2 loses its hints for hard words and gets an enriching edit, and C1 is asked for richer language? French and Spanish, scene cases rain and school, one story per case, `narrationDifficulty` (mean of two). Prompt 2026-12-26.5 is "before".
+
+| | Reference line | Sol low, before | Sol low, after | Neon medium, before | Neon medium, every draft enriched | Neon medium, only below the line |
+| --- | --- | --- | --- | --- | --- | --- |
+| French B2 | 2.12 | 0.68 | 1.96 | 2.55 | 5.01 | 3.04 |
+| Spanish B2 | 3.59 | 1.05 | 2.60 | 2.21 | 3.45 | 3.45 |
+| French C1 | 2.67 | 1.21 | 1.83 | 3.89 | 3.97 | 3.14 |
+| Spanish C1 | 3.93 | 1.81 | 2.06 | 4.94 | 6.13 | 4.88 |
+
+**Enriching helps only a draft that is too plain.** All Sol drafts lie below their lines. Neon's French B2 and Spanish C1 drafts already reach theirs; enriching them brought the French average to about 26 words per narrated sentence and made the Spanish wording showy. So a B2 or C1 draft that reaches its line is not enriched. Reading the eight edited B2 stories found no added thoughts, explanations or endings.
+
+**Naming the plain part works better than asking for richer language.** The same eight Sol drafts, edited again with the part that is plainer than the middle published text and the sentence length to move towards:
+
+| | Reference line | Draft | General edit | Targeted edit | Words per narrated sentence: draft / general / targeted / published |
+| --- | --- | --- | --- | --- | --- |
+| French B2 | 2.12 | 0.74 | 1.96 | 2.51 | 12.1 / 16.6 / 19.5 / 17.1 |
+| Spanish B2 | 3.59 | 1.12 | 2.60 | 3.08 | 12.8 / 18.2 / 20.2 / 21.4 |
+| French C1 | 2.67 | 1.05 | 1.83 | 2.40 | 12.0 / 14.4 / 17.2 / 17.0 |
+| Spanish C1 | 3.93 | 1.50 | 2.06 | 3.24 | 12.5 / 14.2 / 19.5 / 19.3 |
+
+Gemini 4 Neon medium, on all eight of its saved drafts below their line that the check does not call for simplifying (all short in sentences only):
+
+| | Reference line | Draft | General edit | Targeted edit |
+| --- | --- | --- | --- | --- |
+| Spanish B2 (3) | 3.59 | 2.20 | 3.85 (one story) | 3.30 |
+| French C1 (3) | 2.67 | 2.27 | 3.78 | 2.87 |
+| Spanish C1 (2) | 3.93 | 3.11 | 4.95 | 3.56 |
+
+The general edit took Neon's C1 stories past their lines with rarer words; the targeted one kept the words of the drafts almost unchanged. A first C1 round without the B2 rule against additions (French 2.66 and Spanish 3.36 for Sol, 2.85 and 3.74 for Neon) added a few short thoughts and explanations. The C1 figures above come from a second round with that rule: comparing all nine edits with their drafts found one added detail, a few words of purpose in a Sol story.
+
+Most of the gain is sentence length, which is half of the score, so the score overstates it. All eight drafts had short sentences and six also plain words; none had plain words alone, so that case is untested on a model.
+
+Limits: two topics and one story per case; no native reader and no blind round. The last column applies the condition to the saved drafts and edits, not to a new run. Sol's B2 "after" stories are edits of saved no-hint drafts, and Sol was not run through the finished prompt as a whole. Gemini ran through Antigravity.
+
 ## Gemini equivalent of GPT-6.2 Sol low (2026-12-08)
 
 Question: which Gemini model and effort writes stories about as well as GPT-6.2 Sol low? Benchmark cases de-A2, de-B1, de-C1, ja-N4, ja-N3 and ja-N1 with the same app prompts, one story per case. Two Opus 5.5 reviewers scored shuffled, coded stories from 1 to 10 for naturalness, flow, story and level. The mean leaves out ja-N1, which Neon low lacks.
