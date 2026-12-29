@@ -95,20 +95,24 @@ function distance() {
   const published = loadPublished(), size = value => Math.abs(value).toFixed(2);
   // The direction in words: a signed number beside the error is easily read on the error's scale.
   const lean = value => Number(size(value)) ? `${size(value)} too ${value > 0 ? 'hard' : 'easy'}` : '0.00';
-  const verdict = fit => fit.verdict === null ? `under ${FEWEST_STORIES} stories` : fit.verdict.join(', ') || 'no misfit found';
+  const problems = fit => fit.verdict === null ? `under ${FEWEST_STORIES} stories` : fit.verdict.join(', ') || 'none found';
+  const between = ([low, high], text) => `${text(low)} to ${text(high)}`;
   const show = items => {
-    const overall = levelFit(items, published), {inside, error, bias} = overall.expected, share = value => Math.round(value / items.length * 100);
-    console.log(`  Inside the published range: ${overall.inside} of ${items.length} (${share(overall.inside)}%). As many published texts: ${Math.round(inside[0])} to ${Math.round(inside[1])}.
-  Error (MAE), from 0 up, 0 is perfect: ${size(overall.error)}. As many published texts: ${size(error[0])} to ${size(error[1])}.
-  Bias, 0 is balanced: ${lean(overall.bias)}. As many published texts: ${lean(bias[0])} to ${lean(bias[1])}.
-  Verdict: ${verdict(overall)}.`);
-    const row = own => { const fit = levelFit(own, published); return {inside: `${fit.inside} of ${own.length}`, 'error (MAE)': size(fit.error), bias: lean(fit.bias), verdict: verdict(fit)}; };
+    const fit = levelFit(items, published), {inside, error, bias} = fit.expected, count = items.length;
+    const compare = (value, [low, high], below, above) => value < low ? below : value > high ? above : 'as usual';
+    console.table({
+      'As difficult as published texts of the level': {[`these ${count} stories`]: `${fit.inside} of ${count} (${Math.round(fit.inside / count * 100)}%)`, [`${count} published texts, usually`]: `${between(inside, Math.round)} of ${count}`, comparison: compare(fit.inside, inside, 'fewer than usual', 'more than usual')},
+      'Average error (MAE), 0 is perfect': {[`these ${count} stories`]: size(fit.error), [`${count} published texts, usually`]: between(error, size), comparison: compare(fit.error, error, 'closer than usual', 'further off than usual')},
+      'Average direction (bias), 0 is balanced': {[`these ${count} stories`]: lean(fit.bias), [`${count} published texts, usually`]: between(bias, lean), comparison: compare(fit.bias, bias, 'easier than usual', 'harder than usual')}
+    });
+    console.log(`Problems: ${problems(fit)}.\n`);
+    const row = own => { const fit = levelFit(own, published); return {'as difficult as published': `${fit.inside} of ${own.length}`, 'error (MAE)': size(fit.error), direction: lean(fit.bias), problems: problems(fit)}; };
     const rows = [];
     for (const [language, levels] of Object.entries(distances(items).languages)) {
       const own = items.filter(item => item.language === language);
       for (const level of Object.keys(levels.levels)) {
         const range = publishedRange(published, language, level);
-        rows.push([`${language} ${level}`, {...row(own.filter(item => item.level === level)), 'published range': `${lean(range.low)} to ${lean(range.high)}`, 'published texts': `${range.texts.length}${range.borrowed ? ' (N1)' : ''}${range.few ? ' few' : ''}`}]);
+        rows.push([`${language} ${level}`, {...row(own.filter(item => item.level === level)), 'published texts lie between': between([range.low, range.high], lean), 'how many': `${range.texts.length}${range.borrowed ? ' (N1)' : ''}${range.few ? ' few' : ''}`}]);
       }
       rows.push([`${language} all`, row(own)]);
     }
@@ -116,7 +120,11 @@ function distance() {
   };
   const now = Map.groupBy(placedStories(option('--run')), item => item.group), old = option('--against') && Map.groupBy(placedStories(option('--against')), item => item.group);
   if (!now.size) throw Error('No stories to measure.');
-  console.log(`Level fit beside published texts. Range: the middle 80% of the published texts of the level. Error and bias share one unit: 1 is how far a published text typically lies from the middle of its level. Few: under ${FEW_TEXTS} published texts, so the range is rough.`);
+  console.log(`Are the stories as difficult as published texts of their level?
+- A story is as difficult as published texts when it lies within the middle 80% of those of its level.
+- Error and direction share one unit: 1 is how far a published text typically lies from the middle of its level.
+- "Usually" is what 95 of 100 random sets of as many published texts get, from the same languages and levels.
+- "Few" marks levels with under ${FEW_TEXTS} published texts: their limits are rough.`);
   for (const [group, items] of now) {
     console.log(`\n${group}, set ${set}, prompts ${[...new Set(items.map(item => item.promptVersion))].sort().join(', ')}`);
     if (!old) { show(items); continue; }

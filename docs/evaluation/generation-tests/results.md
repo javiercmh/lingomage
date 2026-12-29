@@ -364,7 +364,7 @@ The birthday topic at every level of six languages, one story per level (36 per 
 | Japanese | | 1.38 | 1.20 | 3.50 | 2.50 |
 | Russian | | 0.64 | 0.56 | 2.07 | 0.88 |
 
-The pipeline lowered the error by 0.47 ± 0.22 per case for Sol and by 0.62 ± 0.42 for Neon. For Sol's pipeline no misfit was found overall; Neon's stays too hard on the whole. Outside the range with both models: Japanese N1 and C2; with Neon also Japanese N2. On the 30 cases that Sol had written with prompt 2026-12-15.3 (no French), its error fell from 0.94 to 0.71 (−0.23 ± 0.21).
+The pipeline lowered the error by 0.47 ± 0.22 per case for Sol and by 0.62 ± 0.42 for Neon. For Sol's pipeline no problem was found overall; Neon's stays too hard on the whole. Outside the range with both models: Japanese N1 and C2; with Neon also Japanese N2. On the 30 cases that Sol had written with prompt 2026-12-15.3 (no French), its error fell from 0.94 to 0.71 (−0.23 ± 0.21).
 
 Limits: one topic and one story per level, so nothing is said about single levels; sentence length and word frequency only; the app's level check steers the pipeline by similar measures; nobody has read these stories for quality. Stories and figure are kept in the research repository.
 

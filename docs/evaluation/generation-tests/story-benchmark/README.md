@@ -40,11 +40,11 @@ The published texts that people gave a level ([level lines](../../../research/re
 
 - **What is measured.** The difficulty score of a story minus the line of its level, which is the middle score of the published texts of that level.
 - **Unit.** 0 lies exactly on the line. 1 is as far as a published text of the same language typically lies from the line of its own level (`PUBLISHED_DISTANCE`), which makes languages comparable. Gaps between levels are not a unit, because some levels lie close together.
-- **Inside the published range** is the main number: how many stories lie within the middle 80% of the published texts of their level. Published texts reach 80%.
+- **As difficult as published texts** is the main number: how many stories lie within the published range, the middle 80% of the published texts of their level. Published texts themselves reach 80%.
 - **Error (MAE)** is how far off a single story is, whatever the direction. It starts at 0, which is perfect; published texts have 1.
-- **Bias** is the same with its direction, printed in words. 0 is balanced, not perfect: stories that are too easy and too hard cancel out. It is never larger than the error, so read the two together.
-- **What published texts get.** Each of the three stands beside the middle 95% of 2,000 random draws of as many published texts from the same languages and levels.
-- **Verdict.** It names what lies outside those draws. That no misfit was found is no proof of a fit, least of all with few stories. Under three stories there is none, and levels with under 40 published texts are marked, because their range is rough.
+- **Direction (bias)** is the average with its sign, printed in words. 0 is balanced, not perfect: stories that are too easy and too hard cancel out. It is never larger than the error, so read the two together.
+- **What published texts usually get.** Each of the three stands beside the middle 95% of 2,000 random draws of as many published texts from the same languages and levels.
+- **Problems.** They name what is worse than in those draws. That none was found is no proof of a fit, least of all with few stories. Under three stories there is none, and levels with under 40 published texts are marked, because their range is rough.
 - **Overall figures.** For error and bias, levels count the same within a language, and languages the same overall. Stress topics and chapters are left out.
 
 A change counts as an improvement when the error per case falls by more than its printed margin, or more stories lie inside the range, and no level, language or model gets clearly worse. An error already below that of published texts is no reason to push further. Compare the same cases on both sides, for each model separately.
