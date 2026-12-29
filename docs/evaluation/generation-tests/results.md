@@ -474,6 +474,40 @@ Sol went to 23 to 25 words per sentence, past the aim.
 
 Limits: three Neon stories, and the limit of 0.5 was chosen on the drafts of the first two. A kept draft also misses the richer wording of the edit, which this measure does not see.
 
+### Neon, three topics
+
+With the fishing topic (36 stories, prompt 2026-12-29.3, 2026-12-29) Gemini 4 Neon (medium) also has three stories per language and level, 105 without Japanese C2.
+
+| | Birthday | Phone | Fishing | All | Sol, all | Published texts, 105 at a time |
+| --- | --- | --- | --- | --- | --- | --- |
+| Inside the published range | 29 of 35 | 32 of 35 | 33 of 35 | 94 of 105 | 98 of 105 | 75 to 91 |
+| Error (MAE) | 0.84 | 0.69 | 0.70 | 0.74 | 0.59 | 0.83 to 1.17 |
+| Bias | 0.61 too hard | 0.25 too hard | 0.36 too hard | 0.40 too hard | 0.23 too easy | 0.15 too easy to 0.36 too hard |
+
+With the N1 rule applied to the two earlier N1 stories (their saved drafts would have been kept), Neon would have 95 of 105 inside, error 0.69 and bias 0.36 too hard, at the edge of the published range.
+
+- **Russian C1 is too hard in all three topics** (2.11, 2.12 and 1.43; the first two outside). These are the drafts themselves: at C1 nothing was edited, although the level check read two of the three as harder than C1. English C1 birthday (1.58, outside) is the same case.
+- **German and English B1 are too hard on average** (1.69 and 1.31; one of six outside). Most of it is already in the drafts; the edit raised five of the six slightly and lowered the sixth (0.95 to 0.28).
+- **A2 has three stories outside, all too hard** (German birthday, English birthday and fishing), and Japanese N3 two (phone and fishing).
+- **C2 with the new rule** (phone and fishing): 10 of 10 inside, 0.63 too hard on average.
+- **Spanish** fits best: 18 of 18 inside, error 0.34.
+
+Limits: as for Sol above. The first half of the fishing stories was written before the level check left names out of the hard words (2026-12-29.7), the second half after it; this can change what an edit was told, not the scores. One story (French C1) needed a second try after an invalid language plan.
+
+### C1 drafts far above their line
+
+Question: can a C1 draft that is far too hard be brought back into the published range? A C1 draft that reached its line was always kept. Now one at least 1.25 score points above it is made easier (prompt 2026-12-29.4). The limit comes from the published C1 texts, whose hardest tenth starts 1.25 (English) to 1.64 (French) points above the line. Of the 105 C1 drafts saved since 2026-12-12 it picks three, all by Gemini 4 Neon; none of GPT-6.2 Sol's 81. Each was edited once from its saved draft (Neon, high effort), 2026-12-29.
+
+| | Draft | Edited | Words per sentence |
+| --- | --- | --- | --- |
+| English, birthday | 1.58 | −0.40 | 20.3 to 15.3 |
+| Russian, birthday | 2.11 | −0.61 | 15.7 to 10.2 |
+| Russian, phone | 2.12 | −0.37 | 15.8 to 11.0 |
+
+All three moved from outside the published range to inside, at the same length. With these edits and the N1 rule applied to its two earlier N1 stories, Neon would have 98 of 105 stories inside, error 0.65 and bias 0.27 too hard, within what published texts get. Read by one AI model, no native reader: events, speech, idioms and endings stayed. The sentences became shorter than asked for (12 words in Russian, 17 in English), and a few Russian passages read choppily.
+
+Limits: three edits by one model, on the drafts that prompted the rule.
+
 ## Gemini equivalent of GPT-6.2 Sol low (2026-12-08)
 
 Question: which Gemini model and effort writes stories about as well as GPT-6.2 Sol low? Benchmark cases de-A2, de-B1, de-C1, ja-N4, ja-N3 and ja-N1 with the same app prompts, one story per case. Two Opus 5.5 reviewers scored shuffled, coded stories from 1 to 10 for naturalness, flow, story and level. The mean leaves out ja-N1, which Neon low lacks.

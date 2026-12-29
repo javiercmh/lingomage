@@ -97,6 +97,12 @@ for (const difficulty of ['B1', 'N3', 'N2', '']) assert.deepEqual((await run({di
     assert.equal(/basic words with more exact|find the plainest wording/.test(input.instructions), plain.includes('words')); assert.equal(/subordinate clauses/.test(input.instructions), plain.includes('sentences')); assert.equal(/sentenceLength says/.test(input.instructions), plain.includes('sentences'));
     assert.doesNotMatch(input.instructions, /undefined|\.\.|  /);
   }
+  // A C1 draft far above its line is made easier, although it reaches the line, and stays prose for adults.
+  const ease = {sentenceLength: {average: 20, atMost: 17}, wordsAboveLevel: [{word: 'Bahnhof', times: 1, rare: true}], hardestSentences: []};
+  const far = (await run({difficulty: 'C1', levelCheck: (op, prose) => { const value = scored('inside', true)(op, prose); return {...value, summary: {...value.summary, tooHard: true}, findings: {...value.findings, ease}}; }})).inputs[2];
+  assert.equal(far.kind, 'polish'); assert.deepEqual(far.findings, {reads: 'harder', ...ease}); assert.ok(far.levelDescription);
+  assert.match(far.instructions, /reads harder than texts written for C1/); assert.match(far.instructions, /sentenceLength says/); assert.match(far.instructions, /do not explain it/);
+  assert.doesNotMatch(far.instructions, /too plain|at least twice|undefined|\.\.|  /);
   const a1 = await run({difficulty: 'A1', levelCheck: check('inside')});
   assert.equal(a1.inputs[2].findings.hardestSentences.length, 1, 'A1 is always edited with its findings');
   assert.match(a1.inputs[2].instructions, /findings comes from an automatic check/);

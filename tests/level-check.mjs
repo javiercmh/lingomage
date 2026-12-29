@@ -186,6 +186,11 @@ assert.deepEqual(polishFindings('B1', {findings: {reads: 'easier'}}), {reads: 'e
   // Just below the line that N2 and N1 share, a draft reaches N1 only; Japanese C2 is never judged against it.
   const reaches = (level, short) => createLevelAnalysis({readFile})({language: 'ja', input: {difficulty: level}}, {title: '', story: '彼は窓の外を静かに眺めていた。'.repeat(short) + '長い会議が終わったあと、彼は誰もいない廊下を歩きながら、昨日の約束を思い出していた。'.repeat(2) + '古い商店街の角にある小さな喫茶店で、彼女は冷めかけた珈琲を前にしたまま、届かなかった手紙の意味を長いあいだ考え続けていた。'}).summary.reaches;
   assert.deepEqual([reaches('N1', 2), reaches('N2', 2), reaches('C2', 2), reaches('N1', 3)], [true, false, undefined, false]);
+  // Only a C1 text far above its line is too hard; its findings then carry the usual sentence length.
+  const dense = 'Ungeachtet der unverkennbaren Zerknirschung, die sich in den verhärmten Gesichtszügen des Nachlassverwalters abzeichnete, beharrte die betagte Antiquarin, deren Langmut sprichwörtlich war, auf der unverzüglichen Rückerstattung der veruntreuten Kostbarkeiten. '.repeat(4);
+  const hard = (level, story) => createLevelAnalysis({readFile})({language: 'de', input: {difficulty: level}}, {title: '', story});
+  assert.equal(hard('C1', dense).summary.tooHard, true); assert.ok(hard('C1', dense).findings.ease.sentenceLength.atMost < 20); assert.ok(hard('C1', dense).findings.ease.wordsAboveLevel.length);
+  for (const other of [hard('C2', dense), hard('B2', dense), hard('C1', 'Mia sieht einen Karton und nimmt ihn mit nach Hause. '.repeat(6))]) { assert.equal(other.summary.tooHard, undefined); assert.equal(other.findings.ease, undefined); }
   assert.equal(createLevelAnalysis({readFile: () => ''})(op, prose), null);
   assert.equal(createLevelAnalysis({readFile() { throw Error('missing'); }})(op, prose), null);
 }

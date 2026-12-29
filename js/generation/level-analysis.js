@@ -66,6 +66,9 @@ export function loadWordLists(readFile, language) {
 // How far below its line an N1 draft may score and still be kept: half of what a published Japanese text typically lies off
 // (PUBLISHED_DISTANCE). The edit takes a draft this close about as far past the line, and some models much further.
 const NEAR_LINE = 0.35;
+// How far above its line a C1 draft must score to be made easier. The hardest tenth of the published C1 texts starts 1.25
+// (English) to 1.64 (French) above it (published-distances.json); the lowest of these serves every language.
+const FAR_ABOVE = 1.25;
 export function createLevelAnalysis({ readFile }) {
   let cached = null, ranges = null;
   function listsFor(language) {
@@ -75,6 +78,7 @@ export function createLevelAnalysis({ readFile }) {
   }
   // reaches: whether the text scores at least the reference line of its level (at N1 nearly, NEAR_LINE); absent when it
   // cannot be scored, and at Japanese C2, where the only published texts behind the line are those of N2 and N1.
+  // tooHard: a C1 draft far above its line (FAR_ABOVE); absent otherwise.
   // summary is saved with the story; findings go to the editor only and quote this draft.
   const check = (op, prose) => {
     try {
@@ -86,9 +90,12 @@ export function createLevelAnalysis({ readFile }) {
       const scored = difficulty !== null && line !== null, reaches = scored && !(language === 'ja' && level === 'C2') ? difficulty >= line - (level === 'N1' ? NEAR_LINE : 0) : null;
       const comparison = compareWithRange(analysis.measures, language, level, ranges);
       const enrich = reaches === false && plainParts(analysis.measures, frequencyMeasures(frequencyTokens(prose.story, language, listsFor(language).frequency)).windowContentZipf, comparison?.range);
+      const tooHard = scored && level === 'C1' && difficulty >= line + FAR_ABOVE, usual = comparison?.range?.middle?.sentenceWords, average = analysis.measures.sentenceWords;
+      const found = levelFindings(analysis, comparison);
+      const ease = tooHard && { ...(usual && average > usual ? { sentenceLength: { average: Math.round(average), atMost: Math.round(usual) } } : {}), wordsAboveLevel: found.wordsAboveLevel, hardestSentences: found.hardestSentences };
       return {
-        summary: { reads: comparison?.reads || 'unknown', outside: comparison?.measures || [], measures: analysis.measures, ...(scored ? { difficulty } : {}), ...(reaches === null ? {} : { reaches }) },
-        findings: { ...levelFindings(analysis, comparison), ...(enrich ? { enrich } : {}) }
+        summary: { reads: comparison?.reads || 'unknown', outside: comparison?.measures || [], measures: analysis.measures, ...(scored ? { difficulty } : {}), ...(reaches === null ? {} : { reaches }), ...(tooHard ? { tooHard } : {}) },
+        findings: { ...found, ...(enrich ? { enrich } : {}), ...(ease ? { ease } : {}) }
       };
     } catch { return null; }
   };
