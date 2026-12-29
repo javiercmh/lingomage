@@ -1,5 +1,6 @@
 // LEVEL_LINES of js/analysis/difficulty.js: the middle narrationDifficulty of the texts that people gave each level.
-//   node scripts/evaluation/level-scores.mjs [.reference-texts/levelled]
+//   node scripts/evaluation/level-scores.mjs [.reference-texts/levelled] [--write]
+// --write saves every published text's distance from its line in published-distances.json (numbers only, no text).
 // Uses the same texts as scripts/word-levels/ranges.mjs, which says how to get them. Also prints how often three texts
 // that did not set the lines land nearest to their own, and where the app's benchmark stories and published graded
 // stories (readers.json, when present) land.
@@ -7,11 +8,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {narrationDifficulty} from '../../js/analysis/text-features.js';
-import {rawDistance, distances, PUBLISHED_DISTANCE} from './published-distance.mjs';
+import {rawDistance, distances, loadPublished, PUBLISHED_DISTANCE} from './published-distance.mjs';
 import {CEFR, JLPT, levelledTexts, loadLists} from '../word-levels/levelled-texts.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const folder = path.resolve(process.argv[2] || path.join(root, '.reference-texts/levelled'));
+const folder = path.resolve(process.argv.slice(2).find(item => item !== '--write') || path.join(root, '.reference-texts/levelled'));
 const runs = path.join(root, 'docs/evaluation/generation-tests/story-benchmark/runs'), SINCE = '2026-12-12', MIN_WORDS = 40, MAX_LETTERS = 20000;
 const median = values => { const sorted = [...values].sort((a, b) => a - b), at = (sorted.length - 1) / 2; return (sorted[Math.floor(at)] + sorted[Math.ceil(at)]) / 2; };
 const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -56,12 +57,21 @@ for (const language of [...new Set(texts.map(text => text.language))].sort()) {
   console.log(`${language}: [${lines.map(line => `['${nameOf(line, language)}', ${line.score.toFixed(3)}]`).join(', ')}]  (${own.length} texts; three unseen ones: ${Math.round(right / total * 100)}% nearest to their own line, ${Math.round(near / total * 100)}% within one)`);
 }
 
-// PUBLISHED_DISTANCE of published-distance.mjs, and how far off the average of a level is in that unit: what stories are held against.
-const raw = distances(places), spread = Object.fromEntries(Object.entries(raw.languages).map(([language, found]) => [language, found.story]));
+// PUBLISHED_DISTANCE of published-distance.mjs, and the distances behind it in that unit: what stories are held against.
+const raw = distances(places), spread = Object.fromEntries(Object.entries(raw.languages).map(([language, found]) => [language, found.error]));
 console.log(`\nPUBLISHED_DISTANCE: {${Object.entries(spread).map(([language, value]) => `${language}: ${value.toFixed(3)}`).join(', ')}}`);
 if (Object.entries(spread).some(([language, value]) => value.toFixed(3) !== PUBLISHED_DISTANCE[language]?.toFixed(3))) console.log('PUBLISHED_DISTANCE in published-distance.mjs is out of date.');
-const own = distances(places.map(item => ({...item, distance: item.distance / spread[item.language]})));
-console.log(`Average of a level, in that unit: ${own.average.toFixed(2)} (${Object.entries(own.languages).map(([language, found]) => `${language} ${found.average.toFixed(2)}`).join(', ')})`);
+const saved = {};
+for (const {language, level, distance} of places) ((saved[language] ??= {})[level] ??= []).push(Number((distance / spread[language]).toFixed(3)));
+for (const levels of Object.values(saved)) for (const values of Object.values(levels)) values.sort((a, b) => a - b);
+if (process.argv.includes('--write')) {
+  const note = 'Distance of every published text from the line of its level, in units of PUBLISHED_DISTANCE. Built by scripts/evaluation/level-scores.mjs --write; see docs/research/level-fit-measure.md.';
+  const body = Object.entries(saved).sort().map(([language, levels]) => `    "${language}": {\n${Object.entries(levels).sort().map(([level, values]) => `      "${level}": ${JSON.stringify(values)}`).join(',\n')}\n    }`).join(',\n');
+  fs.writeFileSync(path.join(root, 'scripts/evaluation/published-distances.json'), `{\n  "note": ${JSON.stringify(note)},\n  "languages": {\n${body}\n  }\n}\n`);
+} else {
+  const kept = loadPublished();
+  if (Object.entries(saved).some(([language, levels]) => Object.entries(levels).some(([level, values]) => JSON.stringify(values) !== JSON.stringify(kept[language]?.[level])))) console.log('published-distances.json is out of date: run again with --write.');
+}
 
 const placed = (title, items) => {
   console.log(`\n${title}: median score, nearest line`);

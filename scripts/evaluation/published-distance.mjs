@@ -8,6 +8,8 @@ import {lineOfLevel} from '../../js/analysis/difficulty.js';
 // How far a published text typically lies from the line of its own level, in the language's difficulty score: the mean
 // distance per level, averaged over levels. Printed by level-scores.mjs; update it whenever LEVEL_LINES changes.
 export const PUBLISHED_DISTANCE = {de: 0.971, en: 1.250, es: 1.308, fr: 0.965, ja: 0.564, ru: 0.635};
+// Every published text's distance from its line, per language and level, sorted. Written by level-scores.mjs --write.
+export const loadPublished = () => JSON.parse(fs.readFileSync(new URL('./published-distances.json', import.meta.url), 'utf8')).languages;
 const LEVELS = [['A1', 'N5'], ['A2', 'N4'], ['B1', 'N3'], ['B2', 'N2'], ['C1', 'N1'], ['C2']];
 const rank = level => LEVELS.findIndex(names => names.includes(level));
 const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -23,19 +25,48 @@ export function placeStory(item, frequency) {
   return distance === null ? null : {language, level: item.level, distance: distance / PUBLISHED_DISTANCE[language]};
 }
 
-const summary = rows => ({stories: rows.reduce((sum, row) => sum + row.stories, 0), story: mean(rows.map(row => row.story)), average: mean(rows.map(row => row.average)), lean: mean(rows.map(row => row.lean))});
+const summary = rows => ({stories: rows.reduce((sum, row) => sum + row.stories, 0), error: mean(rows.map(row => row.error)), bias: mean(rows.map(row => row.bias))});
 // Stories are averaged within a level, levels within a language, and languages overall, so that a level with many stories
-// does not outweigh the others. story is how far off a single story is, average how far off the average of a level is (the part a
-// prompt can correct), lean the same with its direction.
+// does not outweigh the others. error is the mean absolute error, bias the mean signed one (+ too hard, − too easy).
 export function distances(placed) {
   const languages = {};
   for (const [language, own] of [...Map.groupBy(placed, item => item.language)].sort((a, b) => a[0].localeCompare(b[0]))) {
     const levels = Object.fromEntries([...Map.groupBy(own, item => item.level)].sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]))
-      .map(([level, items]) => [level, {stories: items.length, story: mean(items.map(item => Math.abs(item.distance))), average: Math.abs(mean(items.map(item => item.distance))), lean: mean(items.map(item => item.distance))}]));
+      .map(([level, items]) => [level, {stories: items.length, error: mean(items.map(item => Math.abs(item.distance))), bias: mean(items.map(item => item.distance))}]));
     languages[language] = {levels, ...summary(Object.values(levels))};
   }
   return Object.keys(languages).length ? {languages, ...summary(Object.values(languages))} : null;
 }
+
+// The published range of a level: the middle 80% of its published texts, a reference interval as in laboratory medicine.
+// Reasons and sources: docs/research/level-fit-measure.md. Japanese has no published C2 texts, so N1 stands in.
+export const RANGE_SHARE = 0.8, FEW_TEXTS = 40, FEWEST_STORIES = 3;
+const quantile = (sorted, share) => { const at = share * (sorted.length - 1), low = Math.floor(at); return sorted[low] + (sorted[Math.ceil(at)] - sorted[low]) * (at - low); };
+export function publishedRange(published, language, level) {
+  const own = published[language]?.[level], texts = own || (language === 'ja' && level === 'C2' ? published.ja.N1 : null);
+  return texts && {texts, low: quantile(texts, (1 - RANGE_SHARE) / 2), high: quantile(texts, (1 + RANGE_SHARE) / 2), borrowed: !own, few: texts.length < FEW_TEXTS};
+}
+const insideCount = (items, ranges) => items.filter(({distance}, index) => distance >= ranges[index].low && distance <= ranges[index].high).length;
+
+// What as many published texts of the same languages and levels would get: the middle 95% of DRAWS random draws, always the same ones.
+const DRAWS = 2000;
+export function levelFit(placed, published) {
+  const ranges = placed.map(item => publishedRange(published, item.language, item.level)), found = distances(placed);
+  let seed = 1;
+  const random = () => (seed = seed * 48271 % 2147483647) / 2147483647;
+  const draws = Array.from({length: DRAWS}, () => {
+    const items = placed.map(({language, level}, index) => ({language, level, distance: ranges[index].texts[Math.floor(random() * ranges[index].texts.length)]})), {error, bias} = distances(items);
+    return {inside: insideCount(items, ranges), error, bias};
+  });
+  const expected = Object.fromEntries(['inside', 'error', 'bias'].map(key => { const sorted = draws.map(draw => draw[key]).sort((a, b) => a - b); return [key, [quantile(sorted, 0.025), quantile(sorted, 0.975)]]; }));
+  const fit = {stories: placed.length, inside: insideCount(placed, ranges), error: found.error, bias: found.bias, expected};
+  return {...fit, verdict: placed.length < FEWEST_STORIES ? null : verdictOf(fit)};
+}
+// Falling below the usual error is no fault. An empty list means that no misfit was found, which is no proof of a fit.
+const verdictOf = ({inside, error, bias, expected}) => [
+  inside < expected.inside[0] && 'too few inside', error > expected.error[1] && 'too far off',
+  bias > expected.bias[1] ? 'too hard' : bias < expected.bias[0] && 'too easy'
+].filter(Boolean);
 
 // Change in distance on the cases both sides wrote, copies averaged: {before, after, cases, change, margin}. margin is the
 // 95% margin of the change over cases, null under three cases.
@@ -44,7 +75,7 @@ export function distanceChange(before, after) {
   if (!shared.length) return null;
   const size = items => mean(items.map(item => Math.abs(item.distance))), changes = shared.map(id => size(now.get(id)) - size(old.get(id))), change = mean(changes);
   return {
-    before: distances(shared.flatMap(id => old.get(id))), after: distances(shared.flatMap(id => now.get(id))), cases: shared.length, change,
+    before: shared.flatMap(id => old.get(id)), after: shared.flatMap(id => now.get(id)), cases: shared.length, change,
     margin: shared.length < 3 ? null : 1.96 * Math.sqrt(changes.reduce((sum, value) => sum + (value - change) ** 2, 0) / (shared.length - 1) / shared.length)
   };
 }

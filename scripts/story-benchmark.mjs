@@ -2,6 +2,7 @@
 //   node scripts/story-benchmark.mjs status
 //   node scripts/story-benchmark.mjs score [--run <folder name>]
 //   node scripts/story-benchmark.mjs distance [--set test] [--run <folder name or path>] [--against <folder name or path>]
+//   node scripts/story-benchmark.mjs level-plot --out <file.svg> --run <name or path> [--against <name or path>] [--labels "pipeline,one prompt"]
 //   node scripts/story-benchmark.mjs style [--run <folder name>]
 //   node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json
 //   node scripts/story-benchmark.mjs plot --out <file.html> [--run <folder name>]
@@ -23,9 +24,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {RUNS, BASELINES, BASELINE_VERSION, currentBaseline, loadBaselines, MEASURES, currentPrompts, matchesCurrent, readingPrompt, loadRuns, latestRun, SETS, setOf, topicOf, fileOf, scoreStories, orderedPairs, newestStories, loadReference, styleTable, repetitionOf, loadReaders, measureReaders, listsOf} from './evaluation/story-benchmark.mjs';
 import {plotPage} from './evaluation/story-plots.mjs';
+import {levelPlot} from './evaluation/level-plot.mjs';
 import {connect as connectTo, runAll, write, writeStory, writeBaseline} from './evaluation/live-stories.mjs';
 import {levelCheck} from './evaluation/level-check.mjs';
-import {placeStory, distances, distanceChange, storiesIn} from './evaluation/published-distance.mjs';
+import {placeStory, distances, distanceChange, storiesIn, levelFit, loadPublished, publishedRange, FEW_TEXTS, FEWEST_STORIES} from './evaluation/published-distance.mjs';
 import {parseContent, readingPlan, attachReadings} from '../js/generation/learning-validation.js';
 
 const [command, ...args] = process.argv.slice(2);
@@ -79,29 +81,60 @@ function style() {
   }
 }
 
-// Distance from published texts per model, language and level; with --against, the change on the cases both sides wrote. A side is a run's name
-// or a folder of saved stories; without --run, the newest story of each case.
+// Stories of one side with their distance from published texts. A side is a run's name or a folder of saved stories;
+// without a name, the newest story of each case.
+function placedStories(name) {
+  const run = name && loadRuns().find(item => path.basename(item.dir) === name);
+  if (name && !run && !fs.existsSync(name)) throw Error(`No saved run or folder ${name}.`);
+  const stories = (run ? run.stories : name ? storiesIn(name) : newestStories()).filter(item => inSet(item) && (set !== 'all' || setOf(item) !== 'stress') && item.scope !== 'chapter');
+  return stories.flatMap(story => { const place = placeStory(story, listsOf(story.language).frequency); return place ? [{...place, id: story.id, group: `${story.model} ${story.effort}`, promptVersion: story.promptVersion}] : []; });
+}
+
+// How well stories fit their level beside published texts, per model, language and level; with --against, both sides on the cases they share.
 function distance() {
-  const side = name => {
-    const run = name && loadRuns().find(item => path.basename(item.dir) === name);
-    if (name && !run && !fs.existsSync(name)) throw Error(`No saved run or folder ${name}.`);
-    const stories = (run ? run.stories : name ? storiesIn(name) : newestStories()).filter(item => inSet(item) && (set !== 'all' || setOf(item) !== 'stress') && item.scope !== 'chapter');
-    return stories.flatMap(story => { const place = placeStory(story, listsOf(story.language).frequency); return place ? [{...place, id: story.id, group: `${story.model} ${story.effort}`, promptVersion: story.promptVersion}] : []; });
+  const published = loadPublished(), size = value => Math.abs(value).toFixed(2);
+  // The direction in words: a signed number beside the error is easily read on the error's scale.
+  const lean = value => Number(size(value)) ? `${size(value)} too ${value > 0 ? 'hard' : 'easy'}` : '0.00';
+  const verdict = fit => fit.verdict === null ? `under ${FEWEST_STORIES} stories` : fit.verdict.join(', ') || 'no misfit found';
+  const show = items => {
+    const overall = levelFit(items, published), {inside, error, bias} = overall.expected, share = value => Math.round(value / items.length * 100);
+    console.log(`  Inside the published range: ${overall.inside} of ${items.length} (${share(overall.inside)}%). As many published texts: ${Math.round(inside[0])} to ${Math.round(inside[1])}.
+  Error (MAE), from 0 up, 0 is perfect: ${size(overall.error)}. As many published texts: ${size(error[0])} to ${size(error[1])}.
+  Bias, 0 is balanced: ${lean(overall.bias)}. As many published texts: ${lean(bias[0])} to ${lean(bias[1])}.
+  Verdict: ${verdict(overall)}.`);
+    const row = own => { const fit = levelFit(own, published); return {inside: `${fit.inside} of ${own.length}`, 'error (MAE)': size(fit.error), bias: lean(fit.bias), verdict: verdict(fit)}; };
+    const rows = [];
+    for (const [language, levels] of Object.entries(distances(items).languages)) {
+      const own = items.filter(item => item.language === language);
+      for (const level of Object.keys(levels.levels)) {
+        const range = publishedRange(published, language, level);
+        rows.push([`${language} ${level}`, {...row(own.filter(item => item.level === level)), 'published range': `${lean(range.low)} to ${lean(range.high)}`, 'published texts': `${range.texts.length}${range.borrowed ? ' (N1)' : ''}${range.few ? ' few' : ''}`}]);
+      }
+      rows.push([`${language} all`, row(own)]);
+    }
+    console.table(Object.fromEntries(rows));
   };
-  const show = value => Math.abs(value).toFixed(2), signed = value => (value < 0 ? '−' : '+') + show(value);
-  const row = item => ({stories: item.stories, story: show(item.story), average: show(item.average), lean: signed(item.lean)});
-  const table = found => console.table(Object.fromEntries([...Object.entries(found.languages).flatMap(([language, own]) => [...Object.entries(own.levels).map(([level, item]) => [`${language} ${level}`, row(item)]), [`${language} all`, row(own)]]), ['overall', row(found)]]));
-  const now = Map.groupBy(side(option('--run')), item => item.group), old = option('--against') && Map.groupBy(side(option('--against')), item => item.group);
+  const now = Map.groupBy(placedStories(option('--run')), item => item.group), old = option('--against') && Map.groupBy(placedStories(option('--against')), item => item.group);
   if (!now.size) throw Error('No stories to measure.');
-  console.log('Distance from published texts of the level; 1 is as far off as a typical published text. story: a single story; average: the average of a level; lean: + too hard, − too easy.');
+  console.log(`Level fit beside published texts. Range: the middle 80% of the published texts of the level. Error and bias share one unit: 1 is how far a published text typically lies from the middle of its level. Few: under ${FEW_TEXTS} published texts, so the range is rough.`);
   for (const [group, items] of now) {
     console.log(`\n${group}, set ${set}, prompts ${[...new Set(items.map(item => item.promptVersion))].sort().join(', ')}`);
-    if (!old) { table(distances(items)); continue; }
+    if (!old) { show(items); continue; }
     const found = old.has(group) && distanceChange(old.get(group), items);
     if (!found) { console.log('No cases in common.'); continue; }
-    console.log('Before:'); table(found.before); console.log('After:'); table(found.after);
-    console.log(`${found.cases} cases in common: distance ${signed(found.change)} per case${found.margin === null ? '' : ` (±${show(found.margin)})`}; less is better.`);
+    console.log('Before:'); show(found.before); console.log('After:'); show(found.after);
+    console.log(`${found.cases} cases in common: the error ${found.change < 0 ? 'fell' : 'rose'} by ${size(found.change)} per case${found.margin === null ? '' : ` (±${size(found.margin)})`}.`);
   }
+}
+
+// The same as a figure: published ranges with every story as a dot.
+function levelPlotFile() {
+  const out = option('--out'), against = option('--against'), run = option('--run');
+  if (!out || !run) throw Error('Give --run <name or path> and --out <file.svg>.');
+  const [now, old] = (option('--labels') || 'stories,before').split(','), filled = placedStories(run), hollow = against ? placedStories(against) : [];
+  const sides = [...new Set(filled.map(item => item.group))].sort().reverse().flatMap((group, model) => [{name: `${group}, ${old}`, model, filled: false, items: hollow.filter(item => item.group === group)}, {name: `${group}, ${now}`, model, filled: true, items: filled.filter(item => item.group === group)}]).filter(side => side.items.length);
+  fs.writeFileSync(out, levelPlot(sides, loadPublished()));
+  console.log(`${sides.map(side => `${side.name}: ${side.items.length}`).join('; ')}. Saved in ${out}`);
 }
 
 function readers() {
@@ -209,6 +242,6 @@ function compare() {
   }
 }
 
-const commands = {status, score, distance, style, readers, plot, generate, readings, compare};
-if (!commands[command]) throw Error('Expected status, score, distance, style, readers, plot, generate, readings or compare.');
+const commands = {status, score, distance, 'level-plot': levelPlotFile, style, readers, plot, generate, readings, compare};
+if (!commands[command]) throw Error('Expected status, score, distance, level-plot, style, readers, plot, generate, readings or compare.');
 await commands[command]();

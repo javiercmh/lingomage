@@ -320,11 +320,11 @@ Limits: two topics and one story per case; no native reader and no blind round. 
 
 ## Sol and Neon beside published texts (2026-12-29)
 
-[Distance from published texts](story-benchmark/README.md#distance-from-published-texts), from saved stories; no new ones were written. Published texts themselves: 1 for a single text, 0.22 for the average of a level.
+[Distance from published texts](story-benchmark/README.md#distance-from-published-texts), from saved stories; no new ones were written. Published texts themselves have an error (MAE) of 1. The level error is that of the average of a level, 0.22 for published texts; the benchmark no longer prints it.
 
 **The same eight cases** (French and Spanish B2 and C1, rain and school), prompt 2026-12-26.5 against the rules of 2026-12-29.1:
 
-| | Story before | Story after | Lean before | Lean after | Change per case |
+| | MAE before | MAE after | Bias before | Bias after | Change per case |
 | --- | --- | --- | --- | --- | --- |
 | Sol low | 1.64 | 0.40 | −1.64 | −0.20 | −1.24 ± 0.35 |
 | Neon medium | 0.88 | 0.56 | +0.36 | +0.37 | −0.32 ± 0.51 |
@@ -333,7 +333,7 @@ Sol improved clearly. Neon's change is smaller than its margin: French C1 improv
 
 **Sol, all languages**: the newest story of every case (299), with today's eight replacing the older French and Spanish B2 and C1. Story 1.03, average 0.94, lean −0.54. Before those eight: 1.15, 1.06, −0.68.
 
-| Language | Stories | Story | Average | Lean by level: A1/N5, A2/N4, B1/N3, B2/N2, C1/N1, C2 |
+| Language | Stories | MAE | Level error | Bias by level: A1/N5, A2/N4, B1/N3, B2/N2, C1/N1, C2 |
 | --- | --- | --- | --- | --- |
 | French | 12 | 0.81 | 0.81 | −1.31, −0.54, −0.92, +0.40, −0.28, −1.42 |
 | Spanish | 43 | 0.82 | 0.82 | −0.83, −0.62, −1.32, −0.39, −0.53, −1.22 |
@@ -347,6 +347,26 @@ A single story is about as far off as a single published text, but whole levels 
 **Neon has no overall figure for the current pipeline**: its current stories cover only the eight cases above. In December's model comparison (low effort, prompt 2026-12-07.9, one story per level, tickets; German, English and N5 to N3) its distance was 1.88, leaning +1.76 too hard; one German C2 story at +6.68 weighs heavily.
 
 Limits: Sol's overall figure mixes prompts from 2026-12-13.17 on; nearly all A1 to B1 and N5 to N3 stories (216 of 224) predate the draft-first method of 2026-12-19.1, and German, English and Russian B2 and C1 predate 2026-12-29.1. The "after" stories are saved drafts taken through the finished rules, not a new run; both sides are kept locally in `experiments/published-distance-2026-12-29/`. Two stories per level, so a margin says little about other topics.
+
+### Pipeline and one prompt beside published texts
+
+The birthday topic at every level of six languages, one story per level (36 per column), prompt 2026-12-29.1 against the one-prompt control, 2026-12-29. Neon ran through Antigravity. No request failed.
+
+| | Published texts, as many | Sol low, one prompt | Sol low, pipeline | Neon medium, one prompt | Neon medium, pipeline |
+| --- | --- | --- | --- | --- | --- |
+| Inside the published range | 24 to 33 | 27 | **31** | 22 | 28 |
+| Error (MAE) | 0.73 to 1.29 | 1.15 | **0.68** | 1.68 | 1.06 |
+| Bias | 0.34 too easy to 0.53 too hard | 0.74 too easy | **0.16 too easy** | 1.55 too hard | 0.87 too hard |
+| Error by language: German | | 1.03 | 0.48 | 1.56 | 1.12 |
+| English | | 1.67 | 0.78 | 1.09 | 1.07 |
+| Spanish | | 1.09 | 0.50 | 0.63 | 0.29 |
+| French | | 1.11 | 0.57 | 1.22 | 0.52 |
+| Japanese | | 1.38 | 1.20 | 3.50 | 2.50 |
+| Russian | | 0.64 | 0.56 | 2.07 | 0.88 |
+
+The pipeline lowered the error by 0.47 ± 0.22 per case for Sol and by 0.62 ± 0.42 for Neon. For Sol's pipeline no misfit was found overall; Neon's stays too hard on the whole. Outside the range with both models: Japanese N1 and C2; with Neon also Japanese N2. On the 30 cases that Sol had written with prompt 2026-12-15.3 (no French), its error fell from 0.94 to 0.71 (−0.23 ± 0.21).
+
+Limits: one topic and one story per level, so nothing is said about single levels; sentence length and word frequency only; the app's level check steers the pipeline by similar measures; nobody has read these stories for quality. Stories and figure are kept in the research repository.
 
 ## Gemini equivalent of GPT-6.2 Sol low (2026-12-08)
 

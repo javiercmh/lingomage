@@ -36,18 +36,20 @@ Live runs use ChatGPT plan allowance: ask first, and say how many stories. Each 
 
 ## Distance from published texts
 
-The published texts that people gave a level ([level lines](../../../research/reading-time-difficulty.md#level-lines)) are the reference for judging the pipeline. This measure says how far stories lie from them, per model, language and level and overall. `distance` prints it, and with `--against` the change on the cases both sides wrote. It is one part of judging a prompt change, beside reading the stories.
+The published texts that people gave a level ([level lines](../../../research/reading-time-difficulty.md#level-lines)) are the reference for judging the pipeline. `distance` says how stories lie beside them, per model, language and level and overall, and with `--against` the change on the cases both sides wrote. It is one part of judging a prompt change, beside reading the stories. Reasons, sources and limits: [measuring level fit](../../../research/level-fit-measure.md).
 
 - **What is measured.** The difficulty score of a story minus the line of its level, which is the middle score of the published texts of that level.
-- **Unit.** 1 is as far as a published text of the same language typically lies from the line of its own level (`PUBLISHED_DISTANCE` in `scripts/evaluation/published-distance.mjs`, printed by `scripts/evaluation/level-scores.mjs`). This makes languages comparable. Gaps between levels are not a unit, and the nearest level is not counted, because some levels lie so close together that a small shift changes the level.
-- **`story`** is how far off a single story is, whatever the direction. Published texts have 1, so a lower value is not a goal in itself.
-- **`average`** is how far off the average of a level is: the part a prompt can correct, and the main number. Published texts have 0.22. With one story per level it equals `story`, so write at least three.
-- **`lean`** is the average with its direction: + too hard, − too easy. It cancels out between levels; `average` does not.
-- **Overall figures.** Levels count the same within a language, and languages the same overall, however many stories each has. Stress topics and chapters are left out.
+- **Unit.** 0 lies exactly on the line. 1 is as far as a published text of the same language typically lies from the line of its own level (`PUBLISHED_DISTANCE`), which makes languages comparable. Gaps between levels are not a unit, because some levels lie close together.
+- **Inside the published range** is the main number: how many stories lie within the middle 80% of the published texts of their level. Published texts reach 80%.
+- **Error (MAE)** is how far off a single story is, whatever the direction. It starts at 0, which is perfect; published texts have 1.
+- **Bias** is the same with its direction, printed in words. 0 is balanced, not perfect: stories that are too easy and too hard cancel out. It is never larger than the error, so read the two together.
+- **What published texts get.** Each of the three stands beside the middle 95% of 2,000 random draws of as many published texts from the same languages and levels.
+- **Verdict.** It names what lies outside those draws. That no misfit was found is no proof of a fit, least of all with few stories. Under three stories there is none, and levels with under 40 published texts are marked, because their range is rough.
+- **Overall figures.** For error and bias, levels count the same within a language, and languages the same overall. Stress topics and chapters are left out.
 
-A change counts as an improvement when `average` falls on the levels it was meant for, the change per case is larger than its printed margin, and no other level, language or model gets clearly worse. Compare the same cases on both sides, for each model separately: overall figures from different cases or languages are not comparable.
+A change counts as an improvement when the error per case falls by more than its printed margin, or more stories lie inside the range, and no level, language or model gets clearly worse. An error already below that of published texts is no reason to push further. Compare the same cases on both sides, for each model separately.
 
-Limits: the score sees only narrated sentence length and how common the words are. A prompt can lower the distance by lengthening sentences without making a better story. Most of the published texts are articles and exam passages, so a story may rightly lie somewhat below its line.
+`level-plot` draws the ranges with every story as a dot, as an SVG for papers and slides. `published-distances.json` in `scripts/evaluation/` holds the distances of all published texts, numbers only; after a change to the difficulty score or the lines, rebuild it with `node scripts/evaluation/level-scores.mjs --write`.
 
 ## Reading the stories
 
@@ -99,6 +101,7 @@ node scripts/story-benchmark.mjs status             # runs and whether they matc
 node scripts/story-benchmark.mjs score              # text measures of the newest run
 node scripts/story-benchmark.mjs distance           # distance from published texts per model, language and level
 node scripts/story-benchmark.mjs distance --set test --run <new> --against <old>   # its change on shared cases
+node scripts/story-benchmark.mjs level-plot --set test --run <new> --against baselines/one-prompt-1 --labels "pipeline,one prompt" --out level-fit.svg   # --against takes a run name or a path
 node scripts/story-benchmark.mjs style              # sentences, connections, speech and repetition
 node scripts/story-benchmark.mjs plot --out p.html  # charts of the newest judged run
 
