@@ -88,7 +88,7 @@ for (const difficulty of ['B1', 'N3', 'N2', '']) assert.deepEqual((await run({di
   }
   // B2, C1 and C2 drafts that reach the reference line are not enriched; a B2 draft that reads too hard is still simplified.
   const scored = (reads, reaches) => (op, prose) => { const value = check(reads)(op, prose); return {...value, summary: {...value.summary, reaches}}; };
-  for (const [difficulty, reads, reaches, edited] of [['B2', 'inside', true, false], ['B2', 'inside', false, true], ['B2', 'harder', true, true], ['C1', 'inside', true, false], ['C1', 'harder', true, false], ['C1', 'easier', false, true], ['C2', 'inside', true, false], ['C2', 'harder', true, false], ['C2', 'inside', false, true], ['C2', 'inside', undefined, true], ['N1', 'inside', true, true]])
+  for (const [difficulty, reads, reaches, edited] of [['B2', 'inside', true, false], ['B2', 'inside', false, true], ['B2', 'harder', true, true], ['C1', 'inside', true, false], ['C1', 'harder', true, false], ['C1', 'easier', false, true], ['C2', 'inside', true, false], ['C2', 'harder', true, false], ['C2', 'inside', false, true], ['C2', 'inside', undefined, true], ['N1', 'inside', true, false], ['N1', 'inside', false, true], ['N1', 'inside', undefined, true]])
     assert.equal((await run({difficulty, levelCheck: scored(reads, reaches)})).kinds.includes('polish'), edited, `${difficulty} ${reads} ${reaches}`);
   // The editor of a plain draft is asked only for the part that is too plain.
   for (const difficulty of ['B2', 'C1', 'C2']) for (const plain of [['sentences'], ['words'], ['sentences', 'words']]) {

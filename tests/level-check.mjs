@@ -180,6 +180,9 @@ assert.deepEqual(polishFindings('B1', {findings: {reads: 'easier'}}), {reads: 'e
   const result = createLevelAnalysis({readFile})(op, prose);
   assert.ok(result.summary.measures.words > 8); assert.equal(result.findings.wordsAboveLevel[0].planned, true); assert.equal(result.findings.wordsAboveLevel[0].times, 3);
   assert.ok(!JSON.stringify(result.summary).includes('Karton'), 'the saved summary holds numbers only');
+  // Just below the line that N2 and N1 share, a draft reaches N1 only; Japanese C2 is never judged against it.
+  const reaches = (level, short) => createLevelAnalysis({readFile})({language: 'ja', input: {difficulty: level}}, {title: '', story: '彼は窓の外を静かに眺めていた。'.repeat(short) + '長い会議が終わったあと、彼は誰もいない廊下を歩きながら、昨日の約束を思い出していた。'.repeat(2) + '古い商店街の角にある小さな喫茶店で、彼女は冷めかけた珈琲を前にしたまま、届かなかった手紙の意味を長いあいだ考え続けていた。'}).summary.reaches;
+  assert.deepEqual([reaches('N1', 2), reaches('N2', 2), reaches('C2', 2), reaches('N1', 3)], [true, false, undefined, false]);
   assert.equal(createLevelAnalysis({readFile: () => ''})(op, prose), null);
   assert.equal(createLevelAnalysis({readFile() { throw Error('missing'); }})(op, prose), null);
 }

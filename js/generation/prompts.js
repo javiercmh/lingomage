@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-29.2';
+export const PROMPT_VERSION = '2026-12-29.3';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -112,12 +112,13 @@ function englishHelp(action, locale) {
 // suits readers who have just finished A1 or N5, while enriching it made it too hard. Without a check they are edited.
 // B2, C1 and C2 drafts are enriched unless they already reach the reference line of their level: some models write short
 // plain sentences whatever they are told, others reach the level at once, and enriching those took them far past it.
+// An N1 draft is also kept, and otherwise gets the general edit without naming what is plain.
 const ADVANCED_LEVELS = new Set(['C1', 'C2', 'N1']);
 export const POLISH_LEVELS = new Set([...ADVANCED_LEVELS, ...SIMPLIFY_LEVELS]);
 export const CALIBRATE_LEVELS = new Set(['B1', 'B2', 'N3', 'N2']);
 // Whether a finished draft gets the editing request; `check` is the level check's result, or null without one.
-const ENRICH_LEVELS = new Set(['B2', 'C1', 'C2']);
-const reachesLevel = (difficulty, check) => ENRICH_LEVELS.has(difficulty) && check?.summary?.reaches === true && !(difficulty === 'B2' && check.summary.reads === 'harder');
+const LINE_LEVELS = new Set(['B2', 'C1', 'C2', 'N1']);
+const reachesLevel = (difficulty, check) => LINE_LEVELS.has(difficulty) && check?.summary?.reaches === true && !(difficulty === 'B2' && check.summary.reads === 'harder');
 export const needsPolish = (difficulty, check = null) => !reachesLevel(difficulty, check) && (POLISH_LEVELS.has(difficulty) && !(SIMPLIFY_LEVELS.has(difficulty) && !introductory(difficulty) && ['inside', 'easier'].includes(check?.summary?.reads)) || CALIBRATE_LEVELS.has(difficulty) && (difficulty === 'B2' || ['harder', 'easier'].includes(check?.summary?.reads)));
 // What the editor is told about the draft. Local measures hardly separate C2 from C1, so at C2 they only say which part
 // of a draft below their shared line is too plain; at C1 and N1 they also report a text that reads too easy.

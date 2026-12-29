@@ -431,6 +431,49 @@ With the fishing topic (36 stories, prompt 2026-12-29.2, 2026-12-29) GPT-6.2 Sol
 
 Limits: three stories per language and level show only large gaps; sentence length and word frequency only; not read for quality.
 
+### Neon on the phone topic
+
+36 stories by Gemini 4 Neon (medium, edits at high effort as in the birthday stories, through Antigravity), prompt 2026-12-29.2, 2026-12-29. No request failed.
+
+| | Neon, birthday | Neon, phone | Neon, both | Sol, both | Published texts, 70 at a time |
+| --- | --- | --- | --- | --- | --- |
+| Inside the published range | 29 of 35 | 32 of 35 | 61 of 70 | 65 of 70 | 49 to 62 |
+| Error (MAE) | 0.84 | 0.69 | 0.76 | 0.61 | 0.80 to 1.22 |
+| Bias | 0.61 too hard | 0.25 too hard | 0.43 too hard | 0.36 too easy | 0.20 too easy to 0.41 too hard |
+
+- **C2 improved with its new rule:** 5 of 5 inside, 0.71 too hard, against 1.21 for the birthday stories of the old rule. Different topics, so part of it may be the topic.
+- **C1 and N1 are the weak spot:** 0.97 too hard over both topics, 8 of 12 inside. Russian C1 (2.11 and 2.12) and Japanese N1 (3.16 and 2.14) are too hard both times.
+- **B1** is 1.80 too hard in German and 1.83 in English, by two stories each.
+
+Limits: two stories per language and level, too few for a verdict on any one; sentence length and word frequency only; not read for quality.
+
+### N1 drafts close to their line
+
+Every N1 draft was edited to be richer. Neon's two drafts lay just below the line (−0.26 and −0.27) and the edit took them to 3.16 and 2.14. Two remedies were compared on saved drafts, 2026-12-29.
+
+**Naming the plain part, as at C1 and C2: dropped.** Five new edits, all told that only the sentences were too short (usual length 21 words):
+
+| | Draft | General edit | Edit with the plain part named |
+| --- | --- | --- | --- |
+| Sol, birthday | −0.49 | 0.22 | 0.88 |
+| Sol, phone | −0.32 | 0.78 | 2.62 |
+| Sol, fishing | −1.24 | −0.29 | 1.85 |
+| Neon, birthday | −0.26 | 3.16 | 0.77 |
+| Neon, phone | −0.27 | 2.14 | 0.97 |
+
+Sol went to 23 to 25 words per sentence, past the aim.
+
+**Keeping a draft close to its line: adopted (prompt 2026-12-29.3).** A draft at most 0.5 below its line is kept; the general edit stays for the others. Worked out from saved drafts and edits, no new ones:
+
+| | Always edited: error, bias | New rule: error, bias | Drafts kept |
+| --- | --- | --- | --- |
+| Sol low (15 stories, prompts since 2026-12-13.17) | 0.38, 0.08 too hard | 0.40, 0.22 too easy | 7 of 15 |
+| Neon medium (2 stories) | 2.65, 2.65 too hard | 0.26, 0.26 too easy | 2 of 2 |
+
+**On a new story:** Neon's N1 fishing draft scored −0.03 and was kept. The general edit of the same draft scored 2.02, was 26% longer and added small details and ornament (read by one AI model, no native reader).
+
+Limits: three Neon stories, and the limit of 0.5 was chosen on the drafts of the first two. A kept draft also misses the richer wording of the edit, which this measure does not see.
+
 ## Gemini equivalent of GPT-6.2 Sol low (2026-12-08)
 
 Question: which Gemini model and effort writes stories about as well as GPT-6.2 Sol low? Benchmark cases de-A2, de-B1, de-C1, ja-N4, ja-N3 and ja-N1 with the same app prompts, one story per case. Two Opus 5.5 reviewers scored shuffled, coded stories from 1 to 10 for naturalness, flow, story and level. The mean leaves out ja-N1, which Neon low lacks.

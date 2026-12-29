@@ -63,6 +63,9 @@ export function loadWordLists(readFile, language) {
 }
 // The pipeline's level check (PED-004): reads the packaged lists of one language at a time and measures a draft on
 // the device. `check` returns null whenever a list is missing or unreadable, so a story never depends on it.
+// How far below its line an N1 draft may score and still be kept: half of what a published Japanese text typically lies off
+// (PUBLISHED_DISTANCE). The edit takes a draft this close about as far past the line, and some models much further.
+const NEAR_LINE = 0.35;
 export function createLevelAnalysis({ readFile }) {
   let cached = null, ranges = null;
   function listsFor(language) {
@@ -70,8 +73,8 @@ export function createLevelAnalysis({ readFile }) {
     cached = loadWordLists(readFile, language);
     return cached;
   }
-  // reaches: whether the text scores at least the reference line of its level; absent when it cannot be scored, and at
-  // Japanese C2, where the only published texts behind the line are those of N2 and N1.
+  // reaches: whether the text scores at least the reference line of its level (at N1 nearly, NEAR_LINE); absent when it
+  // cannot be scored, and at Japanese C2, where the only published texts behind the line are those of N2 and N1.
   // summary is saved with the story; findings go to the editor only and quote this draft.
   const check = (op, prose) => {
     try {
@@ -80,7 +83,7 @@ export function createLevelAnalysis({ readFile }) {
       const analysis = analyzeText(prose.story, language, level, listsFor(language), { title: prose.title, names: op.plan?.story?.names || [], planned: (op.plan?.vocabulary || []).map(item => item.word) });
       if (!analysis) return null;
       const difficulty = narrationDifficulty(prose.story, language, listsFor(language).frequency), line = lineOfLevel(language, level);
-      const scored = difficulty !== null && line !== null, reaches = scored && !(language === 'ja' && level === 'C2') ? difficulty >= line : null;
+      const scored = difficulty !== null && line !== null, reaches = scored && !(language === 'ja' && level === 'C2') ? difficulty >= line - (level === 'N1' ? NEAR_LINE : 0) : null;
       const comparison = compareWithRange(analysis.measures, language, level, ranges);
       const enrich = reaches === false && plainParts(analysis.measures, frequencyMeasures(frequencyTokens(prose.story, language, listsFor(language).frequency)).windowContentZipf, comparison?.range);
       return {
