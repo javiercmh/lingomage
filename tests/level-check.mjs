@@ -91,11 +91,14 @@ const plain = {above: 0, atLevel: 0, sentenceWords: 4, longSentence: 6, clauses:
 assert.equal(compareWithRange(plain, 'de', 'B2', ranges).reads, 'easier');
 assert.equal(compareWithRange({...plain, sentenceWords: 12}, 'de', 'B2', ranges).reads, 'inside', 'one plain measure is a style');
 assert.equal(compareWithRange(plain, 'de', 'A1', ranges).reads, 'inside', 'the first level cannot be too easy');
-// A plain B2 or C1 draft is told which part is plainer than the middle published text; the other levels have no such middle.
+// A plain B2, C1 or C2 draft is told which part is plainer than the middle published text; the other levels have no such middle.
 { const range = {middle: {sentenceWords: 17, contentZipf: 4.6}}, plainOf = (sentenceWords, zipf) => plainParts({sentenceWords}, zipf, range);
   assert.deepEqual(plainOf(12.2, 4.5), {plain: ['sentences'], sentenceLength: {average: 12, usual: 17}}); assert.deepEqual(plainOf(18, 4.7), {plain: ['words']});
   assert.deepEqual(plainOf(12, 4.7).plain, ['sentences', 'words']); assert.deepEqual(plainOf(null, 4.5), {plain: ['sentences', 'words']}); assert.equal(plainParts({sentenceWords: 5}, 5, {}), null);
-  for (const [language, levels] of Object.entries(ranges.languages)) assert.deepEqual(levels.map(level => Boolean(level.middle)), [0, 1, 2, 3, 4, 5].map(rank => language !== 'ja' && (rank === 3 || rank === 4))); }
+  const c2 = {middle: {...range.middle, plainZipf: 4.7}}, plainAtC2 = (sentenceWords, zipf) => plainParts({sentenceWords}, zipf, c2).plain;
+  assert.deepEqual([plainAtC2(12, 4.65), plainAtC2(12, 4.75), plainAtC2(18, 4.65)], [['sentences'], ['sentences', 'words'], ['words']], 'short sentences explain a C2 draft unless its words are clearly plain');
+  for (const levels of Object.values(ranges.languages)) for (const [rank, level] of levels.entries()) if (level.middle) assert.equal(level.middle.plainZipf > level.middle.contentZipf, rank === 5);
+  for (const [language, levels] of Object.entries(ranges.languages)) assert.deepEqual(levels.map(level => Boolean(level.middle)), [0, 1, 2, 3, 4, 5].map(rank => language !== 'ja' && rank >= 3)); }
 // Only narration is measured as sentences: not speech, not the title. A story told in speech is not judged by length.
 assert.equal(compareWithRange({...plain, sentenceWords: null, longSentence: null, clauses: null}, 'de', 'B2', ranges).reads, 'inside');
 for (const [language, text, length] of [

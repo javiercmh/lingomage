@@ -70,7 +70,8 @@ export function createLevelAnalysis({ readFile }) {
     cached = loadWordLists(readFile, language);
     return cached;
   }
-  // reaches: whether the text scores at least the reference line of its level; absent when it cannot be scored.
+  // reaches: whether the text scores at least the reference line of its level; absent when it cannot be scored, and at
+  // Japanese C2, where the only published texts behind the line are those of N2 and N1.
   // summary is saved with the story; findings go to the editor only and quote this draft.
   const check = (op, prose) => {
     try {
@@ -79,11 +80,11 @@ export function createLevelAnalysis({ readFile }) {
       const analysis = analyzeText(prose.story, language, level, listsFor(language), { title: prose.title, names: op.plan?.story?.names || [], planned: (op.plan?.vocabulary || []).map(item => item.word) });
       if (!analysis) return null;
       const difficulty = narrationDifficulty(prose.story, language, listsFor(language).frequency), line = lineOfLevel(language, level);
-      const reaches = difficulty !== null && line !== null ? difficulty >= line : null;
+      const scored = difficulty !== null && line !== null, reaches = scored && !(language === 'ja' && level === 'C2') ? difficulty >= line : null;
       const comparison = compareWithRange(analysis.measures, language, level, ranges);
       const enrich = reaches === false && plainParts(analysis.measures, frequencyMeasures(frequencyTokens(prose.story, language, listsFor(language).frequency)).windowContentZipf, comparison?.range);
       return {
-        summary: { reads: comparison?.reads || 'unknown', outside: comparison?.measures || [], measures: analysis.measures, ...(reaches === null ? {} : { difficulty, reaches }) },
+        summary: { reads: comparison?.reads || 'unknown', outside: comparison?.measures || [], measures: analysis.measures, ...(scored ? { difficulty } : {}), ...(reaches === null ? {} : { reaches }) },
         findings: { ...levelFindings(analysis, comparison), ...(enrich ? { enrich } : {}) }
       };
     } catch { return null; }

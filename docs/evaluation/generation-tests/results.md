@@ -370,6 +370,31 @@ The pipeline lowered the error by 0.44 ± 0.21 per case for Sol and by 0.50 ± 0
 
 Limits: one topic and one story per level, so nothing is said about single levels; sentence length and word frequency only; the app's level check steers the pipeline by similar measures; nobody has read these stories for quality. Stories and figure are kept in the research repository.
 
+### The rule at C2
+
+Question: does the rule of B2 and C1 (keep a draft that reaches its line, otherwise name the part that is too plain) also help at C2? The ten saved C2 drafts of the birthday topic were taken through it twice, nine edits each time; one Neon draft reaches its line and is kept. [Distance from published texts](story-benchmark/README.md#distance-from-published-texts); below 0 is too easy.
+
+- **First version:** words counted as plain as soon as they were plainer than the middle published text, and the editor could add asides.
+- **Final version (prompt 2026-12-29.2):** in a draft with short sentences, words count as plain only when they are plainer than those of three quarters of the published C2 texts, and the edit may add nothing, as at C1.
+
+| | Sol low: draft | Old edit | First | Final | Neon medium: draft | Old edit | First | Final |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| German | −1.61 | −1.30 | −0.42 | −0.56 | −0.19 | 1.86 | 0.48 | 0.11 |
+| English | −1.95 | −1.49 | 0.45 | −0.29 | −1.29 | 0.60 | −0.18 | −0.32 |
+| Spanish | −1.89 | −0.74 | 0.01 | −0.11 | −1.14 | −0.16 | 0.33 | −0.05 |
+| French | −1.22 | −0.73 | 0.13 | −0.12 | −0.27 | 1.85 | 0.43 | 0.07 |
+| Russian | −1.66 | −0.94 | 1.16 | 0.05 | 0.38 | 1.86 | 0.38 (kept) | 0.38 (kept) |
+| Error (MAE) | 1.67 | 1.04 | 0.43 | **0.23** | 0.65 | 1.27 | 0.36 | **0.19** |
+| Inside the published range | 1 of 5 | 2 of 5 | 5 of 5 | 4 of 5 | 3 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+
+Sol's French story is just outside a narrow range that rests on 17 texts.
+
+**The first version made Neon's wording showy.** Its German and French drafts were close to their lines, yet the editor was told that their words were plain. Words that are not in the draft, first and final version: French 128 and 8, German 103 and 10, Spanish 30 and 7, English 19 and 11. For Sol: German 50 and 29, French 40 and 34, English 33 and 23, Russian 13 and 9, Spanish 10 and 10.
+
+**Reading the final edits against their drafts** (one AI model, no native reader): events and endings are kept, and the invented details of the first version are gone. Some of Neon's joined German sentences are stiff. Sol's Russian edit again cut a joke, and a few of its German changes are clumsy.
+
+Limits: one topic, one story per language and model, and the final version was tuned on the same drafts. Part of the change between the versions is chance, since each edit ran once. Most of the gain is sentence length, which is half of the score. The edits used saved drafts, not a new run. Japanese C2 is unchanged and was not run.
+
 ## Gemini equivalent of GPT-6.2 Sol low (2026-12-08)
 
 Question: which Gemini model and effort writes stories about as well as GPT-6.2 Sol low? Benchmark cases de-A2, de-B1, de-C1, ja-N4, ja-N3 and ja-N1 with the same app prompts, one story per case. Two Opus 5.5 reviewers scored shuffled, coded stories from 1 to 10 for naturalness, flow, story and level. The mean leaves out ja-N1, which Neon low lacks.

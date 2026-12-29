@@ -19,7 +19,7 @@ for (const {language, source, rank, text, names} of await levelledTexts(folder))
   if (!(result?.measures.words >= MIN_WORDS)) continue;
   // Ranges come from whole sentences of narration only.
   if (result.measures.aroundSpeech) result.measures.sentenceWords = result.measures.longSentence = null;
-  if (rank === 3 || rank === 4) result.measures.contentZipf = frequencyMeasures(frequencyTokens(text, language, lists[language].frequency)).windowContentZipf;
+  if (rank >= 3) result.measures.contentZipf = frequencyMeasures(frequencyTokens(text, language, lists[language].frequency)).windowContentZipf;
   if (language === 'ru' && source !== 'ru-cefr-short') { ruWhole[rank].push(result.measures); continue; }
   (found[language] ??= LEVELS.map(() => []))[rank].push(result.measures);
   if (language === 'es' && source !== 'cervantes-exams') web[rank].push(result.measures);
@@ -72,15 +72,16 @@ for (const [language, levels] of Object.entries(languages)) for (const rank of [
   const pool = language === 'ru' && ruWhole[rank].length >= 15 ? ruWhole[rank] : found[language][rank];
   levels[rank].sentenceAim = round(quantile(pool.map(item => item.sentenceWords).filter(Number.isFinite), 0.5), 1);
 }
-// What a plain B2 or C1 draft is enriched towards: the middle published text of the level. Not used for Japanese.
-for (const [language, levels] of Object.entries(languages)) if (language !== 'ja') for (const rank of [3, 4]) {
-  const pool = language === 'ru' ? ruWhole[rank] : found[language][rank], middle = (key, places) => round(quantile(pool.map(item => item[key]).filter(Number.isFinite), 0.5), places);
-  levels[rank].middle = {sentenceWords: middle('sentenceWords', 1), contentZipf: middle('contentZipf', 3)};
+// What a plain B2, C1 or C2 draft is enriched towards: the middle published text of the level. Russian has only five whole
+// C2 texts, so C1 stands in. plainZipf: words commoner than this are plain even at C2 (plainParts). Not used for Japanese.
+for (const [language, levels] of Object.entries(languages)) if (language !== 'ja') for (const rank of [3, 4, 5]) {
+  const pool = language === 'ru' ? ruWhole[Math.min(rank, 4)] : found[language][rank], middle = (key, places, share = 0.5) => round(quantile(pool.map(item => item[key]).filter(Number.isFinite), share), places);
+  levels[rank].middle = {sentenceWords: middle('sentenceWords', 1), contentZipf: middle('contentZipf', 3), ...(rank === 5 ? {plainZipf: middle('contentZipf', 3, 0.75)} : {})};
 }
 const lines = Object.entries(languages).map(([language, levels]) => `    "${language}": [\n${levels.map(item => `      ${JSON.stringify(item)}`).join(',\n')}\n    ]`);
 fs.writeFileSync(path.join(DATA, 'level-ranges.json'), `{
   "version": ${JSON.stringify(LEVEL_CHECK_VERSION)},
-  "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; sentenceAim is the median sentence length of A2, B1, N4 or N3; middle holds the medians of B2 and C1; assumed marks values borrowed from other languages or levels (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
+  "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; sentenceAim is the median sentence length of A2, B1, N4 or N3; middle holds the medians of B2, C1 and C2, and plainZipf the 75th percentile at C2; assumed marks values borrowed from other languages or levels (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
   "languages": {\n${lines.join(',\n')}\n  }
 }\n`);
 for (const [language, levels] of Object.entries(languages)) levels.forEach((item, rank) => console.log(language, LEVELS[rank], JSON.stringify(item)));

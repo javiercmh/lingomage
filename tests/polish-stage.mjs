@@ -86,12 +86,12 @@ for (const difficulty of ['B1', 'N3', 'N2', '']) assert.deepEqual((await run({di
     assert.deepEqual(easier.inputs[2].findings, {reads: 'easier'});
     assert.match(easier.inputs[2].instructions, difficulty === 'B2' ? /plainer than that of texts/ : /reads easier than texts/);
   }
-  // B2 and C1 drafts that reach the reference line are not enriched; a B2 draft that reads too hard is still simplified.
+  // B2, C1 and C2 drafts that reach the reference line are not enriched; a B2 draft that reads too hard is still simplified.
   const scored = (reads, reaches) => (op, prose) => { const value = check(reads)(op, prose); return {...value, summary: {...value.summary, reaches}}; };
-  for (const [difficulty, reads, reaches, edited] of [['B2', 'inside', true, false], ['B2', 'inside', false, true], ['B2', 'harder', true, true], ['C1', 'inside', true, false], ['C1', 'harder', true, false], ['C1', 'easier', false, true], ['C2', 'inside', true, true], ['N1', 'inside', true, true]])
+  for (const [difficulty, reads, reaches, edited] of [['B2', 'inside', true, false], ['B2', 'inside', false, true], ['B2', 'harder', true, true], ['C1', 'inside', true, false], ['C1', 'harder', true, false], ['C1', 'easier', false, true], ['C2', 'inside', true, false], ['C2', 'harder', true, false], ['C2', 'inside', false, true], ['C2', 'inside', undefined, true], ['N1', 'inside', true, true]])
     assert.equal((await run({difficulty, levelCheck: scored(reads, reaches)})).kinds.includes('polish'), edited, `${difficulty} ${reads} ${reaches}`);
   // The editor of a plain draft is asked only for the part that is too plain.
-  for (const difficulty of ['B2', 'C1']) for (const plain of [['sentences'], ['words'], ['sentences', 'words']]) {
+  for (const difficulty of ['B2', 'C1', 'C2']) for (const plain of [['sentences'], ['words'], ['sentences', 'words']]) {
     const enrich = {plain, ...(plain.includes('sentences') ? {sentenceLength: {average: 11, usual: 17}} : {})}, input = (await run({difficulty, levelCheck: (op, prose) => { const value = scored('inside', false)(op, prose); return {...value, findings: {...value.findings, enrich}}; }})).inputs[2];
     assert.deepEqual(input.findings, {reads: 'easier', ...enrich});
     assert.equal(/basic words with more exact|find the plainest wording/.test(input.instructions), plain.includes('words')); assert.equal(/subordinate clauses/.test(input.instructions), plain.includes('sentences')); assert.equal(/sentenceLength says/.test(input.instructions), plain.includes('sentences'));
@@ -108,7 +108,7 @@ for (const difficulty of ['B1', 'N3', 'N2', '']) assert.deepEqual((await run({di
   assert.deepEqual((await run({difficulty: 'C1', levelCheck: check('easier')})).inputs[2].findings, {reads: 'easier'});
   for (const reads of ['harder', 'easier']) {
     const c2 = await run({difficulty: 'C2', levelCheck: check(reads)});
-    assert.equal(c2.inputs[2].findings, undefined); assert.equal(c2.inputs[2].instructions, polishInstructions('German', 'de-DE', 'C2'), 'measures never steer C2');
+    assert.equal(c2.inputs[2].findings, undefined); assert.equal(c2.inputs[2].instructions, polishInstructions('German', 'de-DE', 'C2'), 'at C2 the reading alone steers nothing');
   }
 }
 assert.deepEqual((await run({kind: 'examples'})).kinds, ['examples'], 'examples are never polished');
