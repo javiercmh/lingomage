@@ -231,4 +231,6 @@ for (const onScreen of [1, 2, 3]) {
   const pace = total && list.reduce((sum, { words }) => sum + words, 0) / (list.reduce((sum, { index }) => sum + singleReadMs(lang, 's/v', index), 0) / 60000);
   assert.ok(Math.abs(pace - 100) < 5, `100 words per minute with ${onScreen} on screen, not ${pace}`);
 }
+// Opening a section pushes what follows down: with scroll anchoring the browser may keep the content below in place instead.
+assert.match(fs.readFileSync(new URL('../css/style.css', import.meta.url), 'utf8'), /html:has\(:is\(#view-profile, #view-insights, #view-settings\)\.active\) \{ overflow-anchor: none; \}/);
 console.log('reading insights: ok');
