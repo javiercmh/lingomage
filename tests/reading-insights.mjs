@@ -55,9 +55,9 @@ assert.equal(insights.firstMet(paragraphs, { from: '2026-12-20', to: TODAY }), 0
 assert.equal(singleReadMs({ ...read.languages.en, paragraphAudioTime: { 's/v': { 0: 5 } } }, 's/v', 0), 0, 'the voice sets the pace of what was heard');
 
 // Level of what was read: a mean difficulty, named after the line it lies closest to.
-assert.deepEqual([lineOfLevel('fr-FR', 'C1'), lineOfLevel('ru', 'C1'), lineOfLevel('es', 'B2'), lineOfLevel('it', 'B2'), lineOfLevel('de', 'X')], [LEVEL_LINES.fr[3][1], LEVEL_LINES.ru[3][1], LEVEL_LINES.es[3][1], null, null]);
-assert.equal(nearestLevel(.9, 'de'), 'B1'); assert.equal(nearestLevel(0, 'fr-FR'), 'A1–A2'); assert.equal(nearestLevel(9, 'es-CL'), 'C1–C2'); assert.equal(nearestLevel(-9, 'ja'), 'N5'); assert.equal(levelLines('it'), null);
-for (const lines of Object.values(LEVEL_LINES)) assert.ok(lines.every((line, index) => !index || line[1] - lines[index - 1][1] >= .3), 'levels the score cannot tell apart share a line');
+assert.deepEqual([lineOfLevel('fr-FR', 'C1'), lineOfLevel('ru', 'C1'), lineOfLevel('es', 'B2'), lineOfLevel('it', 'B2'), lineOfLevel('de', 'X')], [LEVEL_LINES.fr[3][1], LEVEL_LINES.ru[4][1], LEVEL_LINES.es[3][1], null, null]);
+assert.equal(nearestLevel(.9, 'de'), 'B1'); assert.equal(nearestLevel(0, 'fr-FR'), 'A1–A2'); assert.equal(nearestLevel(9, 'es-CL'), 'C2'); assert.equal(nearestLevel(-9, 'ja'), 'N5'); assert.equal(levelLines('it'), null);
+for (const lines of Object.values(LEVEL_LINES)) assert.ok(lines.every((line, index) => !index || line[1] > lines[index - 1][1]), 'a higher level never has a lower line');
 const scored = (day, level) => ({ date: `2026-12-${day}`, score: level });
 const texts = [scored('01', 1), scored('02', 1), scored('03', 1), scored('10', 3), scored('11', 3), scored('12', 3), scored('13', 3)];
 assert.equal(insights.meanDifficulty(texts.slice(0, 2), all), null, 'too few texts say nothing');
@@ -175,7 +175,7 @@ assert.equal(content.textContent, 'Nothing in this period.'); assert.equal($('in
   for (let wait = 0; wait < 100 && (!card() || card().getAttribute('aria-busy')); wait++) await tick();
   assert.match(card().textContent, /Around (A1|A2)\./);
   dom.dispatch(card().querySelector('.insight-toggle'), 'click');
-  assert.equal(card().querySelectorAll('.insight-dot').length, 1); assert.match(card().querySelector('.insight-scale').textContent, /A1A2B1B2C1–C2/);
+  assert.equal(card().querySelectorAll('.insight-dot').length, 1); assert.match(card().querySelector('.insight-scale').textContent, /A1A2B1B2C1C2/);
   dom.dispatch(card().querySelector('.insight-info'), 'click');
   assert.equal(titled, 1); assert.match(el('word-info-title').textContent, /levels come from/); assert.match(el('word-info-body').textContent, /texts that people graded/);
   page.stopInsights();

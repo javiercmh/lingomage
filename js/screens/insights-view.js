@@ -198,7 +198,7 @@ export function createInsightsView({
   function levelInfo() {
     const title = t('Where do these levels come from?'), node = button('insight-info', '', () => openInfo(title, [
       helper(t('Each dotted line is the typical difficulty of texts that people graded for that level, such as exam texts and learner readings. Difficulty combines how common the words are and how long the sentences are, without dialogue.')),
-      helper(t('Levels whose texts are about equally difficult share a line, such as C1 and C2.')),
+      helper(t('Two levels share a line where the texts of the higher one are not more difficult, such as N2 and N1.')),
       helper(t('Many of those texts are articles, which have longer sentences than stories. A story can therefore land below the level it was written for.')),
       helper(t('The lines are a guide, not an official level.'))]));
     node.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg>';

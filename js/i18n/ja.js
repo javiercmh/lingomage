@@ -1244,7 +1244,7 @@ export default {
   'Each point is the average of at least 3 chapters.': '1つの点は、3章以上の平均です。',
   'Where do these levels come from?': 'このレベルは何をもとにしている？',
   'Each dotted line is the typical difficulty of texts that people graded for that level, such as exam texts and learner readings. Difficulty combines how common the words are and how long the sentences are, without dialogue.': '点線は、試験の文章や学習者向けの読み物など、人がそのレベルに分類した文章の標準的な難しさです。難しさは、言葉がどのくらいよく使われるかと、会話を除いた文の長さから計算します。',
-  'Levels whose texts are about equally difficult share a line, such as C1 and C2.': 'C1とC2のように、文章の難しさがほぼ同じレベルは1本の線にまとめています。',
+  'Two levels share a line where the texts of the higher one are not more difficult, such as N2 and N1.': 'N2とN1のように、上のレベルの文章のほうが難しいとは言えない場合は、2つのレベルを1本の線にまとめています。',
   'Many of those texts are articles, which have longer sentences than stories. A story can therefore land below the level it was written for.': 'こうした文章の多くは記事で、物語より文が長めです。そのため、物語は書かれたときのレベルより下に表示されることがあります。',
   'The lines are a guide, not an official level.': '線は目安であり、公式のレベルではありません。',
   '{n} words': {other: '{n}語'},

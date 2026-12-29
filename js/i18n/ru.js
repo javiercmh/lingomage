@@ -1244,7 +1244,7 @@ export default {
   'Each point is the average of at least 3 chapters.': 'Каждая точка — среднее не менее чем по 3 главам.',
   'Where do these levels come from?': 'Откуда взяты эти уровни?',
   'Each dotted line is the typical difficulty of texts that people graded for that level, such as exam texts and learner readings. Difficulty combines how common the words are and how long the sentences are, without dialogue.': 'Каждая пунктирная линия — типичная сложность текстов, которые люди отнесли к этому уровню: например, экзаменационных текстов и текстов для изучающих язык. Сложность учитывает, насколько употребительны слова и насколько длинны предложения, без диалогов.',
-  'Levels whose texts are about equally difficult share a line, such as C1 and C2.': 'Уровни, тексты которых примерно одинаково сложны, показаны одной линией, например C1 и C2.',
+  'Two levels share a line where the texts of the higher one are not more difficult, such as N2 and N1.': 'Два уровня показаны одной линией, если тексты более высокого не сложнее, например N2 и N1.',
   'Many of those texts are articles, which have longer sentences than stories. A story can therefore land below the level it was written for.': 'Многие из этих текстов — статьи, а в них предложения длиннее, чем в историях. Поэтому история может оказаться ниже уровня, для которого она написана.',
   'The lines are a guide, not an official level.': 'Линии — это ориентир, а не официальный уровень.',
   '{n} words': {one: '{n} слово', few: '{n} слова', many: '{n} слов', other: '{n} слова'},

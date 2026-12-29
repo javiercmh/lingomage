@@ -1244,7 +1244,7 @@ export default {
   'Each point is the average of at least 3 chapters.': 'Chaque point est la moyenne d’au moins 3 chapitres.',
   'Where do these levels come from?': 'D’où viennent ces niveaux ?',
   'Each dotted line is the typical difficulty of texts that people graded for that level, such as exam texts and learner readings. Difficulty combines how common the words are and how long the sentences are, without dialogue.': 'Chaque ligne pointillée est la difficulté typique de textes que des personnes ont classés à ce niveau, comme des textes d’examen et des lectures pour apprenants. La difficulté combine la fréquence des mots et la longueur des phrases, sans les dialogues.',
-  'Levels whose texts are about equally difficult share a line, such as C1 and C2.': 'Les niveaux dont les textes sont à peu près aussi difficiles partagent une ligne, comme C1 et C2.',
+  'Two levels share a line where the texts of the higher one are not more difficult, such as N2 and N1.': 'Deux niveaux partagent une ligne quand les textes du plus élevé ne sont pas plus difficiles, comme N2 et N1.',
   'Many of those texts are articles, which have longer sentences than stories. A story can therefore land below the level it was written for.': 'Beaucoup de ces textes sont des articles, dont les phrases sont plus longues que celles des histoires. Une histoire peut donc se situer sous le niveau pour lequel elle a été écrite.',
   'The lines are a guide, not an official level.': 'Les lignes sont un repère, pas un niveau officiel.',
   '{n} words': {one: '{n} mot', many: '{n} mots', other: '{n} mots'},

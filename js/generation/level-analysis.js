@@ -66,9 +66,10 @@ export function loadWordLists(readFile, language) {
 // How far below its line an N1 draft may score and still be kept: half of what a published Japanese text typically lies off
 // (PUBLISHED_DISTANCE). The edit takes a draft this close about as far past the line, and some models much further.
 const NEAR_LINE = 0.35;
-// How far above its line a C1 draft must score to be made easier. The hardest tenth of the published C1 texts starts 1.25
-// (English) to 1.64 (French) above it (published-distances.json); the lowest of these serves every language.
-const FAR_ABOVE = 1.25;
+// How far above its line a C1 draft must score to be made easier, in typical distances of published texts. The hardest
+// tenth of the published C1 texts starts 1.5 (English, Spanish) to 2 (French) above it (published-distances.json); the
+// lowest of these serves every language.
+const FAR_ABOVE = 1.5;
 // How strongly a draft below its line is edited: slightly under one typical distance of published texts, far from two.
 // Without this the edits moved every draft about as much, so near ones went past the line and far ones fell short.
 const strengthOf = (below, language) => { const distance = below / PUBLISHED_DISTANCE[language]; return distance < 1 ? 'slight' : distance < 2 ? 'clear' : 'far'; };
@@ -93,7 +94,7 @@ export function createLevelAnalysis({ readFile }) {
       const scored = difficulty !== null && line !== null, reaches = scored && !(language === 'ja' && level === 'C2') ? difficulty >= line - (level === 'N1' ? NEAR_LINE : 0) : null;
       const comparison = compareWithRange(analysis.measures, language, level, ranges);
       const enrich = reaches === false && plainParts(analysis.measures, frequencyMeasures(frequencyTokens(prose.story, language, listsFor(language).frequency)).windowContentZipf, comparison?.range);
-      const tooHard = scored && level === 'C1' && difficulty >= line + FAR_ABOVE, usual = comparison?.range?.middle?.sentenceWords, average = analysis.measures.sentenceWords;
+      const tooHard = scored && level === 'C1' && difficulty >= line + FAR_ABOVE * PUBLISHED_DISTANCE[language], usual = comparison?.range?.middle?.sentenceWords, average = analysis.measures.sentenceWords;
       const found = levelFindings(analysis, comparison);
       const ease = tooHard && { ...(usual && average > usual ? { sentenceLength: { average: Math.round(average), atMost: Math.round(usual) } } : {}), wordsAboveLevel: found.wordsAboveLevel, hardestSentences: found.hardestSentences };
       return {

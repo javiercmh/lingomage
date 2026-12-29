@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-29.10",
+  "version": "2026-12-29.11",
   "basis": "10th to 90th percentile of texts levelled by people, A1 or N5 first; the upper limits of A1 and N5 are medians; sentenceAim is the median sentence length of A2, B1, N4 or N3; middle holds the medians of B2, C1 and C2, and plainZipf the 75th percentile at C2; assumed marks values borrowed from other languages or levels or set by LingoMage (a list names only those measures). Built by scripts/word-levels/ranges.mjs; see docs/research/level-indicators.md.",
   "languages": {
     "fr": [
@@ -8,7 +8,7 @@
       {"texts":155,"above":[0.026,0.104],"atLevel":[0.043,0.137],"sentenceWords":[9.7,22],"longSentence":[17.7,41],"clauses":[0.14,0.93],"variety":[0.721,0.833],"sentenceAim":14.8},
       {"texts":142,"above":[0.018,0.084],"atLevel":[0.032,0.112],"sentenceWords":[10,23.1],"longSentence":[18,43],"clauses":[0.18,1.01],"variety":[0.749,0.831],"middle":{"sentenceWords":17.1,"contentZipf":4.652}},
       {"texts":70,"above":[0.016,0.051],"atLevel":[0.027,0.076],"sentenceWords":[12.6,24.8],"longSentence":[23.6,45.4],"clauses":[0.24,1.25],"variety":[0.747,0.844],"middle":{"sentenceWords":17,"contentZipf":4.614}},
-      {"texts":17,"above":[0.024,0.082],"atLevel":[0.025,0.084],"sentenceWords":[15.4,25.3],"longSentence":[26.2,46.2],"clauses":[0.36,1.25],"variety":[0.788,0.847],"middle":{"sentenceWords":18.4,"contentZipf":4.491,"plainZipf":4.538}}
+      {"texts":50,"above":[0.031,0.085],"atLevel":[0.031,0.088],"sentenceWords":[15.6,28],"longSentence":[26.9,50.1],"clauses":[0.38,1.36],"variety":[0.799,0.854],"middle":{"sentenceWords":19.7,"contentZipf":4.46,"plainZipf":4.51}}
     ],
     "de": [
       {"texts":30,"above":[0.027,0.053],"atLevel":[1,1],"sentenceWords":[4.5,6],"longSentence":[7.9,10],"clauses":[0,0],"variety":[0.671,0.851]},

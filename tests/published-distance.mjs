@@ -12,7 +12,7 @@ assert.ok(Object.values(PUBLISHED_DISTANCE).every(value => value > 0));
 
 const frequency = parseFrequencyList('the a and girl dog box door sees runs opens ' + Array.from({length: 300}, (_, i) => `w${i}`).join(' '), 'en');
 const text = 'The girl sees a dog and the dog runs. '.repeat(20), easy = placeStory({story: text, language: 'en', level: 'A1'}, frequency), hard = placeStory({story: text, language: 'en', level: 'C1'}, frequency);
-near((easy.distance - hard.distance) * PUBLISHED_DISTANCE.en, score('en', 'C1–C2') - score('en', 'A1'), 'the same text lands lower for a higher level');
+near((easy.distance - hard.distance) * PUBLISHED_DISTANCE.en, score('en', 'C1') - score('en', 'A1'), 'the same text lands lower for a higher level');
 near(rawDistance({story: text, language: 'en', level: 'A1'}, frequency) / PUBLISHED_DISTANCE.en, easy.distance, 'one unit is the typical distance of a published text');
 assert.equal(placeStory({story: text, language: 'en', level: 'X9'}, frequency), null, 'an unknown level has no distance');
 const japanese = parseFrequencyList(Array.from({length: 300}, (_, i) => `w${i}`).join(' ') + ' 犬 家 走る', 'ja'), tale = {story: '犬が家の前を走る。'.repeat(40), language: 'ja'};

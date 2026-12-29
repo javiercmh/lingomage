@@ -529,6 +529,23 @@ Question: does telling the editor how far a draft lies from its level bring the 
 
 Limits: one edit per draft. Neon edited at high effort, its saved edits at medium. The edits were told a locale (US English for English), which benchmark stories are not, so British words also changed.
 
+### One line per level
+
+Until prompt 2026-12-29.5 C1 and C2 shared a reference line, and so did other neighbours closer than 0.3. Now every level has [its own](../../research/reading-time-difficulty.md#level-lines), and French C2 rests on 50 published texts instead of 17. No story was written or edited for this: the 105 saved stories per model (birthday, phone and fishing) were measured again. Earlier sections keep the numbers of the old lines.
+
+| | Inside | Error | Bias |
+| --- | --- | --- | --- |
+| GPT-6.2 Sol, old lines | 98 of 105 | 0.59 | 0.23 too easy |
+| GPT-6.2 Sol, new lines | 98 of 105 | 0.60 | 0.26 too easy |
+| Gemini 4 Neon, old lines | 94 of 105 | 0.74 | 0.40 too hard |
+| Gemini 4 Neon, new lines | 94 of 105 | 0.73 | 0.38 too hard |
+| As many published texts | 75 to 91 | 0.84 to 1.17 | 0.17 too easy to 0.34 too hard |
+
+- **Sol:** C1 is its closest level (18 of 18 inside, error 0.38). C2 is its weak one (10 of 15, error 1.02, 0.78 too easy), above all English C2, where all three stories lie 1.6 to 1.8 below the line.
+- **Neon:** C2 fits (15 of 15, error 0.62). C1 is its weak level (14 of 18, error 1.03, 1.02 too hard), most of all in English and Russian. These stories were written before the edit for C1 drafts that are too hard.
+- **C1 drafts that are too hard:** the limit is now 1.5 typical distances of published texts instead of 1.25 points, because a point means more in Russian than in English. It picks the same three saved drafts.
+- **How strongly to edit:** of the saved drafts since 2026-12-12 (without Japanese), 22 of Sol's 81 at C1 would now be edited less strongly and four more, while 22 of its 66 at C2 would be edited more strongly. No draft was edited again with the new lines, so their effect on new stories is untested.
+
 ## Gemini equivalent of GPT-6.2 Sol low (2026-12-08)
 
 Question: which Gemini model and effort writes stories about as well as GPT-6.2 Sol low? Benchmark cases de-A2, de-B1, de-C1, ja-N4, ja-N3 and ja-N1 with the same app prompts, one story per case. Two Opus 5.5 reviewers scored shuffled, coded stories from 1 to 10 for naturalness, flow, story and level. The mean leaves out ja-N1, which Neon low lacks.

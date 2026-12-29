@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-29.5';
+export const PROMPT_VERSION = '2026-12-29.6';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -122,8 +122,9 @@ const easedC1 = (difficulty, findings) => difficulty === 'C1' && findings?.reads
 const LINE_LEVELS = new Set(['B2', 'C1', 'C2', 'N1']);
 const reachesLevel = (difficulty, check) => LINE_LEVELS.has(difficulty) && check?.summary?.reaches === true && !(difficulty === 'B2' && check.summary.reads === 'harder') && !check.summary.tooHard;
 export const needsPolish = (difficulty, check = null) => !reachesLevel(difficulty, check) && (POLISH_LEVELS.has(difficulty) && !(SIMPLIFY_LEVELS.has(difficulty) && !introductory(difficulty) && ['inside', 'easier'].includes(check?.summary?.reads)) || CALIBRATE_LEVELS.has(difficulty) && (difficulty === 'B2' || ['harder', 'easier'].includes(check?.summary?.reads)));
-// What the editor is told about the draft. Local measures hardly separate C2 from C1, so at C2 they only say which part
-// of a draft below their shared line is too plain; at C1 and N1 they also report a text that reads too easy.
+// What the editor is told about the draft. At C2 it only learns which part of a draft below the reference line
+// is too plain, because the measures say little about what makes a C2 text good; at C1 and N1 it also learns that a text
+// reads too easy.
 export function polishFindings(difficulty, check = null) {
   const findings = check?.findings;
   if (difficulty === 'C1' && findings?.ease) return {reads: 'harder', ...findings.ease};

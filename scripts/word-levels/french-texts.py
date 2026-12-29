@@ -6,8 +6,9 @@ Usage: python scripts/word-levels/french-texts.py .reference-texts
 
 Writes .reference-texts/levelled/fr-exams.json: [{id, level, source, group, text}]. The papers are France Éducation
 international's DELF and DALF samples (downloaded from the Fondation Esprit Francophonie and delfdalf.fr, which publish
-them for candidates) and the C1 and C2 certificate papers of Castilla y León's official language schools (from the
-region's education portal). They stay local and are never committed; each is downloaded once, slowly.
+them for candidates), the C1 and C2 certificate papers of Castilla y León's official language schools and the C2 papers
+of Castilla-La Mancha's (each from the region's education portal). They stay local and are never committed; each is
+downloaded once, slowly.
 
 One text is the reading material of one exercise: several notices read for the same questions are one text. Only the
 candidate's reading section is used: no instructions, questions, listening or speaking material. Each passage is named
@@ -16,6 +17,7 @@ scanned paper is named by the page areas of its columns instead, and a model tra
 plan allowance); the transcript is kept beside the download and reused, so later runs give the same text. C2 has few complete texts, so
 its cloze texts are used too, with the gaps filled from the paper's own answer key.
 """
+import io
 import json
 import os
 import re
@@ -26,6 +28,7 @@ import tempfile
 import time
 import unicodedata
 import urllib.request
+import zipfile
 from pathlib import Path
 
 import pymupdf
@@ -209,6 +212,67 @@ MORE_PAPERS = {
     ]),
 }
 
+CLM = 'https://educacion.castillalamancha.es/sites/default/files/'
+# C2 papers of Castilla-La Mancha's language schools: paper: (ZIP file, [passage, ...]). The answer key in each ZIP (SOL)
+# prints the texts with their gaps filled and the number of the gap after it.
+ANSWER_KEYS = {
+    'c2-clm-2020': ('2025-01/FR_C2_ORDINARIA_20.zip', [
+        [('Hausse des inégalités et progression', 'du rouleau, la révolte ».')],
+        [('Comment surmonter ses échecs ?', 'et ce qui les abat.')],
+        [('Abandonner une autre carrière Le', 'carrière solide en tant qu’entrepreneur.')],
+    ]),
+    'c2-clm-2021': ('2025-01/FR_C2_20_21_ORDINARIA.zip', [
+        [('Né en 1606 et mort', 'raisons de voir My Rembrandt.')],
+        [('Il fut un temps pas', 'et fonctionner. Et toc !')],
+        [('Souvent, lors des interminables réunions', 'à charge et à décharge.')],
+    ]),
+    'c2-clm-2021-extra': ('2025-01/FR_C2_20_21_EXTRAORDINARIA.zip', [
+        [('Face à la morosité qui', ': un sourire aux lèvres.')],
+        [('Nous devenons de plus en', 'fondement de tout devenir démocratique.')],
+        [('Une génération d’artistes est en', 'peu. Qui n’a pas duré.')],
+    ]),
+    'c2-clm-2022': ('2025-01/FR_C2_21_22_ORDINARIA.zip', [
+        [('Ni surprise ni heurt, mission', 'spectacle au vieux goût d’avant-guerre.')],
+        [('« Ne pas coloniser la', 'd’une société en pleine mutation.')],
+        [('Néobanques «vertes», plateformes de financement', 'convaincre un ogre de changer…')],
+    ]),
+    'c2-clm-2022-extra': ('2025-01/Franc%C3%A9s%20C2%20%28Extraordinaria%29%202022.zip', [
+        [("Évoqué à l'occasion de la", 'y voir une régression ?')],
+        [('Les Français seraient donc prêts', 'laisser sa trace dans l’histoire.')],
+        [('Populaire : Qui appartient au', '! C’est Chéri-Bibi ! »')],
+    ]),
+    'c2-clm-2023': ('2025-01/FR_C2_22_23_ORDINARIA.zip', [
+        [('Auréolé d’une indication géographique protégée', 'y a belle lurette ».')],
+        [('Avec « Mémoires d’un touriste', 'et l’ailleurs, l’avant et l’après.')],
+        [('Est-ce l’effet confinements ou l’univers', 'la fraicheur d’un éternel adolescent.')],
+    ]),
+    'c2-clm-2023-extra': ('2025-01/FR_C2_22_23_EXTRAORDINARIA.zip', [
+        [('Au mois de mai dernier,', 'la création de valeur partagée.')],
+        [('Derrière la polémique autour de', '», écrit encore Frédéric-Yves Jeannet')],
+        [('Après ce qu’on appelle désormais', 'dire tout et n’importe quoi.')],
+    ]),
+    'c2-clm-2024': ('2025-01/FR_C2_23_24_ORDINARIA.zip', [
+        [('Les néolibéraux ne jurent que', 'non dans l’intérêt commun. (…)')],
+        [('En ces temps de pandémie,', 'balle est dans notre camp.')],
+        [('Il avait le verbe haut,', 'Elle me serre le cœur.')],
+    ]),
+    'c2-clm-2025': ('2025-06/FR_C2_24_25_ORDINARIA.zip', [
+        [('Depuis quelques années, le célèbre', 'savoir. L’assurance d’un destin ».')],
+        [('Le projet de création pour', 'lumière dans ces chapelles latérales.')],
+        [('Déserts médicaux, urgences surchargées, crise', 'me choquent, je le dirai.')],
+    ]),
+    'c2-clm-2025-extra': ('2025-11/FR_C2_24_25_EXTRAORDINARIA.zip', [
+        [('Bosseuse et techno, la ministre', 'rigolos ». Il faut suivre.')],
+        [('Rendre visite à Alain Finkielkraut,', 'des machines toujours plus performantes.')],
+        [('Jean-Pierre Goudaillier, linguiste à l’université', 'ce français contemporain des cités.')],
+    ]),
+    'c2-clm-2026': ('2026-07/FR_C2_25_26_ORDINARIA.zip', [
+        [('Humoriste tardive, la stand-uppeuse pioche', '», analyse amusée Marine Leonardi.')],
+        [('Volontaire ou non, le flou', 'et surtout de leurs clients.')],
+        [('Au Théâtre du Châtelet, à', 'elle se révèle sans pitié.')],
+    ]),
+}
+
 # (paper, passage number): the words of gaps 1, 2, … in the answer key. Gap 0 is the example, printed beside its gap.
 GAPS = {
     ('c2-cyl-2021', 2): ['et fait du tintouin.', 'mais la discipline ne le botte pas.', 'n’importe quoi',
@@ -240,7 +304,7 @@ def clean(line):
 JUNK = re.compile(
     r'^(?:[ABC](?: *\[\])?|\(\)|\(?\)?|\.{4,}|…+|[\d,]+ points?|\d{1,3}|DOCUMENT DU CANDIDAT|.PREUVES COLLECTIVES|\.\.\. .*points?|Page \d.*|SUJET.DÉMO.*|Sujet.démo.*|'
     r'DOCUMENT R.SERV.*|D O C U M.*|DELF .*(?:public|junior|scolaire|Prim).*|DELF A\d ?|P[MA]{2}\d+s\d+.*|'
-    r'DALF C\d.*|Document \d+|Compr[ée]hension des .crits.*)$', re.I)
+    r'CONSEJER.A DE EDUCACI.N.*|FR / C2 / .*|PRUEBAS (?:ESPEC.FICAS )?DE CERTIFICACI.N.*|FR_C2_CTE_.*|DALF C\d.*|Document \d+|Compr[ée]hension des .crits.*)$', re.I)
 
 
 def passage_lines(pdf):
@@ -286,6 +350,53 @@ def fetched(path, url):
         request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(urllib.request.urlopen(request, timeout=90).read())
+    return path
+
+
+class RemoteFile(io.RawIOBase):
+    """A file on a server, read in parts: the ZIPs hold about 70 MB of recordings beside a small answer key."""
+    def __init__(self, url):
+        self.url, self.at = url, 0
+        with urllib.request.urlopen(self.request(method='HEAD'), timeout=90) as reply:
+            self.size = int(reply.headers['Content-Length'])
+
+    def request(self, **options):
+        return urllib.request.Request(self.url, headers={'User-Agent': 'Mozilla/5.0', **options.pop('headers', {})}, **options)
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self.at
+
+    def seek(self, offset, whence=0):
+        self.at = offset + (0, self.at, self.size)[whence]
+        return self.at
+
+    def readinto(self, buffer):
+        end = min(self.at + len(buffer), self.size)
+        if end <= self.at:
+            return 0
+        time.sleep(0.3)
+        with urllib.request.urlopen(self.request(headers={'Range': f'bytes={self.at}-{end - 1}'}), timeout=90) as reply:
+            if reply.status != 206:
+                raise SystemExit(f'{self.url}: the server sends whole files only')
+            part = reply.read()
+        buffer[:len(part)] = part
+        self.at += len(part)
+        return len(part)
+
+
+def answer_key(path, url):
+    if not path.exists():
+        with zipfile.ZipFile(io.BufferedReader(RemoteFile(url), 65536)) as papers:
+            names = [name for name in papers.namelist() if re.search(r'CTE.*SOL.*\.pdf$', name)]
+            if len(names) != 1:
+                raise SystemExit(f'{url}: expected one answer key, found {names}')
+            path.write_bytes(papers.read(names[0]))
     return path
 
 
@@ -364,6 +475,13 @@ def main(folder):
             if (paper, number) in GAPS:
                 cuts = filled('\f'.join(cuts), GAPS[paper, number]).split('\f')
             add(paper, level, source, number, cuts)
+    for paper, (name, passages) in ANSWER_KEYS.items():
+        body = passage_lines(answer_key(cache / f'C2__{paper}.pdf', CLM + name))
+        body = re.sub(r' *\(\d{1,2}\)', '', body)
+        for number, pieces in enumerate(passages, 1):
+            add(paper, 'C2', 'clm-exams', number, [cut(body, first, last) for first, last in pieces])
+            # Questions of an interview and sections of an article carry the letter or number of their answer.
+            texts[-1]['text'] = re.sub(r'^(?:[A-Z]|\d{1,2})\. ', '', texts[-1]['text'], flags=re.M)
     for paper, (level, source, url, passages) in SCANNED.items():
         pdf = fetched(cache / f'{level}__{paper}.pdf', url)
         for number, areas in enumerate(passages, 1):
