@@ -366,13 +366,39 @@ html:lang(ja) { word-break: auto-phrase; }
 .help-loading .gen-progress { max-width: none; margin: 12px 0 0; }
 /* Vocabulary warm-up (PED-006): one flip card at a time from the saved language plan while the chapter is written. */
 .vocab-warmup { margin: 12px 0 0; min-width: 0; text-align: left; }
-.warmup-ready { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+/* The ready card repeats the waiting card's layout, so nothing moves when the chapter can be read or the run ends. */
+.warmup-ready { margin-bottom: 12px; text-align: center; }
 .warmup-ready[hidden] { display: none; }
-/* Two classes so it wins over the chapter card's paragraph style (.help-loading-copy p), which made it grey there. */
-.vocab-warmup .warmup-ready-text { flex: 1; min-width: 0; margin: 0; color: var(--success-text); font-size: 14px; font-weight: 700; line-height: 1.4; }
-.warmup-ready .warmup-close { flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); }
-.warmup-ready-host { padding: 14px 16px; border: 1px solid var(--accent-border); border-radius: 16px; background: linear-gradient(125deg, var(--accent-tint), var(--card) 60%); }
-.warmup-ready-host .vocab-warmup { margin: 0; }
+/* Two classes so these win over the cards' own heading and paragraph styles (.loading h2, .help-loading-copy p). */
+.warmup-ready-spark { color: var(--accent-text); font-size: 38px; }
+.vocab-warmup .warmup-ready-text { margin: 10px; color: var(--ink); font-size: 23px; font-weight: 700; line-height: normal; letter-spacing: normal; }
+.vocab-warmup .warmup-ready-title { margin: 0 0 15px; color: var(--ink-soft); font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.warmup-ready-title[hidden], .warmup-read[hidden], .warmup-cancel[hidden], .warmup-close[hidden] { display: none; }
+.warmup-notes { display: flex; min-height: 44px; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; text-align: left; }
+.warmup-notes span { flex: 1; min-width: 0; }
+.warmup-cancel { margin-right: -14px; }
+.vocab-warmup .warmup-read { margin-top: 16px; }
+.warmup-ready .warmup-close { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); }
+.vocab-warmup.is-ready { max-width: 320px; margin: 0 auto; }
+/* The surrounding card: its own heading, progress and Cancel give way to the ready view's. */
+.warmup-ready-host, .loading, .help-loading { position: relative; }
+.warmup-ready-host.panel, .loading:has(.vocab-warmup.is-ready:not([hidden])) { padding: 30px 20px 20px; }
+@media (min-width: 600px) { .warmup-ready-host.panel, .loading:has(.vocab-warmup.is-ready:not([hidden])) { padding-top: 22px; } }
+.help-loading .vocab-warmup.is-ready, .reader-chapter-status .vocab-warmup.is-ready { position: relative; max-width: none; padding-left: 46px; }
+/* In the reader the waiting card has its sparkle at the side and a small heading; its ready view keeps that layout. */
+:is(.help-loading, .reader-chapter-status) .warmup-ready { text-align: left; }
+:is(.help-loading, .reader-chapter-status) .warmup-ready-spark { position: absolute; top: 0; left: 0; font-size: 27px; }
+:is(.help-loading, .reader-chapter-status) .warmup-ready .warmup-ready-text { margin: 0 34px 0 0; font-size: 14px; }
+:is(.help-loading, .reader-chapter-status) .warmup-ready .warmup-ready-title { margin: 3px 34px 12px 0; font-size: 12px; line-height: 1.45; }
+:is(.help-loading, .reader-chapter-status) .warmup-ready .warmup-close { top: -12px; right: -12px; }
+.reader-chapter-status.warmup-ready-host { padding: 14px 16px; border: 1px solid var(--accent-border); border-radius: 16px; background: linear-gradient(125deg, var(--accent-tint), var(--card) 60%); }
+@media (max-width: 440px) { .help-loading .vocab-warmup.is-ready, .reader-chapter-status .vocab-warmup.is-ready { padding-left: 36px; } .reader-chapter-status.warmup-ready-host { padding: 12px; } }
+.help-loading:has(.vocab-warmup.is-ready:not([hidden])) { display: block; }
+.loading:has(.vocab-warmup.is-ready:not([hidden])) > :not(.gen-progress),
+.help-loading:has(.vocab-warmup.is-ready:not([hidden])) > :not(.help-loading-copy),
+.help-loading-copy:has(.vocab-warmup.is-ready:not([hidden])) > :not(.gen-progress),
+.gen-progress:has(> .vocab-warmup.is-ready:not([hidden])) > :not(.vocab-warmup) { display: none; }
+.gen-progress:has(> .vocab-warmup.is-ready:not([hidden])) { margin: 0 auto; }
 /* The ready card takes the progress card's place on Create; the form returns once it is read or closed. */
 #warmup-ready-create:not([hidden]) ~ #story-form, #warmup-ready-create:not([hidden]) ~ #import-story { display: none; }
 .import-entry-row {

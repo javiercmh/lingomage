@@ -106,10 +106,19 @@ globalThis.document = harnessDocument;
   assert.match(readyText.textContent, /Your story is ready/);
   warmup.paint(root, { ...op, earlyApplied: true });
   assert.equal(root.hidden, false, 'offered: the warm-up stays');
+  assert.ok(!read.hidden);
+  // While notes are written the card counts their parts and offers Cancel; Close comes once they are done.
+  const { bar, notesText, cancel } = root.parts, states = () => bar.children.map(segment => segment.dataset.state);
+  warmup.paint(root, { ...op, stage: 'enrich', earlyApplied: true, parallel: { 'notes-1': { done: true }, 'notes-2': { done: false }, 'readings-1': { done: true } } });
+  assert.match(notesText.textContent, /1 of 2/);
+  assert.deepEqual([cancel.hidden, close.hidden], [false, true]);
+  assert.deepEqual(states(), ['done', 'done', 'done', 'active']);
   const host = document.createElement('div'); host.hidden = true;
   assert.equal(warmup.keep('op1', host), true);
   assert.equal(host.hidden, false);
   assert.equal(host.dataset.storyId, 'story');
+  assert.deepEqual([cancel.hidden, close.hidden], [true, false]);
+  assert.ok(states().every(state => state === 'done'));
   warmup.paint(root, null);
   assert.equal(root.hidden, false, 'a kept card is no longer painted by the progress card');
   warmup.release('other');
@@ -125,6 +134,24 @@ globalThis.document = harnessDocument;
   assert.equal(opened, 1);
   warmup.paint(root2, { ...op, id: 'op2', earlyApplied: true });
   assert.equal(root2.hidden, true, 'closed: the warm-up ends');
+}
+// 5b. Cancel on the ready card stops only the notes: the card moves to its host with the step left unfinished.
+{
+  const warmup = createVocabWarmup(deps({ SPEECH_LANGUAGES: { de: 'de-DE' }, state: {} }));
+  const op = { id: 'op1', kind: 'create', language: 'de', stage: 'enrich', earlyApplied: true, parallel: { 'notes-1': { done: true }, 'notes-2': { done: false } }, plan: { vocabulary: [{ word: 'Brot', meaning: 'bread' }] } };
+  const root = warmup.createView(); let cancelled = 0;
+  warmup.paint(root, { ...op, earlyApplied: false });
+  warmup.offer('op1', 'story', { message: 'Your story is ready', title: 'Der Markt', onRead() {}, onCancel: () => cancelled++ });
+  assert.equal(root.parts.readyTitle.textContent, 'Der Markt');
+  await root.parts.cancel.dispatch('click');
+  assert.equal(cancelled, 1);
+  warmup.paint(root, { ...op, discardRequested: true });
+  assert.equal(root.hidden, false, 'the card stays while the notes are cancelled');
+  assert.equal(root.parts.cancel.hidden, true);
+  const host = document.createElement('div');
+  assert.equal(warmup.keep('op1', host, { stopped: true }), true);
+  assert.deepEqual(root.parts.bar.children.map(segment => segment.dataset.state).at(-1), 'pending');
+  assert.equal(root.parts.read.hidden, false);
 }
 // 6. Create: the ready card replaces the progress card, so the form stays hidden until the card is read or closed
 // (its host hides then). The rule needs the host before the form among the same siblings.

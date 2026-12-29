@@ -76,7 +76,7 @@ export function createCreateFlow({
       const op = await runContentOperation({kind:'create', ...(method ? {method} : {instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale)}), language:locale, input:requestProfile, ...(recentNames.length ? {recentNames} : {}), ...(lookedUp.length ? {lookedUpWords:lookedUp} : {}), profileVersion:PROFILE_DEFINITIONS.version, config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,...(method ? {editReasoning:editEffort(state)} : {}),light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false,...explanationField(state, locale)}});
       showOperationResult(op);
     } catch (error) {
-      if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast(t('Generation cancelled')); return; }
+      if (error.code === 'generation_cancelled') { if (runtime.readyKept) { runtime.readyKept = false; return; } setReaderGeneration(null); toast(t('Generation cancelled')); return; }
       notifyStopped('create', error);
       if (state.requestId && !state.pendingGeneration && !runtime.pipeline?.records.length) {
         try { await ai.acknowledge(state.requestId); state.requestId = null; state.pendingStoryRequestId = null; }

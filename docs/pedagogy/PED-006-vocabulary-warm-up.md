@@ -53,4 +53,5 @@ Revisit if learners find the warm-up distracting or misleading (for example, pla
 - 2026-12-13: on Create the form stays hidden while the ready card is shown, at the learner's request: with the form reappearing below it, the card seemed to jump to the top.
 - 2026-12-19: draft-first stories (PED-004) show the warm-up after the language edit, with only the planned words the text uses.
 - 2026-12-19: the search for planned words in a draft-first story follows how Japanese verbs and adjectives inflect, so 急に is no longer found in 急いで, and knows regular German verb endings.
+- 2026-12-29: the ready state keeps the waiting card's layout from start to finish, chosen by the learner from three mockups: the ready line with its small Read button became the card's heading, and Read a full-width button where Cancel was. Cancelling the notes there no longer dismisses the card.
 - 2026-12-26: a continued or rewritten chapter no longer shows words planned for the chapters before it, at the learner's request. The planner is told those words (PED-004), and a card it repeats anyway is left out; with none left there is no warm-up.

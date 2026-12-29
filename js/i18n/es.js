@@ -273,6 +273,8 @@ export default {
   'Rewriting this chapter…': 'Reescribiendo este capítulo…',
   'Writing your story…': 'Escribiendo tu historia…',
   'Adding notes…': 'Agregando notas…',
+  'Adding notes · {n} of {m} parts': 'Agregando notas · {n} de {m} partes',
+  'Cancel vocabulary notes': 'Cancelar las notas de vocabulario',
   'This saved request belongs to an older app definition. Discard it to start with the current requirements.': 'Esta solicitud guardada es de una versión anterior de la app. Descártala para empezar con los requisitos actuales.',
   'Try again': 'Intentar de nuevo',
   'Finish request': 'Terminar solicitud',

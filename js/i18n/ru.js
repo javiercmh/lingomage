@@ -273,6 +273,8 @@ export default {
   'Rewriting this chapter…': 'Переписываем эту главу…',
   'Writing your story…': 'Пишем историю…',
   'Adding notes…': 'Добавляем заметки…',
+  'Adding notes · {n} of {m} parts': 'Добавляем заметки · {n} из {m}',
+  'Cancel vocabulary notes': 'Отменить заметки к словам',
   'This saved request belongs to an older app definition. Discard it to start with the current requirements.': 'Этот запрос сохранён старой версией приложения. Удалите его, чтобы начать по текущим правилам.',
   'Try again': 'Попробовать снова',
   'Finish request': 'Завершить запрос',

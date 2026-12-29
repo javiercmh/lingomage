@@ -273,6 +273,8 @@ export default {
   'Rewriting this chapter…': 'この章を書き直しています…',
   'Writing your story…': '物語を書いています…',
   'Adding notes…': 'メモを追加しています…',
+  'Adding notes · {n} of {m} parts': 'メモを追加中 · {n}/{m}件',
+  'Cancel vocabulary notes': '単語メモをキャンセル',
   'This saved request belongs to an older app definition. Discard it to start with the current requirements.': 'このリクエストは古いバージョンのアプリのものです。破棄して、現在の条件で始めてください。',
   'Try again': 'もう一度試す',
   'Finish request': 'リクエストを完了',

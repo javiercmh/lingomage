@@ -12,7 +12,7 @@ import { createLevelAnalysis } from './level-analysis.js';
 import { savedFollowUps } from '../reader/help-context.js';
 
 export function createGenerationResults({
-  $, aiSession, elementInView, ensureReaderOpen, ensureStoryPaths, fillLevelOptions, generationAction,
+  $, aiSession, cancelGeneration, elementInView, ensureReaderOpen, ensureStoryPaths, fillLevelOptions, generationAction,
   isViewingChapter, normalizeChapters, notifyResult, prepareContext, persistReaderPosition, persistReaderStory,
   queueBackgroundContext, readerPanel, readingDescription, rememberReaderPosition, renderChapterNavigation,
   vocabWarmup, renderCheckpointRecovery, renderReaderActions, renderReaderGeneration, runtime, selectedPath,
@@ -86,14 +86,37 @@ export function createGenerationResults({
   const warmupShown = opId => vocabWarmup?.wasShown?.(opId) === true;
   // PED-006: when the learner was shown the warm-up, the chapter is offered on the warm-up card itself (ready
   // message with Read beside it) instead of opening; when the run ends the card moves to a host that stays.
+  // Cancel on that card stops only the notes: the chapter is saved, so the card stays (keepAfterCancel).
+  let notesCancelled = '';
+  const cancelNotes = op => () => { notesCancelled = op.id; return cancelGeneration(); };
   function offerStory(op, story) {
-    vocabWarmup?.offer?.(op.id, story.id, { message: t('Your story is ready'), onRead: () => ensureReaderOpen(story).catch(error => toast(error.message, { error: true })) });
+    vocabWarmup?.offer?.(op.id, story.id, { message: t('Your story is ready'), title: op.prose?.title || story.title, onCancel: cancelNotes(op), onRead: () => ensureReaderOpen(story).catch(error => toast(error.message, { error: true })) });
   }
   function offerChapter(op, story, message) {
     // Read follows the status bar's chapter offer; once that chapter has been opened there is nothing left to do.
-    vocabWarmup?.offer?.(op.id, story.id, { message, onRead: () => { const status = runtime.readerGeneration; if (status?.storyId === story.id && (status.readyTarget || status.phase === 'ready')) generationAction(); } });
+    vocabWarmup?.offer?.(op.id, story.id, { message, title: op.prose?.title || '', onCancel: cancelNotes(op), onRead: () => { const status = runtime.readerGeneration; if (status?.storyId === story.id && (status.readyTarget || status.phase === 'ready')) generationAction(); } });
   }
-  const keepWarmup = (op, hostId) => vocabWarmup?.keep?.(op.id, $(hostId)) === true;
+  const keepWarmup = (op, hostId, options) => vocabWarmup?.keep?.(op.id, $(hostId), options) === true;
+  function offerReadyChapter(op, story, options) {
+    const num = continueChapterNumber(op), isBranch = op.target?.continueMode === 'branch';
+    const ready = {
+      storyId: story.id, phase: 'ready', persistent: true, actionLabel: localize(`Read Ch. ${num}`),
+      message: isBranch ? localize(`Parallel Chapter ${num} is ready`) : localize(`Chapter ${num} is ready`),
+      pathId: continueResultPathId(op), chapterId: `chapter-${op.id}`, versionId: `version-${op.id}`, helpId: ''
+    };
+    if (runtime.readerGeneration && runtime.readerGeneration.storyId === story.id) { Object.assign(runtime.readerGeneration, ready); renderReaderGeneration(); }
+    else setReaderGeneration(ready);
+    if (warmupShown(op.id)) { offerChapter(op, story, ready.message); return keepWarmup(op, 'warmup-ready-reader', options); }
+    return false;
+  }
+  // The learner cancelled the notes from the ready card. runtime.readyKept tells the flow that ends the run to leave the
+  // card and its status alone, with no "cancelled" message: the story is there and the card says the notes stopped.
+  function keepAfterCancel(op, story) {
+    if (notesCancelled !== op.id) return;
+    notesCancelled = '';
+    if (op.kind === 'create') { setReaderGeneration(null); runtime.readyKept = keepWarmup(op, 'warmup-ready-create', { stopped: true }); }
+    else if (op.kind === 'continue') runtime.readyKept = offerReadyChapter(op, story, { stopped: true });
+  }
   function showEarlyResult(op, first) {
     const story = state.stories.find(s => op.kind === 'create' ? s.operationId === op.id : s.id === op.target.storyId);
     if (!story) return;
@@ -169,14 +192,7 @@ export function createGenerationResults({
       refreshReaderInPlace(story.id);
       queueBackgroundContext(story.id, isContinue ? resultPathId : op.kind === 'rewrite' ? `path-${op.id}` : null);
       if (isContinue && !isViewingChapter(targetRef)) {
-        const ready = {
-          storyId: story.id, phase: 'ready', persistent: true, actionLabel: localize(`Read Ch. ${num}`),
-          message: isBranch ? localize(`Parallel Chapter ${num} is ready`) : localize(`Chapter ${num} is ready`),
-          pathId: resultPathId, chapterId: `chapter-${op.id}`, versionId: `version-${op.id}`, helpId: ''
-        };
-        if (runtime.readerGeneration && runtime.readerGeneration.storyId === story.id) { Object.assign(runtime.readerGeneration, ready); renderReaderGeneration(); }
-        else setReaderGeneration(ready);
-        if (warmupShown(op.id)) { offerChapter(op, story, ready.message); keepWarmup(op, 'warmup-ready-reader'); }
+        offerReadyChapter(op, story);
         return;
       }
       if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(null);
@@ -202,14 +218,7 @@ export function createGenerationResults({
           return;
         }
       }
-      const ready = {
-        storyId: story.id, phase: 'ready', persistent: true, actionLabel: localize(`Read Ch. ${num}`),
-        message: isBranch ? localize(`Parallel Chapter ${num} is ready`) : localize(`Chapter ${num} is ready`),
-        pathId: resultPathId, chapterId: `chapter-${op.id}`, versionId: `version-${op.id}`, helpId: ''
-      };
-      if (runtime.readerGeneration && runtime.readerGeneration.storyId === story.id) { Object.assign(runtime.readerGeneration, ready); renderReaderGeneration(); }
-      else setReaderGeneration(ready);
-      if (offer) { offerChapter(op, story, ready.message); keepWarmup(op, 'warmup-ready-reader'); }
+      offerReadyChapter(op, story);
       if (state.readerId === story.id && $('reader-dialog').open && selectedPath(story).id === op.target.pathId) {
         const scrollTop = readerPanel().scrollTop, focused = document.activeElement;
         state.readerEditDraft = null;
@@ -243,7 +252,7 @@ export function createGenerationResults({
     if (entry.status === 'invalid') { state.checkpointBlocked=true; showStorageErrors(); return; }
     const records=entry.value;
     const levelAnalysis=createLevelAnalysis({readFile});
-    runtime.pipeline=createPipeline({records,persist:value=>workspaceStorage.save('data/generation-checkpoints.json',value),apply:applyContentOperation,applyPartial:(op,content,{first})=>{applyContentOperation(op,{content}); showEarlyResult(op,first);},discarded:op=>{clearNotesPending(op); const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target?.storyId); if(story) refreshReaderInPlace(story.id);},parallel:true,prepareContext,levelCheck:levelAnalysis,plannedWordsUsed:levelAnalysis.plannedWordsUsed,onResend:announceResend,changed:()=>{if(runtime.pipeline && !runtime.pipeline.busy) state.requestId=null; renderCheckpointRecovery();},ai:{
+    runtime.pipeline=createPipeline({records,persist:value=>workspaceStorage.save('data/generation-checkpoints.json',value),apply:applyContentOperation,applyPartial:(op,content,{first})=>{applyContentOperation(op,{content}); showEarlyResult(op,first);},discarded:op=>{clearNotesPending(op); const story=state.stories.find(s=>op.kind === 'create' ? s.operationId === op.id : s.id === op.target?.storyId); if(story) {refreshReaderInPlace(story.id); keepAfterCancel(op,story);}},parallel:true,prepareContext,levelCheck:levelAnalysis,plannedWordsUsed:levelAnalysis.plannedWordsUsed,onResend:announceResend,changed:()=>{if(runtime.pipeline && !runtime.pipeline.busy) state.requestId=null; renderCheckpointRecovery();},ai:{
       start:async args=>{workspaceStorage.assertWritable(); if (!String(args?.model || '').trim()) throw new Error('No AI model is selected. Open Settings and choose an AI model before generating.'); state.requestId='starting'; try {const id=await aiSession.start(args); state.requestId=id; return id;} catch(error){state.requestId=null;throw error;}},
       wait:async id=>{state.requestId=id; try {const text=await ai.wait(id); return text;} finally {if(state.requestId===id) state.requestId=null;}},
       acknowledge:id=>ai.acknowledge(id), cancel:id=>ai.cancel(id)

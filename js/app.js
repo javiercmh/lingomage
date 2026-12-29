@@ -151,7 +151,7 @@ const state = {
 };
 
 // Bindings that several modules read and reassign live on `runtime`, so every module sees the current value.
-const runtime = { pipeline: null, readerGeneration: null, creatingStory: false, backgroundRun: null, playbackContext: {storyId:'', language:''} };
+const runtime = { pipeline: null, readerGeneration: null, creatingStory: false, readyKept: false, backgroundRun: null, playbackContext: {storyId:'', language:''} };
 function readJson(path, fallback) {
   try { const text = readFile(path); return text.trim() ? JSON.parse(text) : fallback; }
   catch (error) { console.error(`Could not read ${path}`, error); return fallback; }
@@ -1001,7 +1001,7 @@ const {
 const {
   initializePipeline, notesProgressMessage, showOperationResult
 } = createGenerationResults({
-  $, aiSession, elementInView, ensureReaderOpen, ensureStoryPaths, fillLevelOptions, generationAction,
+  $, aiSession, cancelGeneration, elementInView, ensureReaderOpen, ensureStoryPaths, fillLevelOptions, generationAction,
   isViewingChapter, normalizeChapters, notifyResult, prepareContext: createContextStep({ state, normalizeChapters: (...args) => normalizeChapters(...args), prepareStoryMemory: (...args) => prepareStoryMemory(...args), recentProse: (...args) => recentProse(...args), releaseSavedInference: (...args) => releaseSavedInference(...args), releaseInvalidReaderResponse: (...args) => releaseInvalidReaderResponse(...args) }), persistReaderPosition, persistReaderStory,
   queueBackgroundContext, readerPanel, readingDescription, rememberReaderPosition, renderChapterNavigation, vocabWarmup,
   renderCheckpointRecovery: (...args) => renderCheckpointRecovery(...args),

@@ -8,6 +8,7 @@ import { renderHighlightedText } from '../reader/help-context.js';
 import { speakSelection } from '../reader/reader-speech.js';
 import { speech } from '../bridge.js';
 import { baseLanguage, languageKey, resolveLocale } from '../core/locales.js';
+import { progressSteps } from './generation-progress.js';
 import { plannedWordKey } from './prompts.js';
 
 const KINDS = new Set(['create', 'continue', 'rewrite']);
@@ -32,8 +33,15 @@ function operationCards(op) {
 // never for a run being cancelled. Examples and notes rebuilds have no plan.
 // A held run (its chapter became readable while the warm-up was on screen) keeps the warm-up until the learner opens it.
 export function warmupVisible(op, held = false) {
-  return Boolean(op && KINDS.has(op.kind) && (!op.earlyApplied || held) && !op.discardRequested
+  return Boolean(op && KINDS.has(op.kind) && (!op.earlyApplied || held) && (!op.discardRequested || held)
     && !['ready', 'applied'].includes(op.stage) && operationCards(op).length);
+}
+
+// The line under a ready card's progress bar: which note parts are still being written.
+function notesLine(op) {
+  if (op.discardRequested) return t('Cancelling…');
+  const parts = Object.entries(op.parallel || {}).filter(([name]) => name === 'notes' || name.startsWith('notes-'));
+  return parts.length > 1 ? t('Adding notes · {n} of {m} parts', { n: parts.filter(([, part]) => part.done).length, m: parts.length }) : t('Adding notes…');
 }
 
 function headwordReading(word, reading, language) {
@@ -59,13 +67,24 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
   function createView({ label = t('Vocabulary warm-up'), heading = t('Warm up with this story’s words'), onClose, onAnswer, onUndo, helpFor, onDone } = {}) {
     const root = document.createElement('section'); root.className = 'vocab-warmup'; root.hidden = true;
     root.setAttribute('aria-label', label);
-    // Shown once the chapter can be read: the ready message with Read and Close beside it (learner decision, 2026-12-05).
+    // Once the chapter can be read, the view repeats the waiting card's layout with its own heading, bar and notes line,
+    // and Read where Cancel was (learner decision, 2026-12-29). The surrounding card hides its own parts (css), so the
+    // same view looks the same in the progress card and in the host it moves to when the run ends.
     const ready = document.createElement('div'); ready.className = 'warmup-ready'; ready.hidden = true;
-    const readyText = document.createElement('p'); readyText.className = 'warmup-ready-text'; readyText.setAttribute('role', 'status');
-    const read = document.createElement('button'); read.type = 'button'; read.className = 'small-btn small-btn-strong warmup-read';
+    const spark = document.createElement('div'); spark.className = 'warmup-ready-spark'; spark.setAttribute('aria-hidden', 'true'); spark.textContent = '✦';
+    const status = document.createElement('div'); status.setAttribute('role', 'status');
+    const readyText = document.createElement('h2'); readyText.className = 'warmup-ready-text'; status.append(readyText);
+    const readyTitle = document.createElement('p'); readyTitle.className = 'warmup-ready-title';
+    const bar = document.createElement('div'); bar.className = 'gen-bar'; bar.setAttribute('aria-hidden', 'true');
+    const notes = document.createElement('div'); notes.className = 'warmup-notes';
+    const notesText = document.createElement('span');
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'small-btn small-btn-quiet warmup-cancel'; cancel.textContent = t('Cancel'); cancel.setAttribute('aria-label', t('Cancel vocabulary notes'));
+    cancel.addEventListener('click', () => offers.get(root.warmup.opId)?.onCancel?.());
+    notes.append(notesText, cancel);
+    const read = document.createElement('button'); read.type = 'button'; read.className = 'primary-btn warmup-read'; read.hidden = true;
     const close = document.createElement('button'); close.type = 'button'; close.className = 'icon-btn warmup-close'; close.setAttribute('aria-label', t('Close warm-up')); close.title = t('Close');
     close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-    ready.append(readyText, read, close);
+    ready.append(spark, status, readyTitle, bar, notes, close);
     read.addEventListener('click', () => { const opId = root.warmup.opId, offer = offers.get(opId); release(held.get(opId)); offer?.onRead?.(); });
     close.addEventListener('click', () => release(held.get(root.warmup.opId)));
     const head = document.createElement('div'); head.className = 'warmup-head';
@@ -102,13 +121,14 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
       }
       root.append(answers);
     }
+    root.append(read);
     // A card not remembered can stay open with help under it (PED-009); Next then moves on.
     let help = null;
     if (helpFor) {
       help = document.createElement('div'); help.className = 'warmup-help';
       root.append(help);
     }
-    Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '', helping: null, answered: new Map() }, parts: { nav, help, helpFor, onUndo, onDone, ready, readyText, read, close, count, track, live, previous, dots, next, answers } });
+    Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '', helping: null, answered: new Map() }, parts: { nav, help, helpFor, onUndo, onDone, ready, readyText, readyTitle, bar, notesText, cancel, read, close, count, track, live, previous, dots, next, answers } });
     // Buttons and arrow keys scroll to the neighbouring card (the last wraps to the first); revealing is never needed.
     const step = delta => {
       const view = root.warmup, index = view.index + delta;
@@ -178,6 +198,8 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
     shown.add(op.id); views.set(op.id, root);
     const view = root.warmup;
     if (view.opId !== op.id) Object.assign(view, { opId: op.id, cards: operationCards(op), index: 0, revealed: false, language: op.language || '' });
+    view.steps = progressSteps(op).map(step => step.state);
+    view.notes = notesLine(op); view.notesRunning = !op.discardRequested;
     build(root);
     update(root);
   }
@@ -324,15 +346,22 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
   }
 
   function update(root) {
-    const view = root.warmup, { ready, readyText, read, count, track, live, previous, dots, next, answers } = root.parts;
+    const view = root.warmup, { ready, readyText, readyTitle, bar, notesText, cancel, close, read, count, track, live, previous, dots, next, answers } = root.parts;
     const item = view.cards[view.index];
     if (!item) return;
     const offer = offers.get(view.opId);
-    const signature = JSON.stringify([view.opId, view.index, view.revealed, revealedOnce, speech.available, offer?.message || '', track.dataset.signature, view.answered.get(view.index), view.helping]);
+    const signature = JSON.stringify([view.opId, view.index, view.revealed, revealedOnce, speech.available, offer?.message || '', offer?.title || '', offer && [view.steps, view.notes, view.notesRunning], track.dataset.signature, view.answered.get(view.index), view.helping]);
     if (root.dataset.signature === signature) return;
     root.dataset.signature = signature;
-    ready.hidden = !offer; root.classList.toggle('is-ready', Boolean(offer));
-    if (offer) { readyText.textContent = `✓ ${offer.message}`; read.textContent = t('Read'); read.setAttribute('aria-label', localize(`Read: ${offer.message}`)); root.dataset.storyId = String(held.get(view.opId)); }
+    ready.hidden = read.hidden = !offer; root.classList.toggle('is-ready', Boolean(offer));
+    if (offer) {
+      if (readyText.textContent !== offer.message) readyText.textContent = offer.message; // announced once
+      readyTitle.textContent = offer.title || ''; readyTitle.hidden = !offer.title; readyTitle.lang = resolveLocale(view.language) || SPEECH_LANGUAGES[view.language] || '';
+      bar.replaceChildren(...(view.steps || []).map(state => { const segment = document.createElement('span'); segment.className = 'gen-seg'; segment.dataset.state = state; return segment; }));
+      notesText.textContent = view.notes || ''; cancel.hidden = !view.notesRunning;
+      close.hidden = Boolean(view.notesRunning); // closing mid-run would leave a progress card without Read
+      read.textContent = t('Read'); read.setAttribute('aria-label', localize(`Read: ${offer.message}`)); root.dataset.storyId = String(held.get(view.opId));
+    }
     count.textContent = localize(`${view.index + 1} of ${view.cards.length}`);
     [...track.children].forEach((slide, index) => {
       const current = index === view.index, revealed = current && view.revealed, word = view.cards[index];
@@ -365,15 +394,20 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
   // A view put back on the page has lost its scroll position: brings the learner's card into view again.
   const restore = root => goTo(root, root.warmup.index, true);
   const wasShown = opId => shown.has(opId);
-  // The chapter can be read: the warm-up stays and shows the ready message with Read beside it.
-  function offer(opId, storyId, { message, onRead }) {
-    held.set(opId, storyId); offers.set(opId, { message, onRead });
+  // The chapter can be read: the warm-up stays and its card says so, with Read; Cancel there stops only the notes.
+  function offer(opId, storyId, { message, title = '', onRead, onCancel }) {
+    held.set(opId, storyId); offers.set(opId, { message, title, onRead, onCancel });
     const root = views.get(opId); if (root && root.warmup.opId === opId) update(root);
   }
-  // The run ended, so its progress card is about to go: move the offered warm-up into a host that stays.
-  function keep(opId, host) {
+  // The run ended, so its progress card is about to go: move the offered warm-up into a host that stays. `stopped`: the
+  // learner cancelled the notes, so the bar keeps its unfinished step.
+  function keep(opId, host, { stopped = false } = {}) {
     const root = views.get(opId);
     if (!root || !held.has(opId) || !host || root.warmup.opId !== opId) return false;
+    const view = root.warmup;
+    view.steps = (view.steps || []).map(state => !stopped ? 'done' : state === 'done' ? state : 'pending');
+    view.notes = stopped ? t('Vocabulary notes stopped.') : `✓ ${t('Vocabulary notes ready')}`; view.notesRunning = false;
+    update(root);
     root.kept = host; root.hidden = false; host.dataset.storyId = String(held.get(opId)); host.replaceChildren(root); host.hidden = false;
     goTo(root, root.warmup.index, true); // moving the card resets its scroll; keep the learner's card in view
     return true;

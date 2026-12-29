@@ -242,8 +242,9 @@ export function createContinueFlow({
     } catch (error) {
       try { await releaseInvalidReaderResponse(); } catch {}
       // A deliberate cancel clears the status instead of reporting a failure.
-      if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(error.code === 'generation_cancelled' || request.cancelledByUser ? null : { ...runtime.readerGeneration, ...(runtime.pipeline?.records[0]?.discardRequested ? { phase: 'error', message: discardFailureMessage(runtime.pipeline.records[0]) } : stoppedStatus(error, t('Generation stopped.'))) });
-      if ((error.code === 'generation_cancelled' || request.cancelledByUser) && !runtime.pipeline?.records.length) toast(t('Generation cancelled'));
+      const readyKept = runtime.readyKept; runtime.readyKept = false; // only the notes were cancelled; the ready card stays
+      if (!readyKept && runtime.readerGeneration?.storyId === story.id) setReaderGeneration(error.code === 'generation_cancelled' || request.cancelledByUser ? null : { ...runtime.readerGeneration, ...(runtime.pipeline?.records[0]?.discardRequested ? { phase: 'error', message: discardFailureMessage(runtime.pipeline.records[0]) } : stoppedStatus(error, t('Generation stopped.'))) });
+      if ((error.code === 'generation_cancelled' || request.cancelledByUser) && !runtime.pipeline?.records.length) { if (!readyKept) toast(t('Generation cancelled')); }
       else if (error.code !== 'generation_cancelled' && !request.cancelledByUser) notifyStopped(mode, error);
       const message = error.code === 'generation_cancelled' || request.cancelledByUser ? '' : runtime.pipeline?.records.length ? '' : error.code === 'refused' ? t(REFUSED_MESSAGE) : connectionError(error) ? localize(UNREACHABLE_MESSAGE) : localize(`${failureInfo(error, 'context').message} Submit again to retry.`);
       state.readerEditDraft = { storyId: story.id, pathId: path.id, chapterId: chapter.id, mode, continueMode, prompt, difficulty, scope, error: message, dismissed: !message };

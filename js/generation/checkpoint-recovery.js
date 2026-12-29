@@ -67,7 +67,7 @@ export function createCheckpointRecovery({
     }
     if (state.activeChapterRequest?.resumed && !runtime.pipeline.busy) { state.activeChapterRequest.loading.remove(); state.activeChapterRequest = null; renderChapterRequest(); }
     if (op && runtime.pipeline.busy) {
-      if (op.kind === 'create') { $('generation-status').textContent=stageMessage; paintProgress(createProgressRoot(), op); }
+      if (op.kind === 'create') { $('loading-card-title').textContent = op.earlyApplied ? t('Your story is ready') : t('Creating your story'); $('generation-status').textContent=stageMessage; paintProgress(createProgressRoot(), op); }
       if (runtime.readerGeneration && (runtime.readerGeneration.storyId ?? null) === (op.target?.storyId ?? null)) {
         runtime.readerGeneration.phase = 'working';
         if (op.discardRequested) {
@@ -142,7 +142,7 @@ export function createCheckpointRecovery({
           if (runtime.pipeline.busy) {
             discard.disabled=true;
             await runtime.pipeline.cancel();
-          } else { await runtime.pipeline.discard(op); if (runtime.readerGeneration?.storyId === op.target?.storyId && runtime.readerGeneration?.phase !== 'ready') setReaderGeneration(null); toast(t('Unfinished generation discarded')); }
+          } else { await runtime.pipeline.discard(op); runtime.readyKept = false; if (runtime.readerGeneration?.storyId === op.target?.storyId && runtime.readerGeneration?.phase !== 'ready') setReaderGeneration(null); toast(t('Unfinished generation discarded')); }
         } catch (error) { op.failure=failureInfo(error,op.stage); op.error=op.failure.message; }
         finally { discard.disabled=Boolean(runtime.pipeline.busy && op.discardRequested); renderCheckpointRecovery(); }
       });
@@ -220,7 +220,7 @@ export function createCheckpointRecovery({
       // and so before any session is opened (sessions open lazily at the next ai.start).
       await aiSession.run(() => runtime.pipeline.run(op)); showOperationResult(op);
     } catch (error) {
-      if (error.code === 'generation_cancelled') { setReaderGeneration(null); toast(t('Generation cancelled')); return; }
+      if (error.code === 'generation_cancelled') { if (runtime.readyKept) { runtime.readyKept = false; return; } setReaderGeneration(null); toast(t('Generation cancelled')); return; }
       notifyStopped(op.kind, error);
       op.error=failureInfo(error,op.stage).message; if (op.failure?.message !== failureInfo(error,op.stage).message) op.failure = failureInfo(error, op.stage);
       if (runtime.readerGeneration && (runtime.readerGeneration.storyId ?? null) === (op.target?.storyId ?? null)) setReaderGeneration({...runtime.readerGeneration,...(op.discardRequested ? {phase:'error',message:discardFailureMessage(op)} : stoppedStatus(error, t('Generation stopped.')))});
