@@ -38,8 +38,8 @@ const mean = rank => {
   return Object.fromEntries(Object.keys(KEYS).map(key => [key, [0, 1].map(end => found.reduce((sum, item) => sum + item[key][end], 0) / found.length)]));
 };
 // Russian vocabulary comes from RU-CEFR-Short bundles at every level; sentences, clauses and variety come from whole
-// texts (MSU Media Library and SPbGU TRKI exams) where a level has at least 15 of them (A2 to C1), falling back to
-// RU-CEFR-Short sentences at A1 and borrowed values at C2.
+// texts (MSU Media Library and SPbGU TRKI exams) where a level has at least 15 of them (A1 to C1), falling back to
+// borrowed values at C2.
 measured.ru = LEVELS.map((_, rank) => {
   const {variety: _v, ...fromBundles} = quantiles(bundles[rank], rank), borrowed = mean(rank), whole = ruWhole[rank];
   if (whole.length >= 15) {

@@ -6,6 +6,8 @@ Usage: python scripts/word-levels/russian-texts.py .reference-texts
 Writes .reference-texts/levelled/ru.json: [{id, level, source, text}]. Sources stay local and are never committed:
 - MSU Media Library (catalogue.irlc.msu.ru), whole RKI reading texts at A1 to B2 (ru/msu-media/).
 - SPbGU official state TRKI exams (testingcenter.spbu.ru), "Чтение" reading passages at B2, C1 and C2 (ru/spbu-trki/).
+- The passages of at least 40 words in its three A1 samples (A1_demo, A1_demo_v2, TEU), picked by hand into
+  ru/spbu-trki/A1.json, because they are short and one sample is a scan with a faulty text layer.
 """
 import collections
 import html
@@ -146,9 +148,14 @@ def trki_reading_passages(folder):
                 yield {'id': f'ru-trki-{pdf.stem}-{part_num:02}', 'level': level, 'source': 'spbu-trki', 'text': text}
 
 
+def elementary_passages(folder):
+    file = folder / 'ru' / 'spbu-trki' / 'A1.json'
+    return json.loads(file.read_text(encoding='utf-8')) if file.exists() else []
+
+
 if __name__ == '__main__':
     root = Path(sys.argv[1])
-    items = [*msu_texts(root), *trki_reading_passages(root)]
+    items = [*msu_texts(root), *trki_reading_passages(root), *elementary_passages(root)]
     kept = list({(it['level'], it['text'][:200]): it for it in items}.values())
     out = root / 'levelled' / 'ru.json'
     out.parent.mkdir(parents=True, exist_ok=True)
