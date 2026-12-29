@@ -19,7 +19,7 @@
   | B2 | 250–400 words | 800–1,200 words |
   | C1/C2 | 400–600 words | 1,200–2,000 words |
   | Japanese N5 | 215–365 characters | 650–1,100 characters |
-  | Japanese N4 | 300–500 characters | 650–1,100 characters |
+  | Japanese N4 | 300–500 characters | 800–1,350 characters |
   | Japanese N3/N2 | 500–900 characters | 1,800–2,800 characters |
   | Japanese N1/C2 | 900–1,400 characters | 2,800–4,500 characters |
 
@@ -189,3 +189,4 @@ Level choices confuse learners, the level check flags words or sentences that re
 - 2026-12-29: the limits of French C2 are measured on 50 exam texts instead of 17 (level check 2026-12-29.11, [evidence](../research/level-indicators.md#french)).
 - 2026-12-29: a plain Russian C2 draft is enriched towards the published C2 texts instead of the C1 texts: about 14 words per sentence instead of 12, and rarer words (owner decision; level check 2026-12-29.12). Five drafts edited with both targets came closer to published C2 texts this way ([evidence](../research/level-indicators.md#russian-c2)).
 - 2026-12-29: beginner scenes get lengths measured on published texts, and the draft request of a scene at A1, A2, N5 and N4 names that length and asks for one place without time jumps (owner decision; prompt 2026-12-29.7, [evidence](../research/level-guided-generation.md#beginner-scene-lengths-2026-12-29), [results](../evaluation/generation-tests/results.md#beginner-scene-length-2026-12-29)). Until then the draft of a scene was given no length, and the ranges had no source. A1 and N5 chapters grow to three scenes' worth, which is untested.
+- 2026-12-29: N4 chapters grow from 650–1,100 to 800–1,350 characters, the A2 range at 2.7 characters to a word, so that they are again longer than N5 chapters (owner decision; prompt 2026-12-29.8). Untested.

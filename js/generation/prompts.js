@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-29.7';
+export const PROMPT_VERSION = '2026-12-29.8';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -440,7 +440,7 @@ const SCOPE_STRUCTURE = {
 };
 const SCOPE_RANGES = {
   introductory: { scene: { words: [80, 135], characters: [215, 365] }, chapter: { words: [240, 400], characters: [650, 1100] } },
-  beginner: { scene: { words: [110, 185], characters: [300, 500] }, chapter: { words: [300, 500], characters: [650, 1100] } },
+  beginner: { scene: { words: [110, 185], characters: [300, 500] }, chapter: { words: [300, 500], characters: [800, 1350] } },
   B1: { scene: { words: [200, 320] }, chapter: { words: [600, 1000] } },
   intermediate: { scene: { words: [250, 400], characters: [500, 900] }, chapter: { words: [800, 1200], characters: [1800, 2800] } },
   advanced: { scene: { words: [400, 600], characters: [900, 1400] }, chapter: { words: [1200, 2000], characters: [2800, 4500] } }

@@ -30,6 +30,7 @@ const story = (language='de', length='short') => {
   assert.ok(prompts.scopeGuide('chapter', 'ja', 'N5').includes('650–1,100 characters'), 'Japanese counts characters');
   assert.match(prompts.scopeGuide('scene','de','A2'), /110–185 words/);
   assert.match(prompts.scopeGuide('scene','ja','N4'), /300–500 characters/);
+  assert.match(prompts.scopeGuide('chapter','ja','N4'), /800–1,350 characters/);
   assert.match(prompts.scopeGuide('scene','en','B1'), /200–320 words/);
   assert.ok(prompts.scopeGuide('scene', 'ru', 'C1').includes('400–600 words') && prompts.scopeGuide('chapter', 'es-CL', 'B2').includes('800–1,200 words'));
   assert.equal(prompts.scopeGuide('longer', 'de', 'A1'), chapter, 'saved Longer passage reads as Chapter');
