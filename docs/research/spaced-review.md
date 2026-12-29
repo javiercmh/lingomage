@@ -42,6 +42,16 @@ Searched 2026-12-29 in OpenAlex and Consensus: does practising a few words at a 
 - **Choosing the words oneself** went with more motivation and engagement in the task over 14 weeks than set words (`wangEtAl2015Choice`, [DOI](https://doi.org/10.30397/tjtesol.201509_12(2).0001)). It did not change the general attitude to learning English.
 - **Limits:** flashcards are not stories. Many words in one story leave fewer uses of each, and [repeated encounters](#repeated-encounters-in-reading) go with learning. No study found tests how many chosen words a generated story should hold, so none supports a limit or a recommended number.
 
+## Same text or different texts, and reading or deliberate study
+
+Searched 2026-12-29 in OpenAlex. Full text read where stated, otherwise abstract only.
+
+- **Rereading one text beat reading several, for the same number of encounters.** `serranoPellicerSanchez2025PracticeConditions` ([DOI](https://doi.org/10.1017/s0142716425100283); open full text: methods, vocabulary results and limitations read, the rest in excerpts): 92 Catalan/Spanish university students of English, texts of about 900 words, 20 pseudowords met six times each. Three readings of one text led to better form recognition, meaning recall and meaning recognition than one reading of three texts, and to better comprehension (13.9 against 12.0 of 16). Reading in one session was better than weekly sessions on the immediate form-recognition and meaning-recall tests, but not a week later. About nine in ten meaning-recall answers were blank or wrong. The authors name the six encounters and the lack of deliberate study as limits, and note that their earlier study favoured spaced rereading, with a caution about learning outside the study.
+- **Deliberate study teaches more words per item than reading alone.** Average gains were 60% (meaning recall) and 59% (form recall) at once, and 39% and 25% later (`webbEtAl2020IntentionalActivities`), against 17% and 15% for reading (`webbEtAl2023IncidentalMetaAnalysis`). These are separate meta-analyses with different studies, tests and delays, not a direct comparison. The first also reports that gains varied widely between activities.
+- **Deliberately learned words can be used automatically.** 48 pseudowords showed priming effects and more automatic processing than low-frequency second-language words (`elgort2011DeliberateLearning`, [DOI](https://doi.org/10.1111/j.1467-9922.2010.00613.x)).
+- **An activity after reading helps without a teacher.** After a narrative with 16 recurring invented words, an activity on those words gave larger gains than one on other words, most clearly for high-intermediate learners, whether or not it was announced (`kangEtAl2023WordFocusedActivity`, [DOI](https://doi.org/10.1177/13621688231206905)).
+- **For LingoMage:** variety of stories is not in itself a vocabulary advantage. It can be justified by interest, choice and more reading, but words need to return, by rereading, revisit cards or reuse in later stories. No study here tests generated stories or reuse of looked-up words.
+
 ## Applicability and gaps
 
 - **Direct evidence:** none evaluating LingoMage, its AI-generated stories or an in-app review feature. Some studies involve Japanese as a target language; that does not validate this app or establish generalization across all four targets.
