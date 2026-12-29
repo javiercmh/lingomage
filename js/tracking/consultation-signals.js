@@ -558,11 +558,15 @@ export function createSignalsTracker({clock = {now: () => Date.now()}, calendar 
       return !blocked && save();
     },
     readingTotals(language) { return data.languages[language]?.reading || {}; },
-    // Everything recorded about reading this language. True once it is gone from disk, so a failed call can be repeated.
+    // Forgets everything recorded about reading this language. True once it is gone from disk; otherwise the data is
+    // put back, so that no later save deletes what the learner was told is still there.
     clearLanguage(language) {
       if (blocked) return false;
-      if (data.languages[language]) { delete data.languages[language]; revision++; }
-      return save();
+      const kept = data.languages[language];
+      if (kept) { delete data.languages[language]; revision++; }
+      const done = save();
+      if (!done && kept) data.languages[language] = kept;
+      return done;
     },
     retrySave() { return save(); },
     retryLoad() {

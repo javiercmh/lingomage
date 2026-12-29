@@ -290,6 +290,14 @@ for (const [gap, score] of [[DAY, 4], [2 * 60 * 60 * 1000, 2]]) {
   h.disk.fail = false;
   assert.equal(h.tracker.retrySave(), true);
   h.tracker.record({language: 'ru', kind: 'selection', word: 'в руках', action: 'translate'});
+  // A deletion that could not be saved leaves the data in place, also for the saves that follow.
+  h.disk.fail = true;
+  assert.equal(h.tracker.clearLanguage('de'), false);
+  assert.ok(h.tracker.data.languages.de.items[itemKey('kaufen')]);
+  h.disk.fail = false;
+  h.tracker.record({language: 'ru', kind: 'selection', word: 'в доме', action: 'translate'});
+  assert.ok(h.stored().languages.de.items[itemKey('kaufen')], 'a later save does not delete it');
+  assert.equal(h.tracker.status.saveError, null);
   assert.equal(h.tracker.clearLanguage('de'), true);
   assert.deepEqual(Object.keys(h.stored().languages), ['ru']);
 }

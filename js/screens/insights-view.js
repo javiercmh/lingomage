@@ -194,7 +194,7 @@ export function createInsightsView({
     $('word-info-title').textContent = title;
     $('word-info-body').replaceChildren(...parts); $('word-info-dialog').showModal(); $('word-info-close').focus();
   }
-  // The lines come from the app's own stories, not from published texts; those only check new stories.
+  // The lines come from published texts that people graded, never from the app's own stories (LEVEL_LINES).
   function levelInfo() {
     const title = t('Where do these levels come from?'), node = button('insight-info', '', () => openInfo(title, [
       helper(t('Each dotted line is the typical difficulty of texts that people graded for that level, such as exam texts and learner readings. Difficulty combines how common the words are and how long the sentences are, without dialogue.')),

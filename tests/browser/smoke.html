@@ -30,6 +30,8 @@ async function closeReader(){const note=field('word-note-popover');const noteOpe
  if(noteOpen){await until(()=>note.hidden,'Back did not dismiss the vocabulary note');assert(dialog.open,'Back closed the reader before the vocabulary note');await delay(50);frame.contentWindow.history.back();}
  if(panelOpen){await until(()=>!panel(),'Back did not close the reader panel');assert(dialog.open,'Back closed the reader before its panel');await delay(50);frame.contentWindow.history.back();}
  await until(()=>!dialog.open && closed,'Reader did not close');}
+// A language with reading data asks before it goes; one without goes at once.
+function stopLearning(button){button.click();if(field('stop-learning-dialog').open)field('stop-learning-confirm').click();}
 function tab(name){doc().querySelector(`[data-view="${name}"]`).click();}
 // After the vocabulary warm-up a new story waits for Read on the warm-up card instead of opening; the learner taps it.
 function readOffer(){return [...doc().querySelectorAll('.warmup-read')].find(button=>button.offsetParent);}
@@ -213,6 +215,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
    assert(!pageNotice.hidden && pageNotice.getAttribute('role')==='alert' && pageNotice.querySelector('button'),'No announced page error with Retry save');
    assert(!doc().querySelector('.target-language-row[data-code="ru"]') && doc().activeElement===doc().querySelector('.language-add[data-code="ru"]'),'A failed Add was not rolled back with focus kept');
    doc().querySelector('.target-language-row[data-code="de"] .language-toggle').click();const stop=doc().querySelector('.target-language-row[data-code="de"] .language-remove');stop.focus();stop.click();
+   assert(field('stop-learning-dialog').open,'Stop learning did not ask first for a language with reading data');field('stop-learning-confirm').click();
    assert(doc().querySelector('.target-language-row[data-code="de"]') && doc().activeElement.classList.contains('language-remove'),'A failed Stop learning was not rolled back with focus kept');
    failSettingsWrites(false);pageNotice.querySelector('button').click();
    const languages=JSON.parse(await read('data/settings.json')).targetLanguages;
@@ -228,7 +231,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
    assert(saved.futureTop.keep && saved.targetLanguages.pt==='enabled' && saved.standardizedLevels.pt==='B1' && saved.standardizedLevels.ja==='N0','Unknown nested settings were dropped');
    // The stored order is kept as it was; languages it doesn't list yet (such as en) are added after it.
    assert(future.languageOrder.every((code,index)=>saved.languageOrder[index]===code) && saved.learnerProfiles.de.length===900 && saved.readingPreferences.fontSize===14 && saved.readingPreferences.futurePreference===7,'Legacy values were rewritten by an ordinary save');
-   tab('profile');field('profile-languages-link').click();doc().querySelector('.target-language-row[data-code="de"] .language-toggle').click();doc().querySelector('.target-language-row[data-code="de"] .language-remove').click();
+   tab('profile');field('profile-languages-link').click();doc().querySelector('.target-language-row[data-code="de"] .language-toggle').click();stopLearning(doc().querySelector('.target-language-row[data-code="de"] .language-remove'));
    saved=JSON.parse(await read('data/settings.json'));
    assert(!saved.targetLanguages.de && saved.targetLanguages.pt==='enabled','Stop learning was not honoured, or removed the future language');
    pass('Unknown and legacy nested settings survive ordinary saves; Stop learning still removes only the chosen language');
@@ -275,12 +278,12 @@ document.querySelector('#run').addEventListener('click',async event=>{
    open();assert(/Back to Create/.test(field('settings-back').textContent),'My languages opened from Create does not offer Back to Create');
    doc().querySelector('.language-add[data-code="ru"]').click();back();kept('A2','add');
    open();row('de').querySelector('.language-grip').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true,cancelable:true}));back();kept('A2','reorder');
-   open();row('ru').querySelector('.language-remove').click();back();kept('A2','remove');
+   open();stopLearning(row('ru').querySelector('.language-remove'));back();kept('A2','remove');
    const region=()=>row('de').querySelector('.target-locale');
    open();region().value=[...region().options].find(option=>option.value!==region().value).value;fire(region(),'change');back();kept('A2','region');
    // Saving the story's level as default makes it the saved one, so a later pick is again for this story only.
    field('create-save-default').checked=true;fire(field('create-save-default'),'change');change('difficulty','A1');
-   open();row('ja').querySelector('.language-remove').click();back();kept('A1','after Save as default');
+   open();stopLearning(row('ja').querySelector('.language-remove'));back();kept('A1','after Save as default');
    open();const level=row('de').querySelector('[id^="starting-point-"]');level.value='B1';fire(level,'change');
    assert(!/Explained in/.test(row('de').querySelector('.language-toggle').textContent),'The default explanation language is repeated in a row');
    const own=row('de').querySelector('.target-explanation');own.value='es';fire(own,'change');
