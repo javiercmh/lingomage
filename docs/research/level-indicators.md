@@ -111,6 +111,20 @@ Tried once on 2026-12-13, on texts cut to about 200 words, with a parser, genera
 - **Helped:** variety of verb forms at A1/A2 (over twelve verbs: Spanish exams 0.90, Russian 0.77, English 0.69, German 0.61); how common the content words are and how long words are, at A2/B1 in Spanish and Russian and at B1/B2 in German; how predictable the wording is to a language model, at B1/B2 in Russian (0.82) and C1/C2 in German (0.78) and, weakly, Spanish (0.65).
 - **Did not help:** words repeated between sentences, the share of subjunctives and the share of content words. Japanese gained nothing, on few texts.
 
+### Average rarity as a sign of a text that is too easy
+
+Tested on 2026-12-29 in all six languages, on the 1,170 saved stories and the published texts; the code was not kept. The rule in use calls a text too easy when both its share of words at or above the level and its sentence length fall below the range. The variant also accepted, in place of the share, words that are commoner on average (`windowContentZipf`) than in 90% of the published texts of the level. All levels from A2 or N4 up, together:
+
+| | Rule in use | With average rarity as well | Rule in use, share limit at the 15th percentile |
+|---|---|---|---|
+| Saved stories written one level lower, called too easy | 24.4% | 27.8% | 29.8% |
+| Published texts one level lower, called too easy | 7.9% | 9.5% | 9.6% |
+| Published texts of the level itself, called too easy | 1.4% | 2.2% | 1.9% |
+
+Average rarity in place of the share, instead of beside it, caught fewer of the saved stories in every language. The variant was not adopted: a slightly looser share limit does as well, and the six more saved stories it marks (B2 to C2 in English, Spanish and French) all score below the reference line of their level, which already decides there. Spanish gained most (63 of 194 stories instead of 39), Russian nothing. Limits: these are finished stories, not the drafts the rule acts on, and a saved story counts as easy by the level it was written for, not by anyone's judgment.
+
+A1 and N5 have no level below to test against, and the app never calls a text there too easy.
+
 ### Why the app does not use a regression
 
 A model with one score per text was built from the app's own measures plus word length and word frequency, trained on A1 to B2, and compared with the separate limits on 2026-12-13. On published texts it had not seen it was better at A2: with equal false alarms it caught 84% of Spanish B1 texts instead of 75%, 96% instead of 85% in Russian, 64% instead of 59% in German and 67% instead of 64% in English. At B1 only Russian gained.
@@ -132,4 +146,5 @@ At A2 and N4 a draft inside its range is kept, whatever its share of hard words.
 - Do learners find edited stories easier, and do they still enjoy them?
 - Is an English story plan as good as a plan in the story's language?
 - Which levelled Russian C2 texts could replace the remaining assumed sentence limits at C2 (5 SPbGU TRKI-4 passages so far; 15 needed)? RuFoLa (Laposhina, 2,600+ RKI texts on Sketch Engine) covers A1–C2 but requires academic access.
+- Should Russian A1 be measured on whole texts? Its sentence limits come from fragments, and only 8 whole A1 texts are in use. Found on 2026-12-29: 7 reading passages of at least 40 words in two official SPbGU samples ([1](https://testingcenter.spbu.ru/images/files/A1_demo.pdf), [2](https://testingcenter.spbu.ru/images/files/A1_demo_v2.pdf)), which `russian-texts.py` does not read yet, and some in a [third](https://testingcenter.spbu.ru/images/files/TEU.PDF) whose scanned text needs correcting by hand. The passages have longer sentences than the 8 texts (median 8.9 words against 5.5). The 10 A1 stories of the Pushkin Institute are for children who grow up with Russian and hold many rare words, so they suit less.
 - Which levelled Japanese stories could replace the assumed vocabulary limits at N5 and N4 and the essays behind N2 and N1 (and check whether C2 should stay anchored on native short fiction such as Aozora Bunko)? The [corpus](https://github.com/reynoldsnlp/japanese_readability_corpus) of Reynolds & Ivie was no longer available on 2026-12-13.
