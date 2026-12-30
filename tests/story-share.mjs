@@ -147,7 +147,7 @@ const legacy={id:'L',title:'Old',story:'Body'};storyShareText(legacy,model);asse
     const trigger = card.querySelector('.story-menu-toggle');
     trigger.isConnected = true;
     await trigger.dispatch('click');
-    assert.equal(state.storyMenu.popover.children.length, 4);
+    assert.equal(state.storyMenu.popover.children.length, 5, 'four actions and the divider before Delete');
     await state.storyMenu.popover.children[2].dispatch('click');
 
     assert.equal(dialog.open, true);

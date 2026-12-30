@@ -4,13 +4,25 @@ import { t } from '../core/i18n.js';
 
 export function createReaderControls({
   $, clearExplanationSelection, closeReaderActions, closeReaderPanels, closeWordNote, confirmReaderRemoval,
-  fitReaderTitle, keepReaderLocation, openReaderDelete, pathChapters, persistReaderStory, positionReaderPanel, readerPanels,
+  keepReaderLocation, openReaderDelete, pathChapters, persistReaderStory, positionReaderPanel, readerPanels,
   readerStory, rememberReaderPosition, removeReaderContent, renderReaderGeneration, restoreReaderPosition,
   selectedPath, setReaderViewport, setRestoringPathPosition, state, toast, toggleReaderActions, trySaveSettings,
   updateReader, updateReaderNavigation
 }) {
   $('reader-actions-toggle').addEventListener('click', toggleReaderActions);
   $('reader-delete').addEventListener('click', openReaderDelete);
+  // Opens a prefilled public issue. No story text is sent: the reader pastes what they want to report.
+  $('reader-report').addEventListener('click', () => {
+    const query = new URLSearchParams({
+      title: t('Content report'),
+      body: `${t('What is wrong? Paste the passage below. GitHub issues are public, so leave out personal details.')}\n\n(${readerStory()?.language || '?'})\n`
+    });
+    closeReaderActions();
+    const link = document.createElement('a');
+    link.href = `https://github.com/javiercmh/lingomage/issues/new?${query}`;
+    link.target = '_blank'; link.rel = 'noopener';
+    link.click();
+  });
   for (const kind of ['chapter', 'chapters', 'path', 'story']) $(`reader-delete-${kind}`).addEventListener('click', () => confirmReaderRemoval(kind));
   $('reader-delete-cancel').addEventListener('click', () => $('reader-delete-dialog').close());
   $('reader-delete-dialog').addEventListener('close', () => $('reader-actions-toggle').focus({ preventScroll: true }));
@@ -27,8 +39,7 @@ export function createReaderControls({
     closeReaderActions(); closeWordNote();
     setReaderViewport({ width: window.innerWidth, height: window.innerHeight });
     if ($('reader-dialog').open) {
-      // Refit the title first: its stale width would wrap it and move the story after centring.
-      keepReaderLocation(fitReaderTitle);
+      keepReaderLocation(() => {});
       for (const name of ['navigation', 'preferences']) if (!$(`reader-${name}-panel`).hidden) positionReaderPanel(name);
     }
     updateReaderNavigation(); renderReaderGeneration();
@@ -66,6 +77,6 @@ export function createReaderControls({
   $('chapter-prev').addEventListener('click', () => { if (state.readerChapter > 0) { state.readerChapter--; clearExplanationSelection(); } updateReader(); });
   $('chapter-next').addEventListener('click', () => { if (state.readerChapter < pathChapters(readerStory()).length - 1) { state.readerChapter++; clearExplanationSelection(); } updateReader(); });
   readerPanels.initialize();
-  $('furigana-toggle').addEventListener('change', () => { state.furigana = $('furigana-toggle').checked; keepReaderLocation(() => { $('reader-story').classList.toggle('hide-furigana', !state.furigana); $('reader-title').classList.toggle('hide-furigana', !state.furigana); requestAnimationFrame(fitReaderTitle); }); document.querySelectorAll('#reader-help .story-text').forEach(node => node.classList.toggle('hide-furigana', !state.furigana)); trySaveSettings(); });
+  $('furigana-toggle').addEventListener('change', () => { state.furigana = $('furigana-toggle').checked; keepReaderLocation(() => { $('reader-story').classList.toggle('hide-furigana', !state.furigana); $('reader-title').classList.toggle('hide-furigana', !state.furigana); }); document.querySelectorAll('#reader-help .story-text').forEach(node => node.classList.toggle('hide-furigana', !state.furigana)); trySaveSettings(); });
   return {};
 }

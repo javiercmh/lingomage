@@ -43,10 +43,10 @@ The archive is written to `chimera/out/<bundleId>/<bundleId>.xcarchive`.
 
 Required before App Review (not all needed for internal TestFlight):
 
-- **Privacy Policy URL**: finalize [`ios-privacy-draft.md`](ios-privacy-draft.md) (publisher identity, contact address, effective date, final provider review) and publish it at a public URL.
+- **Privacy Policy URL**: [`PRIVACY.md`](../../PRIVACY.md) on `main` (`https://github.com/javiercmh/lingomage/blob/main/PRIVACY.md`), also linked in the app's Settings. Update it when data handling changes.
 - **Support URL**: public support page or repository issue tracker.
 - **Store listing**: description, keywords, age rating, privacy disclosures (on-device data and user-configured AI providers), and target device screenshots.
-- **App Review notes & reviewer path**: iOS Chimera supports **OpenRouter** and **custom HTTPS Chat Completions endpoints** (ChatGPT sign-in is unavailable on iOS). Provide clear review instructions and, if needed for reviewers to test generation, a temporary test API key or endpoint in App Review notes.
+- **App Review notes & reviewer path**: iOS Chimera supports the providers in `chimera.json`, including ChatGPT sign-in. Provide clear review instructions and, if needed for reviewers to test generation, a temporary test API key or endpoint in App Review notes.
 - **Licensing**: `data/word-levels/` is **CC BY-NC-SA 4.0 (non-commercial only)** — see [`README.md`](../../README.md#licence). Distribute the app **free without monetization, IAP, or ads** unless those datasets are removed or replaced.
 
 ## 5. Pre-submission verification

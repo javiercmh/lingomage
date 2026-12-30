@@ -79,7 +79,6 @@ const path = require('node:path');
     closeReaderActions: readerView.closeReaderActions,
     closeReaderPanels: readerView.closeReaderPanels,
     closeWordNote: readerView.closeWordNote,
-    fitReaderTitle() {},
     keepReaderLocation: readerView.keepReaderLocation,
     pathChapters: readerView.pathChapters,
     positionReaderPanel: readerView.positionReaderPanel,

@@ -306,7 +306,6 @@ function harness(paragraphs, visible = () => 1) {
         selectedPath: () => story.paths[0],
         activeVersion: () => version,
         pendingDeletionBlocked: () => false,
-        fitReaderTitle() {},
         activateStoryText() {},
         renderSavedHelp() {},
         renderCheckpointRecovery() {},

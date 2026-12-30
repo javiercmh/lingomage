@@ -76,7 +76,6 @@ const assert = require('node:assert/strict');
     closeWordNote: view.closeWordNote,
     confirmReaderRemoval: view.confirmReaderRemoval,
     openReaderDelete: view.openReaderDelete,
-    fitReaderTitle: () => {},
     keepReaderLocation: view.keepReaderLocation,
     pathChapters: view.pathChapters,
     persistReaderStory() { if (failed) throw Error('disk'); saved++; },
