@@ -36,6 +36,9 @@
   --paper: #090d16;
   --bg-page: linear-gradient(160deg, #090d16 0%, #0f172a 54%, #171d38 100%);
   --reader-bg: #0f172a;
+  --status-veil: rgba(9, 13, 22, .65);
+  --reader-status-veil: rgba(15, 23, 42, .65);
+  --reader-float-bg: rgba(25, 35, 58, .76);
   --card: rgba(25, 35, 54, .92);
   --card-solid: #19233a; /* --card at full opacity */
   --surface-elevated: #172235;
@@ -135,6 +138,9 @@
   --paper: #f1f5f9;
   --bg-page: linear-gradient(160deg, #f4f7fb 0%, #eef2f8 54%, #e8eef8 100%);
   --reader-bg: #f8fafc;
+  --status-veil: rgba(244, 247, 251, .70);
+  --reader-status-veil: rgba(248, 250, 252, .70);
+  --reader-float-bg: rgba(255, 255, 255, .78);
   --card: rgba(255, 255, 255, .94);
   --card-solid: #ffffff;
   --surface-elevated: #ffffff;
@@ -206,8 +212,8 @@ body {
 }
 /* An opened section pushes what follows down. The browser's scroll anchoring would hold the content below it instead and move the tapped heading up. */
 html:has(:is(#view-profile, #view-insights, #view-settings).active) { overflow-anchor: none; }
-/* The embedded page scrolls behind the transparent system status bar. */
-body::before { content: ''; position: fixed; inset: 0 0 auto; height: var(--sa-top); background: var(--bg-page); background-size: 100vw 100vh; pointer-events: none; z-index: 4; }
+/* The embedded page scrolls behind the transparent system status bar with a soft frosted edge. */
+body::before { content: ''; position: fixed; inset: 0 0 auto; height: calc(var(--sa-top) + 18px); background: linear-gradient(to bottom, var(--status-veil) 0%, transparent 100%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); mask-image: linear-gradient(to bottom, #000 58%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%); pointer-events: none; z-index: 4; }
 /* Text is unselectable by default; only fields, story text, explanations, notes and errors opt in. */
 body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=button]), textarea, [contenteditable]:not([contenteditable="false"]),
@@ -536,6 +542,7 @@ html:lang(ja) { word-break: auto-phrase; }
 .reader-panel .story-text { margin-bottom: 10px; }
 .reader-dialog { width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; inset: 0; }
 .reader-dialog::backdrop { background: var(--paper); backdrop-filter: none; }
+.reader-dialog::after { content: ''; position: fixed; inset: 0 0 auto; height: calc(var(--sa-top) + 18px); background: linear-gradient(to bottom, var(--reader-status-veil) 0%, transparent 100%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); mask-image: linear-gradient(to bottom, #000 58%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%); pointer-events: none; z-index: 7; }
 .reader-panel { width: 100%; max-width: 780px; height: 100%; max-height: 100%; margin: 0 auto; padding: calc(12px + var(--sa-top)) max(18px, var(--sa-right)) calc(24px + var(--sa-bottom)) max(18px, var(--sa-left)); border: 0; border-radius: 0; background: var(--reader-bg); overflow: auto; overflow-anchor: none; }
 .furigana-control { display: flex; min-height: 44px; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
 .furigana-control input { width: 20px; height: 20px; accent-color: var(--accent-strong); }
@@ -901,9 +908,7 @@ body.has-app-generation-status .toast { bottom: calc(var(--tabbar-h) + 88px + va
 .reader-menu-toggle { flex: 0 0 44px; width: 44px; height: 44px; margin: 0 -4px 0 auto; border: 0; background: transparent; }
 .reader-menu-toggle:hover { background: var(--tint); }
 .reader-title-controls { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 12px; padding: 10px 8px; border: 1px solid var(--line); border-top-color: transparent; border-radius: 0 0 16px 16px; background: var(--card-solid); }
-.reader-title-controls.is-floating { border-top-color: var(--line); border-radius: 16px; box-shadow: var(--shadow-float); }
-.reader-title-controls::before { content: ''; position: absolute; right: -1px; bottom: calc(100% + 1px); left: -1px; height: 0; background: var(--reader-bg); pointer-events: none; }
-.reader-title-controls.is-floating::before { height: calc(var(--sa-top) + 12px); }
+.reader-title-controls.is-floating { border-top-color: var(--line); border-radius: 16px; background: var(--reader-float-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow-float); }
 .reader-panel .gloss-note-trigger, .reader-panel .explained-expression, .reader-panel .help-card { scroll-margin-top: calc(var(--sa-top) + 90px); }
 .reader-title-row .reader-listen { flex: 0 0 44px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--accent-icon); }
 .reader-title-row .reader-listen svg { width: 28px; height: 28px; stroke-width: 2.2; }
