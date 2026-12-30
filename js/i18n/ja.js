@@ -888,7 +888,6 @@ export default {
   'Partly right': '一部合っています',
   'Not what the story says': 'ストーリーの内容と違います',
   'Your answer changed. Check again to update this feedback.': '答えが変わりました。もう一度チェックするとフィードバックが更新されます。',
-  'AI feedback can be wrong.': 'AIのフィードバックは間違っていることがあります。',
   'Corrections': '訂正',
   'Writing a question…': '質問を作成しています…',
   'Writing a question': '質問を作成しています',

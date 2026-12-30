@@ -1666,7 +1666,6 @@ select.field.target-explanation { padding-right: 40px; }
 .story-question-fixes b { color: var(--accent-text); font-weight: 650; }
 .story-question-fixes small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; line-height: 1.4; }
 .story-question-stale { margin: 8px 0 0; }
-.story-question-caveat { margin: 8px 0 0; font-size: 12px; }
 .story-question-solution-box { padding: 12px 14px; }
 .story-question-result-label { margin: 0 0 4px; color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
 @media (prefers-reduced-motion: no-preference) {

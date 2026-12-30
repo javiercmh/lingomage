@@ -888,7 +888,6 @@ export default {
   'Partly right': 'En parte correcta',
   'Not what the story says': 'La historia no dice eso',
   'Your answer changed. Check again to update this feedback.': 'Tu respuesta ha cambiado. Compruébala de nuevo para actualizar los comentarios.',
-  'AI feedback can be wrong.': 'Los comentarios de la IA pueden equivocarse.',
   'Corrections': 'Correcciones',
   'Writing a question…': 'Escribiendo una pregunta…',
   'Writing a question': 'Escribiendo una pregunta',

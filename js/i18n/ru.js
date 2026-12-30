@@ -888,7 +888,6 @@ export default {
   'Partly right': 'Отчасти верно',
   'Not what the story says': 'В рассказе сказано иначе',
   'Your answer changed. Check again to update this feedback.': 'Ваш ответ изменился. Проверьте его снова, чтобы обновить отзыв.',
-  'AI feedback can be wrong.': 'Отзыв ИИ может быть ошибочным.',
   'Corrections': 'Исправления',
   'Writing a question…': 'Вопрос составляется…',
   'Writing a question': 'Составляется вопрос',
