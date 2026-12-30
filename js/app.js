@@ -263,9 +263,13 @@ function syncCreateSettingsSummary() {
   const difficulty = $('difficulty').value;
   const scope = normalizeScope($('reading-scope').value);
   const langName = LANGUAGE_LABELS[language] || '';
-  const levelLabel = difficulty ? t(levelDefinition(language, difficulty)?.label || difficulty) : t('No level set');
   const scopeLabel = t(SCOPES[scope]?.label || 'Scene');
-  summaryEl.textContent = [langName, difficulty || levelLabel, scopeLabel].filter(Boolean).join(' · ');
+  if (difficulty) summaryEl.textContent = [langName, difficulty, scopeLabel].filter(Boolean).join(' · ');
+  else {
+    // Generate needs a level, so a missing one stands out here before the learner presses it.
+    const missing = document.createElement('span'); missing.className = 'create-level-missing'; missing.textContent = t('Choose a reading level');
+    summaryEl.replaceChildren(document.createTextNode(langName ? `${langName} · ` : ''), missing, document.createTextNode(` · ${scopeLabel}`));
+  }
   const profileLevel = state.standardizedLevels[language] || '';
   const isOverride = Boolean(difficulty && profileLevel && difficulty !== profileLevel);
   const isChapter = scope === 'chapter';
@@ -776,7 +780,7 @@ for (const event of ['focus', 'app2:ai:connection', 'chimera:settings', 'app2:se
       refreshServices();
       refreshUpdates();
     }
-    if (event === 'app2:settings') refreshModels().finally(() => syncImportSubtitle());
+    if (event === 'app2:settings') refreshModels();
   });
 }
 window.addEventListener('app2:updates', () => {
@@ -1070,7 +1074,7 @@ const {
   $, activeVersion, libraryChanged, normalizeChapters, openReader, pathChapters, persistStories, readJson, renderLibrary,
   selectedPath, state, toast, trySaveSettings, workspaceStorage
 });
-const { openImportDialog, syncImportSubtitle } = createImportDialog({
+const { openImportDialog } = createImportDialog({
   $, ai, aiSession, clipboard, LANGUAGES: LANGUAGE_LABELS, LEVELS, fillLevelOptions, libraryChanged, openReader, persistStories,
   state, textRecognition, toast, workspaceStorage
 });
@@ -1229,7 +1233,7 @@ initializePipeline();
 showStorageErrors();
 readingReminders.sync(); // only after unreadable stores are known and the language is set
 placeTutorialRow();
-refreshModels().finally(() => syncImportSubtitle());
+refreshModels();
 paintNotificationControls();
 // A launch straight into Settings is not interrupted; the tutorial then waits for the next start.
 if (!state.storageBlocked && needsOnboarding(settings, state.stories) && !(window.chimeraSettingsRequested || window.app2SettingsRequested || window.app2OpenSettingsRequested)) onboarding.open();

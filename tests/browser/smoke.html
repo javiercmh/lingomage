@@ -48,11 +48,16 @@ document.querySelector('#run').addEventListener('click',async event=>{
   const viewport=doc().querySelector('meta[name="viewport"]').content;
   assert(!/user-scalable=no|maximum-scale=1(?:,|$)/.test(viewport),'Zoom remains restricted');
   pass('Page allows browser zoom');
+  assert(doc().querySelector('.topbar #import-story')?.offsetParent && !field('import-story-subtitle').textContent,'Import is missing from the Create header');
+  assert(!field('difficulty').value && field('create-settings-summary').querySelector('.create-level-missing')?.textContent,'Create does not point out the missing level');
+  change('difficulty','A1');assert(!field('create-settings-summary').querySelector('.create-level-missing'),'A chosen level is still marked as missing');change('difficulty','');
+  field('import-story').click();assert(field('import-dialog').open,'Import did not open from the header');field('import-close').click();
+  pass('Create names a missing level and imports from the header');
   for(const language of ['de','ja','ru','es-CL']){
    tab('create');change('language',language);change('difficulty',language==='ja'?'N5':'A1');field('generate').click();await completeGeneration();
    assert(field('reader-story').getAttribute('lang'), 'Canonical prose needs a language');
    const trigger=doc().querySelector('.gloss-note-trigger');assert(trigger,'Missing contextual note');trigger.click();assert(!field('word-note-popover').hidden,'Note did not open');
-   await closeReader();pass(`${language}: generation, reader and contextual note`);
+   await closeReader();pass(`${language.split('-')[0]}: generation, reader and contextual note`);
   }
   {
    // Closing a story leaves a scrolled Library where it was.

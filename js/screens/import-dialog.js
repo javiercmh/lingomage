@@ -21,12 +21,11 @@ export function createImportDialog({
   let photos = null;
   const reader = createPhotoReader({ ai, aiSession, state, textRecognition });
   const photoDraft = createPhotoDraft();
-  const hasPhotos = () => Boolean(state.imagesSupported || state.deviceTextRecognition);
+  // The Import button has a second line only while photos wait for a connection.
   function syncImportSubtitle() {
     const subtitle = $('import-story-subtitle');
-    // Shown even before the model list says whether photos can be read: offline it cannot load.
     const waiting = photoDraft.load();
-    if (subtitle) subtitle.textContent = waiting ? `${photoCount(waiting.images.length)} · ${t('Waiting')}` : t(hasPhotos() ? 'Text, photos or a LingoMage file' : 'Text or a LingoMage file');
+    if (subtitle) subtitle.textContent = waiting ? `${photoCount(waiting.images.length)} · ${t('Waiting')}` : '';
   }
   function openImportDialog(trigger = $('import-story')) {
     lastTrigger = trigger || null;
@@ -414,5 +413,5 @@ export function createImportDialog({
     target?.focus?.({ preventScroll: true });
   });
   syncImportSubtitle();
-  return { openImportDialog, syncImportSubtitle };
+  return { openImportDialog };
 }
