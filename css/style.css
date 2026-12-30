@@ -1854,6 +1854,7 @@ select.field.target-explanation { padding-right: 40px; }
 /* Where App² cannot be opened there is no button, so the explanation takes the whole width. */
 #ai-setup-card:has(#ai-setup-card-open[hidden]) .helper { grid-column: 1 / -1; }
 .settings-maintenance:not(:has(> button:not([hidden]))) { display: none; }
+.settings-legal { align-self: center; justify-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: inherit; font-size: .875rem; }
 .settings-destination .share-row-text { min-width: 0; overflow-wrap: break-word; }
 .settings-destination .helper.is-update { color: var(--accent); }
 /* Fallback for WebViews without :nth-child(of): the first group, or the one after a hidden first group. */

@@ -11,6 +11,18 @@ export function createReaderControls({
 }) {
   $('reader-actions-toggle').addEventListener('click', toggleReaderActions);
   $('reader-delete').addEventListener('click', openReaderDelete);
+  // Opens a prefilled public issue. No story text is sent: the reader pastes what they want to report.
+  $('reader-report').addEventListener('click', () => {
+    const query = new URLSearchParams({
+      title: t('Content report'),
+      body: `${t('What is wrong? Paste the passage below. GitHub issues are public, so leave out personal details.')}\n\n(${readerStory()?.language || '?'})\n`
+    });
+    closeReaderActions();
+    const link = document.createElement('a');
+    link.href = `https://github.com/javiercmh/lingomage/issues/new?${query}`;
+    link.target = '_blank'; link.rel = 'noopener';
+    link.click();
+  });
   for (const kind of ['chapter', 'chapters', 'path', 'story']) $(`reader-delete-${kind}`).addEventListener('click', () => confirmReaderRemoval(kind));
   $('reader-delete-cancel').addEventListener('click', () => $('reader-delete-dialog').close());
   $('reader-delete-dialog').addEventListener('close', () => $('reader-actions-toggle').focus({ preventScroll: true }));
