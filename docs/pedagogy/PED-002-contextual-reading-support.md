@@ -5,7 +5,7 @@
 - Scope: reading support in French, German, Japanese, Russian and Spanish stories
 - Evidence basis: product requirements and evidence-informed extrapolation; no direct evaluation of this feature
 
-Interaction details are in [`DESIGN.md`](../../DESIGN.md); pipeline and storage in the [generation pipeline](../architecture/overview.md); Japanese script handling in [japanese.md](../languages/japanese.md).
+Design guidelines are in [`DESIGN.md`](../../DESIGN.md); pipeline and storage in the [generation pipeline](../architecture/overview.md); Japanese script handling in [japanese.md](../languages/japanese.md).
 
 ## Decisions
 

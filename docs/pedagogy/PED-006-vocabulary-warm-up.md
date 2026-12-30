@@ -12,7 +12,7 @@ Generating a chapter takes from tens of seconds to minutes. The learner asked fo
 Product assumptions:
 
 - Thinking about a few of the story's words before reading is a pleasant, low-pressure way to wait. It is offered, not required: the learner can ignore it, switch apps or keep reading.
-- Nothing is scored. Revealing a meaning is not a test result, and the app never labels a word as known or unknown (`DESIGN.md` principle "Never label learning state").
+- Nothing is scored. Revealing a meaning is not a test result, and the app never labels a word as known or unknown.
 - Revealing a card or listening to it is not a lookup (owner decision, 2026-12-24): the app chose the word, and revealing is how a card is read, so neither shows that the learner met a difficulty. The warm-up writes nothing to the lookup history ([PED-005](PED-005-consultation-signals.md)) or to `data/usage.json`.
 - A draft-first story is written before its words are placed, and about a quarter of them do not fit. `plannedWordsUsed` (`js/generation/level-analysis.js`) therefore finds the planned words in the edited text with the packaged word forms, without a request; all parts of an entry must stand in one sentence. A form the lists do not know is missed, so a card can be absent but not invented. The cards come later than in a plan-first story, and a level edit that follows can still replace a word already shown.
 - In a plan-first story the plan's words are candidates the writer may omit ([PED-004](PED-004-level-guided-generation.md): coverage is not required). By the learner's choice the card carries no caveat line, so it must never imply the words will appear or that the learner will learn them; the heading only calls them this story's words.

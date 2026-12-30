@@ -1,6 +1,6 @@
 # Features and scope
 
-What LingoMage does now, its confirmed requirements and its defaults. Interaction details: [`DESIGN.md`](../../DESIGN.md). Rationale and evidence: [pedagogy log](../pedagogy/README.md). Long-term research directions: [future directions](future-directions.md).
+What LingoMage does now, its confirmed requirements and its defaults. Design guidelines: [`DESIGN.md`](../../DESIGN.md). Rationale and evidence: [pedagogy log](../pedagogy/README.md). Long-term research directions: [future directions](future-directions.md).
 
 ## Learner-facing features
 
