@@ -219,6 +219,8 @@ body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none
 input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=button]), textarea, [contenteditable]:not([contenteditable="false"]),
 .selectable-story, .reader-panel .reader-title, .help-text-selectable, .word-note-popover, .form-error { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
 button, input, select, textarea { font: inherit; }
+/* iOS zooms the whole page into a focused field whose text is under 16px and stays zoomed, pushing fixed bars off screen. */
+@supports (-webkit-touch-callout: none) { input, select, textarea { font-size: max(16px, 1em) !important; } }
 button { color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #pull-update-indicator {
   position: fixed; z-index: 4; top: var(--sa-top); left: calc(50% - 14px);
