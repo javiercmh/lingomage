@@ -1,5 +1,7 @@
 // Theme (Settings → Appearance): System, Dark and Light segmented control, live OS updates, persistence and rollback.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { applyTheme, createThemeControl, isTheme, normalizeTheme, resolveTheme, THEME_COLORS } from '../js/core/theme.js';
 import { bootApp } from './support/app-harness.mjs';
 
@@ -54,6 +56,34 @@ assert.equal(resolveTheme('unknown', true), 'dark');
   assert.equal(doc.documentElement.dataset.theme, 'dark');
   assert.equal(doc.documentElement.style.colorScheme, 'dark');
   assert.equal(meta.content, THEME_COLORS.dark);
+}
+
+// js/theme-start.js, run in <head> before the first paint, gives the same result as applyTheme for every setting.
+{
+  const source = readFileSync(new URL('../js/theme-start.js', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const tag = html.indexOf('<script src="js/theme-start.js"></script>');
+  assert.ok(tag > html.indexOf('<meta name="theme-color"') && tag < html.indexOf('</head>'), 'theme-start.js runs in <head>, after the meta it updates');
+  const page = () => {
+    const meta = { content: '', setAttribute(name, value) { if (name === 'content') this.content = value; } };
+    return { meta, documentElement: { dataset: {}, style: {} }, querySelector: () => meta };
+  };
+  const files = ['light', 'dark', 'system', 'sepia', undefined].map(theme => [JSON.stringify({ theme }), theme]);
+  for (const [file, theme] of [...files, ['', undefined], ['{broken', undefined], ['null', undefined]]) {
+    for (const light of [true, false]) for (const native of [true, false]) {
+      const early = page(), late = page();
+      runInNewContext(source, {
+        document: early,
+        localStorage: { getItem: name => name === 'file:data/settings.json' ? file : null },
+        window: { matchMedia: () => ({ matches: light }), ...(native ? { AndroidStorage: { readFile: name => name === 'data/settings.json' ? file : '' } } : {}) }
+      });
+      applyTheme(resolveTheme(theme, light), { document: late });
+      const label = `${file} light=${light} native=${native}`;
+      assert.equal(early.documentElement.dataset.theme, late.documentElement.dataset.theme, label);
+      assert.equal(early.documentElement.style.colorScheme, late.documentElement.style.colorScheme, label);
+      assert.equal(early.meta.content, late.meta.content, label);
+    }
+  }
 }
 
 // createThemeControl renders System, Dark, Light buttons, handles click/arrow keys and OS changes on 'system'.

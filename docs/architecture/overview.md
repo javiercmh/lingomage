@@ -14,6 +14,7 @@ What the app is made of: platform, modules, version constants and tests. Archite
 `js/main.js`, `js/app.js` and `js/bridge.js` sit at the top of `js/` (the App² template layout); every other module lives in an area folder.
 
 - `js/bridge.js`: the only caller of host APIs (`ai`, `speech`, `translation`, `share`, `updates`, `selectionMenu`, files). App² owns AI configuration and credentials (App² Settings → AI), speech, translation and update installation; the workspace never stores credentials or request headers.
+- `js/theme-start.js`: classic script in `<head>`; sets the saved theme before the first paint.
 - `js/main.js`: entry point; loads the display language, then `js/app.js`.
 - `js/app.js`: start-up and composition only: constants and level/scope helpers, `state` (grouped by area, every field declared upfront), the shared `runtime` bindings, storage and settings saving, toasts and views, then one `create…(deps)` call per module in dependency order, and the boot sequence.
 - `js/i18n/`: one translation catalog per [display language](display-languages.md).
