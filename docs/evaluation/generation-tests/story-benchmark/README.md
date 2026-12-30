@@ -38,7 +38,7 @@ Live runs use ChatGPT plan allowance: ask first, and say how many stories. Each 
 
 The published texts that people gave a level ([level lines](../../../research/reading-time-difficulty.md#level-lines)) are the reference for judging the pipeline. `distance` says how stories lie beside them, per model, language and level and overall, and with `--against` the change on the cases both sides wrote. It is one part of judging a prompt change, beside reading the stories. Reasons, sources and limits: [measuring level fit](../../../research/level-fit-measure.md).
 
-- **What is measured.** The difficulty score of a story minus the line of its level, which is the middle score of the published texts of that level.
+- **What is measured.** The difficulty score of a story minus the line of its level, which is the middle score of the published texts of that level, with their [sources balanced](../../../research/reading-time-difficulty.md#source-weights).
 - **Unit.** 0 lies exactly on the line. 1 is as far as a published text of the same language typically lies from the line of its own level (`PUBLISHED_DISTANCE`), which makes languages comparable. Gaps between levels are not a unit, because some levels lie close together.
 - **As difficult as published texts** is the main number: how many stories lie within the published range, the middle 80% of the published texts of their level. Published texts themselves reach 80%.
 - **Error (MAE)** is how far off a single story is, whatever the direction. It starts at 0, which is perfect; published texts have 1.

@@ -10,8 +10,8 @@ An error of 0.7 says nothing by itself. Published texts of one level differ from
 
 | Choice | Why |
 | --- | --- |
-| Middle 80% of the published texts of a level, not lowest to highest | One odd text would stretch the full range: the most distant Spanish A2 text lies 8.3 units off, 90% of them within 1.4. Laboratory practice takes 95%, which needs more texts than most levels have. 80% is our choice; the app's [level ranges](level-indicators.md#ranges) use the same percentiles |
-| Signed range, not only a range of errors | Published texts spread unevenly: Spanish A1 runs from 0.64 too easy to 1.39 too hard. An absolute error hides that |
+| Middle 80% of the published texts of a level, not lowest to highest | One odd text would stretch the full range: the most distant Spanish A2 text lies 8.0 units off, 90% of them within 1.3. Laboratory practice takes 95%, which needs more texts than most levels have. 80% is our choice; the app's [level ranges](level-indicators.md#ranges) use the same percentiles |
+| Signed range, not only a range of errors | Published texts spread unevenly: Spanish A1 runs from 0.72 too easy to 1.30 too hard. An absolute error hides that |
 | Share inside the range as the main number | Readable without knowing the unit, and it has a natural target: published texts themselves reach 80% |
 | Mean absolute error, not squared | With few stories per level, squaring lets one outlier decide. On the 144 birthday stories the squared error gave the same ranking |
 | Bias reported in words and never alone | Stories that are too easy and too hard cancel out. A signed number beside the error was misread as lying on the error's scale |
@@ -60,8 +60,9 @@ Each part of the measure has been used before. Access: the parts named in `refer
 
 - It measures sentence length and word frequency only, so it says nothing about grammar, coherence or whether a story is good. Quality is to be judged separately ([judging text quality](quality-judging.md)).
 - Most published texts are articles and exam passages. A story may rightly be somewhat easier.
+- The line balances the [sources](reading-time-difficulty.md#source-weights), while the range counts every text once. A large source therefore still shapes the range, and the published texts of a level do not centre exactly on 0.
 - The middle and the range of a level come from the same texts, so published texts look slightly closer to their level than new ones would.
-- Japanese has 18 to 46 texts per level. French C2 has 50, all exam passages and no fiction. With 17 texts and a line shared with C1, its range started almost at that line, which was put down to the few texts. That was wrong: with 50 it still did. French C2 texts are harder than C1 ones, and with [a line of its own](reading-time-difficulty.md#c1-and-c2) the range runs from 1.17 below to 1.63 above.
+- Japanese has 18 to 46 texts per level. French C2 has 50, all exam passages and no fiction. With 17 texts and a line shared with C1, its range started almost at that line, which was put down to the few texts. That was wrong: with 50 it still did. French C2 texts are harder than C1 ones, and with [a line of its own](reading-time-difficulty.md#c1-and-c2) the range runs from 1.16 below to 1.64 above.
 - **Japanese ends at N1**, as the JLPT does. C2 stories have no range and are left out. N2 and N1 rest on exam passages only and share a line, because the score does not tell them apart ([Japanese texts](level-indicators.md#ranges)).
 - The app's level check steers the pipeline's edits with sentence length and vocabulary too, so an advantage over one prompt on this measure is partly by design.
 

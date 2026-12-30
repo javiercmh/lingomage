@@ -56,7 +56,7 @@ assert.equal(singleReadMs({ ...read.languages.en, paragraphAudioTime: { 's/v': {
 
 // Level of what was read: a mean difficulty, named after the line it lies closest to.
 assert.deepEqual([lineOfLevel('fr-FR', 'C1'), lineOfLevel('ru', 'C1'), lineOfLevel('es', 'B2'), lineOfLevel('it', 'B2'), lineOfLevel('de', 'X')], [LEVEL_LINES.fr[4][1], LEVEL_LINES.ru[4][1], LEVEL_LINES.es[3][1], null, null]);
-assert.equal(nearestLevel(.9, 'de'), 'B1'); assert.equal(nearestLevel(0, 'fr-FR'), 'A1'); assert.equal(nearestLevel(3.6, 'es'), 'B2–C1'); assert.equal(nearestLevel(9, 'es-CL'), 'C2'); assert.equal(nearestLevel(-9, 'ja'), 'N5'); assert.equal(levelLines('it'), null);
+assert.equal(nearestLevel(.9, 'de'), 'B1'); assert.equal(nearestLevel(0, 'fr-FR'), 'A1'); assert.equal(nearestLevel(3.6, 'es'), 'C1'); assert.equal(nearestLevel(3.4, 'es'), 'B2'); assert.equal(nearestLevel(2, 'ja'), 'N2–C2'); assert.equal(nearestLevel(9, 'es-CL'), 'C2'); assert.equal(nearestLevel(-9, 'ja'), 'N5'); assert.equal(levelLines('it'), null);
 for (const lines of Object.values(LEVEL_LINES)) assert.ok(lines.every((line, index) => !index || line[1] > lines[index - 1][1]), 'a higher level never has a lower line');
 const scored = (day, level) => ({ date: `2026-12-${day}`, score: level });
 const texts = [scored('01', 1), scored('02', 1), scored('03', 1), scored('10', 3), scored('11', 3), scored('12', 3), scored('13', 3)];

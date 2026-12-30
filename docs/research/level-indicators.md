@@ -58,7 +58,7 @@ Known weaknesses: one form can belong to two words, and the easier one wins; a n
 | German | Certificate papers of Castilla-La Mancha and Castilla y León, sample papers of telc and the Goethe-Institut | 67 at C1, 43 at C2 |
 | Spanish | Certificate papers of Castilla-La Mancha and Castilla y León, sample papers of the University of Warsaw | 38 at B2, 41 at C1 |
 
-- **French A1 and A2 now have [lines of their own](reading-time-difficulty.md#level-lines), and German C2 lies clearly above C1.** Spanish B2 and C1 still share a line.
+- **French A1 and A2 now have [lines of their own](reading-time-difficulty.md#level-lines), and German C2 lies clearly above C1.** Spanish B2 and C1 have separate lines since [the sources are balanced](reading-time-difficulty.md#source-weights).
 - **French limits moved most.** At A1 they are tighter (words above the level: at most 5.6% instead of 6.4%; average sentence: 8.4 words instead of 9.3), at A2 wider (average sentence: up to 17.1 words instead of 14.3; drafts that are too long are shortened towards 12 words instead of 11.1). The German and Spanish limits moved by at most one word and half a percentage point.
 - **Japanese C2** borrows its sentence lengths, so its lower limit rose with the German one, from 17.5 to 18.2 words.
 - **Effect on saved stories:** of 1,219, two French A1 stories now read as too hard and three Japanese C2 ones as too easy.
@@ -186,7 +186,7 @@ At A2 and N4 a draft inside its range is kept, whatever its share of hard words.
 
 ## Open questions
 
-- **More graded texts where two levels share a line.** For Spanish B2 and C1 (540 and 211 texts) and Japanese N2 and N1 (27 and 26) the texts of the higher level score no harder than those of the lower one, so they [share a line](reading-time-difficulty.md#level-lines). More texts may show the step in Japanese, where a search on 2026-12-29 found none that could be used. In Spanish 79 more from sources with both levels changed nothing. Russian C1 and C2 come next: their step is small and may be chance. Graded fiction would help everywhere, most at French C2, which has none.
+- **More graded texts where two levels share a line.** For Japanese N2 and N1 (27 and 26 texts) the texts of the higher level score no harder than those of the lower one, so they [share a line](reading-time-difficulty.md#level-lines). More texts may show the step, but a search on 2026-12-29 found none that could be used. Spanish and Russian B2 and C1 come next: their steps are small and may be chance. Graded fiction would help everywhere, most at French C2, which has none.
 - Do learners find edited stories easier, and do they still enjoy them?
 - Is an English story plan as good as a plan in the story's language?
 - **To do: better Russian C1 texts.** The 15 whole texts all come from SPbGU exams and include laws and interviews. They have slightly commoner words than the B2 texts and hardly longer sentences (a C1 text has the longer ones 48% of the time), so they are a weak basis for the C1 limits, whose lower ends are also the floor for C2. Wanted: stories, essays and articles that people graded C1.
