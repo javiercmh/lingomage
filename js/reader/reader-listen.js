@@ -13,20 +13,6 @@ export function createReaderListen({
   let readerSpeechKey = '';
   let readerSpeechOwner = 0;
   let readerSpeechStop = null;
-  // Flex sizing retains empty space after wrapped lines. Shrink the title box to
-  // its widest rendered line so Listen stays beside the words at every width.
-  function fitReaderTitle() {
-    const title = $('reader-title');
-    title.style.maxWidth = '';
-    if (!title.getClientRects().length || !title.firstChild) return;
-    const range = document.createRange();
-    range.selectNodeContents(title);
-    // Furigana splits a line into several rects, so measure from the title's left edge to the furthest right.
-    const left = title.getBoundingClientRect().left;
-    const width = Math.max(0, ...Array.from(range.getClientRects(), rect => rect.right - left));
-    if (width) title.style.maxWidth = `${Math.ceil(width)}px`;
-  }
-  new ResizeObserver(fitReaderTitle).observe($('reader-title').parentElement);
   function renderReaderListen() {
     const button = $('reader-listen');
     const playing = Boolean(readerSpeechKey && readerSpeechKey === state.speechVersionKey);
@@ -90,6 +76,6 @@ export function createReaderListen({
     await startListening();
   });
   return {
-    fitReaderTitle, renderReaderListen, startListening, stopSpeech
+    renderReaderListen, startListening, stopSpeech
   };
 }

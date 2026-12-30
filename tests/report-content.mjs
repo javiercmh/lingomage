@@ -1,4 +1,4 @@
-// Reader ⋮ → Report content, through the production factory.
+// Reader ⋮ → Report, through the production factory.
 import assert from 'node:assert/strict';
 import { deps, loadFactory, stubDom } from './support/factory-harness.mjs';
 

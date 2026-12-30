@@ -945,7 +945,7 @@ const {
   $, LANGUAGES: LANGUAGE_LABELS, PROFILE_DEFINITIONS, SPEECH_LANGUAGES,
   activateStoryText: (...args) => activateStoryText(...args),
   clearExplanationSelection: (...args) => clearExplanationSelection(...args), closeStoryMenu,
-  confirmStoryDeletion, fitReaderTitle: (...args) => fitReaderTitle(...args),
+  confirmStoryDeletion,
   pendingDeletionBlocked, persistReaderStory, persistStories, renderChapterNotes: (...args) => renderChapterNotes(...args),
   renderChapterBrief: (...args) => renderChapterBrief(...args), renderStoryQuestion: (...args) => renderStoryQuestion(...args),
   adoptBackEntry: () => backNavigation.adopt(), releaseBackEntry: () => backNavigation.release(), closeTopLayer: () => closeReaderLayer(),
@@ -1032,7 +1032,7 @@ const {
   stopSpeech: (...args) => stopSpeech(...args), toast, trackedSpeech, trySaveSettings
 });
 const {
-  fitReaderTitle, renderReaderListen, startListening, stopSpeech
+  renderReaderListen, startListening, stopSpeech
 } = createReaderListen({
   $, activeChapter, activeVersion, readerStory, runReaderPlayer, runtime, SPEECH_LANGUAGES, state, toast,
   trackedSpeech, usage
@@ -1087,7 +1087,7 @@ const {
 });
 createReaderControls({
   $, clearExplanationSelection, closeReaderActions, closeReaderPanels, closeWordNote, confirmReaderRemoval,
-  fitReaderTitle, keepReaderLocation, openReaderDelete, pathChapters, persistReaderStory, positionReaderPanel, readerPanels,
+  keepReaderLocation, openReaderDelete, pathChapters, persistReaderStory, positionReaderPanel, readerPanels,
   readerStory, rememberReaderPosition, removeReaderContent, renderReaderGeneration, restoreReaderPosition,
   selectedPath, setReaderViewport, setRestoringPathPosition, state, toast, toggleReaderActions, trySaveSettings,
   updateReader, updateReaderNavigation

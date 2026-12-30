@@ -3,7 +3,6 @@ const assert=require('node:assert/strict');
  const { loadFactory, deps, bridge, stubDom } = await import('./support/factory-harness.mjs');
  const { chapterSpeechText, speakChapter } = await import('../js/reader/reader-speech.js');
  const createReaderListen = await loadFactory('js/reader/reader-listen.js', 'createReaderListen');
- globalThis.ResizeObserver ??= class { observe() {} };
  const calls=[];const speech={speak:async options=>{calls.push(options);return {status:'completed'};}};
  const text=chapterSpeechText({title:'日本語の章😀',story:'日本語😀'.repeat(1100),storySegments:[{text:'日本語',reading:'にほんご'}]},'Fallback');
  assert.ok(text.startsWith('日本語の章😀\n\n'));assert.ok(!text.includes('にほんご'));

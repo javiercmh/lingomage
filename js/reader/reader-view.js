@@ -16,7 +16,7 @@ import { indexGlossaryTriggers } from './reader-activation.js';
 
 export function createReaderView({
   $, LANGUAGES, PROFILE_DEFINITIONS, SPEECH_LANGUAGES, activateStoryText, clearExplanationSelection,
-  closeStoryMenu, confirmStoryDeletion, fitReaderTitle,
+  closeStoryMenu, confirmStoryDeletion,
   pendingDeletionBlocked, persistReaderStory, persistStories, readerAi, readingDescription, recordNoteLookup,
   releaseInvalidReaderResponse, renderCheckpointRecovery, renderGenerationRecovery, renderMemoryRebuild,
   renderPendingReaderResult, renderReaderGeneration, renderReaderListen, renderSavedHelp,
@@ -69,7 +69,7 @@ export function createReaderView({
     const unfinished = Boolean(runtime.pipeline?.records.length && !runtime.pipeline.busy);
     $('reader-rebuild-memory').disabled = blocked && !unfinished || state.storageBlocked;
     $('reader-rebuild-notes').disabled = blocked && !unfinished || state.storageBlocked || state.readerEditBusy || state.readerHelpBusy;
-    $('reader-rebuild-memory').textContent = story.memoryRebuild ? t('Resume memory rebuild…') : t('Rebuild story memory…');
+    $('reader-rebuild-memory-label').textContent = story.memoryRebuild ? t('Resume memory rebuild') : t('Rebuild story memory');
     $('reader-delete').disabled = blocked; $('reader-actions-note').hidden = !blocked;
     $('reader-actions-note').textContent = unfinished ? t('Finish or discard the unfinished generation before deleting.') : t('Finish or save the current AI response before rebuilding or deleting.');
   }
@@ -252,7 +252,6 @@ export function createReaderView({
     const title = version.title || story.title, locale = resolveLocale(story.language) || SPEECH_LANGUAGES[story.language] || 'en', isJa = baseLanguage(story.language) === 'ja';
     annotatedText($('reader-title'), title, version.title ? version.titleSegments : story.titleSegments, { language: locale });
     $('reader-title').classList.toggle('hide-furigana', isJa && !state.furigana);
-    requestAnimationFrame(fitReaderTitle);
     renderChapterNavigation(story);
     renderChapterBrief(story, chapter, version);
     closeWordNote();

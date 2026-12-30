@@ -59,7 +59,7 @@ Guidelines for how LingoMage looks, reads and behaves. They say what to aim for,
 
 - **Sheet:** choices or a short form, from the bottom edge, with one main action. Rarely changed settings fold away.
 - **Dialog:** a confirmation or a single short question. The safe choice has focus.
-- **Popover and menu:** brief help or actions next to what opened them, without moving the content. Deletion comes last.
+- **Popover and menu:** brief help or actions next to what opened them, without moving the content. Menu rows have an icon and a short label, grouped by purpose, with deletion last.
 - One layer at a time where possible. Back, Escape and a tap outside close the top one and return to what opened it.
 
 ### Lists, cards and disclosures

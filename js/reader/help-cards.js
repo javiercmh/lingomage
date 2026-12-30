@@ -2,6 +2,7 @@
 // explanation selection mode, help locating in the text, and the loading and chapter status cards. PED-002.
 import { removeWaiting, waitingCard, waitingRequests } from './waiting-help.js';
 import { laneTaken, takenReason, toastBlocked } from './help-lanes.js';
+import { actionMenuButton } from '../core/action-menu.js';
 import { localize, t } from '../core/i18n.js';
 import { applyExplainedMarks } from './reader-text.js';
 import { resolveLocale } from '../core/locales.js';
@@ -363,10 +364,10 @@ export function createHelpCards({
             const trigger = document.createElement('summary'); trigger.className = 'icon-btn follow-up-menu-toggle';
             trigger.setAttribute('aria-label', localize(`Actions for follow-up: ${followUp.followUp}`)); trigger.title = t('Follow-up actions');
             trigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="12" cy="19" r="1.75"/></svg>';
-            const actions = document.createElement('div'); actions.className = 'follow-up-menu-actions';
-            const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'follow-up-edit'; edit.textContent = t('Edit');
-            const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'follow-up-delete'; remove.textContent = t('Delete');
-            actions.append(edit, remove); menu.append(trigger, actions); row.append(menu);
+            const actions = document.createElement('div'); actions.className = 'action-menu follow-up-menu-actions';
+            const edit = actionMenuButton('edit', t('Edit'), 'follow-up-edit');
+            const remove = actionMenuButton('delete', t('Delete'), 'danger-item follow-up-delete');
+            actions.append(edit, document.createElement('hr'), remove); menu.append(trigger, actions); row.append(menu);
             menu.addEventListener('keydown', event => {
               if (event.key !== 'Escape' || !menu.open) return;
               event.preventDefault(); event.stopPropagation();

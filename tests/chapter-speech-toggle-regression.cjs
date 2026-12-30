@@ -26,7 +26,6 @@ function idle(h) {
 (async () => {
   ({ loadFactory, deps, bridge, stubDom } = await import('./support/factory-harness.mjs'));
   createReaderListen = await loadFactory('js/reader/reader-listen.js', 'createReaderListen');
-  globalThis.ResizeObserver ??= class { observe() {} };
   // A second tap interrupts the current chunk and invalidates all queued chunks.
   const h = harness({story: 'Long prose '.repeat(800)});
   const play = h.click(); await flush();

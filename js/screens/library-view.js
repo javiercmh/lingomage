@@ -1,6 +1,7 @@
 // Library: story cards, the hero, sort, Story Actions popover, long-press selection and deletion.
 // The code is the former app.js section, moved verbatim; app.js calls createLibraryView where it used to be.
 // Ordering and date labels are js/screens/library-activity.js.
+import { actionMenuButton } from '../core/action-menu.js';
 import { localize, t, tn } from '../core/i18n.js';
 import { dateSegments, describeDates, planLibrary } from './library-activity.js';
 import { languageKey, languageName } from '../core/locales.js';
@@ -22,21 +23,16 @@ export function createLibraryView({
   }
   function openStoryMenu(story, trigger) {
     closeStoryMenu();
-    const popover = document.createElement('div'); popover.className = 'story-popover'; popover.setAttribute('role', 'group'); popover.setAttribute('aria-label', localize(`Actions for ${story.title}`));
-    const icon = path => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
-    const select = document.createElement('button'); select.type = 'button'; select.className = 'story-popover-action story-popover-select';
-    select.innerHTML = `${icon('m5 12 4.5 4.5L19 7')}<span>${t('Select')}</span>`; select.setAttribute('aria-label', localize(`Select story ${story.title}`));
+    const popover = document.createElement('div'); popover.className = 'action-menu story-popover'; popover.setAttribute('role', 'group'); popover.setAttribute('aria-label', localize(`Actions for ${story.title}`));
+    const select = actionMenuButton('select', t('Select'), 'story-popover-select'); select.setAttribute('aria-label', localize(`Select story ${story.title}`));
     select.addEventListener('click', () => { closeStoryMenu(); beginStorySelection(story.id); });
-    const rename = document.createElement('button'); rename.type = 'button'; rename.className = 'story-popover-action';
-    rename.innerHTML = `${icon('M4 20h4L19 9l-4-4L4 16zM13 7l4 4')}<span>${t('Rename')}</span>`; rename.setAttribute('aria-label', localize(`Rename story ${story.title}`));
+    const rename = actionMenuButton('edit', t('Rename'), 'story-popover-rename'); rename.setAttribute('aria-label', localize(`Rename story ${story.title}`));
     rename.addEventListener('click', () => { closeStoryMenu(); openRename(story, trigger); });
-    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'story-popover-action story-popover-delete';
-    remove.innerHTML = `${icon('M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3')}<span>${t('Delete')}</span>`; remove.setAttribute('aria-label', localize(`Delete story ${story.title}`));
+    const remove = actionMenuButton('delete', t('Delete'), 'danger-item story-popover-delete'); remove.setAttribute('aria-label', localize(`Delete story ${story.title}`));
     remove.addEventListener('click', () => { state.deleteTrigger = { id: story.id, trigger }; closeStoryMenu(); confirmStoryDeletion(new Set([story.id]), story); });
-    const shareButton = document.createElement('button'); shareButton.type = 'button'; shareButton.className = 'story-popover-action';
-    shareButton.innerHTML = `${icon('M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7')}<span>${t('Share')}</span>`; shareButton.setAttribute('aria-label', localize(`Share story ${story.title}`));
+    const shareButton = actionMenuButton('share', t('Share'), 'story-popover-share'); shareButton.setAttribute('aria-label', localize(`Share story ${story.title}`));
     shareButton.addEventListener('click', () => { openShareDialog(story, {trigger}); closeStoryMenu(); });
-    popover.append(select, rename, shareButton, remove); document.body.append(popover);
+    popover.append(select, rename, shareButton, document.createElement('hr'), remove); document.body.append(popover);
     trigger.setAttribute('aria-expanded', 'true');
     // Fixed placement: right-aligned under the button, flipped above it when it would meet the bottom bar.
     const rect = trigger.getBoundingClientRect(), height = popover.getBoundingClientRect().height, width = popover.offsetWidth || 180;

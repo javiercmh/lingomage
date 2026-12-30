@@ -186,7 +186,7 @@ const path = require('node:path');
   {
     const css = fs.readFileSync(path.join(__dirname, '../css/style.css'), 'utf8');
     assert(!/story-actions-tray|story-tray-|--swipe-x|settling/.test(css), 'library swipe tray styles are removed');
-    assert(/story-menu-toggle \{[^}]*width: 44px; height: 44px/.test(css) && /story-popover-action \{[^}]*min-height: 44px/.test(css) && /language-chip \{[^}]*min-height: 44px/.test(css), '44px targets');
+    assert(/story-menu-toggle \{[^}]*width: 44px; height: 44px/.test(css) && /action-menu button \{[^}]*min-height: 44px/.test(css) && /language-chip \{[^}]*min-height: 44px/.test(css), '44px targets');
 
     const origWindow = globalThis.window, origDocument = globalThis.document;
     try {
@@ -281,11 +281,13 @@ const path = require('node:path');
       await more.dispatch('click');
       assert.equal(state.storyMenu?.id, 's1');
       assert.equal(more.getAttribute('aria-expanded'), 'true');
-      const popover = body.children.find(n => n.className === 'story-popover');
+      const popover = body.children.find(n => n.className === 'action-menu story-popover');
       assert.ok(popover, 'Actions popover opens in body');
       assert.equal(popover.getAttribute('role'), 'group', 'popover is a labelled group of native buttons, not a partial ARIA menu');
       assert.equal(popover.getAttribute('aria-label'), 'Actions for Test Story');
       const buttons = popover.children.filter(c => c.tagName === 'BUTTON');
+      assert(buttons.every(b => /class="menu-icon"/.test(b.innerHTML)), 'every row has an icon');
+      assert(popover.children.at(-1).className.includes('story-popover-delete') && popover.children.at(-2).tagName === 'HR', 'Delete comes last, after a divider');
       assert.equal(buttons.find(b => b.className.includes('story-popover-select')).getAttribute('aria-label'), 'Select story Test Story');
       assert.equal(buttons.find(b => b.className.includes('story-popover-delete')).getAttribute('aria-label'), 'Delete story Test Story');
 
@@ -311,13 +313,13 @@ const path = require('node:path');
 
       // Select and Delete buttons work from the popover.
       await more.dispatch('click');
-      const openPopover = body.children.find(n => n.className === 'story-popover');
+      const openPopover = body.children.find(n => n.className === 'action-menu story-popover');
       await openPopover.querySelector('.story-popover-select').dispatch('click');
       assert.deepEqual(selected, ['s1']);
       assert.equal(state.storyMenu, null);
 
       await more.dispatch('click');
-      const openPopover2 = body.children.find(n => n.className === 'story-popover');
+      const openPopover2 = body.children.find(n => n.className === 'action-menu story-popover');
       await openPopover2.querySelector('.story-popover-delete').dispatch('click');
       assert.equal(state.storyMenu, null);
       assert.equal($('delete-stories-dialog').open, true);

@@ -4,7 +4,7 @@ import { t } from '../core/i18n.js';
 
 export function createReaderControls({
   $, clearExplanationSelection, closeReaderActions, closeReaderPanels, closeWordNote, confirmReaderRemoval,
-  fitReaderTitle, keepReaderLocation, openReaderDelete, pathChapters, persistReaderStory, positionReaderPanel, readerPanels,
+  keepReaderLocation, openReaderDelete, pathChapters, persistReaderStory, positionReaderPanel, readerPanels,
   readerStory, rememberReaderPosition, removeReaderContent, renderReaderGeneration, restoreReaderPosition,
   selectedPath, setReaderViewport, setRestoringPathPosition, state, toast, toggleReaderActions, trySaveSettings,
   updateReader, updateReaderNavigation
@@ -39,8 +39,7 @@ export function createReaderControls({
     closeReaderActions(); closeWordNote();
     setReaderViewport({ width: window.innerWidth, height: window.innerHeight });
     if ($('reader-dialog').open) {
-      // Refit the title first: its stale width would wrap it and move the story after centring.
-      keepReaderLocation(fitReaderTitle);
+      keepReaderLocation(() => {});
       for (const name of ['navigation', 'preferences']) if (!$(`reader-${name}-panel`).hidden) positionReaderPanel(name);
     }
     updateReaderNavigation(); renderReaderGeneration();
@@ -78,6 +77,6 @@ export function createReaderControls({
   $('chapter-prev').addEventListener('click', () => { if (state.readerChapter > 0) { state.readerChapter--; clearExplanationSelection(); } updateReader(); });
   $('chapter-next').addEventListener('click', () => { if (state.readerChapter < pathChapters(readerStory()).length - 1) { state.readerChapter++; clearExplanationSelection(); } updateReader(); });
   readerPanels.initialize();
-  $('furigana-toggle').addEventListener('change', () => { state.furigana = $('furigana-toggle').checked; keepReaderLocation(() => { $('reader-story').classList.toggle('hide-furigana', !state.furigana); $('reader-title').classList.toggle('hide-furigana', !state.furigana); requestAnimationFrame(fitReaderTitle); }); document.querySelectorAll('#reader-help .story-text').forEach(node => node.classList.toggle('hide-furigana', !state.furigana)); trySaveSettings(); });
+  $('furigana-toggle').addEventListener('change', () => { state.furigana = $('furigana-toggle').checked; keepReaderLocation(() => { $('reader-story').classList.toggle('hide-furigana', !state.furigana); $('reader-title').classList.toggle('hide-furigana', !state.furigana); }); document.querySelectorAll('#reader-help .story-text').forEach(node => node.classList.toggle('hide-furigana', !state.furigana)); trySaveSettings(); });
   return {};
 }
