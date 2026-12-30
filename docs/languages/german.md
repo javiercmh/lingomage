@@ -19,7 +19,7 @@ Shared rules: [languages README](README.md).
 
 - Noun entries: article, gender, plural, capitalization in notes.
 - Matching chosen dictionary forms to inflected story forms.
-- Grammar progression: cases, verb position, separable verbs, tenses.
+- Grammar progression: cases, verb position, separable verbs, tenses ([evidence so far](../research/grammar-by-level.md)).
 - Glossary treatment of compounds and context-specific meanings.
 
 ## Content review criteria

@@ -36,7 +36,7 @@ Shared rules: [languages README](README.md).
 ## Open questions
 
 - Which kana and kanji knowledge each level should assume.
-- Which grammar and lexical constraints give readable beginner prose without unnatural Japanese.
+- Which grammar and lexical constraints give readable beginner prose without unnatural Japanese (grammar lists: [evidence so far](../research/grammar-by-level.md)).
 - How compounds and inflections should connect to learner-chosen vocabulary.
 
 ## Content review criteria

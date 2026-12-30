@@ -19,7 +19,7 @@ Shared rules: [languages README](README.md). (The storage key remains `es-CL` fo
 
 ## Open questions
 
-- Grammar progression by level.
+- Grammar progression by level ([evidence so far](../research/grammar-by-level.md)).
 - How to present regional meanings in English notes.
 
 ## Content review criteria

@@ -25,7 +25,7 @@ The shared rules of [PED-002](../pedagogy/PED-002-contextual-reading-support.md#
 
 ## Open questions
 
-- Grammar progression by level.
+- Grammar progression by level ([evidence so far](../research/grammar-by-level.md)).
 - The level check separates A1 from A2 poorly on the texts levelled by people ([level indicators](../research/level-indicators.md#french)); the ranges at C2 are assumed.
 - How the passé composé rule at A1 behaves when a learner asks to practise a past tense.
 - *Tu* and *vous* across chapters: one live continuation had a character answer the neighbour who had said *tu* with *vous*. No rule asks a new chapter to keep the address between two characters, in any language.
