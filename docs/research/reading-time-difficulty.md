@@ -285,9 +285,24 @@ Limits: the German and English collections may mix publishers. Few stories stand
 - **One correction per language would mostly copy one collection's habits.** The Spanish B2 rows, two publishers at one level, ask for opposite changes.
 - **German B1 is the only good candidate**, and it keeps its line. It would fall from 1.15 to 0.17, and 97% instead of 47% of the saved Sol stories would reach it, so fewer drafts would be made harder. Both German sources there are easy-language stories and may be simpler than B1 needs.
 - **From B2 up they would change little.** At B2, 17% instead of 12% of the saved Sol stories would reach their line.
-- **What would reopen this:** levelled fiction from a second publisher, above all English at every level and German B1 in ordinary language.
+- **What would reopen this:** levelled fiction from a second publisher, above all English at every level and German B1 in ordinary language. For English B2 it was found the same day, see below.
 
 The kinds of the graded readers were labeled by GPT-6.2 Sol from excerpts (a sample of the RuAdapt B1 texts), and the same model checked the test and recomputed its main numbers.
+
+**English B2 with a second publisher** (2026-12-31, still not adopted). The British Council's nine graded stories, each in an A2-B1 and a B2-C1 version, set none of the lines. The story line is the median of 28 published B2 stories: 2.86 (95% bootstrap interval 2.10 to 3.98), against 4.07 in use.
+
+| British Council stories, middle score minus the line | Line in use | Story median |
+|---|---|---|
+| B2-C1 versions (1.85), B2 line | −2.22 | −1.01 |
+| A2-B1 versions (0.32), B1 line | −1.56 | 0.19 |
+| A2-B1 versions, A2 line | 0.02 | 0.57 |
+
+- **At B2 the story line fits the second publisher better**, and even that line is above all nine stories. The label also covers C1, so they should lie above B2, not below it.
+- **It would change little for GPT-6.2 Sol.** All eight saved English B2 drafts lie below both lines and would still be enriched, only told a smaller distance. Their final stories since prompt 2026-12-29.1 average 2.90 (three stories), where the published B2 stories lie. For Gemini 4 Neon it would matter: all three drafts reach the story line and would be kept.
+- **An outside measure sees the edit as too much.** RDL2, which the app does not use (higher is easier; middle 80% of published B2 stories 16.2 to 24.8), falls from 18.0 to 16.2 over the edit of Sol's eight drafts: six lie inside that range before it and three after. Neon's three are too hard before and after.
+- **Open:** whether a smaller distance in the request gives better B2 stories. This needs the same drafts edited with both lines, and a reader.
+
+Limits: one new publisher, nine plots, eleven drafts from several prompts, and stories sorted from articles by one model (Claude Opus 5.6). [Numbers and script](https://github.com/javiercmh/lingomage-research/blob/main/studies/cefr-prompt-replication/pipeline-comparison.md#british-council-stories-added-2026-12-31).
 
 ### Limits
 
