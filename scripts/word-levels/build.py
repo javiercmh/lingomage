@@ -26,10 +26,10 @@ import xlrd
 from wordfreq import get_frequency_dict
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+GRADED = pathlib.Path(__file__).resolve().parent / 'graded'
 CEFRLEX = 'https://cental.uclouvain.be/cefrlex/static/resources/'
 CEFRJ = 'https://raw.githubusercontent.com/openlanguageprofiles/olp-en-cefrj/d4e45b75b38f27b30dfc5c44d8c571aec7e7092f/'
 SOURCES = {
-    'de.tsv': CEFRLEX + 'de/DAFlex.tsv',
     'en-cefrj.csv': CEFRJ + 'cefrj-vocabulary-profile-1.5.csv',
     'en-octanove.csv': CEFRJ + 'octanove-vocabulary-profile-c1c2-1.0.csv',
     'es.tsv': CEFRLEX + 'es/ELELex.tsv',
@@ -130,6 +130,12 @@ def cefrj(paths):
                     if single(word):
                         levels[word] = min(names.index(row['CEFR'].strip()), levels.get(word, 9))
     return levels
+
+
+def model_graded(path, known):
+    """LingoMage's own grades (candidates.py, graded/README.md): line i holds the words of level i. Words outside the
+    frequency list are left out, so that every word comes from it."""
+    return {word: level for level, line in enumerate(path.read_text(encoding='utf-8').splitlines()) for word in line.split() if word in known}
 
 
 def kelly(path):
@@ -257,6 +263,8 @@ def main():
                 levels = kelly(folder / 'ru.xls')
             elif language == 'en':
                 levels = cefrj([folder / 'en-cefrj.csv', folder / 'en-octanove.csv'])
+            elif language == 'de':
+                levels = model_graded(GRADED / 'de.txt', known)
             else:
                 levels = cefrlex(folder / f'{language}.tsv', language)
             forms = russian_forms(folder, known) if language == 'ru' else lemma_forms(folder / f'forms-{language}.txt', language, known)

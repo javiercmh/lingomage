@@ -120,7 +120,6 @@ ab|rechnen gerechnet zurechnen
 abrechnung| en
 ab|reisen gereist reise
 ab|reissen gerissen reisst riss zureissen
-ab|riegeln geriegelt
 ab|rufen gerufen zurufen
 ab|runden gerundet
 abrupt| e en
@@ -315,7 +314,6 @@ alkoholfrei| e en es
 alkoholiker| n
 alkoholisch| e en er
 alkoholische| n
-alkoholisiert| e
 all| e en er s
 alle| m n s
 allee| n
@@ -355,7 +353,6 @@ alter| n s
 |altern alter altere altert gealtert
 alternativ| e en er es
 alternative| n
-alternd| e en
 altertum| s
 altmodisch| e en
 amateur| e en
@@ -396,7 +393,6 @@ anbelang|en t
 an|bieten biete bietet bot boten geboten zubieten
 anbieter| n s
 an|binden gebunden zubinden
-an|braten gebraten
 an|bringen bringt gebracht zubringen
 andacht| en
 andauer|n nd t te
@@ -508,7 +504,6 @@ angestrebt| e en
 angestrebte| n
 angetreten| en
 angetrieben| e en
-angewohnheit| en
 angezeigt| e en
 an|greifen gegriffen greift griff griffe griffen zugreifen
 angreifer| n s
@@ -573,7 +568,6 @@ anordnung| en
 an|packen gepackt packt zupacken
 an|passen gepasst passt zupassen
 an|pfeifen gepfiffen pfiff
-anprobier|en t
 an|rechnen gerechnet zurechnen
 anrede| n
 anrede|n 
@@ -804,7 +798,6 @@ aufbruch| s
 auf|decken deckt gedeckt zudecken
 auf|drehen gedreht
 aufdringlich| e en
-auf|drücken gedrückt
 aufenthalt| e en s
 auf|erlegen erlegt erlegte erlegten zuerlegen
 auferlegt| e en
@@ -922,7 +915,6 @@ aufständische| n
 auf|suchen gesucht sucht suchte zusuchen
 auf|tauchen getaucht taucht tauchte tauchten zutauchen
 auf|teilen geteilt teilt zuteilen
-auf|tischen getischt
 auftr|ag age ages ags äge ägen
 auf|tragen getragen trage zutragen
 auf|treiben getrieben trieb zutreiben
@@ -1020,7 +1012,6 @@ ausgehandelt| en
 aus|gehen gegangen gehe gehend gehst geht ging gingen zugehen
 ausgehend| e en
 ausgehende| n
-ausgeklügelt| e en
 ausgelassen| e en
 ausgelegt| e en
 ausgeliefert| en
@@ -1379,7 +1370,6 @@ bedruck|en t te ten
 bedräng|en t te ten
 bedrängt| e en
 bedrück|en end t
-bedrückend| e
 bedürfnis| se sen
 bedürftig| e en
 bedürftige| n
@@ -1416,7 +1406,6 @@ befestigung| en
 befeuer|n t
 bef|inden and anden inde indest indet unden ände änden
 befindliche| n r s
-befindlichkeit| en
 befolg|en t te
 befolgt| e
 befrag|en t te ten
@@ -1624,7 +1613,6 @@ belästigung| en
 bel|ügen ogen ügt
 bemal|en t te ten
 bemalt| e en
-bemannt| e en
 bemerk|en e st t te ten
 bemerkenswert| e en er es
 bemerkenswerte| n
@@ -1652,7 +1640,6 @@ beneide|n  t
 ben|ennen annt annte annten enne ennt
 benennung| en
 benjamin| s
-benote|n t
 benutz|en e t te ten
 benutzer| n s
 benutzt| e en
@@ -1759,7 +1746,6 @@ beschissen| e en er es
 beschissene| n
 beschlagnahm|en e t te ten
 beschlagnahmt| e en
-beschleich|en t
 beschleunig|en t te ten
 beschleunigt| e en
 beschleunigte| n
@@ -1853,7 +1839,6 @@ bestraf|en t te
 bestraft| e
 bestrafung| en
 bestr|eiten eite eitet itt itten
-bestreu|en t
 bestseller| s
 bestärk|en t te
 bestärkt| e
@@ -1960,7 +1945,6 @@ beweis| e en es
 bew|eisen eis eise eist ies iesen
 bew|erben arb arben erbe irb irbt orben
 bewerber| n s
-bewerberin| nen
 bewerbung| en
 bew|erfen orfen
 bewerkstellig|en t
@@ -2054,7 +2038,6 @@ biographische| n
 biologe| n
 biologisch| e em en er es
 biologische| n
-biotop| e
 birke| n
 birne| n
 bisch|of ofs öfe öfen
@@ -2127,7 +2110,6 @@ bogen| s
 bohle| n
 bohne| n
 |bohren bohrt bohrte gebohrt
-bohrmaschine| n
 bohrung| en
 bombardier|en t
 bombe| n
@@ -2148,7 +2130,6 @@ bote| n
 botschaft| en
 botschafter| n s
 boulevard| s
-boutique| n
 box| en
 |boxen box boxt geboxt
 boy| s
@@ -2166,7 +2147,6 @@ brasilianisch| e en er es
 brasilianische| n
 brasilien| s
 |braten brate brät gebraten
-bratkartoffel| n
 bratw|urst ürste
 br|auch auche äuche äuchen
 brauchbar| e en er es
@@ -2176,7 +2156,6 @@ braue| n
 |brauen braust braut gebraut
 brauerei| en
 braun| e em en er es s
-braunbär| en
 braune| n
 braunschweig| s
 br|aut äute
@@ -2236,7 +2215,6 @@ bulgarien| s
 bulgarisch| e en er
 bulgarische| n
 bulle| n
-bummel|n 
 |bumsen bumst gebumst
 bund| e es
 bundesdeutsch| e en
@@ -2357,7 +2335,6 @@ cup| s
 cäsar| s
 d|ach aches achs ächer ächern
 |dachen dach dacht dachte dachten dachtest dachtet gedacht
-daherkomm|en t
 dahingehen| d
 dahin|stellen gestellt
 damalig| e en er es
@@ -2381,7 +2358,6 @@ dar|legen gelegt legt legte zulegen
 darlehen| s
 darm| s
 dar|stellen gestellt stelle stellt stellte stellten zustellen
-darstellend| e en
 darsteller| n
 darstellung| en
 dasein| s
@@ -2483,8 +2459,6 @@ designer| n s
 dessert| s
 detail| s
 detektiv| e
-detektor| en
-determinier|en t
 |deuten deute deutet deutete deuteten gedeutet
 deutlich| e em en er ere es sten
 deutliche| n
@@ -2587,7 +2561,6 @@ doktor| anden s
 doktorand| en
 dokument| e en s
 dokumentarfilm| e
-dokumentarisch| e en
 dokumentation| en
 dokumentier|en t te ten
 dokumentiert| e en
@@ -2709,11 +2682,9 @@ durch|kommen gekommen kommt zukommen
 durchl|aufen auf ief äuft
 durchleb|en t te
 durch|lesen gelesen liest zulesen
-durchleuchte|n t
 durch|machen gemacht macht
 durchmesser| n
 durchquer|en t te
-durch|ringen gerungen
 durchsage| n
 durchsage|n 
 durchschau|en t
@@ -2724,7 +2695,6 @@ durchschnittliche| n
 durch|setzen gesetzt setzt setzte setzten zusetzen
 durchsichtig| e en
 durch|spielen gespielt
-durchström|en t
 durchsuch|en t te ten
 durchsucht| e en
 durch|ziehen gezogen zieht zogen zuziehen
@@ -2946,7 +2916,6 @@ einnahme| n
 ein|nehmen genommen nahm nahmen nimmt zunehmen
 ein|ordnen geordnet ordnet zuordnen
 ein|packen gepackt zupacken
-ein|pflanzen gepflanzt
 ein|planen geplant zuplanen
 ein|rechnen gerechnet
 ein|reden geredet zureden
@@ -2968,7 +2937,6 @@ ein|schliessen geschlossen schliesst schloss zuschliessen
 einschlägig| e en er
 einschlägige| n
 ein|schneiden geschnitten schnitt schnitte schnitten
-einschneidend| e en
 einschnitt| e en
 ein|schreiben geschrieben
 ein|schreiten geschritten
@@ -3042,7 +3010,6 @@ eisig| e en er
 eiskalt| e en er es
 eit|el le
 eitelkeit| en
-eizelle| n
 ekel| n
 ekelhaft| e en er es
 ekelhafte| n
@@ -3056,7 +3023,6 @@ elegant| e en er es
 elegante| n
 elektrisch| e em en er es
 elektrische| n
-elektrode| n
 elektron| en
 elektronisch| e en er es
 elektronische| n
@@ -3070,7 +3036,6 @@ elfe| n
 eliminier|en t
 elisabeth| s
 elite| n
-elitär| e en
 elle| n
 elterlich| e en
 elterliche| n
@@ -3277,7 +3242,6 @@ ereigne|n t te ten
 ereignet| e en
 ereignete| n
 ereignis| se sen ses
-ereil|en t te
 erf|ahren ahre ahrene ahrenen ahrener ahrensten ahrt uhr uhren ährst ährt
 erfahrene| n
 erfahrung| en
@@ -3373,7 +3337,6 @@ erkunde|n  t te ten
 erkundet| e en
 erkundig|en e t te
 erkundigt| e
-erkälte|n t
 erkältung| en
 erkämpf|en t te ten
 erkämpft| e en
@@ -3581,10 +3544,8 @@ erzeugnis| se sen
 erzeugt| e en er
 erzeugte| n
 erz|iehen ieht ogen
-erziehend| e
 erzieher| n
 erzieherin| nen
-erzieherisch| e en
 erziel|en t te ten
 erzielt| e en
 erzielte| n
@@ -3645,7 +3606,6 @@ exekutiv| e
 exemplar| e en s
 exemplarisch| e
 exil| e s
-existentiell| e
 existenz| en
 existier|en e t te ten
 existierend| e en er es
@@ -3769,7 +3729,6 @@ faule| n
 faul|en  e t
 f|aust äuste äusten
 favorit| en
-faxe| n
 fax|en  e
 feature| s
 f|echten icht ocht
@@ -3780,12 +3739,10 @@ fee| n
 |fehlen fehle fehlens fehlst fehlt fehlte fehlten gefehlt
 fehlend| e em en er es
 fehlende| n
-fehlentscheidung| en
 fehler| n s
 fehlerfrei| e en
 fehlerhaft| e en er
 fehlerhafte| n
-fehlschl|ag äge
 fehlverhalten| s
 feier| n
 feierlich| e en er
@@ -3823,7 +3780,6 @@ ferse| n
 fertig| e en er es
 fertige| n
 |fertigen fertig fertige fertigt fertigte fertigten gefertigt
-fertiggericht| e
 fertiggestellt| e en
 fertigkeit| en
 fertig|stellen gestellt zustellen
@@ -3855,7 +3811,6 @@ fest|stellen gestellt stelle stellt stellte stellten zustellen
 feststellung| en
 festung| en
 fett| e en er es
-fettarm| e
 fette| n
 fette|n 
 fettig| e en
@@ -3976,7 +3931,6 @@ folge| n
 |folgen folge folgend folgst folgt folgte folgten gefolgt
 folgend| e em en er es
 folgende| n
-folgenschwer| e en
 folie| n
 folter| n
 |foltern folter foltert gefoltert
@@ -4037,7 +3991,6 @@ foul| s
 frage| n
 frageb|ogen ogens ögen
 |fragen frage fragend fragst fragt fragte fragten gefragt
-fragil| e
 fraglich| e en
 fragliche| n
 fragment| e en s
@@ -4186,7 +4139,6 @@ fällig| e en
 fällige| n
 |fälschen fälscht gefälscht
 |färben färbe färbt gefärbt
-föhn| en
 |fördern fördere fördert förderte förderten gefördert
 förderprogramm| e
 förderverein| s
@@ -4216,7 +4168,6 @@ gag| s
 gage| n
 galaxie| n
 galerie| n
-galerist| en
 galle| n
 game| s
 g|ang ange anges angs änge ängen
@@ -4346,7 +4297,6 @@ gefährdung| en
 gefährlich| e en er es ste sten
 gefährliche| n
 gefährlichste| n
-gefälligkeit| en
 gefällt| en
 gefälscht| e en er
 gefälschte| n
@@ -4560,7 +4510,6 @@ genie| s
 gen|iessen iesse iesst oss ossen
 genommen| e en
 genommene| n
-genormt| e
 genosse| n
 genossenschaft| en
 genre| s
@@ -4967,7 +4916,6 @@ graf| en
 graffiti| s
 grafik| en
 grafschaft| en
-grammatisch| e en
 granate| n
 grand| s
 grandios| e en er es
@@ -5033,7 +4981,6 @@ gr|und unde undes ünde ünden
 grundlage| n
 grundlegend| e en er es
 grundlegende| n
-grundregel| n
 grunds|atz ätze ätzen
 grundstück| e en es s
 grundsätzlich| e en er es
@@ -5229,7 +5176,6 @@ hengst| e
 henne| n
 henning| s
 henry| s
-herab|setzen gesetzt
 heranwachsend| e en
 heranwachsende| n
 heraus|arbeiten gearbeitet zuarbeiten
@@ -5242,7 +5188,6 @@ heraus|stellen gestellt stellt stellte zustellen
 herb| e en er stes
 herbe| n
 herbei|führen geführt zuführen
-herberge| n
 herbst| es
 herd| e en
 herde| n
@@ -5339,7 +5284,6 @@ hintergr|und unds ünde ünden
 hinterl|assen asse assenen asst iess iessen ässt
 hinterleg|en t te ten
 hinterlegt| e en
-hinterz|iehen ogen
 hinweis| e en es
 hin|weisen gewiesen weise weist wies zuweisen
 hin|ziehen gezogen zieht zog zuziehen
@@ -5356,11 +5300,8 @@ hitler| s
 hitzig| e en
 hobby| s
 h|och ochs ohe ohem ohen oher ohes öchste öchstem öchsten öchster öchstes öher öhere öherem öheren öherer öheres
-hochbegabt| e en
-hochbegabte| n
 hochburg| en
 hochdeutsch| e en
-hochdeutsche| n
 hochh|aus auses äuser äusern
 hochkarätig| e en
 hochrechnung| en
@@ -5399,7 +5340,6 @@ homöopathisch| e en
 homöopathische| n
 honecker| s
 hongkong| s
-honorier|en t
 hoppe|n 
 horde| n
 horizont| e
@@ -5407,8 +5347,6 @@ horizontal| e en er
 horizontale| n
 hormon| e en
 h|orn orne orns örner örnern
-horoskop| e
-horrend| e en
 hort| e en
 hose| n
 hospital| s
@@ -5480,7 +5418,6 @@ hölzern| e en er es
 hölzerne| n
 hörbar| en
 |hören gehört höre hörens hörst hört hörte hörten hörtest
-hörend| e
 hörer| n
 hörspiel| e en
 hübsch| e en er es
@@ -5497,7 +5434,6 @@ ic| s
 |ich deiner dich dir du er es euch ichs ihm ihn ihnen ihr ihrer meiner mich mir seiner sie uns unser wir
 ideal| e en er es
 ideale| n
-idealist| en
 idee| n
 identifizier|en e t te ten
 identifiziert| e en
@@ -5707,7 +5643,6 @@ irre| n
 irreführen| d
 irreführend| e en
 |irren geirrt irre irrst irrt irrte
-irritation| en
 irritier|en end t te
 irritiert| e
 irrt|um ümer ümern
@@ -5805,7 +5740,6 @@ jährig| e em en er es
 jährige| n
 jährlich| e en er es
 jährliche| n
-jämmerlich| e en
 jüdin| nen
 jüdisch| e em en er es
 jüdische| n
@@ -5976,7 +5910,6 @@ kinderlos| e en
 kindisch| e en
 kindlich| e en er
 kindliche| n
-kinetisch| e
 king| s
 kino| s
 kiosk| e
@@ -6030,7 +5963,6 @@ klient| en
 klima| s
 klimatisch| e en
 klimatische| n
-klimatisiert| en
 klinge| n
 klingel| n
 |klingeln geklingelt klingel klingelt klingelte
@@ -6091,7 +6023,6 @@ kohl|en  e
 kolbe| n
 kolleg| s
 kollege| n
-kollegial| e
 kollegin| nen
 kollektion| en
 kollektiv| e en er es s
@@ -6359,7 +6290,6 @@ kubikmeter| n
 kugel| n
 kugel|n 
 k|uh ühe ühen
-kuli| s
 kulinarisch| e en er es
 kulinarische| n
 kulisse| n
@@ -6388,7 +6318,6 @@ kurfürst| en
 kurier| e en
 kurier|en  e t
 kurios| e en er es
-kuriosität| en
 kurs| e en es
 kursier|en t ten
 kurve| n
@@ -6405,7 +6334,6 @@ kutsche| n
 kz| s
 käfer| n
 käfig| e en
-|kämmen gekämmt kämme
 |kämpfen gekämpft kämpfe kämpfend kämpfst kämpft kämpfte kämpften
 kämpfend| e en
 kämpfer| n
@@ -6538,7 +6466,6 @@ lebensgefährlich| e en
 lebenslang| e en er es
 lebenslange| n
 lebensmittel| n
-lebenswichtig| e en
 lebhaft| e en er es
 lebhafte| n
 leck| s
@@ -6566,7 +6493,6 @@ legitimier|en t te ten
 legitimiert| e en
 lehne| n
 |lehnen gelehnt lehne lehnst lehnt lehnte lehnten
-lehranstalt| en
 lehrb|uch ücher üchern
 lehre| n
 |lehren gelehrt lehre lehrt lehrte lehrten
@@ -6578,7 +6504,6 @@ lehrg|ang angs änge ängen
 lehrling| e en
 lehrpl|an ans äne änen
 lehrreich| e en
-lehrstelle| n
 lehrst|uhl ühle
 leib| e er es
 leib|en  e
@@ -6620,8 +6545,6 @@ leo| s
 |lernen gelernt lerne lernens lernst lernt lernte lernten
 lernend| e en
 lernende| n
-lernprozess| e
-lernziel| e
 lesbe| n
 lesbisch| e en es
 lesbische| n
@@ -6677,13 +6600,11 @@ limit| s
 limitier|en t te ten
 limitiert| e en
 limitierte| n
-limonade| n
 limousine| n
 linde| n
 |lindern gelindert lindert
 linear| e en er es
 lineare| n
-linguist| en
 linie| n
 link| e em en er es
 linke| n
@@ -6731,7 +6652,6 @@ lose| n r s
 |losen gelost los lose lost
 losg|ehen egangen eht ing
 los|lassen gelassen lässt zulassen
-los|lösen gelöst
 lotterie| n
 lp| s
 ludwig| s
@@ -6991,7 +6911,6 @@ messwert| e en
 metall| e en s
 metallisch| e en es
 metapher| n
-meteorologe| n
 meter| n
 methode| n
 methodisch| e en
@@ -7053,7 +6972,6 @@ missbraucht| e en
 miss|en  t
 misserfolg| e en
 missf|allen iel ällt
-missglück|en t te ten
 misshandel|n t te ten
 misshandelt| e en
 misshandlung| en
@@ -7251,8 +7169,6 @@ mässige| n
 |mässigen gemässigt mässig mässige
 möbel| n
 möbel|n 
-möblier|en t te
-möbliert| e
 |mögen gemocht mag magst mochte mochten möchte möchten möchtest möchtet möge mögest mögt
 möglich| e em en er es stes
 mögliche| n
@@ -7280,7 +7196,6 @@ münze| n
 |münzen gemünzt münze
 m|üssen uss usst usste ussten usstet üsse üsst üsste üssten üsstest üsstet
 mütze| n
-nach|ahmen geahmt zuahmen
 nachbar| n
 nachbarin| nen
 nachbildung| en
@@ -7312,7 +7227,6 @@ nachname| n
 nachricht| en
 nachruf| e
 nach|schauen geschaut zuschauen
-nach|schlagen geschlagen
 nach|sehen gesehen zusehen
 nachstehend| e en
 nachstehende| n
@@ -7418,10 +7332,8 @@ neuheit| en
 neuigkeit| en
 neuling| e en
 neuregelung| en
-neurologe| n
 neurologisch| e en
 neurologische| n
-neuronal| e en
 neuseeland| s
 neuste| n
 neutral| e em en er es
@@ -7737,7 +7649,6 @@ pastor| en s
 pate| n
 patent| e en s
 patente| n
-patentier|en t te ten
 patient| en
 patientin| nen
 patriarchat| s
@@ -7750,7 +7661,6 @@ pause| n
 pause|n 
 pausier|en t
 pavillon| s
-pazifist| en
 pc| s
 pedal| e en
 peinlich| e en er es
@@ -7767,7 +7677,6 @@ pension| en
 pensioniert| e en er
 perfekt| e em en er es
 perfekte| n
-perfektionier|en t
 periode| n
 periodisch| e en
 perle| n
@@ -7788,7 +7697,6 @@ persönlich| e em en er es
 persönliche| n
 persönlichkeit| en
 peru| s
-peruanisch| e en
 pervers| e en er es
 perverse| n
 perücke| n
@@ -7840,8 +7748,6 @@ phase| n
 philharmoniker| n
 philip| s
 philipp| s
-philologe| n
-philologisch| e en
 philosoph| en
 philosophie| n
 philosophisch| e en er es
@@ -7859,7 +7765,6 @@ phänomen| e en s
 pi| s
 pianist| en
 piano| s
-pick|en t
 pier| s
 pilger| n
 pilger|n 
@@ -7991,7 +7896,6 @@ preis| e en es
 |preisen gepriesen preis preise preiset preist pries priest
 preis|geben gegeben gibt zugeben
 preisgekrönt| e en
-preisgünstig| e
 preiswert| e en er es
 prekär| e en er
 prekäre| n
@@ -8032,7 +7936,6 @@ produzent| en
 produzier|en e t te ten
 produziert| e en es
 produzierte| n
-profan| e en
 professionell| e em en er es
 professionelle| n
 professor| en s
@@ -8092,7 +7995,6 @@ prozess| e en es
 prozessor| en
 prächtig| e en er es
 prächtige| n
-prädestinier|en t
 |prägen geprägt prägend prägt prägte prägten
 prägend| e en
 prägung| en
@@ -8102,7 +8004,6 @@ prämiert| e en
 prämisse| n
 präparat| e en
 präparier|en t te ten
-präposition| en
 präsent| e en er
 präsentation| en
 präsentier|en e t te ten
@@ -8375,8 +8276,6 @@ reiz| e en
 reizend| e en
 reizende| n
 reizvoll| e en er
-reklamation| en
-reklamier|en t
 rekonstruier|en t te ten
 rekonstruiert| e en
 rekonstruktion| en
@@ -8430,7 +8329,6 @@ residenz| en
 resistent| e en
 resolution| en
 respekt| s
-respektab|el le len
 respektier|en e t
 respektvoll| e en er
 ressort| s
@@ -8449,7 +8347,6 @@ reuter| s
 revier| e en s
 revision| en
 revolution| en
-revolutionier|en t
 revolutionär| e en er es
 revolutionäre| n
 rezension| en
@@ -8593,7 +8490,6 @@ rückmeldung| en
 rückschl|ag äge ägen
 rücksichtslos| e en er
 rückst|and ände änden
-rückständig| e en
 rücktritt| s
 rückwirkend| e
 rückzahlung| en
@@ -8821,7 +8717,6 @@ schluck| e en
 |schlucken geschluckt schluck schlucke schluckt schluckte
 schlummer|n  t
 schl|uss üsse üssen
-schläfe| n
 schläger| n
 schlägerei| en
 |schlüpfen geschlüpft schlüpft schlüpfte
@@ -8898,7 +8793,6 @@ schreck|en  ens t te
 schrecklich| e en er es ste sten
 schreckliche| n
 |schreiben geschrieben schreibe schreibens schreibst schreibt schrieb schrieben schriebst
-schreibende| n
 schreiber| s
 schreibmaschine| n
 schreibtisch| e
@@ -9042,7 +8936,6 @@ schönheit| en
 schönste| n
 |schöpfen geschöpft schöpft schöpfte schöpften
 schöpfer| s
-schöpferisch| e en
 schöpfung| en
 schüchtern| e en er
 schüler| n s
@@ -9255,7 +9148,6 @@ solch| e em en er es
 solche| n
 soldat| en
 solidarisch| e en es
-solidarisier|en t
 solide| n r s
 solist| en
 soll| s
@@ -9803,7 +9695,6 @@ süss| e em en er es este esten
 süsse| n
 süss|en  e
 süssigkeit| en
-tabellarisch| e
 tabelle| n
 tablette| n
 tabu| s
@@ -9835,7 +9726,6 @@ tapete| n
 tapfer| e en er
 tapfere| n
 tarif| e en s
-tariflich| e en
 |tarnen getarnt tarnt
 tasche| n
 tasse| n
@@ -9870,7 +9760,6 @@ technologie| n
 technologisch| e en er
 technologische| n
 teddy| s
-teddybär| en
 tee| s
 teenager| n s
 teich| e en es
@@ -10021,7 +9910,6 @@ traktor| en
 tram| s
 transaktion| en
 transfer| s
-transferier|en t
 transformation| en
 transparent| e en er es
 transparente| n
@@ -10064,7 +9952,6 @@ trick| s
 trieb| e en
 triebwerk| e en
 |triefen getroffen trieft
-triftig| en
 trikot| s
 |trinken getrunken trank tranken trinke trinkst trinkt tränke tränken
 trinkgeld| er
@@ -10135,7 +10022,6 @@ tätige| n
 |tätigen getätigt tätig tätige tätigt
 tätigkeit| en
 tätowier|en t te
-tätowierung| en
 |täuschen getäuscht täusche täuschend täuscht täuschte
 täuschung| en
 tödlich| e em en er es
@@ -10223,7 +10109,6 @@ umstritten| e en er es
 umstrittene| n
 umstrukturierung| en
 umständlich| e er
-um|tauschen getauscht
 um|wandeln gewandelt wandelt zuwandeln
 umweg| e en
 umweltfreundlich| e en er
@@ -10246,7 +10131,6 @@ unbegrenzte| n
 unbegründet| e
 unbekannt| e em en er es
 unbekannte| n
-unbemannt| e en
 unbequem| e en er
 unbequeme| n
 unberechtigt| e en
@@ -10447,7 +10331,6 @@ unveröffentlicht| e en
 unvollständig| e en er
 unvollständige| n
 unvorstellbar| e en
-unwahr| e
 unwahrscheinlich| e en er
 unwesentlich| e en
 unwetter| n s
@@ -10523,7 +10406,6 @@ veranstaltung| en
 verantworte|n t te
 verantwortlich| e en er
 verantwortliche| n
-verantwortungsbewusst| e
 verantwortungsvoll| e en er
 verarbeite|n  t te ten
 verarbeitet| e en
@@ -10545,7 +10427,6 @@ verbesserung| en
 verb|iegen ogen
 verb|ieten iete ietet ot oten
 verb|inden and anden inde indet unden ände änden
-verbindend| e en es
 verbindlich| e en er es
 verbindliche| n
 verbindlichkeit| en
@@ -10706,7 +10587,6 @@ vergrösser|n t te ten
 vergrössert| e en
 vergrösserte| n
 vergünstigung| en
-vergüte|n t
 vergütung| en
 verhafte|n t te ten
 verhaftet| e en
@@ -10726,7 +10606,6 @@ verheirate|n t te ten
 verheiratet| e en er
 verheiratete| n
 verh|elfen alf alfen ilft olfen
-verherrlich|en t
 verhinder|n e t te ten
 verhindert| e en
 verhinderte| n
@@ -10748,7 +10627,6 @@ verkehr| s
 verkehr|en  e t te ten
 verkehrt| e en
 verkehrte| n
-verk|ennen annt ennt
 verklag|en t te
 verklagt| e
 verkleide|n t te ten
@@ -10784,7 +10662,6 @@ verl|auf aufe aufs äufe
 verl|aufen auf aufe aufenen ief iefen äuft
 verlaufend| e en
 verlaufende| n
-verleb|en te
 verleg|en t te ten
 verleger| n s
 verlegt| e en
@@ -10824,7 +10701,6 @@ vermarkte|n t
 vermehr|en t te ten
 vermehrt| e en er
 vermehrte| n
-vermeidbar| e en
 verm|eiden eide eidet ied ieden
 vermeintlich| e en er es
 vermeintliche| n
@@ -10885,7 +10761,6 @@ verpflichtung| en
 verpiss|en t
 verprügel|n t te
 verprügelt| e
-verpuff|en t
 verrat| s
 verr|aten at ate atet iet ieten ät ätst
 verrechne|n t
@@ -10939,12 +10814,10 @@ verschlüssel|n t te ten
 verschlüsselt| e en
 verschlüsselte| n
 verschm|elzen ilzt olzen
-verschmutz|en t te
 verschmutzung| en
 verschoben| e en
 verschollen| e en
 verschon|en t
-verschreck|en t
 verschr|eiben eibt ieb ieben
 verschulde|n t te ten
 verschuldet| e en
@@ -11180,7 +11053,6 @@ video| s
 viech| er
 viel| e em en er es
 vielfach| e en er es
-vielfache| n
 vielfältig| e en er es
 vielfältige| n
 vielschichtig| e en er
@@ -11231,7 +11103,6 @@ vollwertig| e en er es
 vollz|iehen ieht og ogen
 vollzogen| e en
 volumen| s
-voran|bringen zubringen
 vorangegangen| e en
 vorangegangene| n
 vorange|hen gangen ht
@@ -11317,7 +11188,6 @@ vorkommend| e en
 vorkommende| n
 vorkommnis| se sen
 vorlage| n
-vor|leben gelebt
 vor|legen gelegt legt legte zulegen
 vorlese| n
 vor|lesen gelesen las liest zulesen
@@ -11359,7 +11229,6 @@ vorstehend| e en
 vor|stellen gestellt stelle stellst stellt stellte stellten zustellen
 vorstellung| en
 vorst|oss össe
-vor|stossen zustossen
 vorsätzlich| e en er
 vorsätzliche| n
 vorteil| e en s
@@ -11417,8 +11286,6 @@ wahrscheinlichkeit| en
 waise| n
 wal| e en es s
 w|ald alde aldes älder äldern
-waldorfschule| n
-walisisch| en
 walle|n  t
 walter| s
 walze| n
@@ -11440,12 +11307,10 @@ ware| n
 w|arm arme armem armen armer armes ärmer ärmere ärmeren ärmste ärmsten
 warme| n
 |warnen gewarnt warne warnt warnte warnten
-warnstreik| s
 warnung| en
 warte| n
 |warten gewartet warte wartend wartens wartest wartet wartete warteten
 wartend| e en
-warteschlange| n
 wartezeit| en
 waschbär| en
 |waschen gewaschen wasche wusch wäscht
@@ -11462,8 +11327,6 @@ wechselnd| e em en er
 wechselnde| n
 |wecken geweckt wecke weckt weckte weckten
 weg| e en es s
-weg|denken zudenken
-weg|fahren gefahren
 weg|fallen fällt gefallen
 weg|gehen gegangen geht zugehen
 weg|kommen gekommen kommt zukommen
@@ -11505,7 +11368,6 @@ weisung| en
 weit| e em en er ere erem eren erer eres es este esten
 weite| n
 |weiten geweitet weite weitet weitete weiteten
-weiter|bilden gebildet zubilden
 weiterbildung| en
 weitere| n
 weiterentwickel| n t te
@@ -11533,7 +11395,6 @@ welle| n
 welle|n 
 wellenlänge| n
 welt| en
-weltbekannt| e en
 weltberühmt| e en
 weltlich| e en er es
 weltliche| n
@@ -11619,7 +11480,6 @@ wiederhol|en e st t te ten
 wiederholt| e em en er es
 wiederholte| n
 wiederholung| en
-wiederkehren| d
 wiederkehrend| e en er es
 wiederkehrende| n
 wieder|kommen gekommen kommt zukommen
@@ -11697,12 +11557,9 @@ wohle| n
 wohlhabend| e en er
 wohlhabende| n
 wohlstand| es s
-wohltuend| e
 |wohnen gewohnt wohne wohnens wohnst wohnt wohnte wohnten
-wohnend| e en
 wohngebiet| e en
 wohngebäude| n
-wohngemeinschaft| en
 wohnh|aus auses äuser äusern
 wohnheim| e
 wohnmobil| e
@@ -11758,7 +11615,6 @@ württemberg| s
 württembergisch| e en er
 württembergische| n
 |würzen gewürzt würze
-würzig| e en
 wüst| e en
 wüste| n
 |wüten gewütet wütend wütet wütete
@@ -11941,7 +11797,6 @@ zunge| n
 zu|ordnen geordnet ordnet zuordnen
 zuordnung| en
 zu|rechnen gerechnet zurechnen
-zurecht|finden zufinden
 zurecht|kommen kommt zukommen
 zurück|bleiben bleibt geblieben
 zurück|bringen gebracht zubringen
@@ -11979,7 +11834,6 @@ zusammenbruch| s
 zusammen|fassen fassend fasst gefasst zufassen
 zusammenfassend| e
 zusammenfassung| en
-zusammen|fügen gefügt
 zusammen|führen geführt zuführen
 zusammengefasst| en
 zusammengeschlossen| en
@@ -11994,7 +11848,6 @@ zusammen|kommen gekommen kamen kommt
 zusammenk|unft ünfte ünften
 zusammenleben| s
 zusammen|legen gelegt
-zusammenpass|en t
 zusammen|schlagen geschlagen
 zusammen|schliessen geschlossen zuschliessen
 zusammenschl|uss usses üsse
@@ -12004,7 +11857,6 @@ zusammen|stellen gestellt stellt zustellen
 zusammenstellung| en
 zusammenst|oss össe össen
 zusammen|tragen getragen zutragen
-zusammen|wachsen gewachsen
 zus|atz ätze ätzen
 zu|schauen geschaut schaut zuschauen
 zuschauer| n s
@@ -12012,7 +11864,6 @@ zuschl|ag äge
 zu|schlagen geschlagen schlägt zuschlagen
 zu|schneiden geschnitten schnitt
 zu|schreiben geschrieben schreibt zuschreiben
-zuschrift| en
 zusch|uss üsse üssen
 zu|sehen gesehen sah sieht zusehen
 zu|setzen gesetzt
@@ -12054,7 +11905,6 @@ zweig| e en es
 zweig|en  e t
 zweijährig| e en er es
 zweijährige| n
-zweisprachig| e en
 zweit| e em en er es
 zweite| n
 zweitligist| en
@@ -12090,7 +11940,6 @@ zügel|n
 zügig| e en
 |zünden gezündet zünde zündet zündete zündeten
 zürich| s
-ächz|en t
 ägypten| s
 ägyptisch| e en er
 ähnel|n t te ten
@@ -12144,7 +11993,6 @@ zürich| s
 überdach|en t te ten
 überdacht| e en
 überd|enken achte achten
-überdimensional| en
 überdurchschnittlich| e en
 übereinkommen| s
 übereinstimm|en end t
