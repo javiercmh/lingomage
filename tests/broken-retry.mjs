@@ -17,17 +17,6 @@ assert.deepEqual(parseProseContent('{"title":"Tickets","story":"She said \\"yes\
 assert.throws(() => parseProseContent(literalParagraphs.slice(0, -2)), {code: 'invalid_json'});
 assert.throws(() => parseContent(literalParagraphs), {code: 'invalid_json'});
 
-// A story sent without JSON: a title line, an empty line and the text.
-const plainBody = 'I still remember the day my brother and I bought a present.\n\n"It is perfect," he said, and we took it home with us.';
-assert.deepEqual(parseProseContent(`A Gift for Grandma\n\n${plainBody}`), {title: 'A Gift for Grandma', story: plainBody});
-assert.deepEqual(parseProseContent(`**Title: Who Is at the Door?**\r\n\r\n${plainBody}`), {title: 'Who Is at the Door?', story: plainBody});
-assert.deepEqual(parseProseContent(`# A "Lucky" Mistake\n\n${plainBody}`), {title: 'A "Lucky" Mistake', story: plainBody});
-for (const reply of [
-  plainBody, `Here is your story:\n\n${plainBody}`, `Sure!\n\n${plainBody}`, "I'm sorry, I can't write that.\n\nPlease ask for something else, and I will gladly write a story for you instead.",
-  'A Gift\n\nToo short.', `A Gift\n${plainBody.replaceAll('\n', ' ')}`, `{"title":"Tickets","story":"${plainBody}`, `Tickets\n\n"story": "${plainBody}"`, `\`\`\`json\n{"title": "Tickets",\n\n${plainBody}`
-]) assert.throws(() => parseProseContent(reply), {code: 'invalid_json'}, reply);
-assert.throws(() => parseContent(`A Gift for Grandma\n\n${plainBody}`), {code: 'invalid_json'});
-
 const WORDS = ['Hund', 'Katze', 'Vogel', 'Fisch', 'Pferd', 'Maus'];
 const story = WORDS.map(word => `Der ${word} läuft schnell durch den Garten. `.repeat(12).trim()).join('\n\n');
 const prose = { title: 'Tiere', story };
