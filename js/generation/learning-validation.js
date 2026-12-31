@@ -25,7 +25,17 @@ export function parseContent(raw, { repairBrackets = false } = {}) {
     throw Object.assign(new Error('The response was not valid JSON. Explicitly retry or discard this request.'), { code: 'invalid_json' });
   }
 }
-// Model prose sometimes contains literal paragraph breaks inside JSON strings.
+// Some models answer a prose request with the story itself: a title line, an empty line and the text. Only that
+// shape is read. A first line ending like a sentence or an introduction is not a title, and anything that looks
+// like a JSON reply stays one, so a broken or cut-off object is never shown as a story.
+function plainProse(raw) {
+  const text = String(raw).trim().replace(/\r\n?/g, '\n');
+  if (/^[{\[`]|"(?:title|story)"\s*:/.test(text)) return;
+  const [, first = '', rest = ''] = /^([^\n]*)\n[ \t]*\n([\s\S]*)$/.exec(text) || [];
+  const title = first.replace(/^#+\s*|\*\*|__/g, '').replace(/^title:\s*/i, '').trim(), story = rest.trim();
+  if (title && title.length <= 100 && !/[.,:;!。、，：；！]$/.test(title) && story.length >= 80) return { title, story };
+}
+// Model prose sometimes contains literal paragraph breaks inside JSON strings, or comes without JSON at all.
 export function parseProseContent(raw) {
   try { return parseContent(raw); }
   catch (error) {
@@ -34,8 +44,10 @@ export function parseProseContent(raw) {
     const escaped = text.replace(/"(?:\\[\s\S]|[^"\\])*"/g, quoted =>
       quoted.replace(/\\[\s\S]|[\r\n\t]/g, token =>
         token.length === 1 ? JSON.stringify(token).slice(1, -1) : token));
-    if (escaped === text) throw error;
-    return parseContent(escaped);
+    if (escaped !== text) try { return parseContent(escaped); } catch { /* not an object with line breaks */ }
+    const plain = plainProse(text);
+    if (plain) return plain;
+    throw error;
   }
 }
 const CLOSERS = { '{': '}', '[': ']' };
