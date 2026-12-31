@@ -37,7 +37,9 @@ for (const [language, easy, hard] of [
 for (const word of ['buscarla', 'dándole', 'dímelo', 'hazlo', 'dale', 'hacerlo']) assert.equal(lists.es.words.lookup(word).level, 1, word);
 assert.equal(lists.es.words.lookup('etiquetarlo').level, lists.es.words.lookup('etiquetar').level, 'never easier than the verb'); assert.equal(lists.es.words.lookup('hola').level, 0);
 for (const word of ['ayúdame', 'vete', 'levantarse']) assert.equal(lists.es.words.lookup(word).level, 0, word);
-for (const word of ['suerte', 'velas', 'ídolo', 'corrales', 'escaparate', 'caminante']) assert.ok(lists.es.words.lookup(word).level > 0, word);
+for (const [word, lemma] of [['suerte', 'suerte'], ['velas', 'vela'], ['ídolo', 'ídolo'], ['corrales', 'corral'], ['escaparate', 'escaparate'], ['caminante', 'caminante']]) assert.equal(lists.es.words.lookup(word).lemma, lemma);
+// Everyday words that are rare in the frequency list still have a level.
+for (const [language, words] of [['de', ['Stadtplan', 'Reisebüro', 'Jugendherberge']], ['es', ['esquiar', 'bañador']]]) for (const word of words) assert.ok(lists[language].words.lookup(word).level < 3, word);
 // Names never count as vocabulary: from the plan in every language, by their capitals where nouns have none.
 {
   const de = analyzeText('Özdemir wartet. Özdemirs Karton ist da.', 'de', 'A1', lists.de, {names: ['Özdemir']});

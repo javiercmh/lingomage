@@ -28,14 +28,12 @@ abon|ar a ado ados ando ará o
 abono| s
 abord|ar a ada ado ados amos an ando aron ará e en o ó
 abor|igen ígenes
-aborre|cer ce zco
 abort|ar a ado o
 aborto| s
 abra| s
 abra|zar ce cé za zaba zada zado zados zamos zan zando zaron zo zó
 abrazo| s
 abrevia|r da do
-abreviatura| s
 abrig|ar ada ado o
 abrigo| s
 ab|rir ierta iertas ierto iertos ra ramos ran ras re ren res rid riendo riera rieran rieron rimos riremos rirá rirán riré riría riste rió ro rí ría rían rís
@@ -99,6 +97,7 @@ acercamiento| s
 acer|car ca caba caban cado camos can cando cara caron cará caría cas co có que quen ques qué
 acero| s
 ac|ertar ertada ertadas ertado ertados ertó ierta iertan ierto
+acertijo| s
 acierto| s
 aclama|r da do dos
 aclaraci|ón ones
@@ -157,6 +156,7 @@ acuátic|o a as os
 acuñ|ar a ada ado ó
 acústica| s
 acústic|o a as os
+adaptable| s
 adaptaci|ón ones
 adapt|ar a ada adas ado ados amos an ando aron e en ó
 adecua|r da das do dos
@@ -178,6 +178,7 @@ adictiv|o a as
 adict|o a as os
 adinera|r da das do dos
 ad|ir a an e en es idas o
+adivinanza| s
 adivin|ar a ado an ando as e en o ó
 adivin|o a as os
 adjetiv|ar o
@@ -212,8 +213,8 @@ aduana| s
 aduana|r  s
 aduaner|o a as os
 adu|cir ce cen ciendo jo
-adulador| es
 adult|o a as os
+adverbio| s
 adversario| s
 adversidad| es
 advers|o a as os
@@ -259,6 +260,7 @@ afroamerican|o a os
 afront|ar a ado an ando ó
 af|án anes
 af|ín ines
+agach|ar a ado ó
 agarrado| s
 agarr|ar a aba ada ado ados amos an ando aron as aste e en es o é ó
 agarre| s
@@ -287,6 +289,7 @@ agresiv|o a as os
 agresi|ón ones
 agresor| es
 agricultor| es
+agri|o a
 agropecuari|o a as os
 agrupaci|ón ones
 agrup|ar a adas ado ados an ando aron ó
@@ -328,7 +331,7 @@ albañil| es
 alberg|ar a aba ado an ando ará ue ues ó
 albergue| s
 alborot|ar ado o
-albóndiga| s
+alcachofa| s
 alcalde| s
 alcaldía| s
 alcance| s
@@ -357,7 +360,6 @@ alerta| s
 alert|ar a ado an ando as ó
 aleta| s
 alfabeto| s
-alfajor| es
 alfombra| s
 alfombra|r  s
 alga| s
@@ -374,7 +376,6 @@ alimentici|o a as os
 alimento| s
 alineaci|ón ones
 aline|ar a ada adas ado ados an aron ó
-alisa|r  do
 alivi|ar a ada ado ados e o
 allanamiento| s
 allan|ar a ado ando aron ó
@@ -384,6 +385,7 @@ alma| s
 almacen|ar a ada adas ado ados an ando es
 almac|én enes
 almagr|ar o
+almeja| s
 almendra| s
 almirante| s
 almohada| s
@@ -391,6 +393,7 @@ alm|orzar orzamos orzando uerzo
 almuerzo| s
 alojamiento| s
 aloj|ar a aba ada adas ado ados an ó
+alpin|o a
 alquil|ar a aba ada ado ados amos an ando o ó
 alquiler| es
 alrededor| es
@@ -409,12 +412,10 @@ altura| s
 alucinaci|ón ones
 alucinante| s
 alucin|ar a ado ando o
-alud| es
 alud|ir e en es ida ido idos iendo ió ía
 alumbra|r  do
 alumn|o a as os
 alusi|ón ones
-aluvi|ón ones
 alza| s
 alzado| s
 alzamiento| s
@@ -423,7 +424,6 @@ alérgic|o a as os
 ama| s
 amable| s
 amad|o a as os
-amamanta|r ndo
 amane|cer ce ceres cido ciendo ció zca
 amante| s
 am|ar a aba aban abas ada adas ado ados amos an ando ara aron ará arás aré aría as aste e emos en es o é ó
@@ -433,7 +433,6 @@ amarg|o a as os
 amarillent|o a as
 amarill|o a as os
 amarr|ar a ada ado ados as e es
-amasa|r do
 amateur| s
 amazona| s
 amazónic|o a as os
@@ -441,6 +440,7 @@ ambicion|ar es
 ambicios|o a as os
 ambici|ón ones
 ambiental| es
+ambientalista| s
 ambient|ar ada ado e es
 ambiente| s
 ambigu|o a as os
@@ -475,7 +475,6 @@ ampl|iar iada iadas iado iados iamos iando iaron iará ió ía ían íe
 ampli|o a as os
 ampolla| s
 ampolla|r  s
-amuebla|r do
 ana| s
 anal| es
 analfabet|o a as os
@@ -543,11 +542,9 @@ anticonceptiv|o a as os
 anticua|r da das do dos
 anticuerpo| s
 antidemocrátic|o a as os
-antidepresivo| s
 antigu|ar a as o
 antigu|o a as os
 antigüedad| es
-antioxidante| s
 antipátic|o a
 antisemita| s
 antisocial| es
@@ -691,7 +688,6 @@ armamento| s
 arm|ar a aba ada adas ado ados amos an ando aron as e en es o é ó
 armario| s
 armeni|o a as os
-armonios|o a
 armonía| s
 armónica| s
 armónic|o a as os
@@ -750,6 +746,7 @@ art|ículo  ículos
 artífice| s
 artístic|o a as os
 arzobispo| s
+arándano| s
 as| es
 asa| s
 asado| s
@@ -807,7 +804,6 @@ asombros|o a as os
 asp|ar a as e en
 aspecto| s
 aspiraci|ón ones
-aspirador| a
 aspirante| s
 aspir|ar a aba ado amos an ando e o
 aspirina| s
@@ -818,6 +814,7 @@ astillero| s
 astro| s
 astronauta| s
 astronómic|o a as os
+astrólogo| s
 astrónomo| s
 asturian|o a as os
 astut|o a os
@@ -842,7 +839,6 @@ at|ender endemos enderemos enderá enderán endida endidas endido endidos endien
 atentado| s
 atent|ar a ado ados an ando as e en o
 atent|o a as os
-atenua|r da
 ate|o a os
 aterrador| a as es
 aterra|r  da do dos
@@ -888,7 +884,6 @@ auditoría| s
 audífono| s
 august|o a
 aula| s
-aullido| s
 aument|ar a aba aban ada ado ados amos an ando ara aran aron ará arán aría arían e en o ó
 aumento| s
 a|un ún
@@ -900,7 +895,6 @@ ausent|ar e es ó
 ausente| s
 auspici|ar a ada ado o
 auspicio| s
-auster|o a
 austral| es
 australian|o a as os
 austriac|o a os
@@ -953,6 +947,7 @@ avería| s
 avestru|z ces
 ave|zar ces
 aviador| es
+avioneta| s
 avis|ar a aba ado ados amos an ando aremos aron ará as e en o é ó
 aviso| s
 avispa| s
@@ -1026,6 +1021,7 @@ banco| s
 banda| s
 bandeja| s
 bandera| s
+banderita| s
 bandido| s
 bando| s
 banquero| s
@@ -1057,6 +1053,7 @@ barricada| s
 barrido| s
 barril| es
 barrio| s
+barrita| s
 barro| s
 barroc|o a os
 bar|ón ones
@@ -1081,7 +1078,6 @@ batall|ón ones
 bate| s
 batería| s
 batido| s
-batidor| a
 bat|ir a as e en es ida ido idos iendo ió o
 bautismo| s
 bautiz|ar ada ado ados aron o ó
@@ -1093,6 +1089,7 @@ baz|o a as
 bañ|ar a aba ada adas ado ados an ando as e o
 baño| s
 beat|o a
+bebedor| es
 beb|er a an as e emos en eré es ida idas ido iendo ieron ió o í ía ían
 bebida| s
 bebé| s
@@ -1113,6 +1110,7 @@ beneficios|o a as os
 bengala| s
 benign|o a os
 benéfic|o a as os
+berenjena| s
 bernard|o a
 bes|ar a aba ado amos an ando aron as aste e en es o é ó
 beso| s
@@ -1152,12 +1150,12 @@ blanc|o a as os
 bland|ir a as iendo o
 bland|o a as os
 blanque|ar a o
-blanquecin|o a
 blindado| s
 blinda|r da das do dos
 blo|car que ques
 bloque| s
 bloqueado| s
+bloqueador| es
 bloque|ar a aba ada adas ado ados an ando aron e en o ó
 bloqueo| s
 blusa| s
@@ -1315,7 +1313,6 @@ búsqueda| s
 c| es
 ca| s
 cabal| es
-cabalga|r  ndo
 caballero| s
 caballería| s
 caballito| s
@@ -1327,6 +1324,7 @@ cabell|ar o
 cabello| s
 |caber cabe cabemos caben cabida cabría cabía cupo quepa quepan
 cabeza| s
+cabezazo| s
 cabildo| s
 cabina| s
 cable| s
@@ -1335,6 +1333,8 @@ cabra| s
 cabre|ar a ada ado o
 cabrer|o a
 cabr|ón ona ones
+cacahuate| s
+cacahuete| s
 cacerola| s
 cacería| s
 cach|ar a as e o é
@@ -1363,6 +1363,7 @@ cala| s
 calabaza| s
 calabozo| s
 calamar| es
+calambre| s
 calamidad| es
 cal|ar a ada ado as e o ó
 calavera| s
@@ -1374,6 +1375,7 @@ calda| s
 caldera| s
 caldo| s
 calendario| s
+calentador| es
 cal|entar entaba entado entando entó ienta ientan iente ientes iento
 calentit|o a os
 calibr|ar ado e es
@@ -1458,10 +1460,12 @@ candidatura| s
 canel|o a
 canel|ón ones
 cangrejo| s
+canguro| s
 canin|o a os
 can|o a as
 canoa| s
 c|anon ánones
+canos|o a
 cans|ar a aba ada adas ado ados amos an ando aron aré as e es o é ó
 cantante| s
 cant|ar a aba aban ada adas ado ados amos an ando ara ares aron ará arán aré aría as e emos en es o é ó
@@ -1494,6 +1498,7 @@ capt|ar a ada adas ado ados an ando aron as e o ó
 captura| s
 captur|ar a ada adas ado ados an ando aron as e ó
 capucha| s
+capuchino| s
 capullo| s
 cap|ítulo  s ítulos
 car| es
@@ -1503,7 +1508,6 @@ caracol| es
 caracteriz|ar a aba ada adas ado ados an aron ó
 característica| s
 característic|o a as os
-caradura| s
 carajo| s
 caramelo| s
 caravana| s
@@ -1528,6 +1532,7 @@ cargo| s
 caribeñ|o a as os
 caricatura| s
 caricatura|r  s
+caricaturista| s
 caricia| s
 carismátic|o a os
 carita| s
@@ -1564,6 +1569,7 @@ carter|o a as
 cartilla| s
 cartograf|iar ía
 cartucho| s
+cartulina| s
 cart|ón ones
 car|ácter acteres
 casa| s
@@ -1624,18 +1630,19 @@ cav|o a as
 cayo| s
 caza| s
 cazador| a as es
+cazadora| s
 caz|ar a aba ado ados an ando as o
 caída| s
 caído| s
 caña| s
 cañada| s
 ca|ño na nas ños
-cañonazo| s
 cañ|ón ones
 caótic|o a os
 cebad|ar a o
 ceb|ar a ada ado o
 cebolla| s
+cebra| s
 ced|er a an e en erá es ida idas ido idos iendo ieron ió o ía
 cedro| s
 c|egar egado egados iega iegas iego
@@ -1657,6 +1664,7 @@ cementerio| s
 cemento| s
 cena| s
 cen|ar a ado amos ando as o é
+cenicero| s
 cenicient|o a
 ceniza| s
 ceniz|o a as
@@ -1696,6 +1704,7 @@ ceremonia| s
 ceremonial| es
 cereza| s
 cerezo| s
+cerilla| s
 cero| s
 cerrada| s
 cerradura| s
@@ -1715,13 +1724,15 @@ cerámic|o a as os
 ces|ar a ado an are aron ará e en ó
 cesi|ón ones
 cesta| s
+cesto| s
 cesáre|o a
 cha| s
 chaleco| s
 chalet| s
 challenge| s
-chamaco| s
-cham|án anes
+champiñ|ón ones
+chancho| s
+chancla| s
 chantaje| s
 chapa| s
 chap|ar a ado as o
@@ -1729,7 +1740,6 @@ chaqueta| s
 charco| s
 charla| s
 charl|ar a amos ando as es
-charlat|án anes
 chat|o a
 chaval| es
 chavo| s
@@ -1742,7 +1752,6 @@ chic|o a as os
 chile| s
 chilen|o a as os
 chilla|r  n ndo
-chill|ón ona ones
 chimenea| s
 chimpancé| s
 ching|ar a ada ado ados ando as o ue uen
@@ -1752,6 +1761,7 @@ chip| s
 chiquill|o a os
 chiquit|o a as os
 chisme| s
+chismos|o a
 chispa| s
 chisp|o a as
 chist|ar e es
@@ -1768,6 +1778,7 @@ chorrada| s
 chorro| s
 chot|o a
 choza| s
+chuleta| s
 chul|o a as os
 chupa| s
 chup|ar a aba ada ado an ando as e en o ó
@@ -1794,7 +1805,6 @@ cifrado| s
 cifra|r  da do dos s
 cigarrillo| s
 cigarro| s
-cigüeña| s
 cilindr|ar ada o
 cilindro| s
 cima| s
@@ -1812,7 +1822,7 @@ circul|ar a aba aban ado an ando ares aron e en o ó
 circundante| s
 circunscripci|ón ones
 circunstancia| s
-cirio| s
+ciruela| s
 cirugía| s
 cirujano| s
 cisc|ar o
@@ -1891,6 +1901,7 @@ cohete| s
 coincidencia| s
 coincid|ir a an e en ido iendo ieron imos ió o ía ían
 coj|o a as
+coj|ín ines
 coj|ón ones
 col| es
 cola| s
@@ -2136,7 +2147,6 @@ conf|esar esaba esado esando esaron esó iesa iesan iese ieso
 confesi|ón ones
 confiable| s
 conf|iar iaba iaban iada iado iados iamos iando iaron iaría iemos ié ió ía ían ías íe íen íes ío
-confidencia| s
 confidencial| es
 configuraci|ón ones
 configura|r  da do n ndo
@@ -2150,6 +2160,7 @@ conflicto| s
 conformado| s
 conform|ar a aba aban ada adas ado ados amos an ando aron aría e en es o ó
 conforme| s
+confortable| s
 confrontaci|ón ones
 confronta|r  do n
 confund|ir a amos an as e en es ida idas ido idos iendo ieron imos ió o í ía
@@ -2287,7 +2298,6 @@ contra|er e en jeron jo ída ídas ído
 contraparte| s
 contraproducente| s
 contrari|o a as os
-contrarrevolucionario| s
 contraseña| s
 contrast|ar a ada ado an ando e es
 contraste| s
@@ -2319,7 +2329,6 @@ conversaci|ón ones
 convers|ar a ado amos an ando e o ó
 conversi|ón ones
 convers|o a os
-convertible| s
 conv|ertir ertida ertidas ertido ertidos ertimos ertiremos ertirá ertirán ertirás ertiría ertirían ertiste ertí ertía ertían ierta iertan iertas ierte ierten iertes ierto irtamos irtiendo irtiera irtieran irtieron irtió
 convicci|ón ones
 convicto| s
@@ -2331,7 +2340,6 @@ convocatori|o a as
 convoy| es
 convulsion|ar es
 convulsi|ón ones
-cooperante| s
 cooper|ar a ado an ando en ó
 cooperativa| s
 cooperativ|o a as os
@@ -2345,6 +2353,7 @@ cop|ar a ada adas ado ados an aron as e o
 copia| s
 copi|ar a ada adas ado ados amos an ando aron as e en o é ó
 copla| s
+copo| s
 coquete|ar a ando o
 coral| es
 coraz|ón ones
@@ -2390,6 +2399,7 @@ corrupt|o a as os
 cors|o a os
 corta| s
 cortado| s
+cortador| a es
 cortante| s
 cort|ar a aba aban ada adas ado ados amos an ando ara aran aron ará aría as aste e en es o é ó
 corte| s
@@ -2428,6 +2438,7 @@ cotiza|r  das do dos n ndo
 coto| s
 countr|y ies
 cover| s
+cowboy| s
 coyote| s
 coyuntura| s
 coño| s
@@ -2446,6 +2457,7 @@ credo| s
 creencia| s
 cre|er a amos an as e ed emos en erá erán erás eré ería es o yendo yera yeran yeron yó áis éis í ía íamos ían ías ído ímos íste
 crema| s
+cremos|o a
 cresta| s
 creyente| s
 creíble| s
@@ -2468,12 +2480,13 @@ cromo| s
 cromosoma| s
 cronista| s
 cronológic|o a
-croqueta| s
 crucero| s
 crucial| es
 crucifica|r do
+crucigrama| s
 crud|o a as os
 cruel| es
+crujiente| s
 cru|z ces
 cruzada| s
 cruzado| s
@@ -2497,7 +2510,6 @@ cuadrilla| s
 cuadr|o a as os
 cual| es
 cualidad| es
-cualificaci|ón ones
 cualifica|r da das do dos
 cualitativ|o a os
 cual|quiera esquiera quier
@@ -2515,17 +2527,20 @@ cuba| s
 cuban|o a as os
 cubierta| s
 cubierto| s
+cubito| s
 cubo| s
 cub|rir ierta iertas ierto iertos ra ran re ren riendo riera rieron rimos rirá rirán riría rió ro ría rían
 cuc|ar a o
 cucaracha| s
 cuchara| s
 cucharada| s
+cucharadita| s
 cuchilla| s
 cuchillo| s
 cuc|o a
 cuello| s
 cuenca| s
+cuenco| s
 c|uenta ta uentas
 cuento| s
 cuerda| s
@@ -2577,7 +2592,6 @@ curios|o a as os
 curricular| es
 curs|ar a aba ada ado an ando e o ó
 cursi| s
-cursillo| s
 curso| s
 curva| s
 curv|ar a ado as e o
@@ -2779,7 +2793,6 @@ depresiv|o a os
 depresi|ón ones
 deprimente| s
 deprim|ir e en ida idas ido idos
-depura|r da do
 depósito| s
 derecha| s
 derechista| s
@@ -2886,7 +2899,6 @@ desemplead|o a as os
 desencaden|ar a ada ado an ando aron ó
 desenfren|ar ada ado o
 desenla|zar ce
-desenv|olver uelve uelven
 deseo| s
 deseos|o a os
 desequilibrio| s
@@ -2930,6 +2942,7 @@ desmont|ar a ado ando e
 desnud|ar a an as o ó
 desnud|o a as os
 desocupa|r da do dos
+desodorante| s
 des|orden órdenes
 desorden|ar ada adas ado ados es
 despach|ar a ado o ó
@@ -2986,6 +2999,7 @@ desv|iar iada iado iados iando iaron ió ía ían íe ío
 desvío| s
 detall|ar a ada adas ado ados an ando e es ó
 detalle| s
+detallista| s
 detect|ar a ada adas ado ados amos an ando aron e en o ó
 detective| s
 detector| es
@@ -3011,6 +3025,7 @@ dev|olver olvemos olverá olverán olvería olviendo olviera olvieran olvieron o
 devora|r  do n ndo
 devot|o a os
 diablo| s
+diabétic|o a os
 diabólic|o a as os
 diagnostic|ar a ada ado ados aron o ó
 diagnóstic|o a as os
@@ -3022,6 +3037,7 @@ dialéctic|o a
 diamant|ar e es
 diamante| s
 diana| s
+diapositiva| s
 diari|o a as os
 diarrea| s
 dibujante| s
@@ -3043,7 +3059,6 @@ didáctic|o a as os
 diente| s
 diestr|o a os
 dieta| s
-dietétic|o a os
 difamaci|ón ones
 diferencia| s
 diferencial| es
@@ -3308,6 +3323,7 @@ editor| a as es
 editorial| es
 educacional| es
 educador| a es
+educando| s
 edu|car ca cada cadas cado cados can cando caron có que quen
 educativ|o a as os
 efectiv|o a as os
@@ -3318,7 +3334,6 @@ eficiente| s
 efímer|o a as os
 egipci|o a as os
 ego| s
-egocéntric|o a
 egoísta| s
 egres|ar ada ado ados o
 eje| s
@@ -3366,6 +3381,7 @@ ell|os as
 elocuente| s
 elogi|ar a ada ado ando aron o ó
 elogio| s
+elote| s
 elud|ir e iendo ió
 elástic|o a as os
 eléctric|o a as os
@@ -3377,6 +3393,7 @@ embalse| s
 embarazada| s
 embaraz|ar a ada adas ado o
 embarazo| s
+embarazos|o a
 embarcaci|ón ones
 embar|car ca cado cados can caron có que ques
 embarg|ar a ado o
@@ -3388,8 +3405,6 @@ emborracha|r
 emboscada| s
 embosca|r da das do dos
 embri|ón ones
-embutido| s
-embuti|r do dos
 emergencia| s
 emergente| s
 emerg|er e en ido iendo ieron ió
@@ -3508,6 +3523,7 @@ engranaje| s
 enigma| s
 enjuicia|r do dos
 enlace| s
+enlatado| s
 enla|zar ce ces za zada zadas zado zados zan zando
 enloquec|er e en ida ido ió
 enmarca|r  da das do dos n
@@ -3519,9 +3535,8 @@ enojo| s
 enorgullece|r  n
 enorme| s
 enred|ar a ada ado ados o ó
-enredo| s
-enriquecedor| a
 enriquec|er e en ida ido idos iendo ieron ió
+enrolla|r  da do
 ensalada| s
 ensambl|ar ado ados e
 ensanch|ar a e
@@ -3606,9 +3621,8 @@ era| s
 er|ar a amos an as ase e en es o
 ere| s
 erecci|ón ones
-ergui|r da do
 erig|ir e ida ido ieron ió
-eriz|ar o
+erizo| s
 ermita| s
 erradica|r do
 errante| s
@@ -3620,6 +3634,7 @@ erupci|ón ones
 erótic|o a as os
 esboz|ar a ado o ó
 escala| s
+escalador| es
 escal|ar a ada ado ando as ó
 escalera| s
 escalofriante| s
@@ -3631,6 +3646,7 @@ escama|r  s
 escandalos|o a as os
 escandinav|o a os
 escane|ar a ado o
+escapada| s
 escap|ar a aba aban ada adas ado amos an ando ara aron as e en es o é ó
 escaparate| s
 escape| s
@@ -3678,8 +3694,8 @@ esculpi|r da das do dos
 escultor| es
 escultura| s
 escup|ir e en iendo ió o
-escurr|ir e
 escándalo| s
+escáner| es
 escénic|o a as os
 escéptic|o a os
 |ese esa esas eso esos ésa ésas ése ésos
@@ -3688,21 +3704,21 @@ esencial| es
 esfera| s
 esf|orzar orzaba orzado orzamos orzando orzaron orzó uerce uerces uerza uerzan uerzas uerzo
 esfuerzo| s
-esfum|ar a ado ó
 esgrim|ir a e
 eslab|ón ones
 eslav|o a os
 |eslogan slogan slogans
 eslovac|o a os
-eslógan| es
 esmalt|ar e es
 esmalte| s
 esmeralda| s
 espacial| es
 espaci|ar o
 espacio| s
+espacios|o a
 espada| s
 espada|r  s
+espagueti| s
 espalda| s
 espant|ar a ada ado an o
 espantos|o a as os
@@ -3738,6 +3754,7 @@ espes|o a
 espesor| es
 esp|iar iando ía ías
 espina| s
+espinaca| s
 espin|ar a as o
 espinos|o a as os
 espiral| es
@@ -3745,6 +3762,7 @@ espiritual| es
 espléndid|o a as os
 esponja| s
 esponja|r  s
+esponjos|o a
 espontáne|o a as os
 esporádic|o a as os
 espos|ar a ado as o
@@ -3755,6 +3773,7 @@ espía| s
 espíritu| s
 esqueleto| s
 esquema| s
+esquiador| es
 esquina| s
 esquina|r  s
 esquiv|ar a ando o
@@ -3810,10 +3829,12 @@ estim|ar a aba ada adas ado ados amos an ando aron e en o ó
 estimulante| s
 estimul|ar a ada ado ados an ando e o ó
 estipul|ar a aba ada adas ado ados ó
+estiramiento| s
 estir|ar a ada ado ados an ando ó
 estomag|ar o
 estoni|o a
 estorb|ar a an o
+estornud|ar o
 estrago| s
 estratega| s
 estrategia| s
@@ -3873,12 +3894,12 @@ eval|uar uada uadas uado uados uando uaron uará uó úa úan úe
 evangelio| s
 evangelista| s
 evangélic|o a as os
-evapora|r  do
 evento| s
 eventual| es
 evidencia| s
 evidenci|ar a ado an ando as ó
 evidente| s
+evitable| s
 evit|ar a aba aban ado amos an ando ara aremos aron ará arán aría as e emos en o ó
 evoca|r  n ndo
 evolucion|ar a ada ado ados an ando aron e es ó
@@ -3934,7 +3955,6 @@ exitos|o a as os
 exministr|o a
 expand|ir a e en ido iendo ieron ió
 expansi|ón ones
-expatriado| s
 expectativa| s
 expedici|ón ones
 expedient|ar e es
@@ -4041,6 +4061,7 @@ falsificaci|ón ones
 falsifica|r da do dos
 fals|o a as os
 falta| s
+faltante| s
 falt|ar a aba aban ado an ando ara aron ará arán aría as e en es o ó
 falt|o a as os
 familia| s
@@ -4057,6 +4078,7 @@ farmacia| s
 farmacéutic|o a as os
 faro| s
 farol| es
+farola| s
 fascinante| s
 fascin|ar a ada ado ados an ó
 fascista| s
@@ -4106,6 +4128,7 @@ feudal| es
 feudo| s
 fi| s
 fiable| s
+fiambre| s
 fianza| s
 f|iar ía íes ío
 fibra| s
@@ -4177,13 +4200,13 @@ flauta| s
 flecha| s
 flecha|r  s
 flexible| s
-flexion|ar es
 flexi|ón ones
 floj|o a as os
 flor| es
 floral| es
 florec|er e en ido iendo ieron ió
 florentin|o a
+florero| s
 florid|o a
 flota| s
 flotante| s
@@ -4196,6 +4219,7 @@ fluvial| es
 fobia| s
 foca| s
 foco| s
+fogata| s
 folclor|e 
 foli|ar o
 folio| s
@@ -4204,7 +4228,6 @@ folleto| s
 foment|ar a ado an ando ará e en o ó
 fonda| s
 fondo| s
-fonétic|o a
 foral| es
 forastero| s
 forense| s
@@ -4256,6 +4279,7 @@ fragata| s
 fragment|ar ada ado ados o
 fragmento| s
 fraile| s
+frambuesa| s
 franciscan|o a as os
 franc|o a as os
 francotirador| es
@@ -4267,9 +4291,11 @@ frasco| s
 frase| s
 fraude| s
 fraudulent|o a as os
+frazada| s
 frecuencia| s
 frecuent|ar a aba ado ados an e es
 frecuente| s
+frega|r da do
 fren|ar a ada ado an ando aron e o ó
 freno| s
 frente| s
@@ -4285,6 +4311,7 @@ frontal| es
 frontera| s
 fronteriz|o a as os
 fronter|o a as
+frota|r  ndo
 fructífer|o a os
 frustraci|ón ones
 frustr|ar a ada adas ado ados ó
@@ -4333,8 +4360,10 @@ fusilamiento| s
 fusil|ar ado ados es
 fusion|ar a ado an es
 fusi|ón ones
+futboler|o a
 futbolista| s
 futbolístic|o a
+futurista| s
 futur|o a as os
 fábrica| s
 fábula| s
@@ -4349,7 +4378,6 @@ fósforo| s
 fósil| es
 fúnebre| s
 gabinete| s
-gaditan|o a os
 gafa|r  s
 gaf|o a as
 gala| s
@@ -4384,6 +4412,7 @@ garante| s
 garant|ir ía ías
 garanti|zar ce cen za zaba zada zadas zado zados zamos zan zando zará zaría zo zó
 garantía| s
+garbanzo| s
 garganta| s
 garra| s
 garr|ar a as o
@@ -4444,10 +4473,13 @@ gestion|ar a ada adas ado ados an ando e es ó
 gesti|ón ones
 gesto| s
 gestor| a as es
+geógrafo| s
+geólogo| s
 gigante| s
 gigantesc|o a as os
 gil| es
 gimnasio| s
+gimnasta| s
 gira| s
 gir|ar a aba aban ado an ando aron ará as e o é ó
 girasol| es
@@ -4469,9 +4501,9 @@ gol| es
 goleador| a es
 gole|ar ada ado ó
 golf|o a os
-golondrina| s
 golosina| s
 golosina|r  s
+golos|o a
 golpe| s
 golpe|ar a aba aban ada adas ado ados an ando ara aron as e en o ó
 golpista| s
@@ -4479,12 +4511,14 @@ goma| s
 gord|o a as os
 gorila| s
 gorra| s
+gorri|ón ones
 gorro| s
 gota| s
 go|zar ce cen za zaba zaban zada zado zamos zan zando zaron zará zarán zo zó
 grabaci|ón ones
 grabado| s
 grabador| a as es
+grabadora| s
 grab|ar a aba aban ada adas ado ados amos an ando ara aron as e en o é ó
 gracia| s
 gracios|o a as os
@@ -4513,9 +4547,9 @@ graniz|ar ada o
 granja| s
 granjero| s
 grano| s
-grapa| s
 grasa| s
 gras|o a as os
+grasos|o a
 grata| s
 grat|ar a as o
 grat|o a as os
@@ -4585,6 +4619,7 @@ guía| s
 género| s
 gótic|o a as os
 güer|o a
+haba| s
 haban|o a os
 h|aber a aberes abida abidas abido abidos abiendo abremos abrá abrán abrás abré abréis abría abríamos abrían abrías abéis abía abíais abíamos abían abías an as ay aya ayamos ayan ayas ayáis e emos ubiera ubieran ubieras ubiere ubieren ubieron ubiese ubiesen ubieses ubiéramos ubiésemos ubo
 habilidad| es
@@ -4597,7 +4632,6 @@ habitual| es
 habla| s
 hablante| s
 habl|ar a aba aban abas ad ada adas ado ados amos an ando ara aran aras are aremos aron ará arán aré aría arían as ase aste e emos en es o ábamos áis é ó
-hacendado| s
 hac|endar endado endados ienda iendas iendo
 h|acer ace aced acemos acen aces aciendo acéis acía acíamos acían acías aga agamos agan agas ago agáis aremos ará arán arás aré aréis aría aríamos arían arías az echa echas echo echos ice iciera icieran icieras icieron iciese iciesen icimos iciste icisteis iciéramos izo
 hacha| s
@@ -4619,6 +4653,7 @@ hamburgu|és esa esas
 harina| s
 hart|ar a as e o é ó
 hart|o a as os
+hawaian|o a
 haya| s
 ha|z ces
 hazaña| s
@@ -4656,7 +4691,6 @@ herida| s
 herid|o a as os
 h|erir erida eridas erido eridos iere ieren iriendo irieron irió
 herman|ar a as o
-hermanastr|o a
 hermandad| es
 herman|o a as os
 hermos|o a as os
@@ -4670,7 +4704,6 @@ heterogéne|o a as os
 heterosexual| es
 he|z ces
 hidalgo| s
-hidrata|r do
 hidrocarburo| s
 hidroeléctric|o a as
 hidráulica| s
@@ -4690,6 +4723,7 @@ hincha| s
 hinchada| s
 hincha|r  da das do dos n s
 hindú| es
+hipopótamo| s
 hipoteca| s
 hipoteca|r  s
 hipotecari|o a as os
@@ -4748,6 +4782,7 @@ horizonte| s
 hormiga| s
 hormona| s
 hormonal| es
+hornea|r do
 horno| s
 horrend|o a as os
 horrible| s
@@ -4756,6 +4791,7 @@ horroriza|r  da do dos
 horroros|o a os
 hortaliza| s
 horóscopo| s
+hosped|ar a ado ó
 hospital| es
 hospitalari|o a as os
 hospitaliza|r da do dos
@@ -4783,7 +4819,6 @@ humanidad| es
 humanista| s
 humanitari|o a as os
 human|o a as os
-humanístic|o a
 humedal| es
 humilde| s
 humillaci|ón ones
@@ -4825,7 +4860,6 @@ ide|o a as
 ideología| s
 ideológic|o a as os
 idioma| s
-idiomátic|o a
 idiota| s
 idiote|z ces
 idéntic|o a as os
@@ -4850,7 +4884,9 @@ ilustrador| a es
 ilustr|ar a ada adas ado ados an ando e es ó
 ilustre| s
 ilícit|o a as os
+ilógic|o a
 im|agen ágenes
+imaginable| s
 imaginaci|ón ones
 imagin|ar a aba aban ad ada ado amos an ando aron aría as aste e emos en es o áis é ó
 imaginaria| s
@@ -4924,6 +4960,7 @@ impuesto| s
 impugnaci|ón ones
 impugn|ar ada ado ó
 impuls|ar a aba ada adas ado ados an ando aron ará e en o ó
+impulsiv|o a
 impulso| s
 impulsor| a es
 impune| s
@@ -4939,7 +4976,6 @@ inalámbric|o a as os
 inapropiad|o a as os
 inaugur|ar a ada ado amos an ando aron ará ó
 inca| s
-incalculable| s
 incansable| s
 incapacidad| es
 incapa|z ces
@@ -4973,6 +5009,7 @@ incondicional| es
 inconsciente| s
 inconstitucional| es
 incontable| s
+incontrolable| s
 inconveniente| s
 incorporaci|ón ones
 incorpor|ar a aba ada adas ado ados an ando aron ará e en ó
@@ -4981,7 +5018,6 @@ increment|ar a ada ado an ando aron ará aría e en o ó
 incremento| s
 increíble| s
 incrusta|r da das do dos
-inculpado| s
 incumplimiento| s
 incumpl|ir e en idas ido iendo ió
 incurr|ir e en ido iendo ió
@@ -4999,7 +5035,6 @@ indefinid|o a os
 indemnizaci|ón ones
 independentista| s
 independiente| s
-independiza|r 
 indeseable| s
 indeterminad|o a
 indian|o a
@@ -5016,8 +5051,6 @@ indign|o a as os
 indi|o a as os
 indirecta| s
 indirect|o a as os
-indiscret|o a
-indiscriminad|o a
 indiscutible| s
 indispensable| s
 individual| es
@@ -5148,12 +5181,13 @@ inquiet|ar a as o
 inquiet|o a as os
 inquietud| es
 inquilino| s
+insatisfech|o a os
 inscri|bir ba ban be ben bieron bió bí ta tas to tos
 inscripci|ón ones
+insecticida| s
 insecto| s
 inseguridad| es
 insegur|o a as os
-insensat|o a os
 insensible| s
 inseparable| s
 inserci|ón ones
@@ -5163,6 +5197,7 @@ insignia| s
 insignificante| s
 insinuaci|ón ones
 insin|uar uaba uado uando uó úa
+insistente| s
 insist|ir a an as e en es ido iendo ieron imos ió o í ía ían
 insoportable| s
 insostenible| s
@@ -5180,7 +5215,6 @@ instantánea| s
 instantáne|o a as os
 inst|ar a aba ado an ando o ó
 instaur|ar a ada ado ó
-instintiv|o a
 instinto| s
 institucional| es
 instituci|ón ones
@@ -5340,6 +5374,7 @@ irrump|ir e en ieron ió
 irónic|o a os
 isla| s
 islamista| s
+island|és esa eses
 isleñ|o a os
 islámic|o a as os
 israelita| s
@@ -5373,6 +5408,7 @@ jerárquic|o a os
 jesuita| s
 jet| s
 jinete| s
+jirafa| s
 job| s
 jod|er a an as e emos en es ida idas ido idos iendo ieron iste ió o
 jornada| s
@@ -5382,6 +5418,7 @@ jota| s
 j|oven óvenes
 jovencit|o a as os
 joya| s
+joyero| s
 jubilaci|ón ones
 jubilad|o a os
 jubil|ar a ada ado ados ó
@@ -5396,6 +5433,7 @@ ju|gar ega egan egas ego egue eguen egues gaba gaban gabas gada gadas gado gados
 jugo| s
 jugos|o a as os
 juguete| s
+juguet|ón ona
 juicio| s
 julian|o a
 junior| s
@@ -5431,6 +5469,7 @@ laberinto| s
 labial| es
 labio| s
 labor| es
+laborable| s
 laboral| es
 labor|ar a an ando es
 laboratorio| s
@@ -5444,10 +5483,12 @@ lacrimógen|o as os
 ladera| s
 lado| s
 ladra|r  n ndo
+ladrido| s
 ladrill|ar o
 ladrillo| s
 ladr|ón ona ones
 lad|y ies
+lagartija| s
 lagarto| s
 lago| s
 lagrima|r  s
@@ -5463,7 +5504,6 @@ lana| s
 lance| s
 lancha| s
 langosta| s
-langostino| s
 lanza| s
 lanzada| s
 lanzador| es
@@ -5502,9 +5542,11 @@ leal| es
 lealtad| es
 lecci|ón ones
 leche| s
+lechera| s
 lecher|o a as
 lecho| s
 lechuga| s
+lechuza| s
 lector| a as es
 lectura| s
 led| s
@@ -5572,6 +5614,7 @@ libra| s
 librad|o a
 libr|ar a ada ado an ando aron ará as e es o ó
 libre| s
+librero| s
 librería| s
 libreta| s
 libro| s
@@ -5611,7 +5654,6 @@ limítrofe| s
 lim|ón ones
 linaje| s
 linar| es
-lince| s
 linchamiento| s
 lind|ar a as e en o
 lind|o a as os
@@ -5654,6 +5696,7 @@ llanta| s
 llanto| s
 llanura| s
 llave| s
+llavero| s
 llegada| s
 lleg|ar a aba aban abas ada adas ado ados amos an ando ara aran aras are aremos aron ará arán arás aré aría aríamos arían as ase asen aste o ue uemos uen ues ué ábamos ó
 llena| s
@@ -5745,7 +5788,6 @@ lóbulo| s
 lógica| s
 lógic|o a as os
 lúcid|o a os
-lúdic|o a
 macabr|o a
 macedoni|o a os
 maceta| s
@@ -5760,7 +5802,6 @@ madera| s
 mader|ar a as o
 madero| s
 madre| s
-madriguera| s
 madrileñ|o a as os
 madrugada| s
 madruga|r  da das
@@ -5811,6 +5852,7 @@ mama| s
 mamada| s
 mam|ar a ada adas ado an ando as e en es o
 mambo| s
+mamut| s
 mamá| s
 mamífero| s
 mam|ón ona ones
@@ -5820,10 +5862,12 @@ manantial| es
 man|ar a ada adas e es o é
 mancha| s
 manch|ar a ada adas ado ados an ando as e es
+mancheg|o a
 manda| s
 mandad|o a os
 mandamiento| s
 mand|ar a aba aban ada ado ados amos an ando ara aran are aremos aron ará arán aré aría as aste e emos en es o é ó
+mandarina| s
 mandar|ín ina inas
 mandatari|o a os
 mandato| s
@@ -5847,6 +5891,7 @@ manipulaci|ón ones
 manipulador| a es
 manipul|ar a ada adas ado ados an ando ó
 man|ir a e es o í ía ías
+manita| s
 manjar| es
 mano| s
 mansi|ón ones
@@ -5872,6 +5917,7 @@ maquilla|r da do
 maquina|r  s
 maquinaria| s
 mar| es
+maraca| s
 marat|ón ones
 maravilla| s
 maravilla|r  do s
@@ -5905,6 +5951,7 @@ mariner|o a os
 marin|o a as os
 marioneta| s
 mariposa| s
+mariquita| s
 marisco| s
 marqu|és esa eses
 marr|oquí oquíes oquín uecos
@@ -5966,6 +6013,7 @@ maz|ar a as o
 mazo| s
 maña| s
 mañana| s
+mañaner|o a
 mañ|o a as
 me|ar a ad ada ado an ando as e o
 mecanismo| s
@@ -5975,8 +6023,10 @@ mecha|r  s
 mecánica| s
 mecánic|o a as os
 medalla| s
+medallista| s
 media| s
 mediador| a es
+medialuna| s
 mediana| s
 median|o a as os
 medi|ar a ada ado ados an as e o
@@ -6006,6 +6056,7 @@ mejor|ar a aba ada adas ado ados amos an ando ara aron ará arán aría as e en 
 melancólic|o a
 mell|ar a ado o
 melliz|o as os
+melocot|ón ones
 melodía| s
 mel|ón ones
 membrana| s
@@ -6067,6 +6118,7 @@ metafísic|o a
 metal| es
 meteorito| s
 meteorológic|o a as os
+meteorólogo| s
 met|er a amos an as e emos en erá erán ería es ida idas ido idos iendo iera ieran ieron imos iste ió o í ía ían
 metida| s
 metido| s
@@ -6084,6 +6136,7 @@ mezquita| s
 mi| s
 m|iar ió ía ías ío
 micro| s
+microb|ús uses
 microorganismo| s
 microscopio| s
 micrófono| s
@@ -6098,6 +6151,7 @@ migraci|ón ones
 migrante| s
 migra|r  n ndo ron
 migratori|o a as os
+migraña| s
 mil| es
 milagro| s
 milagros|o a as os
@@ -6123,6 +6177,7 @@ min|ar a ado ando as e es o
 mineral| es
 miner|o a as os
 miniatura| s
+minifalda| s
 minimiza|r  n ndo
 ministerial| es
 ministerio| s
@@ -6160,6 +6215,7 @@ m|oblar ueble uebles
 moc|ar a o
 moch|ar a e o
 mochila| s
+mochilero| s
 moci|ón ones
 moco| s
 moda| s
@@ -6180,6 +6236,7 @@ modul|ar ada ares o
 mojada| s
 moj|ar a ada adas ado ados an ando e o ó
 mola| s
+molar| es
 mold|ar e es
 molde| s
 mole| s
@@ -6234,7 +6291,6 @@ morena| s
 moren|o a as os
 moribund|o a os
 m|orir orimos oriremos orirá orirán orirás oriré oriría orirían oriste orí oría orían orís uera ueran ueras uere ueren ueres uero uerta uertas uerto uertos uramos uriendo uriera urieran urieron uriese urió
-morisc|o a os
 mor|o a as os
 morra| s
 morro| s
@@ -6246,6 +6302,7 @@ mosquito| s
 mostrador| es
 m|ostrar ostraba ostraban ostrada ostradas ostrado ostrados ostramos ostrando ostrara ostraran ostraremos ostraron ostrará ostrarán ostraré ostraría ostraste ostremos ostré ostró uestra uestran uestras uestre uestren uestres uestro
 motel| es
+motivacional| es
 motivaci|ón ones
 motiv|ar a ada adas ado ados an ando aron e o ó
 motiv|o a os
@@ -6253,6 +6310,7 @@ moto| s
 motocicleta| s
 motociclista| s
 motor| a as es
+motorista| s
 motoriza|r da do dos
 motri|z ces
 mot|ín ines
@@ -6281,11 +6339,11 @@ muerte| s
 muerto| s
 muestra| s
 mujer| es
-mulat|o a os
 muleta| s
 mul|o a as
 multa| s
 multa|r  do dos n s
+multicolor| es
 multilateral| es
 multimillonari|o a os
 multinacional| es
@@ -6365,6 +6423,7 @@ nad|ar a aba an ando as o ó
 nalga| s
 nana| s
 n|anómetro m
+napolitan|o a
 naranja| s
 naranjo| s
 narcotraficante| s
@@ -6468,7 +6527,6 @@ norma| s
 normal| es
 normalista| s
 normaliza|r  da do
-normando| s
 normativa| s
 normativ|o a as os
 norteamerican|o a as os
@@ -6482,6 +6540,7 @@ not|ar a aba ado amos an ando ara aron ará arán arás aría arías as aste e e
 notari|o a os
 noticia| s
 noticia|r  s
+noticiario| s
 noticiero| s
 notificaci|ón ones
 notifi|car ca cada cado cados caron cará có que
@@ -6510,12 +6569,12 @@ numer|ar ada adas ados o
 numeros|o a as os
 numéric|o a as os
 nutricional| es
+nutricionista| s
 nutriente| s
 nutr|ir e en ida ido
 nutritiv|o a as os
 náusea| s
 náutic|o a as os
-nítid|o a
 nómada| s
 nómina| s
 nórdic|o a as os
@@ -6539,6 +6598,7 @@ obra| s
 obr|ar a ado an as e
 obrer|o a as os
 obscen|o a as os
+obscur|o a
 obsequi|ar o ó
 obsequio| s
 observaci|ón ones
@@ -6577,6 +6637,7 @@ oda| s
 odi|ar a aba aban ada ado ados amos an ando as e en es o é ó
 odio| s
 odios|o a as os
+odontólogo| s
 ofend|er a an as e en es ida ido idos iendo ieron ió o í
 ofensa| s
 ofensiva| s
@@ -6587,12 +6648,14 @@ oficial| es
 oficialista| s
 ofici|ar a o ó
 oficina| s
+oficinista| s
 oficio| s
 ofre|cer ce cemos cen cerá cerán cería ces cida cidas cido cidos ciendo ciera cieran cieron cimos ció cí cía cían zca zcan zco
 ofrecimiento| s
 ofrenda| s
 ofrenda|r  s
 ojala|r 
+ojito| s
 ojo| s
 ola| s
 oleada| s
@@ -6613,7 +6676,6 @@ olímpic|o a as os
 omisi|ón ones
 omit|ir e en ido iendo ió
 onda| s
-ondula|r da das do
 onza| s
 opac|ar a as o
 opac|o a as os
@@ -6703,6 +6765,7 @@ ovni| s
 oxid|ar a ada ado ados o
 oxigen|ar ada o
 oyente| s
+oída| s
 oído| s
 o|ír iga igamos igan igo irá ye yen yendo yera yeron yes yó í ía ían íd ída ídas ído ídos ímos íste
 pabell|ón ones
@@ -6733,6 +6796,7 @@ paisan|o a os
 paja| s
 pajarito| s
 pajero| s
+pakistaní| es
 pala| s
 palabra| s
 palacio| s
@@ -6742,6 +6806,7 @@ palco| s
 palestin|o a as os
 paleta| s
 palet|o a as os
+palillo| s
 palito| s
 paliza| s
 palma| s
@@ -6765,6 +6830,7 @@ panch|o a os
 panda| s
 pandilla| s
 pand|o a as
+panecillo| s
 panel| es
 panfleto| s
 panorama| s
@@ -6780,6 +6846,7 @@ papal| es
 pap|ar a ada ado as e o
 papel| es
 papele|ar o
+papelera| s
 papeler|o a as
 papeleta| s
 papi| s
@@ -6863,7 +6930,6 @@ pase| s
 pase|ar a aba ado an ando o ó
 paseo| s
 pasillo| s
-pasional| es
 pasito| s
 pasiva| s
 pasiv|o a as os
@@ -6872,6 +6938,7 @@ pas|o a as os
 pasta| s
 past|ar a as e o
 pastel| es
+pasteler|o a
 pastilla| s
 pasto| s
 pastor| a es
@@ -6932,14 +6999,15 @@ pecador| a es
 pe|car ca cado cados can cas co que ques
 pech|ar o
 pecho| s
+pechuga| s
 peculiar| es
 peculiaridad| es
-pedagogo| s
 pedagógic|o a as os
 pedal| es
 pedalea|r ndo
 pedazo| s
 ped|er a o
+pediatra| s
 pedido| s
 p|edir edid edida edido edidos edimos ediremos edirá edirán ediré ediría ediste edí edía edíamos edían edís ida idamos idan idas ide iden ides idiendo idiera idieran idieron idió ido
 pedo| s
@@ -6950,13 +7018,16 @@ pegada| s
 pegado| s
 pegajos|o a as
 peg|ar a aba aban ada adas ado ados amos an ando ara aron aría as aste o ue uen ues ué ó
+pegatina| s
 peinado| s
 pein|ar a ado ados e es
 peine| s
 pela| s
+pelada| s
 pelado| s
 pel|ar a ada adas ado ados an ando as e o é
 pelea| s
+peleador| es
 pele|ar a aba aban ada ado ados amos an ando aron ará as e emos en o ó
 peligr|ar a o
 peligro| s
@@ -6964,17 +7035,16 @@ peligros|o a as os
 pelirroj|o a as
 pelo| s
 pelota| s
-pelotero| s
 pelot|ón ones
 peluca| s
 peluche| s
+peluda| s
 pelud|o a as os
 peluquer|o a os
 peluquería| s
 película| s
 pena| s
 penal| es
-penaliza|r  do
 penalti| s
 pen|ar a ado as e es
 pendej|o a as os
@@ -6987,8 +7057,8 @@ penitenciari|o a as os
 penos|o a as os
 pensador| es
 pensamiento| s
-pensante| s
 p|ensar ensaba ensaban ensabas ensad ensada ensadas ensado ensados ensamos ensando ensara ensaran ensaras ensaron ensará ensarán ensarás ensaré ensaría ensarían ensarías ensaste ensemos ensábamos ensáis ensé enséis ensó iensa iensan iensas iense iensen ienses ienso
+pensativ|o a
 pensionado| s
 pension|ar ado ados es
 pensionista| s
@@ -7002,6 +7072,7 @@ pera| s
 peralta|r 
 percat|ar a ado aron é ó
 percepci|ón ones
+percha| s
 percib|ir a an e en es ida idas ido idos iendo ieron imos ió o í ía ían
 perdedor| a es
 p|erder erdamos erdemos erderemos erderá erderán erderás erderé erdería erderíamos erderían erderías erdida erdidas erdido erdidos erdiendo erdiera erdieran erdieron erdimos erdiste erdió erdáis erdí erdía erdían ierda ierdan ierdas ierde ierden ierdes ierdo
@@ -7069,7 +7140,6 @@ persona|r  s
 perspectiva| s
 perspectiv|o a as
 persuadi|r do ó
-persuasiv|o a
 pertene|cer ce cemos cen ces cido ciendo ciera cieron ció cía cían zca zcan zco
 perteneciente| s
 pertenencia| s
@@ -7099,7 +7169,6 @@ pestaña| s
 peste| s
 pesticida| s
 pet|ar a are e o
-petardo| s
 peticion|ar es
 petici|ón ones
 petrole|ar o
@@ -7117,6 +7186,7 @@ piano| s
 p|iar ié ía ías ío
 pica| s
 picado| s
+picadura| s
 picante| s
 pi|car ca caba cada cadas cado cados can cando caron cas co có que ques qué
 pico| s
@@ -7184,6 +7254,7 @@ pizarra| s
 pizca|r 
 pizza| s
 piña| s
+piñata| s
 placa| s
 placenter|o a as
 pla|cer ce ceres ces zca
@@ -7241,6 +7312,7 @@ poblado| s
 poblador| es
 p|oblar oblada obladas oblado oblados oblaron uebla ueblan ueblo
 pobre| s
+poci|ón ones
 poc|o a as os
 pod|ar a amos e emos es áis éis
 p|oder odamos odemos oderes odido odremos odrá odrán odrás odré odréis odría odríais odríamos odrían odrías odáis odéis odía odíamos odían odías ude udiendo udiera udieran udieras udieron udiese udiesen udieses udimos udiste udiéramos udiésemos udo ueda uedan uedas uede ueden uedes uedo
@@ -7257,6 +7329,7 @@ policía| s
 polic|íaco iaca iacas íaca íacas
 politécnic|o a
 polla| s
+pollito| s
 pollo| s
 polo| s
 polvo| s
@@ -7356,13 +7429,11 @@ precipit|ar a ada adas ado aron ó
 precis|ar a aba ado amos an ando as e o ó
 precisi|ón ones
 precis|o a as os
-precolombin|o a as
 preco|z ces
 precursor| a es
 predecesor| a es
 predecible| s
 pred|ecir ice icen icho ijeron ijo
-predestina|r do
 predicador| es
 predic|ar a aba ado an ando ó
 predicci|ón ones
@@ -7375,6 +7446,7 @@ preferencia| s
 preferencial| es
 preferente| s
 pref|erir erida eridas erido eridos erimos erirá eriría erirían erirías erí ería erían erís iera ieran ieras iere ieren ieres iero iriendo irieron irió
+prefijo| s
 pregunta| s
 pregunt|ar a aba aban abas ado ados amos an ando ara aran aron ará arán aré aría as aste e emos en es o é ó
 prehispánic|o a as os
@@ -7400,6 +7472,7 @@ preparado| s
 prepar|ar a aba aban ada adas ado ados amos an ando ara aron ará as e en es o é ó
 preparativo| s
 preparatori|o a as os
+preposici|ón ones
 presa| s
 presbítero| s
 prescind|ir e iendo
@@ -7429,6 +7502,7 @@ preste| s
 prestigi|ar o
 prestigios|o a as os
 prest|o a as
+presumid|o a
 presum|ir a e en ida ido iendo o ía
 presunci|ón ones
 presunt|o a as os
@@ -7454,9 +7528,9 @@ prima| s
 prim|ar a ado as e o
 primari|o a as os
 primavera| s
+primaveral| es
 primer|o a as os
 primicia| s
-primigeni|o a
 primitiva| s
 primitiv|o a as os
 prim|o a as os
@@ -7656,7 +7730,7 @@ pun|ir a e o
 punk| s
 punta| s
 puntero| s
-puntilla| s
+puntito| s
 punto| s
 puntuaci|ón ones
 puntual| es
@@ -7669,6 +7743,7 @@ pur|o a as os
 puta| s
 pute|ar a ada adas an ando o
 put|o a as os
+puzzle| s
 puñal| es
 puñalada| s
 puñetazo| s
@@ -7719,7 +7794,6 @@ quintero| s
 quint|o a as os
 quiosco| s
 quirúrgic|o a as os
-quiste| s
 quita| s
 quit|ar a aba aban ado amos an ando ara aran aron ará arán aría as aste e en es o é ó
 quite| s
@@ -7740,6 +7814,7 @@ raci|ón ones
 radar| es
 radiaci|ón ones
 radiactiv|o a os
+radiador| es
 radial| es
 radiante| s
 radi|ar o
@@ -7751,7 +7826,6 @@ radiografía| s
 ra|er e o ya yan yas yo
 raja| s
 raj|ar a ado an as e o
-ralentiza|r 
 rall|ar ado o
 rama| s
 ramal| es
@@ -7769,6 +7843,7 @@ ranking| s
 rap|ar a ada ado e
 rapero| s
 rapt|ar ada ado o
+raqueta| s
 rareza| s
 rar|o a as os
 ras|ar a o
@@ -7814,6 +7889,7 @@ reanud|ar a aron ó
 reaparec|er e en ió
 rebaja| s
 rebaj|ar a ada ado ados an ando as e ó
+rebanada| s
 rebañ|ar o
 rebaño| s
 rebel|ar a ado an aron ó
@@ -7831,7 +7907,6 @@ recaudaci|ón ones
 recaud|ar a ado ados an ando aron o ó
 rec|entar iente ientes
 recepci|ón ones
-receptiv|o a os
 receptor| a as es
 receta| s
 recet|ar a as ó
@@ -7891,6 +7966,7 @@ rectangular| es
 rectifi|car ca cado que
 rect|o a as os
 rector| a es
+rectángulo| s
 recub|rir ierta iertas ierto iertos re
 recuento| s
 recuerdo| s
@@ -7906,7 +7982,9 @@ redact|ar a ada adas ado ados an ando aron e ó
 redactor| a es
 redada| s
 red|ar ada adas e es
+rediseñ|ar o
 redonda| s
+redondeado| s
 redonde|ar ada adas ado ados o
 redond|o a as os
 reducci|ón ones
@@ -7918,11 +7996,13 @@ reempla|zar ce za zada zadas zado zados zan zando zaron zará zo zó
 reemplazo| s
 reenc|ontrar uentra uentro
 reencuentro| s
+reenv|iar ío
 referencia| s
 referencia|r  do s
 referente| s
 ref|erir erida eridas erido eridos erimos erí ería erían erías erís iera ieran iere ieren ieres iero iriendo irieron irió
 referéndum| s
+referí| s
 refinado| s
 refina|r da das do dos
 refinería| s
@@ -7948,9 +8028,11 @@ refugio| s
 refuta|r  do
 regala| s
 regal|ar a aba aban ada ado ados amos an ando aron as aste e en o é ó
+regalito| s
 regalo| s
 regalía| s
 r|egar egado egados egando iega iego
+regañ|ar a ado o
 regent|ar a e es
 regente| s
 regidor| a es
@@ -7993,6 +8075,7 @@ relat|ar a aba ado an ando aron o ó
 relativ|o a as os
 relato| s
 relator| es
+rele|er yendo
 relega|r da do dos ndo
 relevante| s
 relev|ar ado o
@@ -8026,6 +8109,7 @@ remont|ar a ada an ando ó
 remordimiento| s
 remot|o a as os
 rem|over ovida ovido ovidos oviendo ovió ueve
+remplaz|ar o
 remuneraci|ón ones
 remunera|r da das do dos
 renacentista| s
@@ -8097,12 +8181,14 @@ requisito| s
 res| es
 resaca|r 
 resalt|ar a aba ado an ando aron e ó
+resbal|ar a ó
 rescat|ar a ada adas ado ados amos an ando aron e es o ó
 rescate| s
 resentid|o a os
 resentimiento| s
 res|entir entida entido entidos iente
 reserva| s
+reservaci|ón ones
 reservado| s
 reserv|ar a aba ada adas ado ados amos an ando as e o ó
 reseña| s
@@ -8181,6 +8267,7 @@ retras|ar a ada adas ado ados an ando aron e o ó
 retraso| s
 retrat|ar a ada ado ados an ando o ó
 retrato| s
+retrete| s
 retribuci|ón ones
 retroced|er e en ido iendo ió
 retroceso| s
@@ -8267,9 +8354,11 @@ roca| s
 roce| s
 roc|iar iado ió ía ío
 rock| s
+rockero| s
 rocos|o a as os
 roda| s
 rodado| s
+rodaja| s
 rodaje| s
 r|odar odaba odada odado odados odando odaron odó ueda uedan uedas uedo
 rode|ar a aba aban ada adas ado ados an ando aron o ó
@@ -8442,6 +8531,7 @@ sauce| s
 saudí| es
 script| s
 seca| s
+secador| a
 se|car ca cado can cando cas co có que quen
 seccion|ar es
 secci|ón ones
@@ -8509,6 +8599,7 @@ sencill|o a as os
 senda| s
 sendero| s
 send|os as
+senegal|és eses
 seno| s
 sensacional| es
 sensaci|ón ones
@@ -8538,6 +8629,7 @@ sequía| s
 sera| s
 serbi|o a as os
 seren|ar a o
+serenata| s
 seren|o a os
 serial| es
 seri|ar a amos an as e es o
@@ -8549,7 +8641,6 @@ serran|o a os
 s|errar ierra ierras
 servicio| s
 servidor| a es
-servil| es
 servilleta| s
 s|ervir ervida ervidas ervido ervidos ervimos ervirá ervirán erviría ervirían erví ervía ervían irva irvan irve irven irves irviendo irviera irvieran irvieron irvió irvo
 sesg|ar ada adas ado ados o
@@ -8578,6 +8669,7 @@ short| s
 show| s
 si| s
 sicario| s
+sicológic|o a
 siembra| s
 sierra| s
 sierv|o a os
@@ -8591,6 +8683,7 @@ significativ|o a as os
 signo| s
 siguiente| s
 sil| es
+silba|r  ndo
 silbato| s
 silenci|ar a ada ado ados o
 silencio| s
@@ -8658,6 +8751,7 @@ soberbi|o a os
 soborn|ar ado o
 soborno| s
 sobra| s
+sobrante| s
 sobr|ar a aba aban ada ado ados an ando aron as e es o ó
 sobre| s
 sobrecarga|r  do
@@ -8681,6 +8775,7 @@ socioeconómic|o a as os
 sociológic|o a as os
 sociólog|o a os
 socorr|er o
+socorrista| s
 sofistica|r da das do dos
 sofoca|r da do
 sofá| s
@@ -8688,6 +8783,7 @@ soga| s
 sol| es
 solana| s
 s|olar olares olemos olé uela uelas uele uelen ueles uelo
+soldada| s
 soldado| s
 s|oldar oldada oldadas oldado oldados ueldo
 solea|r da do dos
@@ -8710,6 +8806,7 @@ solvent|ar e es
 sombra| s
 sombra|r  s
 sombrero| s
+sombrilla| s
 sombrí|o a as os
 somet|er a an e en erá erán ida idas ido idos iendo ieron ió
 son| es s
@@ -8723,7 +8820,6 @@ sonor|o a as os
 sonr|eír eí eía eído iendo ió ía ían íe íen íes ío
 sonriente| s
 sonrisa| s
-sonroj|ar o
 sopa| s
 sopa|r  s
 sopl|ar a aba ado an ando e o ó
@@ -8736,7 +8832,6 @@ sorprend|er a an as e en erá erán ería es ida idas ido idos iendo ieron ió o
 sorpresa| s
 sorte|ar ado ando o
 sorteo| s
-sos|egar egado iego
 sos|o a
 sospecha| s
 sospech|ar a aba aban ado amos an ando as e o é ó
@@ -8766,7 +8861,6 @@ subida| s
 sub|ir a amos an as e en es ida idas ido idos iendo iera ieran ieron imos iremos irá irán iré iría iste ió o í ía ían ís
 subjetiv|o a as os
 sublevaci|ón ones
-subleva|r do dos
 sublim|ar e es
 sublime| s
 submarin|o a as os
@@ -8779,8 +8873,8 @@ subsidiaria| s
 subsidiari|o a as
 subsidio| s
 subsiguiente| s
-subsistema| s
 subsist|ir e en
+substancia| s
 subterráne|o a as os
 subtitula|r da das do
 subtítulo| s
@@ -8813,6 +8907,7 @@ suelt|o a as os
 suerte| s
 sueño| s
 suficiente| s
+sufijo| s
 sufra| s
 sufragio| s
 sufrid|o a as os
@@ -8825,6 +8920,7 @@ suicid|ar a ado an aron as e o ó
 suicidio| s
 suite| s
 suiz|o a as os
+sujetador| es
 sujet|ar a aba an ando as e o ó
 sujet|o a as os
 sult|án anes
@@ -8839,6 +8935,7 @@ sum|ir a amos an as e en ida ido idos ió o
 sumis|o a as os
 sum|o a as
 super|ar a aba aban ada adas ado ados amos an ando aron ará aría as aste e en o é ó
+superestrella| s
 superficial| es
 superficie| s
 superior| a es
@@ -8859,10 +8956,12 @@ suprema| s
 suprem|o a as os
 suprim|ir e en ida idas ido idos iendo ieron ió
 supuesto| s
+suramerican|o a os
 surc|ar o
 surco| s
 surcorean|o a os
 sureñ|o a os
+surfista| s
 sur|gir ge gen gida gidas gido gidos giendo giera gieran gieron girá girán giría gió gía gían ja jan
 surrealista| s
 surt|ir e ido
@@ -8942,6 +9041,7 @@ tanque| s
 tant|o a as os
 tapa| s
 tap|ar a aba ada adas ado ados an ando aron as e en es o ó
+tapete| s
 tapia| s
 tapia|r  s
 tapi|z ces
@@ -8970,6 +9070,7 @@ taurin|o a os
 taxi| s
 taxista| s
 taza| s
+taz|ón ones
 teatral| es
 teatro| s
 tech|ar ado o
@@ -9017,6 +9118,7 @@ temática| s
 temátic|o a as os
 tendencia| s
 t|ender endemos enderá endida endido endidos endiendo endieron endió endía endían ienda iendan iendas iende ienden iendo
+tendero| s
 tendido| s
 tenedor| es
 tenencia| s
@@ -9063,6 +9165,7 @@ territorial| es
 territorio| s
 terror| es
 terrorista| s
+terrorífic|o a
 tertulia| s
 tertulia|r  s
 tertuli|o a as
@@ -9113,6 +9216,7 @@ tirado| s
 tirador| es
 tiran|o a os
 tir|ar a aba aban ada adas ado ados amos an ando ara aron aría as aste e emos en es o é ó
+tirita| s
 tiro| s
 tirote|ar ado o
 tiroteo| s
@@ -9121,8 +9225,8 @@ titulaci|ón ones
 titulad|o a as os
 titul|ar a aba ada adas ado ados ares o ó
 tit|án anes
-tlaxcalteca| s
 toalla| s
+toallita| s
 to|ar a e o
 tobillo| s
 toca| s
@@ -9137,6 +9241,7 @@ tomo| s
 tonalidad| es
 tonelada| s
 tono| s
+tontera| s
 tontería| s
 tont|o a as os
 top| s
@@ -9145,6 +9250,7 @@ tope| s
 topo| s
 toque| s
 t|orcer orcida orcidas orcido orcidos orció uerce
+torcido| s
 torero| s
 tormenta| s
 tormento| s
@@ -9168,6 +9274,7 @@ tortura| s
 tortur|ar a ada adas ado ados an ando aron as e ó
 toscan|o a
 tosc|o a as
+tos|er e iendo
 tostada| s
 tostado| s
 tosta|r da das do dos
@@ -9234,6 +9341,7 @@ transportista| s
 transversal| es
 tranvía| s
 tran|zar ce za
+trapito| s
 trapo| s
 trascendental| es
 trasc|ender endido endió iende ienden
@@ -9260,6 +9368,7 @@ travesti| s
 travesura| s
 travesía| s
 travesí|o a as
+traviesa| s
 travies|o a as os
 trayecto| s
 trayectoria| s
@@ -9292,10 +9401,12 @@ tripulaci|ón ones
 tripulante| s
 triste| s
 tristeza| s
+triunfador| a es
 triunf|ar a ado an ando aron ará e o ó
 triunfo| s
 trivial| es
 triángulo| s
+trocito| s
 trofeo| s
 trompa| s
 trompeta| s
@@ -9314,6 +9425,7 @@ truc|ar o
 trucha| s
 truco| s
 trueno| s
+trufa| s
 tráfico| s
 trágic|o a as os
 trámite| s
@@ -9324,6 +9436,7 @@ tu| s
 tubería| s
 tubo| s
 tuerca| s
+tulip|án anes
 tumba| s
 tumb|ar a ada ado ados an aron as es o ó
 tumor| es
@@ -9349,6 +9462,7 @@ tuy|o a as os
 tácit|o a
 táctica| s
 táctic|o a as os
+táctil| es
 tártar|o a os
 té| s
 técnica| s
@@ -9404,7 +9518,7 @@ usual| es
 usuari|o a as os
 utensilio| s
 utilidad| es
-utilitario| s
+utilizable| s
 utili|zar ce cemos cen ces cé za zaba zaban zada zadas zado zados zamos zan zando zara zaran zaremos zaron zará zarán zaría zarían zas zo zó
 utopía| s
 utópic|o a
@@ -9416,7 +9530,6 @@ vacaci|ón ones
 vacante| s
 vaca|r  s
 vac|iar iado iando iaron ió ía ías ío
-vacila|r  ndo
 vac|o a as
 vacuna| s
 vacun|ar a ado ados as o
@@ -9429,6 +9542,7 @@ vaginal| es
 vag|o a as os
 vag|ón ones
 vaina| s
+vajilla| s
 vale| s
 valencian|o a as os
 valentin|o a
@@ -9485,6 +9599,7 @@ vehículo| s
 vela| s
 velada| s
 vel|ar a ada adas ado ados an ando as e o
+velero| s
 vello| s
 velo| s
 velocidad| es
@@ -9515,9 +9630,11 @@ ventaja| s
 ventana| s
 ventanilla| s
 ventilador| es
+ventos|o a as
 ventur|o a
 v|er e ea eamos ean eas ed eis emos en eo eremos erá erán erás eré eréis ería eríamos erían erías es eáis eía eíamos eían eías i iendo iera ieran ieras ieron iese imos io ista istas iste isteis isto istos iéramos
 vera| s
+veranieg|o a
 verano| s
 vera|z ces
 verbal| es
@@ -9538,15 +9655,14 @@ vers|ar a ado e o
 version|ar es
 versi|ón ones
 vers|o a os
-versátil| es
 versículo| s
 vertedero| s
 v|erter ertida ertidas ertido ertidos ertiendo ertió ierte ierten
 vertical| es
 vertido| s
 vertiente| s
-vertiginos|o a
 vestido| s
+vestidor| es
 vestigio| s
 vestimenta| s
 v|estir estida estidas estido estidos estimos estí estía estían ista istan istas iste isten istes istiendo istieron istió isto
@@ -9593,6 +9709,7 @@ vigilia| s
 vikingo| s
 vil| es
 villa| s
+villancico| s
 villan|o a os
 villar| es
 vinculaci|ón ones
@@ -9619,7 +9736,6 @@ virtuos|o a os
 visado| s
 vis|ar a ado ados as o
 visible| s
-visigod|o a os
 vision|ar ado es
 visionari|o a os
 visita| s
@@ -9679,7 +9795,6 @@ vulnerable| s
 vulnera|r  do dos n ndo
 válid|o a as os
 válvula| s
-vástago| s
 vértice| s
 vía| s
 víbora| s

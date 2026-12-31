@@ -1,6 +1,6 @@
 """Builds data/word-levels/ and data/word-forms/ from openly licensed learner word lists (development only).
 
-    python3 -m venv /tmp/wl && /tmp/wl/bin/pip install wordfreq==3.1.1 xlrd==2.0.2 mecab-python3==1.0.12 ipadic==1.0.0
+    python3 -m venv /tmp/wl && /tmp/wl/bin/pip install wordfreq==3.1.1 mecab-python3==1.0.12 ipadic==1.0.0
     /tmp/wl/bin/python scripts/word-levels/build.py [download folder] [language ...]
 
 Name languages to rebuild only theirs, so that a source that has moved cannot change the others.
@@ -22,26 +22,18 @@ import urllib.request
 
 import ipadic
 import MeCab
-import xlrd
 from wordfreq import get_frequency_dict
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 GRADED = pathlib.Path(__file__).resolve().parent / 'graded'
-CEFRLEX = 'https://cental.uclouvain.be/cefrlex/static/resources/'
 CEFRJ = 'https://raw.githubusercontent.com/openlanguageprofiles/olp-en-cefrj/d4e45b75b38f27b30dfc5c44d8c571aec7e7092f/'
 SOURCES = {
     'en-cefrj.csv': CEFRJ + 'cefrj-vocabulary-profile-1.5.csv',
     'en-octanove.csv': CEFRJ + 'octanove-vocabulary-profile-c1c2-1.0.csv',
-    'es.tsv': CEFRLEX + 'es/ELELex.tsv',
-    'fr.tsv': CEFRLEX + 'fr/FleLex_TT_Beacco.tsv',
-    'ru.xls': 'https://ssharoff.github.io/kelly/ru_m3.xls',
     'ja.json': 'https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/main/data/vocab/results/JLPT_vocab_ALL.json',
     **{f'forms-{language}.txt': f'https://raw.githubusercontent.com/michmech/lemmatization-lists/master/lemmatization-{language}.txt' for language in ['de', 'en', 'es', 'fr']},
     **{f'ru-{name}.csv': f'https://raw.githubusercontent.com/Badestrand/russian-dictionary/master/{name}.csv' for name in ['nouns', 'verbs', 'adjectives']},
 }
-# A CEFRLex word gets the first level where textbooks use it often enough: a word seen once in an A1 book is not
-# an A1 word. Both cut-offs are LingoMage's own (docs/research/level-indicators.md).
-MIN_PER_MILLION, MIN_SHARE = 10, 0.15
 # Forms rarer than this (Zipf) are left out to keep the files small.
 MIN_FORM_ZIPF = 2.5
 # An ungraded word keeps its forms when together they reach this Zipf value, the last frequency band in word-levels.js.
@@ -103,22 +95,6 @@ def single(word):
     return word and not any(c.isspace() for c in word) and '|' not in word and any(c.isalpha() for c in word)
 
 
-def cefrlex(path, language):
-    rows = [[cell.strip('"') for cell in line.rstrip('\r\n').split('\t')] for line in path.read_text(encoding='utf-8').splitlines()]
-    count = sum(name.startswith('level_freq@') or name in ('freq_A1', 'freq_A2', 'freq_B1', 'freq_B2', 'freq_C1', 'freq_C2') for name in rows[0])
-    totals = collections.defaultdict(lambda: [0.0] * count)
-    for row in rows[1:]:
-        if single(row[0]):
-            for level in range(count):
-                totals[normalize(row[0], language)][level] += float(row[2 + level])
-    levels = {}
-    for word, values in totals.items():
-        level = next((i for i, value in enumerate(values) if value >= MIN_PER_MILLION and value >= MIN_SHARE * max(values)), None)
-        if level is not None:
-            levels[word] = level
-    return levels
-
-
 def cefrj(paths):
     """The lists' own levels; a word with several, by part of speech or list, keeps the lowest. Spellings stand together (colour/color)."""
     names, levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], {}
@@ -136,16 +112,6 @@ def model_graded(path, known):
     """LingoMage's own grades (candidates.py, graded/README.md): line i holds the words of level i. Words outside the
     frequency list are left out, so that every word comes from it."""
     return {word: level for level, line in enumerate(path.read_text(encoding='utf-8').splitlines()) for word in line.split() if word in known}
-
-
-def kelly(path):
-    sheet, names, levels = xlrd.open_workbook(str(path)).sheet_by_index(0), ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], {}
-    for index in range(1, sheet.nrows):
-        lemma, level = [str(value).strip() for value in sheet.row_values(index)[:2]]
-        word, level = normalize(lemma, 'ru').replace('ё', 'е'), level.upper()
-        if single(word) and level in names:
-            levels[word] = min(names.index(level), levels.get(word, 9))
-    return levels
 
 
 def japanese(path, tokens):
@@ -201,12 +167,11 @@ def lemma_forms(path, language, known):
     return forms
 
 
-def without_stray_verbs(forms, graded_verbs):
+def without_stray_verbs(forms):
     """The French list files some unrelated verbs as forms of another (avoir: apprendre, arriver), which would give
-    them that word's level. A form that is a verb of its own, ending like an infinitive and either with its own -ant
-    form or listed as a verb by FLELex, is dropped and printed for review."""
+    them that word's level. A form that is a verb of its own, ending like an infinitive and with its own -ant form, is
+    dropped and printed for review."""
     verbs = {lemma for lemma, found in forms.items() if lemma.endswith(('er', 'ir', 're')) and any(form.endswith('ant') for form in found)}
-    verbs |= {verb for verb in graded_verbs if verb.endswith(('er', 'ir', 're'))}
     stray = {lemma: found & verbs for lemma, found in forms.items() if found & verbs}
     print('dropped:', ' '.join(f'{lemma}>{form}' for lemma, found in sorted(stray.items()) for form in sorted(found)))
     # A lone s or n' is a clipped pronoun, not a form.
@@ -259,18 +224,17 @@ def main():
         if language == 'ja':
             levels, forms = japanese(folder / 'ja.json', sorted(known))
         else:
-            if language == 'ru':
-                levels = kelly(folder / 'ru.xls')
-            elif language == 'en':
+            if language == 'en':
                 levels = cefrj([folder / 'en-cefrj.csv', folder / 'en-octanove.csv'])
-            elif language == 'de':
-                levels = model_graded(GRADED / 'de.txt', known)
             else:
-                levels = cefrlex(folder / f'{language}.tsv', language)
+                levels = model_graded(GRADED / f'{language}.txt', known)
             forms = russian_forms(folder, known) if language == 'ru' else lemma_forms(folder / f'forms-{language}.txt', language, known)
             if language == 'fr':
-                rows = [line.split('\t') for line in (folder / 'fr.tsv').read_text(encoding='utf-8').splitlines()]
-                forms = without_stray_verbs(forms, {normalize(row[0], 'fr') for row in rows if row[1] == 'VER'})
+                forms = without_stray_verbs(forms)
+        if language not in ('en', 'ja'):
+            # A rare word that is graded C1 or C2 counts as unknown in the app, like the rare words nobody graded.
+            app = {normalize(word, language): value for word, value in get_frequency_dict(language, 'small').items()}
+            levels = {word: level for word, level in levels.items() if level < 4 or sum(app.get(form, 0) for form in {word, *forms.get(word, ())}) >= 10 ** (MIN_LEMMA_ZIPF - 9)}
         levels.update({normalize(word, language): 0 for word in BASICS.get(language, '').split()})
         write('word-levels', language, [' '.join(sorted(word for word, value in levels.items() if value == level)) for level in range(max(levels.values()) + 1)])
         lines = []

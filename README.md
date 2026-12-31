@@ -66,8 +66,8 @@ LingoMage's design is documented in the [research evidence log](docs/research/RE
 
 LingoMage's own code and content are under the [MIT license](LICENSE). The word lists packaged under `data/` come from other projects and keep their own licenses, which the MIT license does not replace:
 
-- [`data/word-levels/`](data/word-levels/README.md): CC BY-NC-SA 4.0 (Spanish, French, Russian; **non-commercial use only**) and CC BY-SA 4.0 (German, English, Japanese).
+- [`data/word-levels/`](data/word-levels/README.md): CC BY-SA 4.0; the English list also asks to be cited as its README does.
 - [`data/word-forms/`](data/word-forms/README.md): ODbL 1.0 and CC BY-SA 4.0.
 - [`data/word-frequency/`](data/word-frequency/README.md): CC BY-SA 4.0.
 
-The app as a whole is therefore for non-commercial use while it includes the Spanish, French and Russian `word-levels` files. To use the code commercially, remove or replace them.
+All of them allow commercial use, as long as the sources are credited and changed versions of a list keep its license.

@@ -14,5 +14,5 @@ This folder is licensed differently from the rest of LingoMage.
 
 ## Changes made here
 
-- French: the list files some verbs as forms of other verbs; those entries are left out where both verbs have a level (`without_stray_verbs` in the build script).
+- French: the list files some verbs as forms of other verbs; those entries are left out (`without_stray_verbs` in the build script).
 - Japanese: verb stems that MeCab reads as nouns when they stand alone (歩き for 歩く) and a few everyday spellings (友だち for 友達) are added by the build script.

@@ -35,7 +35,24 @@ The frequency limits (Zipf 5.3, 4.9, 4.4, 3.8 and 3.3 for the first five levels)
 
 **English list.** Since level check 2026-12-31.1 English words are graded by CEFR-J and Octanove instead of EFLLex, because their terms allow commercial use. On the 698 levelled English texts 91% of running words keep their level and 98% move by at most one. The share of words above a level follows the texts' levels about as well (Spearman's ρ .79, .78, .72, .68 and .62 at A1 to C1, against .77, .78, .74, .71 and .65). The new list calls fewer words hard, so the ranges were rebuilt with it. Of 53 saved A1 stories 16 instead of 27 are over the word limit; at the other levels the verdict changed for 10 of 268.
 
-**German list.** Since level check 2026-12-31.2 German words carry LingoMage's own grades instead of those of DAFlex, whose license forbids commercial use. A language model graded about 20,700 words ([method](../../scripts/word-levels/graded/README.md)); no person has reviewed them. On the 597 levelled German texts 90% of running words keep their level and 97% move by at most one. The share of words above a level follows the texts' levels about as well at A2 to B2 (Spearman's ρ .73, .70 and .65, against .73, .69 and .67) and slightly less at A1 (.70 against .73) and C1 (.59 against .63). A model may have seen published lists and levelled texts in training, so this is no independent check. With the rebuilt ranges the verdict on too many hard words changed for 27 of 300 saved stories.
+<a id="graded-lists"></a>**German, Spanish, French and Russian lists.** Since level check 2026-12-31.3 these words carry LingoMage's own grades (German since 2026-12-31.2) instead of those of CEFRLex and KELLY, whose licenses forbid commercial use. A language model graded them ([method](../../scripts/word-levels/graded/README.md)); no person has reviewed them. How closely the share of words above a level follows the levels of published texts (Spearman's ρ, old list → new):
+
+| Checked at | German (597 texts) | Spanish (1,679) | French (555) | Russian (1,637) |
+| --- | --- | --- | --- | --- |
+| A1 | .73 → .70 | .44 → .45 | .57 → .51 | .80 → .80 |
+| A2 | .73 → .74 | .44 → .47 | .57 → .59 | .83 → .84 |
+| B1 | .69 → .72 | .39 → .42 | .51 → .63 | .79 → .82 |
+| B2 | .67 → .68 | .30 → .32 | .50 → .55 | .74 → .76 |
+| C1 | .63 → .64 | .28 → .24 | .51 → .53 | .71 → .71 |
+
+Choices made with these texts:
+
+- Words that are rare in the frequency list were added only up to B1. Before that, everyday words such as *Stadtplan* or *esquiar* counted as unknown; adding them up to B2 did no better.
+- The Spanish cut-offs between levels were set on half of the texts and checked on the other half, where the list was level with the old one or better from A1 to B2. The first Spanish grading, without them, was clearly worse at A1.
+- The old lists counted plurals and other words they lacked (*cerezas*) as harder than C1. Part of the lower Spanish figure at C1 comes from the new list knowing them.
+- Vocabulary barely differs between the levels of the HablaCultura texts with either Spanish list (ρ about .1 or less), which holds all Spanish figures down.
+
+A model may have seen published lists and levelled texts in training, so this is no independent check. With the rebuilt ranges the verdict on too many hard words changed for 62 of 916 saved stories.
 
 Known weaknesses: one form can belong to two words, and the easier one wins; a new compound counts as unknown; an easy word in a rare meaning passes; fixed expressions are not recognized.
 

@@ -37,7 +37,7 @@ assert.ok(words.lookup('l’ornithorynque').level > 5, 'an article never lends i
 // Both spellings of the ligature are one word.
 for (const [a, b] of [['cœur', 'coeur'], ['sœur', 'soeur'], ['œil', 'oeil']]) {
   assert.equal(frequency.lookup(a), frequency.lookup(b)); assert.equal(words.lookup(a).level, words.lookup(b).level);
-  assert.equal(words.lookup(a).level, 0, a);
+  assert.ok(words.lookup(a).level <= 1, a);
 }
 // Everyday forms and grammar words are A1, and verbs lead to their own infinitive.
 for (const word of ['le', 'du', 'des', 'au', 'aux', 'je', 'c’est', 'qu’il', 'suis', 'êtes', 'treize', 'quarante', 'ont', 'vais', 'faisons', 'peux', 'yeux', 'chevaux']) assert.equal(words.lookup(word).level, 0, word);

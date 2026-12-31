@@ -33,6 +33,7 @@ abouti|r  e ra rait ssant sse ssent t
 aboutissant| s
 abo|yer ie ient
 abri| s
+abricot| s
 abrit|er ait ant e ent era é ée és
 abrog|er e é ée
 abruti| e s
@@ -57,7 +58,6 @@ abusi|f fs ve ves
 abusé| e s
 abîme| s
 abîm|er e es é ée ées és
-acacia| s
 acadien| s
 académie| s
 académique| s
@@ -68,7 +68,6 @@ accentu|er ant e ent é ée ées és
 accentué| e es s
 acceptable| s
 accept|er a aient ait ant e ent era erai eraient erais erait eront es ez ions ons èrent é ée ées és
-acception| s
 accessible| s
 accessoire| s
 accident| s
@@ -125,6 +124,7 @@ acquitté| e s
 acquéreur| s
 acqu|érir iert is ise ises it ièrent érant
 acre| s
+acrobate| s
 acrobatique| s
 acte| s
 act|er a ions
@@ -147,7 +147,6 @@ additionn|er ant e é
 adepte| s
 adhérent| e es s
 adh|érer ère èrent érant éré
-adhésif| s
 adhésion| s
 adieu| x
 adjacent| e es s
@@ -183,6 +182,7 @@ adress|er a ait ant e ent era es ez ons é ée ées és
 adulte| s
 adultère| s
 adv|enir enant enu iendra ienne ient
+adverbe| s
 adversaire| s
 adverse| s
 adéquat| e es s
@@ -192,7 +192,6 @@ affaire| s
 affaire|r  s
 affam|er é ée és
 affamé| e s
-affect| s
 affectation| s
 affect|er ait ant e ent era erait ions é ée ées és
 affecti|f fs ve ves
@@ -224,6 +223,7 @@ affronté| es s
 afghan| e es s
 africain| e es s
 aga|cer ce cent cé cée çant
+agaçant| e
 age| s
 agence| s
 agence|r  s
@@ -344,7 +344,6 @@ amant| e s
 amass|er e é és
 amat|eur eurs rice
 amazone| s
-amazonien| ne
 ambassade| s
 ambassad|eur eurs rice
 ambiance| s
@@ -355,6 +354,7 @@ ambitieuse| s
 ambitieu|x se ses
 ambition| s
 ambulance| s
+ambulancier| s
 ambulant| e s
 amende| s
 amendement| s
@@ -401,7 +401,6 @@ analyste| s
 analysé| e es
 analytique| s
 anarchiste| s
-anatomique| s
 ancestra|l le les ux
 ancien| ne nes s
 ancre| s
@@ -447,14 +446,12 @@ anorma|l le les ux
 anse| s
 antagoniste| s
 antenne| s
-anthropologique| s
 anthropologue| s
 antibiotique| s
 anticipation| s
 anticip|er ant e ent é ée ées és
 anticipé| e es s
-antillais| e
-antioxydant| s
+antilope| s
 antiquaire| s
 antique| s
 antiquité| s
@@ -561,14 +558,12 @@ arctique| s
 ardent| e es s
 ardeur| s
 ardoise| s
-ardu| e
 are| s
 argent| s
 argent|er é ée ées és
 argentin| e es s
 argenté| e es s
 argile| s
-argu|er ant e
 argument| s
 argument|er e é ée
 aria| s
@@ -611,6 +606,7 @@ arrêté| e es s
 arsena|l ux
 art| s
 artefact| s
+artichaut| s
 article| s
 articulation| s
 articul|er e ent é ée ées és
@@ -633,13 +629,13 @@ ascension| s
 asiatique| s
 asile| s
 aspect| s
+asperge| s
 asperg|er e es é
 asphyxi|er e é
 aspirant| s
 aspirateur| s
 aspiration| s
 aspir|er ait ant e ent é
-aspérité| s
 assaillant| s
 assassin| e s
 assassinat| s
@@ -651,7 +647,6 @@ assembl|er e ent é ée ées és
 assemblé| s
 assemblée| s
 ass|eoir eyait eyant eyez ied ieds is ise ises it oie oient ois oit
-assidu| e s
 assiette| s
 assignation| s
 assign|er e é ée ées és
@@ -685,6 +680,7 @@ astronaute| s
 astronome| s
 astronomique| s
 astuce| s
+astucieu|x se
 astéroïde| s
 atelier| s
 athlète| s
@@ -744,6 +740,7 @@ atténu|er e é ée
 atypique| s
 aube| s
 auberge| s
+aubergine| s
 aucun| e es s
 audacieu|x se ses
 audience| s
@@ -771,7 +768,6 @@ authentique| s
 authentique|r 
 autiste| s
 auto| s
-autobiographique| s
 autocar| s
 autochtone| s
 autocollant| s
@@ -806,10 +802,11 @@ avant| s
 avantage| s
 avantag|er e es é
 avantageu|x se ses
-avarie| s
+avare| s
 avatar| s
 aventure| s
 aventure|r  nt s
+aventureu|x se
 aventuri|er ers ère
 avenu| e es
 avenue| s
@@ -883,10 +880,10 @@ balis|er e es é és
 ballade| s
 balle| s
 ball|er ons
+ballerine| s
 ballet| s
 ballon| s
 balnéaire| s
-bambin| s
 bambou| s
 ban| s
 banal| e es s
@@ -922,6 +919,7 @@ baril| s
 baron| ne s
 baroque| s
 barque| s
+barquette| s
 barrage| s
 barre| s
 barreau| x
@@ -958,6 +956,7 @@ battu| e es s
 battue| s
 bau| x
 bavard| e s
+bavardage| s
 bavarde|r 
 bavarois| e
 bav|er e é
@@ -968,6 +967,7 @@ be|au aux l lle lles
 beauf| s
 beauté| s
 bec| s
+beignet| s
 belge| s
 belle| s
 benjamin| e
@@ -1000,6 +1000,7 @@ bienveillant| e es s
 bienvenu| e es s
 bienvenue| s
 bijou| x
+bijoutier| s
 bilan| s
 bilatéra|l le les ux
 bilingue| s
@@ -1009,14 +1010,12 @@ billet| s
 binaire| s
 binôme| s
 bio| s
+biodégradable| s
 biographie| s
 biographique| s
 biologique| s
 biologiste| s
-biométrique| s
-biotechnologie| s
 bipolaire| s
-birman| e s
 bis| e es
 biscuit| s
 bise| s
@@ -1062,7 +1061,6 @@ bobine|r  s
 bobo| s
 boca|l ux
 boeuf| s
-bohémien| ne
 b|oire ois oit oive oivent u ue us ut uvaient uvais uvait uvant uvez uvons
 bois|er é ée ées és
 boisson| s
@@ -1121,6 +1119,7 @@ bouddhiste| s
 boud|er e ent é
 boudin| s
 boue| s
+boueu|x se
 bouffe| s
 bouff|er ant e ent es ons é ée ées
 bouffon| s
@@ -1139,6 +1138,7 @@ boule|r  s
 boulet| s
 boulette| s
 boulevard| s
+bouleversant| e
 bouleversement| s
 boulevers|er ant e ent é ée és
 bouleversé| e s
@@ -1178,7 +1178,6 @@ boîtier| s
 bracelet| s
 branche| s
 branch|er e es ez é ée ées és
-branchie| s
 branché| e es s
 brandi|r  s ssant t
 branle| s
@@ -1222,6 +1221,7 @@ broche| s
 broch|er ant e es é
 brochette| s
 brochure| s
+brocoli| s
 brod|er é ée ées és
 broderie| s
 brodé| e es s
@@ -1267,9 +1267,11 @@ building| s
 buisson| s
 bulgare| s
 bull| s
+bulldozer| s
 bulle| s
 bulle|r  s
 bulletin| s
+bungalow| s
 bunker| s
 bureau| x
 burger| s
@@ -1306,12 +1308,10 @@ béton| s
 bête| s
 bêtise| s
 bûche|r  rons s
-bûcheron| s
 cabane| s
 cabaret| s
 cabine| s
 cabinet| s
-cabrer| a
 cacahuète| s
 cache| s
 cach|er a aient ait ant e ent era erait es ez é ée ées és
@@ -1341,7 +1341,6 @@ caisson| s
 cake| s
 calcaire| s
 calcul| s
-calculateur| s
 calculatrice| s
 calcul|er ant e ent ez é ée ées és
 cale| s
@@ -1360,13 +1359,14 @@ calé| e s
 camarade| s
 cambr|er ai e
 cambriolage| s
+cambriol|er é
 cambrioleur| s
 came| s
 camer| a as
 camerounais| e es
 camion| s
 camionnette| s
-camoufl|er é
+camionneur| s
 camp| s
 campagne| s
 campement| s
@@ -1379,6 +1379,7 @@ cana|l ux
 canalisation| s
 canapé| s
 can|ard ards e
+canari| s
 cancer| s
 cancéreu|x se ses
 candidat| e es s
@@ -1389,6 +1390,7 @@ canin| e es
 canne| s
 cannel|er le
 canne|r  s
+cannibale| s
 canon| s
 canonique| s
 canot| s
@@ -1416,6 +1418,7 @@ capsule|r
 capt|er e ent é ée ées
 capteur| s
 capti|f fs ve ves
+captivant| e
 captiv|er ant e es é
 capture| s
 captur|er e ent es é ée ées és
@@ -1430,7 +1433,6 @@ caraïbe| s
 carburant| s
 carbur|er ant e
 carcasse| s
-carcéral| e
 cardiaque| s
 cardina|l le ux
 carence| s
@@ -1440,6 +1442,7 @@ cargaison| s
 cargo| s
 caricature| s
 caricature|r  s
+carie| s
 caritati|f ve ves
 carnet| s
 carnivore| s
@@ -1534,6 +1537,7 @@ cercle|r  s
 cercueil| s
 cerf| s
 cerise| s
+cerisier| s
 cern|er e es é ée és
 cerné| e s
 certain| e es s
@@ -1581,7 +1585,6 @@ chant| s
 chant|er a aient ais ait ant e ent era erai es ez ons é ée ées és
 chanteu|r rs se ses
 chantier| s
-chantre| s
 chaotique| s
 chapeau| x
 chapelle| s
@@ -1601,7 +1604,6 @@ charismatique| s
 charmant| e es s
 charme| s
 charm|er ant e es é ée
-charnel| le
 charnière| s
 charpente| s
 charpente|r  s
@@ -1660,6 +1662,7 @@ chiite| s
 chilien| ne s
 chimique| s
 chimiste| s
+chimpanzé| s
 chimère| s
 chin|er a e
 chinois| e es
@@ -1695,7 +1698,6 @@ chroniqueu|r rs se
 chrono| s
 chronologique| s
 chrétien| ne nes s
-chuchote|r 
 chute| s
 chut|er ant e ent es é
 châtain| s
@@ -1712,14 +1714,17 @@ cible| s
 cibl|er ant e ent es é ée ées és
 cicatrice| s
 cie|l ls ux
+cigale| s
 cigare| s
 cigarette| s
+cigogne| s
 cil| s
 ciment| s
 cimetière| s
 cingl|er ant é ée és
 cinglé| e s
 cinquième| s
+cintre| s
 cintr|er e es ée
 cinéaste| s
 cinéma| s
@@ -1741,6 +1746,7 @@ cit|er ait ant e ent era erai es ez ons é ée ées és
 citerne| s
 citoyen| ne nes s
 citron| s
+citrouille| s
 cité| e es s
 civil| e es s
 civilisation| s
@@ -1758,6 +1764,7 @@ clarifi|er e é
 classe| s
 classement| s
 class|er ant e ent es é ée ées és
+classeur| s
 classification| s
 classique| s
 classé| e es s
@@ -1778,10 +1785,10 @@ clip| s
 clique| s
 cliqu|er ant ez é
 clivage| s
-clive|r 
 clochard| s
 cloche| s
 cloche|r  rs s
+clochette| s
 cloison| s
 clone| s
 clone|r 
@@ -1801,11 +1808,13 @@ clôtur|er e es é ée
 coach| es s
 coalition| s
 cobaye| s
+coccinelle| s
 coch|er e ons é
 cochon| ne nes s
 cochonne|r  s
 cocktail| s
 coco| s
+cocotier| s
 cocotte| s
 cocotte|r 
 code| s
@@ -1916,7 +1925,6 @@ communa|l le les ux
 communautaire| s
 communauté| s
 commune| s
-communicant| s
 communication| s
 communiqu|er ait ant e ent era ez é ée ées és
 communiqué| s
@@ -1981,6 +1989,7 @@ comptable| s
 compte| s
 compt|er a aient ais ait ant e ent era erait es ez ons é ée ées és
 compteur| s
+comptine| s
 comptoir| s
 compère| s
 compétence| s
@@ -2016,7 +2025,6 @@ concitoyen| s
 concluant| e es s
 conclu|re  ait ant e ent es ra s t
 conclusion| s
-concoct|er é
 concombre| s
 concorde|r  nt
 concour|ir ant ent s t u
@@ -2054,6 +2062,7 @@ confiné| e s
 confirmation| s
 confirm|er a ait ant e ent era es ez é ée ées és
 confirmé| e es s
+confiserie| s
 confisqu|er e é ée ées és
 confisqué| e es s
 confiture| s
@@ -2076,17 +2085,15 @@ conférence| s
 conférenci|er ers ère
 conf|érer ère èrent érant éré érée érés
 congel|er é ée és
+congelé| e s
 congolais| e es
 congrégation| s
 congé| s
-congénère| s
-conifère| s
 conique| s
 conjecture|r  s
 conjoin|dre t te tes ts
 conjoint| e es s
 conjonction| s
-conjoncturel| le
 conjugaison| s
 conjuga|l le les ux
 conjugu|er e ent é ée ées és
@@ -2110,7 +2117,6 @@ consacr|er a ait ant e ent era é ée ées és
 consacré| e es s
 conscience| s
 conscient| e es s
-conscrit| s
 conseil| s
 conseill|er ait ant e ent erai erais ers es ez ons ère ères é ée és
 consent|ir  ant ent i ie ies is
@@ -2186,10 +2192,8 @@ conteur| s
 contexte| s
 continent| s
 continenta|l le les ux
-contingence| s
 contingent| s
 continu| e es s
-continuel| le les
 continu|er a aient ais ait ant e ent era erai eraient erais erait erons eront es ez ons èrent é ée
 contour| s
 contourn|er ant e ent é
@@ -2212,7 +2216,6 @@ contrasté| e es s
 contrat| s
 contravention| s
 contre| s
-contrebandier| s
 contredi|re s sant sent t te
 contrefaçon| s
 contrepartie| s
@@ -2269,6 +2272,7 @@ copropriétaire| s
 copropriété| s
 coq| s
 coque| s
+coquelicot| s
 coquillage| s
 coquille| s
 coquin| e es s
@@ -2283,6 +2287,7 @@ corne| s
 corneille| s
 corn|er e ers es ée
 corniche| s
+cornichon| s
 corporation| s
 corporel| le les s
 correct| e es s
@@ -2305,23 +2310,23 @@ cortège| s
 corvée| s
 coréen| ne nes s
 cosmique| s
+cosmonaute| s
 cosmopolite| s
 cosmétique| s
 costard| s
 costaud| s
 costume| s
 costume|r  s
-cotation| s
 cote| s
 coteau| x
 cot|er e es ons é ée ées és
 cotisation| s
-cotis|er e é
 coton| s
 coté| e es s
 cou| s
 couche| s
 couch|er ait ant e ent ers es ez é ée és
+couchette| s
 couché| e s
 coucou| s
 coude| s
@@ -2417,7 +2422,6 @@ criminel| le les s
 crise| s
 crista|l ux
 cristallin| e es
-cristallis|er e é
 critique| s
 critiqu|er aient ait ant e ent es ez é ée ées és
 critère| s
@@ -2483,6 +2487,7 @@ cui|re sant t te tes ts
 cuisine| s
 cuisin|er e ent es é és
 cuisini|er ers ère ères
+cuisiné| s
 cuisse| s
 cuit| e es s
 cuite| s
@@ -2522,6 +2527,7 @@ cynique| s
 câble| s
 câbl|er e es é ée
 câlin| e s
+câline|r 
 c|éder ède èdent éda édait édant édera édez édé édée édées édés
 céleste| s
 célibataire| s
@@ -2556,6 +2562,7 @@ dans|er aient ait ant e ent es ez é
 danseu|r rs se ses
 date| s
 dat|er a ait ant e ent es é ée ées és
+datte| s
 dauphin| e s
 deal| s
 dealer| s
@@ -2661,7 +2668,6 @@ digne| s
 dignitaire| s
 digue| s
 dig|érer ère éré
-dilat|er e ées
 dilemme| s
 diligence| s
 dilu|er e é ée
@@ -2671,6 +2677,7 @@ diminu|er ait ant e ent era erait é ée ées és
 diminution| s
 diminué| e es s
 dinde| s
+dindon| s
 dingue| s
 dingue|r 
 dinosaure| s
@@ -2731,11 +2738,9 @@ dissident| e es s
 dissimul|er ant e ent é ée ées és
 dissimulé| e es s
 dissip|er e é ée és
-dissocie|r 
 disso|udre lvant us ut ute utes
 dissoute| s
 dissuad|er e é
-dissuasi|f ve
 distance| s
 distanc|er e es é
 distant| e es s
@@ -2778,6 +2783,7 @@ divorcé| e s
 divulgu|er e é ées és
 dixième| s
 dizaine| s
+diététique| s
 docile| s
 dock| s
 docteur| s
@@ -2886,6 +2892,7 @@ dynamite|r
 dynastie| s
 dysfonctionnement| s
 dé| s
+déballe|r 
 débarqu|er a ait ant e ent es é és
 débarqué| s
 débarrass|er ant e ent é ée és
@@ -2902,7 +2909,6 @@ débordement| s
 débord|er ant e ent é ée és
 débouch|er ant e ent é és
 débouché| s
-déboule|r 
 débours|er é
 débranch|er e é
 débrouille| s
@@ -2915,7 +2921,6 @@ décal|er e é ée ées és
 décalé| e es s
 décapit|er e é ée és
 déc|eler elé èle
-décennal| e
 décennie| s
 décent| e es s
 décentralis|er é ée ées
@@ -2933,7 +2938,6 @@ déchirure| s
 déchiré| e es s
 déch|oir et u ue us
 déchu| e s
-décibel| s
 décid|er a ai aient ais ait ant e ent era erait eront es ez ons èrent é ée ées és
 décideur| s
 décidé| e es s
@@ -2955,12 +2959,12 @@ décompte|r
 déconnect|er e é ée és
 déconn|er e es é
 déconseill|er e é
+décontracté| e
 décor| s
 décorat|eur eurs rice
 décorati|f fs ve ves
 décoration| s
 décor|er e ent é ée ées és
-décortique|r 
 décoré| e es s
 découl|er ant e ent
 découpage| s
@@ -2971,10 +2975,8 @@ décourag|er e eant ent é ée és
 découragé| e s
 découvert| e es s
 découverte| s
-découvreur| s
 découv|rir ert erte ertes erts raient rais rait rant re rent res rez rira rirent rirez riront rit rons
 décret| s
-décri|er é ée
 décri|re s t te tes ts vait vant vent vez vit
 décrit| e es s
 décroch|er ant e ent é
@@ -3013,7 +3015,6 @@ déficience| s
 déficit| s
 déficitaire| s
 défi|er ant e ent é
-défigur|er é ée
 défil|er aient ant e ent é és
 défilé| s
 défini| e es s
@@ -3031,6 +3032,7 @@ dégagement| s
 dégag|er e eait eant ent es ez é ée ées és
 dégagé| e es s
 dégain|er e é
+dégoûtant| e
 dégoût|er ant e é ée és
 dégoûté| e s
 dégradation| s
@@ -3047,7 +3049,6 @@ dégust|er e é
 dégât| s
 dégén|érer ère èrent éré érée érés
 dégénéré| e s
-déjection| s
 déjeun|er e ers é
 déjou|er e é
 délai| s
@@ -3070,7 +3071,6 @@ déloyal| e
 délégation| s
 dél|éguer ègue égué éguée éguées égués
 délégué| e s
-délétère| s
 démantel|er é ée
 démarche| s
 démarche|r 
@@ -3114,7 +3114,6 @@ dénud|er é ée ées és
 dénudé| e es s
 dénu|er é ée ées és
 dénué| e es s
-déontologique| s
 dépanneur| s
 départ| s
 département| s
@@ -3202,6 +3201,7 @@ désireu|x se ses
 désiré| e es s
 désol|er ant e é ée és
 désolé| e s
+désordonné| e
 désordre| s
 déstabilis|er ant e é
 déséquilibre| s
@@ -3282,6 +3282,7 @@ embarcation| s
 embarqu|er ant e ent ez é ée ées és
 embarrassant| e es
 embarrass|er ant e é ée
+embarrassé| e
 embarr|er as asse
 embauche| s
 embauch|er e ent es é ée és
@@ -3289,14 +3290,12 @@ embelli|r  e t
 emblème| s
 emblématique| s
 embouteillage| s
-embras|er e é
 embrasse| s
 embrass|er a ait ant e ent es ez é ée és
 embrassé| e s
 embrouille| s
 embrouill|er e es é ée
 embryon| s
-embryonnaire| s
 embuscade| s
 embêt|er ant e é
 emm|ener ena enait enant enez ené enée enées enés ène ènent ènera ènes
@@ -3334,7 +3333,6 @@ encadr|er ant e ent é ée ées és
 encadré| s
 encaiss|er e ent é ée és
 encaissé| e s
-encastr|er é ée
 encein|dre te tes
 enceinte| s
 encercl|er ent é ée és
@@ -3351,6 +3349,7 @@ enclin| e s
 enclo|re s
 encombrant| e s
 encombr|er ant e ent é ée
+encombré| e
 encourageant| e s
 encouragement| s
 encourag|er e ea eait eant ent eons era ez é ée ées és
@@ -3396,12 +3395,12 @@ englob|er ant e ent
 englouti|r  e s t
 engrenage| s
 engueul|er e é
-enivr|er ant
 enjeu| x
 enlev|e é
 enl|ever eva evait evant evez evé evée evées evés ève èvent èvera èves
 enlevé| e es s
 enlèvement| s
+enneigé| e es s
 ennemi| e es s
 ennui| s
 ennu|yer ie ient ies yais yait yant yez yé yée
@@ -3416,6 +3415,7 @@ enregistrement| s
 enregistr|er ait ant e ent ez é ée ées és
 enrichi| e es s
 enrichi|r  e es s ssant ssent t
+enrichissant| e
 enroul|er e é ée
 enrôl|er é és
 enseignant| e es s
@@ -3456,14 +3456,13 @@ entrepr|endre enant end ennent is ise ises it
 entrepreneur| s
 entreprise| s
 entrepôt| s
-entr|er a aient ait ant e ent era erait eront es ez ons èrent é ée ées és
+en|trer graisser tra traient trait trant tre trent trera trerait treront tres trez trons trèrent tré trée trées trés
 entret|enir enaient enait enant enu enue enues enus iennent iens ient
 entretenu| e es s
 entretien| s
 entrev|oir oit u ue ues
 entrevue| s
 entrée| s
-entérin|er e é ée
 envahi| e es s
 envahi|r  e es s ssant ssent t
 envahissant| e es
@@ -3487,7 +3486,6 @@ env|oyer erra errai errais errait errons erront oie oient oies oya oyaient oyais
 envoyé| e es s
 enzyme| s
 ermite| s
-errance| s
 errant| e s
 err|er ant e ent é
 erreur| s
@@ -3522,17 +3520,16 @@ essai| s
 essa|yer ie ient iera ierai ierais ierons ies ya yaient yais yait yant ye yent yera yerai yerais yes yez yons yé yée yés
 essence| s
 essentiel| le les s
+essoufflé| e
 essu|yer ie yant yé
 estampe| s
 estampe|r  s
-estampill|er é és
 esthétique| s
 estimation| s
 estime| s
 estim|er a aient ais ait ant e ent es ez ons é ée ées és
 estiva|l le les ux
 estomac| s
-estompe|r  nt
 ethnie| s
 ethnique| s
 eue| s
@@ -3546,6 +3543,7 @@ exagéré| e es s
 exalt|er ant e é
 exam| s
 examen| s
+examinateur| s
 examin|er ant e ent era ez ons é ée ées és
 exasp|érer ère érant éré
 excellent| e es s
@@ -3558,7 +3556,6 @@ excessi|f fs ve ves
 excitant| e es s
 excit|er ant e ent é ée ées és
 excité| e es s
-exclam|er a e
 exclu| e es s
 exclu|re  ait ant e ent es s t
 exclusi|f fs ve ves
@@ -3577,7 +3574,6 @@ exer|cer ce cent cera cé cée cées cés ça çaient çait çant
 exercice| s
 exercé| e es s
 exhausti|f ve
-exhibe|r 
 exhort|er ant e é
 exigeant| e es s
 exigence| s
@@ -3589,7 +3585,6 @@ existence| s
 existentiel| le les
 exist|er aient ais ait ant e ent era eraient erait es é
 exonération| s
-exonér|er é és
 exotique| s
 expatri|er é és
 expatrié| s
@@ -3681,15 +3676,14 @@ fade| s
 fade|r 
 faible| s
 faiblesse| s
-faibli|r t
 faille| s
 faille|r 
 failli| s
 fa|illir ille illes illi illis illit ut ux
 faillite| s
+fainéant| s
 f|aire ais aisaient aisais aisait aisant aisiez aisions aisons ait aite aites aits asse assent asses assiez assions era erai eraient erais erait eras erez eriez erions erons eront irent is it ont ît
 faisceau| x
-faiseur| s
 fait| e es s
 falaise| s
 fa|lloir ille llait llu llut udra udrait ut
@@ -3799,6 +3793,7 @@ fief| s
 fi|er a e ers ez ère ères
 fierté| s
 fig|er e é ée ées és
+figue| s
 figurant| s
 figure| s
 figur|er aient ait ant e ent era eront es ez é
@@ -3853,12 +3848,14 @@ flamb|er ant e é ée ées
 flamboyant| e s
 flamme| s
 flanc| s
+flaque| s
 flash| s
 flatt|er e é ée
 flatteu|r rs se
 fleur| s
 fleuri| e es s
 fl|eurir euri eurie euries euris eurissent eurit orissant
+fleuriste| s
 fleuron| s
 fleuve| s
 flexible| s
@@ -3886,7 +3883,6 @@ flèche| s
 fléau| x
 flûte| s
 focalis|er ant e ent é ée
-foetal| e
 foi| s
 foie| s
 foin| s
@@ -4015,21 +4011,22 @@ frayeur| s
 frein| s
 frein|er e ent é ée
 fresque| s
-friand| s
+friandise| s
 friction| s
 frigo| s
+frileu|x se
 fringue| s
 fringue|r s
 fri|re t te tes ts
 frise| s
 fris|er e es é és
 frisson| s
+frisé| s
 frit| e es s
 frite| s
 froid| e es s
 froiss|er e é ée
 fromage| s
-fronce|r 
 fronde|r 
 frondeur| s
 front| s
@@ -4041,6 +4038,7 @@ frott|er ant e ent ez é
 fructueu|x se ses
 fruit| s
 fruiti|er ers ère
+fruité| s
 frustrant| e
 frustration| s
 frustr|er ant e é ée és
@@ -4075,7 +4073,6 @@ fusill|er é és
 fusillé| s
 fusion| s
 fusionn|er ant e ent é
-fustige|r 
 fusée| s
 futile| s
 futur| e es s
@@ -4126,7 +4123,6 @@ galet| s
 galette| s
 galle| s
 gallois| e
-galvanis|er é
 galère| s
 gal|érer ère èrent ères éré
 gamin| e es s
@@ -4159,6 +4155,7 @@ gastronomique| s
 gauche| s
 gaucher| s
 gauchiste| s
+gaufre| s
 gaule| s
 gaule|r 
 gaulliste| s
@@ -4242,7 +4239,6 @@ gourmande|r  s
 gourou| s
 goutte| s
 goutte|r  s
-gouttière| s
 gouvernant| e s
 gouvernement| s
 gouvernementa|l le les ux
@@ -4251,7 +4247,6 @@ gouverneur| s
 gouverné| s
 goût| s
 goût|er e ent ez é
-graci|er a as e é
 gracieu|x se
 grade| s
 gradin| s
@@ -4275,7 +4270,6 @@ graphisme| s
 graphiste| s
 grappe| s
 gras| se ses
-gratifi|er ant é
 gratte| s
 gratt|er ant e ent es é
 gratuit| e es s
@@ -4300,6 +4294,7 @@ gr|ever ève èves
 grief| s
 griffe| s
 griff|er e es é
+grignote|r 
 grillage| s
 grillage|r  s
 grille| s
@@ -4308,6 +4303,7 @@ grillé| e es s
 grimace| s
 grimace|r  s
 grimp|er ant e ent é
+grimpeur| s
 grin|cer ce çant
 grippe|r 
 gris| e es
@@ -4354,13 +4350,13 @@ guéri|r  e s ssent t
 guérison| s
 guêpe| s
 gymnase| s
+gymnaste| s
 gâch|er e ent é ée
 gâteau| x
 gât|er e é ée és
 gâté| e s
 gène| s
 géant| e es s
-gémi|r ssant t
 génia|l le les ux
 génie| s
 génita|l le les ux
@@ -4384,7 +4380,6 @@ génétique| s
 géographe| s
 géographique| s
 géologique| s
-géologue| s
 géométrique| s
 géopolitique| s
 gérant| e s
@@ -4426,9 +4421,9 @@ hallucination| s
 hallucin|er ant e é
 halte| s
 halte|r 
-haltère| s
 hamburger| s
 hameau| x
+hamster| s
 hanche| s
 handicap| s
 handicap|er e é ée ées és
@@ -4459,11 +4454,13 @@ heureu|x se ses
 heurt| s
 heurt|er a ant e ent é ée és
 heurté| e s
-hexagonal| e
 hibou| x
 hilarant| e
 hindou| e s
 hippie| s
+hippopotame| s
+hirondelle| s
+hispanique| s
 hiss|er e é
 histoire| s
 historien| ne s
@@ -4536,11 +4533,12 @@ hurlement| s
 hurl|er aient ait ant e ent é
 huître| s
 hybride| s
+hydrate|r 
 hydraulique| s
 hydrocarbure| s
-hydroélectrique| s
 hygiénique| s
 hymne| s
+hypermarché| s
 hypocrite| s
 hypothèque| s
 hypothèse| s
@@ -4558,6 +4556,7 @@ hélicoptère| s
 hémisphère| s
 hémorragie| s
 hépatique| s
+hérisson| s
 héritage| s
 hérit|er a e ent era é ée ées és
 hériti|er ers ère ères
@@ -4590,7 +4589,6 @@ identité| s
 idiot| e es s
 idole| s
 idéa|l le les ux
-idéalis|er é ée
 idéaliste| s
 idée| s
 idéologie| s
@@ -4605,10 +4603,12 @@ ignoré| e es s
 ile| s
 illicite| s
 illimité| e es s
+illisible| s
 illumination| s
 illumin|er e ent é ée és
 illuminé| e s
 illusion| s
+illustrat|eur rice
 illustration| s
 illustre| s
 illustr|er ant e ent es é ée ées és
@@ -4620,6 +4620,7 @@ imag|er e é ée
 imaginaire| s
 imagin|er a aient ais ait ant e ent es ez ons é ée ées és
 imam| s
+imbattable| s
 imbécile| s
 imitation| s
 imit|er ant e ent é ée
@@ -4634,7 +4635,6 @@ immigrant| es s
 immigr|er ant é ée ées és
 immigré| e es s
 imminent| e
-immisce|r 
 immobile| s
 immobili|er ers ère ères
 immobilisation| s
@@ -4663,6 +4663,7 @@ implanté| e es s
 implication| s
 implicite| s
 impliqu|er ait ant e ent erait é ée ées és
+impoli| e
 impopulaire| s
 import| s
 important| e es s
@@ -4688,6 +4689,8 @@ improbable| s
 improvisation| s
 improvis|er e é ée ées és
 improvisé| e es s
+imprudent| e
+imprécis| e es
 impr|égner ègne égné égnée égnées égnés
 imprégné| e es s
 imprévisible| s
@@ -4757,7 +4760,6 @@ incorpor|er ant e é ée ées és
 incorrect| e
 incroyable| s
 incrust|er e é ée és
-incrédule| s
 inculp|er é ée és
 inculpé| e s
 inculte| s
@@ -4785,7 +4787,6 @@ indiscr|et ets ète
 indiscutable| s
 indispensable| s
 indisponible| s
-indissociable| s
 individu| s
 individuel| le les s
 indonésien| ne s
@@ -4830,7 +4831,6 @@ influ|er e ent é
 info| s
 informateur| s
 informaticien| s
-informati|f ve
 information| s
 informatique| s
 informe| s
@@ -4847,15 +4847,13 @@ ingrat| e s
 ingrédient| s
 ingénieur| s
 ingénieu|x se
-ingénu| e
 ingérence| s
 inhabituel| le les s
-inhibe|r 
-inhibition| s
 inhumain| e es s
 inhum|er é ée és
 inhérent| e es s
 inimaginable| s
+inintéressant| e
 initia|l le les ux
 initiale| s
 initiateur| s
@@ -4896,7 +4894,6 @@ insensible| s
 insensé| e es s
 insigne| s
 insignifiant| e es s
-insinuation| s
 insinu|er ant e es é
 insistant| e
 insist|er a ait ant e ent es ez é
@@ -4924,7 +4921,6 @@ institu|er ant e é ée
 institut| s
 institut|eur eurs rice
 institution| s
-institutionnalis|er é ée
 institutionnel| le les s
 instructeur| s
 instructi|f ve
@@ -5044,6 +5040,7 @@ invasion| s
 inventaire| s
 invent|er a ait ant e ent es ez ions é ée ées és
 inventeur| s
+inventi|f ve
 invention| s
 inverse| s
 invers|er ant e es é ée ées és
@@ -5075,10 +5072,8 @@ ironique| s
 irrationnel| le les s
 irresponsable| s
 irrit|er ant e é ée
-irréductible| s
 irrégularité| s
 irréguli|er ers ère ères
-irréparable| s
 irréprochable| s
 irrésistible| s
 irréversible| s
@@ -5127,6 +5122,7 @@ joi|ndre gnant gnent gnez gnit ndra ns nt nte ntes nts
 joint| e es s
 jointe|r 
 joli| e es s
+jongle|r 
 jouable| s
 joue| s
 jou|er a aient ais ait ant e ent era erai erais erait eront es ez ons èrent é ée ées és
@@ -5175,14 +5171,19 @@ juvénile| s
 jésuite| s
 kabyle| s
 kamikaze| s
+kangourou| s
 kebab| s
 kid| s
 kidnapp|er e é ée és
 kilo| s
+kilogramme| s
 kilomètre| s
 kilom|étrer ètre ètres
 kiosque| s
 kit| s
+kiwi| s
+klaxon| s
+klaxonne|r 
 kurde| s
 label| s
 labo| s
@@ -5206,6 +5207,7 @@ laiti|er ers ère ères
 lama| s
 lame| s
 lamentable| s
+lampadaire| s
 lampe| s
 lampe|r 
 lanc| e es
@@ -5230,6 +5232,7 @@ largué| e s
 larme| s
 larve| s
 las| se
+lasagne| s
 laser| s
 lass|er ant e ent é ée és
 lassé| e s
@@ -5322,7 +5325,6 @@ linguiste| s
 linguistique| s
 linéaire| s
 lion| ne s
-lipide| s
 liqueur| s
 liquide| s
 liquid|er e es é ée
@@ -5398,6 +5400,7 @@ loup|er e es é
 lourd| e es s
 lourde| s
 loué| e es s
+louée| s
 love|r  s
 loya|l le les ux
 loyer| s
@@ -5452,16 +5455,17 @@ lésion| s
 lézard| s
 mac| s
 macabre| s
+macaron| s
 machin| s
 machine| s
 machin|er a e es
 m|adame esdames
 madeleine| s
 m|ademoiselle esdemoiselles
-madrilène| s
 mafia| s
 mafieu|x se
 magasin| s
+magasine|r  s
 magazine| s
 mage| s
 maghrébin| e es s
@@ -5504,7 +5508,6 @@ malais| e es
 malaise| s
 malentendu| s
 malfaiteur| s
-malformation| s
 malgache| s
 malheur| s
 malheureu|x se ses
@@ -5521,15 +5524,19 @@ maléfique| s
 maman| s
 mamie| s
 mammifère| s
+mammouth| s
 manage|r  rs
 manche| s
 manchette| s
+manchot| s
 mandat| s
 mandataire| s
 mandat|er é ée és
 manette| s
 manga| s
 mang|er e eaient eais eait eant ent eons era erai erais erait erez es ez é ée ées és
+mangeur| s
+mangue| s
 maniaque| s
 manie| s
 mani|er a ant e es
@@ -5559,7 +5566,6 @@ manufactur|er e es és
 manufacturi|er ers ère ères
 manuscrit| e es s
 manège| s
-maquereau| x
 maquette| s
 maquillage| s
 maquill|er e é ée
@@ -5592,6 +5598,7 @@ maritime| s
 marié| e es s
 mark| s
 marmite| s
+marmotte| s
 marne| s
 marne|r 
 marocain| e es s
@@ -5692,6 +5699,7 @@ mentionn|er ait ant e ent es ez ons é ée ées és
 men|tir s t tait tant te tent tez ti tions tis
 mentor| s
 menu| e s
+menuisier| s
 menée| s
 mer| s
 mercenaire| s
@@ -5730,7 +5738,6 @@ miette| s
 mignon| ne nes s
 migraine| s
 migrant| s
-migrateur| s
 migration| s
 migratoire| s
 migr|er ant e ent é
@@ -5816,6 +5823,8 @@ mod|érer ère éré érée érées érés
 modéré| e es s
 moindre| s
 moine| s
+moineau| x
+moisi| e
 moisson| s
 moitié| s
 mol| le les
@@ -5828,7 +5837,6 @@ momi| e es
 momie| s
 m|on a es
 monarchie| s
-monarchiste| s
 monarque| s
 monastique| s
 monastère| s
@@ -5843,9 +5851,7 @@ monna|yer ie ies
 monographie| s
 monologue| s
 monologue|r 
-monoparental| e es
 monopole| s
-monopolise|r 
 m|onsieur essieurs
 monstre| s
 monstrueu|x se ses
@@ -5901,6 +5907,7 @@ mouche| s
 mouche|r  s
 mouchoir| s
 mou|dre lant le les lu
+mouette| s
 mouill|er e ent é ée ées és
 mouillé| e es s
 moule| s
@@ -5926,8 +5933,10 @@ mu| s
 mu|er e é
 muet| s te tes
 muette| s
+muffin| s
 mule| s
 mule|t  s ts
+multicolore| s
 multimédia| s
 multinational| e es
 multinationale| s
@@ -5940,7 +5949,6 @@ municipa|l le les ux
 municipalité| s
 muni|r  e es s
 munition| s
-muqueuse| s
 mur| s
 muraille| s
 mura|l le les ux
@@ -5965,6 +5973,7 @@ mutilation| s
 mutil|er e é ée és
 mutilé| e s
 mutuel| le les s
+myrtille| s
 mystique| s
 mystère| s
 mystérieu|x se ses
@@ -5975,7 +5984,6 @@ mâch|er e é
 mâchoire| s
 mâle| s
 mât| s
-mâtin|er é
 mèche| s
 mère| s
 mètre| s
@@ -6062,7 +6070,6 @@ mûr| e es s
 mûre| s
 mûri|r  ssent t
 nage| s
-nageoire| s
 nag|er e eant ent es é
 nageu|r rs se
 nain| e es s
@@ -6071,7 +6078,6 @@ naissant| e
 nana| s
 nantais| e
 napolitain| e s
-napoléonien| ne nes
 nappe| s
 nappe|r  s
 narcissique| s
@@ -6089,13 +6095,11 @@ nationalisme| s
 nationaliste| s
 nationalité| s
 native| s
-natte| s
 naturaliste| s
 nature| s
 naturel| le les s
 naufrage| s
 naufrag|er e é és
-naufragé| s
 nausée| s
 nautique| s
 naval| e es s
@@ -6115,17 +6119,16 @@ n|e
 nef| s
 neige| s
 neig|er e es é
+nem| s
 nerf| s
 nerveu|x se ses
 net| s te tes
 netto|yer ie ient yant yez yé yée yées yés
 neu|f fs ve ves
 neurologique| s
-neuronal| e
 neurone| s
 neutralis|er e é ée és
 neutre| s
-neutron| s
 neveu| x
 new| s
 niais| e
@@ -6183,7 +6186,6 @@ nou|er e ent é ée és
 nouille| s
 nounou| s
 nourri| e es s
-nourrici|er ère
 nourri|r  e es s ssaient ssait ssant ssent ssons t
 nourrisson| s
 nourriture| s
@@ -6212,7 +6214,6 @@ nuisible| s
 nuit| s
 nul| le les s
 numérique| s
-numéris|er é ées
 numéro| s
 numérot|er é ée ées és
 numéroté| e es s
@@ -6278,7 +6279,6 @@ occup|er a aient ais ait ant e ent era erais erait eront es ez ons èrent é ée
 occupé| e es s
 occurrence| s
 octave| s
-octet| s
 octro|yer ie yant yé yée yées yés
 oculaire| s
 océan| e s
@@ -6336,6 +6336,7 @@ oppression| s
 opprim|er e é ée és
 opprimé| e s
 opt|er ant e ent ez ions é
+opticien| s
 optimal| e es
 optimis|er e é ée és
 optimiste| s
@@ -6351,9 +6352,11 @@ opéré| e es s
 or| s
 oracle| s
 orage| s
+orageu|x se ses
 ora|l le les ux
 orange| s
 orang|er ers é ée
+orangé| e
 orateur| s
 oratoire| s
 orbite| s
@@ -6414,10 +6417,10 @@ oubli|er ais ait ant e ent era erai erais erait eras erez erons eront es ez ons 
 oublié| e es s
 ouragan| s
 ours| e
+ourson| s
 outil| s
 outrage| s
 outrage|r  s
-outrepass|er é
 outr|er e é ée és
 outré| e s
 ouvert| e es s
@@ -6455,7 +6458,6 @@ pale| s
 palestinien| ne nes s
 palette| s
 palier| s
-palliatif| s
 palma| s
 palme| s
 palmier| s
@@ -6475,11 +6477,14 @@ pansement| s
 pantalon| s
 panthère| s
 pantin| s
+pantoufle| s
 paon| s
 papa| s
 pape| s
+papeterie| s
 papier| s
 papillon| s
+papote|r 
 paquebot| s
 paquet| s
 para| s
@@ -6499,10 +6504,10 @@ paralympique| s
 paralys|er ant e é ée és
 paralysé| e s
 paramètre| s
-paramédica|l ux
 parapluie| s
 parasite| s
 parasite|r  s
+parasol| s
 par|aître ais aissaient aissait aissant aisse aissent aissez aît aîtra aîtrait u ue ues us ut
 parc| s
 parcelle| s
@@ -6584,16 +6589,15 @@ passible| s
 passi|f fs ve ves
 passion| s
 passionnant| e es s
-passionnel| le
 passionn|er ant e ent é ée ées és
 passionné| e es s
 passive|r 
 passé| e es s
 pastel| s
 pasteur| s
-pastille| s
 pastoral| e es
 pastorale| s
+pastèque| s
 patate| s
 patch| s
 patent| e es
@@ -6678,7 +6682,6 @@ per|cevoir cevait cevant cevons çois çoit çoivent çu çue çues çus
 perche| s
 perch|er e es é ée és
 percussion| s
-percutant| e
 percut|er ant e é ée
 percée| s
 perdant| e s
@@ -6732,7 +6735,6 @@ perturbation| s
 perturb|er ant e ent é ée ées és
 perturbé| e es s
 pervers| e es
-perverti|r 
 perçu| e es s
 pesant| e
 p|eser esaient esait esant esé esée èse èsent èsera
@@ -6765,6 +6767,7 @@ phosphate| s
 phosphate|r  s
 phosphore|r 
 photo| s
+photocopie| s
 photographe| s
 photographie| s
 photographi|er e es é ée és
@@ -6783,6 +6786,7 @@ pic| s
 picard| e s
 pie| s
 pied| s
+piercing| s
 pierre| s
 pieu| x
 pieu|x se ses
@@ -6805,6 +6809,7 @@ pin| s
 pince| s
 pinceau| x
 pinc|er e es é ée ées
+pincée| s
 pin|er a e
 pingouin| s
 pioche| s
@@ -6826,6 +6831,7 @@ pire| s
 piscine| s
 pisse| s
 piss|er e ent es é
+pistache| s
 piste| s
 pist|er e es ons é
 pistolet| s
@@ -6848,7 +6854,6 @@ placement| s
 pla|cer ce cent cera cerait ces cez cé cée cées cés ça çait çant çons
 placé| e es s
 plafond| s
-plafonn|er e é ée
 plage| s
 plaid|er ant e ent é
 plaie| s
@@ -6932,14 +6937,16 @@ point| s
 pointe| s
 point|er ait ant e ent es é ée ées és
 pointu| e es s
+pointure| s
 pointé| e es s
-poinçon| s
 poire| s
+poireau| x
 poison| s
 poiss|er e ons
 poisson| s
 poitrine| s
 poivr|er e ons
+poivron| s
 polaire| s
 polar| s
 poli| e es s
@@ -6953,15 +6960,14 @@ politique| s
 pollen| s
 polluant| e es s
 pollu|er ant e ent é ée ées és
-pollueur| s
 pollution| s
 polonais| e es
-polymère| s
 polyvalent| e s
 polémique| s
 polémique|r  s
 pomme| s
 pomme|r  s
+pommier| s
 pompe| s
 pomp|er e es ons é ée
 pompier| s
@@ -6976,7 +6982,6 @@ ponte|r
 pontifica|l le ux
 pop| s
 populaire| s
-popularis|er é ée
 population| s
 populiste| s
 porc| s
@@ -7059,7 +7064,7 @@ poussière| s
 poussé| e es s
 poussée| s
 poutre| s
-p|ouvoir eut euvent eux ourra ourrai ourraient ourrais ourrait ourras ourrez ourriez ourrions ourrons ourront ouvaient ouvais ouvait ouvant ouvez ouviez ouvions ouvoirs ouvons u uis uisse uissent uisses uissiez uissions urent us ut ût
+p|ouvoir eut euvent eux incer ourra ourrai ourraient ourrais ourrait ourras ourrez ourriez ourrions ourrons ourront ouvaient ouvais ouvait ouvant ouvez ouviez ouvions ouvoirs ouvons u uis uisse uissent uisses uissiez uissions urent us ut ût
 poème| s
 po|ète ètes étesse
 poésie| s
@@ -7164,15 +7169,12 @@ progress|er ait ant e ent ions é
 progressi|f fs ve ves
 progression| s
 progressiste| s
-prohib|er é ée
-prohibitif| s
 proie| s
 projecteur| s
 projectile| s
 projection| s
 projet| s
 projet|er ait ant te tent é ée ées és
-prolif|érer èrent
 prolongation| s
 prolongement| s
 prolong|er e eant ent era é ée ées és
@@ -7298,6 +7300,7 @@ préparation| s
 préparatoire| s
 prépar|er a aient ais ait ant e ent era es ez ons é ée ées és
 prépondérant| e
+préposition| s
 prérogative| s
 présage| s
 présage|r  s
@@ -7352,7 +7355,6 @@ psychologique| s
 psychologue| s
 psychopathe| s
 psychose| s
-psychosocia|l ux
 puant| e es
 pub| s
 publi|c cs que ques
@@ -7368,7 +7370,6 @@ puissance| s
 puissant| e es s
 pull| s
 pulmonaire| s
-pulsation| s
 puls|er e ions
 pulsion| s
 puma| s
@@ -7436,6 +7437,7 @@ péruvien| ne s
 pétale| s
 pétard| s
 p|éter ète ètent ètes étasse étasses été étée étés
+pétillant| e
 pétition| s
 pétrole| s
 pétroli|er ers ère ères
@@ -7470,6 +7472,7 @@ questionnaire| s
 questionnement| s
 questionn|er e ent é
 queue| s
+quiche| s
 quitte| s
 quitt|er a aient ais ait ant e ent era erai erait eront es ez ons èrent é ée és
 quota| s
@@ -7501,6 +7504,7 @@ radica|l le les ux
 radicalis|er e é és
 radi|er é ée
 radieu|x se
+radin| s
 radio| s
 radioacti|f fs ve ves
 rafale| s
@@ -7509,6 +7513,7 @@ raffinerie| s
 raffiné| e es s
 rafl|er e es é
 rafraîchi|r  ssant t
+rafraîchissant| e
 rage|r  ant
 rai| s
 raid| s
@@ -7528,6 +7533,7 @@ ralenti|r  e s ssant ssent t
 ralentissement| s
 ralli|er e ent é és
 rallonge|r 
+rallume|r 
 rallye| s
 ramass|er ait ant e ent es é ée ées és
 ramassé| e es s
@@ -7539,6 +7545,7 @@ rampant| e s
 rampe| s
 ramp|er ant e es
 randonn|er ée ées
+randonneur| s
 randonnée| s
 rang| s
 rang|er e eant ent ers es ez é ée ées és
@@ -7584,7 +7591,6 @@ ravi| e es s
 ravin| s
 ravi|r  e es s ssant t
 ravissant| e es
-raviv|er e é
 ra|yer ie ies ye yons yé yée yés
 rayon| ne s
 rayonnant| e
@@ -7599,7 +7605,6 @@ rebond| s
 rebondi|r  t
 rebondissement| s
 rebord| s
-rebut| s
 rec|eler èle èlent
 recensement| s
 recens|er ant e é ées és
@@ -7614,7 +7619,6 @@ recherche| s
 recherch|er aient ais ait ant e ent es ez ons é ée ées és
 recherché| e es s
 rechute|r  s
-reclu|re s se
 recommandation| s
 recommand|er ait ant e ent erais ez ons é ée ées és
 recommandé| e es s
@@ -7631,8 +7635,8 @@ reconstitution| s
 reconstruction| s
 reconstrui|re t te
 reconverti|r  e s
+recopi|er e é
 record| s
-recoupe|r  nt
 recour|ir ant ent s t
 recouvert| e es s
 recouvr|er ait ant e ent é
@@ -7654,7 +7658,9 @@ recueill|ir ant e ent i ie ies is
 recul| s
 recul|er a ait ant e ent ons é ée ées és
 reculé| e es s
+recyclable| s
 recycl|er e é ée ées és
+redemande|r 
 redescend|re  s u
 redevable| s
 redevance| s
@@ -7757,7 +7763,6 @@ remu|er ant e ez é
 remède| s
 renard| s
 ren|aître aît é ée
-renchéri|r t
 rencontre| s
 rencontr|er a aient ais ait ant e ent era erait eras erez eront es ez ons èrent é ée ées és
 rencontré| e es s
@@ -7794,6 +7799,7 @@ reparl|er e era erons é
 repartie| s
 repar|tir s t tait tant te tent tez ti tie ties tira tis tit tons
 repass|er ant e ent era é
+repein|dre t
 repens|er ant e é
 repen|tir s ti
 replac|er e é
@@ -7981,6 +7987,7 @@ rompu| e es s
 rond| e es s
 ronde| s
 rondelle| s
+ronfle|r 
 rong|er e ent é ée
 rongeur| s
 roquette| s
@@ -8023,6 +8030,7 @@ rude| s
 rue| s
 ruelle| s
 r|uer estent ua ue uent ues uée
+rugbym|an en
 ruine| s
 ruin|er e ent es é ée és
 ruiné| e s
@@ -8106,7 +8114,6 @@ réfugi|er a e ent é ée ées és
 réfugié| e es s
 réfut|er e é
 référence| s
-référenc|er é
 référendum| s
 référent| s
 référentiel| s
@@ -8131,8 +8138,8 @@ régulateur| s
 régulation| s
 régul|er e é ée
 réguli|er ers ère ères
-régén|érer ère
 réhabilit|er é
+réinstall|er é
 réint|égrer ègre égré
 réinvent|er e é
 réit|érer ère éré
@@ -8153,7 +8160,6 @@ répartie| s
 réparti|r  e es s ssant ssent t
 répartition| s
 répercussion| s
-répercute|r 
 répertoire| s
 répertori|er e é ée ées és
 réplique| s
@@ -8216,6 +8222,8 @@ réuni|r  e es ra ront s ssaient ssait ssant ssent t
 réussi| e es s
 réussi|r  e es ra rent rez ront s ssait ssant sse ssent ssez t
 réussite| s
+réutilisable| s
+réutilis|er e é
 réveil| s
 réveill|er a ais ait ant e ent era es ez ons é ée és
 réveillon| s
@@ -8235,7 +8243,6 @@ révélation| s
 rév|éler èle èlent éla élaient élait élant élera élé élée élées élés
 révélé| e es s
 réécri|re t
-réédit|er ions é
 réédition| s
 réél|ire u ue us
 rêne| s
@@ -8243,7 +8250,6 @@ rêve| s
 rêv|er aient ais ait ant e ent es ez ons é ée
 rêveu|r rs se
 rêvé| e
-rôde|r  nt
 rôle| s
 rôti| e s
 rôti|r  e s
@@ -8343,13 +8349,16 @@ saur|er a ai aient ais ait as ez iez ions ons
 saut| s
 saute| s
 saut|er a ait ant e ent es ez é ées és
+sauterelle| s
 sauté| es s
 sauvage| s
 sauvegarde| s
 sauvegard|er e es é és
 sauv|er a ait ant e ent era erait es ez ons é ée ées és
 sauvetage| s
+sauveteur| s
 sa|uveur lvatrice uveurs
+savane| s
 savant| e es s
 saveur| s
 s|avoir achant ache achent aches achez achiez achions achons ais ait aura aurai auraient aurais aurait auras aurez auriez aurions aurons auront avaient avais avait avent avez aviez avions avoirs avons u ue us ut
@@ -8362,7 +8371,6 @@ saxonne| s
 scandale| s
 scandaleu|x se ses
 scandalis|er e é ée és
-scand|er ent é
 scandinave| s
 scann|er e ers é
 sceau| x
@@ -8370,14 +8378,12 @@ scell|er e é ée ées és
 scellé| e es s
 sceptique| s
 schiste| s
-schizophrène| s
 schtroumpf| s
 schéma| s
 scie| s
 science| s
 scientifique| s
 sci|er e es é
-scind|er é
 scolaire| s
 scolaris|er é ée és
 scoop| s
@@ -8431,6 +8437,7 @@ semestre| s
 semé| e s
 senior| s
 sensation| s
+sensationnel| le
 sensibilis|er e é és
 sensibilité| s
 sensible| s
@@ -8454,7 +8461,6 @@ seringue| s
 serment| s
 sermon| s
 serpent| s
-serpentin| e
 serre| s
 serr|er a ait ant e ent es ez é ée ées és
 serrure| s
@@ -8543,6 +8549,7 @@ slave| s
 slip| s
 slogan| s
 slovaque| s
+snack| s
 sniper| s
 sobre| s
 socia|l le les ux
@@ -8576,9 +8583,7 @@ solitude| s
 sollicitation| s
 sollicit|er ant e ent é ée ées és
 sol|o i os
-soluble| s
 solution| s
-solvant| s
 sombre| s
 sombr|er a e es é
 sommaire| s
@@ -8615,6 +8620,7 @@ souche| s
 souci| s
 souci|er ait e ent ez
 soucieu|x se ses
+soucoupe| s
 soudain| e es
 soud|er e é ée ées és
 soudure| s
@@ -8702,7 +8708,6 @@ spéculation| s
 squat| s
 squatt|er e é
 squelette| s
-squelettique| s
 stabilis|er e é ée
 stabilisé| e
 stable| s
@@ -8723,7 +8728,6 @@ statue| s
 statu|er ant e es é
 statuette| s
 statut| s
-statutaire| s
 steak| s
 stigmatis|er ant e é és
 stimulant| e s
@@ -8737,7 +8741,6 @@ stop| s
 stopp|er e ez é ée
 store| s
 stratagème| s
-strate| s
 stratège| s
 stratégie| s
 stratégique| s
@@ -8749,6 +8752,7 @@ structure| s
 structurel| le les s
 structur|er ant e ent es é ée ées és
 structuré| e s
+studieu|x se
 studio| s
 stupide| s
 stupéfiant| e s
@@ -8793,7 +8797,7 @@ suc|er e ent es é
 sucette| s
 sucre| s
 sucr|er e es é ée ées és
-sucri|er ère
+sucrerie| s
 sucré| e es s
 su|er a e ez
 sueur| s
@@ -8848,6 +8852,8 @@ surcharg|er e é ée ées és
 surfac| es
 surface| s
 surf|er ait ant e ent
+surfeur| s
+surgelé| s
 surgi|r  ssent t
 surmont|er ant e é ée ées és
 surnaturel| le les s
@@ -8895,7 +8901,6 @@ symphonique| s
 symptôme| s
 symétrique| s
 synagogue| s
-synapse| s
 synchronis|er é ée és
 syndic| s
 syndica|l le les ux
@@ -8908,7 +8913,6 @@ synergie| s
 synonyme| s
 synthèse| s
 synthétique| s
-synthétise|r 
 syrien| ne nes s
 système| s
 systématique| s
@@ -8916,10 +8920,8 @@ systémique| s
 séance| s
 s|écher èche èchent èches éché échée échées échés
 sécheresse| s
-sécrétion| s
 sécuris|er ant e é ée ées és
 sécurité| s
-sédentaire| s
 sédiment| s
 sédui|re sant sent t te ts
 séduisant| e es s
@@ -9014,7 +9016,6 @@ tchèque| s
 team| s
 technicien| ne s
 technique| s
-technocrate| s
 technologie| s
 technologique| s
 tei|ndre gne nt nte ntes nts
@@ -9070,11 +9071,13 @@ terrien| ne s
 terrier| s
 terrifiant| e es s
 terrifi|er ant e é ée és
+terrifié| e s
 territoire| s
 territoria|l le les ux
 terroir| s
 terroris|er e é ée és
 terroriste| s
+terrorisé| e s
 tertiaire| s
 test| s
 testament| s
@@ -9124,7 +9127,6 @@ tique| s
 tique|r  s
 tir| s
 tirage| s
-tiraill|er é
 tire| s
 tir|er a aient ait ant e ent era erait eront es ez ons é ée ées és
 tireur| s
@@ -9140,9 +9142,10 @@ titre| s
 titr|er e es é ée és
 titré| e s
 titulaire| s
-titularisation| s
 tiède| s
 to| s
+toast| s
+toboggan| s
 toc|. 
 toile| s
 toilette| s
@@ -9212,6 +9215,7 @@ tournée| s
 touss|er a e
 tou|t s te tes ts
 toute| s
+toutou| s
 toxine| s
 toxique| s
 trace| s
@@ -9264,15 +9268,12 @@ transformation| s
 transform|er a ait ant e ent era ez é ée ées és
 transformé| e s
 transf|érer ère érant éré érée érées érés
-transgress|er ions
 transi|r t
-transistor| s
 transit|er e ent ions é
 transition| s
 transitoire| s
 transm|ettre et ets ettait ettant ette ettent ettez ettra is ise ises issions it
 transmis| e es
-transmissible| s
 transmission| s
 transparent| e es s
 transpire|r 
@@ -9285,7 +9286,6 @@ transversa|l le les ux
 trappe| s
 traqu|er e ent é és
 traumatique| s
-traumatisant| e
 traumatis|er ant é ée és
 traumatisme| s
 trava|il ux
@@ -9300,6 +9300,7 @@ traversée| s
 travesti|r  s
 travée| s
 traîne| s
+traîneau| x
 traîn|er aient ait ant e ent es é ée ées
 traînée| s
 traître| s
@@ -9309,7 +9310,6 @@ tremblement| s
 trembl|er ait ant e ent es ez é
 tremp|er e é ée ées és
 trempé| e es s
-trentenaire| s
 tresse| s
 tress|er e es é ée
 tri| s
@@ -9321,12 +9321,13 @@ tribuna|l ux
 tribune| s
 tribut| s
 trich|er e ent é
+tricheur| s
 tricolore| s
+tricot|er é
 tri|er as e é és
 trimestre| s
 trimestriel| le les s
 trio| s
-triomphant| e
 triomphe| s
 triomph|er ant e ent es é
 trip| s
@@ -9399,6 +9400,7 @@ turbulence| s
 tur|c cs que ques
 tutelle| s
 tut|eur eurs rice
+tuto|yer ie
 tuyau| x
 tué| e es s
 type| s
@@ -9410,6 +9412,7 @@ tâch|er e erai es ez ons
 télescope| s
 télescope|r  s
 télé| s
+téléchargeable| s
 télécharg|er e ez é ée ées és
 télécom| s
 télécommande|r 
@@ -9430,7 +9433,6 @@ témoign|er ait ant e ent é
 témoin| s
 téméraire| s
 ténor| s
-ténu| e
 t|éter ète étons
 téton| s
 tête| s
@@ -9484,6 +9486,7 @@ vacant| e s
 vaccin| s
 vaccination| s
 vaccin|er e é és
+vacciné| s
 vache| s
 vagabond| e s
 vagin| s
@@ -9563,7 +9566,6 @@ verge| s
 verger| s
 verni|r  s
 verre| s
-verrier| s
 verrière| s
 verrou| s
 verrouill|er e é ée
@@ -9578,12 +9580,10 @@ vert| e es s
 vertica|l le les ux
 verticale| s
 vertige| s
-vertigineu|x se
 vertu| s
 vertueu|x se ses
 vertèbre| s
 vertébral| e
-vertébré| s
 veste| s
 vestiaire| s
 vestige| s
@@ -9787,6 +9787,7 @@ zapp|er e é
 zombie| s
 zone| s
 zoo| s
+zèbre| s
 zéro| s
 âge| s
 âgé| e es s
@@ -9797,6 +9798,7 @@ zéro| s
 ébauche| s
 ébauche|r  s
 ébloui|r  e s ssant t
+éboueur| s
 ébranl|er e é ée
 écaille| s
 écaille|r  s
@@ -9812,6 +9814,7 @@ zéro| s
 échappée| s
 écharpe| s
 écharpe|r  s
+échauffe|r 
 échec| s
 échelle| s
 échelon| s
@@ -9822,8 +9825,8 @@ zéro| s
 échéance| s
 éclair| s
 éclairage| s
+éclaircie| s
 éclairci|r  e es t
-éclaircissement| s
 éclair|er ant e ent é ée ées és
 éclairé| e es s
 éclat| s
@@ -9858,7 +9861,6 @@ zéro| s
 écrasant| e
 écras|er a ant e ent ez é ée ées és
 écrasé| e es s
-écri|er a e
 écri|re ra rai rait s t te tes ts vaient vais vait vant ve vent vez vit vons
 écrit| e es s
 écriture| s
@@ -9867,7 +9869,6 @@ zéro| s
 écu| s
 écureuil| s
 écurie| s
-édifiant| e
 édifice| s
 édifi|er ant é ée és
 édit| s
@@ -9921,7 +9922,6 @@ zéro| s
 éloigné| e es s
 éloquent| e s
 élu| e es s
-élucid|er é
 élue|r 
 élève| s
 élégant| e es s
@@ -9939,7 +9939,6 @@ zéro| s
 émett|eur eurs rice
 ém|ettre et ettait ettant ettent is ise ises issions it
 émeute| s
-émigrant| s
 émigr|er ent é és
 émigré| s
 éminent| e es s
@@ -9983,10 +9982,9 @@ zéro| s
 épice| s
 épic|er e es é ée
 épicerie| s
+épicier| s
 épicé| e es
 épidémie| s
-épidémiologique| s
-épileptique| s
 épine| s
 épineu|x se ses
 épingle| s
@@ -10001,7 +9999,6 @@ zéro| s
 époque| s
 épous|er a ant e ent era es é ée
 épouvantable| s
-épouvante|r 
 épou|x se ses
 épr|endre is ise
 épreuve| s
@@ -10014,7 +10011,6 @@ zéro| s
 épur|er e é ée ées
 épée| s
 équation| s
-équatorial| e
 équestre| s
 équilibre| s
 équilibr|er e es é ée ées és
@@ -10062,13 +10058,13 @@ zéro| s
 étendu| s
 étendue| s
 éternel| le les s
+éternue|r 
 éthiopien| ne s
 éthique| s
 étincel|er ant le les
 étincelle| s
 étiquet|er te tes é és
 étiquette| s
-étirement| s
 étir|er ant e é
 étoffe| s
 étoff|er e es é
@@ -10078,6 +10074,7 @@ zéro| s
 étonnant| e es s
 étonn|er ait ant e ent era erait es ez é ée és
 étonné| e s
+étouffant| e
 étouff|er ant e ent é ée és
 étouffé| s
 étrange| s
@@ -10110,7 +10107,6 @@ zéro| s
 évidence| s
 évident| e es s
 évide|r nt
-évinc|er é
 évit|er ait ant e ent era erais erait es ez ons é ée ées és
 évocation| s
 évolu|er ait ant e ent era é ée ées és

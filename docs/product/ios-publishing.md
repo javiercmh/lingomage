@@ -47,7 +47,7 @@ Required before App Review (not all needed for internal TestFlight):
 - **Support URL**: public support page or repository issue tracker.
 - **Store listing**: description, keywords, age rating, privacy disclosures (on-device data and user-configured AI providers), and target device screenshots.
 - **App Review notes & reviewer path**: iOS Chimera supports the providers in `chimera.json`, including ChatGPT sign-in. Provide clear review instructions and, if needed for reviewers to test generation, a temporary test API key or endpoint in App Review notes.
-- **Licensing**: The Spanish, French and Russian files of `data/word-levels/` are **CC BY-NC-SA 4.0 (non-commercial only)** — see [`README.md`](../../README.md#license). Distribute the app **free without monetization, IAP, or ads** unless those datasets are removed or replaced.
+- **Licensing**: the packaged word lists are under CC BY-SA 4.0 and ODbL 1.0, which allow commercial use with credit and under the same license for changed lists — see [`README.md`](../../README.md#license). Until level check 2026-12-31.3 some were for non-commercial use only, so older versions of the app still are.
 
 ## 5. Pre-submission verification
 
