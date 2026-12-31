@@ -178,7 +178,7 @@ Reading insights draws dotted lines at the median difficulty of texts that peopl
 - <a id="c1-and-c2"></a>**C1 and C2 differ, though not equally clearly.** Until then they shared a line in every language, as did neighbours closer than 0.3. How much higher the middle C2 text scores (95% bootstrap interval), and how often a random C2 text is harder than a random C1 text: French 1.39 (0.42 to 1.82), 77%; Spanish 0.79 (0.33 to 1.42), 65%; English 0.94 (0.23 to 1.46), 66%; German 0.55 (0.24 to 0.99), 61%; Russian 0.68 (0.00 to 1.27), 58%. The intervals use the balanced sources, the percentages count every text once. In Russian the step is the least certain. Part of the others may come from the sources: among exam texts alone the French step is 0.96 (0.12 to 1.73) and the Spanish one 0.32, which may be chance. B2 and C1 lie no further apart: 0.28 in German, 0.52 in English, 0.21 in French, 0.19 in Spanish and 0.11 in Russian.
 - **The literature gives no reason to merge.** A search in OpenAlex and Consensus on 2026-12-29 (scoped, not systematic) found no study that recommends merging particular neighbouring levels. Studies report that neighbours blur and still keep six. With 1,181 English texts, `zhangLu2025LinguisticComplexity` ([DOI](https://doi.org/10.1017/s0272263125101125), read in parts) placed 60% to 63% of texts at their exact level and 83% in the right one of three broad bands; 26 of 56 C1 texts were taken for B2, so B2 and C1 blur as well. In `uchidaEtAl2024SentenceProfile` sentence length separates neither B2 from C1 nor C1 from C2.
 - **How well it separates.** Half of the texts set the lines and three of the others were judged: their mean lands nearest to its own line in 80% (Japanese), 53% (English and German), 52% (Russian), 48% (Spanish) and 46% (French) of draws, and within one line in 80% (Spanish) to 99% (Japanese). More lines make the nearest one harder to hit: Spanish had 54% while B2 and C1 shared a line, Russian 76% with one line from B2 to C2, and French 57% with one for A1 and A2. A single story therefore says little about which of two close levels it belongs to.
-- **Stories still land lower.** Most of the texts are articles and exam passages. By the median, Sol stories land on their own line up to B1 in German and Russian, and Japanese ones do at every level. German B2 lands on B1, C1 and C2 on B2. English stories land one line low from A2 to C1 and two at C2; Spanish ones land one line low from A2 to B2, two at C1 and three at C2. In Russian B2 lands on B1 and C2 on C1. Published graded stories do so too: German B1 novels in simple language land on A2. The card therefore says that a story can land below its level. Part of the gap may be the measure: scores like this one rate literary texts too easy (`sheehanEtAl2013TwoStage`, [see the evidence on kinds of text](#spanish-b2-c1)).
+- **Stories still land lower.** Most of the texts are articles and exam passages. By the median, Sol stories land on their own line up to B1 in German and Russian, and Japanese ones do at every level. German B2 lands on B1, C1 and C2 on B2. English stories land one line low from A2 to C1 and two at C2; Spanish ones land one line low from A2 to B2, two at C1 and three at C2. In Russian B2 lands on B1 and C2 on C1. Published graded stories do so too: German B1 novels in simple language land on A2. The card therefore says that a story can land below its level. Up to B1 the gap comes mostly from the yardstick: published stories score lower than [articles of the same level](#stories-and-articles) as well, as one study of English school texts also found (`sheehanEtAl2013TwoStage`, [see the evidence on kinds of text](#spanish-b2-c1)).
 - **French stories, and a newer prompt.** French stories rise less than others, with GPT-6 Luna (41 stories) and with GPT-6.2 Sol. Twelve Sol stories of 2026-12-29 (prompt 2026-12-26.5, `-rain` and `-school`, two per level) scored A1 -0.90, A2 -0.17, B1 0.92, B2 0.68, C1 1.21 and C2 1.30, while the DELF and DALF passages rise at every level. The prompt seems to be part of it: on the same two topics, Spanish Sol stories fell from 1.33 (prompt 2026-12-15.3) to 1.05 at B2 and from 2.80 to 1.81 at C1, both C1 stories lower than before; B1 did not fall (0.77 and 0.94). Two stories per level cannot settle it. With a trial line for B2 and C1, “Make the language richer at this level, not the plot more tangled”, close to a rule dropped in prompt 2026-12-16.7, all four C1 stories of the same cases scored higher (French 1.21 to 1.83, Spanish 1.81 to 2.06), but B2 showed no clear change (0.68 to 0.46, 1.05 to 1.42). The benchmark stories placed on the lines above are from prompts up to 2026-12-17.5, so current stories may land lower. The score also sees neither grammar nor idioms made of common words: a French B2 story with past conditionals and subjunctives scored below a B1 one.
 
 <a id="spanish-b2-c1"></a>
@@ -237,6 +237,36 @@ The sources differ by 0.59 in Spanish and 0.24 in Russian. In German, French and
 **Where ours differs.** The usual form takes the weighted mean of the sources' middle scores; ours takes the weighted median of the texts, so that one odd source moves a line less. `mcgrathEtAl2019MetaAnalysisMedians` ([DOI](https://doi.org/10.1002/sim.8013)) supports medians for skewed data, but tested medians of study medians, not our form. Most lines lie within 0.13 of the usual form. The exceptions are Spanish A1 (−0.28, usual form 0.02) and C1 (3.57, usual form 3.31). In the usual form Spanish C1 lies 0.05 below B2, so the two would share a line again.
 
 Limits: the difference rests on few sources and is rough. In Spanish the step from B2 to C1 is 0.04 if it were 0.3 and 0.27 if it were 1. The weights balance size, not quality: an unsuitable source keeps its share. Only the lines are balanced. The published ranges, their unit (`PUBLISHED_DISTANCE`) and the app's [level ranges](level-indicators.md#ranges) still count every text once. Balancing them was tried on 2026-12-30 and changes little: the level check would judge 7 of 875 benchmark drafts differently, and 691 instead of 690 of 854 stories would lie inside the published range.
+
+### Stories and articles
+
+Checked on 2026-12-31: do published stories score lower than published articles of the same level? They do, by 1.14 (95% bootstrap interval 0.98 to 1.31), about the size of a level step.
+
+**Method.** The 3,346 published texts behind the lines (six languages, without the 1,443 short Russian texts of one collection) were labelled by kind: fiction or literary narrative, personal narrative, informational, other. Claude Haiku labelled them from excerpts without seeing level, source or score. Claude Sonnet labelled 290 again without seeing the first labels: 92% agree (Cohen's kappa 0.89), and its labels give the same gap (1.41 against 1.39 on those texts). Fiction is compared only with informational texts of the same language, source and level: 579 stories and 1,594 articles in 45 such groups. The labels and texts are not in the repository.
+
+| Fiction minus informational | Texts | Difference (95% bootstrap interval) |
+|---|---|---|
+| All | 579 and 1,594 | −1.14 (−1.31 to −0.98) |
+| German | 99 and 242 | −1.56 (−1.85 to −1.27) |
+| English | 216 and 423 | −1.49 (−1.75 to −1.23) |
+| Spanish | 128 and 569 | −1.05 (−1.46 to −0.59) |
+| French | 23 and 243 | −0.51 (−0.87 to −0.14) |
+| Russian | 66 and 91 | −0.41 (−0.70 to −0.12) |
+| Japanese | 47 and 26 | −0.37 (−0.72 to −0.04) |
+| A1 and A2 | 177 and 267 | −1.07 (−1.28 to −0.86) |
+| B1 | 180 and 333 | −1.68 (−1.93 to −1.41) |
+| B2 | 109 and 582 | −1.22 (−1.62 to −0.79) |
+| C1 | 19 and 140 | −1.11 (−1.90 to −0.25) |
+| C2 | 47 and 246 | −0.09 (−0.79 to 0.72) |
+
+The rows by level leave out Japanese, which has its own levels.
+
+- **Mostly sentence length.** The standardised sentence length is 1.88 lower and the vocabulary part 0.41, although speech is already left out of sentence length.
+- **Also within one publisher.** In the Cervantes exams stories score 0.86 lower (0.20 to 1.47): 1.54 at B2, no difference at C2. In the nine stories of the Russian TRKI exams there is no gap (0.40 higher, −0.29 to 1.03).
+- **Personal narratives** score 0.89 lower than informational texts (0.75 to 1.02).
+- **The app's stories.** In the 16 language levels with at least nine published stories, the middle GPT-6.2 Sol story lies on average 0.96 below the line but 0.34 below the middle published story. In the ten from A1 to B1 the gap goes from 0.53 to 0; in the six from B2 up it goes from 1.67 to 0.94. So the low place of A1 to B1 stories comes mostly from the yardstick, while from B2 up the app's stories are easier by this score than published ones too.
+
+Limits: the German and English collections may mix publishers. Few stories stand behind C1 and behind German B2 to C2, Spanish A1, A2 and C1, French, and Russian C1 and C2. The comparison with the app's stories uses plain medians, and those stories are from older prompts.
 
 ### Limits
 
