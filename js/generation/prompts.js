@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-31.2';
+export const PROMPT_VERSION = '2026-12-31.3';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -21,7 +21,10 @@ export const PHOTO_INSTRUCTIONS = [
 
 // Regional locale guidance for any language (docs/languages/README.md).
 const NEUTRAL_LATIN_AMERICAN = ' Prefer words understood throughout Latin America; where countries differ, avoid terms that only some of them use. Exception: when the brief or earlier chapters set the story in a specific country or include people from one, let the narration or those people use that country’s everyday words and forms of address, enough for a reader from there to recognise them.';
-export const localeGuide = locale => `Write for the locale ${locale}. Where everyday words, spelling, forms of address or grammar differ between regions, use the ones usual in that locale; if the code names no region, use widely understood ones.${locale === 'es-419' ? NEUTRAL_LATIN_AMERICAN : ''} Keep the language natural and not overly informal: no heavy slang, fillers or phonetic spelling, also in dialogue, unless the learner’s preferences or the story brief ask for it. The locale sets the language, not the place: do not set the story there unless the brief asks for it.`;
+// A country's own words are kept, those of one part of it are not. “Where the language is spoken”: a story in Paris is no reason for French words in German.
+const NEUTRAL_COUNTRY = ' Prefer words understood throughout that country; where its regions differ, avoid terms that only some of them use. Exception: when the brief or earlier chapters set the story in another country where this language is spoken, or in a region with its own usage, or include people from there, let the narration or those people use the everyday words and forms of address of that place, enough for a reader from there to recognise them.';
+const neutralWords = locale => locale === 'es-419' ? NEUTRAL_LATIN_AMERICAN : locale.includes('-') ? NEUTRAL_COUNTRY : '';
+export const localeGuide = locale => `Write for the locale ${locale}. Where everyday words, spelling, forms of address or grammar differ between regions, use the ones usual in that locale; if the code names no region, use widely understood ones.${neutralWords(locale)} Keep the language natural and not overly informal: no heavy slang, fillers or phonetic spelling, also in dialogue, unless the learner’s preferences or the story brief ask for it. The locale sets the language, not the place: do not set the story there unless the brief asks for it.`;
 
 export const localeInterpretGuide = locale => `Interpret vocabulary, spelling, forms of address and grammar according to the locale ${locale}, noting regional usage in the English explanation when helpful.`;
 
@@ -192,8 +195,8 @@ export function needsLevelEdit(difficulty, check = null) {
 }
 export const DRAFT_INSTRUCTIONS = 'Reply only with a JSON object with the keys "title" (string), "story" (string) and "names" (every name used in the story, of people, animals and places, spelled as in the story, as an array of strings). The story holds the story text alone, without translations, readings, glossary or notes.';
 const FRENCH_PAST = 'Tell past events in the passé composé and the imparfait, never the passé simple.';
-// Only Spanish drafts name the region: without one they came out in Spanish from Spain, and the edits keep the draft's words.
-const draftRegion = code => baseLanguage(code) === 'es' && code.includes('-') ? localeGuide(code) : '';
+// Without a region, Spanish came out as in Spain and English as in Britain, and the edits keep the draft's words.
+const draftRegion = code => code?.includes('-') ? localeGuide(code) : '';
 export function draftInput(input, recentNames = [], seed = '') {
   const { avoidNames } = planInput(input, 'create', '', recentNames), length = chapterLength(input.languageCode, input.difficulty);
   const pov = seed ? draftPerspective(input.difficulty, seed) : '';

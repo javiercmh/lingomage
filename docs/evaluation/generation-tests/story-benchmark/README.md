@@ -12,11 +12,11 @@ Generated stories kept with the exact prompts that produced them, to tune story 
 
 Every topic is a scene in English, German, Russian and Spanish at A1 to C2 and in Japanese at N5 to N1 and C2. Runs until 2026-12-31 also hold `-chapter` (a missing cat), a longer story of several scenes that the app no longer writes; the scripts leave it out of comparisons. The topics are in `scripts/evaluation/story-benchmark.mjs`. Never change one, or scores stop being comparable; add topics instead.
 
-## Spanish has no region
+## Regions
 
-The Spanish cases are `es`: no region, no locale text in any prompt. Until 2026-12-16 they were called `es-CL`, but the benchmark never sent the locale guidance the app adds (`Write for the locale es-CL.`), so those stories were plain Spanish. Saved runs, files and ids were renamed to `es`; no story text changed.
+Every case asks for the app’s default region (`DEFAULT_LOCALES` in `js/core/locales.js`: `de-DE`, `en-US`, `es-419`, `fr-FR`, `ja-JP`, `ru-RU`) in every step, as the app does for a learner who chose none. Ids keep the bare language (`es-B2`). The one-prompt control is fixed and names no region.
 
-**Not tested: locales.** The app sends a locale for every language (`es-419`, `de-DE`, `en-US`, `ja-JP`, `ru-RU`), so benchmark stories differ from real requests in that respect. A comparison of `es` with a regional `es-419` case, carrying that guidance, is deferred. Adding it as a new case leaves current runs valid; adding the locale to existing cases would not.
+**Runs saved before 2026-12-31 name no region.** Their Spanish is mostly from Spain and their English often British, so a difference from a later run in these two languages may come from the region instead of the prompt. Until 2026-12-16 the Spanish cases were called `es-CL`, also without region text; files and ids were renamed to `es`, and no story text changed.
 
 Why two sets: prompts tuned and judged on the same topics may suit only those. Until 2026-12-14 tickets and parcel did both jobs, and both are a mix-up between two people. Earlier results rest on them. Breakfast, dog, café and work were test topics until their stories led to the ending rule of prompt 2026-12-14.3.
 

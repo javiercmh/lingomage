@@ -66,6 +66,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.equal(first.instructions, planInstructions('de-DE', undefined, 'A2', { story: false }));
   assert.doesNotMatch(first.instructions, /story holds the facts|an object described at the end/);
   assert.equal(h.started('draft').input, ['Write a story for a learner of German at CEFR level A2.', 'Prompt: a late train', 'Follow the prompt, also where it differs from the lines below.',
+    localeGuide('de-DE'),
     `Tell the story in ${draftPerspective('A2', h.applied.id)}, unless the prompt asks for another perspective.`,
     'Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly 110–185 words in all.',
     'Give the story an ending, even a partial one; other things may stay open.',
@@ -132,7 +133,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
 
 { // What only some learners set is added to the plain request, and nothing else is.
   const base = { language: 'Japanese', languageCode: 'ja-JP', difficulty: 'N4', topic: '', scope: 'scene', scopeDescription: 'Scene: guide' };
-  assert.match(draftInput(base), /^Write a story for a learner of Japanese at JLPT level N4\.\nWrite a single scene: one place and one continuous stretch of time, with no time jumps, roughly 300–500 characters in all\.\nGive the story an ending/, 'no topic, no empty label');
+  assert.match(draftInput(base), /^Write a story for a learner of Japanese at JLPT level N4\.\nWrite for the locale ja-JP\. [^\n]+\nWrite a single scene: one place and one continuous stretch of time, with no time jumps, roughly 300–500 characters in all\.\nGive the story an ending/, 'no topic, no empty label');
   assert.match(draftInput(base), /fresh, varied everyday names/); assert.doesNotMatch(draftInput(base), /Do not use these names/);
   assert.match(DRAFT_INSTRUCTIONS, /people, animals and places/, 'the saved names cover all that a plan with story facts lists');
   const full = draftInput({ ...base, topic: 'Mia at sea', languageExpectations: 'polite speech' }, ['Mia', 'Ken']);
@@ -145,8 +146,8 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   const firstRate = level => Array.from({ length: 400 }, (_, i) => draftPerspective(level, `seed-${i}`)).filter(v => v === 'first person').length / 400;
   assert.ok(firstRate('A1') > 0.18 && firstRate('A1') < 0.32, 'A1 ~25% first person');
   assert.ok(firstRate('A2') > 0.33 && firstRate('A2') < 0.47, 'A2 ~40% first person');
-  for (const code of ['es-419', 'es-MX', 'es-ES']) assert.ok(draftInput({ ...base, language: 'Spanish', languageCode: code, difficulty: 'A2' }).includes(localeGuide(code)), `a Spanish draft names ${code}`);
-  for (const code of ['de-DE', 'ja-JP', 'es']) assert.doesNotMatch(draftInput({ ...base, languageCode: code }), /Write for the locale/, `no region in a ${code} draft`);
+  for (const code of ['es-419', 'es-MX', 'en-US', 'de-DE', 'fr-CA', 'ja-JP', 'ru-RU']) assert.ok(draftInput({ ...base, languageCode: code }).includes(localeGuide(code)), `the draft names ${code}`);
+  for (const code of ['es', undefined]) assert.doesNotMatch(draftInput({ ...base, languageCode: code }), /Write for the locale/, `no region in a ${code} draft`);
   assert.match(draftInput(base, [], 'seed-1'), /Tell the story in (first|third) person, unless the prompt asks for another perspective\./);
 }
 { // Looked-up words (PED-005) reach the planner only: the draft and both editors never see where a word comes from.

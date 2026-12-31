@@ -107,7 +107,11 @@ for (const locale of ['es-CL', 'es-MX', 'es-419', 'de-AT', 'de-CH', 'en-US', 'en
 // Learner preferences & story brief priority.
 assert.match(localeGuide('es-419'), /understood throughout Latin America/);
 assert.match(localeGuide('es-419'), /Exception: when the brief or earlier chapters set the story in a specific country or include people from one, let the narration or those people use that country’s everyday words/);
-for (const locale of ['es-MX', 'es-ES', 'es-CL']) assert.doesNotMatch(localeGuide(locale), /throughout Latin America/, `${locale} keeps its own words`);
+for (const locale of Object.values(LANGUAGE_LOCALES).flat().map(item => item.code).filter(code => code !== 'es-419')) {
+  assert.doesNotMatch(localeGuide(locale), /throughout Latin America/, `${locale} keeps its own words`);
+  assert.match(localeGuide(locale), /understood throughout that country.*Exception: when the brief or earlier chapters set the story in another country where this language is spoken, or in a region/, `${locale} asks for words of the whole country`);
+}
+assert.doesNotMatch(localeGuide('de'), /throughout/, 'no country, no country rule');
 assert.match(localeGuide('es-MX'), /unless the learner’s preferences or the story brief ask for it/);
 assert.match(localeGuide('es-MX'), /do not set the story there unless the brief asks for it/);
 assert.match(storyInstructions('Spanish', 'B1', 'Guide.', 'es-MX'), /Use languageExpectations as optional learner preferences/);

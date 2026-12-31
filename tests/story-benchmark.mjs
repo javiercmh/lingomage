@@ -4,6 +4,7 @@ import {styleMeasures, recycling, pooledRecycling, median, repetition, peopleOf}
 import {spokenLines, dialogueCounts, pooledDialogue} from '../scripts/evaluation/dialogue.mjs';
 import {parseFrequencyList} from '../js/analysis/word-frequency.js';
 import {parseWordLevels} from '../js/analysis/word-levels.js';
+import {DEFAULT_LOCALES} from '../js/core/locales.js';
 import {RUNS, BASELINES, BASELINE_FORMAT, baselineCases, currentBaseline, SETS, setOf, topicOf, fileOf, benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf, spread, readerLevel, styleTable, loadReference, loadReaders} from '../scripts/evaluation/story-benchmark.mjs';
 
 const cases = benchmarkCases();
@@ -15,6 +16,7 @@ assert.ok(cases.every(item => item.input.scope === 'scene' && item.input.scopeDe
 assert.ok(cases.every(item => rankOf(item.level) >= 0 && item.input.levelDescription && (item.method ? !item.instructions && item.draft && item.languageEdit && !item.plan.includes('story holds the facts') : item.instructions.includes(item.level))));
 assert.deepEqual([...new Set(cases.filter(item => item.method).map(item => item.level))].sort(), ['A1', 'A2', 'B1', 'N3', 'N4', 'N5']);
 const current = currentPrompts();
+for (const item of cases) assert.ok(item.input.languageCode === DEFAULT_LOCALES[item.language] && [item.plan, item.languageEdit || item.instructions, ...item.polish].every(text => text.includes(`Write for the locale ${item.input.languageCode}.`)), `${item.id} asks for the default region in every step`);
 assert.ok(matchesCurrent({...current, cases: cases.slice(0, 12)}, current), 'added cases leave a run current');
 assert.ok(!matchesCurrent({...current, plan: 'other'}, current) && !matchesCurrent({...current, cases: [{...cases[0], draft: 'other'}]}, current), 'a changed prompt does not match');
 assert.ok(matchesCurrent({...current, cases: [cases[0], {id: 'de-A2-chapter', input: {scope: 'chapter'}}]}, current), 'a retired chapter of several scenes does not make a run outdated');

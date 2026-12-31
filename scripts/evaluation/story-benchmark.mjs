@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, languageEditInstructions, storyMethod, PROMPT_VERSION, READING_INSTRUCTIONS, CALIBRATE_LEVELS, levelBand, CHAPTER_SCOPE, planInstructions, polishInstructions, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
 import {textFeatures} from '../../js/analysis/text-features.js';
-import {languageKey} from '../../js/core/locales.js';
+import {DEFAULT_LOCALES, languageKey} from '../../js/core/locales.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
 import {parseWordLevels} from '../../js/analysis/word-levels.js';
 import {dialogueCounts, pooledDialogue} from './dialogue.mjs';
@@ -17,7 +17,7 @@ export const RUNS = path.join(ROOT, 'docs/evaluation/generation-tests/story-benc
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 // Fixed: changing a case makes scores incomparable with earlier runs. Add cases instead.
-// Spanish is `es`, with no region and no locale text; the app's default locale (es-419) is not tested. Until 2026-12-16 the code was `es-CL`.
+// Ids carry the bare language; every request names the app's default region (es-419, en-US …), except the one-prompt control. Stories saved before 2026-12-31 name none.
 const LANGUAGES = {de: 'German', en: 'English', ja: 'Japanese', ru: 'Russian', es: 'Spanish', fr: 'French'};
 // Prompts are tuned on the validation topics and judged on the test topics (story-benchmark/README.md). The stress topics
 // are watched but never averaged.
@@ -59,16 +59,17 @@ export const fileOf = (id, copy = 1) => `${id}${copy > 1 ? `.${copy}` : ''}.json
 export function benchmarkCases() {
   const profiles = read(path.join(ROOT, 'data/learning-profiles.json'));
   return Object.keys(LANGUAGES).flatMap(language => (language === 'ja' ? JLPT : CEFR).flatMap(level => {
+    const locale = DEFAULT_LOCALES[language]; // the region the app asks for when the learner chose none
     const {framework, levels} = profiles.standardizedLevels[languageKey(language)], guide = levels.find(item => item.id === level);
     const stories = Object.values(TOPIC_SETS).flatMap(Object.entries);
     const method = storyMethod('create', level), drafted = method === DRAFT_FIRST;
     return stories.map(([suffix, topic]) => ({
       id: `${language}-${level}${suffix}`, language, level,
-      ...(drafted ? {method, draft: DRAFT_INSTRUCTIONS, languageEdit: languageEditInstructions({language: LANGUAGES[language]}, {})} : {instructions: storyInstructions(LANGUAGES[language], level, guide.guide)}),
-      plan: planInstructions('', 'en', level, {story: !drafted}),
+      ...(drafted ? {method, draft: DRAFT_INSTRUCTIONS, languageEdit: languageEditInstructions({language: LANGUAGES[language]}, {}, locale)} : {instructions: storyInstructions(LANGUAGES[language], level, guide.guide, locale)}),
+      plan: planInstructions(locale, 'en', level, {story: !drafted}),
       // Recorded to tell whether a run is current; the request itself depends on the draft's level check (live-stories.mjs).
-      polish: [null, {reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check'}, {reads: 'easier'}, ...(rankOf(level) <= 2 ? [{reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check', sentenceLength: {average: 2, atMost: 1}}] : [])].map(findings => polishInstructions(LANGUAGES[language], '', level, findings, {storyFirst: drafted})),
-      input: {language: LANGUAGES[language], languageCode: language, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope: CHAPTER_SCOPE, scopeDescription: scopeGuide(language, level), profileVersion: profiles.version, topic, practice: ''}
+      polish: [null, {reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check'}, {reads: 'easier'}, ...(rankOf(level) <= 2 ? [{reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check', sentenceLength: {average: 2, atMost: 1}}] : [])].map(findings => polishInstructions(LANGUAGES[language], locale, level, findings, {storyFirst: drafted})),
+      input: {language: LANGUAGES[language], languageCode: locale, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope: CHAPTER_SCOPE, scopeDescription: scopeGuide(language, level), profileVersion: profiles.version, topic, practice: ''}
     }));
   }));
 }
