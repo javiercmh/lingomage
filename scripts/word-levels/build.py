@@ -9,10 +9,12 @@ The two folders stay separate because their sources have different licenses; the
 (js/analysis/word-levels.js). Sources, licenses and file formats: the README in each folder.
 """
 import collections
+import csv
 import json
 import math
 import os
 import pathlib
+import re
 import sys
 import tempfile
 import unicodedata
@@ -25,9 +27,11 @@ from wordfreq import get_frequency_dict
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CEFRLEX = 'https://cental.uclouvain.be/cefrlex/static/resources/'
+CEFRJ = 'https://raw.githubusercontent.com/openlanguageprofiles/olp-en-cefrj/d4e45b75b38f27b30dfc5c44d8c571aec7e7092f/'
 SOURCES = {
     'de.tsv': CEFRLEX + 'de/DAFlex.tsv',
-    'en.tsv': CEFRLEX + 'en/EFLLex.tsv',
+    'en-cefrj.csv': CEFRJ + 'cefrj-vocabulary-profile-1.5.csv',
+    'en-octanove.csv': CEFRJ + 'octanove-vocabulary-profile-c1c2-1.0.csv',
     'es.tsv': CEFRLEX + 'es/ELELex.tsv',
     'fr.tsv': CEFRLEX + 'fr/FleLex_TT_Beacco.tsv',
     'ru.xls': 'https://ssharoff.github.io/kelly/ru_m3.xls',
@@ -112,6 +116,19 @@ def cefrlex(path, language):
         level = next((i for i, value in enumerate(values) if value >= MIN_PER_MILLION and value >= MIN_SHARE * max(values)), None)
         if level is not None:
             levels[word] = level
+    return levels
+
+
+def cefrj(paths):
+    """The lists' own levels; a word with several, by part of speech or list, keeps the lowest. Spellings stand together (colour/color)."""
+    names, levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], {}
+    for path in paths:
+        with path.open(encoding='utf-8-sig', newline='') as file:
+            for row in csv.DictReader(file):
+                for spelling in row['headword'].split('/'):
+                    word = normalize(spelling, 'en')
+                    if single(word):
+                        levels[word] = min(names.index(row['CEFR'].strip()), levels.get(word, 9))
     return levels
 
 
@@ -218,11 +235,12 @@ def write(folder, language, lines):
 def main():
     folder = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp())
     folder.mkdir(parents=True, exist_ok=True)
+    languages = sys.argv[2:] or ['de', 'en', 'es', 'fr', 'ru', 'ja']
     for name, url in SOURCES.items():
-        if not (folder / name).exists():
+        if any(re.search(rf'\b{language}\b', name) for language in languages) and not (folder / name).exists():
             print('downloading', url)
             urllib.request.urlretrieve(url, folder / name)
-    for language in sys.argv[2:] or ['de', 'en', 'es', 'fr', 'ru', 'ja']:
+    for language in languages:
         frequency = get_frequency_dict(language, 'small' if language == 'ja' else 'best')
         if language == 'fr':
             # cœur and coeur are one word, as in js/analysis/word-frequency.js.
@@ -235,7 +253,12 @@ def main():
         if language == 'ja':
             levels, forms = japanese(folder / 'ja.json', sorted(known))
         else:
-            levels = kelly(folder / 'ru.xls') if language == 'ru' else cefrlex(folder / f'{language}.tsv', language)
+            if language == 'ru':
+                levels = kelly(folder / 'ru.xls')
+            elif language == 'en':
+                levels = cefrj([folder / 'en-cefrj.csv', folder / 'en-octanove.csv'])
+            else:
+                levels = cefrlex(folder / f'{language}.tsv', language)
             forms = russian_forms(folder, known) if language == 'ru' else lemma_forms(folder / f'forms-{language}.txt', language, known)
             if language == 'fr':
                 rows = [line.split('\t') for line in (folder / 'fr.tsv').read_text(encoding='utf-8').splitlines()]

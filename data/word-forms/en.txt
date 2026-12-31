@@ -4,11 +4,13 @@ abandon| ed ing s
 abbreviation| s
 abduct| ed ing
 abduction| s
+aberration| s
 ab|ide ides iding ode
 abilit|y ies
 abnormalit|y ies
 abolish| ed ing
 aboriginal| s
+aborigine| s
 abort| ed
 abortion| s
 abound| s
@@ -59,6 +61,7 @@ acquir|e ed es ing
 acquisition| s
 acquit| ted
 acre| s
+acrobatic| s
 acronym| s
 acrylic| s
 act| ed ing s
@@ -105,6 +108,7 @@ advancement| s
 advantage| d s
 adventur|e es ing
 adventurer| s
+adverb| s
 adversar|y ies
 advert| s
 advertis|e ed es ing
@@ -144,6 +148,7 @@ agent| s
 aggravat|e ed ing
 aggregat|e ed es ing
 agitat|e ed ing
+agoniz|e ing
 agree| d ing s
 agreement| s
 ah| s
@@ -186,11 +191,13 @@ alligator| s
 allocat|e ed es ing
 allocation| s
 allot| ted
+allotment| s
 allow| ed ing s
 allowance| s
 alloy| s
 allud|e ed es ing
 allur|e ing
+allusion| s
 all|y ied ies
 almond| s
 alpha| s
@@ -319,6 +326,7 @@ arch| ed er es ing
 archaeologist| s
 archbishop| s
 archer| s
+archetype| s
 architect| s
 architecture| s
 archiv|e ed es ing
@@ -454,12 +462,15 @@ award| ed ing s
 awe| d
 ax| ed es
 axe| d s
+axiom| s
 ax|is es
 axle| s
 b| 's s
 ba| s
+babbl|e ing
 babe| s
 bab|y ies
+babysitter| s
 bachelor| s
 back| ed ing s
 backdrop| s
@@ -467,6 +478,7 @@ backer| s
 backfire| d s
 background| s
 backpack| s
+backpacker| s
 backup| s
 backyard| s
 bacteri|um a
@@ -605,6 +617,7 @@ benchmark| ing s
 ben|d ding ds t
 beneficiar|y ies
 benefit| ed ing s ted ting
+bequeath| ed
 berr|y ies
 berth| s
 besiege| d
@@ -696,6 +709,7 @@ bluff| ing s
 blunder| s
 blunt| ed s
 blur| red ring s
+blurt| ed
 blush| ed es ing
 boa| s
 boar| s
@@ -725,6 +739,8 @@ book| ed ing s
 booking| s
 booklet| s
 bookmark| ed s
+bookshel|f ves
+bookshop| s
 bookstore| s
 boom| ed ing s
 boomer| s
@@ -770,10 +786,12 @@ bracket| ed s
 brag| ged ging s
 braid| ed ing s
 brain| ed s
+brainstorm| ing
 brainwash| ed ing
 brak|e es ing
 branch| ed es ing
 brand| ed ing s
+brandish| ing
 brat| s
 brave| d r s st
 brawl| ing s
@@ -807,6 +825,7 @@ briefing| s
 brigade| s
 bright| er est
 brighten| ed ing s
+brim| ming
 br|ing inging ings ought
 brit| s
 briton| s
@@ -835,6 +854,7 @@ brunette| s
 brush| ed es ing
 brute| s
 bubbl|e ed es ing
+buccaneer| s
 buck| ed ing s
 bucket| s
 buckl|e ed es ing
@@ -903,6 +923,7 @@ button| ed s
 b|uy ought uying uys
 buyer| s
 buzz| ed ing
+buzzard| s
 bypass| ed es ing
 bystander| s
 byte| s
@@ -943,6 +964,7 @@ camouflage| d
 camp| ed ing s
 campaign| ed ing s
 camper| s
+campsite| s
 campus| es
 c|an anned anning ans ould
 canadian| s
@@ -986,6 +1008,7 @@ carbohydrate| s
 carbonate| d
 carcass| es
 card| ed s
+cardigan| s
 cardinal| s
 car|e ed es ing
 career| s
@@ -1030,6 +1053,7 @@ catalyst| s
 catastrophe| s
 ca|tch tches tching ught
 catcher| s
+categorise| d
 categoriz|e ed ing
 categor|y ies
 cater| ed ing s
@@ -1145,8 +1169,11 @@ chill| ed er ing s
 chilli| es
 chim|e ed es ing
 chimney| s
+chimpanzee| s
 chin| s
 chip| ped ping s
+chirp| ing
+chisel| ed
 chocolate| s
 choice| s
 choir| s
@@ -1211,6 +1238,7 @@ cleans|e ed ing
 clear| ed er est ing s
 clearance| s
 cl|eave eaved eft ove
+clench| ed ing
 cleric| s
 clerk| s
 cliche| s
@@ -1256,6 +1284,7 @@ coaster| s
 coastline| s
 coat| ed ing s
 coating| s
+coax| ed ing
 cobra| s
 cock| ed ing s
 cockroach| es
@@ -1323,6 +1352,7 @@ commemorat|e ed es ing
 commemoration| s
 commenc|e ed es ing
 commend| ed s
+commendation| s
 comment| ed ing s
 commentar|y ies
 commentator| s
@@ -1384,6 +1414,8 @@ compromis|e ed es ing
 computation| s
 comput|e ed es ing
 computer| s
+computerise| d
+computerize| d
 comrade| s
 con| ned ning s
 conceal| ed ing s
@@ -1419,6 +1451,7 @@ confer| red ring s
 conference| s
 confess| ed es ing
 confession| s
+confide| d
 configuration| s
 configur|e ed ing
 confin|e ed es ing
@@ -1441,6 +1474,7 @@ conjur|e ed es ing
 connect| ed ing s
 connection| s
 connector| s
+connoisseur| s
 connotation| s
 conquer| ed ing s
 conqueror| s
@@ -1452,6 +1486,7 @@ conservative| s
 conserv|e ed ing
 consider| ed ing s
 consideration| s
+consign| ed
 consist| ed ing s
 consol|e ed es ing
 consolidat|e ed ing
@@ -1503,6 +1538,7 @@ contrast| ed ing s
 contribut|e ed es ing
 contribution| s
 contributor| s
+contrive| d
 control| led ling s
 controller| s
 controvers|y ies
@@ -1654,6 +1690,7 @@ criticiz|e ed es ing
 critiqu|e ed es ing
 crochet| ed
 crocodile| s
+cron|y ies
 crook| ed s
 crop| ped ping s
 cross| ed es ing
@@ -1678,6 +1715,7 @@ crust| ed s
 crutch| es
 cr|y ied ies ying
 crystal| s
+crystallize| d
 cub| s
 cuban| s
 cube| d s
@@ -1739,6 +1777,7 @@ damag|e ed es ing
 dame| s
 damn| ed ing
 damp| er ing
+dampen| ed ing
 danc|e ed es ing
 dancer| s
 dane| s
@@ -1781,6 +1820,7 @@ decade| s
 decay| ed ing s
 decease| d
 deceiv|e ed ing
+decentralise| d
 decentralize| d
 decid|e ed es ing
 decimal| s
@@ -1796,6 +1836,7 @@ decoration| s
 decreas|e ed es ing
 decree| d s
 dedicat|e ed es ing
+deduce| d
 deduct| ed ing
 deductible| s
 deduction| s
@@ -1822,6 +1863,7 @@ def|y ied ies ying
 degenerate| d s
 degrad|e ed es ing
 degree| s
+dehumaniz|e ing
 dehydrate| d
 deit|y ies
 delay| ed ing s
@@ -1875,6 +1917,7 @@ depose| d
 deposit| ed ing s
 deposition| s
 depot| s
+deprecat|e ed ing
 depress| ed es ing
 depression| s
 depriv|e ed es ing
@@ -1917,6 +1960,7 @@ detergent| s
 deteriorat|e ed es ing
 determination| s
 determin|e ed es ing
+detest| ed
 detonat|e ed ing
 detour| s
 dev| s
@@ -2026,14 +2070,17 @@ disgrace| d
 disguis|e ed es ing
 disgust| ed ing s
 dish| ed es ing
+disillusion| ed
 disintegrat|e ed ing
 disk| s
 dislik|e ed es ing
+dislodge| d
 dismantl|e ed ing
 dismay| ed
 dismiss| ed es ing
 dismissal| s
 disorder| ed s
+disparag|e ing
 disparit|y ies
 dispatch| ed es ing
 dispensar|y ies
@@ -2080,6 +2127,7 @@ ditch| ed es ing
 div|a as e
 d|ive ived ives iving ove
 diver| s
+diverg|e ed ing
 diversif|y ied ying
 diversion| s
 divert| ed ing s
@@ -2110,6 +2158,7 @@ dolor| es
 dolphin| s
 domain| s
 dome| d s
+domesticate| d
 dominat|e ed es ing
 dominion| s
 domino| es s
@@ -2138,6 +2187,8 @@ down| ed ing s
 downgrad|e ed ing
 download| ed ing s
 downside| s
+downsiz|e ed ing
+doz|e ed ing
 dozen| s
 dr| s
 draft| ed ing s
@@ -2146,7 +2197,9 @@ dragon| s
 drain| ed ing s
 drake| s
 drama| s
+dramatist| s
 drape| d s
+draught| s
 dr|aw awing awn aws ew
 drawback| s
 drawer| s
@@ -2169,7 +2222,9 @@ driver| s
 driveway| s
 dron|e es ing
 drool| ing
+droop| ing
 drop| ped ping s
+dropout| s
 drought| s
 drove| s
 drown| ed ing s
@@ -2199,6 +2254,7 @@ duo| s
 duplicat|e ed es ing
 duration| s
 dust| ed ing
+dutiful| ly
 dut|y ies
 dwar|f fed fs ves
 dwel|l ling ls t
@@ -2225,6 +2281,7 @@ eas|y ier iest
 eater| s
 echo| ed es ing
 eclips|e ed es ing
+ecologist| s
 economist| s
 econom|y ies
 ecosystem| s
@@ -2275,6 +2332,7 @@ elite| s
 elk| s
 elm| s
 elongate| d
+elude| d s
 email| ed ing s
 embark| ed ing s
 embarrass| ed ing
@@ -2292,6 +2350,7 @@ emigrat|e ed ing
 emirate| s
 emission| s
 emit| s ted ting
+emolument| s
 emotion| s
 emperor| s
 emphasis|e ed es ing
@@ -2304,6 +2363,7 @@ empower| ed ing s
 empt|y ied ies ying
 emulat|e ed ing
 enabl|e ed es ing
+enabler| s
 enact| ed ing
 enchant| ed ing
 enclave| s
@@ -2331,11 +2391,14 @@ energ|y ies
 enforc|e ed es ing
 engag|e ed es ing
 engagement| s
+engender| ed
 engine| s
 engineer| ed ing s
 englishm|an en
 engrav|e ed ing
 engraving| s
+engross| ed ing
+engulf| ed
 enhanc|e ed es ing
 enhancement| s
 enjoy| ed ing s
@@ -2358,6 +2421,7 @@ enterprise| s
 entertain| ed ing s
 entertainer| s
 entertainment| s
+enthuse| d
 enthusiast| s
 entic|e ed ing
 entitle| d s
@@ -2372,6 +2436,7 @@ entr|y ies
 envelope| s
 environment| s
 environmentalist| s
+envisage| d
 envision| ed ing s
 envoy| s
 env|y ied
@@ -2400,6 +2465,7 @@ error| s
 erupt| ed ing s
 eruption| s
 escalat|e ed es ing
+escalator| s
 escap|e ed es ing
 escort| ed ing s
 essay| s
@@ -2413,6 +2479,7 @@ estimat|e ed es ing
 estimation| s
 estuar|y ies
 etch| ed ing
+etching| s
 ethic| s
 ethiopian| s
 ethnicit|y ies
@@ -2435,10 +2502,12 @@ evil| s
 evok|e ed es ing
 evolution| s
 evolv|e ed es ing
+ewe| s
 ex| es
 exacerbat|e ed es ing
 exact| ing
 exaggerat|e ed es ing
+exalt| ed
 exam| s
 examination| s
 examin|e ed es ing
@@ -2473,6 +2542,7 @@ exert| ed ing s
 exhaust| ed ing s
 exhibit| ed ing s
 exhibition| s
+exhilarat|e ing
 exile| d s
 exist| ed ing s
 exit| ed ing s
@@ -2516,6 +2586,7 @@ extract| ed ing s
 extraction| s
 extreme| s
 extremist| s
+exude| s
 eye| d ing s
 eyeball| s
 eyebrow| s
@@ -2552,6 +2623,7 @@ fak|e ed er es ing
 falcon| s
 f|all allen alling alls ell
 fallac|y ies
+falter| ed ing
 fame| d
 famil|y ies
 famine| s
@@ -2593,6 +2665,7 @@ fe|ed d eding eds
 feeder| s
 fe|el eling els lt
 feeling| s
+feign| ed ing
 fell| ed ing s
 fellow| s
 fellowship| s
@@ -2621,6 +2694,7 @@ fibre| s
 fiction| s
 fiddl|e ing
 field| ed ing s
+fiend| s
 fierce| st
 fifth| s
 fift|y ies
@@ -2669,6 +2743,7 @@ first| s
 fish| ed es ing
 fisherm|an en
 fisher|y ies
+fissure| s
 fist| s
 fit| s ted ter test ting
 fitting| s
@@ -2813,6 +2888,7 @@ fridge| s
 friend| s
 friendl|y ier ies iest
 friendship| s
+frigate| s
 frighten| ed ing s
 fringe| d s
 frog| s
@@ -2870,6 +2946,7 @@ game| r s
 gang| s
 gangster| s
 gap| s
+gap|e ing
 garage| s
 garden| ing s
 gardener| s
@@ -2894,6 +2971,7 @@ gen| s
 gender| ed s
 gene| s
 general| s
+generalise| d
 generalization| s
 generaliz|e ed ing
 generat|e ed es ing
@@ -2943,6 +3021,7 @@ glar|e ed ing
 glass| es
 glaz|e ed ing
 gleam| ing
+glean| ed
 glen| s
 glid|e es ing
 glimpse| d s
@@ -2955,6 +3034,7 @@ glove| d s
 glow| ed ing s
 glu|e ed ing
 gm| s
+gnaw| ing
 gnome| s
 |go goes going gone went
 goal| s
@@ -3017,6 +3097,7 @@ grass| es
 grat|e ed es ing
 grave| s st
 graveyard| s
+gravitate| d
 gray| s
 graz|e ed ing
 grease| d
@@ -3054,6 +3135,7 @@ grower| s
 growl| ed ing s
 growth| s
 grudge| s
+grumbl|e ing
 grunt| ing s
 guarantee| d ing s
 guard| ed ing s
@@ -3075,6 +3157,7 @@ gunm|an en
 gunner| s
 gunshot| s
 guru| s
+gush| ed ing
 gust| ing s
 gut| s ted ting
 gutter| s
@@ -3087,6 +3170,7 @@ habit| s
 habitat| s
 hack| ed ing s
 hacker| s
+haggl|e ing
 hail| ed ing s
 hair| s
 haircut| s
@@ -3114,6 +3198,7 @@ handcuff| ed s
 handful| s
 handgun| s
 handicap| ped s
+handicraft| s
 handkerchief| s
 handl|e ed es ing
 handler| s
@@ -3208,6 +3293,7 @@ heroine| s
 herring| s
 hesitat|e ed es ing
 hh| s
+hibernat|e ing
 hick| s
 hid|e  den es ing
 hierarch|y ies
@@ -3256,6 +3342,7 @@ homer| s
 homicide| s
 homosexual| s
 hon|e ed ing
+honk| ing
 honor| ed ing s
 honour| ed ing s
 hood| s
@@ -3278,6 +3365,7 @@ horse| s
 horsem|an en
 hose| d s
 hospital| s
+hospitalise| d
 hospitalize| d
 host| ed ing s
 hostage| s
@@ -3303,6 +3391,7 @@ hug| ged ging s
 hull| s
 hum| ming
 human| s
+humanist| s
 humanit|y ies
 humbl|e ed ing
 humiliat|e ed ing
@@ -3330,6 +3419,7 @@ hymn| s
 hyp|e ed ing
 hypocrite| s
 hypothes|is es
+hypothesize| d
 i| 's
 ic|e ed es ing
 iceberg| s
@@ -3342,9 +3432,12 @@ identifier| s
 identif|y ied ies ying
 identit|y ies
 ideolog|y ies
+idiom| s
+idiosyncras|y ies
 idiot| s
 idl|e ing
 idol| s
+idolize| d
 ignit|e ed es ing
 ignor|e ed es ing
 |ill ills worse worst
@@ -3364,7 +3457,9 @@ imitat|e ed es ing
 imitation| s
 immers|e ed ing
 immigrant| s
+immigrat|e ed ing
 immortal| s
+immortalize| d
 immunit|y ies
 imp| s
 impact| ed ing s
@@ -3373,9 +3468,11 @@ impairment| s
 impart| ed ing s
 impeach| ed
 imped|e ed ing
+impediment| s
 impend| ing
 imperative| s
 imperfection| s
+impersonat|e ing
 implant| ed s
 implement| ed ing s
 implementation| s
@@ -3402,6 +3499,9 @@ incentive| s
 inch| es ing
 incidence| s
 incident| s
+incise| d
+incision| s
+incisor| s
 incit|e ed es ing
 inclination| s
 incline| d
@@ -3415,6 +3515,7 @@ increas|e ed es ing
 increment| s
 incumbent| s
 incur| red ring s
+indent| ed
 independent| s
 ind|ex exed exes exing ices
 indian| s
@@ -3429,6 +3530,9 @@ indoor| s
 induc|e ed es ing
 induct| ed
 indulg|e ed ing
+indulgence| s
+industrialise| d
+industrialize| d
 industr|y ies
 inequalit|y ies
 infant| s
@@ -3475,6 +3579,7 @@ inmate| s
 inn| s
 inning| s
 innocent| s
+innovat|e ing
 innovation| s
 innovator| s
 input| s
@@ -3501,6 +3606,7 @@ installation| s
 installment| s
 instance| s
 instigat|e ed ing
+instil| led ling
 instill| ed ing
 instinct| s
 institut|e ed es ing
@@ -3537,6 +3643,7 @@ interest| ed ing s
 interfac|e es ing
 interfer|e ed es ing
 interior| s
+interlude| s
 intermediar|y ies
 intermediate| s
 intern| ed s
@@ -3552,11 +3659,14 @@ interrupt| ed ing s
 interruption| s
 intersect| ed ing s
 intersection| s
+intersperse| d
 interval| s
 interven|e ed es ing
 intervention| s
 interview| ed ing s
+interviewee| s
 interviewer| s
+interw|eave oven
 intestine| s
 intimate| d
 intimidat|e ed ing
@@ -3566,6 +3676,7 @@ intro| s
 introduc|e ed es ing
 introduction| s
 introvert| ed s
+intrud|e ing
 intruder| s
 intrusion| s
 invad|e ed es ing
@@ -3629,6 +3740,8 @@ jesuit| s
 jet| s
 jew| s
 jewel| s
+jeweler| s
+jeweller| s
 jingle| s
 job| s
 jock| s
@@ -3700,7 +3813,6 @@ kinetic| s
 king| s
 kingdom| s
 kink| s
-kiosk| s
 kiss| ed es ing
 kit| s
 kitchen| s
@@ -3808,6 +3920,7 @@ ledge| s
 ledger| s
 lee| s
 leech| es
+leek| s
 leftist| s
 leftover| s
 left|y ies
@@ -3817,10 +3930,10 @@ legaliz|e ed ing
 legend| s
 legging| s
 legion| s
+legislat|e ed ing
 legislator| s
 legislature| s
 lemon| s
-lemur| s
 len|d ding ds t
 lender| s
 length| s
@@ -3858,6 +3971,7 @@ lien| s
 lieutenant| s
 li|fe fes ves
 lifeboat| s
+lifeguard| s
 lifestyle| s
 lifetime| s
 lift| ed ing s
@@ -3928,6 +4042,7 @@ log| ged ging s
 logic| s
 logistic| s
 logo| s
+loiter| ing
 lone| r
 lonel|y iest
 long| ed er est ing s
@@ -3956,6 +4071,7 @@ lovel|y iest
 lover| s
 low| er est s
 lower| ed ing s
+lowland| s
 loyalist| s
 loyalt|y ies
 lp| s
@@ -3983,11 +4099,14 @@ madden| ing
 madm|an en
 mag| s
 magazine| s
+maggot| s
 magician| s
 magistrate| s
+magnate| s
 magnet| s
 magnif|y ied ying
 magnitude| s
+magpie| s
 maid| s
 maiden| s
 mail| ed ing s
@@ -3999,6 +4118,7 @@ majorit|y ies
 ma|ke de kes king
 maker| s
 making| s
+malad|y ies
 malay| s
 malaysian| s
 male| s
@@ -4012,8 +4132,10 @@ manag|e ed es ing
 manager| s
 mandat|e ed es ing
 maneuver| ed ing s
+mangle| d
 mango| es
 maniac| s
+manicure| d
 manifest| ed ing s
 manifestation| s
 manifesto| s
@@ -4079,6 +4201,7 @@ mat| s ted ter
 match| ed es ing
 mat|e ed es ing
 material| s
+materialize| d
 math| s
 mathematician| s
 matri|x ces
@@ -4106,6 +4229,7 @@ meat| s
 meatball| s
 mechanic| s
 mechanism| s
+mechanize| d
 medal| s
 medalist| s
 meddl|e ing
@@ -4167,6 +4291,8 @@ metric| s
 metro| s
 mexican| s
 mg| s
+microbe| s
+microorganism| s
 microphone| s
 microscope| s
 microwave| s
@@ -4192,6 +4318,7 @@ mill| ed ing s
 millenni|um a
 miller| s
 millimeter| s
+millimetre| s
 million| s
 millionaire| s
 mimic| ked king s
@@ -4205,6 +4332,7 @@ mineral| s
 mingl|e ed ing
 mini| s
 miniature| s
+minimis|e ing
 minimiz|e ed es ing
 minim|um a ums
 minion| s
@@ -4230,6 +4358,7 @@ mission| s
 missionar|y ies
 mist| s
 mist|ake aken akes aking ook
+mistreat| ed
 mistress| es
 misunderst|and anding ood
 misunderstanding| s
@@ -4254,10 +4383,12 @@ model| ed ing led ling s
 modem| s
 moderat|e ed es ing
 moderator| s
+modernise| d
 moderniz|e ed ing
 modification| s
 modif|y ied ies ying
 module| s
+mogul| s
 mold| ed ing s
 mole| s
 molecule| s
@@ -4295,6 +4426,7 @@ morph| ed ing s
 mortal| s
 mortar| s
 mortgage| d s
+mortif|y ied
 mosaic| s
 mosque| s
 mosquito| es s
@@ -4316,6 +4448,7 @@ mould| ed ing s
 mound| s
 mount| ed ing s
 mountain| s
+mountaineer| s
 mourn| ed ing s
 m|ouse ice
 mouth| ed ing s
@@ -4341,6 +4474,7 @@ multitude| s
 mum| s
 mumbl|e ed es ing
 mumm|y ies
+munch| ing
 municipalit|y ies
 munition| s
 mural| s
@@ -4364,6 +4498,7 @@ mutter| ed ing s
 mv| s
 myster|y ies
 mystic| s
+mystif|y ied
 myth| s
 nag| ging
 nail| ed ing s
@@ -4444,6 +4579,7 @@ nitrate| s
 nm| s
 no| pe s
 noble| s st
+noblem|an en
 nobod|y ies
 nod| ded ding s
 node| s
@@ -4461,6 +4597,7 @@ norman| s
 northward| s
 norwegian| s
 nose| d s
+nostril| s
 n|ot 't t
 notable| s
 notation| s
@@ -4524,6 +4661,7 @@ occur| ed red ring s
 occurrence| s
 ocean| s
 odd| est s
+oddit|y ies
 ode| s
 odor| s
 offence| s
@@ -4617,12 +4755,15 @@ outbreak| s
 outburst| s
 outcome| s
 outdate| d
+outdo| ne
 outdoor| s
 outfit| s ted
+outgrow| n
 outing| s
 outlaw| ed ing s
 outlet| s
 outlin|e ed es ing
+outlive| d
 outlook| s
 outnumber| ed
 outpost| s
@@ -4638,6 +4779,7 @@ overall| s
 overc|ome ame omes oming
 overcrowd| ed ing
 overdose| d s
+overestimate| d
 overflow| ed ing s
 overhaul| ed ing
 overhead| s
@@ -4654,11 +4796,14 @@ overreact| ed ing
 overrid|e den es ing
 overr|un an uns
 overs|ee aw eeing een ees
+overseer| s
 overshadow| ed
+overstep| ped
 overt|ake aken akes aking ook
 overthr|ow ew owing own
 overturn| ed ing
 overwhelm| ed ing s
+overwork| ed
 ow|e ed es ing
 owl| s
 own| ed ing s
@@ -4711,17 +4856,20 @@ paper| s
 paperback| s
 par| s
 para| s
+parable| s
 parachute| s
 parad|e ed es ing
 paradigm| s
 paradox| es
 paragraph| s
 parallel| ed s
+paralyse| d
 paralyz|e ed ing
 paramedic| s
 parameter| s
 paraphras|e ed ing
 parasite| s
+paratrooper| s
 parcel| s
 pardon| ed s
 parent| s
@@ -4771,6 +4919,8 @@ patriarch| s
 patriot| s
 patrol| led ling s
 patron| s
+patronis|e ing
+patroniz|e ing
 pattern| ed ing s
 patt|y ies
 paus|e ed es ing
@@ -4811,6 +4961,8 @@ peg| ged ging s
 pelican| s
 pellet| s
 pen| ned ning s t
+penalise| d
+penalize| d
 penalt|y ies
 pencil| s
 pend| ing
@@ -4840,6 +4992,7 @@ periodical| s
 peripheral| s
 perish| ed
 perk| s
+permeate| d s
 permission| s
 permit| s ted ting
 perpetrate| d
@@ -4853,8 +5006,10 @@ persist| ed ing s
 person| s
 persona| s
 personal| s
+personalise| d
 personalit|y ies
 personalize| d
+personif|y ied
 perspective| s
 persuad|e ed es ing
 pertain| ing s
@@ -4876,6 +5031,8 @@ phas|e ed es ing
 phas|is es
 phd| s
 phenomen|on a
+philanthropist| s
+philistine| s
 philosopher| s
 philosoph|y ies
 phon|e ed es ing
@@ -4963,6 +5120,7 @@ platter| s
 play| ed ing s
 player| s
 playground| s
+playmate| s
 playoff| s
 playwright| s
 plea| s
@@ -5015,6 +5173,7 @@ poor| er est
 pop| ped ping s
 pope| s
 popp|y ies
+popularize| d
 populate| d
 population| s
 populist| s
@@ -5029,6 +5188,7 @@ portrait| s
 portray| ed ing s
 portrayal| s
 pos|e ed es ing
+posit| ed s
 position| ed ing s
 positive| s
 possess| ed es ing
@@ -5046,6 +5206,7 @@ potential| s
 potion| s
 potter| s
 pouch| es
+pounce| d
 pound| ed ing s
 pour| ed ing s
 powder| ed s
@@ -5057,7 +5218,9 @@ practis|e ed es ing
 practitioner| s
 prairie| s
 prais|e ed es ing
+pranc|e ing
 prank| s
+prawn| s
 pray| ed ing s
 prayer| s
 preach| ed es ing
@@ -5067,10 +5230,12 @@ preced|e ed es ing
 precedent| s
 precinct| s
 preclude| d s
+preconception| s
 precursor| s
 predator| s
 predecessor| s
 predetermine| d
+predicate| d
 predict| ed ing s
 prediction| s
 predictor| s
@@ -5085,10 +5250,12 @@ premier| ed ing s
 premier|e ed es ing
 premise| s
 premium| s
+preoccup|y ied
 prep| ped ping
 preparation| s
 prepar|e ed es ing
 prepa|y id
+preposition| s
 prerequisite| s
 presbyterian| s
 prescrib|e ed es ing
@@ -5101,6 +5268,7 @@ presid|e ed es ing
 president| s
 press| ed es ing
 pressur|e ed es ing
+pressurize| d
 presum|e ed es ing
 pretend| ed ing s
 prett|y ier iest
@@ -5170,6 +5338,7 @@ project| ed ing s
 projectile| s
 projection| s
 projector| s
+proliferat|e ed ing
 prolong| ed ing
 prom| s
 promis|e ed es ing
@@ -5194,6 +5363,7 @@ proposal| s
 propos|e ed es ing
 proposition| s
 proprietor| s
+proscribe| d
 prosecut|e ed ing
 prosecution| s
 prosecutor| s
@@ -5213,6 +5383,7 @@ protestor| s
 protocol| s
 proton| s
 prototyp|e es ing
+protrud|e ing
 proud| er est
 prov|e ed en es ing
 proverb| s
@@ -5220,7 +5391,9 @@ provid|e ed es ing
 provider| s
 province| s
 provision| ing s
+provocation| s
 provok|e ed es ing
+prowl| ing
 prox|y ies
 prun|e ed es ing
 ps| s
@@ -5236,6 +5409,7 @@ pt| s
 pub| s
 public| s
 publication| s
+publicise| d
 publiciz|e ed ing
 publish| ed es ing
 publisher| s
@@ -5286,6 +5460,7 @@ qualification| s
 qualifier| s
 qualif|y ied ies ying
 qualit|y ies
+qualm| s
 quantif|y ied ying
 quantit|y ies
 quarantine| d
@@ -5306,8 +5481,10 @@ queu|e ed eing es ing
 quick| er est
 quiet| er est
 quilt| ed ing s
+quip| ped s
 quirk| s
 quit| s ting
+quiver| ing
 quiz| zes
 quota| s
 quotation| s
@@ -5329,6 +5506,7 @@ radio| ed s
 radi|us i
 raffle| s
 raft| ing s
+rafter| s
 rag| ged s
 rag|e ed es ing
 raid| ed ing s
@@ -5377,6 +5555,7 @@ rattl|e ed es ing
 ravage| d s
 rav|e ed es ing
 raven| s
+ravish| ing
 ray| s
 razor| s
 rb| s
@@ -5412,6 +5591,7 @@ reb|ind ound
 reboot| ed ing s
 rebound| ed ing s
 rebuil|d ding t
+rebuke| d
 rec| s
 recall| ed ing s
 recap| s
@@ -5453,6 +5633,7 @@ recruit| ed ing s
 recruiter| s
 rectangle| s
 rectif|y ied
+recuperat|e ing
 recur| ring
 recycl|e ed ing
 red| s
@@ -5527,6 +5708,7 @@ reinforc|e ed es ing
 reinforcement| s
 reinstat|e ed ing
 reinvent| ed ing
+reissue| d
 reiterat|e ed es ing
 reject| ed ing s
 rejection| s
@@ -5560,6 +5742,8 @@ remed|y ied ies
 remember| ed ing s
 remind| ed ing s
 reminder| s
+reminisc|e ing
+remittance| s
 remix| ed es
 remnant| s
 remodel| ed ing ling
@@ -5581,7 +5765,9 @@ rent| ed ing s
 rental| s
 renter| s
 reopen| ed ing s
+reorganiz|e ed ing
 rep| s
+repaint| ed
 repair| ed ing s
 reparation| s
 repa|y id ying
@@ -5616,6 +5802,7 @@ repute| d
 request| ed ing s
 requir|e ed es ing
 requirement| s
+requisition| ed
 reschedule| d
 rescu|e ed es ing
 research| ed es ing
@@ -5643,6 +5830,7 @@ resolv|e ed es ing
 resonance| s
 resonat|e ed es ing
 resort| ed ing s
+resound| ing
 resource| s
 respect| ed ing s
 respond| ed ing s
@@ -5669,6 +5857,7 @@ retailer| s
 retain| ed ing s
 ret|ake aken aking ook
 retard| ed s
+ret|ell elling old
 rethink| ing
 retir|e ed es ing
 retiree| s
@@ -5691,6 +5880,7 @@ revers|e ed es ing
 revert| ed ing s
 review| ed ing s
 reviewer| s
+revile| d
 revis|e ed ing
 revision| s
 revisit| ed ing
@@ -5700,6 +5890,7 @@ revok|e ed ing
 revolt| ed ing s
 revolution| s
 revolutionar|y ies
+revolutioniz|e ed ing
 revolv|e ed es ing
 revolver| s
 reward| ed ing s
@@ -5814,6 +6005,7 @@ rupture| d s
 rush| ed es ing
 russian| s
 rust| ed ing
+rustl|e ing
 s| s
 sabotag|e ed ing
 sabre| s
@@ -5838,6 +6030,8 @@ salad| s
 salar|y ies
 sale| s
 salesm|an en
+salespe|rson ople
+salivat|e ing
 salon| s
 saloon| s
 salt| ed s
@@ -5860,6 +6054,7 @@ satisf|y ied ies ying
 saturate| d
 saturday| s
 sauce| s
+saucer| s
 saudi| s
 sausage| s
 savage| s
@@ -5884,6 +6079,7 @@ scar|f ves
 scarlet| s
 scar|y ier iest
 scatter| ed ing
+scavenger| s
 scenario| s
 scene| s
 scent| ed s
@@ -5893,9 +6089,12 @@ scholar| s
 scholarship| s
 school| ed ing s
 schoolboy| s
+schoolchild| ren
+schoolgirl| s
 science| s
 scientist| s
 scissor| s
+scoff| ed
 scold| ed ing
 scoop| ed ing s
 scooter| s
@@ -5917,11 +6116,14 @@ screech| ing
 screen| ed ing s
 screening| s
 screenplay| s
+screenwriter| s
 screw| ed ing s
+scribbl|e ed es ing
 script| ed ing s
 scripture| s
 scroll| ed ing s
 scrub| bed bing s
+scrutiniz|e ed ing
 sculpt| ed ing
 sculptor| s
 sculpture| s
@@ -5945,10 +6147,12 @@ sector| s
 secur|e ed es ing
 securit|y ies
 sedan| s
+sedate| d
 sediment| s
 seduc|e ed es ing
 s|ee aw eeing een ees
 seed| ed ing s
+seedling| s
 s|eek eeking eeks ought
 seeker| s
 seem| ed ing s
@@ -6023,6 +6227,7 @@ shal|l t
 shallow| er s
 sham| s
 shaman| s
+shamble| s
 sham|e ed es ing
 shampoo| s
 shank| s
@@ -6048,6 +6253,7 @@ sheriff| s
 shield| ed ing s
 shift| ed ing s
 shilling| s
+shimmer| ing
 shin| s
 sh|ine ined ines ining one
 shingle| s
@@ -6059,12 +6265,15 @@ shipyard| s
 shirt| s
 sh|it at its itting
 shiver| ing s
+shoal| s
 shock| ed ing s
 shoe| s
 sho|ot oting ots t
 shooter| s
 shooting| s
 shop| ped ping s
+shopkeeper| s
+shoplift| ing
 shopper| s
 shore| s
 short| ed er est ing s
@@ -6232,6 +6441,7 @@ snare| s
 snatch| ed es ing
 sneak| ed ing s
 sneaker| s
+sneer| ing
 sneez|e ed es ing
 sniff| ed ing s
 snip|e es ing
@@ -6241,6 +6451,7 @@ snoop| ing
 snor|e ing
 snort| ed ing s
 snow| ed ing s
+snowball| s
 snowflake| s
 snuggl|e ed es ing
 soak| ed ing s
@@ -6248,6 +6459,7 @@ soap| s
 soar| ed ing s
 sob| bed bing s
 sober| ing
+socialis|e ing
 socialist| s
 socializ|e ed ing
 societ|y ies
@@ -6274,6 +6486,7 @@ somali| s
 son| s
 song| s
 songwriter| s
+sonnet| s
 soon| er
 sooth|e es ing
 sophisticate| d
@@ -6289,6 +6502,7 @@ soundtrack| s
 soup| s
 sour| ed
 sourc|e ed es ing
+southward| s
 souvenir| s
 sovereign| s
 soviet| s
@@ -6343,9 +6557,11 @@ sp|in an inning ins un
 spine| s
 spinner| s
 spiral| ing s
+spire| s
 spirit| ed s
 sp|it at its itting
 splash| ed es ing
+splatter| ed
 splinter| ed s
 split| s ting
 spoil| ed ing s t
@@ -6378,17 +6594,21 @@ spur| red ring s
 sp|y ied ies ying
 squad| s
 squadron| s
+squander| ed
 squar|e ed es ing
 squash| ed
 squat| s ted ter ting
 squeez|e ed es ing
+squint| ing
 squire| s
+squirm| ing
 squirrel| s
 squirt| ing s
 sr| s
 st| s
 stab| bed bing s
 stabbing| s
+stabilise| d
 stabiliz|e ed es ing
 stable| s
 stack| ed ing s
@@ -6414,6 +6634,7 @@ st|and anding ands ood
 standard| s
 standardize| d
 standing| s
+stanza| s
 staple| d s
 star| red ring s
 starch| es
@@ -6449,6 +6670,7 @@ steward| s
 st|ick icking icks uck
 sticker| s
 stiff| er
+stiffen| ed
 stifl|e ed ing
 still| er s
 stimulant| s
@@ -6458,6 +6680,7 @@ st|ing inging ings ung
 st|ink ank inking inks
 stint| s
 stipulate| d s
+stipulation| s
 stir| red ring s
 stitch| ed es ing
 stock| ed ing s
@@ -6476,6 +6699,7 @@ stor|e ed es ing
 storey| s
 storm| ed ing s
 stor|y ies
+storyteller| s
 stove| s
 straight| er s
 straighten| ed ing
@@ -6532,6 +6756,7 @@ stutter| ing s
 styl|e ed es ing
 stylist| s
 sub| bed bing s
+subculture| s
 subdivision| s
 subdue| d
 subgroup| s
@@ -6551,6 +6776,7 @@ subsidiar|y ies
 subsidiz|e ed ing
 subsid|y ies
 substance| s
+substantiate| d
 substitut|e ed es ing
 substitution| s
 substrate| s
@@ -6561,6 +6787,7 @@ subway| s
 succeed| ed ing s
 success| es
 successor| s
+succulent| s
 succumb| ed ing
 suck| ed ing s
 sucker| s
@@ -6568,7 +6795,9 @@ su|e ed es ing
 suffer| ed ing s
 sufferer| s
 suffering| s
+suffix| es
 suffocat|e ed ing
+suffuse| d
 sugar| s
 suggest| ed ing s
 suggestion| s
@@ -6578,12 +6807,14 @@ suitcase| s
 suite| s
 suitor| s
 sum| med ming s
+summarise| d
 summariz|e ed es ing
 summar|y ies
 summer| s
 summit| s
 summon| ed ing s
 sun| s
+sunbath|e ing
 sunday| s
 sunflower| s
 sunglass| es
@@ -6683,6 +6914,7 @@ tablespoon| s
 tablet| s
 tabloid| s
 taboo| s
+tacit| ly
 tack| ed ing s
 tackl|e ed es ing
 tactic| s
@@ -6706,6 +6938,7 @@ tan| ned ner ning s
 tangle| d s
 tank| ed ing s
 tanker| s
+tantaliz|e ing
 tantrum| s
 tap| ped ping s
 tap|e ed es ing
@@ -6717,6 +6950,7 @@ tariff| s
 tart| s
 task| ed ing s
 tast|e ed es ing
+tatter| ed s
 tattoo| ed ing s
 taunt| ed ing s
 tavern| s
@@ -6739,6 +6973,7 @@ technician| s
 technique| s
 technolog|y ies
 tee| s
+teem| ing
 teen| s
 teenager| s
 telecom| s
@@ -6786,6 +7021,7 @@ testament| s
 tester| s
 testicle| s
 testif|y ied ies ying
+testimonial| s
 testimon|y ies
 text| s
 textbook| s
@@ -6883,6 +7119,8 @@ toast| ed ing s
 today| s
 toddler| s
 toe| d s
+toenail| s
+toil| ed ing
 toilet| s
 token| s
 tolerance| s
@@ -6962,9 +7200,11 @@ transcrib|e ed ing
 transcript| s
 transcription| s
 transfer| red ring s
+transfix| ed
 transform| ed ing s
 transformation| s
 transformer| s
+transfusion| s
 transistor| s
 transit| ing s
 transition| ed ing s
@@ -7010,6 +7250,7 @@ tribute| s
 trick| ed ing s
 trickl|e ed ing
 trick|y ier
+trifl|e ing
 trigger| ed ing s
 trillion| s
 trim| med mer ming s
@@ -7123,14 +7364,17 @@ unknown| s
 unleash| ed es ing
 unload| ed ing
 unlock| ed ing s
+unnerv|e ed ing
 unpack| ed ing
 unplug| ged
 unravel| ed ing
 unsettl|e ed ing
+untie| d
 unveil| ed ing s
 up| ped ping s
 updat|e ed es ing
 upgrad|e ed es ing
+upheaval| s
 uph|old eld olding olds
 uplift| ed ing
 upload| ed ing s
@@ -7143,6 +7387,7 @@ usage| s
 us|e ed es ing
 user| s
 usher| ed ing s
+utensil| s
 utilis|e ed ing
 utilit|y ies
 utiliz|e ed es ing
@@ -7166,6 +7411,8 @@ valu|e ed es ing
 valve| s
 vampire| s
 van| s
+vandal| s
+vandalize| d
 vanish| ed es ing
 vanit|y ies
 vapor| s
@@ -7191,9 +7438,11 @@ vein| s
 velocit|y ies
 vend| ing
 vendor| s
+venerate| d
 venetian| s
 venezuelan| s
 vent| ed ing s
+ventilate| d
 ventur|e ed es ing
 venue| s
 verb| s
@@ -7229,6 +7478,7 @@ villa| s
 village| s
 villager| s
 villain| s
+vindicate| d
 vine| s
 vineyard| s
 violat|e ed es ing
@@ -7290,6 +7540,7 @@ walker| s
 walkway| s
 wall| ed ing s
 wallet| s
+wallow| ing
 wallpaper| s
 walnut| s
 wand| s
@@ -7369,6 +7620,7 @@ whale| s
 whar|f ves
 wheel| ed ing s
 wheelchair| s
+wheez|e ing
 where| s
 whim| s
 whin|e ed es ing
@@ -7435,6 +7687,7 @@ w|ork orked orking orks rought
 worker| s
 working| s
 workload| s
+workm|an en
 workout| s
 workplace| s
 workshop| s
@@ -7446,6 +7699,8 @@ worsen| ed ing s
 worship| ed ing ped ping s
 wound| ed ing s
 wow| ed s
+wrack| ing
+wrangl|e ing
 wrap| ped ping s
 wrapper| s
 wreath| s

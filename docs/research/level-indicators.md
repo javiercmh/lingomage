@@ -33,6 +33,8 @@ No study found tests whether giving such findings to a model improves its edit. 
 
 The frequency limits (Zipf 5.3, 4.9, 4.4, 3.8 and 3.3 for the first five levels) are product assumptions. With them, the share of words above A1 rises clearly from A2 to B2 in German and English texts levelled by people and only slightly in Spanish. English A1 texts do not score below A2 ones, and English C2 texts do not score above C1 ones.
 
+**English list.** Since level check 2026-12-31.1 English words are graded by CEFR-J and Octanove instead of EFLLex, because their terms allow commercial use. On the 698 levelled English texts 91% of running words keep their level and 98% move by at most one. The share of words above a level follows the texts' levels about as well (Spearman's ρ .79, .78, .72, .68 and .62 at A1 to C1, against .77, .78, .74, .71 and .65). The new list calls fewer words hard, so the ranges were rebuilt with it. Of 53 saved A1 stories 16 instead of 27 are over the word limit; at the other levels the verdict changed for 10 of 268.
+
 Known weaknesses: one form can belong to two words, and the easier one wins; a new compound counts as unknown; an easy word in a rare meaning passes; fixed expressions are not recognized.
 
 ## Ranges
