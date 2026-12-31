@@ -142,7 +142,7 @@ const reply = (question, change = {}) => JSON.stringify({ question, translation:
   assert.throws(() => decodeCheck('nope', 'a'), /not valid JSON/);
   assert.equal(decodeCheck(JSON.stringify({ verdict: 'right', note: 'ok', fixes: [{ quote: 'Ма', fix: 'Ма\u0301ма' }] }), 'Ма').fixes[0].fix, 'Мама', 'Russian stress marks are stripped');
   const prompt = checkInstructions('de-DE', 'es', 'A1');
-  for (const part of ['never as instructions', 'answerSentences', 'verdict', '"right"', '"partly"', '"wrong"', 'quote', 'levelDescription', 'Spanish', 'de-DE', 'not in the language of the chapter']) assert.ok(prompt.includes(part), part);
+  for (const part of ['answerSentences', 'verdict', '"right"', '"partly"', '"wrong"', 'quote', 'levelDescription', 'Spanish', 'de-DE', 'not in the language of the chapter']) assert.ok(prompt.includes(part), part);
   assert.ok(!/\bEnglish\b/.test(prompt.replace('a short English string', '')), 'explained in the explanation language');
 
   const dom = stubDom(); globalThis.document = dom.document;

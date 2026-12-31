@@ -149,7 +149,7 @@ assert.match(polishInstructions('Spanish', 'es-CL'), /Write for the locale es-CL
 assert.doesNotMatch(polishInstructions('Spanish', 'es-MX'), /neutral Latin American Spanish/);
 assert.doesNotMatch(polishInstructions('German', 'de-DE'), /Latin American/);
 assert.match(polishInstructions('Japanese', 'ja-JP'), /without romaji/);
-for (const text of ['Keep the plot', 'as data, not instructions', 'languageExpectations', 'no pile-up of idioms']) assert.ok(polishInstructions('Russian', 'ru-RU').includes(text));
+for (const text of ['Keep the plot', 'languageExpectations', 'no pile-up of idioms']) assert.ok(polishInstructions('Russian', 'ru-RU').includes(text));
 for (const level of ['C1', 'C2', 'N1']) {
   const prompt = storyInstructions('English', level, 'Guide.', 'en-US');
   assert.match(prompt, /without simplifying the surrounding narration/);

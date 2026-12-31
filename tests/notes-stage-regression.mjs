@@ -11,7 +11,7 @@ assert.throws(()=>validateNotes({glossary:[{...glossary[0],forms:['kaufen']},{wo
 assert.throws(()=>validateNotes({glossary:[]},prose,'de'),/at least one/);
 assert.throws(()=>validateNotes({glossary:[{word:'дом',meaning:'home',forms:['Latin']}]},{title:'Дом',story:'Дом'},'ru'),/target script/);
 for(const term of ['likely to be difficult for a learner','may have just started the selected reading target','When in doubt whether a word is difficult, note it'])assert.ok(notesInstructions('fewer').includes(term),term);
-for(const density of NOTE_DENSITIES)for(const term of ['Never note a free combination of ordinary words','When a separable or particle verb is split in the sentence','Skip routine proper names','Never list one occurrence in two notes','not a list of dictionary senses','not a claim that any word is known'])assert.ok(notesInstructions(density).includes(term),`${density}: ${term}`);
+for(const density of NOTE_DENSITIES)for(const term of ['Never note a free combination of ordinary words','When a separable or particle verb is split in the sentence','Skip routine proper names','Never list one occurrence in two notes','not a list of dictionary senses'])assert.ok(notesInstructions(density).includes(term),`${density}: ${term}`);
 function harness(fail='',config={model:'fixture'}) {
   const events=[];let notesPrompt='',durable=[],pipeline,currentKind,invalid=fail==='invalid',stop=fail==='cancel',ackFail=fail==='ack',saveFail=fail==='save';
   const io={records:[],persist(records){if(saveFail&&records[0]?.stage==='ready'){saveFail=false;throw Error('notes disk');}durable=structuredClone(records);},ai:{

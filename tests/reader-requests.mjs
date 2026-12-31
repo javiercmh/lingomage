@@ -301,7 +301,7 @@ for (const code of ['ja', 'de', 'ru', 'es-CL', 'fr']) {
   assert.equal(request.followUp, 'explain prefixes');
   assert.equal(request.sentence.slice(request.selectionStart, request.selectionEnd), 'く');
   assert.ok(request.previousExplanation.includes('Legacy detail'));
-  assert.ok(instructions.includes('never recap the profile'));
+  assert.ok(instructions.includes('Use the learner profile silently'));
   assert.equal(entry.followUps.length, 2);
   assert.equal(entry.followUps[1].followUp, 'explain prefixes');
   assert.equal(entry.followUps[1].text, 'The ending adds a boundary.\n\n「でも」 marks a contrast.');
