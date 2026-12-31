@@ -36,4 +36,4 @@ Standalone connection rows use the app language. Native credential and permissio
 
 In standalone Settings, LingoMage translates “Add AI service” and the connection labels. Provider names retain their branding. The host supplies the text inside native sign-in dialogs.
 
-Translations are drafted by AI and corrected from user feedback; no qualified reviewer has checked them.
+Translations are drafted by AI and corrected from user feedback; no qualified reviewer has checked them. Region and form of address were checked in all five catalogs by Claude Sonnet 5.6, and the corrections chosen by Claude Opus 5.6 (2026-12-31).
