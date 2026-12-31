@@ -108,7 +108,7 @@ No study found compares C1 and C2 texts in German, Russian or Japanese, or tests
 
 ### Narrator variety below C2
 
-Not adopted. No study found tests narrator variety for adult learners. Later: the [CEFR expectations from B2](#tone-register-and-point-of-view-from-b2), and a six-scene C1 pilot of seeded perspective and tone, judged by one AI reader, kept in the research repository.
+Not adopted. No study found tests narrator variety for adult learners. Later: the [CEFR expectations from B2](#tone-register-and-point-of-view-from-b2), and a six-scene C1 pilot of seeded perspective and tone, judged by Gemini 4 Neon (medium), kept in the research repository.
 
 - Oikawa & Uchihara (2026, `oikawaUchihara2026ContextualDiversity`, [DOI](https://doi.org/10.1017/s0272263126101818)): 124 Japanese learners of English; varied genres and topics helped delayed meaning recognition, more so with larger vocabularies, and may harm weaker learners. Narrators were not varied.
 - Panchal (2026, `panchal2026PointOfView`, [DOI](https://doi.org/10.3389/flang.2026.1813257)): 115 primary-school learners of English; third person had a modest overall advantage, first person helped inference.

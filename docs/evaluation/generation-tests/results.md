@@ -49,7 +49,7 @@ Question: does naming the length in the draft request keep beginner scenes to on
 - **Cutting afterwards was dropped.** Asked to shorten 31 finished scenes to the old ranges, the edit met the length but broke five (missing steps, unclear speakers, a change from polite to plain Japanese).
 - **The old ranges were too short.** Named in the draft request, they gave 35 of 36 scenes inside them, but thin stories.
 
-Limits: one story per case and one model; read by one AI model; Gemini and chapters were not run. The line and ranges were revised once after reading stories on these same topics, so they are no longer an independent test for this change.
+Limits: one story per case and one model; read by Claude Opus 5.6; Gemini and chapters were not run. The line and ranges were revised once after reading stories on these same topics, so they are no longer an independent test for this change.
 
 ## B1 and N3 scene length (2026-12-31)
 
@@ -178,7 +178,7 @@ The run was extended to 40 stories per model: five levels and two topics. Counts
 
 Neither model follows the level clearly better: Luna's vocabulary and word length grow more toward C1, Sol's sentences grow more steadily. At the same case, Luna's vocabulary is rarer in 19 of 40 and its sentences longer in 21 of 40. Sol's vocabulary does not get rarer from B2/N2 to C1/N1 (3 of 8 pairs; Luna 6 of 8). Luna's Japanese is short (8 of 10 stories under the range) and five of those stories have one or two paragraphs. Few stories per cell, two topics and different effort settings, so small differences mean little.
 
-Readings were compared word by word with MeCab/IPADIC, and every difference was then judged by an AI without a qualified reviewer; a mistake MeCab shares would be missed. Nearly all differences are MeCab errors or acceptable variants. In this run Luna made nine clear errors in 836 words (for example *見て* read き, *来た* read く, *持ち上げ* read うえ, *松本行き* read ゆきき) and Sol none found in 1,158. Archived October runs agree: Luna four in 495, GPT-6.1 Sol none found in 2,198.
+Readings were compared word by word with MeCab/IPADIC, and every difference was then judged by Claude Opus 5.5 without a qualified reviewer; a mistake MeCab shares would be missed. Nearly all differences are MeCab errors or acceptable variants. In this run Luna made nine clear errors in 836 words (for example *見て* read き, *来た* read く, *持ち上げ* read うえ, *松本行き* read ゆきき) and Sol none found in 1,158. Archived October runs agree: Luna four in 495, GPT-6.1 Sol none found in 2,198.
 
 ## C1 vocabulary prompts (2026-12-06)
 
@@ -281,7 +281,7 @@ A first Claude scoring used mostly openings: unstated meaning averaged 3.1 inste
 
 ## Neutral Spanish (2026-12-06)
 
-The Spanish guides now ask for neutral Latin American Spanish (prompt 2026-12-06.3). The ten Spanish benchmark cases, GPT-6.2 Sol low, were written with the language code `es-CL` (kept; the saved run) and `es-419` (`story-benchmark/experiments/spanish-code-2026-12-06/es-419/`). Chilean towns appear in all five ticket stories of the earlier run, one with the new guides and `es-CL`, and none with `es-419`; no local slang was found in any of the ten-story sets. One reader's check, not a qualified language review.
+The Spanish guides now ask for neutral Latin American Spanish (prompt 2026-12-06.3). The ten Spanish benchmark cases, GPT-6.2 Sol low, were written with the language code `es-CL` (kept; the saved run) and `es-419` (`story-benchmark/experiments/spanish-code-2026-12-06/es-419/`). Chilean towns appear in all five ticket stories of the earlier run, one with the new guides and `es-CL`, and none with `es-419`; no local slang was found in any of the ten-story sets. Checked by Claude Opus 5.5 only, not a qualified language review.
 
 ## Evaluation interpretation
 
@@ -298,7 +298,7 @@ No official CEFR/JLPT/TORFL certification or measured learning effectiveness is 
 The preliminary pilot review also finds a breadth/accuracy tradeoff. For example, the German B1 parcel revised output groups `ihrem` under a first-person possessive explanation even though it refers to Lena, and its `sie` note overlooks singular uses. The Spanish A1 railway note describes `mi tren` as ownership rather than the train the speaker plans to take. These expressions pass substring matching, demonstrating the semantic limitation of deterministic safeguards. More links do not guarantee better definitions; contextual correctness needs language review.
 
 
-All 24 pilot pairs received a preliminary anonymous AI review: 23 preferred the revised workflow and one preferred the original. The arithmetic means below describe this judge’s uncalibrated ordinal scores; they are diagnostic, not measurements of educational benefit.
+All 24 pilot pairs received a preliminary anonymous AI review by GPT-6.1 Sol, low effort: 23 preferred the revised workflow and one preferred the original. The arithmetic means below describe this judge’s uncalibrated ordinal scores; they are diagnostic, not measurements of educational benefit.
 
 | Pilot variant | Level fit | Naturalness | Note accuracy | Note breadth | Narrative |
 | --- | --- | --- | --- | --- | --- |
@@ -307,7 +307,7 @@ All 24 pilot pairs received a preliminary anonymous AI review: 23 preferred the 
 
 This supports increased coverage, while indicating an accuracy cost and no demonstrated level-fit improvement. The app continues to require exact-form checks and explicit recovery. Human review of contextual senses and constructions remains a quality limitation.
 
-The 12 live follow-up cases finished with 11 completed outputs and one Japanese N5 Chapter rejection: an initial provider failure was explicitly retried using saved progress, then the notes response violated the no-Latin Japanese script requirement. The failed output and earlier review are preserved. Continuation and rewrite passed in all four languages; Chapter creation passed in German, Russian and Spanish. Each of the 12 cases has a preliminary AI review, including the rejected Japanese output. No silent inference retry was used.
+The 12 live follow-up cases finished with 11 completed outputs and one Japanese N5 Chapter rejection: an initial provider failure was explicitly retried using saved progress, then the notes response violated the no-Latin Japanese script requirement. The failed output and earlier review are preserved. Continuation and rewrite passed in all four languages; Chapter creation passed in German, Russian and Spanish. Each of the 12 cases has a preliminary AI review by GPT-6.1 Sol, low effort, including the rejected Japanese output. No silent inference retry was used.
 
 ## Offline semantic failure review
 
@@ -319,7 +319,7 @@ This review makes no new inference requests, uses no AI judge and promotes no pr
 
 ## Earlier sample review (Android, 2026-10-09)
 
-One sample per language from the retired Android design (100–150 words, five learner-chosen items) received a preliminary AI review (no qualified human reviewer). It found consistent script, agreement and glossary mapping with some extra vocabulary beyond beginner level, and confirmed the okurigana correction in a second Japanese sample (readings only above kanji runs). The record and samples are in Git history before commit `f47e17d` (`docs/validation/sample-review.md`, `docs/validation/samples/`).
+One sample per language from the retired Android design (100–150 words, five learner-chosen items) received a preliminary AI review (by Codex, model not recorded; no qualified human reviewer). It found consistent script, agreement and glossary mapping with some extra vocabulary beyond beginner level, and confirmed the okurigana correction in a second Japanese sample (readings only above kanji runs). The record and samples are in Git history before commit `f47e17d` (`docs/validation/sample-review.md`, `docs/validation/samples/`).
 
 ## Richer B2 and C1 (2026-12-29)
 
@@ -371,7 +371,7 @@ Question: do ideas from papers bring plain B2 and C2 drafts closer to their line
 | A passage by a published author (Joyce, Arlt) as a model | 0.91 | 1 | 2.67 | 3.47 | 4.18 | 3.97 | 2.8 / 2.8 |
 | Current prompt, measured and edited again | 0.89 | 3 | 2.30 | 3.27 | 4.66 | 4.66 | 3.0 / 3.6 |
 
-The rank is that of Claude Sonnet, which compared the four edits of a draft without knowing the method (1 is best, ties share a rank).
+The rank is that of Claude Sonnet 5.6, which compared the four edits of a draft without knowing the method (1 is best, ties share a rank).
 
 - **Listing sentences helps the score and costs at B2.** There it brought 10 small additions against 4, and the current prompt read best. At C2 it read best.
 - **A second edit changes too much.** It had the most lost or altered facts (29 against 20) and the worst rank. One English B2 story went from 2.36 to 0.94, because the check read its clauses as too hard and asked for an easier text.
@@ -396,7 +396,7 @@ The rank is that of Claude Sonnet, which compared the four edits of a draft with
 - Example texts: they helped in `huangEtAl2024LeveledText` ([DOI](https://doi.org/10.1145/3690712.3690718), parts) and added nothing to a level description for GPT-4 in `malikEtAl2024CALM` (parts).
 - `reinhartEtAl2025HumanStyle` ([DOI](https://doi.org/10.1073/pnas.2422455122), parts): GPT-4o used present participial clauses 5.3 times as often as people. The C2 edit asks for participles.
 
-Limits: three stories per language and level, one edit each, so differences of single levels may be chance; one model as reader, no native reader; the test topics were not used. The scores see sentence length and word frequency only.
+Limits: three stories per language and level, one edit each, so differences of single levels may be chance; Claude Sonnet 5.6 as the only reader, no native reader; the test topics were not used. The scores see sentence length and word frequency only.
 
 ## Sol and Neon beside published texts (2026-12-29)
 
@@ -471,7 +471,7 @@ Sol's French story is just outside a narrow range that rests on 17 texts.
 
 **The first version made Neon's wording showy.** Its German and French drafts were close to their lines, yet the editor was told that their words were plain. Words that are not in the draft, first and final version: French 128 and 8, German 103 and 10, Spanish 30 and 7, English 19 and 11. For Sol: German 50 and 29, French 40 and 34, English 33 and 23, Russian 13 and 9, Spanish 10 and 10.
 
-**Reading the final edits against their drafts** (one AI model, no native reader): events and endings are kept, and the invented details of the first version are gone. Some of Neon's joined German sentences are stiff. Sol's Russian edit again cut a joke, and a few of its German changes are clumsy.
+**Reading the final edits against their drafts** (Claude Opus 5.6, no native reader): events and endings are kept, and the invented details of the first version are gone. Some of Neon's joined German sentences are stiff. Sol's Russian edit again cut a joke, and a few of its German changes are clumsy.
 
 Limits: one topic, one story per language and model, and the final version was tuned on the same drafts. Part of the change between the versions is chance, since each edit ran once. Most of the gain is sentence length, which is half of the score. The edits used saved drafts, not a new run. Japanese C2 is unchanged and was not run.
 
@@ -550,7 +550,7 @@ Sol went to 23 to 25 words per sentence, past the aim.
 | Sol low (15 stories, prompts since 2026-12-13.17) | 0.38, 0.08 too hard | 0.40, 0.22 too easy | 7 of 15 |
 | Neon medium (2 stories) | 2.65, 2.65 too hard | 0.26, 0.26 too easy | 2 of 2 |
 
-**On a new story:** Neon's N1 fishing draft scored −0.03 and was kept. The general edit of the same draft scored 2.02, was 26% longer and added small details and ornament (read by one AI model, no native reader).
+**On a new story:** Neon's N1 fishing draft scored −0.03 and was kept. The general edit of the same draft scored 2.02, was 26% longer and added small details and ornament (read by Claude Opus 5.6, no native reader).
 
 Limits: three Neon stories, and the limit of 0.5 was chosen on the drafts of the first two. A kept draft also misses the richer wording of the edit, which this measure does not see.
 
@@ -584,7 +584,7 @@ Question: can a C1 draft that is far too hard be brought back into the published
 | Russian, birthday | 2.11 | −0.61 | 15.7 to 10.2 |
 | Russian, phone | 2.12 | −0.37 | 15.8 to 11.0 |
 
-All three moved from outside the published range to inside, at the same length. With these edits and the N1 rule applied to its two earlier N1 stories, Neon would have 98 of 105 stories inside, error 0.65 and bias 0.27 too hard, within what published texts get. Read by one AI model, no native reader: events, speech, idioms and endings stayed. The sentences became shorter than asked for (12 words in Russian, 17 in English), and a few Russian passages read choppily.
+All three moved from outside the published range to inside, at the same length. With these edits and the N1 rule applied to its two earlier N1 stories, Neon would have 98 of 105 stories inside, error 0.65 and bias 0.27 too hard, within what published texts get. Read by Claude Opus 5.6, no native reader: events, speech, idioms and endings stayed. The sentences became shorter than asked for (12 words in Russian, 17 in English), and a few Russian passages read choppily.
 
 Limits: three edits by one model, on the drafts that prompted the rule. The edits were told to write US English, which benchmark stories are not, so British words also changed in the English story.
 
@@ -605,7 +605,7 @@ Question: does telling the editor how far a draft lies from its level bring the 
 
 - **Slight works:** the error falls from 0.54 to 0.27, closer in all five, and 83 to 94% of the sentences stay as they were.
 - **Far helps a little:** 1.32 to 1.12; one of the two C2 stories moves inside the published range, and B2 stays the same. Sentences reach 14 to 16 words, where 16 (B2) and 19 (C2) are usual.
-- **Reading** (one AI model, no native reader): events and endings stayed. The light edits are hard to notice; one French line of speech lost its colloquial dropped *ne*. In one far edit, gestures became tags after speech (“Len said, putting …”), which reads somewhat mechanically.
+- **Reading** (Claude Opus 5.6, no native reader): events and endings stayed. The light edits are hard to notice; one French line of speech lost its colloquial dropped *ne*. In one far edit, gestures became tags after speech (“Len said, putting …”), which reads somewhat mechanically.
 
 Limits: one edit per draft. Neon edited at high effort, its saved edits at medium. The edits were told a locale (US English for English), which benchmark stories are not, so British words also changed.
 
