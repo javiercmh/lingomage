@@ -71,7 +71,7 @@ Question: does the same line, one place and the length, keep B1 and N3 stories t
 - **The price:** no birthday story shows the grandmother with her present. Sol's six now all weigh up gifts in one shop, and four choose a cup or mug, so they resemble each other more.
 - **Difficulty hardly moves.** The error rose by 0.22 (±0.22) per case for Sol, whose stories became slightly easier, and by 0.09 (±0.23) for Neon. Both errors stay within what published texts usually get. Neon's stories lean toward too hard, as before: by 0.83 instead of 0.78, now just past the usual 0.80.
 
-Limits: one story per case; read by one AI model that knew which side was new; no native reader. The finished prompt also names the region, which was not part of this test.
+Limits: one story per case; read by Claude Opus 5.6, which knew which side was new; no native reader. The finished prompt also names the region, which was not part of this test.
 
 ## Note density comparison (2026-11-26)
 
