@@ -73,6 +73,28 @@ Question: does the same line, one place and the length, keep B1 and N3 stories t
 
 Limits: one story per case; read by Claude Opus 5.6, which knew which side was new; no native reader. The finished prompt also names the region, which was not part of this test.
 
+## B1 and N3 length without the scene (2026-12-31)
+
+Question: does the length hold when the draft is no longer asked to stay in one place? The same 36 cases as [above](#b1-and-n3-scene-length-2026-12-31) were written again with the same models, efforts and saved plans, still without a region. The draft request said only "Write roughly 200–320 words in all" (500–900 characters at N3), and the level edit no longer received the scene, ending and length text. No request failed.
+
+| | Sol, scene line | Sol, length only | Neon, scene line | Neon, length only |
+| --- | --- | --- | --- | --- |
+| Drafts inside the range | 18 of 18 | 18 of 18 | 18 of 18 | 18 of 18 |
+| Finished stories inside the range | 18 of 18 | 18 of 18 | 16 of 18 | 17 of 18 |
+| Longest finished B1 story, words | 290 | 280 | 355 | 345 |
+| Finished stories that read harder than their level | 0 | 0 | 0 | 0 |
+| Stories that needed a level edit | 0 | 0 | 3 | 4 |
+| As difficult as published texts | 17 of 18 | 18 of 18 | 15 of 18 | 17 of 18 |
+| Error (MAE) | 0.74 | 0.76 | 0.96 | 0.80 |
+| Birthday stories that show the present being given | 0 of 6 | 6 of 6 | 0 of 6 | 0 of 6 |
+
+- **Sol gains most:** its birthday stories go from the shopping to the birthday, each with a different present, and lose some of the talk in the shop.
+- **Neon changes less.** Its fishing stories include the way there and back, but its birthday stories still end after the purchase, and five of six presents are teapots or teacups. Without any length, two of six showed the giving.
+
+**Level edit.** Of ten saved B1 stories made easier, the edit had made five more than a tenth longer, by up to 16%. All 12 saved B1 and N3 level edits (11 Neon, 1 Sol; three sets of drafts) were asked for again from the same text, with the rule that the edited story is no longer than the draft. Changes in length went from −3% to +16% before to −5% to +1%; all 12 read at their level, as before. Every line of speech, main event and ending was kept; a few small gestures (a nod, a yawn) were lost with the description, and some passages are choppier.
+
+Limits: one story or edit per case; read by Claude Opus 5.6, which knew which side was new; no native reader. The finished prompt also names the region and sends the plan without the scene text; neither was part of this test.
+
 ## Note density comparison (2026-11-26)
 
 Question: how do three notes selection rules (Fewer = production prompt `2026-11-26.2`; Standard; More, both with a shared closed-class skip list) and two models compare in note count, underlined share, coverage and accuracy? `scripts/compare-note-density.mjs` ran each rule with GPT-6 Luna and GPT-6.2 Sol, both low effort, with production splitting (3 parts), validation and merging, on eight frozen corpus chapters in two runs: beginners (de-A1-0, ja-N5-0, ru-A1-0, es-CL-A1-0; 44 requests) and advanced (de-C1-0, ja-N1-1, ru-C1-1, es-CL-C1-0; 80 requests). Judge: one anonymous GPT-6.2 Sol low review per model per chapter, comparing that model's three glossaries for errors, missing support for a learner who has just started the level, and redundant notes. "Underlined" is the share of `Intl.Segmenter` word tokens inside a displayed note under the reader's first-occurrence rule (`firstGlossaryMatches`); Japanese segmentation splits particles and endings, so compare its figures only within Japanese. Raw runs stay in the ignored `ai-evals/runs/`.

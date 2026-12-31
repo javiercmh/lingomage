@@ -99,6 +99,13 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.deepEqual(['A2', 'B1', 'N4', 'N3'].map(level => needsLevelEdit(level, check('easier'))), [false, true, false, true], 'the beginner editor only simplifies');
   assert.deepEqual(['A1', 'A2', 'B1', 'N3'].map(level => needsLevelEdit(level, null)), [true, true, false, false], 'without a check only beginner stories are edited');
 }
+{ // B1 and N3: only the draft hears how long the story is; the beginner levels still send the scene guide to every step.
+  for (const [difficulty, guide] of [['B1', undefined], ['N3', undefined], ['A2', 'Scene: guide'], ['N4', 'Scene: guide']]) {
+    const h = harness({ difficulty }); await h.pipeline.run(h.op);
+    for (const kind of ['language-plan', 'polish']) assert.equal(JSON.parse(h.started(kind).input).scopeDescription, guide, `${difficulty} ${kind}`);
+    assert.equal(/scopeDescription/.test(h.started('polish').instructions), Boolean(guide), `${difficulty} level edit`);
+  }
+}
 { // Requests one at a time when the learner turned concurrent ones off.
   const h = harness({ config: { parallelLimit: parallelLimitFor(false) } }); await h.pipeline.run(h.op);
   assert.equal(h.most, 1); assert.deepEqual(h.kinds().slice(0, 3), ['language-plan', 'draft', 'language-edit']);
@@ -139,7 +146,11 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   const full = draftInput({ ...base, topic: 'Mia at sea', languageExpectations: 'polite speech' }, ['Mia', 'Ken']);
   assert.ok(full.includes('Prompt: Mia at sea') && full.includes('polite speech'));
   assert.doesNotMatch(full, /Scene: guide/, 'one line instead of the outline'); assert.match(full, /Give the story an ending/);
-  for (const [languageCode, difficulty, length] of [['de-DE', 'A1', '80–135 words'], ['ja-JP', 'N5', '215–365 characters'], ['fr-FR', 'A2', '110–185 words'], ['de-DE', 'B1', '200–320 words'], ['ja-JP', 'N3', '500–900 characters']]) assert.ok(draftInput({ ...base, languageCode, difficulty }).includes(`Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly ${length} in all.`), difficulty);
+  for (const [languageCode, difficulty, length] of [['de-DE', 'A1', '80–135 words'], ['ja-JP', 'N5', '215–365 characters'], ['fr-FR', 'A2', '110–185 words']]) assert.ok(draftInput({ ...base, languageCode, difficulty }).includes(`Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly ${length} in all.`), difficulty);
+  for (const [languageCode, difficulty, length] of [['de-DE', 'B1', '200–320 words'], ['ja-JP', 'N3', '500–900 characters']]) {
+    const request = draftInput({ ...base, languageCode, difficulty });
+    assert.ok(request.includes(`\nWrite roughly ${length} in all.\n`), difficulty); assert.doesNotMatch(request, /scene|one place|time jumps/, `${difficulty}: the length alone`);
+  }
   assert.match(full, /: Ken\.$/, 'recent names are avoided, except one the learner asks for');
   // Seeded POV distribution: ~25% first person at A1/N5, ~40% at A2-B1/N4-N3.
   const firstRate = level => Array.from({ length: 400 }, (_, i) => draftPerspective(level, `seed-${i}`)).filter(v => v === 'first person').length / 400;
@@ -172,7 +183,13 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   for (const level of ['A1', 'A2', 'B1', 'N5', 'N3']) {
     const levelEdit = polishInstructions('German', '', level, { reads: 'harder' }, { storyFirst: true });
     assert.doesNotMatch(levelEdit, /polite or plain/); assert.match(polishInstructions('Japanese', '', level.replace(/^[AB]\d$/, 'N5'), { reads: 'harder' }, { storyFirst: true }), /Keep the draft’s polite or plain style/);
+    assert.equal(/no longer than the draft/.test(levelEdit), ['B1', 'N3'].includes(level), `${level}: making a text easier must not lengthen it`);
     assert.match(levelEdit, /change how the story is told, never what it tells/); assert.match(levelEdit, /where natural/); assert.doesNotMatch(levelEdit, /focuses the story uses/);
+  }
+  for (const level of ['B1', 'N3']) {
+    const [harder, easier] = ['harder', 'easier'].map(reads => polishInstructions('German', '', level, { reads }, { storyFirst: true }));
+    assert.doesNotMatch(harder, /about the same length/, 'one rule about length'); assert.match(easier, /about the same length/); assert.doesNotMatch(easier, /no longer than the draft/, 'joining sentences may add words');
+    assert.match(polishInstructions('German', '', level, { reads: 'harder' }), /scopeDescription[\s\S]*about the same length/, 'later chapters are edited as before');
   }
 }
 

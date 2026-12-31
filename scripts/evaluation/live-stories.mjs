@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {decodePlan} from '../../js/generation/story-generation.js';
-import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, editorPlan, languageEditInput, languageEditInstructions, languageGuidance, needsLevelEdit, needsPolish, planInput, planInstructions, polishFindings, polishInput, polishInstructions} from '../../js/generation/prompts.js';
+import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, draftStepInput, editorPlan, languageEditInput, languageEditInstructions, languageGuidance, needsLevelEdit, needsPolish, planInput, planInstructions, polishFindings, polishInput, polishInstructions} from '../../js/generation/prompts.js';
 import {levelCheck} from './level-check.mjs';
 import {parseProseContent, validatePolish, validateProse} from '../../js/generation/learning-validation.js';
 
@@ -63,7 +63,7 @@ export const writeStory = (ask, item, trace, edit = ask) => item.method === DRAF
 async function writeDraftFirst(ask, edit, {id, language, input}, trace) {
   const level = input.difficulty, pick = ({title, story}) => ({title, story});
   const [plan, {names, ...draft}] = await Promise.all([
-    ask(planInstructions(regionOf(input), 'en', level, {story: false}), planInput(input, 'create', id)).then(raw => decodePlan(trace.raw = raw, language)),
+    ask(planInstructions(regionOf(input), 'en', level, {story: false}), planInput(draftStepInput(input), 'create', id)).then(raw => decodePlan(trace.raw = raw, language)),
     writeBaseline(ask, {language, level, instructions: DRAFT_INSTRUCTIONS, request: draftInput(input, [], id)}, trace)
   ]);
   const planned = editorPlan(plan), languagePlan = {...plan, guidance: languageGuidance(plan), story: {names}}, first = pick(draft);
@@ -72,7 +72,7 @@ async function writeDraftFirst(ask, edit, {id, language, input}, trace) {
   const before = check(edited), steps = {languagePlan, draft: first, languageEdit: edited};
   if (!needsLevelEdit(level, before)) return {...steps, ...edited, levelCheck: {draft: before?.summary}};
   const findings = polishFindings(level, before);
-  const final = pick(validatePolish(parseProseContent(trace.raw = await edit(polishInstructions(input.language, regionOf(input), level, findings, {storyFirst: true}), polishInput(input, planned, edited, findings))), edited, language, level));
+  const final = pick(validatePolish(parseProseContent(trace.raw = await edit(polishInstructions(input.language, regionOf(input), level, findings, {storyFirst: true}), polishInput(draftStepInput(input), planned, edited, findings))), edited, language, level));
   return {...steps, findings, ...final, levelCheck: {draft: before?.summary, final: check(final)?.summary}};
 }
 
