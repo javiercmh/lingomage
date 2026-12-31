@@ -39,6 +39,11 @@ const story = (language='de', length='short') => {
     const length = /roughly ([\d,]+–[\d,]+ (?:words|characters));/.exec(scopeGuide(language, level))[1];
     assert.equal(shown, `Length: about ${length}.`, `${language} ${level}`);
   }
+  // A new story at B1 and N3 is told no length: the learner sees what is usually written. Other levels show the same line.
+  const plain = options => lengthHelper(options).replaceAll('\u2060', '').replaceAll('\u00a0', ' ');
+  assert.equal(plain({language: 'es', difficulty: 'B1', first: true}), 'Length: about 200–600 words.');
+  assert.equal(plain({language: 'ja', difficulty: 'N3', first: true}), 'Length: about 500–1,000 characters.');
+  for (const [language, difficulty] of [['de','A1'],['fr','A2'],['en','B2'],['ja','N5'],['ja','N2']]) assert.equal(plain({language, difficulty, first: true}), plain({language, difficulty}));
   assert.equal(lengthHelper({language: 'de', difficulty: ''}), '', 'no level, no length');
   assert.deepEqual(['A1','N4','B1','N2','C2','N1'].map(prompts.levelBand), ['beginner','beginner','intermediate','intermediate','advanced','advanced']);
 }

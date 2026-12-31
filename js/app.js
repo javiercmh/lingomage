@@ -75,13 +75,13 @@ function fillLevelOptions(select, language, selected) {
   LEVELS[key].levels.forEach(level => { const option = document.createElement('option'); option.value = level.id; option.textContent = t(level.label); select.append(option); });
   select.value = levelDefinition(key, selected) ? selected : '';
 }
-// Under each reading level control: the length a chapter of that level is asked for.
+// Under each reading level control: how long a chapter of that level will be. `first`: the control starts a new story.
 const LENGTH_LINES = {
-  difficulty: { line: 'difficulty-length', language: () => $('language').value },
+  difficulty: { line: 'difficulty-length', first: true, language: () => $('language').value },
   'reader-level': { line: 'reader-level-length', language: () => readerStory()?.language }
 };
 function describeLength(select) {
-  const { line, language } = LENGTH_LINES[select.id], text = lengthHelper({ language: languageKey(language()), difficulty: select.value });
+  const { line, language, first } = LENGTH_LINES[select.id], text = lengthHelper({ language: languageKey(language()), difficulty: select.value, first });
   $(line).textContent = text; $(line).hidden = !text;
 }
 

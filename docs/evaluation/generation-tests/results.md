@@ -95,6 +95,34 @@ Question: does the length hold when the draft is no longer asked to stay in one 
 
 Limits: one story or edit per case; read by Claude Opus 5.6, which knew which side was new; no native reader. The finished prompt also names the region and sends the plan without the scene text; neither was part of this test.
 
+## Blind readings of length (2026-12-31)
+
+Question: do a length in the draft request and a length limit in the level edit make B1 and N3 stories less engaging or choppier? Texts were compared in pairs without labels, each pair twice with the order reversed. Edits were judged by Claude Opus 5.6 and by the model that had not written them (GPT-6.2 Sol, or Gemini 4 Neon for one text), whole stories by Claude Opus 5.6 only.
+
+**Level edits**, 12 per rule, four verdicts each. Old: "about the same length" in a list. Strict: no longer than the draft. Softer: about the same length and keep the details, unless the text would become clearly longer.
+
+| Verdicts (of 48) | Strict against old | Softer against strict |
+| --- | --- | --- |
+| Better overall | 20 to 28 | 36 to 12 |
+| More engaging | 12 to 27, 9 ties | 33 to 5, 10 ties |
+| Reads more smoothly | 31 to 17 | 33 to 14, 1 tie |
+| Change in length | −5% to +1% (old −3% to +16%) | −3% to +14% |
+
+Most verdicts were "slight". The strict rule won where the old edit had bloated a text and lost where it cut details from one that had hardly grown. The softer rule does not hold the length: texts grew by about 7% on average, as under the old one. The two were not compared blind with each other. Neither new rule was kept; the edit is back to the old one. With it, one of the 12 texts still read harder than its level.
+
+**Whole stories**, two verdicts per pair; a pair counts as split when they differ.
+
+| Pairs | First better | Second better | Split |
+| --- | --- | --- | --- |
+| Sol: length only against no length (18) | 10 | 7 | 1 |
+| Neon: length only against no length (18) | 1 | 17 | 0 |
+| Neon B1: 200–400 against 200–320 words (15) | 8 | 5 | 2 |
+| Neon B1: 200–400 words against no length (15) | 1 | 12 | 2 |
+
+Told a length, Neon loses dialogue, character and incident. Without one, Sol's 19 saved B1 stories have 201–345 words and Neon's 15 have 308–630; at N3 their six have 602–960 characters.
+
+Limits: AI readers, who may favor richer and longer texts although told not to; one text per case; no native reader. The two edit comparisons disagree about smoothness, since old and softer edits are about equally long, so part of the differences is chance.
+
 ## Note density comparison (2026-11-26)
 
 Question: how do three notes selection rules (Fewer = production prompt `2026-11-26.2`; Standard; More, both with a shared closed-class skip list) and two models compare in note count, underlined share, coverage and accuracy? `scripts/compare-note-density.mjs` ran each rule with GPT-6 Luna and GPT-6.2 Sol, both low effort, with production splitting (3 parts), validation and merging, on eight frozen corpus chapters in two runs: beginners (de-A1-0, ja-N5-0, ru-A1-0, es-CL-A1-0; 44 requests) and advanced (de-C1-0, ja-N1-1, ru-C1-1, es-CL-C1-0; 80 requests). Judge: one anonymous GPT-6.2 Sol low review per model per chapter, comparing that model's three glossaries for errors, missing support for a learner who has just started the level, and redundant notes. "Underlined" is the share of `Intl.Segmenter` word tokens inside a displayed note under the reader's first-occurrence rule (`firstGlossaryMatches`); Japanese segmentation splits particles and endings, so compare its figures only within Japanese. Raw runs stay in the ignored `ai-evals/runs/`.
