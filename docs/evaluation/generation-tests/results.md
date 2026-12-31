@@ -335,6 +335,47 @@ Most of the gain is sentence length, which is half of the score, so the score ov
 
 Limits: two topics and one story per case; no native reader and no blind round. The last column applies the condition to the saved drafts and edits, not to a new run. Sol's B2 "after" stories are edits of saved no-hint drafts, and Sol was not run through the finished prompt as a whole. Gemini ran through Antigravity.
 
+## Other ways to enrich B2 and C2 (2026-12-31)
+
+Question: do ideas from papers bring plain B2 and C2 drafts closer to their lines than the current edit does? GPT-6.2 Sol low, prompt 2026-12-29.10, one plan and one draft per case, every edit made from that same draft, validation topics only. Nothing was adopted.
+
+**First round:** Spanish and English, B2 and C2, tickets, letter and café (12 drafts, `narrationDifficulty`, means).
+
+| Edit | Distance from the line | Reach the line | English B2 (line 4.07) | Spanish B2 (3.38) | English C2 (5.53) | Spanish C2 (4.36) | Prose rank, B2 / C2 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| None (draft) | 2.93 | 0 | 1.41 | 0.84 | 1.76 | 1.59 | |
+| Current prompt | 0.99 | 0 | 2.45 | 2.50 | 4.16 | 4.26 | 1.3 / 2.2 |
+| The plainest 60% of narrated sentences listed | 0.47 | 4 | 3.88 | 3.60 | 4.64 | 4.22 | 3.0 / 1.5 |
+| A passage by a published author (Joyce, Arlt) as a model | 0.91 | 1 | 2.67 | 3.47 | 4.18 | 3.97 | 2.8 / 2.8 |
+| Current prompt, measured and edited again | 0.89 | 3 | 2.30 | 3.27 | 4.66 | 4.66 | 3.0 / 3.6 |
+
+The rank is that of Claude Sonnet, which compared the four edits of a draft without knowing the method (1 is best, ties share a rank).
+
+- **Listing sentences helps the score and costs at B2.** There it brought 10 small additions against 4, and the current prompt read best. At C2 it read best.
+- **A second edit changes too much.** It had the most lost or altered facts (29 against 20) and the worst rank. One English B2 story went from 2.36 to 0.94, because the check read its clauses as too hard and asked for an easier text.
+- **No edit made the words rarer.** All gains are sentence length.
+
+**Second round:** C2 only, English, German and French, room, breakfast and work (9 drafts). The new edit listed the plainest sentences and, where the check found the words plain, the commonest words. It asked for clauses with their own verb instead of participles.
+
+| Edit | Distance from the line | Reach the line | English (5.53) | German (3.99) | French (3.71) | Added / lost / awkward | Preferred |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Current prompt | 0.42 | 4 of 9 | 4.75 | 3.92 | 3.69 | 10 / 15 / 17 | 3 |
+| New edit | 0.53 | 2 of 9 | 4.82 | 4.22 | 3.21 | 12 / 13 / 10 | 5 (1 tie) |
+
+- **Not better by the score, a little cleaner to read.** Fewer sentences were awkward, and English had fewer “-ing” phrases after a comma (0.6 against 4.1 per 1,000 words). Five to three is no clear preference.
+- **The word list was unsuitable.** Picked by frequency alone, it held mostly function words (*before*, *still*, *denn*, *avant*), so naming plain words remains untested.
+- **The current C2 edit already comes close to the line** in Spanish, German and French. English stays below it (4.46 over both rounds), but near published English C2 fiction (4.39).
+
+**Papers behind the ideas** (scoped search in OpenAlex and Consensus):
+
+- `liuLee2025TargetSpans` ([DOI](https://doi.org/10.18653/v1/2025.starsem-1.23), read in full): with Llama 3.1 8B on news texts, marking each sentence's difficulty reached the target level most often; marking the words to change as well stayed closest to human edits. A second round helped the content a little, a third hurt.
+- `zhouEtAl2026ClosedLoop` ([arXiv](https://arxiv.org/abs/2609.19710), preprint, abstract and parts): measuring and editing again met a readability target in 93% to 99% of runs, a single prompt in 21% to 32%. The authors say this shows control of the formula, not of difficulty for people.
+- `farajidizajiEtAl2024TargetReadability` ([DOI](https://doi.org/10.63317/3egeietg337n), parts): an edited text stays correlated with the difficulty of its source.
+- Example texts: they helped in `huangEtAl2024LeveledText` ([DOI](https://doi.org/10.1145/3690712.3690718), parts) and added nothing to a level description for GPT-4 in `malikEtAl2024CALM` (parts).
+- `reinhartEtAl2025HumanStyle` ([DOI](https://doi.org/10.1073/pnas.2422455122), parts): GPT-4o used present participial clauses 5.3 times as often as people. The C2 edit asks for participles.
+
+Limits: three stories per language and level, one edit each, so differences of single levels may be chance; one model as reader, no native reader; the test topics were not used. The scores see sentence length and word frequency only.
+
 ## Sol and Neon beside published texts (2026-12-29)
 
 [Distance from published texts](story-benchmark/README.md#distance-from-published-texts), from saved stories; no new ones were written. Published texts themselves have an error (MAE) of 1. The level error is that of the average of a level, 0.22 for published texts; the benchmark no longer prints it. The figures up to the next heading use the lines before level check 2026-12-29.3, when Japanese N2 to C2 rested on unsuitable texts.
