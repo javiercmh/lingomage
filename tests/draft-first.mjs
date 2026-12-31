@@ -179,7 +179,6 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.match(languageEditInstructions({ ...input, language: 'Japanese' }, plan), /without romaji/);
   for (const level of ['A1', 'A2', 'B1', 'N5', 'N3']) {
     const levelEdit = polishInstructions('German', '', level, { reads: 'harder' }, { storyFirst: true });
-    
     assert.match(levelEdit, /change how the story is told, never what it tells/); assert.match(levelEdit, /where natural/); assert.doesNotMatch(levelEdit, /focuses the story uses/);
   }
   for (const level of ['B1', 'N3']) {
