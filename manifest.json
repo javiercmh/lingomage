@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.18.2",
+  "version": "1.19.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -322,6 +322,7 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.19.0": ["New look: a floating navigation bar, a cleaner Create screen and tidier menus", "One story length per level, shown before you write; no more choosing between Scene and Chapter", "New B1 and N3 stories can move between places and take the length they need", "Spanish now starts with Latin American Spanish; pick Chile or another region in My languages", "Report content from the story menu, and read the privacy policy in Settings"],
       "1.18.2": ["Warm-up cards show where the stress falls in Russian words once you tap them", "Example sentences match your chapter's level, and More examples lets you say what you want to see", "Starting a new story no longer flashes \"Your story is ready\" from the previous one", "Reading level checks and insights better reflect French A1/A2, Spanish, German, Russian and Japanese levels"],
       "1.18.1": ["Beginner scenes (A1, A2, N5 and N4) stay in one place with realistic lengths, and A1, N5 and N4 chapters have more room", "B2, C1, C2 and N1 stories better match their reading level, including Japanese and Russian", "The waiting card stays in place without shifting the page when your story is ready"],
       "1.18.0": ["See how much you read, how many new words you meet, how hard your stories are and how often you look words up in Reading insights, on Profile", "Revisit words in the sentence where you looked them up", "Pick any of the words you looked up and write a new story with them", "Delete your reading data when you stop learning a language", "B2 and C1 stories use richer language where it was too plain"],
