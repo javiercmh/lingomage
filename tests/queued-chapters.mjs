@@ -42,7 +42,7 @@ function contextStep(prepareStoryMemory) {
 { // Cancelling during the summaries stops them and drops the saved request.
   let stop;
   const pipeline = createPipeline({ records: [], persist() {}, apply() {}, ai: {},
-    prepareContext: () => ({ done: new Promise((_, reject) => stop = reject), cancel: () => stop(Error('Request cancelled.')) }) });
+    prepareContext: () => ({ done: new Promise((_, reject) => stop = reject), cancel: () => stop(Error('Request canceled.')) }) });
   const op = pipeline.create(spec), run = pipeline.run(op);
   await pipeline.cancel();
   await assert.rejects(run, error => error.code === 'generation_cancelled');

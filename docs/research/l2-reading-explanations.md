@@ -3,7 +3,7 @@
 - **Question:** When adult L2 readers already know—or can look up with Define—the meaning of individual words, what still causes misunderstanding in German, English, Japanese, Russian and Spanish stories, and what kinds of non-lexical explanation help?
 - **Reviewed:** 2026-12-07. Scoped Consensus review (not systematic); original publisher pages and full texts were not opened.
 - **Informs:** [PED-002](../pedagogy/PED-002-contextual-reading-support.md#explain-selected-text) (Explain vs Define and suggested Explain questions). Related: [reading and glossing](reading-and-glossing.md), [lexical-unit terminology](lexical-units.md).
-- **Access status:** Every source below was read as a verbatim Consensus abstract (with open-access full-text excerpts where available), labelled **abstract only (Consensus)** under [docs/research/README.md](README.md#evidence-record). Full texts were not opened; do not infer sample details or effects not stated in the abstract.
+- **Access status:** Every source below was read as a verbatim Consensus abstract (with open-access full-text excerpts where available), labeled **abstract only (Consensus)** under [docs/research/README.md](README.md#evidence-record). Full texts were not opened; do not infer sample details or effects not stated in the abstract.
 
 ## Why word definitions alone are not enough
 

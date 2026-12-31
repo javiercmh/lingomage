@@ -33,8 +33,8 @@ export function weighSources(items) {
   for (const cell of cells) cell.error = (MEDIAN_ERROR * spread) ** 2 / cell.independent;
   let excess = 0, scale = 0;
   for (const own of Map.groupBy(cells, cell => cell.level).values()) {
-    const weights = own.map(cell => 1 / cell.error), total = sum(weights), centre = sum(own.map((cell, index) => cell.middle * weights[index])) / total;
-    excess += sum(own.map((cell, index) => weights[index] * (cell.middle - centre) ** 2)) - (own.length - 1);
+    const weights = own.map(cell => 1 / cell.error), total = sum(weights), center = sum(own.map((cell, index) => cell.middle * weights[index])) / total;
+    excess += sum(own.map((cell, index) => weights[index] * (cell.middle - center) ** 2)) - (own.length - 1);
     scale += total - sum(weights.map(weight => weight ** 2)) / total;
   }
   const between = scale > 1e-9 ? Math.max(0, excess / scale) : 0;

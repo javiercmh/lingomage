@@ -143,7 +143,7 @@ export function createWordHelp({
     } catch (error) {
       try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
       if (error.message.startsWith('Another AI request')) failures.set(key, t(BUSY));
-      else if (error.message !== 'Request cancelled.') failures.set(key, recoverySummary({ kind: action, error: error.message, failure: failureInfo(error, action) }));
+      else if (error.message !== 'Request canceled.') failures.set(key, recoverySummary({ kind: action, error: error.message, failure: failureInfo(error, action) }));
     } finally { running.delete(key); }
   }
 

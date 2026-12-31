@@ -46,7 +46,7 @@ const reply = (question, change = {}) => JSON.stringify({ question, translation:
   assert.equal(ja.sampleSegments.map(part => part.text).join(''), ja.sample);
   assert.deepEqual(ja.sampleSegments.filter(part => part.reading).map(part => part.reading), ['まち', 'い', 'やす'], 'a reading that does not fit is left out');
   assert.deepEqual(wordRanges(value.sample, value.words), [[3, 8], [18, 24]]);
-  assert.deepEqual(answerPassages(text, [{ start: 0, end: 19 }, { start: 19, end: 38 }, { start: 67, end: 79 }]), [{ start: 0, end: 38 }, { start: 67, end: 79 }], 'neighbouring sentences are one passage');
+  assert.deepEqual(answerPassages(text, [{ start: 0, end: 19 }, { start: 19, end: 38 }, { start: 67, end: 79 }]), [{ start: 0, end: 38 }, { start: 67, end: 79 }], 'neighboring sentences are one passage');
   const saved = savedQuestions({ story: text, languagePlan: { question: 'How?' }, questions: [{ text: ' Warum? ', translation: ' Why? ', answer: [{ start: 0, end: 18 }, { start: 5, end: 9999 }, null] }, null, { text: 5 }] });
   assert.deepEqual(saved.map(item => [item.text, item.translation, item.answer, item.words, item.sample]), [['How?', '', [], [], ''], ['Warum?', 'Why?', [{ start: 0, end: 18 }], [], '']], 'earlier questions stay, and only what can be shown');
   assert.deepEqual(savedQuestions({}), []);
@@ -105,7 +105,7 @@ const reply = (question, change = {}) => JSON.stringify({ question, translation:
 
   replies.push(reply('Warum verläuft er sich?')); await tap('more');
   assert.equal(saved.questions.length, 2); assert.equal(part('-error').hidden, false); assert.equal(part('-more').textContent, 'Retry'); assert.equal(calls.length, 3, 'never resent by itself');
-  replies.push(new Error('Request cancelled.')); await tap('more');
+  replies.push(new Error('Request canceled.')); await tap('more');
   assert.equal(part('-error').hidden, true, 'cancelling is not a failure'); assert.equal(state.readerHelpBusy, false); assert.equal(shows(), 'Wie findet er den Weg?');
 
   renderStoryQuestion({ id: 'v2', story: text }, 'de-DE'); assert.equal(part('').hidden, true, 'another chapter starts closed'); assert.equal(part('-answer').value, '');
@@ -173,7 +173,7 @@ const reply = (question, change = {}) => JSON.stringify({ question, translation:
   replies.push(new Error('The AI response was not valid JSON.')); await tap('check');
   assert.equal(calls.length, 2); assert.equal(part('-error').hidden, false); assert.equal(part('-more').textContent, 'Another question', 'Check itself is the retry'); assert.equal(part('-check').hidden, false); assert.equal(state.readerHelpBusy, false);
   await type('Er geht falsch ab!'); assert.equal(part('-error').hidden, true, 'typing clears a failed check');
-  replies.push(new Error('Request cancelled.')); await tap('check'); assert.equal(part('-error').hidden, true, 'cancelling is not a failure');
+  replies.push(new Error('Request canceled.')); await tap('check'); assert.equal(part('-error').hidden, true, 'cancelling is not a failure');
   await type('Er geht falsch.'); assert.deepEqual([part('-stale').hidden, part('-check').hidden], [true, true], 'the checked answer again');
   await type(''); assert.equal(part('-check').hidden, true, 'the sample already shows');
   assert.equal(calls.length, 3, 'never resent by itself');

@@ -7,7 +7,7 @@ const ICONS = {
   delete: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'
 };
 
-// `label` is interface text from the catalogues, never story or learner text.
+// `label` is interface text from the catalogs, never story or learner text.
 export function actionMenuButton(icon, label, className) {
   const button = document.createElement('button'); button.type = 'button'; button.className = className;
   button.innerHTML = `<svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[icon]}"/></svg><span>${label}</span>`;

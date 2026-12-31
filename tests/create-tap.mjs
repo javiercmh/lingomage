@@ -36,8 +36,8 @@ function harness({ background = false, model = 'm' } = {}) {
   assert.equal(topic.value, 'Ein Markt am Meer\nInclude the following vocabulary: zögern, heimlich');
   h.flow.writeWithWords('de', ['das Tau']);
   assert.equal(topic.value, 'Ein Markt am Meer\nInclude the following vocabulary: das Tau');
-  topic.value = 'Practise das Tau and more'; h.flow.writeWithWords('ja', ['縁側', '湯気']);
-  assert.equal(topic.value, 'Practise das Tau and more\nInclude the following vocabulary: 縁側、湯気', 'an edited line is the learner’s own');
+  topic.value = 'Practice das Tau and more'; h.flow.writeWithWords('ja', ['縁側', '湯気']);
+  assert.equal(topic.value, 'Practice das Tau and more\nInclude the following vocabulary: 縁側、湯気', 'an edited line is the learner’s own');
   assert.equal(h.$('language').value, 'ja');
   // Without an idea yet, the first line is left free and the cursor waits there.
   topic.value = ''; topic.setSelectionRange = (from, to) => { topic.cursor = [from, to]; }; h.flow.writeWithWords('de', ['das Tau']);

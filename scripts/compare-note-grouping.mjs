@@ -2,9 +2,9 @@
 // a rewritten grouping rule, with cross-language examples in every request ("revised") or only the requested
 // language's example ("revised-lang"). Both revisions also restate that an occurrence's markers are only the words of
 // its form. Requests follow production (numbered section only, the same splitting, bracket repair, validation and
-// part merge) on hand-labelled grouping probes (scripts/evaluation/grouping-probes.json) and frozen corpus chapters.
-// Probes are scored automatically: labelled occurrences of different dictionary words or senses sharing a note
-// (over-grouping), same-sense occurrences split over notes, and at items that pin a free neighbouring word. A judge
+// part merge) on hand-labeled grouping probes (scripts/evaluation/grouping-probes.json) and frozen corpus chapters.
+// Probes are scored automatically: labeled occurrences of different dictionary words or senses sharing a note
+// (over-grouping), same-sense occurrences split over notes, and at items that pin a free neighboring word. A judge
 // reviews every glossary and classifies each error. Offline it prints the plan; --live runs inference through local
 // `dev_server.py --chatgpt` bridges (one request per bridge at a time). Nothing is retried; raw replies are saved
 // before acknowledgement. --reuse DIR loads saved replies of an earlier run instead of requesting them again.
@@ -41,7 +41,7 @@ const LANGUAGE_EXAMPLES = {
   es: 'Spanish: a pronominal verb, or a verb with a fixed preposition in its own sense, is a separate headword (poner and ponerse, dar and darse cuenta).'
 };
 const OLD_MARKERS = 'Give one marker for a single word and every marker of a fixed multi-word expression.';
-const NEW_MARKERS = `${OLD_MARKERS} The markers are only the words of the form: never add the marker of a subject, object, pronoun, article, auxiliary or other neighbouring word.`;
+const NEW_MARKERS = `${OLD_MARKERS} The markers are only the words of the form: never add the marker of a subject, object, pronoun, article, auxiliary or other neighboring word.`;
 const current = notesInstructions();
 function revised(language, onlyOwn) {
   if (!current.includes(OLD_GROUPING) || !current.includes(OLD_MARKERS)) throw Error(`The production notes prompt changed since ${BASE_PROMPT}; update the revision text.`);

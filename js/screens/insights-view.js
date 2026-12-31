@@ -30,7 +30,7 @@ export function createInsightsView({
   const number = value => Math.round(value).toLocaleString(appLanguage());
   const counted = (value, one, other) => tn(Math.round(value), one, other, { n: number(value) });
   const wordsText = value => counted(value, '{n} word', '{n} words');
-  // Ends a line of figures; a unit may already be abbreviated with a full stop (27 Min.).
+  // Ends a line of figures; a unit may already be abbreviated with a period (27 Min.).
   const sentence = value => appLanguage() === 'ja' ? `${value}。` : value.replace(/\.*$/, '.');
   const helper = value => element('p', 'helper', value);
   const add = values => values.reduce((sum, value) => sum + value, 0);
@@ -209,7 +209,7 @@ export function createInsightsView({
   const recorded = () => insightLanguages(usage.data, signals.data, state.languageOrder);
   const all = () => { const learning = learningLanguages(state); return recorded().filter(code => learning.includes(code)); };
   const codes = () => language === 'all' ? all() : [language];
-  // A fact about the period before, never a judgement. Differences under 5% count as the same.
+  // A fact about the period before, never a judgment. Differences under 5% count as the same.
   function comparison(now, before, days, format = number) {
     if (!(before > 0)) return '';
     if (Math.abs(now - before) < before * .05) return t('About the same as the {n} days before.', { n: days });

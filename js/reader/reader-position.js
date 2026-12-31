@@ -9,7 +9,7 @@ export function createReaderPosition({
 }) {
   function readerPanel() { return $('reader-dialog').querySelector('.reader-panel'); }
   // The reading location is the story character at the middle of the visible reader. Canonical
-  // offsets exclude ruby readings, so the same passage can be centred again after wrapping changes.
+  // offsets exclude ruby readings, so the same passage can be centered again after wrapping changes.
   function readerViewMiddle() {
     const box = readerPanel().getBoundingClientRect();
     return { x: (box.left + box.right) / 2, y: (Math.max(0, box.top) + Math.min(window.innerHeight, box.bottom)) / 2 };
@@ -102,7 +102,7 @@ export function createReaderPosition({
     restoredScrollTop = null;
     state.readerPositions[`${story.id}:${selectedPath(story).id}`] = { chapterId: activeChapter(story).id, scrollTop: readerPanel().scrollTop, ...readerTextAnchor() };
   }
-  // Rotation, text size and furigana reflow the story: the remembered middle passage is centred
+  // Rotation, text size and furigana reflow the story: the remembered middle passage is centered
   // again, and the scrolls that reflow causes never replace it.
   function keepReaderLocation(change = () => {}) {
     change();

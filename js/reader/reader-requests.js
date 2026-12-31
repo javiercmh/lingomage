@@ -45,7 +45,7 @@ export function createReaderRequests({
     catch (error) { error.released = true; throw error; }
   }
   async function requestReader(kind, input, instructions, requestPanel, config = { providerId: state.providerId, model: state.model, reasoning: storyEffort(state) }) {
-    if (config.signal?.stopped || config.signal?.cancelledByUser) throw new Error('Request cancelled.');
+    if (config.signal?.stopped || config.signal?.cancelledByUser) throw new Error('Request canceled.');
     workspaceStorage.assertWritable();
     // alongside: a reader tool's request. It may run next to other tools' requests and to a generation, which owns
     // state.requestId, so it keeps its own id and never touches that slot.
@@ -76,7 +76,7 @@ export function createReaderRequests({
     if (config.signal?.cancelledByUser) cancel.click();
     renderReaderGeneration();
     try {
-      const result = await ai.wait(id); await claimSlot(id); if (cancelled) throw new Error('Request cancelled.');
+      const result = await ai.wait(id); await claimSlot(id); if (cancelled) throw new Error('Request canceled.');
       // Story-context summaries before Continue or Rewrite are the operation's first step; their times go with it.
       if (Array.isArray(config.signal?.timings) && ['summary','memory-compact'].includes(kind)) config.signal.timings.push(timingEntry({ stage: 'context', part: kind, model: model.id, reasoning: config.reasoning, startedAt, completedAt: Date.now(), outcome: 'ok' }));
       return result;
@@ -85,7 +85,7 @@ export function createReaderRequests({
       await claimSlot(id);
       try { await releaseInvalidReaderResponse(); } catch (releaseError) { error.releaseFailure = releaseError.message; }
       if (cancelled && config.signal && !config.signal.stopped) config.signal.cancelledByUser = true;
-      throw cancelled ? new Error('Request cancelled.') : error;
+      throw cancelled ? new Error('Request canceled.') : error;
     }
     finally { running = false; if (shared && state.requestId === id) state.requestId = null; cancel.remove(); }
   }
@@ -216,7 +216,7 @@ export function createReaderRequests({
       }
       await releaseInvalidReaderResponse();
     } catch (error) {
-      if (error.message === 'Request cancelled.') toast(t('Request cancelled'));
+      if (error.message === 'Request canceled.') toast(t('Request canceled'));
       else console.error('Could not add readings to examples', error);
       // An error from readerAi has released its request already.
       if (!error.released) try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
@@ -340,11 +340,11 @@ export function createReaderRequests({
         clearLoading();
         // Refused before it started for lack of a connection: close the question sheet, so Retry is not behind it.
         if (connectionError(error)) onTaskStarted?.(() => {});
-        const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
+        const cancelled = error.message === 'Request canceled.' || error.code === 'generation_cancelled';
         if (!error.released) try { await releaseInvalidReaderResponse(); } catch {}
         if (runtime.readerGeneration?.storyId === story.id) {
           setReaderGeneration(cancelled
-            ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish cancelled request.') } : null)
+            ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish canceled request.') } : null)
             : { ...runtime.readerGeneration, ...stoppedStatus(error, t('Request stopped.')) });
         }
         const failure = failureInfo(error,action);
@@ -365,7 +365,7 @@ export function createReaderRequests({
             const input = form.querySelector('input'); if (input) input.value = followUp;
             const button = card.querySelector('.help-actions button'); if (button) { button.hidden = true; button.setAttribute('aria-expanded', 'true'); }
           }
-          if (cancelled) { if (!state.pendingReaderRequestId) toast(t('Request cancelled')); return; }
+          if (cancelled) { if (!state.pendingReaderRequestId) toast(t('Request canceled')); return; }
           if (runtime.pipeline?.busy || checkpointed && runtime.pipeline?.records.length) { renderCheckpointRecovery(); return; }
           if (kept) { $('reader-help-section').hidden = false; return; }
           const recovery = document.createElement('section'); recovery.className='recovery-panel help-request-recovery';

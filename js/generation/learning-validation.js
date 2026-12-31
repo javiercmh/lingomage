@@ -147,12 +147,12 @@ function occurrenceRanges(item, canonical, language, area, resolve, checkScript)
   }
   const pieces = resolve(form).length ? resolve(form) : resolve(stripRussianStress(form));
   if (!pieces.length) return null;
-  const centre = picked.length ? picked.reduce((sum, token) => sum + token.start, 0) / picked.length : null;
+  const center = picked.length ? picked.reduce((sum, token) => sum + token.start, 0) / picked.length : null;
   const ranges = [];
   for (const piece of pieces) {
     const found = glossaryRanges(canonical.story, piece).filter(range => inRange(range, area));
-    if (!found.length || (centre === null && found.length > 1)) return null;
-    ranges.push(centre === null ? found[0] : found.reduce((best, range) => Math.abs(range.start - centre) < Math.abs(best.start - centre) ? range : best));
+    if (!found.length || (center === null && found.length > 1)) return null;
+    ranges.push(center === null ? found[0] : found.reduce((best, range) => Math.abs(range.start - center) < Math.abs(best.start - center) ? range : best));
   }
   return ranges;
 }

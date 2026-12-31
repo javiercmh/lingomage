@@ -47,7 +47,7 @@ Required before App Review (not all needed for internal TestFlight):
 - **Support URL**: public support page or repository issue tracker.
 - **Store listing**: description, keywords, age rating, privacy disclosures (on-device data and user-configured AI providers), and target device screenshots.
 - **App Review notes & reviewer path**: iOS Chimera supports the providers in `chimera.json`, including ChatGPT sign-in. Provide clear review instructions and, if needed for reviewers to test generation, a temporary test API key or endpoint in App Review notes.
-- **Licensing**: `data/word-levels/` is **CC BY-NC-SA 4.0 (non-commercial only)** — see [`README.md`](../../README.md#licence). Distribute the app **free without monetization, IAP, or ads** unless those datasets are removed or replaced.
+- **Licensing**: `data/word-levels/` is **CC BY-NC-SA 4.0 (non-commercial only)** — see [`README.md`](../../README.md#license). Distribute the app **free without monetization, IAP, or ads** unless those datasets are removed or replaced.
 
 ## 5. Pre-submission verification
 

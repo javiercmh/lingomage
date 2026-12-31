@@ -208,7 +208,7 @@ const totalOf = days => Object.values(days).reduce((sum, item) => sum + item.app
   // A timezone change keeps earlier local dates and starts using the new offset.
   const z = harness({offset: 0, start: Date.UTC(2026, 9, 19, 22, 0, 0)}); z.tracker.setVisible(true);
   z.advance(seconds(30)); z.tracker.checkpoint();
-  z.zone.offset = 180; // travelled east: it is now the 20th locally
+  z.zone.offset = 180; // traveled east: it is now the 20th locally
   z.advance(seconds(30)); z.tracker.checkpoint();
   assert.equal(z.tracker.data.days['2026-10-19'].app, 30000); assert.equal(z.tracker.data.days['2026-10-20'].app, 30000);
   // The tracker with the real local calendar under a DST zone: midnight splitting is calendar based.

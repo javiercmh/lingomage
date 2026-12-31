@@ -77,7 +77,7 @@ for (const [language, levels] of Object.entries(languages)) for (const rank of [
   const pool = language === 'ru' && ruWhole[rank].length >= 15 ? ruWhole[rank] : found[language][rank];
   levels[rank].sentenceAim = round(quantile(pool.map(item => item.sentenceWords).filter(Number.isFinite), 0.5), 1);
 }
-// What a plain B2, C1 or C2 draft is enriched towards: the middle published text of the level. plainZipf: words commoner
+// What a plain B2, C1 or C2 draft is enriched toward: the middle published text of the level. plainZipf: words commoner
 // than this are plain even at C2 (plainParts). Not used for Japanese.
 for (const [language, levels] of Object.entries(languages)) if (language !== 'ja') for (const rank of [3, 4, 5]) {
   const pool = language === 'ru' ? ruWhole[rank] : found[language][rank], middle = (key, places, share = 0.5) => round(quantile(pool.map(item => item[key]).filter(Number.isFinite), share), places);

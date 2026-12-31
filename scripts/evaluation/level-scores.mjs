@@ -28,7 +28,7 @@ for (const {language, rank, text, source, group} of await levelledTexts(folder))
   const item = {language, level: (language === 'ja' ? JLPT : CEFR)[rank] || 'C2'}, distance = rawDistance({...item, story: text.slice(0, MAX_LETTERS)}, lists[language].frequency);
   if (distance !== null) places.push({...item, distance});
 }
-// Every level has its own line, however close to the next, where its texts lie. Only neighbours in the wrong order, the
+// Every level has its own line, however close to the next, where its texts lie. Only neighbors in the wrong order, the
 // higher level easier than the lower one, share the middle of their texts: the order of the levels is known, so such a
 // reversal is chance or a difference between sources (pool adjacent violators, as in isotonic regression).
 const middleOf = (items, levels) => weightedMedian(items.filter(item => levels.includes(item.level)).map(item => [item.score, item.weight]));

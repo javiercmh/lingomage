@@ -150,7 +150,7 @@ function mergeFixture(change=()=>{}) {
   assert.equal(errors[0].code,'store_invalid');assert.equal(errors[0].retryable,false);assert.equal(persistence.pending,null);assert.equal(live.readerFontSize,15);
   assert.equal(h.files.get('data/settings.json'),'{broken');assert.equal(h.writes(),0);
 }
-console.log('PASS settings merge keeps unknown nested/legacy values and honours learner edits; write failures keep the intended change for Retry; unreadable stores are non-retryable');
+console.log('PASS settings merge keeps unknown nested/legacy values and honors learner edits; write failures keep the intended change for Retry; unreadable stores are non-retryable');
 
 // One-time glossary alias migration (temporary; delete with the migration block in the next major release).
 {

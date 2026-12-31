@@ -42,7 +42,7 @@ assert.deepEqual(orderedPairs([story('de', 'B2', 5.7), story('de', 'C1', 5.5), s
 
 assert.equal(orderedPairs([story('de', 'A2', 5), {...story('de', 'B1', 4), scope: 'chapter'}], 'windowZipf').total, 0, 'saved chapters of several scenes are not compared with scenes');
 
-// Style measures: speech apart from narration, neighbouring sentences that share a content word, what repeats between stories.
+// Style measures: speech apart from narration, neighboring sentences that share a content word, what repeats between stories.
 {
   const frequency = parseFrequencyList(`the a and but because ${'\n'.repeat(400)}box door girl dog`, 'en'), lists = {frequency, words: parseWordLevels({levels: 'the a and', forms: '', frequency}, 'en')};
   const narrated = 'The girl sees a box. The box falls. A dog barks because the door opens.';

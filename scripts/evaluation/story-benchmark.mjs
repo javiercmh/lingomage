@@ -27,7 +27,7 @@ const TOPIC_SETS = {
     '-letter': 'A woman comes home and finds a letter under her door.',
     '-room': 'A girl shows her grandfather her new room.',
     '-breakfast': 'A mother and her son make breakfast together.',
-    '-dog': 'A girl meets her neighbour’s dog in the park.',
+    '-dog': 'A girl meets her neighbor’s dog in the park.',
     '-cafe': 'A man orders something new in a café.',
     '-work': 'Two colleagues have lunch on the first day of work.'
   },

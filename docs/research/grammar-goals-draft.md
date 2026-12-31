@@ -63,7 +63,7 @@ Wording is mine. Page = BORM page for MU (Decreto 180/2026); PDF page for MA, CY
 6. Uses participles I and II as attributes (*spielende Kinder*).
 7. Builds relative clauses with *wer, was, wo*, including ones referring to a whole sentence.
 8. Uses genitive prepositions and begins to swap clauses for nominal phrases.
-9. Recognises first *Funktionsverbgefüge* and *Futur II*.
+9. Recognizes first *Funktionsverbgefüge* and *Futur II*.
 10. Uses subjective *sollen* to report hearsay.
 11. Understands and widens the range of modal particles.
 
@@ -155,8 +155,8 @@ MU C2 also contains many pages of conversational and discourse phrases that are 
 1. Use "wh-/what" clefts for focus (EGP Focus).
 2. Invert after "not only ... but also" (EGP Clauses/coordinated).
 3. Make conditionals with inverted "should" and no "if" (EGP Clauses/conditional).
-4. Criticise with "could have + past participle" (EGP Modality/could).
-5. Use "will" for typical behaviour (EGP Modality/will).
+4. Criticize with "could have + past participle" (EGP Modality/could).
+5. Use "will" for typical behavior (EGP Modality/will).
 6. Use "get + object + past participle" (EGP Passives/get and have).
 7. Use would/used to, "it's time", "would rather" + past; past continuous for the speaker's attitude (MUR p.23244).
 8. Use shall in formal rules, future perfect, the mandative subjunctive (MUR p.23244).
@@ -194,7 +194,7 @@ C2 item lists found: only EGP and MUR.
 8. Links with *y, o, pero, porque*; states purpose with *para* + infinitive (PCIC 14, 15.3.4-5).
 9. Uses *que* relative clauses with a named antecedent, present indicative (PCIC 15.2).
 10. Contrasts *muy* and *mucho* (PCIC 8.2).
-11. Recognises that subject pronouns are normally dropped; *ustedes* is the only plural "you" in Latin America (PCIC 7.1.1).
+11. Recognizes that subject pronouns are normally dropped; *ustedes* is the only plural "you" in Latin America (PCIC 7.1.1).
 - Murcia adds at A1: *ir a, tener que, hay que* + infinitive and *estar* + gerund; *por eso, si, uno... otro* (M p. 23034). PCIC puts these periphrases at A2.
 
 ### A2
@@ -240,7 +240,7 @@ C2 item lists found: only EGP and MUR.
 ### C1
 1. Uses the historic present, and the imperfect for surprise, excuse or reproach (PCIC 9.1.1-9.1.2).
 2. Uses future and conditional to concede and object (*será muy listo, pero...*) (PCIC 9.1.4-9.1.5).
-3. Recognises regional preference for the preterite over the present perfect (Latin America and parts of Spain) (PCIC 9.1.6; M p. 23233).
+3. Recognizes regional preference for the preterite over the present perfect (Latin America and parts of Spain) (PCIC 9.1.6; M p. 23233).
 4. Changes meaning by mood after negated perception and speech verbs and in *no... porque* (PCIC 9.2.1).
 5. Uses *así* + subjunctive and *quién* + imperfect subjunctive for wishes (PCIC 9.2.1-9.2.2).
 6. Uses the imperative with conditional value (*abre la caja y verás*) (PCIC 9.3).
@@ -250,8 +250,8 @@ C2 item lists found: only EGP and MUR.
 
 ### C2
 1. Uses the reportative conditional of the press (*los paros serían inminentes*) (PCIC 9.1.5, 9.1.10).
-2. Recognises the *pretérito anterior* as literary, disused in Latin America (PCIC 9.1.7).
-3. Recognises the future subjunctive in legal language and set phrases (PCIC 9.2.5).
+2. Recognizes the *pretérito anterior* as literary, disused in Latin America (PCIC 9.1.7).
+3. Recognizes the future subjunctive in legal language and set phrases (PCIC 9.2.5).
 4. Uses concessives such as *así lo maten, por más que, a riesgo de que* (PCIC 9.2.1).
 5. Uses exclamatory and ironic values of present, future and imperative (PCIC 9.1.1, 9.1.4, 9.3).
 6. Uses compound gerunds and independent or absolute gerunds (PCIC 9.4.2).
@@ -282,11 +282,11 @@ Notes: QC11 page numbers are the printed ones. QC11 lists each item once, at the
 
 ### A2
 1. **Alternates passé composé and imparfait** (EQ p.57).
-2. Distinguishes the main values of present, imperative, passé composé, *futur proche*; recognises and uses some imparfait and future forms for *avoir, aller, être, faire* (BA2 p.106).
+2. Distinguishes the main values of present, imperative, passé composé, *futur proche*; recognizes and uses some imparfait and future forms for *avoir, aller, être, faire* (BA2 p.106).
 3. Uses the simple future (EQ p.57; BA2 p.106 for some verbs).
 4. Uses *ne ... plus / rien / personne / jamais* (EQ p.57; BA2 p.110).
 5. Agrees the past participle with *être* (EQ p.58).
-6. Uses direct and indirect object pronouns (EQ p.58); uses direct object forms in all persons and only recognises indirect ones (BA2 p.107).
+6. Uses direct and indirect object pronouns (EQ p.58); uses direct object forms in all persons and only recognizes indirect ones (BA2 p.107).
 7. Uses *en* for quantity and *y* for place (EQ p.58).
 8. Uses relative *qui, que, où* (EQ p.58; BA2 p.114).
 9. Compares and uses the superlative (EQ p.58).
@@ -318,7 +318,7 @@ Notes: QC11 page numbers are the printed ones. QC11 lists each item once, at the
 1. Uses the future perfect (EQ p.60; QC11 p.123, after *quand*).
 2. Uses the past conditional for advice, regret, reproach, uncertainty (EQ p.60; QC11 p.123).
 3. Expresses unreal past hypotheses (*si* + plus-que-parfait + conditional present or past) (EQ p.60; QC11 pp.123-124).
-4. Uses the subjunctive after verbs, impersonal expressions and conjunctions (feeling, doubt, will, judgement, concession) (EQ p.60; QC11 pp.123-124).
+4. Uses the subjunctive after verbs, impersonal expressions and conjunctions (feeling, doubt, will, judgment, concession) (EQ p.60; QC11 pp.123-124).
 5. Keeps indicative after certainty adjectives, *il paraît que*, *il me semble que* (QC11 p.123).
 6. Applies tense sequence in past reported speech (EQ p.60; QC11 p.110).
 7. Uses present participle and verbal adjective, and the past infinitive (EQ p.60).
@@ -344,7 +344,7 @@ Notes: QC11 page numbers are the printed ones. QC11 lists each item once, at the
 
 ### C2 (only RIBA; a proposal, not an official list)
 1. Masters most modal and aspectual tense values and judges their effect on the addressee (p.301, spec. 20).
-2. Uses less common passé simple forms; recognises imperfect and pluperfect subjunctive (p.302, spec. 21).
+2. Uses less common passé simple forms; recognizes imperfect and pluperfect subjunctive (p.302, spec. 21).
 3. Can explain most grammar rules about verb forms, with a reference grammar if needed (spec. 23, pdf p.339).
 4. Masters most verb morphology and some variants such as *assoyez-vous* (spec. 26, pdf p.352).
 5. Masters most number and gender forms, including compound adjectives (*des robes rouge sombre*) (spec. 25, pdf p.349).
@@ -362,7 +362,7 @@ FB: morphosyntactic errors per 100 words fall 8.6 (A2), 3.2 (B1), 1.2 (B2), 0.4 
 #### Murcia C1
 1. Writes clipped sentences as on signs and notes (p.23236).
 2. Chooses between a que-clause with subjunctive and an infinitive construction (p.23236).
-3. Shifts tenses in reported speech and recognises free indirect speech (p.23236).
+3. Shifts tenses in reported speech and recognizes free indirect speech (p.23236).
 4. Uses dont and compound relatives, defining and non-defining (pp.23236, 23238). EQ has these at B1-B2.
 5. Turns verbs into nouns (préparer / préparation) (p.23237).
 6. Places two pronouns with the imperative and pronouns with two verbs (p.23238). EQ: double pronouns B1-B2.
@@ -376,11 +376,11 @@ FB: morphosyntactic errors per 100 words fall 8.6 (A2), 3.2 (B1), 1.2 (B2), 0.4 
 #### Murcia C2
 1. Handles sense agreement after espèce de, genre de (p.23308).
 2. Uses the authorial plural (nous sommes convaincu) (p.23308).
-3. Recognises and uses free indirect speech (p.23308).
+3. Recognizes and uses free indirect speech (p.23308).
 4. Distinguishes nouns whose meaning changes with gender, less common cases (p.23308).
 5. Uses fixed pronoun idioms, including very familiar ones, and drops il with some impersonal verbs (p.23309).
 6. Uses the passé surcomposé and the passé simple of common verbs (p.23310). Differs: EQ has passé simple at C1.
-7. Recognises the imperfect and pluperfect subjunctive (p.23310). RIBA: same level.
+7. Recognizes the imperfect and pluperfect subjunctive (p.23310). RIBA: same level.
 8. Forms adverbs and adverbial uses of adjectives (parler clair) (p.23310).
 9. Uses concessive structures such as quelque ... que, qui que, quoi que, où que (p.23312).
 10. Uses quoique at the end of an utterance (p.23312).
@@ -415,7 +415,7 @@ FB: morphosyntactic errors per 100 words fall 8.6 (A2), 3.2 (B1), 1.2 (B2), 0.4 
 7. Places things with над, под, рядом с + instrumental (p.13).
 8. Uses reflexive свой and определительные pronouns сам, весь (p.14).
 9. Uses motion verbs with по-, при-, у-, вы-, в-, including carry verbs (p.14).
-10. Recognises impersonal and indefinite-personal sentences (p.15).
+10. Recognizes impersonal and indefinite-personal sentences (p.15).
 11. Adds conditional если and purpose чтобы clauses; который without the A1 limit (p.17).
 12. Reports speech and questions with что, чтобы, ли and question words (p.17).
 
@@ -456,7 +456,7 @@ FB: morphosyntactic errors per 100 words fall 8.6 (A2), 3.2 (B1), 1.2 (B2), 0.4 
 6. Uses collective numerals and quantity-noun combinations (p.19).
 7. Matches aspect of the infinitive to phase, modal and other verbs (p.20).
 8. Uses inversion and word order for information structure (p.21).
-9. Selects grammar and vocabulary to fit style and emotional colouring (p.22).
+9. Selects grammar and vocabulary to fit style and emotional coloring (p.22).
 10. Uses tense and aspect forms in neutral and expressive contexts; negative infinitive constructions (TRKI-3 pp.91-92).
 11. Replaces a gerund phrase with a matching clause (TRKI-3 p.92).
 
@@ -508,7 +508,7 @@ Read the tags as follows. **TRY n** = item n in the publisher's PDF for that lev
 8. Describes what was done to someone (passive). TRY 14, 29; Iro 初2 L7; H3.
 9. Says one makes or lets someone do something (causative). TRY 67; H3; Iro only 初中 L8.
 10. Says something is done in advance (ておく). TRY 42; H3; Iro only 初中 L6.
-11. Says one receives a favour (てもらう). TRY 36; Iro 初2 L18; H3.
+11. Says one receives a favor (てもらう). TRY 36; Iro 初2 L18; H3.
 12. Uses the humble お〜する. TRY 77; H3; Iro 初中 L16.
 13. States a natural result with と. TRY 24; Iro 初1 L13.
 14. States a condition with ば. TRY 38; Iro 初中 L7.
@@ -545,7 +545,7 @@ Read the tags as follows. **TRY n** = item n in the publisher's PDF for that lev
 1. Praises what is unique to something (ならでは). TRY 3; H1.
 2. Concedes formally (といえども). TRY 8; H1.
 3. Says one is forced into something (を余儀なくされる). TRY 9; H1.
-4. Criticises a tendency (きらいがある). TRY 11; H1.
+4. Criticizes a tendency (きらいがある). TRY 11; H1.
 5. Says someone ignores a concern (をよそに). TRY 17; H1.
 6. Says something happens the instant another does (や否や, が早いか). TRY 97, 30; H1 for や否や (が早いか: no Hagoromo hit for my query).
 7. Says something repeats as soon as it is done (そばから). TRY 31; H1.

@@ -25,12 +25,12 @@ export function createStatsView({
     const chart = element('div', 'week-bars'), most = Math.max(...week.days.map(day => day.ms), 1);
     chart.setAttribute('role', 'img');
     chart.setAttribute('aria-label', localize(week.days.map(day => `${weekday(day.date, 'long')}: ${day.ms ? formatDuration(day.ms) : t('no reading')}`).join(', ')));
-    let labelled = false;
+    let labeled = false;
     for (const day of week.days) {
       const column = element('div', day.date === today ? 'week-day is-today' : 'week-day'), plot = element('div', 'week-plot');
       if (day.ms) {
-        // Only the longest day is labelled, once.
-        if (day.ms === most && !labelled) { labelled = true; plot.append(element('span', 'week-value', t('{n} min', { n: Math.floor(day.ms / 60000) }))); }
+        // Only the longest day is labeled, once.
+        if (day.ms === most && !labeled) { labeled = true; plot.append(element('span', 'week-value', t('{n} min', { n: Math.floor(day.ms / 60000) }))); }
         const bar = element('span', 'week-bar'); bar.style.height = `${Math.max(3, Math.round(day.ms / most * 76))}px`; plot.append(bar);
       }
       column.append(plot, element('span', 'week-name', weekday(day.date, 'short'))); chart.append(column);

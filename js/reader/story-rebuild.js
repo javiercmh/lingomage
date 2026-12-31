@@ -128,7 +128,7 @@ export function createStoryRebuild({
       try { await releaseInvalidReaderResponse(); } catch {}
       const cancelled = error.code === 'generation_cancelled';
       if (runtime.readerGeneration?.storyId === story.id) setReaderGeneration(cancelled ? null : { ...runtime.readerGeneration, phase: 'error', message: runtime.pipeline?.records[0]?.discardRequested ? discardFailureMessage(runtime.pipeline.records[0]) : t('Vocabulary notes stopped.') });
-      if (cancelled && !runtime.pipeline?.records.length) toast(t('Generation cancelled'));
+      if (cancelled && !runtime.pipeline?.records.length) toast(t('Generation canceled'));
       else if (runtime.pipeline?.records.length) { renderCheckpointRecovery(); revealRecovery(runtime.pipeline.records[0]); }
       else toast(error.code === 'refused' ? t(REFUSED_RETRY_MESSAGE) : failureInfo(error, 'notes').message);
     } finally { state.readerEditBusy = false; renderReaderActions(); renderCheckpointRecovery(); renderChapterNotes(); }
@@ -148,13 +148,13 @@ export function createStoryRebuild({
       workspaceStorage.assertWritable();
       if (!ai.available) throw new Error(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Connect an AI service in App² Settings → AI first.');
       if (!modelUsable(state, config.model)) throw new Error(String(config.model || '').trim() ? 'The selected AI model is not available now. Open Settings and choose an available model.' : 'No AI model is selected. Open Settings and choose an AI model first.');
-      if (request.cancelledByUser) throw new Error('Request cancelled.');
+      if (request.cancelledByUser) throw new Error('Request canceled.');
       const rebuild = beginMemoryRebuild(story, selectedPath(story), persistReaderStory);
       $('memory-rebuild-dialog').close();
       renderMemoryRebuild(); renderChapterRequest(); renderReaderActions();
       setReaderGeneration({ storyId: story.id, phase: 'working', message: t('Rebuilding story memory…') });
       await aiSession.run(() => prepareStoryMemory(story, rebuild.entries, loading, config));
-      if (request.cancelledByUser) throw new Error('Request cancelled.');
+      if (request.cancelledByUser) throw new Error('Request canceled.');
       finishMemoryRebuild(story, persistReaderStory);
       setReaderGeneration(null); toast(t('Story memory rebuilt'));
     } catch (error) {

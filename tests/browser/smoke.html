@@ -238,7 +238,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
    assert(future.languageOrder.every((code,index)=>saved.languageOrder[index]===code) && saved.learnerProfiles.de.length===900 && saved.readingPreferences.fontSize===14 && saved.readingPreferences.futurePreference===7,'Legacy values were rewritten by an ordinary save');
    tab('profile');field('profile-languages-link').click();doc().querySelector('.target-language-row[data-code="de"] .language-toggle').click();stopLearning(doc().querySelector('.target-language-row[data-code="de"] .language-remove'));
    saved=JSON.parse(await read('data/settings.json'));
-   assert(!saved.targetLanguages.de && saved.targetLanguages.pt==='enabled','Stop learning was not honoured, or removed the future language');
+   assert(!saved.targetLanguages.de && saved.targetLanguages.pt==='enabled','Stop learning was not honored, or removed the future language');
    pass('Unknown and legacy nested settings survive ordinary saves; Stop learning still removes only the chosen language');
   }
   {

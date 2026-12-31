@@ -66,7 +66,7 @@ Register version 2026-10-14.1 retains every active safeguard ID. Saved evaluatio
 
 ## One place per note — 2026-12-06
 
-Register version 2026-12-06.1 retains every active safeguard ID and narrows LANG-010: each generated note keeps one occurrence, the first listed one that resolves and that no earlier note claimed. Notes that listed every occurrence with their meaning also covered occurrences of a different dictionary word or sense in about 2% of notes; one place per note removed this on hand-labelled probes ([results](../evaluation/generation-tests/results.md#note-over-grouping-comparison-2026-12-06)).
+Register version 2026-12-06.1 retains every active safeguard ID and narrows LANG-010: each generated note keeps one occurrence, the first listed one that resolves and that no earlier note claimed. Notes that listed every occurrence with their meaning also covered occurrences of a different dictionary word or sense in about 2% of notes; one place per note removed this on hand-labeled probes ([results](../evaluation/generation-tests/results.md#note-over-grouping-comparison-2026-12-06)).
 
 ## Occurrence anchors — 2026-12-05
 

@@ -10,7 +10,7 @@ export function createLibraryView({
   $, LANGUAGES, beginStorySelection, finishDeletedStoryReader, leaveStorySelection, normalizeChapters, openImportDialog, openReader,
   openShareDialog, pendingDeletionBlocked, persistStories, removeSelectedStories, setView, state, syncStorySelection, toast, toggleStorySelection
 }) {
-  // Story Actions popover: a labelled group of native buttons beside the open control; no drag gesture.
+  // Story Actions popover: a labeled group of native buttons beside the open control; no drag gesture.
   function closeStoryMenu(restoreFocus = false) {
     const menu = state.storyMenu; if (!menu) return;
     state.storyMenu = null; menu.popover.remove(); menu.trigger.setAttribute('aria-expanded', 'false');

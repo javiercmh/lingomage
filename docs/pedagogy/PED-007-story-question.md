@@ -7,14 +7,14 @@
 
 ## Decision and learner need
 
-The learner was unhappy with the learning goal of [PED-004](PED-004-level-guided-generation.md): a blank field that asked them to know what to practise, and a label in the reader that asked nothing of them. Both are gone. Instead, the learner can ask for questions about what happened in any chapter.
+The learner was unhappy with the learning goal of [PED-004](PED-004-level-guided-generation.md): a blank field that asked them to know what to practice, and a label in the reader that asked nothing of them. Both are gone. Instead, the learner can ask for questions about what happened in any chapter.
 
 - A question is written only when the learner opens the card, from the finished chapter. The plan, the writer and the editor know nothing of it, so it cannot bend the story toward an answer.
 - The learner can ask for as many questions as they like. Each is about another moment, and all stay with the chapter.
 - The card waits behind a button beside New chapter. Nothing opens on its own and a new chapter never depends on it.
 - The learner answers aloud or in writing. Help comes before the answer is checked, so that trying comes first: two to four words to use, each with its meaning on a tap, and a hint with the story's own sentences that answer the question, with a way to read them in place.
 - Check ends the attempt. With a typed answer, the AI says whether it fits the story (fits, partly, or not what the story says), in a short remark in the explanation language, and points out at most two clear language mistakes, each quoting the learner's words with the fix and a short reason. The sample answer, which uses the words and can be listened to, shows with it. With nothing typed, for an answer said aloud, Check only shows the sample answer and sends nothing. Editing the answer marks the feedback as out of date and offers a new check.
-- Create, Continue and Rewrite ask only what the story should be. A learner who wants to practise something can still say so there, and the story then has to use it.
+- Create, Continue and Rewrite ask only what the story should be. A learner who wants to practice something can still say so there, and the story then has to use it.
 - A goal saved with an older chapter stays visible in its brief. Rewriting that chapter puts the goal into the request, where the learner can change it. New chapters do not inherit it.
 
 Product assumptions:
@@ -32,7 +32,7 @@ All abstract only; details in [tasks around reading](../research/instruction-fee
 
 - For a task after reading: learners who did an output task with the new words learned more of them than learners who only read (`huangEtAl2012InvolvementLoad`, [DOI](https://doi.org/10.1111/j.1540-4781.2012.01394.x)), and word-focused activities helped also without a teacher (`kangEtAl2023WordFocused`, [DOI](https://doi.org/10.1177/13621688231206905)). Those tasks were set by researchers and targeted words; ours is a free answer that learners may skip.
 - For feedback on the answer: corrective feedback had medium, durable effects in syntheses of human-delivered feedback (`li2010CorrectiveFeedback`, [DOI](https://doi.org/10.1111/j.1467-9922.2010.00561.x); `lysterSaito2010OralFeedback`, [DOI](https://doi.org/10.1017/S0272263109990520)). Neither establishes that automated written feedback from a model helps, or that it is accurate ([corrective feedback](../research/instruction-feedback-listening-production.md#corrective-feedback)).
-- For dropping the goal: no study we found shows that displaying a goal helps by itself. Goal setting went together with achievement in a taught programme (`moellerEtAl2012GoalSetting`, [DOI](https://doi.org/10.1111/j.1540-4781.2011.01231.x)), which is a correlation, and raised engagement but not proficiency in `heLoewen2022GoalsFeedback` ([DOI](https://doi.org/10.1016/j.system.2021.102719)). The removal is the learner's choice, not a finding.
+- For dropping the goal: no study we found shows that displaying a goal helps by itself. Goal setting went together with achievement in a taught program (`moellerEtAl2012GoalSetting`, [DOI](https://doi.org/10.1111/j.1540-4781.2011.01231.x)), which is a correlation, and raised engagement but not proficiency in `heLoewen2022GoalsFeedback` ([DOI](https://doi.org/10.1016/j.system.2021.102719)). The removal is the learner's choice, not a finding.
 - No study tested model-written questions about AI-written stories.
 
 Known limits: opening the card for the first time, and every check, needs an AI request and a short wait. Nothing checks that the verdict is right or that a correction is correct and at the story's level; corrections may miss mistakes or call correct regional usage wrong. Feedback accuracy per language has not been reviewed by qualified speakers. The model names the sentences that answer its question; nothing checks that they do, or that the sample answer is correct or at the story's level. Questions made with prompts 2026-12-13.16 and 2026-12-13.17 were saved without help; opening Hint or tapping Check writes and saves it.

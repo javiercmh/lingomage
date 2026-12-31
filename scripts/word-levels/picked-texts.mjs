@@ -1,7 +1,7 @@
 // Adds graded texts that were picked by hand, for levels where the other sources show no clear step (development only).
 //   node scripts/word-levels/picked-texts.mjs .reference-texts
 // Reads .reference-texts/<language>/<levels>-candidates/candidates.json, where each text names its publisher, address,
-// evidence of its level and licence, and writes .reference-texts/levelled/picked-exams.json: [{language, level, source,
+// evidence of its level and license, and writes .reference-texts/levelled/picked-exams.json: [{language, level, source,
 // group, text}]. The texts stay local and are never committed: only numbers measured on them are kept. Texts of one
 // group come from the same paper.
 import fs from 'node:fs';

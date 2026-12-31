@@ -7,7 +7,7 @@
 
 ## Decision (as implemented 2026-10-10 to 2026-10-13)
 
-- Three revisable reading starting points per enabled language (beginner, intermediate, advanced), labelled **Reading starting point**, with a per-story override (**Story difficulty**), plus an optional free-text personal description.
+- Three revisable reading starting points per enabled language (beginner, intermediate, advanced), labeled **Reading starting point**, with a per-story override (**Story difficulty**), plus an optional free-text personal description.
 - The three bands were kept because free text alone was not established as a reliable replacement for an explicit content target.
 - With no language enabled, generation was disabled with an Open Settings action; the app never assigned a default language or inferred ability.
 - Description examples were English, first-person accounts of concrete things understood in familiar situations and where help was needed (invitations, arrangements, travel notices, directions): no grammar lists, target-language snippets, terminology or restated bands. Learners were asked about things actually understood, not hypothetical competence. Examples illustrated answers; they were not a questionnaire or test.

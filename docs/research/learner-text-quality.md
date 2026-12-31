@@ -51,7 +51,7 @@ LingoMage counts words above a level list, not words a reader does not know ([le
 | `drackertEtAl2025GermanInputTexts` | abstract | Generated German reading texts needed fewer nominalizations, lower lexical density, less technical vocabulary and fewer calques from English. [DOI](https://doi.org/10.1017/s0267190525000066) | Direct evidence for German; naturalness errors are specific. |
 | `dizonKurose2026ChatGPTJapaneseItems` | abstract | Raters of ChatGPT Japanese test items raised naturalness and cohesion, but saw no major difference overall. [DOI](https://doi.org/10.29140/lea.2026.104152) | Test items, not stories. |
 | `parkDerakhshan2026GutenbergEFL` | abstract, excerpt | Vocabulary-controlled generated stories had high vocabulary precision but needed human correction of occasional breaks in coherence and cultural nuance. Learners scored higher on them (d = 1.43), which the authors partly attribute to easier generated questions. [DOI](https://doi.org/10.1186/s40468-026-00429-5) | Not evidence that generated stories are better texts. |
-| `maheshwaryEtAl2026StoriesCognitiveDisabilities` | full text | Generated simple stories met readability targets about two-thirds of the time, but only 5% fell in the human range for similarity of neighbouring sentences. [DOI](https://doi.org/10.63317/3b9f4txwp2n2) | Coherence between sentences is a known gap of generated simple text. |
+| `maheshwaryEtAl2026StoriesCognitiveDisabilities` | full text | Generated simple stories met readability targets about two-thirds of the time, but only 5% fell in the human range for similarity of neighboring sentences. [DOI](https://doi.org/10.63317/3b9f4txwp2n2) | Coherence between sentences is a known gap of generated simple text. |
 
 ## Engagement of learners
 

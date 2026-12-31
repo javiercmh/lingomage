@@ -8,7 +8,7 @@ Profile → My practice shows one week card, which counts reading days (at least
 
 - **App time:** page visible, no idle timeout.
 - **Reading** (activity `reading`, story language): visible time with the reader open, including notes, explanations, selection and listening. It is a subset of app time, never added separately.
-- **Background chapter audio:** counts app, language and reading while an utterance is in flight, even hidden; paused, stopped, cancelled or failed audio does not. It keeps the story it started with. Only chapter Listen and player audio count (via the `speech` wrapper in `js/tracking/usage-tracker.js`), not selected-text speech.
+- **Background chapter audio:** counts app, language and reading while an utterance is in flight, even hidden; paused, stopped, canceled or failed audio does not. It keeps the story it started with. Only chapter Listen and player audio count (via the `speech` wrapper in `js/tracking/usage-tracker.js`), not selected-text speech.
 - No interval is counted twice.
 - **Clock:** credits monotonic `performance.now()` deltas between observations (events, or a 30 s heartbeat while visible or playing). The wall clock only picks local dates: intervals split at local midnight (DST-safe); a delta whose wall and monotonic lengths disagree is credited at its monotonic length to the current date. Future-dated days (clock moved back) count in no week until their date comes.
 - **Suspension:** a gap over 60 s between observations is discarded entirely; no duration is inferred from text length. Long suspended playback and throttled timers are therefore undercounted, and a crash or kill loses time since the last save (nominally 30 s, no guaranteed bound).

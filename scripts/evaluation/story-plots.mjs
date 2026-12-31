@@ -1,4 +1,4 @@
-// Plots a benchmark run's judgements as one self-contained HTML page: measure by language, level on the x axis.
+// Plots a benchmark run's judgments as one self-contained HTML page: measure by language, level on the x axis.
 // Published fiction (story-benchmark/reference) was judged in a second session beside the same run's C1 and C2
 // stories. Judges drift between sessions, so those three points form a line of their own.
 // Scores are the average of the judges; measured difficulty is computed from the saved texts.

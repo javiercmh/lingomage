@@ -1102,7 +1102,7 @@ function placeTutorialRow() {
   const first = state.aiConnected !== true;
   $(first ? 'settings-tutorial-first' : 'settings-tutorial-later').append($('settings-tutorial'));
   $('settings-tutorial-first').hidden = !first; $('settings-tutorial-later').hidden = first;
-  $('settings-tutorial-summary').textContent = first ? t('Learn the reader and connect an AI service') : t('Practise notes and explanations again');
+  $('settings-tutorial-summary').textContent = first ? t('Learn the reader and connect an AI service') : t('Practice notes and explanations again');
 }
 const onboarding = createOnboarding({
   $, LANGUAGES, LEVELS, state, trySaveSettings, reload: () => window.location.reload(),

@@ -1,6 +1,6 @@
 // Learner level of a word: the graded lists of data/word-levels/<language>.txt (line i holds the words of level i,
 // A1 or N5 first), joined with the inflected forms of data/word-forms/<language>.txt (fahre → fahren) and, for words
-// the lists lack, word frequency. Licences and sources: the README in each folder. Pure: the caller reads the files.
+// the lists lack, word frequency. Licenses and sources: the README in each folder. Pure: the caller reads the files.
 import {normalizeWord, unelided} from './word-frequency.js';
 
 // Fallback for a word without a graded level: the first level whose Zipf value all its forms reach together. It also

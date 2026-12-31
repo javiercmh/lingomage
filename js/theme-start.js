@@ -1,4 +1,4 @@
-// Runs in <head>, before the first paint: sets the saved theme so the page never shows the other theme's colours.
+// Runs in <head>, before the first paint: sets the saved theme so the page never shows the other theme's colors.
 // A classic script, because modules run only after the page is parsed and may already be painted. js/main.js then
 // applies the theme again through js/core/theme.js; tests/theme.mjs keeps the two in agreement.
 (() => {

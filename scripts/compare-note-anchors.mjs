@@ -1,6 +1,6 @@
 // Development-only comparison of how vocabulary notes point at the chapter: today's spelling-based forms versus
 // occurrence anchors (word ids numbered per chapter, per part, only on repeated words, or a quoted context).
-// Uses the production notes prompt, splitting and validation on frozen corpus chapters plus hand-labelled homograph
+// Uses the production notes prompt, splitting and validation on frozen corpus chapters plus hand-labeled homograph
 // probes. Offline it prints the plan; --live runs inference through local `dev_server.py --chatgpt` bridges (one
 // request per bridge at a time). Nothing is retried; every raw reply is saved before its request is acknowledged.
 // Output goes to a new directory under the Git-ignored ai-evals/runs/.
@@ -163,10 +163,10 @@ function resolveAt(item, ctx) {
     const reason = ids.some(id => !tokenFor(id)) ? 'badId' : [-2, -1, 1, 2].some(shift => check(shift)) ? 'offByOne' : 'mismatch';
     // Repair: the form's own occurrence nearest to the listed ids, inside this part (split verbs listed with the
     // words between them, word-splitting differences in Japanese, a slipped id).
-    const near = ids.map(tokenFor).filter(Boolean), centre = near.length ? near.reduce((s, t) => s + t.start, 0) / near.length : null;
+    const near = ids.map(tokenFor).filter(Boolean), center = near.length ? near.reduce((s, t) => s + t.start, 0) / near.length : null;
     const ranges = formRanges(story, item.form, part.start, part.end);
-    if (centre === null || ranges.some(list => !list.length)) return { fail: reason };
-    return { spans: ranges.map(list => list.reduce((best, range) => Math.abs(range.start - centre) < Math.abs(best.start - centre) ? range : best)), repaired: reason };
+    if (center === null || ranges.some(list => !list.length)) return { fail: reason };
+    return { spans: ranges.map(list => list.reduce((best, range) => Math.abs(range.start - center) < Math.abs(best.start - center) ? range : best)), repaired: reason };
   }
   if (anchor === 'repeated') {
     const ranges = formRanges(story, item.form, part.start, part.end);

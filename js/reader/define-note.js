@@ -127,14 +127,14 @@ export function createDefineNote({
         // The opened note is the result, so the reader status bar's Ready / View result is not needed.
         if (openNoteForSelection(note.at) && ownStatus()) setReaderGeneration(null);
       } catch (error) {
-        const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
+        const cancelled = error.message === 'Request canceled.' || error.code === 'generation_cancelled';
         if (!error.released) try { await releaseInvalidReaderResponse(); } catch {}
         if (ownStatus()) {
           setReaderGeneration(cancelled
-            ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish cancelled request.') } : null)
+            ? (state.pendingReaderRequestId ? { ...runtime.readerGeneration, phase: 'cleanup', message: t('Could not finish canceled request.') } : null)
             : { ...runtime.readerGeneration, ...stoppedStatus(error, t('Request stopped.')) });
         }
-        if (cancelled) { if (defineInProgress()) closeWordNote(); if (!state.pendingReaderRequestId) toast(t('Request cancelled')); return; }
+        if (cancelled) { if (defineInProgress()) closeWordNote(); if (!state.pendingReaderRequestId) toast(t('Request canceled')); return; }
         // The note popover (or a toast after leaving the chapter) carries the failure and Retry, not the status bar.
         if (!state.pendingReaderRequestId && ownStatus() && !runtime.pipeline?.busy) setReaderGeneration(null);
         const failure = failureInfo(error, 'define');

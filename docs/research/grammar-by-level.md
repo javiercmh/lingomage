@@ -41,9 +41,9 @@ The Murcia decree is a regional curriculum written for schools in Spain. It is a
 | Instituto Cervantes, Plan Curricular: [A1–A2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm), [B1–B2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_b1-b2.htm), [C1–C2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_c1-c2.htm) | Spanish A1–C2 | Part | All rights reserved |
 | Universidad de Chile for the Ministry of Education, *Español para personas no hispanohablantes en EPJA*, Guía docente [1](https://centroderecursos.educarchile.cl/items/bf94284a-5c79-49b6-948d-6276c2398118) and [2](https://centroderecursos.educarchile.cl/items/deda36d5-2c6c-4230-9547-7f36a3dc146c), 2021 | Chilean Spanish: A1–A2 (1), A2+ (2) | Part | © Universidad de Chile |
 | Eaquals and CIEP, [Inventaire linguistique](https://www.eaquals.org/wp-content/uploads/Inventaire_ONLINE_full.pdf), 2015 | French A1–C1 | Part | Copyright; no reuse terms |
-| Quebec, [Programme-cadre](https://cdn-contenu.quebec.ca/cdn-contenu/francisation/referentiel/programme-cadre-francais-personnes-immigrantes-adultes-quebec.pdf), 2011, with understanding and production apart | French A1–B2 | Part | All rights reserved |
+| Quebec, [Program-cadre](https://cdn-contenu.quebec.ca/cdn-contenu/francisation/referentiel/programme-cadre-francais-personnes-immigrantes-adultes-quebec.pdf), 2011, with understanding and production apart | French A1–B2 | Part | All rights reserved |
 | Beacco et al., [A2 grammar chapter](https://bop.fipf.org/wp-content/uploads/2017/03/refa343342.pdf) | French A2 | Part | Published book |
-| Riba, [thesis](https://shs.hal.science/tel-01395794v1/file/these%20Patrick%20RIBA%20finale.pdf), a provisional proposal | French C1–C2 | Part | No open licence |
+| Riba, [thesis](https://shs.hal.science/tel-01395794v1/file/these%20Patrick%20RIBA%20finale.pdf), a provisional proposal | French C1–C2 | Part | No open license |
 | Russian state standards: [A1](https://test.irlc.msu.ru/wp-content/uploads/2024/08/A1_standart.pdf), [A2](https://test.irlc.msu.ru/wp-content/uploads/2024/08/A2_standart.pdf), [B1, 1999](https://kpfu.ru/portal/docs/F_189607702/Gosudarstvennyj.standart.Uroven.1.pdf), [B2](https://test.irlc.msu.ru/wp-content/uploads/2024/08/B2_standart.pdf), [C1](https://test.irlc.msu.ru/wp-content/uploads/2024/08/C1_standart.pdf); [B1 requirements, 2007](https://test.irlc.msu.ru/wp-content/uploads/2024/08/B1_trebovaniya.pdf) | Russian A1–C1 | Part | Copying needs written permission |
 | St Petersburg University, [TORFL level 4 tests](https://testingcenter.spbu.ru/images/files/TRKI-4.pdf) | Russian C2, exam categories | Part | Copyright |
 | NINJAL, [Nihongo Bunkei Database](https://doi.org/10.15084/0002000610) (`pardeshiSunakawa2026BunkeiDatabase`): 800 patterns, a level for almost every meaning | Japanese, levels 5–1 | Full | **CC BY 4.0** |
@@ -68,7 +68,7 @@ The Murcia decree is a regional curriculum written for schools in Spain. It is a
 | Spanish | Unreal past conditions | B2 Plan Curricular; C1 Murcia |
 | French | Passé composé | A1 for a few verbs, Eaquals; A2 Murcia, Quebec |
 | French | Passive | B1 Eaquals, Murcia; understood at A2 and produced at B2, Quebec |
-| French | Passé simple | Recognised at B1 Quebec, B2 Murcia; used at C1 Eaquals, C2 Murcia |
+| French | Passé simple | Recognized at B1 Quebec, B2 Murcia; used at C1 Eaquals, C2 Murcia |
 | Russian | Participles and gerunds | B1: only the concept in 1999, forming them in 2007; phrases at B2 |
 | Japanese | にとって | Old level 2, NINJAL 2; N3 TRY! |
 | Japanese | っぽい | Old level 2; NINJAL 3, N3 TRY! |
@@ -85,7 +85,7 @@ The Murcia decree is a regional curriculum written for schools in Spain. It is a
 
 ### Understanding and producing
 
-Studies disagree on whether learners understand grammar in the order in which they produce it. Picture selection by 72 children learning English matched the production order (`buylHousen2015ReceptiveGrammar`, [DOI](https://doi.org/10.1177/0267658315585905)). A timed listening judgement did not (`spinner2013ProductionReception`, [DOI](https://doi.org/10.1111/lang.12022)). For some features production came before full comprehension (`tassevaKurktchieva2015Comprehension`, [DOI](https://doi.org/10.1177/0267658315581725)). All three were read as abstracts. A production level therefore cannot be turned into a reading level by a fixed shift.
+Studies disagree on whether learners understand grammar in the order in which they produce it. Picture selection by 72 children learning English matched the production order (`buylHousen2015ReceptiveGrammar`, [DOI](https://doi.org/10.1177/0267658315585905)). A timed listening judgment did not (`spinner2013ProductionReception`, [DOI](https://doi.org/10.1111/lang.12022)). For some features production came before full comprehension (`tassevaKurktchieva2015Comprehension`, [DOI](https://doi.org/10.1177/0267658315581725)). All three were read as abstracts. A production level therefore cannot be turned into a reading level by a fixed shift.
 
 ### Latin American Spanish
 
@@ -178,7 +178,7 @@ Do texts of a higher level hold more patterns of a higher NINJAL level? Patterns
 | French C1–C2 | Partly filled by the Murcia decree; no learner evidence found |
 | Russian C2 | Open. A state standard exists but is [paid](https://www.ros-edu.ru/book?id=118842) |
 | Russian verbs of motion by level | Open |
-| Japanese N3 | Partly filled: 198 NINJAL meanings at level 3 plus one publisher; expert judgement only |
+| Japanese N3 | Partly filled: 198 NINJAL meanings at level 3 plus one publisher; expert judgment only |
 | Japanese grammar measured by N or CEFR level | Open |
 | Latin American Spanish by level | Partly filled: one author's proposals |
 | Chilean Spanish by level | Partly filled up to A2+ by two teacher guides; open above |

@@ -27,7 +27,7 @@ export function createCreateFlow({
   let stopPreparing = null; // set while the card is shown but no saved operation exists yet
   // Settles with the task, or rejects as soon as Cancel is tapped: the model list comes from the network.
   function orCancelled(task) {
-    const cancelled = new Promise((resolve, reject) => { stopPreparing = () => reject(Object.assign(new Error('Generation cancelled.'), {code:'generation_cancelled'})); });
+    const cancelled = new Promise((resolve, reject) => { stopPreparing = () => reject(Object.assign(new Error('Generation canceled.'), {code:'generation_cancelled'})); });
     return Promise.race([task, cancelled]).finally(() => { stopPreparing = null; });
   }
   // Optional data: a lookup history that cannot be read never stops a story.
@@ -78,7 +78,7 @@ export function createCreateFlow({
       const op = await runContentOperation({kind:'create', ...(method ? {method} : {instructions:storyInstructions(LANGUAGES[languageCode],difficulty,guideFor(languageCode,difficulty),locale)}), language:locale, input:requestProfile, ...(recentNames.length ? {recentNames} : {}), ...(lookedUp.length ? {lookedUpWords:lookedUp} : {}), profileVersion:PROFILE_DEFINITIONS.version, config:{providerId:provider.id,model:model.id,reasoning:chosenEffort,...(method ? {editReasoning:editEffort(state)} : {}),light:lightModelChoice(state),notesParts:noteParts(),parallelLimit:parallelLimitFor(state.concurrentRequests),noteDensity:state.noteDensity,progressive:true,retryBroken:state.retryBrokenReplies !== false,...explanationField(state, locale)}});
       showOperationResult(op);
     } catch (error) {
-      if (error.code === 'generation_cancelled') { if (runtime.readyKept) { runtime.readyKept = false; return; } setReaderGeneration(null); toast(t('Generation cancelled')); return; }
+      if (error.code === 'generation_cancelled') { if (runtime.readyKept) { runtime.readyKept = false; return; } setReaderGeneration(null); toast(t('Generation canceled')); return; }
       notifyStopped('create', error);
       if (state.requestId && !state.pendingGeneration && !runtime.pipeline?.records.length) {
         try { await ai.acknowledge(state.requestId); state.requestId = null; state.pendingStoryRequestId = null; }

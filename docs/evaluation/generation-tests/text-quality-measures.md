@@ -9,7 +9,7 @@ The measures are used to compare generated stories with the one-prompt control, 
 - **Describe, don't total.** Report each measure on its own, as a median with the 25th and 75th percentiles, or as counts ("4 of 20"), by language and level band. Criteria measure different things, and even people agree only moderately on story qualities (`chhunEtAl2022HANNA`). There is no overall score.
 - **Like with like.** Compare within one language, the nearest level and similar length. The texts are fiction only. Publishers' level names are not equivalent. Measures of a whole story (ending, change, sameness) are used only on complete texts, never on the published excerpts.
 - **No target unless stated.** Graded readers and published fiction show what is usual, not what is best.
-- **The judge finds, code counts.** Where possible a judge only extracts what is in the text: events, links, elements and passages, each with a quote. Code checks the quotes and computes the numbers. This keeps each judgement small and checkable (`leeEtAl2025CheckEval`, `parkYan2019BinaryScale`).
+- **The judge finds, code counts.** Where possible a judge only extracts what is in the text: events, links, elements and passages, each with a quote. Code checks the quotes and computes the numbers. This keeps each judgment small and checkable (`leeEtAl2025CheckEval`, `parkYan2019BinaryScale`).
 - **Sets as well as stories.** Some measures show only across stories on one topic or one level. They are reported per set.
 
 ## Computed measures
@@ -49,7 +49,7 @@ This is the counterfactual test that Trabasso and Sperry used to build causal ne
 
 Warning sign: more than one event in a story is isolated.
 
-A [pilot](https://github.com/javiercmh/lingomage-research/blob/main/benchmarks/causal-rule-pilot-2026-12-18/README.md) gave the judge a fixed event list from story memory and asked only for the links: one AI judge asked twice agreed on them (α .81). A second model agreed with it much less (α .52, English B1) and often gave no links at all. No person has labelled any.
+A [pilot](https://github.com/javiercmh/lingomage-research/blob/main/benchmarks/causal-rule-pilot-2026-12-18/README.md) gave the judge a fixed event list from story memory and asked only for the links: one AI judge asked twice agreed on them (α .81). A second model agreed with it much less (α .52, English B1) and often gave no links at all. No person has labeled any.
 
 ### J2 Episode elements
 
@@ -157,7 +157,7 @@ The judge does not ask these questions:
 - **Sources:**
   - **S**: Schraw et al. 1995, items with their loadings, 5-point agreement; university students, an 800-word magazine article (`schrawEtAl1995Sources`, excerpts).
   - **B**: Brantmeier 2006, Schraw's items, some slightly changed, 5-point; 104 advanced learners of Spanish, one story of 1,218 words (`brantmeier2006Interest`, excerpts).
-  - **O**: Brewer and Ohtsuka 1986, Appendices B and C, 7-point with labelled ends; 48 students, American and Hungarian short stories (`brewerOhtsuka1986Structure`, method and appendices read).
+  - **O**: Brewer and Ohtsuka 1986, Appendices B and C, 7-point with labeled ends; 48 students, American and Hungarian short stories (`brewerOhtsuka1986Structure`, method and appendices read).
   - **I**: Huang and Fung 2024, identification scale, Table 1; adults, short stories; X is the character; response format not seen (`huangFung2024Identification`, full text).
   - **P**: wording as recommended by Pianzola 2021, "with minimal adaptation", from the Narrative Engagement Scale (NES), Story World Absorption Scale (SWAS) or Transportation Scale; the original wording has not been checked against it (`pianzola2021Questionnaires`, excerpts).
   - **M**: Mak et al. 2022, adjectives, 7-point agreement (`makEtAl2022Routes`, excerpts).

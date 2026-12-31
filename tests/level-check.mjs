@@ -199,7 +199,7 @@ assert.deepEqual(polishFindings('B1', {findings: {reads: 'easier'}}), {reads: 'e
   assert.equal(createLevelAnalysis({readFile: () => ''})(op, prose), null);
   assert.equal(createLevelAnalysis({readFile() { throw Error('missing'); }})(op, prose), null);
 }
-// Packaged with their licences and refreshed by updates.
+// Packaged with their licenses and refreshed by updates.
 const manifest = JSON.parse(readFile('manifest.json'));
 for (const name of ['data/level-ranges.json', ...['word-frequency', 'word-levels', 'word-forms'].flatMap(folder => [`data/${folder}/README.md`, ...LANGUAGES.map(language => `data/${folder}/${language}.txt`)])]) {
   assert.ok(manifest.files.includes(name) && manifest.app2Update.managedFiles.includes(name), name);

@@ -23,7 +23,7 @@ for(const item of review.cases){
   assert(['confirmed error','acceptable explanation','unresolved'].includes(item.review.disposition));
  }
  // Traceability only: the recorded excerpts, note and prompt version are what the archive contains. Whether the
- // explanation is linguistically wrong is a human judgement and is not asserted here.
+ // explanation is linguistically wrong is a human judgment and is not asserted here.
  const source=archived(item.source);
  if(!source){unavailable++;continue;}
  verified++;

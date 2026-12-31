@@ -1,6 +1,6 @@
 # LingoMage
 
-**Learn a language by reading stories made for you.** Pick what the story is about and the words you want to practise. LingoMage writes it at your reading level, with help whenever you need it.
+**Learn a language by reading stories made for you.** Pick what the story is about and the words you want to practice. LingoMage writes it at your reading level, with help whenever you need it.
 
 Read stories and get help in **English, French, German, Japanese, Russian or Spanish**. LingoMage is a free app for Android 8 or later. **[Download the latest release](https://github.com/javiercmh/lingomage/releases/latest)**.
 
@@ -10,7 +10,7 @@ Read stories and get help in **English, French, German, Japanese, Russian or Spa
   <img src="docs/images/check-yourself.jpg" width="24%" alt="Answering a question about the Japanese story in Check yourself, with feedback and one correction">
   <img src="docs/images/profile.jpg" width="24%" alt="Profile with a reached goal of 5 reading days and a chart of the last 7 days, above a revisit card for the looked-up word 公園 with its reading and meaning">
 </p>
-<p align="center"><sub><b>Create a story</b> · <b>Read with help</b> · <b>Practise with a question</b> · <b>Keep a goal and revisit words</b></sub></p>
+<p align="center"><sub><b>Create a story</b> · <b>Read with help</b> · <b>Practice with a question</b> · <b>Keep a goal and revisit words</b></sub></p>
 
 ## Get started
 
@@ -60,11 +60,11 @@ Contributors and coding agents start with [AGENTS.md](AGENTS.md). See also the [
 
 ## Scientific collaboration
 
-LingoMage's design is documented in the [research evidence log](docs/research/README.md), [pedagogical decisions](docs/pedagogy/README.md) and [learning evaluation plan](docs/evaluation/learning-evaluation-plan.md). If you are a researcher interested in collaborating on reading difficulty, natural reading behaviour or language-learning evaluation with LingoMage, please reach out via the contact details on my [GitHub profile](https://github.com/javiercmh).
+LingoMage's design is documented in the [research evidence log](docs/research/README.md), [pedagogical decisions](docs/pedagogy/README.md) and [learning evaluation plan](docs/evaluation/learning-evaluation-plan.md). If you are a researcher interested in collaborating on reading difficulty, natural reading behavior or language-learning evaluation with LingoMage, please reach out via the contact details on my [GitHub profile](https://github.com/javiercmh).
 
-## Licence
+## License
 
-LingoMage's own code and content are under the [MIT licence](LICENSE). The word lists packaged under `data/` come from other projects and keep their own licences, which the MIT licence does not replace:
+LingoMage's own code and content are under the [MIT license](LICENSE). The word lists packaged under `data/` come from other projects and keep their own licenses, which the MIT license does not replace:
 
 - [`data/word-levels/`](data/word-levels/README.md): CC BY-NC-SA 4.0 (German, English, Spanish, French, Russian; **non-commercial use only**) and CC BY-SA 4.0 (Japanese).
 - [`data/word-forms/`](data/word-forms/README.md): ODbL 1.0 and CC BY-SA 4.0.

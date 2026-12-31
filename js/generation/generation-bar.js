@@ -224,8 +224,8 @@ export function createGenerationBar({
       return;
     }
     if (status.phase === 'cleanup') {
-      try { await releaseInvalidReaderResponse(); setReaderGeneration(null); toast(t('Request cancelled')); }
-      catch { toast(t('Could not finish cancelled request. Try again.'), { error: true }); }
+      try { await releaseInvalidReaderResponse(); setReaderGeneration(null); toast(t('Request canceled')); }
+      catch { toast(t('Could not finish canceled request. Try again.'), { error: true }); }
       return;
     }
     if (status.phase === 'working' && status.readyTarget) {

@@ -28,7 +28,7 @@ function harness({ ready = false, enabled = true } = {}) {
     // Each summary request waits for the test; its cancel control lives in the hidden host like readerAi's.
     prepareStoryMemory(s, entries, loading, config, host) {
       calls.push({ entries, config });
-      const cancel = { className: 'reader-ai-cancel', click() { h.pending.reject(new Error('Request cancelled.')); } };
+      const cancel = { className: 'reader-ai-cancel', click() { h.pending.reject(new Error('Request canceled.')); } };
       host.append(cancel);
       return new Promise((resolve, reject) => { h.pending = { resolve, reject }; });
     }
@@ -44,7 +44,7 @@ function harness({ ready = false, enabled = true } = {}) {
   h.setReaderGeneration(null);
   assert.equal(h.calls.length, 1); assert.equal(JSON.stringify(h.calls[0].entries), JSON.stringify([{ chapterId: 'c1', versionId: 'v2' }]), 'the queued path is prepared');
   assert.equal(h.readerGeneration.message, 'Preparing story context in the background…');
-  assert.equal(h.calls[0].config.signal, h.run(), 'requests carry the run so a stop is honoured between requests');
+  assert.equal(h.calls[0].config.signal, h.run(), 'requests carry the run so a stop is honored between requests');
   assert.equal(h.calls[0].config.model, 'light-mock', 'story context summaries use the light tasks model');
   assert.equal(h.calls[0].config.reasoning, '');
   h.pending.resolve({});
@@ -74,8 +74,8 @@ function harness({ ready = false, enabled = true } = {}) {
 
   const cancelled = harness(); cancelled.queueBackgroundContext('story', 'main');
   const run = cancelled.run(), waitingCancel = cancelled.settleBackgroundContext('story', [{ chapterId: 'c1', versionId: 'v1' }]);
-  run.cancelledByUser = true; cancelled.pending.reject(new Error('Request cancelled.'));
-  await assert.rejects(waitingCancel, /Request cancelled/); assert.deepEqual(cancelled.toasts, []);
+  run.cancelledByUser = true; cancelled.pending.reject(new Error('Request canceled.'));
+  await assert.rejects(waitingCancel, /Request canceled/); assert.deepEqual(cancelled.toasts, []);
 }
 { // A real failure is reported once and never retried; a hidden page is not a failure.
   const h = harness(); h.queueBackgroundContext('story');

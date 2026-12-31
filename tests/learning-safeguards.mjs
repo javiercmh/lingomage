@@ -176,7 +176,7 @@ function harness(options={}) {
   const records=[];
   const callbacks={records,persist:records=>{if(flags.failPersist)throw Error('disk');durable=structuredClone(records);},ai:{
     start:async args=>{starts++;const id=String(++next), input=JSON.parse(args.input);results.set(id,input.kind==='notes'?{glossary:story(options.language || 'ja').glossary}:input.kind==='readings'?{readings:input.spans.map(s=>({id:s.id,reading:flags.invalidReadings?'Latin':'まち'}))}:story(options.language || 'ja'));return id;},
-    wait:async id=>{if(flags.cancelled)throw Error('Request cancelled.');return JSON.stringify(results.get(id));},
+    wait:async id=>{if(flags.cancelled)throw Error('Request canceled.');return JSON.stringify(results.get(id));},
     acknowledge:async id=>{assert.ok(durable.some(o=>o.request?.id===id&&o.request.completed),'release precedes durable stage');if(flags.failAck)throw Error('ack');acknowledgements.push(id);},cancel:async()=>{flags.cancelled=true;}
   },apply:async op=>{if(flags.failApply)throw Error('final disk');if(!saved.has(op.id)){saved.add(op.id);applies++;}}};
   const pipeline=createPipeline(callbacks);
@@ -193,7 +193,7 @@ h=harness();op=h.pipeline.create(h.spec);let writes=0;const records=[op];const f
 await assert.rejects(failing.run(op),/stage disk/);assert.equal(op.stage,'notes');await failing.run(op);assert.equal(h.starts,3);
 tested('GEN-002');
 h=harness();op=h.pipeline.create(h.spec);h.flags.invalidReadings=true;await assert.rejects(h.pipeline.run(op),/kana/);assert.equal(op.stage,'readings');assert.equal(h.starts,3);h.flags.invalidReadings=false;await h.pipeline.run(op);assert.equal(h.starts,4);
-h=harness();op=h.pipeline.create(h.spec);h.flags.cancelled=true;await assert.rejects(h.pipeline.run(op),/cancelled/);assert.equal(h.starts,1);await h.pipeline.discard(op);assert.equal(h.pipeline.records.length,0);
+h=harness();op=h.pipeline.create(h.spec);h.flags.cancelled=true;await assert.rejects(h.pipeline.run(op),/canceled/);assert.equal(h.starts,1);await h.pipeline.discard(op);assert.equal(h.pipeline.records.length,0);
 tested('GEN-003');
 h=harness();op=h.pipeline.create({...h.spec,input:{storyLength:'short',learnerKnowledge:'snapshot'},config:{providerId:'old',model:'old'}});h.spec.input.storyLength='long';assert.equal(op.input.storyLength,'short');assert.equal(op.config.model,'old');assert.equal(op.safeguardVersion,SAFEGUARD_VERSION);assert.throws(()=>h.pipeline.create(h.spec),/pending/);
 const appContext={state:{stories:[],current:null},normalizeChapters:s=>s.chapters,ensureStoryPaths(){},persistReaderStory:s=>{if(!appContext.state.stories.some(a=>a.id===s.id))appContext.state.stories.push(s);},savedFollowUps:h=>h.followUps||[],structuredClone};vm.createContext(appContext);

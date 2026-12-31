@@ -713,14 +713,14 @@ class Handler(SimpleHTTPRequestHandler):
 
     @staticmethod
     def mock_photo(count):
-        """Return a labelled-fixture transcription of a photographed page, with one unreadable word."""
+        """Return a labeled-fixture transcription of a photographed page, with one unreadable word."""
         return ('Ein kleiner Ausflug\n\n'
                 'Am Morgen gehen Mia und Leo zum Markt. Sie sehen viele Menschen und hören leise [?] Musik.\n\n'
                 'Mia kauft Brot, und Leo findet einen roten Ball.')
 
     @staticmethod
     def mock_story(raw_input):
-        """Return a deterministic, labelled-fixture story for the LingoMage preview."""
+        """Return a deterministic, labeled-fixture story for the LingoMage preview."""
         try:
             data = json.loads(raw_input)
         except (TypeError, ValueError):

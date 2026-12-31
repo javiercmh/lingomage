@@ -77,7 +77,7 @@ export function createGateway({store, ledger, bridge, now, sleep, settings, time
             if (attempt.state === 'started') {
               if (raw === null) {
                 try { await bridge.cancel(id); } catch (error) { if (error.code !== 'not_found') throw error; }
-                writeFailure(attempt, Object.assign(new Error('Request cancelled after it did not complete in time.'), {code: 'timeout'}));
+                writeFailure(attempt, Object.assign(new Error('Request canceled after it did not complete in time.'), {code: 'timeout'}));
                 ledger.update(attempt, {released: true, releasedAt: now().toISOString(), cancelled: true});
                 return;
               }

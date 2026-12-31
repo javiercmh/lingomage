@@ -24,7 +24,7 @@ TADOKU = 'https://tadoku.org/japanese/'
 TADOKU_LEVELS = {'l0': 'N5', 'l1': 'N5', 'l2': 'N4', 'l3': 'N3'}
 KC = 'https://www.jpf.go.jp/j/kansai/clip/'
 JAPANESE = re.compile(r'[぀-ヿ一-鿿々]')
-# Pages about the book rather than of it: reading advice, licence, credits.
+# Pages about the book rather than of it: reading advice, license, credits.
 FRONT_AND_BACK = re.compile(r'多読の読み方|クリエイティブ・コモンズ|発行日|\d年\d+月\d+日発行|監修[:：]|読む前に')
 
 

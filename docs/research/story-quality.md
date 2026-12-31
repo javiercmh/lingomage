@@ -126,7 +126,7 @@ Sameness across stories (C8, C9) is a property of a set, not of a story, and bel
 | `brewerOhtsuka1988Structure` | abstract | American and Hungarian short stories: suspense and just-world beliefs played a large part in liking. [DOI](https://doi.org/10.1016/0304-422x(88)90043-5) |
 | `brewerOhtsuka1986Structure` | abstract; method and rating scales | Report: suspense and empathy were the best predictors of liking for American and Hungarian short stories (48 students). [Record](https://consensus.app/papers/details/w:a4038709-25c4-4eab-99f4-22f49cc6fd25/) |
 | `jose1988Goals` | abstract | Children and adults: an important goal and difficulty in reaching it raised story liking. [DOI](https://doi.org/10.1080/01638538809544703) |
-| `baronBluck2011Quality` | abstract | Lay ratings of 129 stories on several quality dimensions formed one factor (16 raters). People's overall judgements may not separate the dimensions, even where the text features can be told apart. [DOI](https://doi.org/10.1080/01638531003702109) |
+| `baronBluck2011Quality` | abstract | Lay ratings of 129 stories on several quality dimensions formed one factor (16 raters). People's overall judgments may not separate the dimensions, even where the text features can be told apart. [DOI](https://doi.org/10.1080/01638531003702109) |
 
 Limits: these sources were found by a short targeted search on 2026-12-18, not a systematic one. Only excerpts or abstracts were read. Almost all readers read in their first language, and none were beginners.
 
@@ -168,12 +168,12 @@ Operational definitions: [text quality measures](../evaluation/generation-tests/
 | Emotional range and arc | Feelings named; sentiment variation per story and set; feelings per event and character, and where they turn (`somasundaranEtAl2020StudentEmotionArcs`, `knightEtAl2024NarrativeReversals`) | judge; computed with word lists or from story memory | "Tone" | Moderate; sentiment lists per language needed; arc studies use long works |
 | Personal pronouns | Per 100 words | computed | `style` | Moderate, one study |
 | Ending | Kind of ending, across a set | judge | "Ending" | Weak as quality; useful for sameness |
-| Originality of one story | Expert judgement; DSI | expert; computed | Not measured ([why](story-measures.md#creativity)) | Contested |
+| Originality of one story | Expert judgment; DSI | expert; computed | Not measured ([why](story-measures.md#creativity)) | Contested |
 | Sameness across stories | Plot elements, names, phrases | judge; computed | `style` names and phrases | Strong |
 | Showing or telling | Named or acted feelings | judge | "Said or shown" | Weak |
 
 ## Open questions
 
 - Do learners' absorption and enjoyment follow the same text features as first-language readers'?
-- Can causal coherence and goal structure be labelled reliably in short simple stories? The [judging review](quality-judging.md) and the quality study address this.
+- Can causal coherence and goal structure be labeled reliably in short simple stories? The [judging review](quality-judging.md) and the quality study address this.
 - Do the published graded readers already compared in [story measures](story-measures.md) differ from generated stories on causal links, character goals and endings?

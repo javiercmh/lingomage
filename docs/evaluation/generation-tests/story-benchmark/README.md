@@ -16,7 +16,7 @@ Every topic is a scene in English, German, Russian and Spanish at A1 to C2 and i
 
 Every case asks for the app’s default region (`DEFAULT_LOCALES` in `js/core/locales.js`: `de-DE`, `en-US`, `es-419`, `fr-FR`, `ja-JP`, `ru-RU`) in every step, as the app does for a learner who chose none. Ids keep the bare language (`es-B2`). The one-prompt control is fixed and names no region.
 
-**Runs saved before 2026-12-31 name no region.** Their Spanish is mostly from Spain and their English often British, so a difference from a later run in these two languages may come from the region instead of the prompt. Until 2026-12-16 the Spanish cases were called `es-CL`, also without region text; files and ids were renamed to `es`, and no story text changed.
+**Runs saved before 2026-12-31 name no region.** Where a word shows the region, their English is mostly British and their Spanish from Spain ([counts](../../../research/localization.md#what-models-do)), so a difference from a later run in these two languages may come from the region instead of the prompt. **Spanish stories from before 2026-12-16 are different again:** their requests held the code `es-CL`, without region text, and they came out Latin American. Do not compare them with later Spanish runs on vocabulary. Files, ids and the code in saved prompts were later renamed to `es`; no story text changed.
 
 Why two sets: prompts tuned and judged on the same topics may suit only those. Until 2026-12-14 tickets and parcel did both jobs, and both are a mix-up between two people. Earlier results rest on them. Breakfast, dog, café and work were test topics until their stories led to the ending rule of prompt 2026-12-14.3.
 
@@ -78,7 +78,7 @@ A control for the whole method: the same scenes, asked for in one request that n
 - **The prompt.** The request is "Write a story for a learner of ⟨language⟩ at ⟨CEFR or JLPT⟩ level ⟨level⟩. Topic: ⟨topic⟩": JLPT for N5 to N1, CEFR otherwise, Russian and Japanese C2 included. The only other instruction is the reply format: JSON with title, story and the people's names, and the story text alone, without translations or readings, so that they are not measured as story. Both are in `baselineCases()` (`scripts/evaluation/story-benchmark.mjs`) and saved in each control run's `prompts.json`. Never change them; add another variant with its own `BASELINE_VERSION`.
 - **One request, no edit.** The script check still applies, unusable replies go to `failures.jsonl`, and the app's level check is saved but changes nothing.
 - **Kept apart.** Control runs are saved in `baselines/<version>/`, never in `runs/`, so that they cannot replace pipeline stories of the same case. Git ignores them; runs behind a finding go to the research repository.
-- **Judge on the test topics** (`--set test`). The pipeline's prompts were tuned on the validation topics, so a comparison there favours it.
+- **Judge on the test topics** (`--set test`). The pipeline's prompts were tuned on the validation topics, so a comparison there favors it.
 
 `compare` prints, for the pairs both methods wrote: unusable replies, what the level check finds now (each side with its own names: the plan's or the reply's), pairs of levels where the higher one measures as harder, style medians per band beside published fiction and graded readers, and names and phrases that come back across stories. Japanese measures use readings only where both stories of a pair have them (`readings --baseline` writes the control's).
 
@@ -134,4 +134,4 @@ Never edit or regenerate a saved story. A run is current while its plan prompt a
 ## Published texts
 
 - `reference/` holds ten public-domain excerpts of fiction, two per language and about as long as a C2 story, each with its source. `reference/judgements.json` scores them beside one run's C1/N1 and C2 stories. Copyrighted texts stay out.
-- `reference/readers.json` holds only numbers measured on [graded readers](../../../research/story-measures.md#graded-readers). To measure them again, `python3 scripts/evaluation/published-readers.py .reference-texts` collects the texts (Japanese: see its first lines), then `node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json`. Git ignores `.reference-texts/`: some licences forbid changed copies.
+- `reference/readers.json` holds only numbers measured on [graded readers](../../../research/story-measures.md#graded-readers). To measure them again, `python3 scripts/evaluation/published-readers.py .reference-texts` collects the texts (Japanese: see its first lines), then `node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json`. Git ignores `.reference-texts/`: some licenses forbid changed copies.

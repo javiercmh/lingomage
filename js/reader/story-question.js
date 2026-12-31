@@ -90,7 +90,7 @@ export function decodeCheck(raw, answer = '', explaining = '') {
   return { verdict, remark, fixes };
 }
 
-// The answering sentences as passages: neighbours are one passage, so that speech keeps its quotation marks.
+// The answering sentences as passages: neighbors are one passage, so that speech keeps its quotation marks.
 export function answerPassages(story, answer) {
   const passages = [];
   for (const { start, end } of answer) {
@@ -325,7 +325,7 @@ export function createStoryQuestion({
           else { showQuestion(questions().length - 1); if (open) reveal(); }
         }
       } catch (error) {
-        const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
+        const cancelled = error.message === 'Request canceled.' || error.code === 'generation_cancelled';
         if (!error.released) try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
         if (sameView() && open) $('story-question').focus({ preventScroll: true }); // its Cancel button goes away
         if (!cancelled) { failed = { id: versionId, help }; keepText(failed, 'question', error); }
@@ -354,7 +354,7 @@ export function createStoryQuestion({
         writing = null;
         if (sameView() && draftKey() === key) { sampling = true; paint(); if (open) revealResult(); }
       } catch (error) {
-        const cancelled = error.message === 'Request cancelled.' || error.code === 'generation_cancelled';
+        const cancelled = error.message === 'Request canceled.' || error.code === 'generation_cancelled';
         if (!error.released) try { await releaseInvalidReaderResponse(); } catch { /* the next request releases it first */ }
         if (sameView() && open) $('story-question').focus({ preventScroll: true });
         if (!cancelled) { failed = { id: versionId, check: true }; keepText(failed, 'check', error); }

@@ -195,7 +195,7 @@ export function applyUpdate(previous, raw, { chunk = '', source = null } = {}) {
     memory.threads = memory.threads.filter(entry => entry !== thread);
     memory.resolved.push({ id, thread: thread.thread, by });
   }
-  // Who learns about an earlier event later (a letter, a rumour, a confession).
+  // Who learns about an earlier event later (a letter, a rumor, a confession).
   for (const item of objects(value.learned)) {
     const id = resolve('E', item.event), who = links('C', item.who);
     const event = memory.events.find(entry => entry.id === id), arc = memory.arcs.find(entry => entry.covers.includes(id));

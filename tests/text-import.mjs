@@ -37,7 +37,7 @@ const suggest = (blocks, language = 'de') => suggestedOption(splitOptions(blocks
   assert.deepEqual(splitOptions(two.blocks, 'de').map(option => [option.rule.type, option.chapters.length]), [['heading', 2], ['heading', 3], ['length', 1]], 'only what the file offers, with a wider heading level');
 }
 
-{ // Plain text: recognised headings, wrapped lines, text before the first chapter, sentences that only look like headings.
+{ // Plain text: recognized headings, wrapped lines, text before the first chapter, sentences that only look like headings.
   const long = 'Es war ein langer Tag und niemand wusste, wie er enden sollte.\nDie Sonne stand hoch über der Stadt, und alle Fenster waren zu.\nNur eines stand offen, und dort saß ein alter Mann im Schatten.';
   const blocks = textBlocks(`Lizenztext hier.\n\nKapitel 1\n\n${long}\n\n${long}\n\n${long}\n\nKapitel 2: Der Abend\n\n${long}`);
   const best = suggest(blocks);

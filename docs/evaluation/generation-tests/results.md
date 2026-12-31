@@ -32,7 +32,7 @@ Question: do structural scope descriptions (A) or structure plus soft level-band
 | Russian C1 | 3,199 → 3,766 (1.2×) | 2,881 → 4,109 (1.4×) | 2,800 → 7,562 (2.7×) |
 | Spanish C1 | 3,594 → 3,805 (1.1×) | 2,965 → 3,643 (1.2×) | 3,113 → 7,651 (2.5×) |
 
-Under C, scenes fell inside their ranges (for example 149 German words against 120–200, 565 Spanish words against 400–600); two chapters were just under the minimum (Japanese 893 against 900–1,600 characters, Russian 1,189 against 1,200–2,000 words). C chapters had 29–58 paragraphs against 13–33 under A. C was adopted (prompt `2026-11-26.5`). Limits: one sample per cell, one model, scenes in the old column are corpus texts from an earlier prompt; length only, no quality or learning judgement.
+Under C, scenes fell inside their ranges (for example 149 German words against 120–200, 565 Spanish words against 400–600); two chapters were just under the minimum (Japanese 893 against 900–1,600 characters, Russian 1,189 against 1,200–2,000 words). C chapters had 29–58 paragraphs against 13–33 under A. C was adopted (prompt `2026-11-26.5`). Limits: one sample per cell, one model, scenes in the old column are corpus texts from an earlier prompt; length only, no quality or learning judgment.
 
 ## Beginner scene length (2026-12-29)
 
@@ -99,7 +99,7 @@ Interpretation, with limits: seven chapters with at most four parts, one uncalib
 
 ## Note over-grouping comparison (2026-12-06)
 
-Question: can the notes prompt stop listing occurrences of a different dictionary word or sense under one note (*ausgesucht* under *auswählen*, *drehte sich um* under the key's *umdrehen*), and stop pinning neighbouring words (subject, object, auxiliary) to a note's occurrence? `scripts/compare-note-grouping.mjs` compared the production prompt (`2026-12-05.3`, Standard) with a rewritten grouping rule (read each occurrence's sentence before listing it; another dictionary word, aspect, reflexive or particle verb, or sense gets its own note; meanings must fit every listed occurrence; when unsure, split) plus a restated "markers are only the words of the form" rule. The rewrite came in two forms: examples for all four languages in every request, or only the requested language's example. GPT-6 Luna (low) noted four hand-labelled grouping probes (`scripts/evaluation/grouping-probes.json`: German *drehen/umdrehen/sich umdrehen/andrehen*, *sehen/ansehen/aussehen/sich umsehen*, *aussuchen/auswählen*; Russian aspect pairs *открывать/открыть*, *придерживать/придержать*, *решать/решить* in two senses, *замечать/заметить*; Japanese *見る/見せる/見える*, *開ける/開く*; Spanish *quedar* in five senses, *llevar* carry/time) and five frozen corpus chapters split as in production. An anonymous GPT-6.2 Sol (medium) judge classified every error. One run per variant, 63 requests.
+Question: can the notes prompt stop listing occurrences of a different dictionary word or sense under one note (*ausgesucht* under *auswählen*, *drehte sich um* under the key's *umdrehen*), and stop pinning neighboring words (subject, object, auxiliary) to a note's occurrence? `scripts/compare-note-grouping.mjs` compared the production prompt (`2026-12-05.3`, Standard) with a rewritten grouping rule (read each occurrence's sentence before listing it; another dictionary word, aspect, reflexive or particle verb, or sense gets its own note; meanings must fit every listed occurrence; when unsure, split) plus a restated "markers are only the words of the form" rule. The rewrite came in two forms: examples for all four languages in every request, or only the requested language's example. GPT-6 Luna (low) noted four hand-labeled grouping probes (`scripts/evaluation/grouping-probes.json`: German *drehen/umdrehen/sich umdrehen/andrehen*, *sehen/ansehen/aussehen/sich umsehen*, *aussuchen/auswählen*; Russian aspect pairs *открывать/открыть*, *придерживать/придержать*, *решать/решить* in two senses, *замечать/заметить*; Japanese *見る/見せる/見える*, *開ける/開く*; Spanish *quedar* in five senses, *llevar* carry/time) and five frozen corpus chapters split as in production. An anonymous GPT-6.2 Sol (medium) judge classified every error. One run per variant, 63 requests.
 
 | Variant | Notes | Output | Probe pairs over-grouped | Probe labels covered | Judge grouping errors | Judge extra-word errors | Judge accuracy (corpus) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -107,7 +107,7 @@ Question: can the notes prompt stop listing occurrences of a different dictionar
 | Rewrite, all-language examples | 554 | +8% | 5 of 147 | 36 of 50 | 15 | 40 | 2.0 |
 | Rewrite, own-language example | 556 | +6% | 6 of 122 | 33 of 50 | 13 | 33 | 2.4 |
 
-Result: no improvement, so the production prompt stays. The rewrite added about 9% more notes, which covered more labelled occurrences, but over-grouping stayed the same and kept the same patterns (*aussuchen*/*auswählen*, plain *sehen* under *aussehen*, *llevar* time under carry, a Russian perfective under its imperfective). On the corpus chapters, grouping errors stayed about 2% of notes in every variant. Extra-word pins are the larger category (about 7% of notes, all rated minor): adjectives inside a noted noun (*großen Bahnhofshalle*), subjects and auxiliaries with a verb (*wir … ankommen*, *hatte … herausgeragt*), and the noun slot of a pattern (*鎌倉にする*). Restating the rule did not reduce them. Whether the prompt includes every language's example or only the requested one made no measurable difference. The probes are deliberately dense with traps; a single run cannot separate differences of a few pairs.
+Result: no improvement, so the production prompt stays. The rewrite added about 9% more notes, which covered more labeled occurrences, but over-grouping stayed the same and kept the same patterns (*aussuchen*/*auswählen*, plain *sehen* under *aussehen*, *llevar* time under carry, a Russian perfective under its imperfective). On the corpus chapters, grouping errors stayed about 2% of notes in every variant. Extra-word pins are the larger category (about 7% of notes, all rated minor): adjectives inside a noted noun (*großen Bahnhofshalle*), subjects and auxiliaries with a verb (*wir … ankommen*, *hatte … herausgeragt*), and the noun slot of a pattern (*鎌倉にする*). Restating the rule did not reduce them. Whether the prompt includes every language's example or only the requested one made no measurable difference. The probes are deliberately dense with traps; a single run cannot separate differences of a few pairs.
 
 Follow-up (same day, same script and scoring):
 
@@ -137,7 +137,7 @@ First run of the [story benchmark](story-benchmark/README.md), prompt `2026-12-0
 | Stories inside the soft length range | 11 of 12 | 8 of 12 |
 | Unusable replies | 0 | 1 (invalid JSON, retried) |
 
-Both models follow the level in vocabulary. Sentence length separates B1 from C1 poorly, and in Japanese both write longer sentences at N3 than at N1. Luna's three Japanese stories and its Russian B1 fall short of the length range; Sol's one miss is Japanese N1, by two characters. Limits: one story per cell, one topic, different effort settings; no quality or learning judgement.
+Both models follow the level in vocabulary. Sentence length separates B1 from C1 poorly, and in Japanese both write longer sentences at N3 than at N1. Luna's three Japanese stories and its Russian B1 fall short of the length range; Sol's one miss is Japanese N1, by two characters. Limits: one story per cell, one topic, different effort settings; no quality or learning judgment.
 
 ### All levels and Japanese readings (2026-12-06)
 
@@ -145,16 +145,16 @@ The run was extended to 40 stories per model: five levels and two topics. Counts
 
 | | GPT-6.2 Sol, low | GPT-6 Luna, high |
 | --- | --- | --- |
-| `windowZipf`, neighbouring levels | 22 of 32 | 24 of 32 |
+| `windowZipf`, neighboring levels | 22 of 32 | 24 of 32 |
 | `windowZipf`, two or more levels apart | 47 of 48 | 43 of 48 |
-| Words per sentence, neighbouring levels | 27 of 32 | 22 of 32 |
+| Words per sentence, neighboring levels | 27 of 32 | 22 of 32 |
 | Words per sentence, two or more levels apart | 45 of 48 | 44 of 48 |
 | Syllables per word (not Japanese), all pairs | 46 of 60 | 54 of 60 |
 | Mean `windowZipf`, A1/N5 to C1/N1 | 5.60, 5.49, 5.44, 5.35, 5.34 | 5.65, 5.50, 5.46, 5.35, 5.27 |
 | Stories inside the soft length range | 39 of 40 | 28 of 40 |
 | Unusable replies | 0 | 1 |
 
-Neither model follows the level clearly better: Luna's vocabulary and word length grow more towards C1, Sol's sentences grow more steadily. At the same case, Luna's vocabulary is rarer in 19 of 40 and its sentences longer in 21 of 40. Sol's vocabulary does not get rarer from B2/N2 to C1/N1 (3 of 8 pairs; Luna 6 of 8). Luna's Japanese is short (8 of 10 stories under the range) and five of those stories have one or two paragraphs. Few stories per cell, two topics and different effort settings, so small differences mean little.
+Neither model follows the level clearly better: Luna's vocabulary and word length grow more toward C1, Sol's sentences grow more steadily. At the same case, Luna's vocabulary is rarer in 19 of 40 and its sentences longer in 21 of 40. Sol's vocabulary does not get rarer from B2/N2 to C1/N1 (3 of 8 pairs; Luna 6 of 8). Luna's Japanese is short (8 of 10 stories under the range) and five of those stories have one or two paragraphs. Few stories per cell, two topics and different effort settings, so small differences mean little.
 
 Readings were compared word by word with MeCab/IPADIC, and every difference was then judged by an AI without a qualified reviewer; a mistake MeCab shares would be missed. Nearly all differences are MeCab errors or acceptable variants. In this run Luna made nine clear errors in 836 words (for example *見て* read き, *来た* read く, *持ち上げ* read うえ, *松本行き* read ゆきき) and Sol none found in 1,158. Archived October runs agree: Luna four in 495, GPT-6.1 Sol none found in 2,198.
 
@@ -312,7 +312,7 @@ Question: do B2 and C1 stories come closer to published texts when B2 loses its 
 
 **Enriching helps only a draft that is too plain.** All Sol drafts lie below their lines. Neon's French B2 and Spanish C1 drafts already reach theirs; enriching them brought the French average to about 26 words per narrated sentence and made the Spanish wording showy. So a B2 or C1 draft that reaches its line is not enriched. Reading the eight edited B2 stories found no added thoughts, explanations or endings.
 
-**Naming the plain part works better than asking for richer language.** The same eight Sol drafts, edited again with the part that is plainer than the middle published text and the sentence length to move towards:
+**Naming the plain part works better than asking for richer language.** The same eight Sol drafts, edited again with the part that is plainer than the middle published text and the sentence length to move toward:
 
 | | Reference line | Draft | General edit | Targeted edit | Words per narrated sentence: draft / general / targeted / published |
 | --- | --- | --- | --- | --- | --- |
@@ -589,7 +589,7 @@ Limits: one edit per draft. Neon edited at high effort, its saved edits at mediu
 
 ### One line per level
 
-Until prompt 2026-12-29.5 C1 and C2 shared a reference line, and so did other neighbours closer than 0.3. Now every level has [its own](../../research/reading-time-difficulty.md#level-lines), and French C2 rests on 50 published texts instead of 17. No story was written or edited for this: the 105 saved stories per model (birthday, phone and fishing) were measured again. Earlier sections keep the numbers of the old lines.
+Until prompt 2026-12-29.5 C1 and C2 shared a reference line, and so did other neighbors closer than 0.3. Now every level has [its own](../../research/reading-time-difficulty.md#level-lines), and French C2 rests on 50 published texts instead of 17. No story was written or edited for this: the 105 saved stories per model (birthday, phone and fishing) were measured again. Earlier sections keep the numbers of the old lines.
 
 | | Inside | Error | Bias |
 | --- | --- | --- | --- |

@@ -333,7 +333,7 @@
       "1.17.4": ["Change your languages and levels when you replay the tutorial", "Read in the tutorial what an API key is and how it differs from a subscription"],
       "1.17.3": ["The tutorial returns from explanations the way your stories do"],
       "1.17.2": ["Choose several languages in the tutorial, with a reading level for each"],
-      "1.17.1": ["Practise Define on a word and Explain on a phrase in the tutorial, with explanations that look like those in your stories"],
+      "1.17.1": ["Practice Define on a word and Explain on a phrase in the tutorial, with explanations that look like those in your stories"],
       "1.17.0": [
         "Start by choosing your display language",
         "Learn the reader in a short story: tap words, open explanations, and press and hold to explain a word",
@@ -416,7 +416,7 @@
         "Pick the AI model and reasoning effort, with a recommendation for each provider",
         "Get notified as soon as a chapter can be read",
         "Richer C1 and C2 stories, and Japanese C2",
-        "Mistakes in your story idea now shape what the story practises"
+        "Mistakes in your story idea now shape what the story practices"
       ]
     }
   },

@@ -78,7 +78,7 @@ not systematic, unless a review says otherwise.
 | Reading support, glossing, extensive reading and repeated encounters | [Reading and glossing](reading-and-glossing.md), [lexical-unit terminology](lexical-units.md) | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
 | Beyond-definition reading explanations: syntax, reference, connectives, multiword units, aspect and implied meaning per language | [L2 reading explanations](l2-reading-explanations.md) (provisional, Consensus records only) | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) Explain and Define (no change yet) |
 | Story memory: rolling summaries, compaction, event importance and graph structure | [Story memory](story-memory.md) | [PED-003](../pedagogy/PED-003-story-memory-and-paths.md) |
-| Lookups, probable-reading exposure and learner modelling | [Consultation signals](consultation-signals.md) | [PED-005](../pedagogy/PED-005-consultation-signals.md) |
+| Lookups, probable-reading exposure and learner modeling | [Consultation signals](consultation-signals.md) | [PED-005](../pedagogy/PED-005-consultation-signals.md) |
 | Reading time as a sign of text difficulty | [Reading time and difficulty](reading-time-difficulty.md) | [PED-005](../pedagogy/PED-005-consultation-signals.md) (data collection only) |
 | Spaced retrieval and review (only optional revisit cards) | [Spaced review](spaced-review.md) | [PED-009](../pedagogy/PED-009-revisit-cards.md), [future directions](../product/future-directions.md) |
 | Progress displays, goals, streaks and returning | [Learner motivation](learner-motivation.md) | [PED-008](../pedagogy/PED-008-weekly-reading-rhythm.md), [PED-009](../pedagogy/PED-009-revisit-cards.md) |

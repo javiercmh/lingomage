@@ -1,5 +1,5 @@
 // Figure of level fit as one self-contained SVG for papers and slides: per language and level, the published range as a
-// band and every story as a dot. Colour tells the model, filled or hollow the side. Method: docs/research/level-fit-measure.md
+// band and every story as a dot. Color tells the model, filled or hollow the side. Method: docs/research/level-fit-measure.md
 import {publishedRange, RANGE_SHARE} from './published-distance.mjs';
 
 const LANGUAGES = [['de', 'German'], ['en', 'English'], ['es', 'Spanish'], ['fr', 'French'], ['ja', 'Japanese'], ['ru', 'Russian']];
@@ -9,7 +9,7 @@ const COLUMNS = 3, PANEL = {width: 256, height: 226, left: 30, top: 24, bottom: 
 const escape = text => String(text).replace(/[&<>"]/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[char]);
 const signed = value => `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value)}`;
 
-// sides: [{name, model: colour index, filled, items: [{language, level, distance}]}]
+// sides: [{name, model: color index, filled, items: [{language, level, distance}]}]
 export function levelPlot(sides, published) {
   const languages = LANGUAGES.filter(([code]) => sides.some(side => side.items.some(item => item.language === code)));
   const levelsOf = code => (code === 'ja' ? JLPT : CEFR), ranges = languages.flatMap(([code]) => levelsOf(code).map(level => publishedRange(published, code, level)));

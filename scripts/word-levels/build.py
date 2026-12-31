@@ -5,8 +5,8 @@
 
 Name languages to rebuild only theirs, so that a source that has moved cannot change the others.
 
-The two folders stay separate because their sources have different licences; the app joins them while it runs
-(js/analysis/word-levels.js). Sources, licences and file formats: the README in each folder.
+The two folders stay separate because their sources have different licenses; the app joins them while it runs
+(js/analysis/word-levels.js). Sources, licenses and file formats: the README in each folder.
 """
 import collections
 import json

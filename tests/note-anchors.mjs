@@ -65,7 +65,7 @@ const shownAt = (glossary, range, text = story) => findGlossaryMatches(text, glo
   assert.deepEqual(glossary[2].at, [at('drehte', 2), um(2)], 'the later place gets its own note');
   assert.deepEqual(shownAt(glossary, at('drehte', 1)), ['to turn something over'], 'one tap, one explanation');
   assert.deepEqual(shownAt(glossary, at('drehte', 2)), ['to turn something back again']);
-  // A listed place already claimed by an earlier note is skipped in favour of the note's next place.
+  // A listed place already claimed by an earlier note is skipped in favor of the note's next place.
   const next = validateNotes({ glossary: [{ word: 'die Bank', meaning: 'bench', at: [[5, 'Bank']] }, { word: 'die Bank', meaning: 'bank (for money)', at: [[5, 'Bank'], [10, 'Bank']] }] }, prose, 'de', { anchor: whole });
   assert.deepEqual(next.glossary.map(note => note.at), [[at('Bank', 1)], [at('Bank', 2)]]);
 }

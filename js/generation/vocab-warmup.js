@@ -40,7 +40,7 @@ export function warmupVisible(op, held = false) {
 
 // The line under a ready card's progress bar: which note parts are still being written.
 function notesLine(op) {
-  if (op.discardRequested) return t('Cancelling…');
+  if (op.discardRequested) return t('Canceling…');
   const parts = Object.entries(op.parallel || {}).filter(([name]) => name === 'notes' || name.startsWith('notes-'));
   return parts.length > 1 ? t('Adding notes · {n} of {m} parts', { n: parts.filter(([, part]) => part.done).length, m: parts.length }) : t('Adding notes…');
 }
@@ -130,7 +130,7 @@ export function createVocabWarmup({ SPEECH_LANGUAGES, onReveal, state, toast }) 
       root.append(help);
     }
     Object.assign(root, { warmup: { cards: [], index: 0, revealed: false, opId: null, language: '', helping: null, answered: new Map() }, parts: { nav, help, helpFor, onUndo, onDone, ready, readyText, readyTitle, bar, notesText, cancel, read, close, count, track, live, previous, dots, next, answers } });
-    // Buttons and arrow keys scroll to the neighbouring card (the last wraps to the first); revealing is never needed.
+    // Buttons and arrow keys scroll to the neighboring card (the last wraps to the first); revealing is never needed.
     const step = delta => {
       const view = root.warmup, index = view.index + delta;
       if (!view.cards.length || index < 0) return false;

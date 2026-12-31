@@ -1,6 +1,6 @@
 # LingoMage design
 
-Guidelines for how LingoMage looks, reads and behaves. They say what to aim for, not how each control works: exact behaviour lives in the code and its tests, technical contracts in the [architecture docs](docs/architecture/overview.md), learning decisions in the [pedagogy log](docs/pedagogy/README.md).
+Guidelines for how LingoMage looks, reads and behaves. They say what to aim for, not how each control works: exact behavior lives in the code and its tests, technical contracts in the [architecture docs](docs/architecture/overview.md), learning decisions in the [pedagogy log](docs/pedagogy/README.md).
 
 - **Keep it general.** Add a rule only when it will guide more than one decision. If it describes a single control, write a test instead.
 - **Write guidelines, not copy.** Say what a message must convey, never its exact wording.
@@ -11,11 +11,11 @@ Guidelines for how LingoMage looks, reads and behaves. They say what to aim for,
 ### Look
 
 - **The story comes first.** A calm slate and blue interface that stays out of the way of reading.
-- **Dark and light are equal.** Design and check both. Take colours, fills and shadows from the tokens in `css/style.css`.
+- **Dark and light are equal.** Design and check both. Take colors, fills and shadows from the tokens in `css/style.css`.
 - **Content sits on the page.** Use a card for a separate object or a group of rows, not around a whole screen, and avoid cards inside cards. Separate with space first, then a line, then a fill.
 - **Two levels of depth.** Content is flat; only what stays above it floats, such as the navigation bar, the player, sheets and popovers. No decorative gradients, glows or glass.
 - **One emphasis per screen.** The main action or the content the learner is waiting for. Everything else stays quiet, including icon buttons, which need no box.
-- **Colour means something.** Blue for the main action and what is on or current, amber for a problem to fix, red for deletion, green for ready. Never colour alone.
+- **Color means something.** Blue for the main action and what is on or current, amber for a problem to fix, red for deletion, green for ready. Never color alone.
 - **Few text sizes.** The system font on a short scale (12, 14, 16, 20, 24, 30px), nothing smaller. Sentence case, no all-caps labels.
 - **Consistent shapes.** Cards 18px, fields and buttons 12px, floating bars fully round; an inner corner is tighter than the one around it.
 - **One icon set.** Stroked icons, filled when current, the same icon for the same action everywhere. No emoji.
@@ -27,12 +27,12 @@ Guidelines for how LingoMage looks, reads and behaves. They say what to aim for,
 - Prefer a clear label over an instruction, and leave out what is obvious.
 - Everything the app says follows the App language; explanations follow the explanation language ([display languages](docs/architecture/display-languages.md)). Leave room for longer translations.
 
-### Behaviour
+### Behavior
 
 - **Don't move the learner.** Results and updates never take away their place, focus, selection or open panel. Navigate only when they asked for it or are watching the thing that finished.
 - **Answer every action at once.** Show the press immediately and the result where it belongs.
 - **Undo or confirm.** Confirm only what cannot be undone, naming exactly what is lost and what stays.
-- **AI work is the learner's choice.** It starts from their action or an option they can turn off, shows its progress, can be cancelled and keeps what was finished.
+- **AI work is the learner's choice.** It starts from their action or an option they can turn off, shows its progress, can be canceled and keeps what was finished.
 - **Motion explains.** Short, in response to an action, never decorative.
 - **Reuse before inventing.** Build from the shared components and the patterns below.
 

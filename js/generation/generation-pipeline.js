@@ -120,7 +120,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
   const wait = id => Promise.race([ai.wait(id), stopped.then(() => { throw cancelled(); })]);
   const mark = value => { phase=value; };
   const save = () => { const previous=phase; mark('checkpoint'); persist(records); phase=previous; changed(); };
-  const cancelled = () => Object.assign(new Error('Generation cancelled.'), {code:'generation_cancelled'});
+  const cancelled = () => Object.assign(new Error('Generation canceled.'), {code:'generation_cancelled'});
   const cancelling = new WeakMap();
   const validate = op => op.kind === 'examples' ? validateExamples(op.prose, op.language, {explaining:op.config.explanationLanguage}) : op.asWritten ? validateNotes({glossary:op.prose?.glossary}, op.prose, op.language, {asWritten:true}) : validateStory(op.prose, op.language, op.length);
   async function release(op, holder = op) {

@@ -138,7 +138,7 @@ assert.equal(settingsFile(app).targetLanguages.ru, 'enabled', 'Retry repeats the
     background_service: ['Android could not start background work (ForegroundServiceStartNotAllowedException).', /Android could not keep background work running\. Steps that finished earlier are saved\./],
     session_idle: ['The background session was released after a period without a running request.', /after a pause without a running step/],
     session_timeout: ['Background work stopped at a time limit.', /stopped at a time limit\. A step in progress was stopped\./],
-    session_cancelled: ['Background work was cancelled.', /The request was cancelled\./],
+    session_cancelled: ['Background work was cancelled.', /The request was canceled\./],
     not_found: ['Request not found.', /no longer available\. Earlier steps remain saved; Retry runs the unfinished step again\./],
     background_paused: ['This step did not start because LingoMage was in the background.', /LingoMage was in the background when the next step was due, so it did not start\./],
     response_too_large: ['The answer text exceeds the device limit.', /The answer text exceeds the device limit\./],

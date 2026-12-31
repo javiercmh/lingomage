@@ -58,9 +58,9 @@ assert.equal(failureInfo(Error('Release failed'),'ready','release').category,'re
 assert.ok(!failureInfo(Error('https://example.test/callback?token=secret Bearer secret api_key=secret request_id=abc'),'prose').message.includes('secret'));
 assert.ok(!failureInfo(Error('session_id=secret sessionId: secret'),'prose').message.includes('secret'),'session ids are redacted like request and account ids');
 // Resume obeys the same status rules: only explicit in-app cancellation clears it; external interruptions point to recovery, Create has no story id.
-for (const [message, kind, expected] of [['Request cancelled. Resume to explicitly retry, or discard this attempt.','continue','error'],['Service failed','continue','error'],['Request cancelled.','create','error'],['Service failed','create','error'],['Generation cancelled.','create',null]]) {
+for (const [message, kind, expected] of [['Request canceled. Resume to explicitly retry, or discard this attempt.','continue','error'],['Service failed','continue','error'],['Request canceled.','create','error'],['Service failed','create','error'],['Generation canceled.','create',null]]) {
   const failing={kind,stage:'prose',promptVersion:PROMPT_VERSION,safeguardVersion:SAFEGUARD_VERSION,error:'',target:kind==='create'?undefined:{storyId:'story'}};
-  const ctx=recovery({records:[failing],busy:false,async run(){throw Object.assign(new Error(message),message==='Generation cancelled.'?{code:'generation_cancelled'}:{});}},{aiSession});
+  const ctx=recovery({records:[failing],busy:false,async run(){throw Object.assign(new Error(message),message==='Generation canceled.'?{code:'generation_cancelled'}:{});}},{aiSession});
   await ctx.resumeCheckpoint(failing);
   assert.equal(ctx.runtime.readerGeneration?.phase ?? null,expected,`${kind} resume failure "${message}"`);
 }

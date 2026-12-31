@@ -38,7 +38,7 @@ export function createBackgroundContext({
       try { await prepareStoryMemory(story, entries, loading, { ...lightTaskConfig(state), signal: run }, run.host); }
       catch (error) {
         // Stopping, cancelling or a hidden page is not a failure; Continue prepares whatever is missing.
-        if (!run.stopped && !run.cancelledByUser && error.message !== 'Request cancelled.' && error.code !== 'background_paused' && !connectionError(error)) toast(localize(`Story context was not prepared in the background: ${failureInfo(error, 'context', 'request').message} Continue will prepare it.`));
+        if (!run.stopped && !run.cancelledByUser && error.message !== 'Request canceled.' && error.code !== 'background_paused' && !connectionError(error)) toast(localize(`Story context was not prepared in the background: ${failureInfo(error, 'context', 'request').message} Continue will prepare it.`));
       } finally {
         run.host.remove(); runtime.backgroundRun = null;
         // An unsaved summary keeps the status, which then offers Save response.
@@ -60,7 +60,7 @@ export function createBackgroundContext({
     const sameLineage = run.storyId === storyId && run.entries.length <= entries.length && run.entries.every((entry, index) => entry.versionId === entries[index].versionId);
     if (!sameLineage) { await stopBackgroundContext(); return; }
     await run.promise;
-    if (run.cancelledByUser) throw new Error('Request cancelled.');
+    if (run.cancelledByUser) throw new Error('Request canceled.');
   }
   return {
     maybeStartBackgroundContext, queueBackgroundContext, settleBackgroundContext, stopBackgroundContext

@@ -1,4 +1,4 @@
-// French-specific behaviour: elided words, the œ ligature, punctuation spacing, detection of imported text and the
+// French-specific behavior: elided words, the œ ligature, punctuation spacing, detection of imported text and the
 // lists packaged for the level check (docs/languages/french.md).
 import assert from 'node:assert/strict';
 import { decodePlan } from '../js/generation/story-generation.js';

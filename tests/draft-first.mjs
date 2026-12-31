@@ -157,7 +157,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   for (const item of others) assert.doesNotMatch(item.input + item.instructions, /lookedUpWords|verspätet/);
   for (const level of ['A1', 'B1']) assert.match(planInstructions('', 'en', level, { story: false, lookedUp: true }), /within the same limit/);
   assert.doesNotMatch(planInstructions('', 'en', 'B1'), /lookedUpWords|you do not see it/, 'plan-first requests stay as they were');
-  // What to practise after gaps in the learner's own writing is the one note that counts.
+  // What to practice after gaps in the learner's own writing is the one note that counts.
   assert.deepEqual(editorPlan({ vocabulary: [], grammar: [], guidance: 'Priority focuses: x' }), { vocabulary: [], grammar: [], guidance: 'Priority focuses: x' });
   assert.match(planInstructions('', 'en', 'B1', { story: false }), /guidance must begin with “Priority focuses:”.*Without gaps, leave guidance empty/); assert.doesNotMatch(planInstructions('', 'en', 'B1', { story: false }), /Use guidance to flag/);
 }

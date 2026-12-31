@@ -168,7 +168,7 @@ function readers() {
 function plot() {
   const name = option('--run'), out = option('--out');
   const run = loadRuns().findLast(item => (!name || path.basename(item.dir) === name) && fs.existsSync(path.join(item.dir, 'judgements.json')));
-  if (!run) throw Error('No saved run with judgements.');
+  if (!run) throw Error('No saved run with judgments.');
   if (!out) throw Error('Give --out <file.html>.');
   fs.writeFileSync(out, plotPage(run));
   console.log(`Run ${path.basename(run.dir)} plotted in ${out}`);

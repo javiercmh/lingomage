@@ -58,7 +58,7 @@ for (const old of [undefined, null, '', 'xx']) assert.equal(resolveAppLanguage(o
 
 // English is the untouched wording; unknown wording falls back to it.
 configureLanguage('en', { Cancel: 'no' });
-assert.equal(t('Cancel'), 'Cancel'); assert.equal(tn(1, '{n} story', '{n} stories'), '1 story'); assert.equal(localize('Request cancelled.'), 'Request cancelled.');
+assert.equal(t('Cancel'), 'Cancel'); assert.equal(tn(1, '{n} story', '{n} stories'), '1 story'); assert.equal(localize('Request canceled.'), 'Request canceled.');
 configureLanguage('de', catalogs.de);
 assert.equal(t('Cancel'), catalogs.de.Cancel); assert.equal(t('Not translated {n}', { n: 2 }), 'Not translated 2');
 configureLanguage('ru', catalogs.ru);
@@ -72,7 +72,7 @@ assert.deepEqual([0, 1, 2].map(n => tn(n, '{n} story', '{n} stories')), ['0 hist
 for (const code of codes) {
   configureLanguage(code, catalogs[code]);
   assert.equal(localize('Chapter 12'), t('Chapter {n}', { n: 12 }));
-  assert.equal(localize('Could not play audio: Request cancelled.').endsWith(catalogs[code]['Request cancelled.']), true);
+  assert.equal(localize('Could not play audio: Request canceled.').endsWith(catalogs[code]['Request canceled.']), true);
   assert(localize('Delete “Cancel” and all its chapters, versions and explanations? This cannot be undone.').includes('Cancel'));
   const failure = code_ => ({ kind: 'create', stage: 'notes', error: 'x', failure: { category: code_, code: '', message: 'x' }, prose: 'text', retried: {} });
   for (const category of ['background', 'unavailable', 'service', 'validation', 'storage', 'release', 'cancelled', 'internal'])

@@ -1,5 +1,5 @@
 """Step 2 of the comparison of level measures (step 1: level-measures.mjs). Counts clauses with a parser and reports how
-well each measure, and a regression over all of them, tells neighbouring levels apart. Development only.
+well each measure, and a regression over all of them, tells neighboring levels apart. Development only.
 
 Needs numpy, spaCy and the models in MODELS, kept outside the repository. Run:
   python -I scripts/evaluation/level-measures.py .reference-texts/level-measures.json
@@ -107,7 +107,7 @@ def report(language, rows):
         random, fold = np.random.RandomState(seed), np.zeros(len(rank), int)
         for value in levels:
             index = np.where(rank == value)[0]
-            # Passages of one exam stay together, so that a text is never judged by a model that saw its neighbours.
+            # Passages of one exam stay together, so that a text is never judged by a model that saw its neighbors.
             groups = [rows[i].get('group', str(i)) for i in index]
             order = np.unique(groups)
             random.shuffle(order)

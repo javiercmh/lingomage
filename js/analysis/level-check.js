@@ -188,7 +188,7 @@ export function compareWithRange(measures, language, level, ranges) {
 }
 
 // What makes a draft plainer than the middle published text of its level (range.middle, B2 to C2): its 'sentences', its
-// 'words' (contentZipf: how common they are) or both, with the sentence length to move towards. Null without a middle.
+// 'words' (contentZipf: how common they are) or both, with the sentence length to move toward. Null without a middle.
 // Where the middle has plainZipf (C2), short sentences explain a draft unless its words are also plainer than those of three
 // quarters of the published texts: told so of nearly fitting words, an editor swapped good plain ones for showy ones.
 export function plainParts(measures, contentZipf, range) {
@@ -208,7 +208,7 @@ export function levelFindings(analysis, comparison) {
   return {
     reads: comparison?.reads || 'unknown',
     // Only when the narration is longer than its level: what it averages and what it should not exceed, in words.
-    // From A2 to B1 and at N4 and N3 that is the middle published text: edits towards the upper limit stay above it.
+    // From A2 to B1 and at N4 and N3 that is the middle published text: edits toward the upper limit stay above it.
     // A limit is rounded down, or the target itself would lie above it.
     ...(comparison?.measures.includes('sentenceWords') && comparison.reads === 'harder' ? {sentenceLength: {average: Math.round(measures.sentenceWords), atMost: comparison.range.sentenceAim ? Math.round(comparison.range.sentenceAim) : Math.floor(limit)}} : {}),
     wordsAboveLevel: hardWords.slice(0, MAX_WORDS).map(({word, level, times, planned}) => ({word, times, ...(level === UNKNOWN_LEVEL ? {rare: true} : {}), ...(planned ? {planned: true} : {})})),

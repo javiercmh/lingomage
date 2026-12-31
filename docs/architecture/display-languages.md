@@ -19,6 +19,7 @@ Standalone connection rows use the app language. Native credential and permissio
 - **Messages stay English inside the code.** Errors are thrown, compared, classified and saved in English; `localize()` translates them where they are shown: the whole text (exact, then keys with placeholders), then the longest run of sentences it knows. Unknown text, including host and provider messages, is shown unchanged.
 - Placeholders: `{n}`, `{m}`, `{k}` are whole numbers; a name ending in `_` is localized itself, and one ending in `__` also stays within a sentence; any other name is kept as it is (titles, learner text).
 - Plural entries list the categories of `Intl.PluralRules` for that language, under the plural English key.
+- **Regions** (owner decision, 2026-12-31): everything LingoMage says follows the [default regions for stories](../languages/README.md#locale-selector), with words understood throughout them. English, in the interface, prompts, docs and comments, is American (*color, practice, canceled*); Spanish is Latin American (*Configuración, Agregar, Ingresa*; *presionar*, not *pulsar*; the preterite for a finished event). Names fixed by files or other programs, such as `judgements.json` or the host’s `cancelled` field, stay as they are.
 - Register: German *du*, neutral Spanish *tú*, French *tu* (with French punctuation spacing as non-breaking spaces), Russian *вы*, Japanese です・ます. App² menu names keep App²'s English wording.
 
 ## Explanation language

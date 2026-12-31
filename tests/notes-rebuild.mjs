@@ -1,5 +1,5 @@
 // Reader ⋮ → Rebuild vocabulary notes: a "notes" operation reuses the saved chapter text, runs only the notes
-// stage (no plan, prose or readings), honours the saved density and light-model tasks, and its application
+// stage (no plan, prose or readings), honors the saved density and light-model tasks, and its application
 // replaces generated notes while keeping Define notes, idempotently and only on unchanged text.
 import assert from 'node:assert/strict';
 import { createPipeline } from '../js/generation/generation-pipeline.js';

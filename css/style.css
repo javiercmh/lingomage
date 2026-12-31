@@ -346,7 +346,7 @@ html:lang(ja) { word-break: auto-phrase; }
 @keyframes twinkle { to { transform: rotate(20deg) scale(1.1); opacity: .65; } }
 .loading h2 { margin: 10px; font-size: 23px; font-weight: 700; }
 .loading p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
-/* Waiting progress: a segmented bar plus a stage checklist; the state text is never colour alone. */
+/* Waiting progress: a segmented bar plus a stage checklist; the state text is never color alone. */
 .gen-progress { margin: 0 auto 20px; max-width: 320px; text-align: left; }
 .gen-bar { display: flex; gap: 4px; margin-bottom: 14px; }
 .gen-seg { flex: 1; height: 6px; border-radius: 999px; background: var(--tint); overflow: hidden; }
@@ -648,7 +648,7 @@ rt[data-reading]::before { content: attr(data-reading); }
 .define-pending { position: absolute; border-radius: 3px; background: rgba(122,167,255,.14); animation: define-glow 1.4s ease-in-out infinite; }
 .define-pending::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px); transform-origin: left; animation: define-draw 4s cubic-bezier(.2,.7,.3,1) forwards; }
 .define-pending-layer.complete .define-pending::after { animation: define-finish .18s ease-out forwards; }
-/* Explain: the passage is highlighted in the saved explanation's colours, which pulse until the answer arrives. */
+/* Explain: the passage is highlighted in the saved explanation's colors, which pulse until the answer arrives. */
 .define-pending-layer.explain .define-pending { background: var(--explained-bg); border-bottom: 2px solid var(--explained-border); animation: explain-glow 1.4s ease-in-out infinite; }
 .define-pending-layer.explain .define-pending::after { content: none; }
 @keyframes explain-glow { 50% { background: var(--explained-hover); } }
@@ -1485,7 +1485,7 @@ select.field.target-explanation { padding-right: 40px; }
 .reader-notes-needed { margin: 0 0 12px; }
 .reader-notes-needed .secondary-btn { width: 100%; }
 .reader-notes-needed .helper { margin: 6px 0 0; text-align: center; }
-/* Back: a plain arrow centred on the heading's first line, whether or not a subtitle follows. */
+/* Back: a plain arrow centered on the heading's first line, whether or not a subtitle follows. */
 .import-sheet .import-back { display: grid; flex: 0 0 44px; place-items: center; align-self: flex-start; height: 44px; margin: -7px -6px -7px -12px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); }
 .import-sheet .import-back[hidden] { display: none; }
 .import-sheet .import-back svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }

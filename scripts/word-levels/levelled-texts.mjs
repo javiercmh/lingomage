@@ -129,7 +129,7 @@ export async function levelledTexts(folder, {names = true} = {}) {
       passages.add(key); texts.push({language: 'es', source: 'cervantes-exams', rank, text, group: examId});
     }
   }
-  // Russian fragments are too short to measure alone, so five neighbours of a level make one text of about 120 words;
+  // Russian fragments are too short to measure alone, so five neighbors of a level make one text of about 120 words;
   // the file is already in random order. They come without a list of names: a capital inside a sentence marks one.
   const russianNames = text => [...text.matchAll(/(?<=[\p{Ll}\d,;:] [«"]?)\p{Lu}[\p{L}-]+/gu)].map(match => match[0]);
   const fragments = CEFR.map(() => new Set());

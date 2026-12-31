@@ -25,7 +25,7 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   assert.equal(chapterGoal(story, { goal: '' }), '');
   assert.equal(chapterGoal(story, {}), 'Past tenses');
   assert.equal(chapterGoal({}, {}), '');
-  assert.deepEqual(chapterDirection(story, { prompt: ' Add humour ' }, 2), { kind: 'prompt', text: 'Add humour' });
+  assert.deepEqual(chapterDirection(story, { prompt: ' Add humor ' }, 2), { kind: 'prompt', text: 'Add humor' });
   assert.deepEqual(chapterDirection(story, { prompt: '' }, 0), { kind: 'idea', text: 'A bookshop mystery' });
   assert.deepEqual(chapterDirection(story, { prompt: '' }, 1), { kind: 'none', text: '' });
   assert.deepEqual(chapterDirection({ topic: '' }, {}, 0), { kind: 'none', text: '' });
@@ -118,7 +118,7 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   globalThis.document = dom.document;
   bridge.ai.available = true; bridge.ai.acknowledge = async () => {};
   const chapter = (id, extra = {}) => ({ id, activeVersionId: id + 'v', versions: [{ id: id + 'v', title: id, story: 'Text ' + id, ...extra }], help: [] });
-  const story = { id: 'S', language: 'de', topic: 'A bookshop mystery', goal: 'Past tenses', chapters: [chapter('one'), chapter('two', { goal: 'Dative', prompt: 'Add humour' })] };
+  const story = { id: 'S', language: 'de', topic: 'A bookshop mystery', goal: 'Past tenses', chapters: [chapter('one'), chapter('two', { goal: 'Dative', prompt: 'Add humor' })] };
   const state = { stories: [story], readerId: 'S', readerChapter: 1, model: 'mock', providerId: 'mock', languageExpectations: {} };
   let requested;
   const readerAi = async (kind, input) => {
@@ -148,7 +148,7 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   }));
 
   await dom.$('reader-menu-rewrite').dispatch('click');
-  assert.equal(dom.$('reader-prompt').value, 'Add humour\nDative', 'Rewrite starts from this chapter’s request and its old goal');
+  assert.equal(dom.$('reader-prompt').value, 'Add humor\nDative', 'Rewrite starts from this chapter’s request and its old goal');
 
   state.readerChapter = 0;
   await dom.$('continue-story').dispatch('click');
@@ -202,10 +202,10 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
 // Perfekt, because beginner levels treat planned focuses as optional.
 {
   for (const level of ['A1', 'B1', 'C2']) {
-    assert.ok(storyInstructions('German', level, 'Guide').includes('asks in topic or prompt to practise is, unlike other focuses, not optional'), level);
+    assert.ok(storyInstructions('German', level, 'Guide').includes('asks in topic or prompt to practice is, unlike other focuses, not optional'), level);
     assert.ok(chapterInstructions('German', level, 'Guide', 'continue').includes('without naming it, turning the story into a lesson'), level);
   }
-  assert.ok(PLAN_INSTRUCTIONS.includes('After anything the learner explicitly asks to practise, planned first'));
+  assert.ok(PLAN_INSTRUCTIONS.includes('After anything the learner explicitly asks to practice, planned first'));
   for (const level of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'N5', 'N3', 'N1']) assert.ok(polishInstructions('German', 'de-DE', level).includes('every requested word, form, tense, situation, event and wish stays, even where it is harder than the level'), level);
   console.log('PASS a practice wish in the idea or request reaches the story at every level');
 }

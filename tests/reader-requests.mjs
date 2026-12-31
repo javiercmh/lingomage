@@ -214,7 +214,7 @@ for (const action of ['initial', 'detail']) for (const cleanupFails of [false, t
   let shouldCancel = true;
   resetBridgeAi({
     wait: async () => {
-      if (shouldCancel) throw Error('Request cancelled.');
+      if (shouldCancel) throw Error('Request canceled.');
       return JSON.stringify({ explanation: 'New detail' });
     },
     acknowledge: async () => { if (cleanupFails) throw Error('offline'); }
@@ -263,7 +263,7 @@ console.log('PASS intentional explanation cancellation clears status, preserves 
     readerPanel: () => ({ classList: { toggle() {} } }),
     releaseInvalidReaderResponse: req.releaseInvalidReaderResponse
   }));
-  bar.setReaderGeneration({ storyId: 'S', phase: 'cleanup', message: 'Could not finish cancelled request.' });
+  bar.setReaderGeneration({ storyId: 'S', phase: 'cleanup', message: 'Could not finish canceled request.' });
   assert.equal(dom.$('reader-generation-action').textContent, 'Finish request');
   await dom.$('reader-generation-action').dispatch('click');
   assert.equal(state.pendingReaderRequestId, 'cancelled');
@@ -540,7 +540,7 @@ console.log('PASS editing first, middle and last follow-ups truncates saved hist
   const cancelBtn = dom.$('reader-help').childNodes.find(node => node.className === 'small-btn reader-ai-cancel');
   assert.ok(cancelBtn);
   await cancelBtn.dispatch('click');
-  await assert.rejects(cancellation, /Request cancelled/);
+  await assert.rejects(cancellation, /Request canceled/);
   assert.equal(cancelCalls, 1);
   assert.equal(state.pendingReaderRequestId, null);
   assert.equal(state.requestId, null);

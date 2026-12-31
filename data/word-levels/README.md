@@ -2,11 +2,11 @@
 
 Line *i* (counted from 0) of each file holds the words of level *i*: A1 to C2 for German, French and Russian, A1 to C1 for English and Spanish, N5 to N1 for Japanese. Words are separated by spaces and normalized as in `js/analysis/word-frequency.js`. Built by `scripts/word-levels/build.py`; used by `js/analysis/word-levels.js`. These are orientation lists, not official level inventories.
 
-## Sources and licences
+## Sources and licenses
 
 This folder is licensed differently from the rest of LingoMage. The German, English, Spanish, French and Russian files are for **non-commercial use only**.
 
-| File | Source | Licence of the file |
+| File | Source | License of the file |
 | --- | --- | --- |
 | `de.txt` | [DAFlex](https://cental.uclouvain.be/cefrlex/), CEFRLex project, UCLouvain | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | `en.txt` | [EFLLex](https://cental.uclouvain.be/cefrlex/), Dürlich and François (2018) | CC BY-NC-SA 4.0 |
