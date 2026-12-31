@@ -1,6 +1,6 @@
 import { baseLanguage, defaultLocaleFor, resolveLocale } from '../core/locales.js';
 
-const LATIN_AMERICAN_SPANISH = new Set(['AR','BO','CL','CO','CR','CU','DO','EC','GT','HN','MX','NI','PA','PE','PR','PY','SV','UY','VE','419']);
+const LATIN_AMERICAN_SPANISH = new Set(['AR','BO','CL','CO','CR','CU','DO','EC','GT','HN','MX','NI','PA','PE','PR','PY','SV','US','UY','VE','419']);
 
 function localeParts(value) {
   try {
@@ -29,7 +29,7 @@ export function chooseVoice(voices = [], locale = '') {
   return matching.sort((a, b) => tier(a) - tier(b) || Number(Boolean(a.requiresNetwork)) - Number(Boolean(b.requiresNetwork)) || String(a.id).localeCompare(String(b.id)))[0] || null;
 }
 
-export function chooseSpanishVoice(voices = [], locale = 'es-CL') {
+export function chooseSpanishVoice(voices = [], locale = 'es-419') {
   return chooseVoice(voices, locale);
 }
 

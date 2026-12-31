@@ -5,7 +5,7 @@ import { t } from './i18n.js';
 export const DEFAULT_LOCALES = {
   de: 'de-DE',
   en: 'en-US',
-  es: 'es-CL',
+  es: 'es-419',
   fr: 'fr-FR',
   ja: 'ja-JP',
   ru: 'ru-RU'
@@ -99,7 +99,7 @@ export function frenchSpacing(text, language) {
 }
 
 // Full locale codes (e.g. 'es-MX', 'es-CL', 'de-AT') stay as-is; bare legacy codes ('de', 'ja', 'ru', 'es')
-// resolve to their default locale ('de-DE', 'ja-JP', 'ru-RU', 'es-CL').
+// resolve to their default locale ('de-DE', 'ja-JP', 'ru-RU', 'es-419').
 export function resolveLocale(code) {
   const trimmed = String(code || '').trim();
   if (!trimmed) return '';

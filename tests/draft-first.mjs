@@ -146,6 +146,8 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   const firstRate = level => Array.from({ length: 400 }, (_, i) => draftPerspective(level, `seed-${i}`)).filter(v => v === 'first person').length / 400;
   assert.ok(firstRate('A1') > 0.18 && firstRate('A1') < 0.32, 'A1 ~25% first person');
   assert.ok(firstRate('A2') > 0.33 && firstRate('A2') < 0.47, 'A2 ~40% first person');
+  for (const code of ['es-419', 'es-MX', 'es-ES']) assert.ok(draftInput({ ...base, language: 'Spanish', languageCode: code, difficulty: 'A2' }).includes(localeGuide(code)), `a Spanish draft names ${code}`);
+  for (const code of ['de-DE', 'ja-JP', 'es']) assert.doesNotMatch(draftInput({ ...base, languageCode: code }), /Write for the locale/, `no region in a ${code} draft`);
   assert.match(draftInput(base, [], 'seed-1'), /Tell the story in (first|third) person, unless the prompt asks for another perspective\./);
 }
 { // Looked-up words (PED-005) reach the planner only: the draft and both editors never see where a word comes from.

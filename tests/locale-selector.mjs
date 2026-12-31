@@ -45,21 +45,21 @@ assert.equal(resolveLocale('en'), 'en-US');
 assert.equal(resolveLocale('en-GB'), 'en-GB');
 assert.equal(resolveLocale('ja'), 'ja-JP');
 assert.equal(resolveLocale('ru'), 'ru-RU');
-assert.equal(resolveLocale('es'), 'es-CL');
+assert.equal(resolveLocale('es'), 'es-419');
 assert.equal(resolveLocale('es-CL'), 'es-CL');
 assert.equal(resolveLocale('es-MX'), 'es-MX');
 assert.equal(resolveLocale('de-AT'), 'de-AT');
 assert.equal(resolveLocale('es-419'), 'es-419');
 
-assert.equal(defaultLocaleFor('es'), 'es-CL');
+assert.equal(defaultLocaleFor('es'), 'es-419');
 assert.equal(defaultLocaleFor('de'), 'de-DE');
 assert.equal(defaultLocaleFor('en'), 'en-US');
 assert.equal(defaultLocaleFor('ja'), 'ja-JP');
 assert.equal(defaultLocaleFor('ru'), 'ru-RU');
 
-assert.equal(selectedLocale('es-CL', {}), 'es-CL');
+assert.equal(selectedLocale('es-CL', {}), 'es-419');
 assert.equal(selectedLocale('es-CL', { es: 'es-MX' }), 'es-MX');
-assert.equal(selectedLocale('es-CL', { es: 'invalid' }), 'es-CL');
+assert.equal(selectedLocale('es-CL', { es: 'invalid' }), 'es-419');
 assert.equal(selectedLocale('de', { de: 'de-AT' }), 'de-AT');
 assert.equal(selectedLocale('en', {}), 'en-US');
 assert.equal(selectedLocale('en', { en: 'en-GB' }), 'en-GB');
@@ -105,6 +105,9 @@ for (const locale of ['es-CL', 'es-MX', 'es-419', 'de-AT', 'de-CH', 'en-US', 'en
   assert.ok(helpInstructions('detail', locale).includes(localeInterpretGuide(locale)), `detail prompt includes localeInterpretGuide for ${locale}`);
 }
 // Learner preferences & story brief priority.
+assert.match(localeGuide('es-419'), /understood throughout Latin America/);
+assert.match(localeGuide('es-419'), /Exception: when the brief or earlier chapters set the story in a specific country or include people from one, let the narration or those people use that country’s everyday words/);
+for (const locale of ['es-MX', 'es-ES', 'es-CL']) assert.doesNotMatch(localeGuide(locale), /throughout Latin America/, `${locale} keeps its own words`);
 assert.match(localeGuide('es-MX'), /unless the learner’s preferences or the story brief ask for it/);
 assert.match(localeGuide('es-MX'), /do not set the story there unless the brief asks for it/);
 assert.match(storyInstructions('Spanish', 'B1', 'Guide.', 'es-MX'), /Use languageExpectations as optional learner preferences/);
@@ -200,6 +203,9 @@ assert.equal(chooseVoice(voices, 'es-CO')?.id, 'es-cl-local', 'LatAm fallback be
 assert.equal(chooseVoice(voices, 'de-AT')?.id, 'de-at-local', 'exact Austrian voice for de-AT');
 assert.equal(chooseVoice(voices, 'de-CH')?.id, 'de-de-local', 'falls back to German voice when Swiss voice is absent');
 assert.equal(chooseVoice(voices, 'ja-JP'), null);
+
+const spainAndUs = [{ id: 'es-es-local', language: 'es-ES' }, { id: 'es-us-local', language: 'es-US' }];
+assert.equal(chooseVoice(spainAndUs, 'es-419')?.id, 'es-us-local', 'US Spanish counts as Latin American, ahead of Spain');
 
 const fallbackSpeech = { voices: async () => ({ voices: [] }) };
 const jaOpts = await prepareSpeechOptions(fallbackSpeech, 'こんにちは', 'ja');

@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-29.10';
+export const PROMPT_VERSION = '2026-12-31.2';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -20,7 +20,8 @@ export const PHOTO_INSTRUCTIONS = [
 ].join('\n');
 
 // Regional locale guidance for any language (docs/languages/README.md).
-export const localeGuide = locale => `Write for the locale ${locale}. Where everyday words, spelling, forms of address or grammar differ between regions, use the ones usual in that locale; if the code names no region, use widely understood ones. Keep the language natural and not overly informal: no heavy slang, fillers or phonetic spelling, also in dialogue, unless the learner’s preferences or the story brief ask for it. The locale sets the language, not the place: do not set the story there unless the brief asks for it.`;
+const NEUTRAL_LATIN_AMERICAN = ' Prefer words understood throughout Latin America; where countries differ, avoid terms that only some of them use. Exception: when the brief or earlier chapters set the story in a specific country or include people from one, let the narration or those people use that country’s everyday words and forms of address, enough for a reader from there to recognise them.';
+export const localeGuide = locale => `Write for the locale ${locale}. Where everyday words, spelling, forms of address or grammar differ between regions, use the ones usual in that locale; if the code names no region, use widely understood ones.${locale === 'es-419' ? NEUTRAL_LATIN_AMERICAN : ''} Keep the language natural and not overly informal: no heavy slang, fillers or phonetic spelling, also in dialogue, unless the learner’s preferences or the story brief ask for it. The locale sets the language, not the place: do not set the story there unless the brief asks for it.`;
 
 export const localeInterpretGuide = locale => `Interpret vocabulary, spelling, forms of address and grammar according to the locale ${locale}, noting regional usage in the English explanation when helpful.`;
 
@@ -191,12 +192,15 @@ export function needsLevelEdit(difficulty, check = null) {
 }
 export const DRAFT_INSTRUCTIONS = 'Reply only with a JSON object with the keys "title" (string), "story" (string) and "names" (every name used in the story, of people, animals and places, spelled as in the story, as an array of strings). The story holds the story text alone, without translations, readings, glossary or notes.';
 const FRENCH_PAST = 'Tell past events in the passé composé and the imparfait, never the passé simple.';
+// Only Spanish drafts name the region: without one they came out in Spanish from Spain, and the edits keep the draft's words.
+const draftRegion = code => baseLanguage(code) === 'es' && code.includes('-') ? localeGuide(code) : '';
 export function draftInput(input, recentNames = [], seed = '') {
   const { avoidNames } = planInput(input, 'create', '', recentNames), length = scopeLength(input.scope, input.languageCode, input.difficulty), chapter = scopeKey(input.scope) === 'chapter' ? length : null;
   const pov = seed ? draftPerspective(input.difficulty, seed) : '';
   return [`Write a story for a learner of ${input.language} at ${/^N[1-5]$/.test(input.difficulty) ? 'JLPT' : 'CEFR'} level ${input.difficulty}.`,
     input.topic ? `Prompt: ${input.topic}\nFollow the prompt, also where it differs from the lines below.` : '',
     input.languageExpectations ? `Wishes about language and style: ${input.languageExpectations}` : '',
+    draftRegion(input.languageCode),
     chapter ? `Write a chapter of up to ${chapter.scenes} short connected scenes, roughly ${chapter.range.join('–')} ${chapter.unit} in all.` : '',
     pov ? `Tell the story in ${pov}, unless the prompt asks for another perspective.` : '',
     input.language === 'French' && ['A2', 'B1'].includes(input.difficulty) ? FRENCH_PAST : '',
