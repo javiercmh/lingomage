@@ -51,6 +51,28 @@ Question: does naming the length in the draft request keep beginner scenes to on
 
 Limits: one story per case and one model; read by one AI model; Gemini and chapters were not run. The line and ranges were revised once after reading stories on these same topics, so they are no longer an independent test for this change.
 
+## B1 and N3 scene length (2026-12-31)
+
+Question: does the same line, one place and the length, keep B1 and N3 stories to the length the app shows (200–320 words, 500–900 characters)? The 36 test-topic scenes at B1 and N3 of run 2026-12-29.1 (birthday, fishing, phone; six languages) were written again: 18 with GPT-6.2 Sol (draft low, edits high) and 18 with Gemini 4 Neon (draft medium, edits high, through Antigravity). The plans were reused and no region was named, so only the scene line of the draft request differs. No request failed.
+
+| | Sol before | Sol with the line | Neon before | Neon with the line |
+| --- | --- | --- | --- | --- |
+| Drafts inside the range | 17 of 18 | 18 of 18 | 5 of 18 | 18 of 18 |
+| Finished stories inside the range | 17 of 18 | 18 of 18 | 5 of 18 | 16 of 18 |
+| Longest finished B1 story, words | 345 | 290 | 630 | 355 |
+| Finished stories that read harder than their level | 1 | 0 | 2 | 0 |
+| Stories that needed a level edit | 1 | 0 | 4 | 3 |
+| As difficult as published texts | 18 of 18 | 17 of 18 | 15 of 18 | 15 of 18 |
+| Error (MAE) | 0.51 | 0.74 | 0.87 | 0.96 |
+| Birthday stories that show the present being given | 6 of 6 | 0 of 6 | 2 of 6 | 0 of 6 |
+
+- **Neon gains most.** Its drafts lose journeys, preparations and summaries, and keep the event. Its two finished stories over the range (340 and 355 words) had drafts inside it; the level edit made them longer.
+- **Every story stays in one place**, a home counting as one, without time jumps. Read side by side, none of the new stories lost its turn or its ending.
+- **The price:** no birthday story shows the grandmother with her present. Sol's six now all weigh up gifts in one shop, and four choose a cup or mug, so they resemble each other more.
+- **Difficulty hardly moves.** The error rose by 0.22 (±0.22) per case for Sol, whose stories became slightly easier, and by 0.09 (±0.23) for Neon. Both errors stay within what published texts usually get. Neon's stories lean toward too hard, as before: by 0.83 instead of 0.78, now just past the usual 0.80.
+
+Limits: one story per case; read by one AI model that knew which side was new; no native reader. The finished prompt also names the region, which was not part of this test.
+
 ## Note density comparison (2026-11-26)
 
 Question: how do three notes selection rules (Fewer = production prompt `2026-11-26.2`; Standard; More, both with a shared closed-class skip list) and two models compare in note count, underlined share, coverage and accuracy? `scripts/compare-note-density.mjs` ran each rule with GPT-6 Luna and GPT-6.2 Sol, both low effort, with production splitting (3 parts), validation and merging, on eight frozen corpus chapters in two runs: beginners (de-A1-0, ja-N5-0, ru-A1-0, es-CL-A1-0; 44 requests) and advanced (de-C1-0, ja-N1-1, ru-C1-1, es-CL-C1-0; 80 requests). Judge: one anonymous GPT-6.2 Sol low review per model per chapter, comparing that model's three glossaries for errors, missing support for a learner who has just started the level, and redundant notes. "Underlined" is the share of `Intl.Segmenter` word tokens inside a displayed note under the reader's first-occurrence rule (`firstGlossaryMatches`); Japanese segmentation splits particles and endings, so compare its figures only within Japanese. Raw runs stay in the ignored `ai-evals/runs/`.

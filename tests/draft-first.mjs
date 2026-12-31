@@ -139,8 +139,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   const full = draftInput({ ...base, topic: 'Mia at sea', languageExpectations: 'polite speech' }, ['Mia', 'Ken']);
   assert.ok(full.includes('Prompt: Mia at sea') && full.includes('polite speech'));
   assert.doesNotMatch(full, /Scene: guide/, 'one line instead of the outline'); assert.match(full, /Give the story an ending/);
-  assert.doesNotMatch(draftInput({ ...base, difficulty: 'N3' }), /single scene/, 'only the beginner levels name a scene length');
-  for (const [languageCode, difficulty, length] of [['de-DE', 'A1', '80–135 words'], ['ja-JP', 'N5', '215–365 characters'], ['fr-FR', 'A2', '110–185 words']]) assert.ok(draftInput({ ...base, languageCode, difficulty }).includes(`roughly ${length} in all.`), difficulty);
+  for (const [languageCode, difficulty, length] of [['de-DE', 'A1', '80–135 words'], ['ja-JP', 'N5', '215–365 characters'], ['fr-FR', 'A2', '110–185 words'], ['de-DE', 'B1', '200–320 words'], ['ja-JP', 'N3', '500–900 characters']]) assert.ok(draftInput({ ...base, languageCode, difficulty }).includes(`Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly ${length} in all.`), difficulty);
   assert.match(full, /: Ken\.$/, 'recent names are avoided, except one the learner asks for');
   // Seeded POV distribution: ~25% first person at A1/N5, ~40% at A2-B1/N4-N3.
   const firstRate = level => Array.from({ length: 400 }, (_, i) => draftPerspective(level, `seed-${i}`)).filter(v => v === 'first person').length / 400;

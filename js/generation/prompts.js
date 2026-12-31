@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2026-12-31.4';
+export const PROMPT_VERSION = '2026-12-31.5';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -206,7 +206,7 @@ export function draftInput(input, recentNames = [], seed = '') {
     draftRegion(input.languageCode),
     pov ? `Tell the story in ${pov}, unless the prompt asks for another perspective.` : '',
     input.language === 'French' && ['A2', 'B1'].includes(input.difficulty) ? FRENCH_PAST : '',
-    SIMPLIFY_LEVELS.has(input.difficulty) ? `Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly ${length.range.join('–')} ${length.unit} in all.` : '',
+    `Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly ${length.range.join('–')} ${length.unit} in all.`,
     'Give the story an ending, even a partial one; other things may stay open.',
     'Choose fresh, varied everyday names rather than textbook defaults.',
     avoidNames ? `Do not use these names for people, animals or invented places: ${avoidNames.join(', ')}.` : ''].filter(Boolean).join('\n');
