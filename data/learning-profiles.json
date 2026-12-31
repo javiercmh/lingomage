@@ -349,16 +349,6 @@
       ]
     }
   },
-  "scopes": {
-    "scene": {
-      "label": "Scene",
-      "description": "One focused event in one place, with a natural stopping point."
-    },
-    "chapter": {
-      "label": "Chapter",
-      "description": "3–5 linked scenes, about three times a scene."
-    }
-  },
   "sources": {
     "CEFR": "https://www.coe.int/en/web/common-european-framework-reference-languages/level-descriptions",
     "JLPT": "https://www.jlpt.jp/e/about/levelsummary.html",

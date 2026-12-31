@@ -113,8 +113,8 @@ assert.match(localeGuide('es-MX'), /do not set the story there unless the brief 
 assert.match(storyInstructions('Spanish', 'B1', 'Guide.', 'es-MX'), /Use languageExpectations as optional learner preferences/);
 assert.match(polishInstructions('Spanish', 'es-MX'), /Follow languageExpectations and any wish about style or tone/);
 // Japanese scope guide still uses character counts for 'ja-JP'.
-assert.match(scopeGuide('scene', 'ja-JP', 'N3'), /characters/);
-assert.match(scopeGuide('scene', 'es-MX', 'B1'), /words/);
+assert.match(scopeGuide('ja-JP', 'N3'), /characters/);
+assert.match(scopeGuide('es-MX', 'B1'), /words/);
 
 // 3. Pipeline routes locale to plan, prose, polish, notes, and still runs Japanese readings / Russian script checks for full locale codes.
 {

@@ -70,7 +70,7 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   await dom.$('reader-brief-direction').dispatch('click');
   assert.equal(dom.$('reader-brief-dialog').open, true);
   assert.equal(dom.$('reader-brief-title').textContent, 'Chapter 2');
-  assert.equal(dom.$('reader-brief-subtitle').textContent, 'B1 · Chapter');
+  assert.equal(dom.$('reader-brief-subtitle').textContent, 'B1', 'the level alone, whatever length an older version was written in');
   assert.equal(dom.$('reader-brief-goal-full').textContent, 'Dative');
   assert.equal(dom.$('reader-brief-direction-heading').textContent, 'Story direction');
   assert.equal(dom.$('reader-brief-direction-full').textContent, 'Marta finds the writer');
@@ -139,7 +139,7 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
     createChapterLoading: cards.createChapterLoading, releaseSavedInference: req.releaseSavedInference,
     releaseInvalidReaderResponse: req.releaseInvalidReaderResponse, levelDefinition: () => ({ id: 'B1' }), guideFor: () => 'Guide',
     readingDescription: () => 'Reading', profileSnapshot: () => ({}), estimateFor: () => null, operationPlan: () => ({}),
-    fillLevelOptions: select => { select.value = 'B1'; }, fillScopeOptions: input => { input.value = 'scene'; },
+    fillLevelOptions: select => { select.value = 'B1'; }, describeLength: () => {},
     aiSession: { run: fn => fn() },
     runContentOperation: async spec => {
       const op = { ...spec, result: JSON.parse(await readerAi(spec.kind, spec.input)), id: 'op-' + Math.random(), promptVersion: 'test', createdAt: 'test' };
@@ -175,8 +175,8 @@ const createReaderRequests = await loadFactory('js/reader/reader-requests.js', '
   assert.equal(requested.prompt, 'Past tenses', 'the unchanged story idea is sent once, as the topic, not again in the request');
   assert.equal(requested.topic, 'A bookshop mystery');
   assert.equal(story.chapters[0].versions.at(-1).prompt, 'Past tenses', 'and it is not saved as the chapter\u2019s own request, so the chip still shows it as the story idea');
-  const order = ['id="reader-edit-dialog"', 'id="reader-prompt"', 'id="reader-edit-options"', 'id="reader-level"', 'id="reader-scope-group"', 'id="reader-edit-submit"'].map(part => html.indexOf(part));
-  assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), 'the sheet asks for the request first and folds level and scope into one row');
+  const order = ['id="reader-edit-dialog"', 'id="reader-prompt"', 'id="reader-edit-options"', 'id="reader-level"', 'id="reader-edit-submit"'].map(part => html.indexOf(part));
+  assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), 'the sheet asks for the request first and folds the level into one row');
   assert.ok(html.indexOf('id="reader-edit-dialog"') < html.indexOf('id="continue-choice-dialog"'), 'Back closes the last open dialog in the page, and the choice can open above the request sheet');
   console.log('PASS Continue and Rewrite send no goal; Rewrite moves an old one into the request');
 }

@@ -13,7 +13,7 @@ The LANG-008 prompt-contract test checks scene vocabulary guidance in planning a
 | Canonical text distinct from readings; kanji-only ruby | Adopted | Plain text remains authoritative for copy, speech and offsets. Display normalization never rewrites saved annotations. |
 | App-owned Japanese spans and contextual readings | Adopted | Separate occurrence IDs, contextual kana, exact coverage and UTF-16 offsets prevent model-owned annotation boundaries. Stories and examples use this pipeline. |
 | Mandatory Japanese glossary-headword readings | Rejected | Keep current word-note headword presentation unchanged; only title, story and examples receive readings. |
-| Fixed 100–150 words / 8–12 Japanese sentences | Adapted | Retired by PED-004 during integration: scene/chapter narrative scope replaces numerical quotas; technical bounds remain active. |
+| Fixed 100–150 words / 8–12 Japanese sentences | Adapted | Retired by PED-004 during integration: one scene per chapter replaces numerical quotas; technical bounds remain active. |
 | Japanese without romaji; Russian Cyrillic without Latin transliteration | Adopted | Script checks include canonical title, story, headwords/forms and examples; names use the target script. Text the learner imports is exempt: it stays as written. |
 | Unconditional Russian stress-mark ban | Rejected | Default normal spelling in prose and examples, with stress allowed on request. Russian vocabulary notes annotate headword stress separately. The validator does not claim to infer learner intent or linguistic correctness. |
 | Exact real story forms; no substring coverage trick | Adopted | Notes use the same exact forms and word-boundary matching as reader underlines; generated notes also name their occurrences (LANG-010). |
@@ -47,7 +47,7 @@ Structural validity cannot establish whether a concept is new, whether a reading
 
 ## Integration decision — 2026-10-13
 
-LANG-001 is explicitly retired by the learner-requested [PED-004](../pedagogy/PED-004-level-guided-generation.md) decision to remove numerical length quotas. Since 2026-11-26 the writer gets soft length ranges with the Scene and Chapter structure; they are prompt guidance only and LANG-001 remains retired. Short and longer valid content are now accepted within LANG-004 technical maxima. Other registered safeguards remain active and tested. Generation adds a durable language-planning stage before prose; Japanese reading extraction and exact occurrence-ID coverage remain app-owned. Inline notes display once per explanation per chapter version, while validation still checks every form. This integration adds no certification or effectiveness claim.
+LANG-001 is explicitly retired by the learner-requested [PED-004](../pedagogy/PED-004-level-guided-generation.md) decision to remove numerical length quotas. Since 2026-11-26 the writer gets soft length ranges with the scene structure; they are prompt guidance only and LANG-001 remains retired. Short and longer valid content are now accepted within LANG-004 technical maxima. Other registered safeguards remain active and tested. Generation adds a durable language-planning stage before prose; Japanese reading extraction and exact occurrence-ID coverage remain app-owned. Inline notes display once per explanation per chapter version, while validation still checks every form. This integration adds no certification or effectiveness claim.
 
 
 ## Separate notes — 2026-10-13

@@ -340,7 +340,6 @@ const assert = require('node:assert/strict');
     }));
 
     $('reader-level').value = 'A1';
-    $('reader-scope').value = 'scene';
     $('reader-edit-dialog').dataset = { mode: 'continue' };
     $('reader-prompt').value = '';
     const submit = () => $('reader-edit-submit').dispatch('click');

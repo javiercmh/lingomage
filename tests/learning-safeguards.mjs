@@ -4,7 +4,7 @@ import { bindGeneration } from './support/controllers.mjs';
 import { failureInfo, recoverySummary, operationLabel, discardFailureMessage } from '../js/generation/generation-errors.js';
 import { progressSummary } from '../js/generation/generation-progress.js';
 import { pendingRequests } from '../js/generation/generation-pipeline.js';
-import { scopeHelper } from '../js/generation/scope-helper.js';
+import { lengthHelper } from '../js/generation/length-helper.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -22,28 +22,24 @@ const story = (language='de', length='short') => {
   const token=language==='ru' ? 'город' : language==='es-CL' ? 'ciudad' : 'Stadt';
   return {title:token,story:Array(count).fill(token).join(' '),glossary:[{word:token,meaning:'city',forms:[token]}]};
 };
-// Scope guidance (PED-004): structure first plus a soft length range by level band; nothing validates length.
+// Scope guidance (PED-004): every chapter is one scene, structure first plus a soft length range by level band; nothing validates length.
 {
-  const scene = prompts.scopeGuide('scene', 'de', 'A1'), chapter = prompts.scopeGuide('chapter', 'de', 'A1');
+  const {scopeGuide} = prompts, scene = scopeGuide('de', 'A1');
   assert.ok(scene.startsWith('Scene: one place') && scene.includes('80–135 words') && scene.includes('soft guide, not a quota'));
-  assert.ok(chapter.startsWith('Chapter: three short connected scenes') && chapter.includes('240–400 words'));
-  assert.ok(prompts.scopeGuide('chapter', 'ja', 'N5').includes('650–1,100 characters'), 'Japanese counts characters');
-  assert.match(prompts.scopeGuide('scene','de','A2'), /110–185 words/);
-  assert.match(prompts.scopeGuide('scene','ja','N4'), /300–500 characters/);
-  assert.match(prompts.scopeGuide('chapter','ja','N4'), /800–1,350 characters/);
-  assert.match(prompts.scopeGuide('scene','en','B1'), /200–320 words/);
-  assert.ok(prompts.scopeGuide('scene', 'ru', 'C1').includes('400–600 words') && prompts.scopeGuide('chapter', 'es-CL', 'B2').includes('800–1,200 words'));
-  assert.equal(prompts.scopeGuide('longer', 'de', 'A1'), chapter, 'saved Longer passage reads as Chapter');
+  assert.ok(scopeGuide('ja', 'N5').includes('215–365 characters'), 'Japanese counts characters');
+  assert.match(scopeGuide('de','A2'), /110–185 words/);
+  assert.match(scopeGuide('ja','N4'), /300–500 characters/);
+  assert.match(scopeGuide('en','B1'), /200–320 words/);
+  assert.match(scopeGuide('es-CL','B2'), /250–400 words/);
+  assert.match(scopeGuide('ru','C1'), /400–600 words/);
   // The learner sees the length the prompt asks for.
-  for (const [language, level] of [['de','A1'],['de','A2'],['es','B1'],['en','B2'],['ru','C2'],['ja','N5'],['ja','N4'],['ja','N3'],['ja','N1']]) for (const scope of ['scene','chapter']) {
-    const raw = scopeHelper({description: 'General', scope, language, difficulty: level}), shown = raw.replaceAll('\u2060', '').replaceAll('\u00a0', ' ');
-    assert.match(raw, /, about\u00a0\u2060[\d,]+\u2060–\u2060[\d,]+\u2060\u00a0(words|characters)\.$/, 'a wrapped line keeps the length whole');
-    const length = /roughly ([\d,]+–[\d,]+ (?:words|characters));/.exec(prompts.scopeGuide(scope, language, level))[1];
-    assert.ok(shown.endsWith(`, about ${length}.`), `${language} ${level} ${scope}: ${shown}`);
+  for (const [language, level] of [['de','A1'],['de','A2'],['es','B1'],['en','B2'],['ru','C2'],['ja','N5'],['ja','N4'],['ja','N3'],['ja','N1']]) {
+    const raw = lengthHelper({language, difficulty: level}), shown = raw.replaceAll('\u2060', '').replaceAll('\u00a0', ' ');
+    assert.match(raw, /^Length: about\u00a0\u2060[\d,]+\u2060–\u2060[\d,]+\u2060\u00a0(words|characters)\.$/, 'a wrapped line keeps the length whole');
+    const length = /roughly ([\d,]+–[\d,]+ (?:words|characters));/.exec(scopeGuide(language, level))[1];
+    assert.equal(shown, `Length: about ${length}.`, `${language} ${level}`);
   }
-  assert.match(scopeHelper({description: 'General', scope: 'chapter', language: 'de', difficulty: 'A2'}), /^3 linked/);
-  assert.match(scopeHelper({description: 'General', scope: 'chapter', language: 'de', difficulty: 'B1'}), /^3–5 linked/);
-  assert.equal(scopeHelper({description: 'General', scope: 'chapter', language: 'de', difficulty: ''}), 'General', 'no level, no length');
+  assert.equal(lengthHelper({language: 'de', difficulty: ''}), '', 'no level, no length');
   assert.deepEqual(['A1','N4','B1','N2','C2','N1'].map(prompts.levelBand), ['beginner','beginner','intermediate','intermediate','advanced','advanced']);
 }
 // PED-004 retires numerical length quotas as validation; technical bounds still apply.
@@ -240,7 +236,7 @@ print(Handler.mock_readings(SimpleNamespace(server=SimpleNamespace(workspace=Pat
 attachReadings(japaneseFixture.content,fixturePlan,fixtureReadings);
 // UI recovery must work for a fresh Create operation with no reader status.
 const boxes=new Map();const box=id=>{if(!boxes.has(id)){const b=element('section');b.hidden=true;b.dataset={};b.after=()=>{};boxes.set(id,b);}return boxes.get(id);};
-const recovery={createProgressView(){return {querySelector(){return null;}};},pendingRequests,progressSummary,createProgressRoot(){return {};},paintProgress(){},failureInfo,recoverySummary,operationLabel,discardFailureMessage,LANGUAGES:{},appendFailureDetails(){},pipeline:{records:[{kind:'create',stage:'readings'}],busy:true},readerGeneration:null,state:{readerId:null},$:box,document:{createElement:element},renderReaderGeneration(){},resumeCheckpoint(){},setScopeDisabled(){},creatingStory:false,resumedCreateCard:false,renderChapterRequest(){},paintChapterProgress(){},createChapterLoading:kind=>({kind,removed:false,remove(){this.removed=true;},querySelector:()=>({append(){}}),classList:{add(){}}})};
+const recovery={createProgressView(){return {querySelector(){return null;}};},pendingRequests,progressSummary,createProgressRoot(){return {};},paintProgress(){},failureInfo,recoverySummary,operationLabel,discardFailureMessage,LANGUAGES:{},appendFailureDetails(){},pipeline:{records:[{kind:'create',stage:'readings'}],busy:true},readerGeneration:null,state:{readerId:null},$:box,document:{createElement:element},renderReaderGeneration(){},resumeCheckpoint(){},creatingStory:false,resumedCreateCard:false,renderChapterRequest(){},paintChapterProgress(){},createChapterLoading:kind=>({kind,removed:false,remove(){this.removed=true;},querySelector:()=>({append(){}}),classList:{add(){}}})};
 // The production recovery factory; runtime is the fixture itself, so recovery.pipeline and recovery.readerGeneration are the shared bindings.
 recovery.runtime=recovery;globalThis.document=recovery.document;Object.assign(recovery,createCheckpointRecovery(deps(recovery)));recovery.renderCheckpointRecovery();
 assert.equal(box('generation-status').textContent,'Adding kanji readings…');assert.equal(box('checkpoint-recovery-reader').hidden,true);

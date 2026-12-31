@@ -737,8 +737,6 @@ class Handler(SimpleHTTPRequestHandler):
             'es-CL': ('Una tarde tranquila', 'Sofía sale a caminar por el barrio. Pasa por una feria y compra pan y palta. Después se junta con una amiga en una plaza. Conversan un rato y miran el cielo. Cuando baja el sol, vuelven a casa contentas.'),
         }
         title, story = samples.get(code, samples['de'])
-        repetitions = {'scene': 1, 'chapter': 2, 'longer': 2}.get(data.get('scope'), 1)
-        story = '\n\n'.join([story] * repetitions)
         notes = {
             'de': [('Ausflug', 'outing', 'Ausflug'), ('Markt', 'market', 'Markt')],
             'en': [('outing', 'a short trip taken for enjoyment', 'outing'), ('stroll', 'to walk slowly and comfortably', 'stroll')],
@@ -807,12 +805,12 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def draft_request(text):
-    """The first draft of a new story (A1 to B1, N5 to N3) is asked for in plain words, not JSON: read its language and scope."""
+    """The first draft of a new story (A1 to B1, N5 to N3) is asked for in plain words, not JSON: read its language."""
     match = re.match(r'Write a story for a learner of (\w+) at ', str(text or ''))
     if not match:
         return {}
     codes = {'German': 'de', 'English': 'en', 'Japanese': 'ja', 'Russian': 'ru', 'Spanish': 'es-CL', 'French': 'fr'}
-    return {'languageCode': codes.get(match[1], 'de'), 'scope': 'chapter' if '\nWrite a chapter ' in text else 'scene'}
+    return {'languageCode': codes.get(match[1], 'de')}
 
 
 def fixture_language(code):

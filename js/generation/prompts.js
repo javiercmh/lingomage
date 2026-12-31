@@ -195,16 +195,15 @@ const FRENCH_PAST = 'Tell past events in the passé composé and the imparfait, 
 // Only Spanish drafts name the region: without one they came out in Spanish from Spain, and the edits keep the draft's words.
 const draftRegion = code => baseLanguage(code) === 'es' && code.includes('-') ? localeGuide(code) : '';
 export function draftInput(input, recentNames = [], seed = '') {
-  const { avoidNames } = planInput(input, 'create', '', recentNames), length = scopeLength(input.scope, input.languageCode, input.difficulty), chapter = scopeKey(input.scope) === 'chapter' ? length : null;
+  const { avoidNames } = planInput(input, 'create', '', recentNames), length = chapterLength(input.languageCode, input.difficulty);
   const pov = seed ? draftPerspective(input.difficulty, seed) : '';
   return [`Write a story for a learner of ${input.language} at ${/^N[1-5]$/.test(input.difficulty) ? 'JLPT' : 'CEFR'} level ${input.difficulty}.`,
     input.topic ? `Prompt: ${input.topic}\nFollow the prompt, also where it differs from the lines below.` : '',
     input.languageExpectations ? `Wishes about language and style: ${input.languageExpectations}` : '',
     draftRegion(input.languageCode),
-    chapter ? `Write a chapter of up to ${chapter.scenes} short connected scenes, roughly ${chapter.range.join('–')} ${chapter.unit} in all.` : '',
     pov ? `Tell the story in ${pov}, unless the prompt asks for another perspective.` : '',
     input.language === 'French' && ['A2', 'B1'].includes(input.difficulty) ? FRENCH_PAST : '',
-    !chapter && SIMPLIFY_LEVELS.has(input.difficulty) ? `Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly ${length.range.join('–')} ${length.unit} in all.` : '',
+    SIMPLIFY_LEVELS.has(input.difficulty) ? `Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly ${length.range.join('–')} ${length.unit} in all.` : '',
     'Give the story an ending, even a partial one; other things may stay open.',
     'Choose fresh, varied everyday names rather than textbook defaults.',
     avoidNames ? `Do not use these names for people, animals or invented places: ${avoidNames.join(', ')}.` : ''].filter(Boolean).join('\n');
@@ -433,39 +432,32 @@ export function planInput(input, kind, seed, recentNames = []) {
   };
 }
 
-// Scope guidance sent as scopeDescription (PED-004): structure first, with a soft length range by level band.
-// Ranges come from the 2026-11-26 scope comparison, where structure alone made chapters only ~1.6x a scene and
-// structure plus ranges ~2.7x. Beginner scenes end at the length of a typical published text of the level, with 2.7
-// Japanese characters to a word (scripts/evaluation/scene-lengths.mjs). Japanese counts characters. Guidance only: no
-// length is validated.
-const SCOPE_STRUCTURE = {
-  scene: 'Scene: one place and one continuous stretch of time, built around a single focused event. No scene breaks or time jumps.',
-  chapter: 'Chapter: three to five connected scenes, each with its own place, time or step in the action, linked by short transitions, building one development. Clearly longer than a single scene.'
+// Sent as scopeDescription (PED-004): every chapter is one scene, structure first, with a soft length range by level band.
+// Beginner scenes end at the length of a typical published text of the level, with 2.7 Japanese characters to a word
+// (scripts/evaluation/scene-lengths.mjs). Japanese counts characters. Guidance only: no length is validated.
+const SCENE = 'Scene: one place and one continuous stretch of time, built around a single focused event. No scene breaks or time jumps.';
+const LENGTHS = {
+  introductory: { words: [80, 135], characters: [215, 365] },
+  beginner: { words: [110, 185], characters: [300, 500] },
+  B1: { words: [200, 320] },
+  intermediate: { words: [250, 400], characters: [500, 900] },
+  advanced: { words: [400, 600], characters: [900, 1400] }
 };
-const SCOPE_RANGES = {
-  introductory: { scene: { words: [80, 135], characters: [215, 365] }, chapter: { words: [240, 400], characters: [650, 1100] } },
-  beginner: { scene: { words: [110, 185], characters: [300, 500] }, chapter: { words: [300, 500], characters: [800, 1350] } },
-  B1: { scene: { words: [200, 320] }, chapter: { words: [600, 1000] } },
-  intermediate: { scene: { words: [250, 400], characters: [500, 900] }, chapter: { words: [800, 1200], characters: [1800, 2800] } },
-  advanced: { scene: { words: [400, 600], characters: [900, 1400] }, chapter: { words: [1200, 2000], characters: [2800, 4500] } }
-};
+// Saved with every version. Until 2026-12-31 a learner could also choose 'chapter' (three to five scenes; once 'longer'),
+// so older versions carry those and their timings are kept apart (generation-timing.js).
+export const CHAPTER_SCOPE = 'scene';
 export const levelBand = difficulty => /^(A1|A2|N5|N4)$/.test(difficulty) ? 'beginner' : /^(B1|B2|N3|N2)$/.test(difficulty) ? 'intermediate' : 'advanced';
 // Every part has an end, though not everything has to close (PED-004).
 const ENDING = 'Give it an ending: by the last lines, what the turn set going reaches an outcome, even a partial one. Other things may stay open, unless the learner’s brief says how it should end.';
-const scopeKey = scope => scope === 'chapter' || scope === 'longer' ? 'chapter' : 'scene';
-// Also shown to the learner under Reading scope (scope-helper.js), so both name the same length. scenes is the most a part has.
-export function scopeLength(scope, languageCode, difficulty) {
-  const key = scopeKey(scope);
-  const band = introductory(difficulty) ? 'introductory' : difficulty === 'B1' ? 'B1' : levelBand(difficulty);
-  const ranges = SCOPE_RANGES[band][key], unit = baseLanguage(languageCode) === 'ja' && ranges.characters ? 'characters' : 'words';
-  return { range: ranges[unit], unit, scenes: key === 'scene' ? 1 : SIMPLIFY_LEVELS.has(difficulty) ? 3 : 5 };
+// Also shown to the learner under Reading level (length-helper.js), so both name the same length.
+export function chapterLength(languageCode, difficulty) {
+  const ranges = LENGTHS[introductory(difficulty) ? 'introductory' : difficulty === 'B1' ? 'B1' : levelBand(difficulty)];
+  const unit = baseLanguage(languageCode) === 'ja' && ranges.characters ? 'characters' : 'words';
+  return { range: ranges[unit], unit };
 }
-export function scopeGuide(scope, languageCode, difficulty) {
-  const key = scopeKey(scope), { range, unit, scenes } = scopeLength(scope, languageCode, difficulty);
-  const structure = scenes === 3
-    ? 'Chapter: three short connected scenes in one simple development, with the same small cast.'
-    : SCOPE_STRUCTURE[key];
-  return `${structure} ${ENDING} Aim for roughly ${range.map(number => number.toLocaleString('en-US')).join('–')} ${unit}; this is a soft guide, not a quota.`;
+export function scopeGuide(languageCode, difficulty) {
+  const { range, unit } = chapterLength(languageCode, difficulty);
+  return `${SCENE} ${ENDING} Aim for roughly ${range.map(number => number.toLocaleString('en-US')).join('–')} ${unit}; this is a soft guide, not a quota.`;
 }
 
 // Vocabulary notes after prose.

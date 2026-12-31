@@ -7,26 +7,24 @@ import {parseWordLevels} from '../js/analysis/word-levels.js';
 import {RUNS, BASELINES, BASELINE_FORMAT, baselineCases, currentBaseline, SETS, setOf, topicOf, fileOf, benchmarkCases, currentPrompts, loadRuns, matchesCurrent, orderedPairs, scoreStories, rankOf, spread, readerLevel, styleTable, loadReference, loadReaders} from '../scripts/evaluation/story-benchmark.mjs';
 
 const cases = benchmarkCases();
-const scenes = cases.filter(item => item.input.scope === 'scene');
-assert.deepEqual(SETS.map(set => scenes.filter(item => setOf(item) === set).length), [252, 72, 216], 'six languages at six levels, with seven validation topics, two stress and six test topics');
+assert.deepEqual(SETS.map(set => cases.filter(item => setOf(item) === set).length), [252, 72, 216], 'six languages at six levels, with seven validation topics, two stress and six test topics');
 assert.equal(new Set(cases.map(item => item.id)).size, cases.length);
 assert.deepEqual(['de-A1', 'es-B1-letter', 'ja-N5-bus', 'ja-N4-chapter', 'ru-C2-parcel'].map(id => [setOf({id}), topicOf({id})]), [['validation', 'tickets'], ['validation', 'letter'], ['test', 'bus'], ['validation', 'chapter'], ['stress', 'parcel']]);
 assert.deepEqual([fileOf('de-A1'), fileOf('de-A1', 2)], ['de-A1.json', 'de-A1.2.json'], 'a second copy never replaces the first');
-const chapters = cases.filter(item => item.input.scope === 'chapter');
-assert.equal(chapters.length, 12, 'one chapter per language at A2 or N4 and at B1 or N3');
-assert.ok(chapters.every(item => item.id.endsWith('-chapter') && item.input.scopeDescription.startsWith('Chapter:')));
+assert.ok(cases.every(item => item.input.scope === 'scene' && item.input.scopeDescription.startsWith('Scene: one place')));
 assert.ok(cases.every(item => rankOf(item.level) >= 0 && item.input.levelDescription && (item.method ? !item.instructions && item.draft && item.languageEdit && !item.plan.includes('story holds the facts') : item.instructions.includes(item.level))));
 assert.deepEqual([...new Set(cases.filter(item => item.method).map(item => item.level))].sort(), ['A1', 'A2', 'B1', 'N3', 'N4', 'N5']);
 const current = currentPrompts();
 assert.ok(matchesCurrent({...current, cases: cases.slice(0, 12)}, current), 'added cases leave a run current');
 assert.ok(!matchesCurrent({...current, plan: 'other'}, current) && !matchesCurrent({...current, cases: [{...cases[0], draft: 'other'}]}, current), 'a changed prompt does not match');
+assert.ok(matchesCurrent({...current, cases: [cases[0], {id: 'de-A2-chapter', input: {scope: 'chapter'}}]}, current), 'a retired chapter of several scenes does not make a run outdated');
 
-// The one-prompt control: one case per scene, with the same id, and nothing in the request but language, level and topic.
+// The one-prompt control: one per case, with the same id, and nothing in the request but language, level and topic.
 {
   const controls = baselineCases();
-  assert.deepEqual(controls.map(item => item.id), scenes.map(item => item.id), 'every scene, same ids, no chapters');
+  assert.deepEqual(controls.map(item => item.id), cases.map(item => item.id), 'every case, same ids');
   for (const item of controls) {
-    const scene = scenes.find(other => other.id === item.id);
+    const scene = cases.find(other => other.id === item.id);
     assert.equal(item.request, `Write a story for a learner of ${scene.input.language} at ${item.level.startsWith('N') ? 'JLPT' : 'CEFR'} level ${item.level}. Topic: ${scene.input.topic}`);
     assert.equal(item.instructions, BASELINE_FORMAT);
   }
@@ -40,7 +38,7 @@ const story = (language, level, windowZipf) => ({language, level, features: {win
 assert.deepEqual(orderedPairs([story('de', 'A1', 5.7), story('de', 'B1', 5.5), story('de', 'C1', 5.6), story('ja', 'N1', 5), story('ru', 'A1', null), story('ru', 'C1', 5)], 'windowZipf'), {correct: 2, total: 3, c1c2: {correct: 0, total: 0}}, 'same language only; missing values left out; lower Zipf is harder');
 assert.deepEqual(orderedPairs([story('de', 'B2', 5.7), story('de', 'C1', 5.5), story('de', 'C2', 5.6), story('ja', 'N1', 5.5), story('ja', 'C2', 5)], 'windowZipf'), {correct: 2, total: 2, c1c2: {correct: 1, total: 2}}, 'C1 or N1 against C2 is counted apart');
 
-assert.equal(orderedPairs([story('de', 'A2', 5), {...story('de', 'B1', 4), scope: 'chapter'}], 'windowZipf').total, 0, 'chapters are not compared with scenes');
+assert.equal(orderedPairs([story('de', 'A2', 5), {...story('de', 'B1', 4), scope: 'chapter'}], 'windowZipf').total, 0, 'saved chapters of several scenes are not compared with scenes');
 
 // Style measures: speech apart from narration, neighbouring sentences that share a content word, what repeats between stories.
 {

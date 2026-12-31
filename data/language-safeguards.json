@@ -6,10 +6,10 @@
       "id": "LANG-001",
       "status": "retired",
       "enforcement": "deterministic",
-      "requirement": "Numerical story-length quotas retired by PED-004: learner selects narrative scope independently of standardized reading target.",
+      "requirement": "Numerical story-length quotas retired by PED-004: every chapter is one scene, with a soft length range for its level.",
       "implementation": "js/generation/learning-validation.js",
       "test": "tests/learning-safeguards.mjs",
-      "limitation": "Technical output bounds remain active under LANG-004; narrative scope is prompt guidance."
+      "limitation": "Technical output bounds remain active under LANG-004; the scene and its length are prompt guidance."
     },
     {
       "id": "LANG-002",

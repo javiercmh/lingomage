@@ -18,17 +18,16 @@ for (const name of Object.keys(base)) {
   assert.equal(app.el('storage-recovery').hidden, true, `${name} missing starts normally`);
 }
 
-// The line under Reading scope names the length for the language and level, and follows a change to any of the three.
+// The line under Reading level names the length for the language and level, and follows a change to either.
 app = await bootApp({files: {...base, 'data/settings.json': '{"targetLanguages":{"de":"enabled","ja":"enabled"},"standardizedLevels":{"de":"A1","ja":"N5"}}'}});
 {
   assert.equal(app.el('settings-languages-link-summary').textContent, 'German, Japanese');
-  const helper = () => app.el('scope-description').textContent.replaceAll('\u2060', '').replaceAll('\u00a0', ' ');
+  const helper = () => app.el('difficulty-length').textContent.replaceAll('\u2060', '').replaceAll('\u00a0', ' ');
   const choose = (id, value) => { app.el(id).value = value; app.dispatch(id, 'change'); };
   choose('language', 'de'); assert.match(helper(), /80–135 words/);
-  app.click(app.buttonWithText(app.el('reading-scope-group'), 'Chapter')); assert.match(helper(), /240–400 words/);
-  choose('difficulty', 'C1'); assert.match(helper(), /1,200–2,000 words/);
-  choose('language', 'ja'); assert.match(helper(), /650–1,100 characters/);
-  choose('difficulty', ''); assert.doesNotMatch(helper(), /words|characters/);
+  choose('difficulty', 'C1'); assert.match(helper(), /400–600 words/);
+  choose('language', 'ja'); assert.match(helper(), /215–365 characters/);
+  choose('difficulty', ''); assert.equal(app.el('difficulty-length').hidden, true, 'no level, no length');
 }
 
 // Malformed and blank stores block work, name the file, preserve the bytes, and Retry loading reloads once nothing is in flight.

@@ -49,7 +49,7 @@ Design guidelines are in [`DESIGN.md`](../../DESIGN.md); pipeline and storage in
 
 - Create leads with one combined story idea and topics brief (genre, tone, format, vocabulary domains, situations, grammar concepts, expressions), in English, the target language or both; the app does not promise to correct learner writing. Older stories keep separate topic and practice values.
 - Each chapter or rewrite gets its own glossary and carries forward the original topics and learner context. Chapters advance the narrative and leave a natural reason to continue unless closure is requested.
-- Blank Continue proceeds naturally; blank Rewrite retells the main events and narrative role. The actual empty prompt is saved; no instructions are invented. Paths: [PED-003](PED-003-story-memory-and-paths.md). Levels and scope: [PED-004](PED-004-level-guided-generation.md).
+- Blank Continue proceeds naturally; blank Rewrite retells the main events and narrative role. The actual empty prompt is saved; no instructions are invented. Paths: [PED-003](PED-003-story-memory-and-paths.md). Levels and length: [PED-004](PED-004-level-guided-generation.md).
 
 ## Evidence and limits
 

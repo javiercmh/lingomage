@@ -22,7 +22,7 @@
 
 Official orientation sources (stable keys `councilEuropeCEFRLevels`, `jlptLevelSummary`, `spbpuTORFLLevels`): [CEFR levels and self-assessment](https://www.coe.int/en/web/common-european-framework-reference-languages/level-descriptions), [JLPT reading summaries](https://www.jlpt.jp/e/about/levelsummary.html), [TORFL terminology](https://english.spbstu.ru/education/programs/short-term-programs/russian-language-studies/testing-center-russian-as-foreign-language/). CEFR webpage and retrieved official search excerpts were reviewed; JLPT summary full-page fetch timed out. [JLPT FAQ](https://www.jlpt.jp/e/faq/) explains that exhaustive vocabulary/grammar specifications are not published. The app's English summaries paraphrase expectations; they are not official scored instruments or official curricula.
 
-A two-call language-plan/writing pipeline, maximum five practice vocabulary candidates and two grammar focuses, and Scene/Chapter scopes (Longer passage retired) are product assumptions. No cited study validates those counts or stages. Removing the former story-length quota gives context room to develop; it is not a research claim that longer or unrestricted texts are better. Candidates may be omitted to preserve natural prose. There is no reader-feedback or automatic advancement feature.
+A two-call language-plan/writing pipeline, maximum five practice vocabulary candidates and two grammar focuses, and one scene per chapter are product assumptions. No cited study validates those counts or stages. Removing the former story-length quota gives context room to develop; it is not a research claim that longer or unrestricted texts are better. Candidates may be omitted to preserve natural prose. There is no reader-feedback or automatic advancement feature.
 
 ## Scene-specific vocabulary
 
@@ -39,7 +39,7 @@ Consensus search records; abstracts only unless stated.
 - More reading of the same story gives more encounters: a book-length treatment produced more incidental word learning and a higher pick-up rate than shorter tasks (`horstCobbMeara1998ClockworkOrange`); number of exposures was the strongest predictor of learning while reading five novel chapters (`godfroidEtAl2017NaturalReading`); words met fewer than eight times in a graded reader were not retained after three months (`waringTakaki2003GradedReader`). Learning across several sessions helped delayed retention (`webbEtAl2023IncidentalMetaAnalysis`), which favours a story continued over chapters.
 - Short texts: one small study of 7th graders and one conference paper on AI-generated texts favour shorter passages; weak evidence.
 - Language models follow vague length instructions poorly and degrade on longer targets (`zhangEtAl2025LIFEBench`, preprint); plain prompts met strict length targets under 30% of the time (`xieLee2025ExactLength`, preprint).
-- No study sets a chapter length for language learners. The app pairs structure with a soft range so Chapter is reliably longer than Scene without a validated quota; the ranges are product choices, except for beginner scenes since 2026-12-29 (next section).
+- No study sets a chapter length for language learners. The app wrote two lengths, Scene and Chapter, until 2026-12-31 and writes only scenes since (owner decision, not evidence that shorter is better); it pairs the structure with a soft range, not a validated quota. The ranges are product choices, except for beginner scenes since 2026-12-29 (next section).
 
 ## Beginner scene lengths (2026-12-29)
 

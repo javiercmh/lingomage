@@ -7,7 +7,7 @@ What LingoMage does now, its confirmed requirements and its defaults. Design gui
 | Area | Feature | Decision |
 | --- | --- | --- |
 | First launch | Display language, then a short tutorial story that teaches notes and explanations and sets one or several learning languages, a level for each and an AI service; can be replayed from Settings | [`DESIGN.md`](../../DESIGN.md#first-launch) |
-| Create | Story from an optional story idea (any language mix), level and scope; while no AI service is connected or no story model is chosen, a card that leads to the setup | [PED-002](../pedagogy/PED-002-contextual-reading-support.md), [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
+| Create | Story from an optional story idea (any language mix) and level; while no AI service is connected or no story model is chosen, a card that leads to the setup | [PED-002](../pedagogy/PED-002-contextual-reading-support.md), [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
 | Story generation | Story practice based on the learner’s writing. Likely errors in target-language prompts guide which correct forms appear in the story. | [PED-004](../pedagogy/PED-004-level-guided-generation.md#decisions) |
 | Levels | One self-selected standardized reading level per language, per-story override | [PED-004](../pedagogy/PED-004-level-guided-generation.md) |
 | Reader | Canonical text, furigana (Japanese), text size, vocabulary notes at first occurrence | [PED-002](../pedagogy/PED-002-contextual-reading-support.md) |
@@ -38,7 +38,7 @@ Stories can be shared from the reader or Library: canonical chapter or selected-
 
 ## Defaults (product assumptions)
 
-- Scope Scene (default) or Chapter. The approximate length for the chosen language and level is shown with it; it is a soft target, not a quota ([ranges](../pedagogy/PED-004-level-guided-generation.md)).
+- One length per level, with nothing to choose: every chapter is one scene, and a story gets longer by continuing it. The approximate length for the chosen language is shown under the reading level; it is a soft target, not a quota ([ranges](../pedagogy/PED-004-level-guided-generation.md)).
 - New stories from A1 to B1 and N5 to N3 are drafted freely while the language plan is made, then edited twice at most: once to work in the planned words that fit, and once more only when the level check finds the text outside its level. Continue and Rewrite plan first at every level.
 - At C1, C2 and N1, a second writing request makes the chapter's language richer; it adds about 20 seconds. C2 stories differ from C1 in voice, register and unstated meaning, not in rarer words.
 - Language plan of up to five vocabulary candidates and two grammar focuses, possibly none. Mistakes in an idea written in the language being learned choose these focuses first; they are never shown or corrected ([PED-004](../pedagogy/PED-004-level-guided-generation.md)).

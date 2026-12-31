@@ -340,7 +340,7 @@ console.log('PASS polish stage: every level, level-check findings, English story
 {
   const {scopeGuide, storyInstructions, planInstructions} = await import('../js/generation/prompts.js');
   for (const level of ['A1', 'B1', 'C2']) {
-    for (const scope of ['scene', 'chapter']) assert.match(scopeGuide(scope, 'de', level), /Give it an ending.*even a partial one\. Other things may stay open/);
+    assert.match(scopeGuide('de', level), /Give it an ending.*even a partial one\. Other things may stay open/);
     assert.match(storyInstructions('German', level, 'Guide.'), /satisfying ending as scopeDescription requires/);
     assert.match(planInstructions('', 'en', level), /The last event is the outcome of the turn/);
   }

@@ -77,7 +77,6 @@ assert.match(appJs, /name === 'settings' \|\| name === 'insights' \? 'profile'/,
     LANGUAGES: { ja: 'Japanese' },
     state: { stories: [], readerEditDraft: null },
     runtime: { pipeline: { records: [op], busy: false }, readerGeneration: null, backgroundRun: null },
-    setScopeDisabled() {},
     renderChapterNotes() {}, renderChapterBrief() {}, renderReaderGeneration() {}
   }, { strict: true }));
   renderCheckpointRecovery();

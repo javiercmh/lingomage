@@ -6,11 +6,11 @@ Generated stories kept with the exact prompts that produced them, to tune story 
 
 | Set | Topics | Use |
 | --- | --- | --- |
-| Validation | Railway tickets (two people, a small problem), `-letter` (one person, mostly narration), `-room` (a girl shows her grandfather her new room: everyday words, no problem in the topic), `-breakfast`, `-dog`, `-cafe` and `-work` (everyday scenes without a problem), `-chapter` (a missing cat) | Tune prompts. Read these stories closely. |
+| Validation | Railway tickets (two people, a small problem), `-letter` (one person, mostly narration), `-room` (a girl shows her grandfather her new room: everyday words, no problem in the topic), `-breakfast`, `-dog`, `-cafe` and `-work` (everyday scenes without a problem) | Tune prompts. Read these stories closely. |
 | Test | Six everyday topics: `-rain`, `-school`, `-birthday`, `-phone`, `-fishing`, `-bus` | Judge a finished change. |
 | Stress | `-parcel` (a mixed-up parcel: long noun phrases), `-tree` (planting a tree: words of one subject) | Watch only; never part of an average. |
 
-Every topic is a scene in English, German, Russian and Spanish at A1 to C2 and in Japanese at N5 to N1 and C2. Only `-chapter` is a chapter, at A2 or N4 and B1 or N3, to show whether a longer story stays consistent. The topics are in `scripts/evaluation/story-benchmark.mjs`. Never change one, or scores stop being comparable; add topics instead.
+Every topic is a scene in English, German, Russian and Spanish at A1 to C2 and in Japanese at N5 to N1 and C2. Runs until 2026-12-31 also hold `-chapter` (a missing cat), a longer story of several scenes that the app no longer writes; the scripts leave it out of comparisons. The topics are in `scripts/evaluation/story-benchmark.mjs`. Never change one, or scores stop being comparable; add topics instead.
 
 ## Spanish has no region
 
@@ -74,7 +74,7 @@ Flat stories lack change or curiosity. Sameness shows only when stories on one t
 
 A control for the whole method: the same scenes, asked for in one request that names only the language, the level and the topic, as a learner might ask any chat model. Comparing it with the pipeline (language plan, level guide, prose, level edit) on the same cases shows what the pipeline adds, and both sit beside the graded readers in `compare`.
 
-- **Same cases.** One per scene case, with the same id, model, effort and copy; chapters are left out. Pairs are matched on all four.
+- **Same cases.** One per case, with the same id, model, effort and copy. Pairs are matched on all four.
 - **The prompt.** The request is "Write a story for a learner of ⟨language⟩ at ⟨CEFR or JLPT⟩ level ⟨level⟩. Topic: ⟨topic⟩": JLPT for N5 to N1, CEFR otherwise, Russian and Japanese C2 included. The only other instruction is the reply format: JSON with title, story and the people's names, and the story text alone, without translations or readings, so that they are not measured as story. Both are in `baselineCases()` (`scripts/evaluation/story-benchmark.mjs`) and saved in each control run's `prompts.json`. Never change them; add another variant with its own `BASELINE_VERSION`.
 - **One request, no edit.** The script check still applies, unusable replies go to `failures.jsonl`, and the app's level check is saved but changes nothing.
 - **Kept apart.** Control runs are saved in `baselines/<version>/`, never in `runs/`, so that they cannot replace pipeline stories of the same case. Git ignores them; runs behind a finding go to the research repository.

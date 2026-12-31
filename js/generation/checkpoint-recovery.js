@@ -17,7 +17,7 @@ import { editEffort, storyEffort } from '../core/model-suggestions.js';
 export function createCheckpointRecovery({
   $, aiSession, editRequest, closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
   isViewingChapter, LANGUAGES, notesProgressMessage, notifyStopped, paintProgress, PROFILE_DEFINITIONS,
-  renderChapterNotes = () => {}, renderChapterRequest, renderReaderGeneration, revealCard, runtime, setReaderGeneration, setScopeDisabled,
+  renderChapterNotes = () => {}, renderChapterRequest, renderReaderGeneration, revealCard, runtime, setReaderGeneration,
   setView, showOperationResult, state, stopBackgroundContext, toast, workspaceStorage
 }) {
   let createProgress = null, resumedCreateCard = false;
@@ -32,8 +32,7 @@ export function createCheckpointRecovery({
     $('generate').disabled = Boolean(state.storageBlocked || state.checkpointBlocked || op || busy);
     if (!runtime.pipeline) return;
     const createFrozen = Boolean(op?.kind === 'create' || busy);
-    for (const id of ['topic','language','difficulty','reading-scope']) $(id).disabled = createFrozen;
-    setScopeDisabled($('reading-scope'), createFrozen);
+    for (const id of ['topic','language','difficulty']) $(id).disabled = createFrozen;
     $('create-language-chips')?.querySelectorAll?.('button').forEach(button => { button.disabled = createFrozen; });
     if ($('create-save-default')) $('create-save-default').disabled = createFrozen;
     const readerFrozen = !!(state.readerEditBusy || op && op.target?.storyId === state.readerId && ['continue','rewrite'].includes(op.kind));
@@ -45,7 +44,6 @@ export function createCheckpointRecovery({
       if (pathList.dataset) pathList.dataset.disabled=readerFrozen ? 'true' : '';
       pathList.querySelectorAll?.('button').forEach(button=>{ button.disabled=readerFrozen; });
     }
-    setScopeDisabled($('reader-scope'), readerFrozen);
     $('reader-edit-submit').disabled=Boolean(readerFrozen || op || busy || state.storageBlocked || state.checkpointBlocked);
   }
   function renderCheckpointRecovery() {

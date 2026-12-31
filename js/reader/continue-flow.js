@@ -4,7 +4,7 @@ import { storyContext } from './story-context.js';
 import { connectionError, modelUsable } from '../core/connection.js';
 import { explanationField, localize, t } from '../core/i18n.js';
 import { ai } from '../bridge.js';
-import { chapterInstructions, patternsBefore, plannedWordsBefore, scopeGuide, storylineBefore } from '../generation/prompts.js';
+import { chapterInstructions, patternsBefore, plannedWordsBefore, CHAPTER_SCOPE, scopeGuide, storylineBefore } from '../generation/prompts.js';
 import { chapterLoadingCopy, hasStoryContext, progressSummary } from '../generation/generation-progress.js';
 import { discardFailureMessage, failureInfo, REFUSED_MESSAGE, stoppedStatus, UNREACHABLE_MESSAGE } from '../generation/generation-errors.js';
 import { lightModelChoice, lightTaskConfig } from '../core/light-model.js';
@@ -15,12 +15,12 @@ import { languageKey, languageName, resolveLocale } from '../core/locales.js';
 
 export function createContinueFlow({
   $, ensureReaderOpen, activeVersion, aiSession, closeReaderActions, createChapterLoading, elementInView, estimateFor,
-  fillLevelOptions, fillScopeOptions, guideFor, LANGUAGES, levelDefinition, LEVELS, normalizeChapters,
+  describeLength, fillLevelOptions, guideFor, LANGUAGES, levelDefinition, LEVELS, normalizeChapters,
   noteParts, notifyStopped, operationPlan, paintChapterProgress, pathChapters, pendingSummaryCount,
   persistReaderStory, prepareStoryMemory, profileSnapshot, readerStory, readingDescription, recentProse,
   releaseInvalidReaderResponse, releaseSavedInference, renderChapterRequest, renderCheckpointRecovery,
   renderPendingReaderResult, renderReaderGeneration, runContentOperation, runtime, selectedPath,
-  setReaderGeneration, setScopeDisabled, settleBackgroundContext, showBlockingRecovery, showOperationResult, showPendingRecovery,
+  setReaderGeneration, settleBackgroundContext, showBlockingRecovery, showOperationResult, showPendingRecovery,
   showStorageErrors, state, storyContextReady, toast, updateReader
 }) {
   function continueTargetSummary(story, path, k, N, continueMode) {
@@ -32,14 +32,12 @@ export function createContinueFlow({
   const dialog = $('reader-edit-dialog');
   // What the sheet was opened for and with, so closing it can tell whether the learner changed anything.
   let opened = null;
-  const fieldValues = () => ({ prompt: $('reader-prompt').value, difficulty: $('reader-level').value, scope: $('reader-scope').value });
+  const fieldValues = () => ({ prompt: $('reader-prompt').value, difficulty: $('reader-level').value });
   function paintOptionsSummary() {
     const level = $('reader-level').value;
-    $('reader-edit-options-summary').textContent = level ? `${level} · ${$('reader-scope').value === 'chapter' ? t('Chapter') : t('Scene')}` : t('Choose a reading level');
+    $('reader-edit-options-summary').textContent = level || t('Choose a reading level');
   }
-  // The scope buttons handle the event first; this runs as it bubbles.
   $('reader-level').addEventListener('change', paintOptionsSummary);
-  for (const type of ['click', 'keydown']) $('reader-scope-group').addEventListener(type, paintOptionsSummary);
   // Closing without submitting keeps a changed request for the same chapter until it is sent or the story changes.
   function keepDraft() {
     if (!opened) return;
@@ -69,9 +67,9 @@ export function createContinueFlow({
     const story = state.stories.find(item => item.id === storyId); if (!story) return;
     await ensureReaderOpen(story);
     if (story.paths?.some(path => path.id === pathId)) story.activePathId = pathId;
-    const { prompt, topic, difficulty, scope } = op.input;
+    const { prompt, topic, difficulty } = op.input;
     state.readerEditDraft = { storyId, pathId, chapterId, mode: op.kind, continueMode: op.kind === 'continue' ? continueMode || 'append' : '',
-      prompt: prompt || (op.kind === 'rewrite' && index === 0 ? topic : '') || '', difficulty, scope, error: '', dismissed: true };
+      prompt: prompt || (op.kind === 'rewrite' && index === 0 ? topic : '') || '', difficulty, error: '', dismissed: true };
     updateReader();
     restoreEditDraft();
   }
@@ -80,7 +78,7 @@ export function createContinueFlow({
     if (!runtime.pipeline?.records?.length) return '';
     return runtime.pipeline.busy ? t('Another AI request is still running. Wait for it to finish.') : t('An unfinished generation needs attention');
   }
-  // prefill ({prompt}, and difficulty, scope and error when known) comes from the chapter brief, a changed
+  // prefill ({prompt}, and difficulty and error when known) comes from the chapter brief, a changed
   // target or a failed request; without one, a request the learner closed earlier comes back. Otherwise
   // Rewrite starts from that chapter's request (the story idea for a first chapter without one).
   function showEditPanel(mode, continueMode = 'append', prefill = null) {
@@ -90,7 +88,7 @@ export function createContinueFlow({
     if (!prefill && kept && Object.keys(editTarget).every(field => kept[field] === editTarget[field])) prefill = { ...kept, error: '' };
     fillLevelOptions($('reader-level'), key, prefill?.difficulty || version.difficulty || story.difficulty);
     $('reader-level-description').textContent = t(readingDescription(key, $('reader-level').value)) || t('Choose a reading level for the new version.');
-    fillScopeOptions($('reader-scope'), prefill?.scope || version.scope || story.scope);
+    describeLength($('reader-level'));
     $('reader-edit-error').textContent = localize(prefill?.error || '') || blockedReason();
     $('reader-prompt').value = prefill ? prefill.prompt : mode === 'rewrite' ? chapterRequest(story, version, state.readerChapter) : '';
     dialog.dataset.mode = mode;
@@ -181,13 +179,13 @@ export function createContinueFlow({
     const path = selectedPath(story), entries = path.entries.map(entry => ({ ...entry })), rewriteIndex = state.readerChapter;
     const sourceVersion = mode === 'continue' ? (continueMode === 'append' ? activeVersion(chapters[chapters.length - 1]) : version) : version;
     const providerId = state.providerId, model = state.model, config = { providerId, model, reasoning: storyEffort(state), light: lightModelChoice(state), notesParts: noteParts(), parallelLimit: parallelLimitFor(state.concurrentRequests), noteDensity: state.noteDensity, progressive: true, retryBroken: state.retryBrokenReplies !== false, ...explanationField(state, story.language) }, memoryConfig = lightTaskConfig(state);
-    const difficulty = $('reader-level').value, scope = $('reader-scope').value;
+    const difficulty = $('reader-level').value;
     const key = languageKey(story.language), locale = resolveLocale(story.language);
     if (!levelDefinition(key,difficulty)) { $('reader-edit-options').open = true; $('reader-edit-error').textContent=t('Choose a reading level for this generation.'); return; }
     if (ai.available === false || (Array.isArray(state.models) && !state.models.length && $('ai-setup')?.hidden === false)) { $('reader-edit-error').textContent=t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect an AI service, then return here.'); return; }
     if (!String(model || '').trim()) { $('reader-edit-error').textContent=t('No AI model is selected. Open Settings and choose an AI model before generating.'); return; }
     if (Array.isArray(state.models) && !modelUsable(state, model)) { $('reader-edit-error').textContent=t('The selected AI model is not available now. Open Settings and choose an available model.'); return; }
-    const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', scope, scopeDescription: scopeGuide(scope, locale, difficulty), learnerProfile: { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) }, prompt: requestPrompt };
+    const input = { topic: story.topic || '', practice: story.practice || (story.words || []).join(', '), language: LANGUAGES[key] || languageName(story.language), languageCode: locale, difficulty, framework: LEVELS[key].framework, levelDescription: guideFor(key, difficulty), readingSelfReport: readingDescription(key, difficulty), languageExpectations: state.languageExpectations[key] || '', scope: CHAPTER_SCOPE, scopeDescription: scopeGuide(locale, difficulty), learnerProfile: { ...profileSnapshot(story), readingStartingPoint: difficulty, readingSelfReport: readingDescription(key, difficulty) }, prompt: requestPrompt };
     const instructions = chapterInstructions(LANGUAGES[key] || languageName(story.language), difficulty, guideFor(key, difficulty), mode, locale);
     const memoryEntries = mode === 'continue' ? (continueMode === 'append' ? entries : entries.slice(0, rewriteIndex + 1)) : entries.slice(0, rewriteIndex);
     const plannedBefore = plannedWordsBefore(normalizeChapters(story), memoryEntries), storyline = storylineBefore(normalizeChapters(story), memoryEntries);
@@ -205,7 +203,7 @@ export function createContinueFlow({
     }
     const loading = createChapterLoading(mode, copyOverride);
     // The estimate is made now, while it can still count the story-context summaries this run will make.
-    const estimate = estimateFor(operationPlan({ kind: mode, language: story.language, input: { scope }, config }, pendingSummaryCount(story, memoryEntries)));
+    const estimate = estimateFor(operationPlan({ kind: mode, language: story.language, input: { scope: CHAPTER_SCOPE }, config }, pendingSummaryCount(story, memoryEntries)));
     const request = state.activeChapterRequest = { storyId: story.id, loading, stopped:false, cancelledByUser:false, opened:false, clockId: `chapter-request-${Date.now()}`, timings: [], estimate };
     config.signal=request; memoryConfig.signal=request;
     const provisional = { id: request.clockId, kind: mode, language: story.language, stage: storyContextReady(story, memoryEntries) && !runtime.backgroundRun ? 'plan' : 'context', target };
@@ -219,7 +217,7 @@ export function createContinueFlow({
     }
     setReaderGeneration({ storyId: story.id, phase: 'working', message: hasStoryContext(provisional) ? progressSummary(provisional).text : mode === 'continue' ? t('Preparing next chapter…') : t('Preparing rewrite…') });
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => renderReaderGeneration());
-    $('reader-prompt').disabled = true; $('reader-level').disabled = true; setScopeDisabled($('reader-scope'), true);
+    $('reader-prompt').disabled = true; $('reader-level').disabled = true;
     const button = $('reader-edit-submit'); button.disabled = true; $('reader-edit-error').textContent = '';
     let failed = false;
     try {
@@ -247,7 +245,7 @@ export function createContinueFlow({
       if ((error.code === 'generation_cancelled' || request.cancelledByUser) && !runtime.pipeline?.records.length) { if (!readyKept) toast(t('Generation cancelled')); }
       else if (error.code !== 'generation_cancelled' && !request.cancelledByUser) notifyStopped(mode, error);
       const message = error.code === 'generation_cancelled' || request.cancelledByUser ? '' : runtime.pipeline?.records.length ? '' : error.code === 'refused' ? t(REFUSED_MESSAGE) : connectionError(error) ? localize(UNREACHABLE_MESSAGE) : localize(`${failureInfo(error, 'context').message} Submit again to retry.`);
-      state.readerEditDraft = { storyId: story.id, pathId: path.id, chapterId: chapter.id, mode, continueMode, prompt, difficulty, scope, error: message, dismissed: !message };
+      state.readerEditDraft = { storyId: story.id, pathId: path.id, chapterId: chapter.id, mode, continueMode, prompt, difficulty, error: message, dismissed: !message };
       if (state.readerId === story.id) {
         state.readerChapter = chapters.indexOf(chapter); updateReader();
         renderPendingReaderResult();
@@ -264,7 +262,7 @@ export function createContinueFlow({
       }
       loading.remove(); state.activeChapterRequest = null; renderChapterRequest();
       state.readerEditBusy = false; $('reader-prompt').disabled = false;
-      $('reader-level').disabled = false; setScopeDisabled($('reader-scope'), false); button.disabled = false;
+      $('reader-level').disabled = false; button.disabled = false;
       renderCheckpointRecovery();
       if (failed && $('reader-dialog').open && !document.querySelector('dialog[open]:not(#reader-dialog)')) restoreEditDraft();
     }

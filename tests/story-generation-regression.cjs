@@ -28,7 +28,6 @@ console.log('PASS controlled underline density: same three glossary entries link
 const defs=JSON.parse(fs.readFileSync('data/learning-profiles.json'));
 for(const lang of ['de','en','es-CL','fr','ru']) assert.deepEqual(defs.standardizedLevels[lang].levels.map(x=>x.id),['A1','A2','B1','B2','C1','C2']);
 assert.deepEqual(defs.standardizedLevels.ja.levels.map(x=>x.id),['N5','N4','N3','N2','N1','C2']);
-assert.deepEqual(Object.keys(defs.scopes),['scene','chapter']);
 (async()=>{
   const bridgeSource=fs.readFileSync('js/bridge.js','utf8');
   const bridgeContext={settingsChannel:null,AI:null,DEV:{mockAi:true},aiResults:new Map(),aiSessionSupport:async()=>true,setTimeout,aiCall:async(action,args)=>{assert.equal(action,'result');assert.equal(args.requestId,'persisted-id');return 'retained text';}};
@@ -43,12 +42,6 @@ assert.deepEqual(Object.keys(defs.scopes),['scene','chapter']);
   assert.ok(topicGroup.includes('id="input-language-note"'), 'language-input note stays inside the story idea group');
   assert.ok(!html.includes('practice-input') && !html.includes('Topics to explore'), 'topics merged into the story idea field');
   assert.equal((html.match(/id="form-error"/g) || []).length, 1);
-  assert.ok(html.includes('id="reading-scope-group"') && html.includes('role="radiogroup"') && !html.includes('<select id="reading-scope"'), 'Story length is a segmented radio group inside Story settings');
-  assert.ok(!/longer/i.test(html), 'no Longer passage option');
-  const app = fs.readFileSync('js/app.js', 'utf8');
-  const fn = name => app.slice(app.indexOf('function ' + name), app.indexOf('\n}', app.indexOf('function ' + name)) + 2);
-  const scopeCtx = { SCOPES: defs.scopes, LEGACY_SCOPES: { longer: 'chapter' } };
-  vm.createContext(scopeCtx); vm.runInContext(app.slice(app.indexOf('const LEGACY_SCOPES'), app.indexOf('function normalizeScope')) + app.slice(app.indexOf('function normalizeScope'), app.indexOf('\n', app.indexOf('function normalizeScope'))), scopeCtx);
-  assert.deepEqual(['scene','chapter','longer','bogus',undefined].map(scopeCtx.normalizeScope), ['scene','chapter','chapter','scene','scene']);
-  console.log('PASS Create form: story idea first, Story settings sheet with Story length inside, single story idea and topics field');
+  assert.ok(!html.includes('Story length') && !/scope/i.test(html), 'one length for every chapter: nothing to choose in Create or Continue');
+  console.log('PASS Create form: story idea first, no length to choose, single story idea and topics field');
 }

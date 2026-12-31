@@ -23,7 +23,7 @@ export function createChapterBrief({ $, pathChapters, readerStory, showEditPanel
   function fillSheet() {
     const { goal, direction, version, index } = shown;
     $('reader-brief-title').textContent = localize(`Chapter ${index + 1}`);
-    $('reader-brief-subtitle').textContent = [version.difficulty, version.scope === 'chapter' ? t('Chapter') : version.scope ? t('Scene') : ''].filter(Boolean).join(' · ');
+    $('reader-brief-subtitle').textContent = version.difficulty || '';
     $('reader-brief-goal-section').hidden = !goal;
     $('reader-brief-goal-full').textContent = goal;
     $('reader-brief-direction-section').hidden = !direction.text;

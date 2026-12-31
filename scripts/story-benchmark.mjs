@@ -8,11 +8,11 @@
 //   node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json
 //   node scripts/story-benchmark.mjs plot --out <file.html> [--run <folder name>]
 //   node scripts/story-benchmark.mjs compare [--set test] [--run <folder name>] [--baseline-run <folder name>]
-//   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es] [--levels C1,N1] [--scope chapter] [--set validation] [--topics letter,room] [--copies 2] [--endpoint http://localhost:8889]
+//   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es] [--levels C1,N1] [--set validation] [--topics letter,room] [--copies 2] [--endpoint http://localhost:8889]
 // style reads the newest saved version of every case, or one run: sentences, connections, speech and what repeats between stories.
 // dialogue describes what the people in the stories say, pooled by level, beside graded readers; it judges nothing.
 // readers measures downloaded graded readers (scripts/evaluation/published-readers.py) again; style shows their medians.
-// --language <code>, --levels C1,N1 and --scope scene|chapter limit generate to the cases a prompt change affects.
+// --language <code> and --levels C1,N1 limit generate to the cases a prompt change affects.
 // --set validation (default), test, stress or all: what generate writes and what score and style read. --topics picks some of them.
 // --copies 2 writes each case twice.
 // --baseline makes generate and readings work on the one-prompt control (baselines/): one request per scene, no plan, no edit.
@@ -175,7 +175,7 @@ function plot() {
 }
 
 async function generate() {
-  const only = option('--language'), levels = option('--levels')?.split(','), scope = option('--scope');
+  const only = option('--language'), levels = option('--levels')?.split(',');
   if (only && !currentPrompts().cases.some(item => item.language === only)) throw Error(`Unknown language: ${only}`);
   const copies = Number(option('--copies', 1));
   if (!Number.isInteger(copies) || copies < 1) throw Error('--copies needs a whole number.');
@@ -183,10 +183,10 @@ async function generate() {
   const saved = (baseline ? loadBaselines() : loadRuns()).findLast(run => matchesCurrent(run.prompts, current));
   const dir = saved?.dir || path.join(baseline ? BASELINES : RUNS, current.promptVersion);
   if (!saved && fs.existsSync(dir)) throw Error(`${current.promptVersion} already has stories from different prompts; raise ${baseline ? 'BASELINE_VERSION' : 'PROMPT_VERSION'}.`);
-  const wanted = current.cases.filter(item => inSet(item) && (!only || item.language === only) && (!levels || levels.includes(item.level)) && (!scope || (item.input?.scope || 'scene') === scope));
-  // Only the cases a run writes are saved with it; later ones join it, and the run keeps its hash.
+  const wanted = current.cases.filter(item => inSet(item) && (!only || item.language === only) && (!levels || levels.includes(item.level)));
+  // Only the cases a run writes are saved with it; later ones join it, and the run keeps its hash and its retired chapters.
   const kept = new Set([...(saved?.prompts.cases || []), ...wanted].map(item => item.id));
-  const prompts = {...(saved ? saved.prompts : {...current, createdAt: new Date().toISOString()}), cases: current.cases.filter(item => kept.has(item.id))};
+  const prompts = {...(saved ? saved.prompts : {...current, createdAt: new Date().toISOString()}), cases: [...current.cases.filter(item => kept.has(item.id)), ...(saved?.prompts.cases || []).filter(item => item.input?.scope === 'chapter')]};
   write(path.join(dir, 'prompts.json'), prompts);
   const folder = path.join(dir, `${model}-${effort}`), file = item => path.join(folder, fileOf(item.id, item.copy));
   const stories = wanted.flatMap(item => Array.from({length: copies}, (_, i) => ({...item, ...(i ? {copy: i + 1} : {})})));

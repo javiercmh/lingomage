@@ -12,7 +12,7 @@ Every JSON file the app reads or writes, what it holds, and how unreadable or fa
 | `data/photo-draft.json` | user, optional | Photo import whose reading found no connection: Index `{version: 1, images: [{mimeType, name}], texts}` (at most 12; `texts` holds what was already read, else `null`), with each base64 JPEG in `data/photo-draft-<n>.txt` so no file passes the host's size limit. Written only then, not seeded; deleted when all are read, on Continue without the rest and on Discard. An unreadable file is ignored and left in place |
 | `data/usage.json` | user, optional | Time-tracking aggregates, seed `{"version":1,"days":{}}` |
 | `data/learning-signals.json` | user, optional | Lookup history, probable reading, reading time and lookups per paragraph, the per-chapter record behind the story counts, seed `{"version":1,"languages":{}}` |
-| `data/learning-profiles.json` | managed | Level definitions, generation guides, scopes |
+| `data/learning-profiles.json` | managed | Level definitions, generation guides |
 | `data/language-safeguards.json` | managed | Safeguard register |
 | `data/word-frequency/<language>.txt` | packaged, read-only | `wordfreq` small lists (CC BY-SA 4.0), one 0.01-Zipf bucket per line; read by `js/analysis/word-frequency.js` for the level check and reading analysis |
 | `data/word-levels/<language>.txt`, `data/word-forms/<language>.txt` | packaged, read-only | Graded word lists and inflected forms, each folder under its own licences (README in the folder); read by `js/analysis/word-levels.js` for the level check |

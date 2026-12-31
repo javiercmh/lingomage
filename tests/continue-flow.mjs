@@ -120,7 +120,6 @@ const SPEECH_LANGUAGES = { de: 'de-DE', ja: 'ja-JP', ru: 'ru-RU', 'es-CL': 'es-C
   }));
 
   dom.$('reader-level').value = 'A1';
-  dom.$('reader-scope').value = 'scene';
   dom.$('reader-prompt').value = 'Next';
   dom.$('reader-edit-dialog').dataset.mode = 'continue';
   const submit = () => dom.$('reader-edit-submit').dispatch('click');

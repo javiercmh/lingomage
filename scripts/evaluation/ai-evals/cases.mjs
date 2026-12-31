@@ -1,4 +1,4 @@
-import { CALIBRATE_LEVELS, POLISH_LEVELS, scopeGuide } from '../../../js/generation/prompts.js';
+import { CALIBRATE_LEVELS, CHAPTER_SCOPE, POLISH_LEVELS, scopeGuide } from '../../../js/generation/prompts.js';
 // The six core learning-quality cases: loading, validation, production-shaped inputs and request bounds.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,7 +22,7 @@ export function loadCases(file = CASES_FILE, profiles) {
     if (typeof item.topic !== 'string' || !item.topic.trim()) throw new Error(`${where}: a brief is required.`);
     for (const key of ['practiceRequest', 'languageExpectations', 'prompt']) if (typeof item[key] !== 'string') throw new Error(`${where}: ${key} must be a string.`);
     if (profiles && !profiles.standardizedLevels[item.language].levels.some(level => level.id === item.difficulty)) throw new Error(`${where}: unknown level ${item.difficulty}.`);
-    if (profiles && !profiles.scopes[item.scope]) throw new Error(`${where}: unknown scope.`);
+    if (item.scope !== CHAPTER_SCOPE) throw new Error(`${where}: unknown scope.`);
     if (item.kind === 'create') {
       if (item.source) throw new Error(`${where}: create cases have no source chapter.`);
     } else {
@@ -49,7 +49,7 @@ export function buildGenerationInput(item, profiles) {
     language: LANGUAGE_NAMES[item.language], languageCode: item.language, difficulty: item.difficulty,
     framework: profiles.standardizedLevels[item.language].framework, levelDescription: level.guide,
     readingStartingPoint: item.difficulty, readingSelfReport: level.description,
-    languageExpectations: item.languageExpectations, scope: item.scope, scopeDescription: scopeGuide(item.scope, item.language, item.difficulty),
+    languageExpectations: item.languageExpectations, scope: item.scope, scopeDescription: scopeGuide(item.language, item.difficulty),
     profileVersion: profiles.version, topic, practice: ''
   };
   if (item.kind === 'create') return input;

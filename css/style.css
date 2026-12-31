@@ -533,6 +533,7 @@ html:lang(ja) { word-break: auto-phrase; }
 .knowledge-label { margin-top: 14px; }
 .knowledge-field { height: 92px; min-height: 92px; margin-bottom: 0; padding: 10px 12px; line-height: 1.45; resize: vertical; }
 .difficulty-description { margin: -10px 2px 16px; }
+.level-length { margin: -10px 2px 16px; }
 .reader-panel .story-text { margin-bottom: 10px; }
 .reader-dialog { width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; inset: 0; }
 .reader-dialog::backdrop { background: var(--paper); backdrop-filter: none; }
@@ -769,7 +770,6 @@ body.kb .story-brief { min-height: 132px; }
 .create-settings-badge { flex: 0 0 auto; padding: 3px 8px; border: 1px solid var(--accent-border); border-radius: 999px; background: var(--accent-tint); color: var(--accent-pill-ink); font-size: 11px; font-weight: 650; white-space: nowrap; }
 .create-settings-chevron { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .create-settings-sheet .dialog-head { margin-bottom: 18px; }
-.create-settings-sheet .create-settings-body .create-length-group { margin-bottom: 0; }
 .create-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .create-zone-eyebrow { margin: 0 0 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .create-label-row .create-zone-eyebrow { margin: 0; }
@@ -790,7 +790,6 @@ body.kb .story-brief { min-height: 132px; }
 .switch-quiet::before { top: 2px; left: 2px; width: 16px; height: 16px; background: var(--switch-quiet-thumb); }
 .switch-quiet:checked { background: var(--switch-quiet-on-track); }
 .switch-quiet:checked::before { transform: translateX(14px); background: var(--switch-quiet-on-thumb); }
-.create-length-group { margin-bottom: 4px; }
 .create-profile-link { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 8px 2px 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--accent-text); font-size: 12px; font-weight: 650; text-align: left; }
 .create-profile-link svg { width: 16px; height: 16px; flex: 0 0 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .create-profile-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 10px; }
@@ -1429,7 +1428,7 @@ select.field.target-explanation { padding-right: 40px; }
 .share-row-btn:disabled, .share-icon-btn:disabled { opacity: .55; }
 .share-row[hidden], .share-icon-btn[hidden] { display: none; }
 
-/* Continue and Rewrite sheet: the request first, level and scope folded into one row, the main button always in view. */
+/* Continue and Rewrite sheet: the request first, the level folded into one row, the main button always in view. */
 .compose-sheet .dialog-panel { gap: 0; padding-bottom: 0; }
 .compose-sheet .dialog-head { position: sticky; z-index: 1; top: -21px; margin: -21px -21px 0; padding: 21px 21px 12px; background: var(--surface-elevated); }
 .compose-sheet .dialog-head h2 { outline: none; }

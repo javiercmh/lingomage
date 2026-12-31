@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, languageEditInstructions, storyMethod, PROMPT_VERSION, READING_INSTRUCTIONS, CALIBRATE_LEVELS, levelBand, planInstructions, polishInstructions, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
+import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, languageEditInstructions, storyMethod, PROMPT_VERSION, READING_INSTRUCTIONS, CALIBRATE_LEVELS, levelBand, CHAPTER_SCOPE, planInstructions, polishInstructions, storyInstructions, scopeGuide} from '../../js/generation/prompts.js';
 import {textFeatures} from '../../js/analysis/text-features.js';
 import {languageKey} from '../../js/core/locales.js';
 import {parseFrequencyList} from '../../js/analysis/word-frequency.js';
@@ -45,33 +45,30 @@ const TOPIC_SETS = {
   }
 };
 export const SETS = Object.keys(TOPIC_SETS);
-// A topic with several steps, so that chapters show whether people, objects and facts stay consistent between scenes.
-const CHAPTER_TOPIC = 'Two neighbours look for a missing cat in their street.', CHAPTER_LEVELS = ['A2', 'B1', 'N4', 'N3'];
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], JLPT = ['N5', 'N4', 'N3', 'N2', 'N1', 'C2'];
 export const rankOf = level => Math.max(CEFR.indexOf(level), JLPT.indexOf(level));
 
 const suffixOf = id => id.replace(/^.*-(?:[A-C][12]|N[1-5])/, '');
 export const topicOf = item => suffixOf(item.id).slice(1) || 'tickets';
-// A case's set follows from its id, so that a saved case stays equal to the current one. Chapters are for tuning.
+// A case's set follows from its id, so that a saved case stays equal to the current one.
 export const setOf = item => SETS.find(set => suffixOf(item.id) in TOPIC_SETS[set]) || 'validation';
 // A case can be written several times: <case>.json, <case>.2.json …
 export const fileOf = (id, copy = 1) => `${id}${copy > 1 ? `.${copy}` : ''}.json`;
 
-// The requests the app sends for a new Scene with each topic, and for a new Chapter at some levels, with no other preferences (storyInput in js/app.js).
+// The requests the app sends for a new story with each topic, with no other preferences (storyInput in js/app.js).
 export function benchmarkCases() {
   const profiles = read(path.join(ROOT, 'data/learning-profiles.json'));
   return Object.keys(LANGUAGES).flatMap(language => (language === 'ja' ? JLPT : CEFR).flatMap(level => {
     const {framework, levels} = profiles.standardizedLevels[languageKey(language)], guide = levels.find(item => item.id === level);
-    const stories = Object.values(TOPIC_SETS).flatMap(Object.entries).map(([suffix, topic]) => [suffix, topic, 'scene']);
-    if (CHAPTER_LEVELS.includes(level)) stories.push(['-chapter', CHAPTER_TOPIC, 'chapter']);
+    const stories = Object.values(TOPIC_SETS).flatMap(Object.entries);
     const method = storyMethod('create', level), drafted = method === DRAFT_FIRST;
-    return stories.map(([suffix, topic, scope]) => ({
+    return stories.map(([suffix, topic]) => ({
       id: `${language}-${level}${suffix}`, language, level,
       ...(drafted ? {method, draft: DRAFT_INSTRUCTIONS, languageEdit: languageEditInstructions({language: LANGUAGES[language]}, {})} : {instructions: storyInstructions(LANGUAGES[language], level, guide.guide)}),
       plan: planInstructions('', 'en', level, {story: !drafted}),
       // Recorded to tell whether a run is current; the request itself depends on the draft's level check (live-stories.mjs).
       polish: [null, {reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check'}, {reads: 'easier'}, ...(rankOf(level) <= 2 ? [{reads: CALIBRATE_LEVELS.has(level) ? 'harder' : 'check', sentenceLength: {average: 2, atMost: 1}}] : [])].map(findings => polishInstructions(LANGUAGES[language], '', level, findings, {storyFirst: drafted})),
-      input: {language: LANGUAGES[language], languageCode: language, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope, scopeDescription: scopeGuide(scope, language, level), profileVersion: profiles.version, topic, practice: ''}
+      input: {language: LANGUAGES[language], languageCode: language, difficulty: level, framework, levelDescription: guide.guide, readingStartingPoint: level, readingSelfReport: guide.description, languageExpectations: '', scope: CHAPTER_SCOPE, scopeDescription: scopeGuide(language, level), profileVersion: profiles.version, topic, practice: ''}
     }));
   }));
 }
@@ -83,10 +80,11 @@ export function currentPrompts() {
 }
 
 // A run is current while the plan prompt and every saved case's prompt and input are unchanged. PROMPT_VERSION
-// also changes for notes or help prompts, and added cases must not make earlier stories look outdated.
+// also changes for notes or help prompts, and added cases must not make earlier stories look outdated. Runs until
+// 2026-12-31 also hold chapters of several scenes (<case>-chapter), which the app no longer writes; those do not count.
 export function matchesCurrent(prompts, current = currentPrompts()) {
   const cases = new Map(current.cases.map(item => [item.id, JSON.stringify(item)]));
-  return prompts.plan === current.plan && prompts.cases.every(item => cases.get(item.id) === JSON.stringify(item));
+  return prompts.plan === current.plan && prompts.cases.every(item => item.input?.scope === 'chapter' || cases.get(item.id) === JSON.stringify(item));
 }
 
 // The one-prompt control: the same scenes asked for in one request that names only the language, the level and the
@@ -100,8 +98,8 @@ export const BASELINE_VERSION = 'one-prompt-1';
 export const BASELINE_FORMAT = 'Reply only with a JSON object with the keys "title" (string), "story" (string) and "names" (the names of the people in the story, as an array of strings). The story holds the story text alone, without translations, readings, glossary or notes.';
 // What a learner would type: Japanese levels as JLPT, the others, Russian included, as CEFR. Japanese C2 is CEFR too.
 export const baselineRequest = (language, level, topic) => `Write a story for a learner of ${language} at ${/^N[1-5]$/.test(level) ? 'JLPT' : 'CEFR'} level ${level}. Topic: ${topic}`;
-// One per scene case, with the same id; chapters are left out.
-export const baselineCases = () => benchmarkCases().filter(item => item.input.scope === 'scene').map(({id, language, level, input}) => ({
+// One per case, with the same id.
+export const baselineCases = () => benchmarkCases().map(({id, language, level, input}) => ({
   id, language, level, instructions: BASELINE_FORMAT, request: baselineRequest(LANGUAGES[language], level, input.topic)
 }));
 export function currentBaseline() {

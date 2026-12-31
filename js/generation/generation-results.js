@@ -16,7 +16,7 @@ export function createGenerationResults({
   isViewingChapter, normalizeChapters, notifyResult, prepareContext, persistReaderPosition, persistReaderStory,
   queueBackgroundContext, readerPanel, readingDescription, rememberReaderPosition, renderChapterNavigation,
   vocabWarmup, renderCheckpointRecovery, renderReaderActions, renderReaderGeneration, runtime, selectedPath,
-  setReaderGeneration, setScope, showStorageErrors, state, toast, updateReader, updateReaderNavigation,
+  setReaderGeneration, describeLength, syncCreateSettingsSummary, showStorageErrors, state, toast, updateReader, updateReaderNavigation,
   workspaceStorage
 }) {
   const { operationProvenance, applyContentOperation, clearNotesPending } = createGenerationController({state, normalizeChapters:(...args)=>normalizeChapters(...args), ensureStoryPaths:(...args)=>ensureStoryPaths(...args), persistReaderStory, savedFollowUps});
@@ -287,7 +287,7 @@ export function createGenerationResults({
       $('language').value=language;
       fillLevelOptions($('difficulty'),language,pendingCreate.input.difficulty);
       $('difficulty-description').textContent=t(readingDescription(language,pendingCreate.input.difficulty));
-      setScope($('reading-scope'),pendingCreate.input.scope);
+      describeLength($('difficulty')); syncCreateSettingsSummary();
     }
     renderCheckpointRecovery();
   }

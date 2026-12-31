@@ -299,7 +299,6 @@ for (const [kind, language, stages] of [
         runContentOperation: async spec => { order.push('runContentOperation'); return { id: 'op-1', ...spec }; }
       }));
       dom.$('reader-level').value = 'A1';
-      dom.$('reader-scope').value = 'scene';
       dom.$('reader-edit-dialog').dataset = { mode: 'continue', continueMode: 'append' };
       dom.$('reader-prompt').value = '';
       await dom.$('reader-edit-submit').dispatch('click');

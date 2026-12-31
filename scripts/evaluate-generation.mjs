@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
 import {decodePlan} from '../js/generation/story-generation.js';
 import {levelCheck} from './evaluation/level-check.mjs';
-import {PROMPT_VERSION as promptVersion,planInstructions,READING_INSTRUCTIONS,storyInstructions,chapterInstructions} from '../js/generation/prompts.js';
+import {PROMPT_VERSION as promptVersion,planInstructions,READING_INSTRUCTIONS,storyInstructions,chapterInstructions,CHAPTER_SCOPE,scopeGuide} from '../js/generation/prompts.js';
 import {parseContent,validateStory,readingPlan,attachReadings,SAFEGUARD_VERSION} from '../js/generation/learning-validation.js';
 import {findGlossaryMatches} from '../js/reader/reader-text.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -35,9 +35,9 @@ if(selectedNotes&&(!selectedNotes.instructions||!selectedNotes.selectionProvenan
 const profiles=read(path.join(root,'data/learning-profiles.json'));
 const languages={de:'German',ja:'Japanese',ru:'Russian','es-CL':'Spanish'};
 const briefs=['Two friends at a railway station discover their tickets are for different destinations.','A customer and a shopkeeper misunderstand which parcel belongs to whom.'];
-function input(language,difficulty,brief=0,scope='scene'){
+function input(language,difficulty,brief=0){
  const level=profiles.standardizedLevels[language].levels.find(l=>l.id===difficulty);
- return {language:languages[language],languageCode:language,difficulty,framework:profiles.standardizedLevels[language].framework,levelDescription:level.guide,readingSelfReport:level.description,scope,scopeDescription:profiles.scopes[scope].description,topic:briefs[brief],practice:'',languageExpectations:''};
+ return {language:languages[language],languageCode:language,difficulty,framework:profiles.standardizedLevels[language].framework,levelDescription:level.guide,readingSelfReport:level.description,scope:CHAPTER_SCOPE,scopeDescription:scopeGuide(language,difficulty),topic:briefs[brief],practice:'',languageExpectations:''};
 }
 async function bridge(command){const response=await fetch(endpoint+'/__bridge/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(command)});const value=await response.json();if(value?.error)throw Object.assign(Error(value.error.message),{code:value.error.code});if(!response.ok)throw Error('Development bridge request failed.');return value;}
 const info=await (await fetch(endpoint+'/__bridge/info')).json();if(!info.liveAi&&!args.includes('--mock'))throw Error('Live evaluation requires --chatgpt. Use --mock only for harness verification.');
@@ -51,23 +51,21 @@ for(const language of Object.keys(languages))for(const difficulty of language===
  if(suite==='followups')continue;
  for(let brief=0;brief<(suite==='models'?1:2);brief++)for(const [variant,m,e] of variants)cases.push({id:`${language}-${difficulty}-${brief}-${variant}`,variant,model:m,effort:e,input:input(language,difficulty,brief),kind:'create'});
 }
-if(suite==='followups'||suite==='prose')for(const language of Object.keys(languages))for(const kind of ['continue','rewrite','chapter']){
+if(suite==='followups'||suite==='prose')for(const language of Object.keys(languages))for(const kind of ['continue','rewrite']){
  const difficulty=language==='ja'?'N5':'A1';
- if(beginnerPilot && kind==='chapter')continue;
  const parentId=`${language}-${difficulty}-0`;
  const parentFile=path.join(root,'docs/evaluation/generation-tests/pilot',`${parentId}-revised.json`);
  const parent=beginnerPilot
    ? frozenSources.find(item=>item.id===parentId)?.input.chapter
    : fs.existsSync(parentFile) && read(parentFile).result;
  if(!parent?.title || !parent?.story)throw Error(`A completed pilot source is required: ${parentId}`);
- const value=input(language,difficulty,0,['chapter'].includes(kind)?kind:'scene');
- if(['continue','rewrite'].includes(kind)){value.recentProse=parent.story;value.storyMemory={characters:[],facts:[],plot:[],unresolved:[],uncertainties:[],situation:[]};value.prompt='';if(kind==='rewrite')value.currentChapter={title:parent.title,story:parent.story};}
- for(const variant of suite==='prose'?['current','candidate']:['revised'])cases.push({id:`${language}-${difficulty}-${kind}${suite==='prose'?'-'+variant:''}`,variant,model,effort,input:value,kind:['continue','rewrite'].includes(kind)?kind:'create'});
+ const value=input(language,difficulty);
+ value.recentProse=parent.story;value.storyMemory={characters:[],facts:[],plot:[],unresolved:[],uncertainties:[],situation:[]};value.prompt='';if(kind==='rewrite')value.currentChapter={title:parent.title,story:parent.story};
+ for(const variant of suite==='prose'?['current','candidate']:['revised'])cases.push({id:`${language}-${difficulty}-${kind}${suite==='prose'?'-'+variant:''}`,variant,model,effort,input:value,kind});
 }
 if(beginnerPilot) {
-  cases=cases.filter(({variant,input,kind})=>variant==='current'
-    && input.difficulty===(input.languageCode==='ja'?'N5':'A1')
-    && (kind!=='create' || input.scope==='scene'));
+  cases=cases.filter(({variant,input})=>variant==='current'
+    && input.difficulty===(input.languageCode==='ja'?'N5':'A1'));
 }
 for(const item of cases){if(args.includes('--mock')){item.model='development-mock';item.effort='';}const found=available.find(m=>m.id===item.model);if(!found||item.effort&&!found.reasoningLevels.includes(item.effort))throw Error(`Unavailable evaluation setting: ${item.model} ${item.effort}`);}
 if(languageFilter)cases=cases.filter(item=>item.input.languageCode===languageFilter);

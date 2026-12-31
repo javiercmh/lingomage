@@ -212,7 +212,7 @@ class DevelopmentServerTests(unittest.TestCase):
         self.assertEqual(json.loads(raw), {'arcs': [{'text': 'Mia arrives.', 'covers': ['E1']}, {'text': 'Mia finds a key. Mia opens a door.', 'covers': ['E2', 'E3']}]})
         self.assertEqual(self.ai(self.mock_server, 'acknowledge', requestId=request_id)[0], 200)
 
-    def test_mock_language_plan_and_scopes(self):
+    def test_mock_language_plan_and_story(self):
         for language in ('de', 'ja', 'ru', 'es-CL', 'fr'):
             status, request_id = self.ai(self.mock_server, 'start', data={
                 'providerId': 'chatgpt', 'model': 'development-mock',
@@ -227,10 +227,7 @@ class DevelopmentServerTests(unittest.TestCase):
             readings = [item.get('reading') for item in plan['vocabulary']]
             self.assertEqual(any(readings), language in ('ja', 'ru'))
             self.ai(self.mock_server, 'acknowledge', requestId=request_id)
-            outputs = [json.loads(Handler.mock_story(json.dumps({'languageCode': language, 'scope': scope}))) for scope in ('scene', 'chapter')]
-            self.assertLess(len(outputs[0]['story']), len(outputs[1]['story']))
-            for output in outputs:
-                self.assertNotIn('storySegments',output)
+            self.assertNotIn('storySegments', json.loads(Handler.mock_story(json.dumps({'languageCode': language}))))
 
     def test_mock_draft_and_language_edit(self):
         def ask(text):
@@ -240,11 +237,9 @@ class DevelopmentServerTests(unittest.TestCase):
             reply = json.loads(self.ai(self.mock_server, 'result', requestId=request_id)[1])
             self.ai(self.mock_server, 'acknowledge', requestId=request_id)
             return reply
-        # A first draft is asked for in plain words; the mock still answers in the story's language and scope.
-        scene = ask('Write a story for a learner of Japanese at JLPT level N5.')
-        self.assertEqual(scene['title'], '小さな一日')
-        chapter = ask('Write a story for a learner of Japanese at JLPT level N5.\nWrite a chapter of up to 3 short connected scenes.')
-        self.assertGreater(len(chapter['story']), len(scene['story']))
+        # A first draft is asked for in plain words; the mock still answers in the story's language.
+        story = ask('Write a story for a learner of Japanese at JLPT level N5.')
+        self.assertEqual(story['title'], '小さな一日')
         edited = ask(json.dumps({'kind': 'language-edit', 'title': 'Titel', 'story': 'Text.'}))
         self.assertEqual(edited, {'title': 'Titel', 'story': 'Text.'})
 

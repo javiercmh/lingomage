@@ -18,8 +18,8 @@ import { selectedLocale } from '../core/locales.js';
 import { canOpenAiSetup } from '../core/ai-setup.js';
 
 export function createCreateFlow({
-  closeReader, fillScopeOptions, setView,
-  $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeScope, guideFor, noteParts, notifyStopped, openReader, persistReaderStory,
+  closeReader, setView,
+  $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeLength, guideFor, noteParts, notifyStopped, openReader, persistReaderStory,
   populateDifficulty, readingDescription, renderCheckpointRecovery, renderReaderGeneration, revealRecovery,
   runContentOperation, runtime, setReaderGeneration, showOperationResult, showPendingRecovery,
   showStorageErrors, signals, state, stopBackgroundContext, storyInput, syncCreateSettingsSummary, toast
@@ -117,14 +117,13 @@ export function createCreateFlow({
   $('create-settings-dialog').addEventListener('click', event => { if (event.target === $('create-settings-dialog')) $('create-settings-dialog').close(); });
   $('language').addEventListener('change', () => { populateDifficulty(); $('difficulty-error').textContent = ''; $('difficulty').removeAttribute('aria-invalid'); });
   $('difficulty').addEventListener('change', () => { $('difficulty-error').textContent = ''; $('difficulty').removeAttribute('aria-invalid'); });
-  $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); describeScope($('reading-scope')); syncCreateSettingsSummary?.(); });
+  $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); describeLength($('difficulty')); syncCreateSettingsSummary?.(); });
   $('cancel-generation').addEventListener('click', async () => { if (stopPreparing) { stopPreparing(); return; } try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message, { error: true }); } });
 
   // The Create form filled from a saved request, so it can be changed and sent again, also after a restart.
   async function editCreateRequest(request) {
     await closeReader(); setView('create');
     $('language').value = languageKey(request.languageCode); populateDifficulty(request.difficulty);
-    fillScopeOptions($('reading-scope'), request.scope);
     $('topic').value = request.topic || '';
     $('form-error').textContent = '';
     $('topic').focus();

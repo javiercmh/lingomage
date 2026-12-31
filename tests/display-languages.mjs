@@ -44,7 +44,7 @@ const clean = text => text.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replac
 for (const match of markup.matchAll(/>([^<]+)</g)) if (/[A-Za-z]{2}/.test(match[1])) wanted.add(clean(match[1]));
 for (const match of markup.matchAll(/\b(?:aria-label|title|placeholder|alt)="([^"]+)"/g)) wanted.add(clean(match[1]));
 const profiles = JSON.parse(readFileSync(join(root, 'data/learning-profiles.json'), 'utf8'));
-for (const item of [...Object.values(profiles.standardizedLevels).flatMap(group => group.levels), ...Object.values(profiles.scopes)]) { wanted.add(item.label); wanted.add(item.description); }
+for (const item of Object.values(profiles.standardizedLevels).flatMap(group => group.levels)) { wanted.add(item.label); wanted.add(item.description); }
 for (const unit of ['minutes', 'hours', 'times', 'days']) wanted.add(`{n} ${unit}`);
 assert(wanted.size > 400);
 assert.deepEqual([...wanted].filter(key => !SAME.test(key) && !Object.hasOwn(catalogs.de, key)), [], 'interface wording without translations');
