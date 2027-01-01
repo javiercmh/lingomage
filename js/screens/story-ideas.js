@@ -94,8 +94,8 @@ export function createStoryIdeas({ $, state, trySaveSettings = () => {} }) {
     $('topic-undo').hidden = !replaced; $('topic-replaced').textContent = replaced ? t('Topic replaced') : '';
     $('topic-undo').disabled = locked;
     const inKana = Boolean(kana(picked)) && topic.value.includes(kana(picked));
-    $('topic-box').classList.toggle('has-script', language === 'ja' && Boolean(level)); // keeps its room, so that a tap moves nothing
     $('topic-script').hidden = !kana(picked) || !inKana && !topic.value.includes(standard(picked));
+    $('topic-box').classList.toggle('has-script', !$('topic-script').hidden);
     for (const [id, on] of [['topic-kanji', !inKana], ['topic-kana', inKana]]) { $(id).setAttribute('aria-pressed', String(on)); $(id).disabled = locked; }
     if (picked && written() === filled && ideaWording(language, picked) !== null) topic.setAttribute('lang', language); else topic.removeAttribute('lang');
   }

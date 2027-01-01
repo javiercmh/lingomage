@@ -102,7 +102,12 @@ function harness({ level = 'A1', language = 'de', stories = [], topic = '', kana
   const script = h => h.$('topic-script').hidden ? '' : h.$('topic-kana').getAttribute('aria-pressed') === 'true' ? 'kana' : 'kanji';
   const h = await pick(), kanji = ideaWording('ja', h.idea), kana = IDEA_KANA[h.idea];
   assert.equal(h.text(), kanji); assert.equal(script(h), 'kanji');
-  assert(harness({ level: 'N5', language: 'ja' }).$('topic-box').classList.contains('has-script'), 'the row is free before an idea is picked'); assert(!harness().$('topic-box').classList.contains('has-script'));
+  assert(h.$('topic-box').classList.contains('has-script')); assert(!harness({ level: 'N5', language: 'ja' }).$('topic-box').classList.contains('has-script'), 'no row without a switch');
+  // The box is as tall in Japanese as in any other language: the row comes out of the shared height.
+  const sheet = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.match(sheet, /\n#story-form #topic \{ height: var\(--topic-height\);/);
+  const padding = sheet.match(/\.topic-box\.has-script \{[^}]*padding-bottom: (\d+px)/)[1];
+  assert(sheet.includes(`.topic-box.has-script > #topic { height: calc(var(--topic-height) - ${padding});`), 'the row never adds height');
   await h.$('topic-kana').dispatch('click'); assert.equal(h.text(), kana); assert.equal(script(h), 'kana'); assert.deepEqual(h.saved, [true]); assert.equal(h.storyTopic(), kanji);
   await h.type(`${kana}、京都で`); assert.equal(script(h), 'kana'); assert.equal(h.storyTopic(), `${kanji}、京都で`);
   await h.$('topic-kanji').dispatch('click'); assert.equal(h.text(), `${kanji}、京都で`); assert.deepEqual(h.saved, [true, false]);

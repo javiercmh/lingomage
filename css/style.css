@@ -743,8 +743,9 @@ button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px
 .help-detail p { white-space: pre-wrap; }
 .help-detail code { font-size: .95em; overflow-wrap: anywhere; }
 
-.story-brief { resize: vertical; min-height: clamp(76px, 100dvh - 700px, 160px); }
-body.kb .story-brief { min-height: 132px; }
+/* One height for the story text box in every language; the kanji/kana row is taken from it, never added. */
+.topic-box { --topic-height: clamp(80px, 100dvh - 700px, 160px); }
+body.kb .topic-box { --topic-height: 132px; }
 .word-note-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .inline-listen { flex-shrink: 0; color: var(--accent-icon); }
 .inline-listen[data-playing="true"] { color: var(--muted); }
@@ -781,13 +782,12 @@ body.kb .story-brief { min-height: 132px; }
 .create-chip[aria-pressed="true"], .create-level[aria-pressed="true"] { background: var(--accent-fill); color: #fff; }
 .create-part .field-error { margin: 8px 0 0; }
 .create-part .field-error:empty { display: none; }
-#story-form #topic { margin: 0; padding: 14px 16px; border-color: transparent; border-radius: 16px; background: var(--card-solid); resize: none; }
+#story-form #topic { height: var(--topic-height); margin: 0; padding: 14px 16px; border-color: transparent; border-radius: 16px; background: var(--card-solid); resize: none; }
 #story-form #topic:focus { border-color: var(--accent); }
-/* Kanji or kana, under the text of a Japanese idea. The box looks like the field and keeps the row free in Japanese. */
+/* Kanji or kana, under the text of a Japanese idea. The box looks like the field. */
 .topic-box.has-script { position: relative; padding-bottom: 40px; border-radius: 16px; background: var(--card-solid); }
 .topic-box.has-script:has(#topic:focus) { box-shadow: 0 0 0 1px var(--accent), 0 0 0 4px var(--accent-ring); }
-#story-form .topic-box.has-script > #topic { display: block; min-height: clamp(50px, 100dvh - 740px, 120px); padding-bottom: 0; border-color: transparent; box-shadow: none; }
-#story-form .topic-box.has-script > #topic[rows] { height: 50px; }
+#story-form .topic-box.has-script > #topic { height: calc(var(--topic-height) - 40px); padding-bottom: 0; border-color: transparent; box-shadow: none; }
 .topic-script { position: absolute; right: 8px; bottom: 6px; display: flex; height: 32px; padding: 2px; border-radius: 10px; background: var(--tint-strong); }
 .topic-script[hidden] { display: none; }
 .topic-script button { position: relative; min-width: 52px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font-size: 14px; font-weight: 600; }
@@ -804,7 +804,6 @@ body.kb .story-brief { min-height: 132px; }
 .story-idea[aria-pressed="true"]::after { content: ''; position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border: 2px solid var(--art-card, var(--card-solid)); border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 15px no-repeat var(--accent-fill); }
 @media (max-height: 720px) {
   .create-part { margin-bottom: 14px; }
-  body:not(.kb) .story-brief { min-height: 68px; }
   .story-idea { height: 106px; gap: 4px; padding-block: 8px 6px; }
   .story-idea > svg { height: 34px; }
 }
