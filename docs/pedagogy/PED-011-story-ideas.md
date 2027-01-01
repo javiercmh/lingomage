@@ -32,7 +32,7 @@ Assumptions: the number three, the wording of each idea, the C1 and C2 themes, o
 
 ## Implementation
 
-`js/core/story-ideas.js` holds the ideas by level and theme and chooses among them; `js/screens/story-ideas.js` shows them. The wordings in the language being learned are those of its interface catalog, so no request is made. The idea is sent as the story's topic, exactly as if typed, so prompts and provenance do not change. Nothing about which ideas were shown is saved.
+`js/core/story-ideas.js` holds the ideas by level and theme and chooses among them; `js/screens/story-ideas.js` shows them. The wordings in the language being learned are those of its interface catalog, so no request is made. The idea is sent as the story's topic, as if typed (a Japanese one always [in kanji](../languages/japanese.md)), so prompts and provenance do not change. Nothing about which ideas were shown is saved.
 
 ## Alternatives and revisit conditions
 
@@ -44,8 +44,8 @@ Revisit if stories from an idea miss their level more often than others, if stor
 ## Decision history
 
 - 2026-12-31: implemented at the owner's request, with three ideas that left once the learner wrote.
-- 2027-01-01: four ideas that stay visible, with undo, the level chosen on the same screen instead of in a sheet, and a drawing for each idea, at the owner's request. The drawings are by GPT-6.3 Astra.
-- 2027-01-01: ideas first, then the learner's own words, starting from the idea in the language being learned, at the owner's request.
-- 2027-01-01: Japanese ideas can be switched between kanji and kana, kanji first at every level, at the owner's request ([Japanese](../languages/japanese.md)). The kana versions were written by Claude Opus 5.6 and have not been checked by a native reader.
-- 2027-01-01: a picked idea is only marked among the others, instead of opening in a card of its own with language and level folded away, at the owner's request: the whole screen moved.
-- 2027-01-01: three ideas instead of four: one swipe shows them all on a phone, they fit side by side on wide screens, and every level's list divides into even rounds.
+- 2027-01-01, all at the owner's request:
+  - The ideas come first and stay visible, with undo, the level chosen on the same screen instead of in a sheet, and a drawing for each, by GPT-6.3 Astra. The learner's own words start from the idea in the language being learned.
+  - A picked idea is only marked. Opening it in a card of its own, with language and level folded away, moved the whole screen.
+  - Still three ideas, after trying four: one swipe shows them all on a phone, they fit side by side on wide screens, and every level's list divides into even rounds.
+  - Japanese ideas can be switched between kanji and kana ([Japanese](../languages/japanese.md)). The kana versions were written by Claude Opus 5.6 and have not been checked by a native reader.
