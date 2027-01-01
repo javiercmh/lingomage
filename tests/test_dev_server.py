@@ -213,7 +213,7 @@ class DevelopmentServerTests(unittest.TestCase):
         self.assertEqual(self.ai(self.mock_server, 'acknowledge', requestId=request_id)[0], 200)
 
     def test_mock_language_plan_and_story(self):
-        for language in ('de', 'ja', 'ru', 'es-CL', 'fr'):
+        for language in ('de', 'ja', 'ru', 'es-CL', 'es-419', 'fr'):
             status, request_id = self.ai(self.mock_server, 'start', data={
                 'providerId': 'chatgpt', 'model': 'development-mock',
                 'input': json.dumps({'kind': 'language-plan', 'languageCode': language}),
@@ -240,6 +240,13 @@ class DevelopmentServerTests(unittest.TestCase):
         # A first draft is asked for in plain words; the mock still answers in the story's language.
         story = ask('Write a story for a learner of Japanese at JLPT level N5.')
         self.assertEqual(story['title'], '小さな一日')
+        # Spanish follows the region the draft names: Chile has its own sample, the others share a neutral one.
+        for locale, word, other in (('es-CL', 'palta', 'mercado'), ('es-419', 'mercado', 'palta'), ('es-MX', 'mercado', 'palta')):
+            story = ask(f'Write a story for a learner of Spanish at CEFR level A1.\nWrite for the locale {locale}. Keep it natural.')['story']
+            self.assertIn(word, story)
+            self.assertNotIn(other, story)
+            notes = json.loads(Handler.mock_notes({'languageCode': locale, 'chapter': {'story': story}}))['glossary']
+            self.assertGreaterEqual(len(notes), 20)
         edited = ask(json.dumps({'kind': 'language-edit', 'title': 'Titel', 'story': 'Text.'}))
         self.assertEqual(edited, {'title': 'Titel', 'story': 'Text.'})
 
@@ -336,7 +343,7 @@ class DevelopmentServerTests(unittest.TestCase):
 
 class MockStoryTests(unittest.TestCase):
     def test_matching_glossary_in_every_story_request(self):
-        for language in ('de', 'ja', 'ru', 'es-CL', 'fr'):
+        for language in ('de', 'ja', 'ru', 'es-CL', 'es-419', 'fr'):
             for kind in ('story', 'continue', 'rewrite'):
                 with self.subTest(language=language, kind=kind):
                     result = json.loads(Handler.mock_story(json.dumps({
@@ -351,7 +358,7 @@ class MockStoryTests(unittest.TestCase):
     def test_notes_for_a_numbered_chapter_with_a_region_tag(self):
         # What the app sends: every word numbered, and tags such as de-DE (Japanese words can be split by numbers).
         for language, story in (('de-DE', '[1]Am [2]Morgen [3]gehen'), ('ja-JP', '[1]町[2]へ[3]行き[4]ます'),
-                                ('ru-RU', '[1]Утром [2]Маша [3]идет'), ('es-CL', '[1]Sofía [2]sale'),
+                                ('ru-RU', '[1]Утром [2]Маша [3]идет'), ('es-CL', '[1]Sofía [2]sale'), ('es-419', '[1]Sofía [2]sale'),
                                 ('fr-FR', '[1]Ce [2]matin, [3]Léa [4]va')):
             with self.subTest(language=language):
                 result = json.loads(Handler.mock_notes({'languageCode': language, 'chapter': {'story': story}}))

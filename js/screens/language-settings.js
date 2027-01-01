@@ -189,8 +189,9 @@ export function createLanguageSettings({
         // A failed save has already restored the saved level and re-rendered this row.
         if (!savePreferences()) return;
         updateDescription(); summary.textContent = levelSummary(code); updateToggle(); paintEntrySummaries();
-        populateTargetPicker(); // Redraws the level on Create's language buttons.
-        if ($('language').value === code) populateDifficulty(level.value);
+        populateTargetPicker();
+        // Create takes the new level too, unless it is locked on the request of an unfinished story.
+        if ($('language').value === code && !$('difficulty').disabled) populateDifficulty(level.value);
       });
       const multiLocale = hasMultipleLocales(code);
       const localeNodes = [];

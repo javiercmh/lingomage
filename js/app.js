@@ -261,6 +261,7 @@ function renderCreateLevels() {
   $('create-levels').textContent = '';
   LEVELS[languageKey($('language').value)].levels.forEach(level => {
     const button = choiceButton('difficulty', level.id, levelName($('language').value, level.id), 'create-level');
+    button.disabled = $('difficulty').disabled; // locked while a story is unfinished (applyGenerationLocks)
     button.dataset.level = level.id; button.setAttribute('aria-label', t(level.label));
     $('create-levels').append(button);
   });
@@ -281,8 +282,8 @@ function populateDifficulty(selected = '') {
 }
 function populateTargetPicker(preferred = '') {
   const select = $('language'), previous = preferred || select.value;
-  // Editing My languages keeps a level picked only for this story, while its language stays selected.
-  const level = $('difficulty'), storyLevel = level.value !== level.dataset.saved ? level.value : '', storyLanguage = select.value;
+  // Editing My languages keeps a level picked only for this story, or that of an unfinished one, while its language stays selected.
+  const level = $('difficulty'), storyLevel = level.disabled || level.value !== level.dataset.saved ? level.value : '', storyLanguage = select.value;
   select.textContent = '';
   const allLanguages = state.languageOrder;
   const selectedLanguages = allLanguages.filter(code => state.targetLanguages[code]);

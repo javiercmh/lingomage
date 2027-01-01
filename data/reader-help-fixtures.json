@@ -160,6 +160,30 @@
     ],
     "selectionStart": 21
   },
+  "es-419": {
+    "context": "Sofía sale a caminar por el parque.",
+    "selection": "por",
+    "explanation": "Here, por describes moving around or through an area. Caminar por el parque means “to walk around the park”.",
+    "detail": "Por introduces the area someone moves through or around. Here, the park is the area of the walk, rather than simply its destination.",
+    "examples": [
+      {
+        "sentence": "Caminamos por la playa.",
+        "translation": "We walk along the beach.",
+        "highlight": "por"
+      },
+      {
+        "sentence": "Sofía pasea por la ciudad.",
+        "translation": "Sofía strolls around the city.",
+        "highlight": "por"
+      },
+      {
+        "sentence": "Ellos caminan por la calle.",
+        "translation": "They walk along the street.",
+        "highlight": "por"
+      }
+    ],
+    "selectionStart": 21
+  },
   "en": {
     "context": "Maya buys fresh bread and Sam picks up a red ball.",
     "selection": "picks up",

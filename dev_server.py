@@ -523,6 +523,7 @@ class Handler(SimpleHTTPRequestHandler):
                     'ru': ([('рынок', 'market', 'ры\u0301нок'), ('купить', 'to buy', 'купи\u0301ть'), ('свежий', 'fresh', 'све\u0301жий')], ('на рынок', 'на + accusative: going to a place.')),
                     'fr': ([('marché', 'market'), ('acheter', 'to buy'), ('frais', 'fresh')], ('aller au marché', 'au = à + le: going to a place.')),
                     'es-CL': ([('feria', 'market'), ('comprar', 'to buy'), ('fresco', 'fresh')], ('ir a la feria', 'ir a + place: going somewhere.')),
+                    'es-419': ([('mercado', 'market'), ('comprar', 'to buy'), ('fresco', 'fresh')], ('ir al mercado', 'al = a + el: going to a place.')),
                 }
                 words, (focus, explanation) = plans.get(code, plans['de'])
                 vocabulary = [{'word': item[0], 'meaning': item[1], **({'reading': item[2]} if len(item) > 2 else {})} for item in words]
@@ -735,6 +736,8 @@ class Handler(SimpleHTTPRequestHandler):
             'ru': ('Небольшая прогулка', 'Утром Маша идет на рынок. Там она встречает друга и покупает хлеб. Потом они гуляют у реки и слушают музыку. День теплый и спокойный. Вечером Маша возвращается домой и рассказывает семье о прогулке.'),
             'fr': ('Une petite promenade', 'Ce matin, Léa va au marché. Elle voit beaucoup de monde et entend de la musique. Léa achète du pain frais et retrouve son ami Hugo. Ils se promènent au bord de l’eau. Le soleil brille et il fait doux. Le soir, Léa raconte sa journée à sa famille.'),
             'es-CL': ('Una tarde tranquila', 'Sofía sale a caminar por el barrio. Pasa por una feria y compra pan y palta. Después se junta con una amiga en una plaza. Conversan un rato y miran el cielo. Cuando baja el sol, vuelven a casa contentas.'),
+            # Words used in every Spanish-speaking country, for es-419 and the regions without a sample of their own.
+            'es-419': ('Una tarde tranquila', 'Sofía sale a caminar por el parque. Pasa por el mercado y compra pan y flores. Después se encuentra con una amiga. Hablan un rato y miran el cielo. Cuando baja el sol, vuelven a casa contentas.'),
         }
         title, story = samples.get(code, samples['de'])
         notes = {
@@ -744,6 +747,7 @@ class Handler(SimpleHTTPRequestHandler):
             'ru': [('рынок', 'market', 'рынок'), ('хлеб', 'bread', 'хлеб')],
             'fr': [('marché', 'market', 'marché'), ('pain', 'bread', 'pain')],
             'es-CL': [('feria', 'market', 'feria'), ('palta', 'avocado', 'palta')],
+            'es-419': [('mercado', 'market', 'mercado'), ('flor', 'flower', 'flores')],
         }
         glossary = [{'word': word, 'meaning': meaning, 'forms': [form]}
                     for word, meaning, form in notes.get(code, notes['de'])]
@@ -807,15 +811,19 @@ class Handler(SimpleHTTPRequestHandler):
 def draft_request(text):
     """The first draft of a new story (A1 to B1, N5 to N3) is asked for in plain words, not JSON: read its language."""
     match = re.match(r'Write a story for a learner of (\w+) at ', str(text or ''))
+    locale = re.search(r'^Write for the locale ([\w-]+)\.', str(text or ''), re.M)
     if not match:
         return {}
-    codes = {'German': 'de', 'English': 'en', 'Japanese': 'ja', 'Russian': 'ru', 'Spanish': 'es-CL', 'French': 'fr'}
+    if locale:
+        return {'languageCode': locale[1]}
+    codes = {'German': 'de', 'English': 'en', 'Japanese': 'ja', 'Russian': 'ru', 'Spanish': 'es-419', 'French': 'fr'}
     return {'languageCode': codes.get(match[1], 'de')}
 
 
 def fixture_language(code):
-    """The offline fixtures' key for a language tag the app sends (de-DE, ja-JP); es-CL is already one."""
-    return code if code == 'es-CL' else str(code or '').split('-')[0]
+    """The offline fixtures' key for a language tag the app sends (de-DE, ja-JP); Spanish has Chilean ones, and neutral ones for other regions."""
+    base = str(code or '').split('-')[0]
+    return base if base != 'es' else 'es-CL' if code == 'es-CL' else 'es-419'
 
 
 if __name__ == '__main__':
