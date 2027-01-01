@@ -31,7 +31,7 @@ for (const code of codes) {
 }
 
 // Every English wording the interface looks up is translated.
-const SAME = /^(LingoMage|Aa|N[1-5]|TORFL-.*|ChatGPT is not connected in Codex.*|Using the offline development response\.)$/;
+const SAME = /^(LingoMage|Aa|N[1-5]|N1\+|TORFL-.*|ChatGPT is not connected in Codex.*|Using the offline development response\.)$/;
 const wanted = new Set();
 const unquote = text => text.replace(/\\(.)/g, '$1');
 for (const file of walk(join(root, 'js')).filter(file => file.endsWith('.js') && !file.includes('/i18n'))) {

@@ -28,7 +28,8 @@ app = await bootApp({files: {...base, 'data/settings.json': '{"targetLanguages":
   choose('language', 'de'); assert.equal(note(), 'Very simple sentences'); assert.deepEqual(chosen(), ['A1']);
   const notes = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(level => { choose('difficulty', level); assert.deepEqual(chosen(), [level]); return note(); });
   assert.equal(new Set(notes).size, 6);
-  choose('language', 'ja'); assert.deepEqual(levels().map(button => button.textContent), ['N5', 'N4', 'N3', 'N2', 'N1', 'C2']);
+  choose('language', 'ja'); assert.deepEqual(levels().map(button => button.textContent), ['N5', 'N4', 'N3', 'N2', 'N1', 'N1+']);
+  choose('difficulty', 'C2'); assert.deepEqual(chosen(), ['N1+']); assert.match(app.el('generate-label').textContent, /Japanese N1\+$/, 'Japanese C2 is shown as N1+');
   assert.deepEqual(['N5', 'N4', 'N3', 'N2', 'N1', 'C2'].map(level => { choose('difficulty', level); return note(); }), notes);
   choose('difficulty', ''); assert.equal(note(), 'Choose a reading level'); assert.deepEqual(chosen(), []);
 }

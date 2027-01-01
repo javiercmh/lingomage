@@ -28,7 +28,7 @@ import { createGenerationStatusUi } from './generation/generation-status-ui.js';
 import { createVocabWarmup } from './generation/vocab-warmup.js';
 import { createCreateFlow } from './screens/create-flow.js';
 import { createStoryIdeas } from './screens/story-ideas.js';
-import { cefrLevel } from './core/story-ideas.js';
+import { cefrLevel, levelName } from './core/story-ideas.js';
 import { createReaderView } from './reader/reader-view.js';
 import { createGenerationBar } from './generation/generation-bar.js';
 import { createBackgroundContext } from './generation/background-context.js';
@@ -243,7 +243,7 @@ function syncCreateChoices() {
   }
   for (const button of $('create-levels').children) button.setAttribute('aria-pressed', String(button.dataset.level === level));
   $('create-level-note').textContent = levelNote(level); $('create-level-note').classList.toggle('is-missing', !level);
-  $('generate-label').textContent = level ? t('Generate story · {language} {level}', { language: LANGUAGE_LABELS[language], level }) : t('Generate story');
+  $('generate-label').textContent = level ? t('Generate story · {language} {level}', { language: LANGUAGE_LABELS[language], level: levelName(language, level) }) : t('Generate story');
   renderStoryIdeas();
 }
 // Create's language and level are rows of buttons over a hidden select, which holds the value.
@@ -260,7 +260,7 @@ function choiceButton(id, value, text, className) {
 function renderCreateLevels() {
   $('create-levels').textContent = '';
   LEVELS[languageKey($('language').value)].levels.forEach(level => {
-    const button = choiceButton('difficulty', level.id, level.id, 'create-level');
+    const button = choiceButton('difficulty', level.id, levelName($('language').value, level.id), 'create-level');
     button.dataset.level = level.id; button.setAttribute('aria-label', t(level.label));
     $('create-levels').append(button);
   });

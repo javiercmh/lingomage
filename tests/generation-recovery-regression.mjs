@@ -26,6 +26,7 @@ assert.equal(operationLabel({kind:'continue',target},labelStories),'Continuing �
 assert.equal(operationLabel({kind:'rewrite',target:{...target,index:1}},labelStories),'Rewriting “Der Markt” · Chapter 2 · Storyline 2');
 assert.equal(operationLabel({kind:'examples',target:{storyId:'story',chapterId:'c3',versionId:'v3'}},labelStories),'Examples for “Der Markt” · Chapter 2 · Storyline 2');
 assert.equal(operationLabel({kind:'create',language:'es-CL',input:{difficulty:'A1'}},[],'Spanish'),'New Spanish story · A1');
+assert.equal(operationLabel({kind:'create',language:'ja-JP',input:{difficulty:'C2'}},[],'Japanese'),'New Japanese story · N1+');
 assert.equal(operationLabel({kind:'continue',target},[]),'Continuing a saved story · Chapter 3');
 assert.equal(operationLabel({kind:'rewrite',target:{storyId:'missing'}},[]),'Rewriting a saved story');
 for (const kind of ['create','continue','rewrite','examples']) {

@@ -3,6 +3,7 @@
 // full text and Rewrite with these, which opens the edit panel filled in with that text. Editing happens only in that panel.
 import { localize, t } from '../core/i18n.js';
 import { chapterDirection, chapterGoal, chapterRequest } from '../core/story-model.js';
+import { levelName } from '../core/story-ideas.js';
 
 export function createChapterBrief({ $, pathChapters, readerStory, showEditPanel, state }) {
   let shown = null, trigger = null;
@@ -10,7 +11,7 @@ export function createChapterBrief({ $, pathChapters, readerStory, showEditPanel
   function renderChapterBrief(story, chapter, version) {
     const index = pathChapters(story).indexOf(chapter);
     const goal = chapterGoal(story, version), direction = chapterDirection(story, version, index);
-    shown = { goal, direction, request: chapterRequest(story, version, index), version, index };
+    shown = { goal, direction, request: chapterRequest(story, version, index), level: levelName(story.language, version.difficulty), index };
     $('reader-brief-goal').hidden = !goal;
     $('reader-brief-goal-text').textContent = goal;
     $('reader-brief-direction').hidden = !direction.text;
@@ -21,9 +22,9 @@ export function createChapterBrief({ $, pathChapters, readerStory, showEditPanel
   }
 
   function fillSheet() {
-    const { goal, direction, version, index } = shown;
+    const { goal, direction, level, index } = shown;
     $('reader-brief-title').textContent = localize(`Chapter ${index + 1}`);
-    $('reader-brief-subtitle').textContent = version.difficulty || '';
+    $('reader-brief-subtitle').textContent = level;
     $('reader-brief-goal-section').hidden = !goal;
     $('reader-brief-goal-full').textContent = goal;
     $('reader-brief-direction-section').hidden = !direction.text;

@@ -37,15 +37,15 @@ export const LEVEL_LINES = {
   en: [['A1', -0.266], ['A2', 0.299], ['B1', 1.879], ['B2', 4.069], ['C1', 4.588], ['C2', 5.530]],
   es: [['A1', -0.278], ['A2', 1.189], ['B1', 2.510], ['B2', 3.376], ['C1', 3.566], ['C2', 4.359]],
   fr: [['A1', -0.116], ['A2', 0.698], ['B1', 1.799], ['B2', 2.106], ['C1', 2.318], ['C2', 3.706]],
-  ja: [['N5', -1.110], ['N4', -0.317], ['N3', 0.179], ['N2–C2', 2.220]],
+  ja: [['N5', -1.110], ['N4', -0.317], ['N3', 0.179], ['N2–N1+', 2.220]],
   ru: [['A1', -0.666], ['A2', -0.017], ['B1', 0.837], ['B2', 1.623], ['C1', 1.734], ['C2', 2.413]]
 };
 // How far a published text typically lies from the line of its own level, in the language's difficulty score: the mean
 // distance per level, averaged over levels. Printed by level-scores.mjs; update it whenever LEVEL_LINES changes.
 export const PUBLISHED_DISTANCE = {de: 0.962, en: 1.218, es: 1.292, fr: 1.030, ja: 0.693, ru: 0.644};
 export const levelLines = language => LEVEL_LINES[String(language || '').slice(0, 2)] || null;
-// The score of the line that covers one level, such as N1 in N2–C2; null for an unknown language or level.
-const RANK = {A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5, N5: 0, N4: 1, N3: 2, N2: 3, N1: 4};
+// The score of the line that covers one level, such as N1 in N2–N1+ (N1+ is the shown name of Japanese C2); null for an unknown language or level.
+const RANK = {A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5, N5: 0, N4: 1, N3: 2, N2: 3, N1: 4, 'N1+': 5};
 export const lineOfLevel = (language, level) => levelLines(language)?.find(([name]) => {
   const [from, to = from] = name.split('–');
   return RANK[level] >= RANK[from] && RANK[level] <= RANK[to];

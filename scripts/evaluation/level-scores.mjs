@@ -38,8 +38,8 @@ function linesOf(items, groups = [...new Set(items.map(item => item.level))].sor
   return at < 0 ? lines : linesOf(items, [...groups.slice(0, at - 1), [...groups[at - 1], ...groups[at]], ...groups.slice(at + 1)]);
 }
 const nearest = (lines, value) => lines.reduce((best, line, index) => Math.abs(line.score - value) < Math.abs(lines[best].score - value) ? index : best, 0);
-// Japanese has no published C2 texts, so the line of N1 stands for both.
-const nameOf = (line, language) => { const own = language === 'ja' ? JLPT : CEFR, last = own[line.levels.at(-1)] === 'N1' ? 'C2' : own[line.levels.at(-1)], first = own[line.levels[0]]; return first === last ? first : `${first}–${last}`; };
+// Japanese has no published C2 texts, so the line of N1 stands for both; the app shows Japanese C2 as N1+.
+const nameOf = (line, language) => { const own = language === 'ja' ? JLPT : CEFR, last = own[line.levels.at(-1)] === 'N1' ? 'N1+' : own[line.levels.at(-1)], first = own[line.levels[0]]; return first === last ? first : `${first}–${last}`; };
 let seed = 1;
 const random = () => (seed = seed * 48271 % 2147483647) / 2147483647, shuffled = values => values.map(value => [random(), value]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
 

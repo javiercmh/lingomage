@@ -82,6 +82,8 @@ export const STORY_IDEAS = {
 // Japanese levels share the list of the CEFR level their stories are written like (docs/research/level-descriptors.md).
 const JLPT = { N5: 'A1', N4: 'A2', N3: 'B1', N2: 'B2', N1: 'C1' };
 export const cefrLevel = level => JLPT[level] || level;
+// How a level is written on screen. Japanese C2 reads N1+; its saved and prompted ID stays C2 (docs/languages/japanese.md).
+export const levelName = (language, level) => level === 'C2' && String(language || '').startsWith('ja') ? 'N1+' : level || '';
 
 export function ideasFor(level) {
   return Object.entries(STORY_IDEAS[cefrLevel(level)] || {}).flatMap(([theme, ideas]) => ideas.map(text => ({ theme, text })));

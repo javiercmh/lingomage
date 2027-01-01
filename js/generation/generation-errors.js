@@ -1,6 +1,7 @@
 import { localize, t } from '../core/i18n.js';
 import { connectionError, offline } from '../core/connection.js';
 import { pathLabel, continueChapterNumber } from '../core/story-model.js';
+import { levelName } from '../core/story-ideas.js';
 // Background work that Android or the operation session did not allow to continue. Local pause
 // (background_paused) means the page was hidden and no session was held, so no host call was made.
 const BACKGROUND_CODES = new Set(['background_service', 'background_paused', 'session_idle', 'session_timeout', 'session_ended']);
@@ -61,7 +62,7 @@ export const editableRequest = (op, failure) => ['create','continue','rewrite'].
 // Identify the captured destination, rather than whichever chapter the learner is now viewing.
 export function operationLabel(op, stories = [], languageName = '') {
   if (!op) return '';
-  if (op.kind === 'create') return `${localize(`New ${languageName || op.language || ''} story`)}${op.input?.difficulty ? ` · ${op.input.difficulty}` : ''}`;
+  if (op.kind === 'create') return `${localize(`New ${languageName || op.language || ''} story`)}${op.input?.difficulty ? ` · ${levelName(op.language, op.input.difficulty)}` : ''}`;
   const story=stories.find(item=>item.id === op.target?.storyId);
   const path=story?.paths?.find(item=>item.id === op.target?.pathId)
     || (op.kind === 'examples' || op.kind === 'notes' ? story?.paths?.find(item=>item.entries.some(entry=>entry.chapterId === op.target?.chapterId && entry.versionId === op.target?.versionId)) : null);
