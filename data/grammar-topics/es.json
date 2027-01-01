@@ -1,0 +1,1806 @@
+{
+  "language": "es",
+  "status": "unreviewed",
+  "sources": {
+    "PCIC-A": {
+      "name": "Instituto Cervantes, Plan Curricular, grammar inventory A1-A2 (section numbers)",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm"
+    },
+    "PCIC-B": {
+      "name": "Instituto Cervantes, Plan Curricular, grammar inventory B1-B2 (section numbers)",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_b1-b2.htm"
+    },
+    "PCIC-C": {
+      "name": "Instituto Cervantes, Plan Curricular, grammar inventory C1-C2 (section numbers)",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_c1-c2.htm"
+    },
+    "M": {
+      "name": "Region of Murcia, Decreto 180/2026, BORM 227, Spanish syntax contents (BORM pages)",
+      "url": "https://www.tufuturoempiezahoy.com/wp-content/uploads/2026/10/Modificaci%C3%B3n-decreto.pdf"
+    },
+    "PT": {
+      "name": "Potvin 2021, Decires 22(26), proposed levels for Latin American features",
+      "url": "https://doi.org/10.22201/cepe.14059134e.2021.22.26.305"
+    },
+    "CL1": {
+      "name": "Universidad de Chile, Español para personas no hispanohablantes en EPJA, teacher guide 1 (A1-A2), 2021",
+      "url": "https://centroderecursos.educarchile.cl/items/bf94284a-5c79-49b6-948d-6276c2398118"
+    },
+    "CL2": {
+      "name": "Universidad de Chile, Español para personas no hispanohablantes en EPJA, teacher guide 2 (A2+), 2021",
+      "url": "https://centroderecursos.educarchile.cl/items/deda36d5-2c6c-4230-9547-7f36a3dc146c"
+    }
+  },
+  "levels": {
+    "A1": [
+      {
+        "id": "a1-present-regular",
+        "topic": "Present tense of regular -ar, -er and -ir verbs",
+        "use": "tell what someone does now or usually",
+        "sources": [
+          "PCIC-A 9.1.1",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-ser-identify",
+        "topic": "Ser with nouns and adjectives: identity, origin, job and qualities",
+        "use": "introduce and describe people and things",
+        "sources": [
+          "PCIC-A 12.1",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-estar-location-state",
+        "topic": "Estar for location and for states, including bien and mal",
+        "use": "say where someone is and how they are",
+        "sources": [
+          "PCIC-A 12.1",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-hay-estar",
+        "topic": "Hay with indefinite nouns versus está, están with definite ones",
+        "use": "say what there is and where it is",
+        "sources": [
+          "PCIC-A 3.3",
+          "PCIC-A 13.3",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-agreement",
+        "topic": "Gender and number agreement of articles, nouns and adjectives",
+        "use": "describe people, places and objects",
+        "sources": [
+          "PCIC-A 2.2",
+          "PCIC-A 10.3",
+          "M p.23033"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-articles",
+        "topic": "Articles un, una for new referents, el, la for known ones; al and del",
+        "use": "introduce something and then refer back to it",
+        "sources": [
+          "PCIC-A 3.1",
+          "PCIC-A 3.2",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-possessives",
+        "topic": "Unstressed possessives mi, tu, su, nuestro and their plurals",
+        "use": "say whose something or someone is",
+        "sources": [
+          "PCIC-A 5",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-demonstratives",
+        "topic": "Demonstratives este, ese, aquel and neuter esto, eso",
+        "use": "point out near and distant people and things",
+        "sources": [
+          "PCIC-A 4",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-gustar",
+        "topic": "Gustar with me, te, le and a noun or infinitive",
+        "use": "say what someone likes or dislikes",
+        "sources": [
+          "PCIC-A 12.1",
+          "PCIC-A 7.1.3",
+          "M p.23034",
+          "CL1 p.53"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-questions",
+        "topic": "Questions: yes/no and with qué, quién, cuánto, dónde, cómo",
+        "use": "ask for information in a dialogue",
+        "sources": [
+          "PCIC-A 7.3",
+          "PCIC-A 13.3",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-negation",
+        "topic": "Negation with no, and agreement with también and tampoco",
+        "use": "deny, refuse or join in with someone",
+        "sources": [
+          "PCIC-A 6.2",
+          "PCIC-A 13.3",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-coordination",
+        "topic": "Linking clauses with y, o, pero and ni",
+        "use": "join and contrast simple ideas",
+        "sources": [
+          "PCIC-A 14.1",
+          "PCIC-A 14.3",
+          "M p.23033"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-porque",
+        "topic": "Reason clauses with porque, and question with por qué",
+        "use": "give and ask for reasons",
+        "sources": [
+          "PCIC-A 15.3.4",
+          "PCIC-A 8.9",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-para-infinitive",
+        "topic": "Purpose with para plus infinitive",
+        "use": "say what something is done or used for",
+        "sources": [
+          "PCIC-A 15.3.5"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-infinitive-complement",
+        "topic": "Querer plus infinitive",
+        "use": "say what someone wants to do",
+        "sources": [
+          "PCIC-A 15.1.1",
+          "M p.23033"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-relative-que",
+        "topic": "Relative clauses with que after a named noun, in the present",
+        "use": "identify which person or thing is meant",
+        "sources": [
+          "PCIC-A 15.2",
+          "PCIC-A 7.2",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-subject-pronouns",
+        "topic": "Subject pronouns: usually omitted, used for contrast; tú, usted, ustedes",
+        "use": "show who acts and how people address each other",
+        "sources": [
+          "PCIC-A 7.1.1",
+          "M p.23034",
+          "CL1 p.18"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-muy-mucho",
+        "topic": "Muy before adjectives and adverbs versus mucho with verbs and nouns",
+        "use": "intensify a quality, action or amount",
+        "sources": [
+          "PCIC-A 8.2",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-quantifiers",
+        "topic": "Quantifiers poco, mucho, bastante agreeing with nouns",
+        "use": "say roughly how much or how many",
+        "sources": [
+          "PCIC-A 6.1",
+          "M p.23034"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-place-adverbs",
+        "topic": "Place adverbs aquí or acá, ahí, allí or allá",
+        "use": "locate things relative to the speaker",
+        "sources": [
+          "PCIC-A 8.2",
+          "M p.23034",
+          "PT p.48"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-prepositions",
+        "topic": "Prepositions a, en, de, con for destination, place, origin and company",
+        "use": "say where someone goes, is from, and with whom",
+        "sources": [
+          "M p.23034"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-voseo-present",
+        "topic": "Voseo (es-AR, parts of es-CO and Central America): vos with -ás, -és, -ís; sos",
+        "use": "informal address in regions that use vos",
+        "sources": [
+          "PCIC-A 9.1.1",
+          "PT p.48"
+        ],
+        "agreement": "agree",
+        "regions": [
+          "es-AR",
+          "es-CO"
+        ]
+      },
+      {
+        "id": "a1-ir-a",
+        "topic": "Ir a plus infinitive",
+        "use": "state plans and what is about to happen",
+        "sources": [
+          "M p.23034",
+          "PCIC-A 12.1",
+          "CL1 p.103"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-estar-gerund",
+        "topic": "Estar in the present plus gerund",
+        "use": "say what is happening at this moment",
+        "sources": [
+          "M p.23034",
+          "PCIC-A 12.1",
+          "CL1 p.166"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-obligation",
+        "topic": "Tener que and hay que plus infinitive",
+        "use": "say what someone or people in general must do",
+        "sources": [
+          "M p.23034",
+          "PCIC-A 12.1"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-reflexive",
+        "topic": "Reflexive and pronominal verbs with me, te, se, nos in the present",
+        "use": "tell daily routines and what people do to themselves",
+        "sources": [
+          "M p.23034",
+          "PCIC-A 7.1.4"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-present-irregular",
+        "topic": "Present of stem-changing (e>ie, o>ue, e>i) and irregular first-person verbs",
+        "use": "tell routines and plans with very frequent verbs",
+        "sources": [
+          "PCIC-A 9.1.1",
+          "M p.23034"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2",
+        "movedFrom": "A2"
+      },
+      {
+        "id": "a1-si-present",
+        "topic": "Si plus present, with present or imperative in the result",
+        "use": "state everyday conditions and make offers",
+        "sources": [
+          "PCIC-A 15.3.6",
+          "M p.23034"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2",
+        "movedFrom": "A2"
+      },
+      {
+        "id": "a1-consequence",
+        "topic": "Consequences with por eso, entonces and así que",
+        "use": "connect what happened with what followed",
+        "sources": [
+          "PCIC-A 15.3.7",
+          "M p.23065",
+          "M p.23034"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2",
+        "movedFrom": "A2"
+      }
+    ],
+    "A2": [
+      {
+        "id": "a2-preterite",
+        "topic": "Preterite of regular and common irregular verbs",
+        "use": "narrate completed events at a past time",
+        "sources": [
+          "PCIC-A 9.1.3",
+          "M p.23064",
+          "CL1 p.90",
+          "CL2 p.28"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-imperfect",
+        "topic": "Imperfect for past descriptions and habits",
+        "use": "set a past scene or say what used to happen",
+        "sources": [
+          "PCIC-A 9.1.2",
+          "M p.23064",
+          "CL1 p.90"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-perfect",
+        "topic": "Present perfect (he, has, ha plus participle) with ya, todavía no, alguna vez",
+        "use": "link past experiences to the present",
+        "sources": [
+          "PCIC-A 9.1.6",
+          "M p.23064",
+          "CL2 p.198"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-imperative-affirmative",
+        "topic": "Affirmative imperative with tú, usted, ustedes, pronouns attached",
+        "use": "give instructions, directions and invitations",
+        "sources": [
+          "PCIC-A 9.3",
+          "M p.23064",
+          "CL2 p.74"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-direct-object",
+        "topic": "Direct object pronouns lo, la, los, las and their position",
+        "use": "refer back to a thing or person already named",
+        "sources": [
+          "PCIC-A 7.1.2",
+          "M p.23064",
+          "CL1 p.130"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-indirect-object",
+        "topic": "Indirect object le, les doubled with a plus person",
+        "use": "say to whom something is given or said",
+        "sources": [
+          "PCIC-A 7.1.3",
+          "M p.23064"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-gustar-verbs",
+        "topic": "Encantar, doler, interesar and similar verbs with an indirect pronoun",
+        "use": "say what delights, hurts or interests someone",
+        "sources": [
+          "PCIC-A 12.1"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-se-lo",
+        "topic": "Two object pronouns together, including se lo, se la",
+        "use": "say who gets what without repeating nouns",
+        "sources": [
+          "M p.23064",
+          "PCIC-A 7.1.3",
+          "PCIC-B 9.3"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-personal-a",
+        "topic": "Personal a before a specific person as direct object",
+        "use": "say whom someone sees, calls or helps",
+        "sources": [
+          "PCIC-A 12.2.2"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-acabar-empezar",
+        "topic": "Acabar de, empezar a, volver a and dejar de plus infinitive",
+        "use": "mark an action as just done, starting or repeated",
+        "sources": [
+          "PCIC-A 12.1",
+          "M p.23064"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-comparisons",
+        "topic": "Comparisons with más or menos que, tan como, mejor, peor, mayor, menor",
+        "use": "compare people, things and actions",
+        "sources": [
+          "PCIC-A 15.3.8",
+          "M p.23064"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-temporal-clauses",
+        "topic": "Cuando with present for habits; antes de and después de plus infinitive",
+        "use": "order actions and say when they usually happen",
+        "sources": [
+          "PCIC-A 15.3.1",
+          "M p.23064"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-time-spans",
+        "topic": "Time spans with desde, hasta, desde que, desde hace and hace que",
+        "use": "say since when, until when or how long",
+        "sources": [
+          "PCIC-A 15.3.1"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-weather-impersonal",
+        "topic": "Impersonal hace and weather verbs",
+        "use": "set the scene with weather and conditions",
+        "sources": [
+          "PCIC-A 13.3",
+          "M p.23033"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a2-negative-words",
+        "topic": "Nada, nadie, nunca, alguien, algo, including double negation",
+        "use": "say that something, someone or never happened",
+        "sources": [
+          "PCIC-A 6.1",
+          "PCIC-A 8.2",
+          "M p.23063"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-indefinites",
+        "topic": "Otro, demasiado, todo and algún, ningún with their short forms",
+        "use": "talk about excess, totality and unspecified items",
+        "sources": [
+          "PCIC-A 6.1",
+          "M p.23064"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-stressed-possessives",
+        "topic": "Stressed possessives mío, tuyo, suyo after the noun or with el, la",
+        "use": "contrast owners or claim something",
+        "sources": [
+          "PCIC-A 5",
+          "M p.23064"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-exclamations",
+        "topic": "Exclamations with qué plus adjective, adverb or noun",
+        "use": "react with surprise, joy or annoyance",
+        "sources": [
+          "PCIC-A 7.4",
+          "M p.23064"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-modals",
+        "topic": "Poder, deber and saber plus infinitive",
+        "use": "express ability, permission and advice",
+        "sources": [
+          "PCIC-A 12.1",
+          "M p.23064"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-prepositional-pronouns",
+        "topic": "Pronouns after prepositions: mí, ti, él, conmigo, contigo",
+        "use": "say for whom, with whom or about whom",
+        "sources": [
+          "PCIC-A 7.1.6",
+          "M p.23064"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-relative-donde",
+        "topic": "Relative clauses with que in past or future, and with donde",
+        "use": "add details about people and places in a story",
+        "sources": [
+          "PCIC-A 15.2",
+          "M p.23064"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-voseo-imperative",
+        "topic": "Voseo regions (es-AR, parts of es-CO): imperative -á, -é, -í; con vos, para vos",
+        "use": "ask or instruct someone addressed as vos",
+        "sources": [
+          "PCIC-A 9.3",
+          "PCIC-A 7.1.6",
+          "PT p.48"
+        ],
+        "agreement": "agree",
+        "regions": [
+          "es-AR",
+          "es-CO"
+        ]
+      },
+      {
+        "id": "a2-reported-present",
+        "topic": "Reported speech with dice que, ha dicho que and no tense shift",
+        "use": "pass on what someone says",
+        "sources": [
+          "PCIC-B 9.2.1",
+          "M p.23113",
+          "M p.23064"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1",
+        "movedFrom": "B1"
+      },
+      {
+        "id": "a2-como-cause",
+        "topic": "Initial como for cause, before the main clause",
+        "use": "explain the situation that led to an action",
+        "sources": [
+          "M p.23064",
+          "PCIC-B 15.3.4"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1",
+        "movedFrom": "B1"
+      },
+      {
+        "id": "a2-superlative",
+        "topic": "Superlatives with el más or menos plus de, and the ending -ísimo",
+        "use": "single out the extreme in a group or intensify",
+        "sources": [
+          "M p.23064",
+          "PCIC-B 2.5"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1",
+        "movedFrom": "B1"
+      }
+    ],
+    "B1": [
+      {
+        "id": "b1-past-interrupted",
+        "topic": "Imperfect or estaba plus gerund interrupted by a preterite event",
+        "use": "narrate what was going on when something occurred",
+        "sources": [
+          "PCIC-B 9.1.2",
+          "M p.23115"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-past-progressive",
+        "topic": "Estuve or he estado plus gerund",
+        "use": "present an activity as lasting and then over or recent",
+        "sources": [
+          "M p.23115"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-pluperfect",
+        "topic": "Pluperfect: había plus participle",
+        "use": "say what had already happened before another event",
+        "sources": [
+          "PCIC-B 9.1.8",
+          "M p.23115"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-future",
+        "topic": "Simple future, regular and irregular stems",
+        "use": "predict, promise or announce",
+        "sources": [
+          "PCIC-B 9.1.4",
+          "M p.23115"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-future-conjecture",
+        "topic": "Future used to guess about the present",
+        "use": "wonder who, where or what something may be",
+        "sources": [
+          "PCIC-B 9.1.4",
+          "M p.23115"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-conditional",
+        "topic": "Simple conditional with deber, poder, querer, gustar",
+        "use": "give advice, ask politely, express wishes",
+        "sources": [
+          "PCIC-B 9.1.5",
+          "M p.23115"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-subjunctive-wishes",
+        "topic": "Present subjunctive after ojalá, quizá, tal vez and querer que",
+        "use": "express hopes, doubts and wishes for others",
+        "sources": [
+          "PCIC-B 9.2.1",
+          "M p.23115"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-subjunctive-requests",
+        "topic": "Verbs of request and advice plus que with present subjunctive",
+        "use": "ask or advise someone to do something",
+        "sources": [
+          "PCIC-B 15.1.2",
+          "M p.23113"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-subjunctive-reactions",
+        "topic": "Emotion verbs and es plus adjective plus que with present subjunctive",
+        "use": "react to and judge what others do",
+        "sources": [
+          "PCIC-B 9.2.1",
+          "PCIC-B 15.1.2",
+          "M p.23113"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-cuando-subjunctive",
+        "topic": "Cuando and antes de que plus present subjunctive for the future",
+        "use": "plan what will happen once or before something",
+        "sources": [
+          "PCIC-B 9.2.1",
+          "PCIC-B 15.3.1",
+          "M p.23113"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-para-que",
+        "topic": "Para que plus present subjunctive",
+        "use": "say what one person does so another can act",
+        "sources": [
+          "PCIC-B 9.2.1",
+          "PCIC-B 15.3.5",
+          "M p.23113"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-negative-imperative",
+        "topic": "Negative imperative with pronouns before the verb",
+        "use": "forbid, warn or reassure someone",
+        "sources": [
+          "PCIC-B 9.3",
+          "M p.23115",
+          "CL2 p.74"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-reported-past",
+        "topic": "Reported speech and thought with dijo que, pensaba que plus imperfect",
+        "use": "recount what someone said or believed",
+        "sources": [
+          "PCIC-B 9.1.2",
+          "M p.23115"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-se-impersonal",
+        "topic": "Impersonal and passive se in the present",
+        "use": "say what people do or what is sold or needed",
+        "sources": [
+          "PCIC-B 13.3",
+          "M p.23113"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-third-plural",
+        "topic": "Third person plural with no stated subject",
+        "use": "report actions by unknown or unnamed people",
+        "sources": [
+          "M p.23113"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-subjunctive-relative",
+        "topic": "Relative clauses with indicative for known, subjunctive for sought referents",
+        "use": "describe what someone has or is looking for",
+        "sources": [
+          "M p.23113",
+          "PCIC-B 9.2.1"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-aunque-indicative",
+        "topic": "Concession with aunque plus indicative, and sin embargo",
+        "use": "admit a fact that does not stop the outcome",
+        "sources": [
+          "PCIC-B 14.3",
+          "PCIC-B 15.3.9",
+          "M p.23113"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-pronominal-emotion",
+        "topic": "Dar or poner phrases and verbs like gustar for emotional reactions",
+        "use": "say what affects a character and how",
+        "sources": [
+          "M p.23115",
+          "PCIC-B 15.1.1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-seguir-gerund",
+        "topic": "Seguir and llevar plus gerund",
+        "use": "say that something continues or for how long",
+        "sources": [
+          "PCIC-B 12.1",
+          "M p.23115"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-gerund-manner",
+        "topic": "Gerund for manner, simultaneity or means",
+        "use": "say how or while doing what something happens",
+        "sources": [
+          "PCIC-B 9.4.2",
+          "M p.23115"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-aspect-periphrases",
+        "topic": "Soler, ponerse a, estar a punto de plus infinitive",
+        "use": "show habit, sudden start or imminence",
+        "sources": [
+          "PCIC-B 12.1"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-al-infinitive",
+        "topic": "Al plus infinitive for when something happens",
+        "use": "mark the moment that triggers an event",
+        "sources": [
+          "PCIC-B 15.3.1"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-mientras-hasta",
+        "topic": "Mientras and hasta que with indicative",
+        "use": "tell simultaneous actions and their end point",
+        "sources": [
+          "PCIC-B 15.3.1"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-por-para",
+        "topic": "Por for cause and exchange versus para for goal and recipient",
+        "use": "explain motives, aims and destinations",
+        "sources": [
+          "M p.23116",
+          "PCIC-B 15.3.5"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-verb-prepositions",
+        "topic": "Verbs and verbal phrases that require en, con, de or a before their object",
+        "use": "say what someone thinks, dreams or realises",
+        "sources": [
+          "M p.23116",
+          "PCIC-B 12.2.5"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-ser-estar-meaning",
+        "topic": "Estar de plus a job, and parecer with an adjective or with que",
+        "use": "describe impressions and temporary roles",
+        "sources": [
+          "PCIC-B 12.1"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-possessive-dative",
+        "topic": "Pronoun plus article instead of possessive for body parts and belongings",
+        "use": "tell what happens to someone's body or things",
+        "sources": [
+          "PCIC-B 5",
+          "M p.23114"
+        ],
+        "agreement": "agree"
+      }
+    ],
+    "B2": [
+      {
+        "id": "b2-imperfect-subjunctive",
+        "topic": "Imperfect subjunctive, mainly -ra, after past wishes, requests and feelings",
+        "use": "tell what someone wanted, asked or felt",
+        "sources": [
+          "PCIC-B 9.2.2",
+          "PCIC-B 15.1.2",
+          "M p.23174",
+          "PT p.49"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-reported-orders",
+        "topic": "Reported orders and requests: me dijo, me pidió que plus imperfect subjunctive",
+        "use": "retell an instruction or plea",
+        "sources": [
+          "PCIC-B 9.2.2",
+          "M p.23173"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-unreal-present",
+        "topic": "Si plus imperfect subjunctive with simple conditional",
+        "use": "imagine unlikely or unreal situations",
+        "sources": [
+          "PCIC-B 15.3.6",
+          "PCIC-B 9.1.5",
+          "M p.23174"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-unreal-past",
+        "topic": "Si plus pluperfect subjunctive with conditional perfect or simple conditional",
+        "use": "regret or imagine how the past could differ",
+        "sources": [
+          "PCIC-B 15.3.6",
+          "M p.23229"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-perfect-subjunctive",
+        "topic": "Present perfect subjunctive: haya plus participle",
+        "use": "react to or doubt something already done",
+        "sources": [
+          "PCIC-B 9.2.3",
+          "M p.23174"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-pluperfect-subjunctive",
+        "topic": "Pluperfect subjunctive after past reactions, doubts and ojalá",
+        "use": "regret or react to an earlier past event",
+        "sources": [
+          "PCIC-B 9.2.4",
+          "M p.23174"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-future-perfect",
+        "topic": "Future perfect for completion and guesses about the past",
+        "use": "speculate about what must have happened",
+        "sources": [
+          "PCIC-B 9.1.9",
+          "M p.23174"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-conditional-perfect",
+        "topic": "Conditional perfect without si clause, and for guesses about an earlier past",
+        "use": "say what someone would have done or may have done",
+        "sources": [
+          "PCIC-B 9.1.10",
+          "M p.23233"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-future-in-past",
+        "topic": "Conditional or iba a for the future seen from the past; conditional for past guesses",
+        "use": "report promises and guess past facts",
+        "sources": [
+          "PCIC-B 9.1.5",
+          "M p.23233",
+          "PT p.49"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-negated-belief",
+        "topic": "No creo que, no es cierto que plus subjunctive",
+        "use": "disagree with or doubt a claim",
+        "sources": [
+          "PCIC-B 9.2.1",
+          "PCIC-B 15.1.2",
+          "M p.23173"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-como-segun",
+        "topic": "Como, donde, según with indicative (known) or subjunctive (open)",
+        "use": "leave manner or place up to someone",
+        "sources": [
+          "PCIC-B 9.2.1",
+          "PCIC-B 15.3.3",
+          "M p.23229"
+        ],
+        "agreement": "disagree",
+        "range": "B1-C1"
+      },
+      {
+        "id": "b2-concessive-mood",
+        "topic": "Aunque, a pesar de que with subjunctive; por mucho que, por más que",
+        "use": "insist despite an obstacle or a known fact",
+        "sources": [
+          "PCIC-B 15.3.9",
+          "PCIC-B 9.2.1",
+          "M p.23174"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-temporal-immediacy",
+        "topic": "En cuanto, apenas, tan pronto como, una vez que, nada más plus infinitive",
+        "use": "show that one action follows at once",
+        "sources": [
+          "PCIC-B 15.3.1",
+          "M p.23174"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-conditional-links",
+        "topic": "Por si, siempre que, con tal de que, a menos que, a no ser que",
+        "use": "set precautions, provisos and exceptions",
+        "sources": [
+          "PCIC-B 15.3.6",
+          "M p.23174"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-cause-links",
+        "topic": "Ya que, puesto que, debido a que",
+        "use": "justify decisions in argument or explanation",
+        "sources": [
+          "PCIC-B 15.3.4",
+          "M p.23174"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-result-links",
+        "topic": "Tan or tanto que, de manera que, con lo que, por lo que",
+        "use": "show the result of an intensity or event",
+        "sources": [
+          "PCIC-B 15.3.7",
+          "M p.23229"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-sino",
+        "topic": "Sino and sino que after negation",
+        "use": "correct a wrong idea",
+        "sources": [
+          "PCIC-B 14.3",
+          "M p.23228"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-preposition-relative",
+        "topic": "Preposition plus el que, la que, quien, and donde",
+        "use": "link details such as with whom or for which reason",
+        "sources": [
+          "PCIC-B 15.2",
+          "M p.23173"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-relative-quien",
+        "topic": "El que, quien and lo que without a stated noun",
+        "use": "refer to whoever or whatever does something",
+        "sources": [
+          "PCIC-B 15.2",
+          "M p.23174"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-neuter-lo",
+        "topic": "Neuter lo plus adjective",
+        "use": "name the good, bad or strange part of a situation",
+        "sources": [
+          "PCIC-B 2.6",
+          "M p.23231"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-nonrestrictive-relative",
+        "topic": "Non-restrictive relative clauses set off by commas",
+        "use": "add background about someone already identified",
+        "sources": [
+          "PCIC-B 15.2",
+          "M p.23228"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-passive",
+        "topic": "Passive with ser plus participle and agent with por",
+        "use": "report events with the focus on what was affected",
+        "sources": [
+          "PCIC-B 12.1",
+          "PCIC-B 13.3",
+          "M p.23234"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-result-state",
+        "topic": "Estar plus participle for resulting states",
+        "use": "describe how something was left",
+        "sources": [
+          "PCIC-B 12.1",
+          "M p.23234"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-change-verbs",
+        "topic": "Verbs of becoming: ponerse, quedarse, hacerse, volverse",
+        "use": "tell how a character changes",
+        "sources": [
+          "PCIC-B 12.1",
+          "M p.23234"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-ser-estar-change",
+        "topic": "Adjectives that change meaning with ser or estar; ser for where events are",
+        "use": "distinguish character from state precisely",
+        "sources": [
+          "PCIC-B 12.1",
+          "M p.23234"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-indirect-questions",
+        "topic": "Indirect questions with si or a question word",
+        "use": "report or wonder about a question",
+        "sources": [
+          "M p.23173"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-generic-you",
+        "topic": "Generic second person singular",
+        "use": "share a general experience informally",
+        "sources": [
+          "M p.23173"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-dubitative",
+        "topic": "Quizá, posiblemente with either mood; capaz que plus subjunctive (Latin America)",
+        "use": "weigh how likely something is",
+        "sources": [
+          "PCIC-B 13.3",
+          "M p.23228"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-topicalized-object",
+        "topic": "Fronted direct object repeated by lo, la, los, las",
+        "use": "highlight what the sentence is about",
+        "sources": [
+          "PCIC-B 12.2.2",
+          "M p.23234"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      }
+    ],
+    "C1": [
+      {
+        "id": "c1-historic-present",
+        "topic": "Historic present in narration of past events",
+        "use": "make past events vivid",
+        "sources": [
+          "PCIC-C 9.1.1",
+          "M p.23233"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-imperfect-modal",
+        "topic": "Imperfect for surprise, reproach, excuse or unconfirmed plans",
+        "use": "react, protest or recall what was supposed to be",
+        "sources": [
+          "PCIC-C 9.1.2",
+          "M p.23233"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-future-concessive",
+        "topic": "Future, conditional or compound forms to concede before pero",
+        "use": "grant a point and then object",
+        "sources": [
+          "PCIC-C 9.1.4",
+          "PCIC-C 9.1.5",
+          "M p.23233"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-preterite-regional",
+        "topic": "Preterite for today or recent events (Latin America, parts of Spain)",
+        "use": "narrate recent events as many regions do",
+        "sources": [
+          "PCIC-C 9.1.6",
+          "M p.23233",
+          "PT p.48"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-mood-negation",
+        "topic": "Mood choice after negated verbs of perception or speech, and no porque",
+        "use": "distinguish what is asserted from what is doubted",
+        "sources": [
+          "PCIC-C 9.2.1"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-independent-subjunctive",
+        "topic": "Que, así or quién with subjunctive in independent wishes and outbursts",
+        "use": "curse, wish or snap at someone",
+        "sources": [
+          "PCIC-C 9.2.1",
+          "PCIC-C 9.2.2",
+          "M p.23234"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-como-si",
+        "topic": "Como si plus imperfect or pluperfect subjunctive",
+        "use": "describe behaviour by comparing it with the unreal",
+        "sources": [
+          "M p.23229",
+          "PCIC-C 15.3.3"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-reduplicated-concessive",
+        "topic": "Doubled subjunctive forms around a relative word, and tanto si como si no",
+        "use": "state that nothing will change the outcome",
+        "sources": [
+          "M p.23230",
+          "PCIC-B 15.3.9"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-scalar-concessive",
+        "topic": "Incluso si, aun si, ni aunque, ni siquiera si",
+        "use": "push a condition to the extreme",
+        "sources": [
+          "PCIC-C 15.3.9",
+          "M p.23230"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-como-condition",
+        "topic": "Como plus subjunctive for a warned or feared condition",
+        "use": "threaten or voice a worry",
+        "sources": [
+          "PCIC-C 15.3.6"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-nonfinite-condition",
+        "topic": "Condition or threat with gerund or with imperative plus y",
+        "use": "tempt, warn or say what an action would bring",
+        "sources": [
+          "PCIC-C 15.3.6",
+          "PCIC-C 9.3",
+          "M p.23234"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-neuter-relative",
+        "topic": "Lo cual and cosa que referring to a whole clause",
+        "use": "comment on what has just happened",
+        "sources": [
+          "PCIC-C 15.2",
+          "M p.23228"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-el-cual",
+        "topic": "El cual, la cual and plurals, especially after prepositions",
+        "use": "link clauses precisely in formal register",
+        "sources": [
+          "PCIC-C 15.2",
+          "M p.23228"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-cuyo",
+        "topic": "Possessive relative cuyo, cuya",
+        "use": "add whose something is inside a sentence",
+        "sources": [
+          "PCIC-C 15.2",
+          "M p.23228"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-cuanto",
+        "topic": "Relative cuanto, cuanta for all that, and proportional cuanto más, cuanto menos",
+        "use": "say all that, or tie one increase to another",
+        "sources": [
+          "PCIC-C 15.2",
+          "PCIC-C 15.3.8",
+          "M p.23228"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-absolute-participle",
+        "topic": "Absolute participle clauses, and una vez plus participle",
+        "use": "compress the step completed before the next",
+        "sources": [
+          "PCIC-C 9.4.3",
+          "M p.23234"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-predicative",
+        "topic": "Adjective or participle describing subject or object during the action",
+        "use": "show a character's state while acting",
+        "sources": [
+          "PCIC-C 12.2.6",
+          "M p.23231"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-perception-clauses",
+        "topic": "Perception verbs with object plus infinitive or gerund",
+        "use": "narrate what a character sees or hears",
+        "sources": [
+          "PCIC-C 12.2.6",
+          "M p.23234"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-nominal-infinitive",
+        "topic": "Infinitive as a noun with el and modifiers",
+        "use": "turn an action into a theme or image",
+        "sources": [
+          "PCIC-C 9.4.1",
+          "M p.23234"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-gerund-external",
+        "topic": "Gerund clauses with their own subject, or causal or concessive sense",
+        "use": "give circumstances in written narrative",
+        "sources": [
+          "PCIC-C 9.4.2",
+          "M p.23234"
+        ],
+        "agreement": "disagree",
+        "range": "C1-C2"
+      },
+      {
+        "id": "c1-accidental-se",
+        "topic": "Se plus indirect pronoun for unplanned events",
+        "use": "tell of mishaps without blaming anyone",
+        "sources": [
+          "M p.23233"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-interest-dative",
+        "topic": "Extra reflexive or dative pronoun showing involvement: me, te, se",
+        "use": "add emotional colour or completeness",
+        "sources": [
+          "PCIC-C 12.2.3",
+          "M p.23233"
+        ],
+        "agreement": "disagree",
+        "range": "C1-C2"
+      },
+      {
+        "id": "c1-aspect-inceptive",
+        "topic": "Echarse a, romper a, llegar a, acabar por plus infinitive",
+        "use": "mark outbursts and final outcomes",
+        "sources": [
+          "PCIC-C 12.1",
+          "M p.23234"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-aspect-gerund-participle",
+        "topic": "Ir, venir, andar plus gerund; llevar, tener, dejar plus participle",
+        "use": "show gradual progress or accumulated results",
+        "sources": [
+          "PCIC-C 12.1",
+          "M p.23234"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-temporal-progression",
+        "topic": "A medida que, conforme, según, tras for progression and sequence",
+        "use": "pace events that advance together",
+        "sources": [
+          "PCIC-C 15.3.1",
+          "M p.23228"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-formal-cause-purpose",
+        "topic": "A causa de que, gracias a que, por culpa de que, con el fin de que",
+        "use": "assign causes, credit, blame and aims",
+        "sources": [
+          "PCIC-C 15.3.4",
+          "PCIC-C 15.3.5",
+          "M p.23229"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-formal-result",
+        "topic": "De ahí que plus subjunctive; así pues, por consiguiente",
+        "use": "draw conclusions in formal speech",
+        "sources": [
+          "PCIC-C 15.3.7",
+          "M p.23229"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-word-order",
+        "topic": "Subject after the verb, and in quoting tags such as after direct speech",
+        "use": "vary emphasis and attribute dialogue",
+        "sources": [
+          "PCIC-C 13.2",
+          "M p.23228"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-emphatic-article",
+        "topic": "Emphatic article plus noun plus que, and lo plus adjective or adverb plus que",
+        "use": "stress how striking something was",
+        "sources": [
+          "PCIC-C 3.1",
+          "M p.23231"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-attribute-lo",
+        "topic": "Neuter lo replacing an adjective or noun after ser, estar, parecer",
+        "use": "confirm or deny a description without repeating it",
+        "sources": [
+          "M p.23232",
+          "PCIC-B 12.2.1"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      }
+    ],
+    "C2": [
+      {
+        "id": "c2-journalistic-conditional",
+        "topic": "Conditional and conditional perfect for unconfirmed reports",
+        "use": "relay rumours and news without vouching",
+        "sources": [
+          "PCIC-C 9.1.5",
+          "PCIC-C 9.1.10",
+          "M p.23305"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-exclamatory-future",
+        "topic": "Future and future perfect in exclamations of surprise or reproach",
+        "use": "show indignation or alarm",
+        "sources": [
+          "PCIC-C 9.1.4",
+          "PCIC-C 9.1.9",
+          "M p.23305"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-threat-present",
+        "topic": "Present for threats and firm refusals about now or later",
+        "use": "make a character threaten or refuse",
+        "sources": [
+          "PCIC-C 9.1.1",
+          "M p.23305"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-narrative-imperfect",
+        "topic": "Narrative imperfect for a single completed event, as in journalism",
+        "use": "dramatise a turning point",
+        "sources": [
+          "PCIC-C 9.1.2",
+          "M p.23305"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-colloquial-imperfect",
+        "topic": "Informal imperfect replacing the conditional",
+        "use": "say casually what one would do",
+        "sources": [
+          "PCIC-C 9.1.2",
+          "PCIC-C 15.3.6",
+          "M p.23305"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-indicative-counterfactual",
+        "topic": "Present indicative in past or unreal si conditions",
+        "use": "retell a near miss vividly",
+        "sources": [
+          "PCIC-C 15.3.6",
+          "M p.23299"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-past-anterior",
+        "topic": "Pretérito anterior (hubo plus participle), literary, disused in Latin America",
+        "use": "mark immediate anteriority in literary narrative",
+        "sources": [
+          "PCIC-C 9.1.7",
+          "M p.23305"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-future-subjunctive",
+        "topic": "Future subjunctive in legal language and fixed expressions",
+        "use": "imitate legal, archaic or proverbial speech",
+        "sources": [
+          "PCIC-C 9.2.5",
+          "M p.23306"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-ra-indicative",
+        "topic": "Literary -ra or -se forms after desde que and hasta que for past facts",
+        "use": "give a literary tone to past narration",
+        "sources": [
+          "PCIC-C 15.3.1",
+          "M p.23299"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-literary-conditions",
+        "topic": "Imperfect subjunctive in both clauses, and de plus infinitive as condition",
+        "use": "voice lyrical or formal hypotheses",
+        "sources": [
+          "PCIC-C 15.3.6",
+          "M p.23300"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-concessive-literary",
+        "topic": "Concession with así plus subjunctive, porque plus subjunctive, a riesgo de que",
+        "use": "defy consequences emphatically",
+        "sources": [
+          "PCIC-C 15.3.9",
+          "PCIC-C 9.2.1",
+          "M p.23306"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-polar-concessive",
+        "topic": "Ya... ya or que... o que with subjunctive for either of two alternatives",
+        "use": "declare indifference to both options",
+        "sources": [
+          "PCIC-C 15.3.9"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-indefinite-quiera",
+        "topic": "Dondequiera que, comoquiera que, cuandoquiera que",
+        "use": "speak of any place, way or time, solemnly",
+        "sources": [
+          "PCIC-C 15.2",
+          "M p.23298"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-mood-meaning",
+        "topic": "Verbs of opinion, speech and perception whose meaning shifts with the mood used",
+        "use": "hint at commitment, permission or reproach",
+        "sources": [
+          "PCIC-C 15.1.2",
+          "M p.23298"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-colloquial-que",
+        "topic": "Causal or purpose que after imperative or statement",
+        "use": "urge someone and give the reason casually",
+        "sources": [
+          "PCIC-C 15.3.4",
+          "PCIC-C 15.3.5",
+          "M p.23299"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-ironic-purpose",
+        "topic": "Para que plus subjunctive for an unwelcome outcome",
+        "use": "complain that effort met an ungrateful result",
+        "sources": [
+          "PCIC-C 15.3.5",
+          "M p.23299"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-conque",
+        "topic": "Conque, de suerte que",
+        "use": "draw a brusque or formal consequence",
+        "sources": [
+          "PCIC-C 15.3.7",
+          "M p.23300"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-exclamative-result",
+        "topic": "Intensity with una de, de un, cada, si followed by que",
+        "use": "exaggerate vividly in colloquial talk",
+        "sources": [
+          "PCIC-C 15.3.7",
+          "M p.23300"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-emphatic-exclamations",
+        "topic": "Menudo, vaya, valiente, bonito before a noun, with irony",
+        "use": "admire or scorn with sarcasm",
+        "sources": [
+          "PCIC-C 13.2",
+          "PCIC-C 2.4",
+          "M p.23298"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-literary-comparison",
+        "topic": "Comparisons with cual, and como followed by así or tal",
+        "use": "build literary similes",
+        "sources": [
+          "PCIC-C 15.3.8",
+          "M p.23301"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-absolute-relative",
+        "topic": "Hecho lo cual, and a resumptive noun followed by que",
+        "use": "move a formal narrative to the next step",
+        "sources": [
+          "PCIC-C 15.2",
+          "M p.23299"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-predicative-relative",
+        "topic": "Clauses with que after ver, oír, or con plus noun plus que",
+        "use": "show a scene in progress or a nagging circumstance",
+        "sources": [
+          "PCIC-C 15.2",
+          "M p.23298"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-absolute-gerund",
+        "topic": "Compound gerund, and gerund absolutes with causal or concessive sense",
+        "use": "condense background in literary prose",
+        "sources": [
+          "PCIC-C 9.4.2",
+          "M p.23307"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-independent-nonfinite",
+        "topic": "Infinitive, gerund or participle as a whole exclamation or question",
+        "use": "react with protest, irony or disbelief",
+        "sources": [
+          "PCIC-C 9.4.1",
+          "PCIC-C 9.4.2",
+          "M p.23306"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-ethical-dative",
+        "topic": "Dative pronoun for the person emotionally affected by another's act",
+        "use": "add a speaker's concern or complaint",
+        "sources": [
+          "PCIC-C 12.2.3",
+          "M p.23304"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-emphatic-subject",
+        "topic": "Emphatic subject pronouns, including él or ella after an adjective",
+        "use": "stress who acts, insist or tease",
+        "sources": [
+          "M p.23304"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-focus-fronting",
+        "topic": "Fronted focused object with no clitic, and contrastive topic fronting",
+        "use": "insist on one item over others",
+        "sources": [
+          "PCIC-C 12.2.2",
+          "M p.23307"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-ello",
+        "topic": "Neuter pronoun ello referring to a previous statement",
+        "use": "connect events in formal narration",
+        "sources": [
+          "M p.23304"
+        ],
+        "agreement": "single"
+      }
+    ]
+  }
+}

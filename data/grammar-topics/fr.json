@@ -1,0 +1,1761 @@
+{
+  "language": "fr",
+  "status": "unreviewed",
+  "sources": {
+    "EQ": {
+      "name": "Eaquals and CIEP, Inventaire linguistique des contenus clés des niveaux du CECRL, 2015",
+      "url": "https://www.eaquals.org/wp-content/uploads/Inventaire_ONLINE_full.pdf"
+    },
+    "MU": {
+      "name": "Región de Murcia, Decreto 180/2026, BORM 227 (third-party copy)",
+      "url": "https://www.tufuturoempiezahoy.com/wp-content/uploads/2026/10/Modificaci%C3%B3n-decreto.pdf"
+    },
+    "QC": {
+      "name": "Québec, Programme-cadre de français pour les personnes immigrantes adultes, 2011 (printed pages)",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/francisation/referentiel/programme-cadre-francais-personnes-immigrantes-adultes-quebec.pdf"
+    },
+    "BA2": {
+      "name": "Beacco et al., Niveau A2 pour le français, grammar chapter",
+      "url": "https://bop.fipf.org/wp-content/uploads/2017/03/refa343342.pdf"
+    },
+    "RIBA": {
+      "name": "Riba, thesis on C1-C2 descriptors for French (pages as given in the draft goals)",
+      "url": "https://shs.hal.science/tel-01395794v1/file/these%20Patrick%20RIBA%20finale.pdf"
+    }
+  },
+  "levels": {
+    "A1": [
+      {
+        "id": "a1-present-etre-avoir",
+        "topic": "Present tense of être and avoir",
+        "use": "say who or what someone is and what they have",
+        "sources": [
+          "EQ p.56",
+          "QC p.16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-present-er-verbs",
+        "topic": "Present tense of regular -er verbs and other very common verbs",
+        "use": "tell what people do and how their days go",
+        "sources": [
+          "EQ p.56",
+          "QC p.25"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-cest-ce-sont",
+        "topic": "Presenting with c'est and ce sont",
+        "use": "identify a person or thing",
+        "sources": [
+          "EQ p.56",
+          "QC p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-il-y-a",
+        "topic": "Il y a and il n'y a pas de for what exists in a place",
+        "use": "set a scene",
+        "sources": [
+          "EQ p.56",
+          "QC p.42"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-cetait",
+        "topic": "C'était + adjective or noun as a first past form",
+        "use": "say how something was",
+        "sources": [
+          "EQ p.49"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-near-future",
+        "topic": "Near future: aller in the present + infinitive",
+        "use": "announce plans and what is about to happen",
+        "sources": [
+          "EQ p.56",
+          "QC p.38"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-passe-compose-few",
+        "topic": "Passé composé with avoir or être for a few very common verbs",
+        "use": "say what happened",
+        "sources": [
+          "EQ p.56",
+          "QC p.68"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-recent-past",
+        "topic": "Recent past: venir de + infinitive in the present",
+        "use": "say what has just happened",
+        "sources": [
+          "EQ p.56",
+          "QC p.79"
+        ],
+        "agreement": "disagree",
+        "range": "A1-B1"
+      },
+      {
+        "id": "a1-etre-en-train-de",
+        "topic": "Être en train de + infinitive in the present",
+        "use": "show an action going on right now",
+        "sources": [
+          "EQ p.56",
+          "QC p.79"
+        ],
+        "agreement": "disagree",
+        "range": "A1-B1"
+      },
+      {
+        "id": "a1-reflexive-present",
+        "topic": "Pronominal verbs in the present with me, te, se, nous, vous",
+        "use": "tell a daily routine",
+        "sources": [
+          "EQ p.56",
+          "QC p.38"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-questions-est-ce-que",
+        "topic": "Yes-no questions with intonation or est-ce que",
+        "use": "let characters ask each other things",
+        "sources": [
+          "EQ p.56",
+          "QC p.19"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-question-words",
+        "topic": "Questions with qui, que, où, quand, comment, combien, pourquoi, quel",
+        "use": "ask for information",
+        "sources": [
+          "EQ p.56",
+          "QC p.19"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-negation-pas",
+        "topic": "Negation with ne ... pas, and pas without ne in speech",
+        "use": "deny or refuse",
+        "sources": [
+          "EQ p.56",
+          "QC p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-negation-jamais",
+        "topic": "Negation with ne ... jamais",
+        "use": "say that something never happens",
+        "sources": [
+          "EQ p.56"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-modals-infinitive",
+        "topic": "Devoir, pouvoir or vouloir in the present + infinitive",
+        "use": "express need, ability, permission or wish",
+        "sources": [
+          "EQ p.56",
+          "QC p.25, p.30"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-il-faut-infinitive",
+        "topic": "Il faut and il ne faut pas + infinitive",
+        "use": "give a rule or a warning",
+        "sources": [
+          "EQ p.56",
+          "QC p.47"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-pour-infinitive",
+        "topic": "Pour + infinitive",
+        "use": "say why someone does something",
+        "sources": [
+          "EQ p.56"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-imperative-few-verbs",
+        "topic": "Imperative of a few common verbs",
+        "use": "give instructions or invite",
+        "sources": [
+          "EQ p.56",
+          "QC p.19"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-polite-conditional",
+        "topic": "Je voudrais, j'aimerais, on pourrait as set polite conditional forms",
+        "use": "order, request or suggest politely",
+        "sources": [
+          "EQ p.56",
+          "QC p.38"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-articles",
+        "topic": "Definite and indefinite articles, including contracted au, aux, du, des",
+        "use": "introduce and point back to people and things",
+        "sources": [
+          "EQ p.56",
+          "QC p.26, p.27"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-partitives",
+        "topic": "Partitive articles du, de la, de l' for uncounted amounts",
+        "use": "talk about food, drink and shopping",
+        "sources": [
+          "EQ p.56",
+          "QC p.41"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-de-after-negation",
+        "topic": "De or d' replacing un, une, des, du after a negation",
+        "use": "say what someone does not have or take",
+        "sources": [
+          "QC p.26"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-adjective-agreement",
+        "topic": "Agreement and position of common adjectives",
+        "use": "describe people, places and things",
+        "sources": [
+          "EQ p.56",
+          "QC p.25"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-possessives",
+        "topic": "Possessive determiners mon, ton, son and their other forms",
+        "use": "show whose things and relatives are whose",
+        "sources": [
+          "EQ p.56",
+          "QC p.17, p.26"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-demonstratives",
+        "topic": "Demonstrative determiners ce, cet, cette, ces",
+        "use": "point to something in the scene",
+        "sources": [
+          "EQ p.56",
+          "QC p.41"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-quantity-de",
+        "topic": "Quantity with beaucoup de, un peu de",
+        "use": "say how much there is",
+        "sources": [
+          "EQ p.56"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-place-prepositions",
+        "topic": "Place with à, dans, chez, de, and à or de with town names",
+        "use": "locate people and show movement",
+        "sources": [
+          "EQ p.56",
+          "QC p.17, p.27"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-time-prepositions",
+        "topic": "Time with à for clock times, en for months and years, de ... à for spans",
+        "use": "place events in time",
+        "sources": [
+          "EQ p.56",
+          "QC p.27"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-depuis-dans-il-y-a",
+        "topic": "Depuis, dans and il y a with a length of time",
+        "use": "say since when, how long ago or how soon",
+        "sources": [
+          "EQ p.56",
+          "QC p.42"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-subject-stress-pronouns",
+        "topic": "Subject pronouns including on, and stress pronouns moi, toi, lui, elle",
+        "use": "keep track of who does what and contrast people",
+        "sources": [
+          "EQ p.56",
+          "QC p.24"
+        ],
+        "agreement": "agree"
+      }
+    ],
+    "A2": [
+      {
+        "id": "a2-present-irregular",
+        "topic": "Present tense of common irregular verbs, singular and plural",
+        "use": "tell varied everyday actions",
+        "sources": [
+          "EQ p.57",
+          "BA2 p.106"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-futur-simple",
+        "topic": "Simple future of regular verbs and of être, avoir, aller, faire",
+        "use": "make promises and predictions",
+        "sources": [
+          "EQ p.57",
+          "BA2 p.106",
+          "QC p.66"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-passe-compose-etre",
+        "topic": "Passé composé with être for verbs of movement, participle agreeing with subject",
+        "use": "tell comings and goings",
+        "sources": [
+          "EQ p.57-58",
+          "QC p.101"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-passe-compose-reflexive",
+        "topic": "Passé composé of pronominal verbs with être",
+        "use": "tell a past routine or incident",
+        "sources": [
+          "EQ p.58"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-imparfait-description",
+        "topic": "Imparfait for description and past habits",
+        "use": "set the background of a memory",
+        "sources": [
+          "EQ p.57",
+          "BA2 p.106",
+          "QC p.46"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-pc-vs-imparfait",
+        "topic": "Passé composé for events against imparfait for the background",
+        "use": "tell an anecdote with events and setting",
+        "sources": [
+          "EQ p.57",
+          "QC p.80"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-imperative",
+        "topic": "Imperative in the affirmative and negative, tu, nous and vous forms",
+        "use": "give advice, orders and warnings",
+        "sources": [
+          "EQ p.57",
+          "BA2 p.110"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-imperative-pronoun",
+        "topic": "Affirmative imperative with a pronoun after the verb (-moi, -le, -nous)",
+        "use": "make urgent or familiar requests",
+        "sources": [
+          "BA2 p.110"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-negation-plus",
+        "topic": "Negation with ne ... plus",
+        "use": "say that something has stopped",
+        "sources": [
+          "EQ p.57",
+          "BA2 p.110"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-negation-rien-personne",
+        "topic": "Negation with ne ... rien and ne ... personne",
+        "use": "say that nothing is there or nobody comes",
+        "sources": [
+          "EQ p.57",
+          "BA2 p.110"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-direct-object-pronouns",
+        "topic": "Direct object pronouns me, te, le, la, les, nous, vous before the verb",
+        "use": "refer back without repeating",
+        "sources": [
+          "EQ p.58",
+          "BA2 p.107"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-indirect-object-pronouns",
+        "topic": "Indirect object pronouns lui and leur",
+        "use": "say to whom something is said or given",
+        "sources": [
+          "EQ p.58",
+          "BA2 p.107",
+          "QC p.64"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-pronoun-en-quantity",
+        "topic": "Pronoun en replacing a quantity or du, de la, des + noun",
+        "use": "talk about how many or how much",
+        "sources": [
+          "EQ p.58",
+          "QC p.40"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-pronoun-y-place",
+        "topic": "Pronoun y replacing a place",
+        "use": "talk about going to or being somewhere",
+        "sources": [
+          "EQ p.58",
+          "QC p.64"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-relative-qui-que-ou",
+        "topic": "Relative clauses with qui, que and où",
+        "use": "identify or describe a person, thing or place",
+        "sources": [
+          "EQ p.58",
+          "BA2 p.114",
+          "QC p.65"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-comparative",
+        "topic": "Comparison with plus, moins, aussi ... que and autant de",
+        "use": "compare people, places and choices",
+        "sources": [
+          "EQ p.58",
+          "QC p.47, p.62"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-superlative",
+        "topic": "Superlative with le, la, les plus or moins",
+        "use": "single out the most or least",
+        "sources": [
+          "EQ p.58",
+          "QC p.66"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-on-values",
+        "topic": "On meaning we, people in general or someone",
+        "use": "speak for a group or mention an unknown person",
+        "sources": [
+          "EQ p.58",
+          "BA2 p.107"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-cause-parce-que",
+        "topic": "Cause with parce que and à cause de",
+        "use": "explain why something happened",
+        "sources": [
+          "EQ p.58",
+          "BA2 p.114",
+          "QC p.62, p.69"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-consequence-donc",
+        "topic": "Result with donc and c'est pour ça",
+        "use": "say what followed",
+        "sources": [
+          "EQ p.58",
+          "BA2 p.114"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-sequencing",
+        "topic": "Sequencing with d'abord, ensuite, puis, après, enfin",
+        "use": "tell steps in order",
+        "sources": [
+          "EQ p.58",
+          "BA2 p.113"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-si-present",
+        "topic": "Si + present with present or imperative",
+        "use": "set a condition, offer or warning",
+        "sources": [
+          "BA2 p.114",
+          "EQ p.51"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-verb-a-de-infinitive",
+        "topic": "Verbs followed by à or de before an infinitive",
+        "use": "say what someone starts, stops or tries",
+        "sources": [
+          "EQ p.58",
+          "BA2 p.108"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-adjective-preposition",
+        "topic": "Adjective + de or à + infinitive or noun",
+        "use": "say how someone feels about doing something",
+        "sources": [
+          "BA2 p.109",
+          "EQ p.51"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-faire-infinitive",
+        "topic": "Causative faire + infinitive",
+        "use": "say that someone has something done",
+        "sources": [
+          "QC p.60"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-demonstrative-pronouns",
+        "topic": "Celui-ci, celle-là and ça",
+        "use": "choose between things and point to them",
+        "sources": [
+          "EQ p.52",
+          "BA2 p.107"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-possessive-pronouns",
+        "topic": "Possessive pronouns le mien, le tien, le sien and their other forms",
+        "use": "compare or claim belongings",
+        "sources": [
+          "EQ p.58"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-tout-toute-tous",
+        "topic": "Tout, toute, tous, toutes with a noun",
+        "use": "speak about a whole or every one",
+        "sources": [
+          "EQ p.58",
+          "BA2 p.108"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-exclamations",
+        "topic": "Exclamations with quel, que and comme",
+        "use": "react with surprise, joy or annoyance",
+        "sources": [
+          "EQ p.57",
+          "BA2 p.109"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-dislocation",
+        "topic": "Dislocation: a noun or stress pronoun set apart and taken up by a pronoun",
+        "use": "stress a topic in spoken dialogue",
+        "sources": [
+          "QC p.42",
+          "BA2 p.110"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-cause-car-comme-puisque",
+        "topic": "Cause with car, comme, puisque and grâce à",
+        "use": "justify a choice or credit someone",
+        "sources": [
+          "EQ p.59",
+          "QC p.69"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1",
+        "movedFrom": "B1"
+      },
+      {
+        "id": "a2-nominalisation",
+        "topic": "Noun phrases built from verbs with -tion, -ment, -age",
+        "use": "report events briefly, as in a notice or news",
+        "sources": [
+          "EQ p.51",
+          "BA2 p.107"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1",
+        "movedFrom": "B1"
+      }
+    ],
+    "B1": [
+      {
+        "id": "b1-narrative-tenses",
+        "topic": "Narrating with present, passé composé and imparfait together",
+        "use": "tell a story that moves between times",
+        "sources": [
+          "EQ p.59",
+          "QC p.80"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-pluperfect",
+        "topic": "Pluperfect: avoir or être in the imparfait + past participle",
+        "use": "say what had happened earlier",
+        "sources": [
+          "EQ p.59",
+          "QC p.100"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-imparfait-in-progress",
+        "topic": "Imparfait, also with être en train de, for an action cut across by another",
+        "use": "show what was going on when something happened",
+        "sources": [
+          "EQ p.59",
+          "QC p.95"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-si-imparfait-suggestion",
+        "topic": "Si on + imparfait as a standalone suggestion",
+        "use": "propose an outing or a plan",
+        "sources": [
+          "EQ p.59"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-conditional-present",
+        "topic": "Present conditional for wishes, advice, suggestions and imagined facts",
+        "use": "voice a dream or give gentle advice",
+        "sources": [
+          "EQ p.59",
+          "QC p.109"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-si-present-future",
+        "topic": "Si + present with the simple future",
+        "use": "predict the result of a likely condition",
+        "sources": [
+          "EQ p.59",
+          "QC p.95"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-si-imparfait-conditional",
+        "topic": "Si + imparfait with the present conditional",
+        "use": "imagine an unlikely situation",
+        "sources": [
+          "EQ p.59",
+          "QC p.112"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-subjunctive-il-faut-que",
+        "topic": "Present subjunctive after il faut que",
+        "use": "press someone about a duty",
+        "sources": [
+          "EQ p.59",
+          "QC p.70, p.95"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-subjunctive-will-feeling",
+        "topic": "Present subjunctive after verbs of wish and feeling + que",
+        "use": "say what one wants or fears from others",
+        "sources": [
+          "EQ p.59",
+          "QC p.99"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-subjunctive-pour-que",
+        "topic": "Pour que and afin que + subjunctive",
+        "use": "state the aim of an action for someone else",
+        "sources": [
+          "EQ p.59",
+          "QC p.85"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-subjunctive-bien-que",
+        "topic": "Bien que + subjunctive",
+        "use": "admit a fact that did not stop something",
+        "sources": [
+          "EQ p.59",
+          "QC p.114"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-indicative-vs-subjunctive",
+        "topic": "Indicative after espérer que and je crois que against subjunctive after wishes",
+        "use": "mix hopes, beliefs and wishes",
+        "sources": [
+          "EQ p.59"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-passive",
+        "topic": "Passive with être + past participle and par",
+        "use": "put the event or victim first",
+        "sources": [
+          "EQ p.59",
+          "QC p.65"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B2"
+      },
+      {
+        "id": "b1-gerund",
+        "topic": "Gerund en + -ant for simultaneity or manner",
+        "use": "show two actions at once or how one is done",
+        "sources": [
+          "EQ p.59",
+          "QC p.47, p.78"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-agreement-preceding-object",
+        "topic": "Participle agreeing with a preceding direct object pronoun or que",
+        "use": "refer back to things in past events",
+        "sources": [
+          "EQ p.59",
+          "QC p.131"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-reported-speech-present",
+        "topic": "Reported statements and questions with que and si, present reporting verb",
+        "use": "pass on what someone says or asks",
+        "sources": [
+          "EQ p.59",
+          "QC p.78, p.82"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-reported-ce-que-ce-qui",
+        "topic": "Indirect questions with ce que and ce qui",
+        "use": "report a question about things",
+        "sources": [
+          "QC p.82"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-reported-orders",
+        "topic": "Reported requests with demander or dire + de + infinitive",
+        "use": "pass on an order or request",
+        "sources": [
+          "QC p.95"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-double-pronouns",
+        "topic": "Two object pronouns together and their order",
+        "use": "hand over, tell or show things already known",
+        "sources": [
+          "EQ p.59",
+          "QC p.86, p.96"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-y-en-verb-complements",
+        "topic": "Y and en replacing à or de + thing after a verb or adjective",
+        "use": "refer back to an idea or concern",
+        "sources": [
+          "EQ p.52",
+          "QC p.91, p.99"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-relative-dont",
+        "topic": "Relative dont",
+        "use": "add who or what is spoken of, needed or possessed",
+        "sources": [
+          "EQ p.59",
+          "QC p.124"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-compound-relatives",
+        "topic": "Compound relatives preposition + lequel, auquel, duquel",
+        "use": "link a detail through a preposition",
+        "sources": [
+          "EQ p.59",
+          "QC p.120"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-cleft-emphasis",
+        "topic": "Emphasis with c'est ... qui or que, and ce qui or ce que ..., c'est",
+        "use": "stress who did it or what matters",
+        "sources": [
+          "EQ p.59",
+          "MU p.23238"
+        ],
+        "agreement": "disagree",
+        "range": "B1-C1"
+      },
+      {
+        "id": "b1-indefinite-pronouns",
+        "topic": "Indefinite pronouns plusieurs, certains, quelques-uns, chacun",
+        "use": "speak of part of a group",
+        "sources": [
+          "EQ p.59"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-restriction-ne-que",
+        "topic": "Restriction with ne ... que",
+        "use": "say there is only one thing or way",
+        "sources": [
+          "EQ p.59"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-negation-aucun-ni",
+        "topic": "Negation with ne ... aucun and ne ... ni ... ni",
+        "use": "rule out every option",
+        "sources": [
+          "EQ p.59"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-negated-infinitive",
+        "topic": "Negated infinitive with ne pas before the verb",
+        "use": "ask or decide not to do something",
+        "sources": [
+          "QC p.89"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-consequence-par-consequent",
+        "topic": "Result with c'est pourquoi, voilà pourquoi, par conséquent",
+        "use": "draw out what followed from an event",
+        "sources": [
+          "EQ p.59"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-opposition-alors-que",
+        "topic": "Contrast with alors que and au contraire",
+        "use": "set two people or situations against each other",
+        "sources": [
+          "EQ p.59"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-concession-pourtant",
+        "topic": "Concession with pourtant, quand même and malgré + noun",
+        "use": "tell what happened against expectation",
+        "sources": [
+          "EQ p.59"
+        ],
+        "agreement": "single"
+      }
+    ],
+    "B2": [
+      {
+        "id": "b2-future-perfect",
+        "topic": "Future perfect, often after quand, dès que, une fois que",
+        "use": "say what will be done before something else",
+        "sources": [
+          "EQ p.60",
+          "QC p.123"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-past-conditional-regret",
+        "topic": "Past conditional for regret, reproach and missed chances",
+        "use": "look back on what should have been done",
+        "sources": [
+          "EQ p.60",
+          "QC p.123"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-conditional-unconfirmed",
+        "topic": "Conditional, present or past, for unconfirmed information",
+        "use": "pass on rumours and news reports",
+        "sources": [
+          "EQ p.60",
+          "QC p.123"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-si-pluperfect-past-result",
+        "topic": "Si + pluperfect with the past conditional",
+        "use": "imagine a different past",
+        "sources": [
+          "EQ p.60",
+          "QC p.124"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-si-pluperfect-present-result",
+        "topic": "Si + pluperfect with the present conditional",
+        "use": "say how the present would differ",
+        "sources": [
+          "EQ p.60",
+          "QC p.128"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-future-in-past",
+        "topic": "Aller in the imparfait + infinitive",
+        "use": "tell what was about to happen",
+        "sources": [
+          "QC p.114"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-subjunctive-doubt-judgement",
+        "topic": "Subjunctive after doubt, judgement and impersonal expressions + que",
+        "use": "weigh a situation or voice doubt",
+        "sources": [
+          "EQ p.60",
+          "QC p.123"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-indicative-certainty",
+        "topic": "Indicative after certainty expressions, il paraît que and il me semble que",
+        "use": "state what seems or is said to be true",
+        "sources": [
+          "EQ p.50",
+          "QC p.123"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-subjunctive-time-sans-que",
+        "topic": "Avant que, jusqu'à ce que, sans que + subjunctive",
+        "use": "tie an action to a limit or to someone unaware",
+        "sources": [
+          "EQ p.60"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-past-subjunctive",
+        "topic": "Past subjunctive: avoir or être in the subjunctive + participle",
+        "use": "react to something already done",
+        "sources": [
+          "EQ p.50",
+          "QC p.129"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-past-reported-speech",
+        "topic": "Tense shifts in reported speech after a past reporting verb",
+        "use": "recount an earlier conversation",
+        "sources": [
+          "EQ p.60",
+          "QC p.110"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-present-participle",
+        "topic": "Present participle in -ant clauses, and agreeing verbal adjectives",
+        "use": "give a cause or describe a noun in writing",
+        "sources": [
+          "EQ p.60"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-past-infinitive",
+        "topic": "Past infinitive après avoir or après être + participle",
+        "use": "order two actions by one person",
+        "sources": [
+          "EQ p.60",
+          "QC p.115"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-participle-agreement-special",
+        "topic": "Participle agreement with pronominal verbs, after en and before an infinitive",
+        "use": "narrate past actions in careful writing",
+        "sources": [
+          "EQ p.60",
+          "MU p.23238"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-condition-a-condition-que",
+        "topic": "À condition que and pourvu que + subjunctive",
+        "use": "bargain or set terms",
+        "sources": [
+          "EQ p.60",
+          "QC p.124"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-au-cas-ou",
+        "topic": "Au cas où + conditional",
+        "use": "prepare for a possibility",
+        "sources": [
+          "EQ p.60"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-condition-without-si",
+        "topic": "Condition carried by avec, sans, a gerund or a conditional, without si",
+        "use": "weigh what would follow",
+        "sources": [
+          "EQ p.60",
+          "QC p.127"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-se-faire-infinitive",
+        "topic": "Se faire + infinitive",
+        "use": "say what happens to someone or what they have done",
+        "sources": [
+          "QC p.124"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-pronominal-passive",
+        "topic": "Pronominal verbs with a passive meaning",
+        "use": "say how things are done or sold",
+        "sources": [
+          "QC p.100, p.124"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b2-interrogative-lequel",
+        "topic": "Interrogative lequel, laquelle, lesquels, lesquelles",
+        "use": "ask which one among known options",
+        "sources": [
+          "EQ p.60",
+          "QC p.64"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B2"
+      },
+      {
+        "id": "b2-non-defining-relative",
+        "topic": "Non-defining relative clause set off by commas",
+        "use": "add a side remark about someone or something",
+        "sources": [
+          "QC p.131"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-cause-formal",
+        "topic": "Formal cause: en raison de, du fait de, faute de, à force de, sous prétexte de",
+        "use": "explain causes or expose an excuse",
+        "sources": [
+          "EQ p.60"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-purpose-formal",
+        "topic": "Purpose with en vue de, dans le but de, histoire de + infinitive",
+        "use": "reveal a plan or a casual aim",
+        "sources": [
+          "EQ p.60"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-consequence-si-bien-que",
+        "topic": "Result with si bien que, de sorte que, en conséquence, de ce fait",
+        "use": "chain events and their outcome",
+        "sources": [
+          "EQ p.61"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-intensity-consequence",
+        "topic": "Si, tellement or tant ... que",
+        "use": "show a degree so high that something follows",
+        "sources": [
+          "EQ p.61",
+          "QC p.115"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-opposition-en-revanche",
+        "topic": "Contrast with en revanche, par contre, contrairement à, à l'inverse de",
+        "use": "compare sides of a question",
+        "sources": [
+          "EQ p.60"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-concession-neanmoins",
+        "topic": "Concession with néanmoins, toutefois, or, tout de même",
+        "use": "concede and then turn an argument",
+        "sources": [
+          "EQ p.61"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-concession-meme-si",
+        "topic": "Même si + indicative and quoique + subjunctive",
+        "use": "insist despite an obstacle",
+        "sources": [
+          "EQ p.61"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-expletive-ne",
+        "topic": "Expletive ne after avant que, à moins que, de peur que and comparisons",
+        "use": "recognise careful style after fear or limits",
+        "sources": [
+          "EQ p.50",
+          "MU p.23239"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-nul-nulle-part",
+        "topic": "Nul and nulle part in negative sentences",
+        "use": "state a total absence in a formal tone",
+        "sources": [
+          "EQ p.50",
+          "MU p.23238"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-passe-simple",
+        "topic": "Passé simple, common forms, especially third person",
+        "use": "narrate a tale or a literary scene",
+        "sources": [
+          "EQ p.61",
+          "RIBA p.302"
+        ],
+        "agreement": "disagree",
+        "range": "B1-C2",
+        "movedFrom": "C1"
+      }
+    ],
+    "C1": [
+      {
+        "id": "c1-narrative-vs-discourse",
+        "topic": "Switching tense systems between story narration and direct discourse",
+        "use": "separate the narrator's account from speech",
+        "sources": [
+          "EQ p.61",
+          "RIBA p.292"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-past-anterior",
+        "topic": "Past anterior after quand, dès que, à peine in literary narration",
+        "use": "mark an event just before a passé simple one",
+        "sources": [
+          "MU p.23238"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-free-indirect-recognise",
+        "topic": "Brief free indirect speech: shifted tenses without a reporting verb",
+        "use": "slip into a character's thoughts",
+        "sources": [
+          "MU p.23236"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-subjunctive-in-relatives",
+        "topic": "Subjunctive in relative clauses after a wish, search, superlative or negation",
+        "use": "describe something sought or unique",
+        "sources": [
+          "RIBA p.295",
+          "MU p.23239"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-purpose-a-ce-que",
+        "topic": "Verb + à ce que + subjunctive",
+        "use": "say what someone sees to or insists on",
+        "sources": [
+          "EQ p.61"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-fear-de-crainte-que",
+        "topic": "De crainte que and de peur que + subjunctive",
+        "use": "explain a precaution",
+        "sources": [
+          "EQ p.61",
+          "MU p.23240"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-cause-dautant-plus-que",
+        "topic": "Cause with d'autant plus que, surtout que, considérant que",
+        "use": "add a weightier reason",
+        "sources": [
+          "EQ p.61",
+          "MU p.23240"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-cause-non-que",
+        "topic": "Rejected and real causes: non que ..., mais, and ce n'est pas que",
+        "use": "correct a wrong explanation",
+        "sources": [
+          "MU p.23240"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-cause-soit-que",
+        "topic": "Alternative causes with soit que ... soit que + subjunctive",
+        "use": "guess between explanations",
+        "sources": [
+          "MU p.23240"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-cause-des-lors-que",
+        "topic": "Dès lors que, du moment que, vu que + indicative",
+        "use": "argue from an accepted fact",
+        "sources": [
+          "EQ p.53",
+          "MU p.23240"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-consequence-au-point-que",
+        "topic": "À tel point que, au point que, tant et si bien que",
+        "use": "show how far things went",
+        "sources": [
+          "EQ p.61",
+          "MU p.23240"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-sufficiency-pour-que",
+        "topic": "Assez or trop ... pour que + subjunctive",
+        "use": "say why something can or cannot happen",
+        "sources": [
+          "MU p.23240"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-concession-encore-que",
+        "topic": "Encore que + subjunctive",
+        "use": "add a reservation to one's own statement",
+        "sources": [
+          "EQ p.61",
+          "MU p.23240"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-condition-supposing",
+        "topic": "En admettant que, en supposant que, à supposer que + subjunctive",
+        "use": "argue from an assumption",
+        "sources": [
+          "EQ p.53",
+          "MU p.23240"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-condition-si-tant-est",
+        "topic": "Pour peu que and si tant est que + subjunctive",
+        "use": "name a slight or doubtful condition",
+        "sources": [
+          "MU p.23240"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-quand-bien-meme",
+        "topic": "Quand bien même + conditional",
+        "use": "hold firm even in an imagined case",
+        "sources": [
+          "MU p.23240"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-proportion-a-mesure-que",
+        "topic": "À mesure que, au fur et à mesure que, d'autant moins que",
+        "use": "show two changes moving together",
+        "sources": [
+          "MU p.23240"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-avoir-beau",
+        "topic": "Avoir beau + infinitive",
+        "use": "say that an effort is in vain",
+        "sources": [
+          "MU p.23239"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-passive-se-voir",
+        "topic": "Se voir, s'entendre, se laisser + infinitive",
+        "use": "tell what befalls the subject",
+        "sources": [
+          "MU p.23239"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-impersonal-passive",
+        "topic": "Impersonal passive: il est or il a été + participle",
+        "use": "report decisions without naming who acts",
+        "sources": [
+          "RIBA p.318"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-compound-participle",
+        "topic": "Compound participle with ayant or étant + past participle",
+        "use": "give an earlier cause concisely",
+        "sources": [
+          "MU p.23239"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-absolute-participle",
+        "topic": "Past participle clause without auxiliary placed before the main clause",
+        "use": "compress background about the subject",
+        "sources": [
+          "MU p.23239"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-past-imperative",
+        "topic": "Past imperative with ayez, aie, sois, soyez + participle",
+        "use": "require something done by a deadline",
+        "sources": [
+          "RIBA p.312"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-stylistic-inversion",
+        "topic": "Subject inversion after peut-être, aussi, à peine",
+        "use": "write in a formal narrative voice",
+        "sources": [
+          "MU p.23238"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-relatives-no-antecedent",
+        "topic": "Quiconque, qui and ce à quoi as relatives without an antecedent",
+        "use": "state general truths or formal remarks",
+        "sources": [
+          "RIBA p.311"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-indefinite-tel",
+        "topic": "Tel and telle, divers, quelconque as determiners or adjectives",
+        "use": "speak of unspecified or comparable cases",
+        "sources": [
+          "EQ p.51",
+          "MU p.23238"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-adjective-position-meaning",
+        "topic": "Adjectives whose meaning changes before or after the noun",
+        "use": "describe with precise nuance",
+        "sources": [
+          "MU p.23237"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-preposition-formal",
+        "topic": "Compte tenu de, en vertu de, en dépit de, suite à",
+        "use": "justify or contest an official decision",
+        "sources": [
+          "MU p.23241"
+        ],
+        "agreement": "single"
+      }
+    ],
+    "C2": [
+      {
+        "id": "c2-passe-simple-rare",
+        "topic": "Passé simple of less common verbs and in all persons",
+        "use": "narrate in a fully literary register",
+        "sources": [
+          "MU p.23310",
+          "RIBA p.302"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-passe-surcompose",
+        "topic": "Passé surcomposé after quand, dès que, une fois que",
+        "use": "mark a completed earlier event in spoken past",
+        "sources": [
+          "MU p.23310"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-imperfect-pluperfect-subjunctive",
+        "topic": "Imperfect and pluperfect subjunctive, mainly in the third person singular",
+        "use": "recognise an old or elevated narrative style",
+        "sources": [
+          "MU p.23310",
+          "RIBA p.302"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-conditional-pluperfect-subjunctive",
+        "topic": "Pluperfect subjunctive in place of the past conditional",
+        "use": "voice regret in a literary style",
+        "sources": [],
+        "agreement": "estimate"
+      },
+      {
+        "id": "c2-inversion-fut-ce",
+        "topic": "Literary inversion for even if: fût-ce, dussé-je and similar forms",
+        "use": "concede grandly in formal or literary prose",
+        "sources": [],
+        "agreement": "estimate"
+      },
+      {
+        "id": "c2-narrative-infinitive",
+        "topic": "Narrative infinitive: et + subject + de + infinitive",
+        "use": "give a sudden reaction in a fable-like voice",
+        "sources": [],
+        "agreement": "estimate"
+      },
+      {
+        "id": "c2-free-indirect-sustained",
+        "topic": "Sustained free indirect speech with irony or shifting point of view",
+        "use": "tell through a character's mind",
+        "sources": [
+          "MU p.23308"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-aspectual-pronominal",
+        "topic": "Rare aspectual pronominal verbs, with se marking a process still unfolding",
+        "use": "show a slow process in lofty or ironic style",
+        "sources": [
+          "RIBA p.311"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-impersonal-il-est",
+        "topic": "Il est + noun phrase meaning there is or there are",
+        "use": "open a tale or maxim in elevated style",
+        "sources": [
+          "MU p.23308"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-dropped-il",
+        "topic": "Dropped il in familiar impersonal forms: faut, y a",
+        "use": "voice very casual dialogue",
+        "sources": [
+          "MU p.23309"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-ca-for-people",
+        "topic": "Ça referring to people, or meaning an unnamed they",
+        "use": "show contempt, weariness or vagueness",
+        "sources": [
+          "MU p.23309"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-fixed-pronoun-idioms",
+        "topic": "Frozen pronouns en, y, le, la inside very literary or very familiar verb idioms",
+        "use": "colour a character's voice",
+        "sources": [
+          "MU p.23309"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-exclamative-demonstrative",
+        "topic": "Exclamatory ce or cette + noun, and un de ces or une de ces",
+        "use": "react strongly to a situation",
+        "sources": [
+          "MU p.23308"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-authorial-nous",
+        "topic": "Nous for a single writer, with singular agreement",
+        "use": "speak as a modest or solemn author",
+        "sources": [
+          "MU p.23308"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-sense-agreement",
+        "topic": "Agreement by sense after espèce de, genre de, sorte de",
+        "use": "speak loosely of a kind of thing or person",
+        "sources": [
+          "MU p.23308"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-colour-adjective-agreement",
+        "topic": "Invariable compound colour adjectives and other colour agreement cases",
+        "use": "describe with fine visual detail",
+        "sources": [
+          "MU p.23309",
+          "RIBA pdf p.349"
+        ],
+        "agreement": "disagree",
+        "range": "C1-C2"
+      },
+      {
+        "id": "c2-adjective-as-adverb",
+        "topic": "Invariable adjective used as an adverb after a verb",
+        "use": "make speech terse and vivid",
+        "sources": [
+          "MU p.23310"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-concessive-quelque-que",
+        "topic": "Quelque ... que, and si, tout, pour or aussi + adjective + que + subjunctive",
+        "use": "concede however great a quality is",
+        "sources": [
+          "MU p.23312"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-concessive-qui-que",
+        "topic": "Qui que, quoi que, où que, quel que + subjunctive",
+        "use": "state that nothing will change the outcome",
+        "sources": [
+          "MU p.23312"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-final-quoique",
+        "topic": "Quoique at the end of an utterance",
+        "use": "take back or doubt what was just said",
+        "sources": [
+          "MU p.23312"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-si-et-que",
+        "topic": "Et que replacing a second si or quand, switching to subjunctive after si",
+        "use": "link two conditions or times elegantly",
+        "sources": [
+          "MU p.23312"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-fixed-subjunctive-que",
+        "topic": "Set subjunctive forms coûte que coûte, vaille que vaille, que je sache",
+        "use": "show resolve or cautious irony",
+        "sources": [
+          "MU p.23309"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-toujours-est-il",
+        "topic": "Toujours est-il que and il n'en reste pas moins que",
+        "use": "return to the fact that stands after doubts",
+        "sources": [
+          "MU p.23310"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-formal-prepositions",
+        "topic": "Eu égard à, à la faveur de, dans le dessein de, vis-à-vis de",
+        "use": "write in an administrative or stately tone",
+        "sources": [
+          "MU p.23312"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-quitte-a-hormis",
+        "topic": "Quitte à, à défaut de, au risque de, hormis",
+        "use": "weigh a risk, a fallback or an exception",
+        "sources": [
+          "MU p.23313"
+        ],
+        "agreement": "single"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1490 @@
+{
+  "language": "ru",
+  "status": "unreviewed",
+  "sources": {
+    "S1": {
+      "name": "State standard of Russian as a foreign language, elementary level (A1)",
+      "url": "https://test.irlc.msu.ru/wp-content/uploads/2024/08/A1_standart.pdf"
+    },
+    "S2": {
+      "name": "State standard of Russian as a foreign language, basic level (A2)",
+      "url": "https://test.irlc.msu.ru/wp-content/uploads/2024/08/A2_standart.pdf"
+    },
+    "S3": {
+      "name": "State standard, first certification level (B1), 1999",
+      "url": "https://kpfu.ru/portal/docs/F_189607702/Gosudarstvennyj.standart.Uroven.1.pdf"
+    },
+    "S4": {
+      "name": "Requirements for the first certification level (B1), 2007",
+      "url": "https://test.irlc.msu.ru/wp-content/uploads/2024/08/B1_trebovaniya.pdf"
+    },
+    "S5": {
+      "name": "State standard, second certification level (B2)",
+      "url": "https://test.irlc.msu.ru/wp-content/uploads/2024/08/B2_standart.pdf"
+    },
+    "S6": {
+      "name": "State standard, third certification level (C1)",
+      "url": "https://test.irlc.msu.ru/wp-content/uploads/2024/08/C1_standart.pdf"
+    },
+    "T2": {
+      "name": "TORFL 2 test specification and sample tests, St Petersburg University",
+      "url": "https://testingcenter.spbu.ru/images/files/TRKI-2.pdf"
+    },
+    "T3": {
+      "name": "TORFL 3 test specification and sample tests, St Petersburg University",
+      "url": "https://testingcenter.spbu.ru/images/files/TRKI-3.pdf"
+    },
+    "T4": {
+      "name": "TORFL 4 test specification and sample tests, St Petersburg University",
+      "url": "https://testingcenter.spbu.ru/images/files/TRKI-4.pdf"
+    }
+  },
+  "levels": {
+    "A1": [
+      {
+        "id": "a1-present-conjugation",
+        "topic": "Present tense endings of first- and second-conjugation verbs",
+        "use": "say what someone does now or habitually",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-past-agreement",
+        "topic": "Past tense in -л, -ла, -ло, -ли agreeing with the subject",
+        "use": "tell what happened",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-aspect-process-result",
+        "topic": "Past tense aspect: imperfective for process or habit, perfective for a single result",
+        "use": "tell whether something was going on or got done",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-future-two-forms",
+        "topic": "Future: буду + imperfective infinitive, or the present-type form of a perfective",
+        "use": "talk about plans and what will get done",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-imperative",
+        "topic": "Imperative of familiar verbs, singular and plural or polite in -те",
+        "use": "ask or tell someone to do something",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-motion-one-many",
+        "topic": "Motion verbs идти/ходить and ехать/ездить: one direction now or repeated trips",
+        "use": "say where someone is heading or often goes",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-motion-po-pri",
+        "topic": "Motion verbs with по- and при-: setting off and arriving",
+        "use": "mark someone leaving for a place or arriving",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-gender-adjective-agreement",
+        "topic": "Nominative adjectives agreeing with the noun in gender and number",
+        "use": "describe people and things",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-short-adjectives",
+        "topic": "Short forms рад, занят, должен, болен agreeing with the subject",
+        "use": "say how someone is or what someone has to do",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-u-genitive-possession",
+        "topic": "у + genitive (with есть) for having something",
+        "use": "say who has what",
+        "sources": [
+          "S1 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-net-genitive",
+        "topic": "нет + genitive for absence in the present",
+        "use": "say something or someone is missing",
+        "sources": [
+          "S1 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-genitive-of",
+        "topic": "Genitive without preposition for owner or 'of' relation",
+        "use": "say whose something is or what it belongs to",
+        "sources": [
+          "S1 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-iz-s-genitive",
+        "topic": "из and с + genitive for the starting point of movement",
+        "use": "say where someone comes from",
+        "sources": [
+          "S1 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-numerals-nouns",
+        "topic": "Noun forms after один, два to четыре, and пять or more",
+        "use": "count things and say prices or the hour",
+        "sources": [
+          "S1 p.12",
+          "S1 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-dative-addressee",
+        "topic": "Dative for the person who receives or is addressed",
+        "use": "say who someone calls, writes or gives to",
+        "sources": [
+          "S1 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-dative-age",
+        "topic": "Dative personal pronoun for age",
+        "use": "give someone's age",
+        "sources": [
+          "S1 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-dative-need",
+        "topic": "Dative personal pronoun + нужно + infinitive",
+        "use": "say someone needs to do something",
+        "sources": [
+          "S1 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-k-dative-person",
+        "topic": "к + dative for going to a person",
+        "use": "say whom someone goes to see",
+        "sources": [
+          "S1 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-accusative-object",
+        "topic": "Accusative direct object, animate and inanimate",
+        "use": "say what or whom an action affects",
+        "sources": [
+          "S1 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-v-na-accusative",
+        "topic": "в/на + accusative for direction; в + accusative for day of the week",
+        "use": "say where someone goes and on which day",
+        "sources": [
+          "S1 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-v-na-prepositional",
+        "topic": "в/на + prepositional for location",
+        "use": "say where something or someone is",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-o-prepositional",
+        "topic": "о/об + prepositional for the topic of speech or thought",
+        "use": "say what someone thinks or talks about",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-na-transport",
+        "topic": "на + prepositional for means of transport",
+        "use": "say how someone travels",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-s-instrumental",
+        "topic": "с + instrumental for company or an added feature",
+        "use": "say who someone is with or what something comes with",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-byt-instrumental",
+        "topic": "быть + instrumental for a profession",
+        "use": "say what someone was or will be",
+        "sources": [
+          "S1 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-mozhno-nelzya",
+        "topic": "можно and нельзя with an infinitive",
+        "use": "ask or give permission, or forbid",
+        "sources": [
+          "S1 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-nikto-nichego",
+        "topic": "Negative pronouns никто and ничего with не",
+        "use": "say that nobody or nothing is involved",
+        "sources": [
+          "S1 p.13",
+          "S1 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-coordination",
+        "topic": "Joining with и, а, но, или and не только..., но и",
+        "use": "link, contrast or offer choices",
+        "sources": [
+          "S1 p.14",
+          "S1 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-potomu-chto",
+        "topic": "Reason with потому что and result with поэтому",
+        "use": "explain why something happens",
+        "sources": [
+          "S1 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-reported-what-where",
+        "topic": "Object clauses with что and question words, including reported speech",
+        "use": "say what someone knows, asks or says",
+        "sources": [
+          "S1 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-kogda",
+        "topic": "Time clauses with когда",
+        "use": "say when something happens",
+        "sources": [
+          "S1 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-kotoryi-basic",
+        "topic": "Simple relative clauses with который",
+        "use": "say which person or thing is meant",
+        "sources": [
+          "S1 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-infinitive-purpose",
+        "topic": "Infinitive of purpose after a verb of motion",
+        "use": "say what someone goes somewhere to do",
+        "sources": [
+          "S1 p.15"
+        ],
+        "agreement": "single"
+      }
+    ],
+    "A2": [
+      {
+        "id": "a2-aspect-sequence",
+        "topic": "Aspect in narration: perfective for successive events, imperfective for background",
+        "use": "move a story forward and set its scene",
+        "sources": [
+          "S2 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-adjective-declension",
+        "topic": "Full adjectives in all cases, agreeing with their nouns",
+        "use": "describe people and things in any role in a sentence",
+        "sources": [
+          "S2 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-comparative-forms",
+        "topic": "Common one-word comparatives of adjectives",
+        "use": "compare two people or things",
+        "sources": [
+          "S2 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-svoi",
+        "topic": "Reflexive possessive свой referring back to the subject",
+        "use": "say that someone uses their own thing",
+        "sources": [
+          "S2 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-sam-ves",
+        "topic": "Determiners сам and весь in agreement",
+        "use": "stress who did it or say all of something",
+        "sources": [
+          "S2 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-motion-u-vy-v",
+        "topic": "Motion verbs with у-, вы- and в- for leaving, going out and going in",
+        "use": "stage entrances, exits and departures",
+        "sources": [
+          "S2 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-carry-fly",
+        "topic": "нести/носить, везти/возить and лететь/летать: one direction or repeated",
+        "use": "say what someone carries or transports, or that someone flies",
+        "sources": [
+          "S2 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-reflexive-sya",
+        "topic": "Reflexive and reciprocal verbs in -ся",
+        "use": "say that people meet or act on themselves or each other",
+        "sources": [
+          "S2 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-date-genitive",
+        "topic": "Genitive for the date on which an event happens",
+        "use": "date an event",
+        "sources": [
+          "S2 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-do-posle-vovremya",
+        "topic": "до, после, во время + genitive",
+        "use": "order events around another event",
+        "sources": [
+          "S2 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-u-ot-do",
+        "topic": "у, от + genitive for being at or coming from a person; до for the end point",
+        "use": "follow visits and journeys",
+        "sources": [
+          "S2 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-bez-genitive",
+        "topic": "без + genitive for lacking or leaving out",
+        "use": "say what someone does or goes without",
+        "sources": [
+          "S2 p.15",
+          "S2 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-genitive-quantity",
+        "topic": "Genitive for a part or amount, and after много, мало, несколько",
+        "use": "say how much or how many",
+        "sources": [
+          "S2 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-past-absence",
+        "topic": "не было + genitive for absence in the past",
+        "use": "report that something or someone was not there",
+        "sources": [
+          "S2 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-po-dative-path",
+        "topic": "по + dative for movement over or along a surface",
+        "use": "describe walking around a place",
+        "sources": [
+          "S2 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-po-dative-means",
+        "topic": "по + dative for a channel of communication or a subject of study",
+        "use": "say by what medium or about which subject",
+        "sources": [
+          "S2 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-dative-states",
+        "topic": "Dative experiencer with a predicative in -о, present, past or future",
+        "use": "say how someone feels",
+        "sources": [
+          "S2 p.13",
+          "S2 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-nravitsya",
+        "topic": "нравиться with the experiencer in the dative",
+        "use": "say what someone likes",
+        "sources": [
+          "S2 p.12",
+          "S2 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-nado-nuzhno-dative",
+        "topic": "Dative nouns as well as pronouns with надо, нужно, нельзя + infinitive",
+        "use": "say who must or must not do something",
+        "sources": [
+          "S2 p.12",
+          "S2 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-nuzhen-nominative",
+        "topic": "нужен, нужна, нужно, нужны with the thing needed in the nominative",
+        "use": "say what someone needs",
+        "sources": [
+          "S2 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-accusative-duration",
+        "topic": "Accusative without preposition for duration and repetition",
+        "use": "say how long or how often",
+        "sources": [
+          "S2 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-time-prepositional",
+        "topic": "в/на + prepositional for month and week",
+        "use": "place events in a month or week",
+        "sources": [
+          "S2 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-instrumental-place",
+        "topic": "над, под, рядом с + instrumental",
+        "use": "place things around a room or town",
+        "sources": [
+          "S2 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-instrumental-stat",
+        "topic": "Instrumental after стать, работать and интересоваться",
+        "use": "tell about jobs, changes and interests",
+        "sources": [
+          "S2 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-indefinite-personal",
+        "topic": "Sentences with a third-person plural verb and no subject",
+        "use": "report what people do without naming them",
+        "sources": [
+          "S2 p.15"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-esli-real",
+        "topic": "Real conditions with если",
+        "use": "say what happens if something else happens",
+        "sources": [
+          "S2 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-chtoby-purpose",
+        "topic": "Purpose clauses with чтобы",
+        "use": "say why someone does something",
+        "sources": [
+          "S2 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-chtoby-request",
+        "topic": "Reported requests and wishes with чтобы + past form",
+        "use": "pass on what someone wants another to do",
+        "sources": [
+          "S2 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-neuzheli-razve",
+        "topic": "Questions with неужели and разве",
+        "use": "show surprise or doubt in dialogue",
+        "sources": [
+          "S2 p.15"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-u-state",
+        "topic": "у + genitive with a nominative for illness or a bodily or emotional state",
+        "use": "say what ails or affects someone",
+        "sources": [
+          "S2 p.12"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-li-indirect",
+        "topic": "Indirect yes-no questions with ли",
+        "use": "report that someone asks or wonders whether",
+        "sources": [
+          "S2 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-kotoryi-cases",
+        "topic": "который clauses with the relative word in any case",
+        "use": "add information about a person or thing",
+        "sources": [
+          "S2 p.17"
+        ],
+        "agreement": "single"
+      }
+    ],
+    "B1": [
+      {
+        "id": "b1-aspect-imperative-infinitive",
+        "topic": "Aspect in imperative and infinitive: one-time result versus process or repetition",
+        "use": "make requests and talk about intentions with the right nuance",
+        "sources": [
+          "S4 p.16",
+          "S3 p.16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-conditional-wish",
+        "topic": "Conditional mood, past form + бы, for wishes and polite suggestions",
+        "use": "voice a wish or a gentle proposal",
+        "sources": [
+          "S4 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-esli-by",
+        "topic": "Unreal conditions with если бы and бы",
+        "use": "imagine how things could have gone",
+        "sources": [
+          "S4 p.21",
+          "S3 p.21"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-comparison",
+        "topic": "Comparatives with чем or the genitive",
+        "use": "compare people, things and actions",
+        "sources": [
+          "S4 p.17",
+          "S4 p.13",
+          "S3 p.14"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-superlative",
+        "topic": "Superlatives with самый or -ейший/-айший",
+        "use": "single out the most notable one",
+        "sources": [
+          "S4 p.16",
+          "S3 p.16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-chem-tem",
+        "topic": "чем + comparative ..., тем + comparative",
+        "use": "show one change growing with another",
+        "sources": [
+          "S4 p.21",
+          "S3 p.21"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-collective-numerals",
+        "topic": "Collective numerals двое, трое with nouns and pronouns",
+        "use": "count people in a group",
+        "sources": [
+          "S4 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-numeral-declension",
+        "topic": "Common cardinal numerals declined in oblique cases",
+        "use": "give amounts inside a sentence",
+        "sources": [
+          "S4 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-genitive-wish",
+        "topic": "Genitive after verbs of wanting, waiting and wishing",
+        "use": "say what someone hopes for or wishes another",
+        "sources": [
+          "S4 p.13",
+          "S3 p.14"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-genitive-quality",
+        "topic": "Genitive phrases describing a person or thing by quality, colour or size",
+        "use": "sketch how someone or something looks",
+        "sources": [
+          "S4 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-verbal-noun-genitive",
+        "topic": "Verbal noun + genitive object",
+        "use": "name an activity and what it is aimed at",
+        "sources": [
+          "S4 p.13"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-cause-iz-za-ot",
+        "topic": "Cause with из-за or от + genitive, and благодаря + dative",
+        "use": "blame or credit something for a result",
+        "sources": [
+          "S4 p.14",
+          "S3 p.20"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-pri-condition",
+        "topic": "при + prepositional for a condition",
+        "use": "say what applies in a given situation",
+        "sources": [
+          "S4 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-po-dative-plural-time",
+        "topic": "по + dative plural for regularly repeated times",
+        "use": "describe weekly habits",
+        "sources": [
+          "S4 p.14"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-cherez-za-na-time",
+        "topic": "через, за, на + accusative for after, within and for a period",
+        "use": "time a delay, a completion or a planned stay",
+        "sources": [
+          "S4 p.15"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-za-pered-mezhdu",
+        "topic": "за, между, перед + instrumental; за also for fetching",
+        "use": "locate things and send someone to get something",
+        "sources": [
+          "S4 p.15"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-nesmotrya-na",
+        "topic": "несмотря на + accusative",
+        "use": "show something happening despite an obstacle",
+        "sources": [
+          "S4 p.15"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-instrumental-tool",
+        "topic": "Instrumental for the tool or means of an action",
+        "use": "say what something is done with",
+        "sources": [
+          "S4 p.15",
+          "S3 p.15"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-passive-short-participle",
+        "topic": "Short passive participles, agent in the instrumental",
+        "use": "say what is done, closed or made, and by whom",
+        "sources": [
+          "S4 p.17",
+          "S4 p.19",
+          "S3 p.16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-gerund-time",
+        "topic": "Gerunds, imperfective and perfective, for simultaneous or earlier action",
+        "use": "pack an accompanying or preceding action into a sentence",
+        "sources": [
+          "S4 p.17",
+          "S4 p.20",
+          "S3 p.20"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-sebya",
+        "topic": "Reflexive pronoun себя in its cases",
+        "use": "say what someone does to or for themselves",
+        "sources": [
+          "S4 p.16",
+          "S3 p.16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-motion-prefixes",
+        "topic": "Motion prefixes пере-, про-, за-, о-, подо-, от-, до-",
+        "use": "trace crossing, passing, dropping in and approaching",
+        "sources": [
+          "S4 p.12",
+          "S3 p.13"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-short-full-predicate",
+        "topic": "Short and full adjectives as the predicate",
+        "use": "say what someone or something is like, now or in general",
+        "sources": [
+          "S4 p.16",
+          "S3 p.16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-time-do-posle-togo",
+        "topic": "Time clauses with после того как, перед тем как, до того как",
+        "use": "order two events precisely",
+        "sources": [
+          "S4 p.21",
+          "S3 p.21"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-poka-poka-ne",
+        "topic": "Time clauses with пока and пока не",
+        "use": "say while or until something happens",
+        "sources": [
+          "S4 p.21"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-concession-khotya",
+        "topic": "хотя and несмотря на то что",
+        "use": "concede an obstacle",
+        "sources": [
+          "S4 p.21",
+          "S3 p.21"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-relative-gde-kuda",
+        "topic": "Relative clauses with где, куда, откуда, когда",
+        "use": "describe places and moments",
+        "sources": [
+          "S4 p.21",
+          "S3 p.21"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-reported-speech",
+        "topic": "Turning direct speech into reported speech, with pronoun and mood changes",
+        "use": "retell a conversation",
+        "sources": [
+          "S4 p.21"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-word-order-focus",
+        "topic": "Word order that puts new information at the end",
+        "use": "answer who, when or where with emphasis",
+        "sources": [
+          "S4 p.20",
+          "S3 p.20"
+        ],
+        "agreement": "agree"
+      }
+    ],
+    "B2": [
+      {
+        "id": "b2-aspect-negation",
+        "topic": "Aspect with negation: no action at all versus an expected result not reached",
+        "use": "distinguish never trying from not managing",
+        "sources": [
+          "S5 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-genitive-negated-verb",
+        "topic": "Genitive object after a negated verb",
+        "use": "say that something was not noticed, received or felt",
+        "sources": [
+          "S5 p.15"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-verbal-noun-subject",
+        "topic": "Genitive after a verbal noun naming who does the action",
+        "use": "report someone's action as a thing",
+        "sources": [
+          "S5 p.15"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-dative-infinitive",
+        "topic": "Dative + infinitive without modal word for necessity or impossibility",
+        "use": "say what someone has to do or cannot possibly do",
+        "sources": [
+          "S5 p.15",
+          "S5 p.19"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-impersonal-accusative",
+        "topic": "Impersonal verbs with the person in the accusative",
+        "use": "describe sensations that come over someone",
+        "sources": [
+          "S5 p.15",
+          "S5 p.18"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-k-dative-attitude",
+        "topic": "к + dative for the target of preparation or an attitude",
+        "use": "show feelings toward something or readiness for it",
+        "sources": [
+          "S5 p.15"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-instrumental-government",
+        "topic": "Instrumental after руководить, восхищаться and similar verbs",
+        "use": "say what someone leads or admires",
+        "sources": [
+          "S5 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-instrumental-manner-time",
+        "topic": "Bare instrumental for manner, way of travel and parts of the day",
+        "use": "colour how and when something is done",
+        "sources": [
+          "S5 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-s-instrumental-partner",
+        "topic": "мы с + instrumental, and с + instrumental for joint or reciprocal action",
+        "use": "tell who did it together or quarrelled with whom",
+        "sources": [
+          "S5 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-cause-iz-ot-feeling",
+        "topic": "из + genitive or от + genitive for an emotional cause",
+        "use": "say which feeling drove or showed in an action",
+        "sources": [
+          "S5 p.15"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-indefinite-pronouns",
+        "topic": "Indefinite pronouns with -то, -нибудь and кое-",
+        "use": "keep people or things vague on purpose",
+        "sources": [
+          "S5 p.16"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-participle-phrases",
+        "topic": "Participial phrases with active and passive participles",
+        "use": "describe someone or something compactly",
+        "sources": [
+          "S5 p.17",
+          "T2 p.67"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-passive-sya",
+        "topic": "Passive with imperfective -ся verbs and an instrumental agent",
+        "use": "present a process without foregrounding the doer",
+        "sources": [
+          "S5 p.17",
+          "S5 p.20",
+          "T2 p.66"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-gerund-cause-condition",
+        "topic": "Gerund phrases expressing cause or condition",
+        "use": "explain a reaction or set a condition briefly",
+        "sources": [
+          "S5 p.19",
+          "T2 p.67"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-prepositional-phrase-relations",
+        "topic": "Prepositional phrases in place of time, cause and condition clauses",
+        "use": "report circumstances in a formal, compact way",
+        "sources": [
+          "S5 p.19",
+          "T2 p.66"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-derived-prepositions",
+        "topic": "Derived prepositions в течение, по мере, при помощи",
+        "use": "give duration, gradual change or means formally",
+        "sources": [
+          "S5 p.17",
+          "S5 p.19"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-prezhde-po-mere",
+        "topic": "Time clauses with прежде чем and по мере того как",
+        "use": "set a precondition or a gradual change",
+        "sources": [
+          "S5 p.20"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-raz-ibo",
+        "topic": "Conditional раз and bookish causal ибо",
+        "use": "argue from a known fact or in a lofty tone",
+        "sources": [
+          "S5 p.20"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-compound-cause",
+        "topic": "Causal links благодаря тому что and из-за того что",
+        "use": "give a welcome or unwelcome cause",
+        "sources": [
+          "S5 p.20"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-odnako-libo",
+        "topic": "Coordination with однако and либо ... либо",
+        "use": "mark a formal turn or alternative",
+        "sources": [
+          "S5 p.18",
+          "S5 p.20"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-esli-to",
+        "topic": "Paired если ..., то in reasoning",
+        "use": "lay out a condition and its consequence",
+        "sources": [
+          "S5 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-emphatic-particles",
+        "topic": "Particles же, лишь, ну, то for emphasis and attitude",
+        "use": "give dialogue impatience, doubt or stress",
+        "sources": [
+          "S5 p.17",
+          "S5 p.18"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-quantity-agreement",
+        "topic": "Predicate agreement with ряд, около and collective subjects",
+        "use": "report numbers of people or things",
+        "sources": [
+          "S5 p.18"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-yavlyatsya",
+        "topic": "Formal predicates являться and представляться + instrumental",
+        "use": "sound official, academic or journalistic",
+        "sources": [
+          "S5 p.18",
+          "S5 p.21",
+          "T2 p.67"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-infinitive-attribute",
+        "topic": "Infinitive modifying a noun such as a decision, wish or chance",
+        "use": "say what a plan or urge is about",
+        "sources": [
+          "S5 p.19"
+        ],
+        "agreement": "single"
+      }
+    ],
+    "C1": [
+      {
+        "id": "c1-aspect-modals-phase",
+        "topic": "Infinitive aspect after phase and modal words; нельзя: forbidden or impossible",
+        "use": "tell a ban from an impossibility, and starting from doing",
+        "sources": [
+          "S6 p.20",
+          "S6 p.21"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-ni-za-chto-perfective",
+        "topic": "ни за что or никак не with a perfective: firm refusal or impossibility",
+        "use": "insist something will never happen or will not work",
+        "sources": [
+          "T3 p.39"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-smotri-ne-perfective",
+        "topic": "смотри(те) не + perfective imperative",
+        "use": "warn against an accidental slip",
+        "sources": [
+          "T3 p.39"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-vzyal-i",
+        "topic": "взять и joined to a second verb in the same form",
+        "use": "show a sudden or unexpected decision",
+        "sources": [
+          "T3 p.39"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-ne-by-infinitive",
+        "topic": "Не + perfective infinitive + бы",
+        "use": "voice a fear that something may go wrong",
+        "sources": [
+          "T3 p.39"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-imperative-obligation",
+        "topic": "Imperative form used for someone's unwanted duty",
+        "use": "complain of having to do something while others do not",
+        "sources": [
+          "T3 p.42"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-infinitive-not-your-place",
+        "topic": "Не + dative + infinitive",
+        "use": "tell someone it is not their place to do something",
+        "sources": [
+          "T3 p.42"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-nechego-nekogo",
+        "topic": "нечего, некого, некуда, не от кого + infinitive, dative person",
+        "use": "say there is nothing to do or no one to turn to",
+        "sources": [
+          "T3 p.42"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-stoilo-kak",
+        "topic": "стоило + dative + infinitive, как ...",
+        "use": "say a reaction followed the slightest action",
+        "sources": [
+          "T3 p.48"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-kak-ni-dazhe",
+        "topic": "Concession with как ни + past and даже если (бы)",
+        "use": "show that no effort or circumstance changes the outcome",
+        "sources": [
+          "T3 p.49",
+          "T3 p.50"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-boyatsya-chtoby-ne",
+        "topic": "чтобы не or как бы не after verbs of fearing",
+        "use": "tell what someone is afraid might happen",
+        "sources": [
+          "T3 p.48"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-to-li-ne-to",
+        "topic": "то ли ..., то ли and не то ..., не то",
+        "use": "leave a narrator unsure between explanations",
+        "sources": [
+          "T3 p.47"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-degree-takoi-chto",
+        "topic": "Degree clauses: до такой степени, так or такой ... что or чтобы",
+        "use": "show how strong a quality is through its effect",
+        "sources": [
+          "T3 p.47"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-genitive-material-purpose",
+        "topic": "из, для, от + genitive for material, origin and purpose",
+        "use": "say what things are made of, from or for",
+        "sources": [
+          "S6 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-genitive-cause-so",
+        "topic": "с/со + genitive for an extreme cause",
+        "use": "say someone nearly died or acted from a strong state",
+        "sources": [
+          "S6 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-genitive-place",
+        "topic": "вдоль, мимо, напротив, из-под, из-за + genitive",
+        "use": "choreograph movement and positions precisely",
+        "sources": [
+          "S6 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-approximate-time-measure",
+        "topic": "около, накануне + genitive; с + accusative for rough amounts",
+        "use": "give approximate times, distances and quantities",
+        "sources": [
+          "S6 p.17",
+          "S6 p.18"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-pro-za-accusative",
+        "topic": "про + accusative for a topic; за + accusative for a cause fought for",
+        "use": "speak casually about a topic or of striving",
+        "sources": [
+          "S6 p.17"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-instrumental-route",
+        "topic": "Bare instrumental for the route of movement",
+        "use": "say which way someone went",
+        "sources": [
+          "S6 p.18"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-instrumental-quality",
+        "topic": "обладать, отличаться, считаться + instrumental",
+        "use": "characterise someone's qualities or reputation",
+        "sources": [
+          "S6 p.18"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-appearance-prepositional",
+        "topic": "в + prepositional for clothes and при + prepositional for attendant conditions",
+        "use": "paint how someone is dressed and the setting",
+        "sources": [
+          "S6 p.18"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-dative-infinitive-schedule",
+        "topic": "Dative + пора or an infinitive for what is due now",
+        "use": "announce it is time or someone's turn",
+        "sources": [
+          "S6 p.17",
+          "S6 p.20"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-inversion",
+        "topic": "Marked word order that departs from the neutral pattern",
+        "use": "add emphasis, suspense or a storytelling voice",
+        "sources": [
+          "S6 p.21"
+        ],
+        "agreement": "single"
+      }
+    ],
+    "C2": [
+      {
+        "id": "c2-past-as-call",
+        "topic": "Perfective plural past used as a call to start a joint action",
+        "use": "have a character rally others into motion",
+        "sources": [
+          "T4 p.37"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-tak-ya-i",
+        "topic": "так + pronoun + и + perfective past, said in irony",
+        "use": "refuse sarcastically to do or believe something",
+        "sources": [
+          "T4 p.37"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-net-net-da-i",
+        "topic": "нет-нет да и + perfective future: aspect for something recurring now and then",
+        "use": "show a habit that keeps breaking through",
+        "sources": [
+          "T4 p.37"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-voz-mi-i",
+        "topic": "возьми и + imperative form used for a past event, whatever the subject",
+        "use": "recount a sudden, unlucky event",
+        "sources": [
+          "T4 p.37"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-stanet-rhetorical",
+        "topic": "стану, станет, станут + infinitive as a rhetorical denial",
+        "use": "scoff at the idea that someone would do something",
+        "sources": [
+          "T4 p.45"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-tak-kak-evaluation",
+        "topic": "Evaluative noun + так + same noun, or noun + как + same noun",
+        "use": "praise something as a true example or call it ordinary",
+        "sources": [
+          "T4 p.46",
+          "T4 p.47"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-tozhe-mne",
+        "topic": "тоже мне + noun and и это ... называется",
+        "use": "voice scorn about a person or thing",
+        "sources": [
+          "T4 p.46",
+          "T4 p.47"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-echo-replies",
+        "topic": "Emphatic replies with ещё какой, ещё бы, ещё чего and чего + infinitive",
+        "use": "agree hotly or reject an idea in dialogue",
+        "sources": [
+          "T4 p.44",
+          "T4 p.47"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-parentheticals-stance",
+        "topic": "Parentheticals по-видимому, разумеется, впрочем, пожалуй",
+        "use": "shade how sure a speaker is or whose view it is",
+        "sources": [
+          "T4 p.44",
+          "T4 p.91"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-existential-est",
+        "topic": "Sentences with and without есть: existence versus what kind things are",
+        "use": "correct or contrast what a place or group contains",
+        "sources": [
+          "T4 p.38"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-apposition-names",
+        "topic": "Case agreement or non-agreement of proper names after a generic noun",
+        "use": "name places, publications and firms in formal prose",
+        "sources": [
+          "T4 p.40"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-numeral-compound-adjectives",
+        "topic": "Compound adjectives built on numerals in the genitive form",
+        "use": "state age, length or duration in one word",
+        "sources": [
+          "T4 p.39"
+        ],
+        "agreement": "single"
+      }
+    ]
+  }
+}

@@ -157,8 +157,8 @@ for (const prompt of [prompts.storyInstructions('German', 'B1', 'Guide.'), ...['
 }
 {
   const { decodePlan } = await import('../js/generation/story-generation.js');
-  const plan = { vocabulary: [], grammar: [{ focus: 'Perfekt mit sein', explanation: 'Motion verbs use sein.' }], guidance: 'Priority focuses: ist gefahren.' };
-  assert.deepEqual(decodePlan(JSON.stringify({ gaps: [{ wrote: 'hat gefahrt', correct: 'ist gefahren' }], ...plan }), 'de'), plan, 'the analysis is never saved or shown');
+  const plan = { vocabulary: [], grammar: [{ topic: 'a1-perfect-sein', focus: 'Perfekt mit sein', explanation: 'Motion verbs use sein.' }], guidance: 'Priority focuses: ist gefahren.' };
+  assert.deepEqual(decodePlan(JSON.stringify({ gaps: [{ wrote: 'hat gefahrt', correct: 'ist gefahren', topic: 'a1-perfect-sein' }], ...plan }), 'de', { level: [{ id: 'a1-perfect-sein' }] }), plan, 'the analysis is never saved or shown');
 }
 assert.match(prompts.planInstructions('de-DE', 'en', 'C2'), /these gaps come before any other focus.*After any “Priority focuses:”, use guidance to give the writer/, 'C2 has its own planning rules');
 assert.doesNotMatch(prompts.planInstructions('de-DE', 'en', 'C2'), /familiar surrounding language|nearby clue/);

@@ -104,7 +104,7 @@ export function stageModel(op, stage) {
 // the chapter with the notes finished so far and op.earlyApplied is checkpointed; each later notes part calls it
 // again with more notes; the final apply(op) completes the same version. A chapter whose notes are one request
 // opens only at the final apply. A discarded operation that already showed its chapter calls discarded(op).
-export function createPipeline({ records, persist, ai, apply, applyPartial = null, discarded = () => {}, changed = () => {}, onResend = () => {}, prepareContext = null, levelCheck = () => null, plannedWordsUsed = op => op.plan.vocabulary.map(item => item.word), parallel = false, now = () => Date.now() }) {
+export function createPipeline({ records, persist, ai, apply, applyPartial = null, discarded = () => {}, changed = () => {}, onResend = () => {}, prepareContext = null, levelCheck = () => null, grammarTopics = () => ({}), plannedWordsUsed = op => op.plan.vocabulary.map(item => item.word), parallel = false, now = () => Date.now() }) {
   let busy = false;
   // Requests started by this page. A saved request from an earlier page completes when this page notices,
   // so its timing is approximate (see js/generation/generation-timing.js).
@@ -122,6 +122,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
   const save = () => { const previous=phase; mark('checkpoint'); persist(records); phase=previous; changed(); };
   const cancelled = () => Object.assign(new Error('Generation canceled.'), {code:'generation_cancelled'});
   const cancelling = new WeakMap();
+  const topicsOf = op => grammarTopics(resolveLocale(op.input?.languageCode || op.language), op.input?.difficulty);
   const validate = op => op.kind === 'examples' ? validateExamples(op.prose, op.language, {explaining:op.config.explanationLanguage}) : op.asWritten ? validateNotes({glossary:op.prose?.glossary}, op.prose, op.language, {asWritten:true}) : validateStory(op.prose, op.language, op.length);
   async function release(op, holder = op) {
     if (!holder.request) return;
@@ -189,8 +190,8 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
   function partRequest(op, name) {
     const part = op.parallel[name], locale = resolveLocale(op.input?.languageCode || op.language);
     if (name === 'plan') return {stage:'plan', instructions:planInstructions(locale, op.config.explanationLanguage, op.input?.difficulty, {story:false, lookedUp:Boolean(op.lookedUpWords?.length)}),
-      input:() => JSON.stringify({...planInput(draftStepInput(op.input), op.kind, op.id), ...(op.lookedUpWords?.length ? {lookedUpWords:op.lookedUpWords} : {})}),
-      parse:raw => decodePlan(raw, op.language), validate:response => response};
+      input:() => JSON.stringify({...planInput(draftStepInput(op.input), op.kind, op.id, [], topicsOf(op)), ...(op.lookedUpWords?.length ? {lookedUpWords:op.lookedUpWords} : {})}),
+      parse:raw => decodePlan(raw, op.language, topicsOf(op)), validate:response => response};
     if (name === 'draft') return {stage:'draft', instructions:DRAFT_INSTRUCTIONS, input:() => draftInput(op.input, op.recentNames, op.id), parse:parseProseContent,
       validate:response => ({...spaced(validateProse(response, op.language), op.language), names:(Array.isArray(response.names) ? response.names : []).filter(item => typeof item === 'string' && item.trim()).map(item => item.trim().slice(0, 100)).slice(0, 20)})};
     const canonical = canonicalProse(op), plan = readingPlan(canonical, op.kind);
@@ -339,7 +340,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           }
           const locale = resolveLocale(op.input?.languageCode || op.language);
           const planned = draftFirst(op) && op.plan ? editorPlan(op.plan) : writerPlan(op.plan); // its names are not for the editors
-          const input = stage === 'edit' ? languageEditInput(op.input, planned, op.prose) : stage === 'plan' ? {...planInput(chapterInput(op.input, followsChapters(op)), op.kind, op.id, op.recentNames), ...(op.lookedUpWords?.length ? {lookedUpWords:op.lookedUpWords} : {}), ...(op.plannedBefore?.length ? {plannedBefore:op.plannedBefore} : {}), ...(op.storyline ? {storyline:op.storyline} : {}), ...(op.earlierPatterns?.length ? {earlierPatterns:op.earlierPatterns} : {})} : stage === 'prose' ? {...chapterInput(op.input, followsChapters(op)),kind:op.kind,languagePlan:planned} : stage === 'polish' ? polishInput(draftFirst(op) ? draftStepInput(op.input) : chapterInput(op.input, followsChapters(op)), planned, op.prose, op.levelFindings) : stage === 'notes' ? notesInput(op, canonicalProse(op)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
+          const input = stage === 'edit' ? languageEditInput(op.input, planned, op.prose) : stage === 'plan' ? {...planInput(chapterInput(op.input, followsChapters(op)), op.kind, op.id, op.recentNames, topicsOf(op)), ...(op.lookedUpWords?.length ? {lookedUpWords:op.lookedUpWords} : {}), ...(op.plannedBefore?.length ? {plannedBefore:op.plannedBefore} : {}), ...(op.storyline ? {storyline:op.storyline} : {}), ...(op.earlierPatterns?.length ? {earlierPatterns:op.earlierPatterns} : {})} : stage === 'prose' ? {...chapterInput(op.input, followsChapters(op)),kind:op.kind,languagePlan:planned} : stage === 'polish' ? polishInput(draftFirst(op) ? draftStepInput(op.input) : chapterInput(op.input, followsChapters(op)), planned, op.prose, op.levelFindings) : stage === 'notes' ? notesInput(op, canonicalProse(op)) : {kind:'readings',languageCode:'ja',spans:readingPlan(op.prose,op.kind).spans};
           const instructions = stage === 'edit' ? languageEditInstructions(op.input, planned, locale) : stage === 'plan' ? planInstructions(locale, op.config.explanationLanguage, op.input?.difficulty, {kind:op.kind, lookedUp:Boolean(op.lookedUpWords?.length), plannedBefore:Boolean(op.plannedBefore?.length), earlierPatterns:Boolean(op.earlierPatterns?.length)}) : stage === 'prose' ? op.instructions : stage === 'polish' ? polishInstructions(op.input.language, locale, op.input.difficulty, op.levelFindings, {storyFirst:draftFirst(op)}) : stage === 'notes' ? notesInstructions(op.config.noteDensity, locale, op.config.explanationLanguage, op.input?.difficulty) : READING_INSTRUCTIONS;
           if (!op.request) {
             mark('start');
@@ -354,7 +355,7 @@ export function createPipeline({ records, persist, ai, apply, applyPartial = nul
           }
           await checkCancelled(op);
           let response;
-          try { mark('wait'); const raw = await wait(op.request.id); op.request.completedAt = now(); await checkCancelled(op); response = stage === 'plan' ? decodePlan(raw,op.language) : stage === 'edit' || stage === 'polish' || (stage === 'prose' && op.kind !== 'examples') ? parseProseContent(raw) : parseContent(raw, {repairBrackets:stage === 'notes'}); }
+          try { mark('wait'); const raw = await wait(op.request.id); op.request.completedAt = now(); await checkCancelled(op); response = stage === 'plan' ? decodePlan(raw,op.language,topicsOf(op)) : stage === 'edit' || stage === 'polish' || (stage === 'prose' && op.kind !== 'examples') ? parseProseContent(raw) : parseContent(raw, {repairBrackets:stage === 'notes'}); }
           catch (error) {
             if (op.discardRequested) throw error;
             if (error?.code !== 'generation_cancelled') track(op, op.request, stage, stage, canResendBroken(op, stage, error) ? 'resent' : 'failed');

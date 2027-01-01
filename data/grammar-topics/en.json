@@ -1,0 +1,1980 @@
+{
+  "language": "en",
+  "status": "unreviewed",
+  "sources": {
+    "MU": {
+      "name": "Region of Murcia, Decreto 180/2026, English A1-C2 (BORM pages)",
+      "url": "https://www.tufuturoempiezahoy.com/wp-content/uploads/2026/10/Modificaci%C3%B3n-decreto.pdf"
+    },
+    "CI": {
+      "name": "British Council and Eaquals, Core Inventory for General English (level posters)",
+      "url": "https://www.eaquals.org/wp-content/uploads/Core-Inventory-Posters-2018-update.pdf"
+    },
+    "A2K": {
+      "name": "Cambridge A2 Key handbook (cumulative inventory)",
+      "url": "https://www.cambridgeenglish.org/Images/504505-a2-key-handbook-2020.pdf"
+    },
+    "B1P": {
+      "name": "Cambridge B1 Preliminary teachers handbook (cumulative inventory)",
+      "url": "https://www.cambridgeenglish.org/Images/168150-b1-preliminary-teachers-handbook.pdf"
+    },
+    "GSE": {
+      "name": "Pearson GSE Grammar for adult learners (production levels; PDF pages)",
+      "url": "https://www.pearson.com/content/dam/one-dot-com/one-dot-com/pearson-languages/en-gb/pdfs/gse/gse-resources/gse-grammar-guide-adult-framework.pdf"
+    },
+    "GESE": {
+      "name": "Trinity GESE exam information (pages as recorded in the draft goals)",
+      "url": "https://www.trinitycollege.com/resource/?id=5755"
+    },
+    "EGP": {
+      "name": "English Grammar Profile (level check only, as recorded in the draft goals)",
+      "url": "https://englishprofile.org/?menu=egp-online"
+    }
+  },
+  "levels": {
+    "A1": [
+      {
+        "id": "a1-be-present",
+        "topic": "Present of be (am, is, are): statements, negatives and questions",
+        "use": "say who or what someone is and how things are",
+        "sources": [
+          "GSE p.7",
+          "GSE p.8",
+          "GESE p.15"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-present-simple",
+        "topic": "Present simple affirmative, with -s for he, she and it",
+        "use": "tell facts, states and daily routines",
+        "sources": [
+          "MU p.23036",
+          "CI poster p.1",
+          "GSE p.8"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-present-simple-negative",
+        "topic": "Present simple negatives with don't and doesn't",
+        "use": "say what someone does not do, like or know",
+        "sources": [
+          "MU p.23036",
+          "GSE p.8",
+          "EGP Negation"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-present-simple-questions",
+        "topic": "Present simple questions with do and does",
+        "use": "ask about habits, likes and facts",
+        "sources": [
+          "MU p.23035",
+          "CI poster p.1",
+          "GSE p.8"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-wh-questions",
+        "topic": "Questions with what, who, where, when and how",
+        "use": "ask for information about people, things and places",
+        "sources": [
+          "MU p.23035",
+          "CI poster p.1",
+          "GSE p.9"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-present-continuous",
+        "topic": "Present continuous (am, is, are + -ing) for actions happening now",
+        "use": "show what is going on at the moment of the scene",
+        "sources": [
+          "MU p.23036",
+          "CI poster p.1",
+          "GSE p.10"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-past-be",
+        "topic": "Past of be: was and were",
+        "use": "say how things were or where someone was",
+        "sources": [
+          "CI poster p.1",
+          "GSE p.11"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-past-simple",
+        "topic": "Past simple affirmative of common regular and irregular verbs",
+        "use": "narrate finished events",
+        "sources": [
+          "MU p.23036",
+          "CI poster p.1",
+          "GSE p.10",
+          "EGP Past/past simple"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-imperative",
+        "topic": "Imperative, affirmative and negative with don't",
+        "use": "give instructions, warnings and requests",
+        "sources": [
+          "MU p.23035",
+          "CI poster p.1",
+          "GSE p.8"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-can-ability",
+        "topic": "Can and can't for ability",
+        "use": "say what someone is able or unable to do",
+        "sources": [
+          "MU p.23036",
+          "CI poster p.1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-can-could-requests",
+        "topic": "Can and could in questions for requests and permission",
+        "use": "ask for help, things or permission",
+        "sources": [
+          "CI poster p.1",
+          "GSE p.11"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-there-is-are",
+        "topic": "There is and there are, with their negatives and questions",
+        "use": "describe what a place contains",
+        "sources": [
+          "MU p.23036",
+          "CI poster p.1",
+          "GSE p.8"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-have-got",
+        "topic": "Have and have got for possession and family",
+        "use": "say what someone has",
+        "sources": [
+          "GSE p.9",
+          "GESE p.15",
+          "MU p.23066"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-subject-object-pronouns",
+        "topic": "Subject and object pronouns (I/me, he/him, she/her, we/us, they/them)",
+        "use": "refer back to people and things",
+        "sources": [
+          "MU p.23035",
+          "CI poster p.1",
+          "GSE p.9"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-possessive-determiners",
+        "topic": "Possessive determiners my, your, his, her, its, our, their",
+        "use": "say whose something or someone is",
+        "sources": [
+          "MU p.23035",
+          "CI poster p.1",
+          "GSE p.7"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-possessive-s",
+        "topic": "Possessive 's after a person or name",
+        "use": "show who owns something or is related to whom",
+        "sources": [
+          "CI poster p.1",
+          "GSE p.9",
+          "MU p.23066"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-possessive-pronouns",
+        "topic": "Possessive pronouns mine, yours, his, hers, ours, theirs",
+        "use": "say or dispute who something belongs to",
+        "sources": [
+          "MU p.23035",
+          "GSE p.19"
+        ],
+        "agreement": "disagree",
+        "range": "A1-B1"
+      },
+      {
+        "id": "a1-demonstratives",
+        "topic": "This, that, these and those, as determiners and pronouns",
+        "use": "point out and introduce near or distant things",
+        "sources": [
+          "MU p.23035",
+          "CI poster p.1",
+          "GSE p.10"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-articles",
+        "topic": "A or an for one new or unnamed thing, the for a known one",
+        "use": "introduce things and come back to them",
+        "sources": [
+          "MU p.23035",
+          "GSE p.8",
+          "EGP Determiners"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-plurals",
+        "topic": "Regular -s plurals and common irregular plurals",
+        "use": "talk about more than one person or thing",
+        "sources": [
+          "MU p.23035",
+          "GSE p.7",
+          "GSE p.8"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-some-any-much-many",
+        "topic": "Some, any, much and many, including how much and how many",
+        "use": "talk and ask about amounts",
+        "sources": [
+          "MU p.23035",
+          "CI poster p.1",
+          "GSE p.10"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-adjectives",
+        "topic": "Adjective after be and before a noun, with no agreement endings",
+        "use": "describe people, places and things",
+        "sources": [
+          "MU p.23035",
+          "GSE p.8",
+          "EGP Adjectives"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-very",
+        "topic": "Very before an adjective or adverb",
+        "use": "strengthen a description",
+        "sources": [
+          "MU p.23036",
+          "CI poster p.1",
+          "EGP Adjectives"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-frequency-adverbs",
+        "topic": "Adverbs of frequency (always, usually, often, sometimes, never)",
+        "use": "say how often something happens",
+        "sources": [
+          "MU p.23036",
+          "CI poster p.1",
+          "GSE p.11"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-place-prepositions",
+        "topic": "Prepositions of place (in, on, at, under, next to, behind)",
+        "use": "say where people and things are",
+        "sources": [
+          "MU p.23036",
+          "CI poster p.1",
+          "GSE p.8"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-time-prepositions",
+        "topic": "Prepositions of time at, on and in",
+        "use": "say when something happens",
+        "sources": [
+          "CI poster p.1",
+          "MU p.23036",
+          "GSE p.12"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-and-but-or",
+        "topic": "Linking with and, but and or",
+        "use": "add, contrast or offer choices",
+        "sources": [
+          "MU p.23035",
+          "MU p.23036",
+          "GSE p.9"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-because",
+        "topic": "Because for a reason after the main clause",
+        "use": "explain why someone does or feels something",
+        "sources": [
+          "MU p.23036",
+          "EGP Clauses/subordinated",
+          "GSE p.13"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-id-like",
+        "topic": "I'd like + noun, and would you like + noun",
+        "use": "order, offer and express a polite wish",
+        "sources": [
+          "CI poster p.1",
+          "GSE p.9",
+          "MU p.23066"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-impersonal-it",
+        "topic": "Impersonal it with be for time, dates and weather",
+        "use": "set the scene",
+        "sources": [
+          "GSE p.7",
+          "GSE p.12",
+          "MU p.23066"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-going-to",
+        "topic": "Be going to + infinitive for plans and intentions",
+        "use": "say what someone plans to do",
+        "sources": [
+          "MU p.23066",
+          "CI poster p.2",
+          "A2K p.49-51",
+          "GSE p.12"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2",
+        "movedFrom": "A2"
+      }
+    ],
+    "A2": [
+      {
+        "id": "a2-past-simple-negative-question",
+        "topic": "Past simple negatives and questions with didn't and did",
+        "use": "ask and deny what happened",
+        "sources": [
+          "CI poster p.2",
+          "GSE p.10",
+          "GSE p.11"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-past-continuous",
+        "topic": "Past continuous (was or were + -ing) for an action in progress",
+        "use": "paint the background of a past scene",
+        "sources": [
+          "MU p.23066",
+          "CI poster p.2",
+          "EGP Past/past continuous"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-past-continuous-interrupted",
+        "topic": "Past continuous interrupted by a past simple event, with when or while",
+        "use": "show one event breaking into another",
+        "sources": [
+          "A2K p.49-51",
+          "MU p.23066",
+          "GSE p.21"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-present-perfect-experience",
+        "topic": "Present perfect (have or has + past participle) with ever and never",
+        "use": "ask and tell about life experiences",
+        "sources": [
+          "MU p.23066",
+          "CI poster p.2",
+          "GSE p.16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-present-continuous-future",
+        "topic": "Present continuous for arranged future events",
+        "use": "tell fixed appointments and plans",
+        "sources": [
+          "CI poster p.2",
+          "A2K p.49-51",
+          "GSE p.17",
+          "MU p.23121"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-will-predictions",
+        "topic": "Will and won't + infinitive for predictions",
+        "use": "guess or promise how things will turn out",
+        "sources": [
+          "MU p.23066",
+          "CI poster p.2",
+          "GSE p.15"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-will-offers-decisions",
+        "topic": "Will ('ll) for offers, promises and decisions made on the spot",
+        "use": "react with help or a promise",
+        "sources": [
+          "A2K p.49-51",
+          "GSE p.15"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-shall-suggestions",
+        "topic": "Shall I and shall we for offers and suggestions",
+        "use": "offer help or propose doing something",
+        "sources": [
+          "A2K p.49-51",
+          "GSE p.19"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-lets",
+        "topic": "Let's and let's not + infinitive; why don't we",
+        "use": "suggest doing something together",
+        "sources": [
+          "MU p.23066",
+          "GSE p.12",
+          "GSE p.21"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-could-past-ability",
+        "topic": "Could and couldn't for past ability and possibility",
+        "use": "say what someone was or was not able to do",
+        "sources": [
+          "MU p.23066",
+          "CI poster p.1",
+          "GSE p.17"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a2-have-to",
+        "topic": "Have to and has to for obligation",
+        "use": "talk about duties and rules",
+        "sources": [
+          "CI poster p.2",
+          "A2K p.49-51",
+          "GSE p.14",
+          "MU p.23121"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-must-mustnt",
+        "topic": "Must for strong obligation and mustn't for prohibition",
+        "use": "set rules, warn and forbid",
+        "sources": [
+          "A2K p.49-51",
+          "GSE p.14",
+          "MU p.23121"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-should-advice",
+        "topic": "Should and shouldn't for advice",
+        "use": "give or ask for advice",
+        "sources": [
+          "CI poster p.2",
+          "A2K p.49-51",
+          "GSE p.13",
+          "MU p.23121"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-comparatives",
+        "topic": "Comparative adjectives with -er or more, followed by than",
+        "use": "compare two people, places or things",
+        "sources": [
+          "MU p.23066",
+          "CI poster p.2",
+          "A2K p.49-51",
+          "GSE p.15",
+          "CI poster p.1"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a2-superlatives",
+        "topic": "Superlative adjectives with the -est or the most",
+        "use": "single out one of a group",
+        "sources": [
+          "MU p.23066",
+          "CI poster p.2",
+          "A2K p.49-51",
+          "GSE p.13",
+          "CI poster p.1"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a2-adverbs-manner",
+        "topic": "Adverbs of manner with -ly and irregular well, fast and hard",
+        "use": "say how someone does something",
+        "sources": [
+          "MU p.23066",
+          "A2K p.49-51",
+          "GSE p.14"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-countable-quantifiers",
+        "topic": "Countable and uncountable nouns with a lot of, much and many",
+        "use": "say how much or how many there is",
+        "sources": [
+          "MU p.23066",
+          "CI poster p.2",
+          "GSE p.13"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-too-very",
+        "topic": "Too + adjective for excess, in contrast with very",
+        "use": "say why something is a problem",
+        "sources": [
+          "MU p.23066",
+          "MU p.23121",
+          "CI poster p.3"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-indefinite-pronouns",
+        "topic": "Something, anyone, nobody, everything and similar pronouns",
+        "use": "speak of unnamed or unknown people and things",
+        "sources": [
+          "MU p.23066",
+          "A2K p.49-51",
+          "GSE p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-reflexive-pronouns",
+        "topic": "Reflexive pronouns myself, yourself, himself and the others",
+        "use": "say people act on themselves or on their own",
+        "sources": [
+          "MU p.23066",
+          "B1P p.70-72",
+          "GSE p.18"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-ditransitive",
+        "topic": "Two objects after verbs of giving and telling: person + thing, or thing + to + person",
+        "use": "tell who passes what to whom",
+        "sources": [
+          "GSE p.16",
+          "B1P p.70-72"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-want-would-like-to",
+        "topic": "Want to and would like to + infinitive, against like + -ing",
+        "use": "express wishes and tastes",
+        "sources": [
+          "MU p.23066",
+          "CI poster p.2",
+          "GSE p.12"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-like-ing",
+        "topic": "Like, love, hate and enjoy + -ing",
+        "use": "say what someone likes or dislikes doing",
+        "sources": [
+          "CI poster p.1",
+          "GSE p.10",
+          "GESE p.24"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a2-infinitive-purpose",
+        "topic": "To + infinitive to express purpose",
+        "use": "say why someone goes somewhere or does something",
+        "sources": [
+          "MU p.23066"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-so-result",
+        "topic": "So linking a cause to its result",
+        "use": "say what happened as a consequence",
+        "sources": [
+          "MU p.23066",
+          "GSE p.15",
+          "GSE p.16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-when-clauses",
+        "topic": "Clauses with when and while to place events in time",
+        "use": "order events and show what happens together",
+        "sources": [
+          "MU p.23067",
+          "A2K p.49-51",
+          "GSE p.16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-sequence-adverbs",
+        "topic": "Sequence adverbs first, then, next, after that and finally",
+        "use": "tell events step by step",
+        "sources": [
+          "A2K p.49-51",
+          "GSE p.20"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-ed-ing-adjectives",
+        "topic": "Adjectives in -ed for feelings and -ing for their causes",
+        "use": "say how someone feels and what causes it",
+        "sources": [
+          "A2K p.49-51",
+          "GSE p.15"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-zero-conditional",
+        "topic": "If or when + present, present, for what always happens",
+        "use": "state rules, habits and general truths",
+        "sources": [
+          "MU p.23120",
+          "GESE p.28",
+          "CI poster p.2",
+          "A2K p.49-51"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1",
+        "movedFrom": "B1"
+      },
+      {
+        "id": "a2-that-clauses",
+        "topic": "That-clauses, with or without that, after think, know, hope or say",
+        "use": "report thoughts, beliefs and hopes",
+        "sources": [
+          "MU p.23120",
+          "GSE p.23",
+          "A2K p.49-51"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1",
+        "movedFrom": "B1"
+      },
+      {
+        "id": "a2-sense-verbs",
+        "topic": "Look, seem, feel, sound, smell or taste + adjective",
+        "use": "give impressions of people and things",
+        "sources": [
+          "MU p.23121",
+          "GSE p.16"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1",
+        "movedFrom": "B1"
+      },
+      {
+        "id": "a2-phrasal-verbs",
+        "topic": "Common phrasal verbs, with a pronoun object before the particle",
+        "use": "narrate everyday actions naturally",
+        "sources": [
+          "MU p.23121",
+          "GSE p.21",
+          "CI poster p.2"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1",
+        "movedFrom": "B1"
+      }
+    ],
+    "B1": [
+      {
+        "id": "b1-present-perfect-recent",
+        "topic": "Present perfect with just, already, yet and still",
+        "use": "report news and what is done or pending",
+        "sources": [
+          "MU p.23121",
+          "GSE p.19",
+          "GSE p.20",
+          "A2K p.49-51"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-present-perfect-for-since",
+        "topic": "Present perfect with for and since for situations that continue",
+        "use": "say how long something has been true",
+        "sources": [
+          "GSE p.18",
+          "GESE p.26",
+          "A2K p.49-51"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-present-perfect-continuous",
+        "topic": "Present perfect continuous (have or has been + -ing)",
+        "use": "talk about ongoing activity up to now",
+        "sources": [
+          "CI poster p.3",
+          "GSE p.23",
+          "MU p.23180"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-past-perfect",
+        "topic": "Past perfect (had + past participle) for the earlier of two past events",
+        "use": "look back from a point in the past",
+        "sources": [
+          "CI poster p.3",
+          "GSE p.30",
+          "MU p.23180"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-used-to",
+        "topic": "Used to + infinitive for past habits and states that have ended",
+        "use": "contrast how things once were with now",
+        "sources": [
+          "MU p.23121",
+          "GSE p.19",
+          "B1P p.70-72"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-was-going-to",
+        "topic": "Was or were going to for intentions in the past",
+        "use": "tell about plans that changed or failed",
+        "sources": [
+          "B1P p.70-72",
+          "GSE p.23"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-first-conditional",
+        "topic": "If + present, will + infinitive, for a likely future result",
+        "use": "warn, promise, bargain or plan",
+        "sources": [
+          "MU p.23120",
+          "GSE p.21",
+          "GESE p.28",
+          "CI poster p.2",
+          "A2K p.49-51"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-second-conditional",
+        "topic": "If + past, would + infinitive, including If I were",
+        "use": "imagine unlikely situations and give advice",
+        "sources": [
+          "MU p.23121",
+          "CI poster p.3",
+          "GSE p.24"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-third-conditional",
+        "topic": "If + past perfect, would have + past participle",
+        "use": "imagine a different past and express regret",
+        "sources": [
+          "CI poster p.3",
+          "GSE p.33",
+          "MU p.23180"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-unless",
+        "topic": "Unless for a condition that would prevent a result",
+        "use": "threaten, warn or set a single exception",
+        "sources": [
+          "B1P p.70-72",
+          "GSE p.30",
+          "MU p.23181"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-time-clauses",
+        "topic": "Present simple with future meaning after when, as soon as, until, before, after",
+        "use": "say what will happen once something else does",
+        "sources": [
+          "MU p.23120",
+          "MU p.23121",
+          "B1P p.70-72",
+          "GSE p.21"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-reported-statements",
+        "topic": "Reported statements with say and tell, shifting the tense back",
+        "use": "pass on what someone said",
+        "sources": [
+          "MU p.23119",
+          "CI poster p.3",
+          "B1P p.70-72"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-reported-questions-commands",
+        "topic": "Reported questions with if or wh-words, and ask or tell + to",
+        "use": "pass on questions, requests and orders",
+        "sources": [
+          "B1P p.70-72",
+          "GSE p.23",
+          "GSE p.30",
+          "MU p.23179"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-indirect-questions",
+        "topic": "Wh- and if clauses with statement word order after know or wonder",
+        "use": "ask politely or show doubt and curiosity",
+        "sources": [
+          "B1P p.70-72",
+          "GSE p.25"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-relative-defining",
+        "topic": "Defining relative clauses with who, which and that",
+        "use": "identify which person or thing is meant",
+        "sources": [
+          "MU p.23120",
+          "GSE p.23",
+          "A2K p.49-51",
+          "CI poster p.4"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B2"
+      },
+      {
+        "id": "b1-relative-where-when",
+        "topic": "Relative clauses with where, when and whose",
+        "use": "add the place, time or owner that identifies",
+        "sources": [
+          "MU p.23120",
+          "GSE p.23",
+          "GSE p.24"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-passive-present-past",
+        "topic": "Present and past simple passive (be + past participle), with by",
+        "use": "focus on what is done when the doer matters less",
+        "sources": [
+          "MU p.23121",
+          "CI poster p.3",
+          "B1P p.70-72",
+          "A2K p.49-51",
+          "GESE p.34"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B2"
+      },
+      {
+        "id": "b1-causative",
+        "topic": "Have or get + object + past participle for arranged services",
+        "use": "say someone has a job done by another",
+        "sources": [
+          "B1P p.70-72",
+          "GSE p.31",
+          "MU p.23180"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-may-might",
+        "topic": "May and might + infinitive for possibility",
+        "use": "say what is perhaps true or may happen",
+        "sources": [
+          "MU p.23121",
+          "CI poster p.3",
+          "GSE p.21"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-must-cant-deduction",
+        "topic": "Must and can't + infinitive for deductions about the present",
+        "use": "work out what must or cannot be true",
+        "sources": [
+          "CI poster p.3"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-no-obligation",
+        "topic": "Don't have to and needn't for lack of obligation",
+        "use": "say something is optional",
+        "sources": [
+          "MU p.23121",
+          "B1P p.70-72",
+          "GSE p.18"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-should-have",
+        "topic": "Should have and shouldn't have + past participle",
+        "use": "regret or criticise a past action",
+        "sources": [
+          "CI poster p.3",
+          "GSE p.32",
+          "MU p.23180"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-question-tags",
+        "topic": "Question tags formed with the auxiliary, positive or negative",
+        "use": "seek agreement or check in dialogue",
+        "sources": [
+          "CI poster p.3",
+          "GSE p.25",
+          "GSE p.27"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-so-neither",
+        "topic": "So or neither + auxiliary + subject",
+        "use": "agree or say the same applies to another",
+        "sources": [
+          "B1P p.70-72",
+          "GSE p.29",
+          "MU p.23121"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-verb-to-infinitive",
+        "topic": "Verbs of decision, hope and plan followed by to + infinitive",
+        "use": "say what someone decides, hopes or agrees to do",
+        "sources": [
+          "MU p.23121",
+          "GSE p.22",
+          "A2K p.49-51"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-verb-object-infinitive",
+        "topic": "Want, ask or tell + object + to + infinitive",
+        "use": "say what one person wants another to do",
+        "sources": [
+          "MU p.23120",
+          "B1P p.70-72"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-ing-subject-preposition",
+        "topic": "-ing form as subject or after a preposition",
+        "use": "talk about an activity as a thing",
+        "sources": [
+          "MU p.23121",
+          "GSE p.18",
+          "GSE p.22",
+          "A2K p.49-51"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-adjective-infinitive",
+        "topic": "Adjective + to + infinitive, including it is + adjective + to",
+        "use": "judge how easy, good or hard an action is",
+        "sources": [
+          "MU p.23121",
+          "GSE p.21",
+          "B1P p.70-72"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-too-enough",
+        "topic": "Too + adjective + to, and adjective + enough + to",
+        "use": "say why something can or cannot be done",
+        "sources": [
+          "MU p.23121",
+          "CI poster p.3",
+          "B1P p.70-72"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-as-as",
+        "topic": "As ... as and not as ... as",
+        "use": "say two things are or are not equal",
+        "sources": [
+          "MU p.23120",
+          "B1P p.70-72",
+          "GSE p.19"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-so-such-that",
+        "topic": "So + adjective + that and such + noun + that",
+        "use": "show that intensity leads to a result",
+        "sources": [
+          "MU p.23120",
+          "B1P p.70-72"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-although",
+        "topic": "Although and though introducing a concession",
+        "use": "say something happened despite an obstacle",
+        "sources": [
+          "MU p.23120",
+          "B1P p.70-72"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-so-that-purpose",
+        "topic": "So that and in order to for purpose",
+        "use": "explain the aim behind an action",
+        "sources": [
+          "MU p.23120",
+          "B1P p.70-72"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-passive-modal",
+        "topic": "Passive after a modal (modal + be + past participle)",
+        "use": "say what can, must or should be done",
+        "sources": [
+          "MU p.23178",
+          "CI poster p.4",
+          "GSE p.34",
+          "B1P p.70-72"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2",
+        "movedFrom": "B2"
+      },
+      {
+        "id": "b1-relative-omission",
+        "topic": "Defining relative clauses with the object pronoun left out",
+        "use": "identify people and things in natural speech",
+        "sources": [
+          "MU p.23179",
+          "GSE p.23"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2",
+        "movedFrom": "B2"
+      },
+      {
+        "id": "b1-reduced-relative",
+        "topic": "Noun followed by an -ing or past participle clause instead of a relative",
+        "use": "describe compactly who is doing what",
+        "sources": [
+          "MU p.23180",
+          "GSE p.31"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2",
+        "movedFrom": "B2"
+      }
+    ],
+    "B2": [
+      {
+        "id": "b2-past-perfect-continuous",
+        "topic": "Past perfect continuous (had been + -ing)",
+        "use": "show what had been going on before a past moment",
+        "sources": [
+          "CI poster p.4",
+          "GSE p.36",
+          "MU p.23180"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-future-continuous",
+        "topic": "Future continuous (will be + -ing)",
+        "use": "picture an action in progress at a future time",
+        "sources": [
+          "MU p.23180",
+          "CI poster p.4",
+          "GSE p.35",
+          "CI poster p.3"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b2-future-perfect",
+        "topic": "Future perfect (will have + past participle) with by",
+        "use": "say what will be complete by a certain time",
+        "sources": [
+          "CI poster p.4",
+          "GSE p.37",
+          "MU p.23244"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-future-perfect-continuous",
+        "topic": "Future perfect continuous (will have been + -ing)",
+        "use": "count how long something will have lasted",
+        "sources": [
+          "CI poster p.4"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-mixed-conditionals",
+        "topic": "Mixed conditionals: past condition with present result, or present with past result",
+        "use": "show how the past shapes the present",
+        "sources": [
+          "CI poster p.4",
+          "GSE p.37",
+          "MU p.23242"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-wish-present",
+        "topic": "Wish and if only + past simple, for present situations",
+        "use": "regret how things are now",
+        "sources": [
+          "MU p.23178",
+          "CI poster p.4",
+          "GSE p.29"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-wish-past",
+        "topic": "Wish and if only + past perfect",
+        "use": "express regret about what happened",
+        "sources": [
+          "CI poster p.4",
+          "GSE p.36",
+          "MU p.23241"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-wish-would",
+        "topic": "Wish and if only + would",
+        "use": "complain and want someone or something to change",
+        "sources": [],
+        "agreement": "estimate"
+      },
+      {
+        "id": "b2-would-rather",
+        "topic": "Would rather + infinitive, or + subject + past tense",
+        "use": "state preferences, also about others' actions",
+        "sources": [
+          "MU p.23178",
+          "GSE p.28",
+          "GSE p.37"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-would-habit",
+        "topic": "Would + infinitive for repeated actions in the past",
+        "use": "recall the routines of a past period",
+        "sources": [
+          "CI poster p.4",
+          "EGP Modality/would",
+          "MU p.23244"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-modal-perfect-deduction",
+        "topic": "Must have, can't have and might have + past participle",
+        "use": "deduce or guess what happened",
+        "sources": [
+          "MU p.23180",
+          "CI poster p.4",
+          "GSE p.29"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b2-neednt-have",
+        "topic": "Needn't have + past participle for an unnecessary past action",
+        "use": "say someone did something that was not needed",
+        "sources": [
+          "CI poster p.4",
+          "MU p.23245"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "b2-had-better",
+        "topic": "Had better (not) + infinitive",
+        "use": "urge or warn with a hint of consequences",
+        "sources": [
+          "MU p.23180",
+          "GSE p.31"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b2-supposed-allowed",
+        "topic": "Be supposed to, be allowed to and be meant to",
+        "use": "talk about rules, expectations and broken plans",
+        "sources": [
+          "MU p.23180",
+          "GSE p.29",
+          "GSE p.35"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b2-passive-perfect-continuous",
+        "topic": "Passive in perfect and continuous tenses (has been or is being + participle)",
+        "use": "report changes done or under way",
+        "sources": [
+          "MU p.23178",
+          "GSE p.28",
+          "GSE p.30"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b2-passive-ditransitive",
+        "topic": "Passive with the receiving person as subject, as in verbs of giving",
+        "use": "tell what someone was given, told or offered",
+        "sources": [
+          "MU p.23178",
+          "GSE p.31"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b2-passive-ing",
+        "topic": "Passive -ing form (being + past participle)",
+        "use": "talk about enjoying or fearing what is done to one",
+        "sources": [
+          "GSE p.36"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-relative-non-defining",
+        "topic": "Non-defining relative clauses with who, which, whose or where, and commas",
+        "use": "add extra information in narration",
+        "sources": [
+          "MU p.23179",
+          "GSE p.32",
+          "GSE p.35"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-reporting-verbs",
+        "topic": "Reporting verbs beyond say and tell, + that, to + infinitive or -ing",
+        "use": "sum up the intention behind what was said",
+        "sources": [
+          "MU p.23179",
+          "GSE p.35",
+          "GSE p.36"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b2-verb-meaning-change",
+        "topic": "Stop, remember, forget, try, regret and mean with -ing or to + infinitive",
+        "use": "mark whether an action came before or after",
+        "sources": [
+          "MU p.23180"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-make-let",
+        "topic": "Make or let + object + bare infinitive",
+        "use": "say who forces or permits another to act",
+        "sources": [
+          "MU p.23180"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-as-long-as-provided",
+        "topic": "Conditions with as long as, provided and supposing",
+        "use": "set terms or take precautions",
+        "sources": [
+          "MU p.23242",
+          "EGP Clauses/conditional",
+          "MU p.23320"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C2"
+      },
+      {
+        "id": "b2-despite-in-spite-of",
+        "topic": "Despite and in spite of + noun or -ing",
+        "use": "say something happens regardless of an obstacle",
+        "sources": [
+          "MU p.23181"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-the-the-comparative",
+        "topic": "The + comparative, the + comparative",
+        "use": "show two things changing together",
+        "sources": [
+          "MU p.23179",
+          "GSE p.29"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b2-neither-nor",
+        "topic": "Neither ... nor, either ... or and not only ... but also",
+        "use": "join or rule out two alternatives",
+        "sources": [
+          "MU p.23178",
+          "GSE p.29"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b2-likely-bound",
+        "topic": "Be likely, unlikely, sure or bound to + infinitive",
+        "use": "say how probable an outcome is",
+        "sources": [
+          "MU p.23181",
+          "GSE p.34"
+        ],
+        "agreement": "agree"
+      }
+    ],
+    "C1": [
+      {
+        "id": "c1-inversion-negative-adverbials",
+        "topic": "Inversion after never, rarely, not only, under no circumstances",
+        "use": "give emphasis in narration or a strong claim",
+        "sources": [
+          "MU p.23241",
+          "CI poster p.5"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-inversion-time",
+        "topic": "No sooner ... than and hardly ... when with inversion",
+        "use": "show one event following another at once",
+        "sources": [
+          "MU p.23242",
+          "EGP Past/past perfect"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-inverted-conditionals",
+        "topic": "Conditionals without if, inverting had, should or were",
+        "use": "state formal or dramatic conditions",
+        "sources": [
+          "MU p.23242",
+          "GSE p.38"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-were-to",
+        "topic": "If + were to, and if it weren't or hadn't been for",
+        "use": "raise a remote possibility or a decisive factor",
+        "sources": [
+          "MU p.23242"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-but-for",
+        "topic": "But for + noun with a conditional perfect or would",
+        "use": "say what alone prevented another outcome",
+        "sources": [
+          "GSE p.39"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-cleft-it",
+        "topic": "Cleft sentences with it is or it was ... that or who",
+        "use": "single out who or what really mattered",
+        "sources": [
+          "MU p.23243",
+          "GSE p.34",
+          "GSE p.38"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-cleft-what",
+        "topic": "Cleft sentences with what ... is or was",
+        "use": "lead up to the key point",
+        "sources": [
+          "MU p.23243",
+          "GSE p.34"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-emphatic-do",
+        "topic": "Emphatic do, does and did in affirmative sentences",
+        "use": "insist or correct a doubt",
+        "sources": [
+          "MU p.23244",
+          "GSE p.35"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-passive-reporting",
+        "topic": "It is said or believed that, and subject + is said or thought to",
+        "use": "report rumours and beliefs without a source",
+        "sources": [
+          "MU p.23241",
+          "GSE p.37"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-need-ing",
+        "topic": "Need + -ing with passive meaning",
+        "use": "say what is waiting to be fixed or done",
+        "sources": [
+          "MU p.23241",
+          "GSE p.36"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-causative-person",
+        "topic": "Have someone do, and get someone to do",
+        "use": "say one person arranges for another to act",
+        "sources": [
+          "MU p.23245"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-subjunctive-mandative",
+        "topic": "Base-form subjunctive after verbs such as suggest, insist or demand + that",
+        "use": "voice formal demands and proposals",
+        "sources": [
+          "MU p.23241",
+          "MU p.23244"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-its-time",
+        "topic": "It's time, high time or about time + past tense",
+        "use": "urge that something is overdue",
+        "sources": [
+          "MU p.23244",
+          "GSE p.37"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-as-if-as-though",
+        "topic": "As if and as though with past or past perfect for unreal comparisons",
+        "use": "describe how someone behaves or seems",
+        "sources": [
+          "MU p.23242",
+          "GSE p.37",
+          "GSE p.38"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-ever-clauses",
+        "topic": "Whoever, whatever, wherever, whenever and however clauses",
+        "use": "say that the outcome holds in any case",
+        "sources": [
+          "MU p.23242",
+          "GSE p.37"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-always-continuous",
+        "topic": "Past or present continuous with always or constantly for repeated acts",
+        "use": "complain about or fondly recall a habit",
+        "sources": [
+          "MU p.23244",
+          "EGP Past/past continuous"
+        ],
+        "agreement": "disagree",
+        "range": "C1-C2"
+      },
+      {
+        "id": "c1-will-would-volition",
+        "topic": "Will, won't and wouldn't for insistence, refusal and typical behaviour",
+        "use": "characterise a stubborn or predictable person",
+        "sources": [
+          "MU p.23244",
+          "EGP Modality/will"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-should-probability",
+        "topic": "Should + infinitive for what is probably the case",
+        "use": "state a confident expectation",
+        "sources": [
+          "MU p.23245"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-polite-distancing",
+        "topic": "Past or past continuous of think or wonder for tentative requests",
+        "use": "soften an invitation or request",
+        "sources": [
+          "MU p.23244",
+          "EGP Past/past continuous"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-which-sentence",
+        "topic": "Which referring back to a whole clause",
+        "use": "comment on an event just told",
+        "sources": [
+          "MU p.23242",
+          "GSE p.35"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1"
+      },
+      {
+        "id": "c1-reported-no-backshift",
+        "topic": "Reported speech that keeps the original tense",
+        "use": "relay words that still hold true now",
+        "sources": [
+          "MU p.23242"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-even-though-whereas",
+        "topic": "Concession and contrast with even though, even if and whereas",
+        "use": "set facts against each other",
+        "sources": [
+          "MU p.23245",
+          "B1P p.70-72"
+        ],
+        "agreement": "disagree",
+        "range": "B1-C1"
+      },
+      {
+        "id": "c1-splitting-phrasal",
+        "topic": "Separable and three-part phrasal verbs, including where the object goes",
+        "use": "tell actions in lively informal language",
+        "sources": [
+          "CI poster p.5",
+          "MU p.23245"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-past-participle-clauses",
+        "topic": "Opening past participle clauses, also after when, if or although",
+        "use": "state a condition or circumstance compactly",
+        "sources": [
+          "MU p.23319",
+          "GSE p.39"
+        ],
+        "agreement": "disagree",
+        "range": "C1-C2",
+        "movedFrom": "C2"
+      }
+    ],
+    "C2": [
+      {
+        "id": "c2-fronting",
+        "topic": "Fronting an object or complement before the subject",
+        "use": "stress or link back to one element",
+        "sources": [
+          "MU p.23313"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-concession-inversion",
+        "topic": "Adjective or adverb + as or though + subject + verb",
+        "use": "concede a quality or effort that changed nothing",
+        "sources": [
+          "MU p.23313",
+          "MU p.23320"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-place-inversion",
+        "topic": "Subject and verb inversion after an opening expression of place",
+        "use": "reveal a person or thing in literary description",
+        "sources": [
+          "MU p.23313"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-so-such-inversion",
+        "topic": "Opening so + adjective or such + be, with inversion and that",
+        "use": "dramatise the force of a feeling or event",
+        "sources": [
+          "MU p.23313",
+          "MU p.23242"
+        ],
+        "agreement": "disagree",
+        "range": "C1-C2"
+      },
+      {
+        "id": "c2-not-a-inversion",
+        "topic": "Opening not a + noun with inversion",
+        "use": "stress that nothing at all happened or was said",
+        "sources": [
+          "MU p.23313"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-nor-inversion",
+        "topic": "Nor or neither + auxiliary + subject after a negative clause",
+        "use": "add a second denial in formal style",
+        "sources": [
+          "MU p.23320",
+          "EGP Clauses/coordinated"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-nominalisation",
+        "topic": "Nominalisation: a noun phrase in place of a verb or clause",
+        "use": "condense events in formal or detached narration",
+        "sources": [
+          "MU p.23313",
+          "GSE p.36"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C2"
+      },
+      {
+        "id": "c2-that-clause-subject",
+        "topic": "That-clause or the fact that as subject or apposition",
+        "use": "comment on a whole fact",
+        "sources": [
+          "MU p.23315"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-for-to-clause",
+        "topic": "For + subject + to + infinitive as subject or complement",
+        "use": "judge a possible action or situation",
+        "sources": [
+          "MU p.23315"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-possessive-ing",
+        "topic": "Object or possessive form + -ing as a clause subject or object",
+        "use": "react to what another person does",
+        "sources": [
+          "MU p.23315",
+          "MU p.23319"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-participle-clauses",
+        "topic": "Opening -ing or having + past participle clauses",
+        "use": "pack a cause or earlier action into one sentence",
+        "sources": [
+          "MU p.23319",
+          "GSE p.39"
+        ],
+        "agreement": "disagree",
+        "range": "C1-C2"
+      },
+      {
+        "id": "c2-absolute-with",
+        "topic": "Absolute constructions and with + noun + -ing or participle",
+        "use": "add accompanying circumstances or causes",
+        "sources": [
+          "MU p.23316",
+          "MU p.23320"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-was-to",
+        "topic": "Was or were to + infinitive, and was to have + past participle",
+        "use": "foreshadow fate or a plan that never happened",
+        "sources": [
+          "MU p.23318",
+          "MU p.23319"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-be-to",
+        "topic": "Am, is or are to + infinitive for orders, plans and conditions",
+        "use": "issue formal instructions or announcements",
+        "sources": [
+          "MU p.23318"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-infinitive-outcome",
+        "topic": "To + infinitive for an unexpected outcome",
+        "use": "reveal what someone discovered on arriving or after",
+        "sources": [
+          "MU p.23318"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-formulaic-subjunctive",
+        "topic": "Formulaic subjunctive in set expressions of concession and wishing",
+        "use": "express resignation or a solemn wish",
+        "sources": [
+          "MU p.23313",
+          "MU p.23318"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-lest-for-fear",
+        "topic": "Lest, for fear that and in case in formal purpose clauses",
+        "use": "give the fear behind an action",
+        "sources": [
+          "MU p.23318",
+          "MU p.23320"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-would-sooner",
+        "topic": "Would sooner + infinitive, or + subject + past tense",
+        "use": "state a strong or indifferent preference",
+        "sources": [
+          "MU p.23318"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-formal-condition-links",
+        "topic": "On condition that, in the event that or of, assuming that",
+        "use": "lay down formal terms or foresee a case",
+        "sources": [
+          "MU p.23320",
+          "MU p.23245"
+        ],
+        "agreement": "disagree",
+        "range": "C1-C2"
+      },
+      {
+        "id": "c2-albeit-notwithstanding",
+        "topic": "Concession with albeit, notwithstanding and much as",
+        "use": "qualify a statement in formal style",
+        "sources": [
+          "MU p.23320"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-as-so",
+        "topic": "As ... , so ... for parallel developments",
+        "use": "draw a solemn or literary parallel",
+        "sources": [
+          "MU p.23320"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-emphatic-question-words",
+        "topic": "Wh-words with -ever or on earth, and how come",
+        "use": "show surprise or annoyance in dialogue",
+        "sources": [
+          "MU p.23314"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-exclamative-clauses",
+        "topic": "How and what exclamative clauses, also embedded in longer sentences",
+        "use": "voice amazement, irony or regret",
+        "sources": [
+          "MU p.23314"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-informal-ellipsis",
+        "topic": "Informal omission of the subject, auxiliary or there is",
+        "use": "write clipped, natural dialogue",
+        "sources": [
+          "MU p.23314"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-narrative-present-this",
+        "topic": "Historic present and this + noun to bring in a new character",
+        "use": "tell an anecdote with immediacy",
+        "sources": [
+          "MU p.23317",
+          "MU p.23318"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-worth-no-use",
+        "topic": "It's no use or no good + -ing, and be (not) worth + -ing",
+        "use": "dismiss or recommend an action",
+        "sources": [
+          "MU p.23319",
+          "GSE p.35"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C2"
+      }
+    ]
+  }
+}

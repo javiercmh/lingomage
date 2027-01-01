@@ -1,0 +1,2212 @@
+{
+  "language": "ja",
+  "status": "unreviewed",
+  "sources": {
+    "NBD": {
+      "name": "NINJAL Nihongo Bunkei Database 2026.01 (Pardeshi and Sunakawa), CC BY 4.0. It sorts meanings into levels 5 to 1; reading these as N5 to N1 is our inference, not stated by the database. Cited by headword, meaning and level",
+      "url": "https://doi.org/10.15084/0002000610"
+    },
+    "TRY": {
+      "name": "ASK, TRY! Japanese-Language Proficiency Test N5 to N1, lists of grammar items (one publisher, unofficial). Cited by level and item number; the link is the N2 list, the others differ only in the level in the file name",
+      "url": "https://ask-books.com/wp-content/uploads/files/try/N2gakushukomoku.pdf"
+    },
+    "IRO": {
+      "name": "Japan Foundation, Irodori sentence pattern list (CEFR, no JLPT claim): 入門 read as N5, 初級1-2 as N4, 初中級 as N4 to N3. Cited by volume and lesson",
+      "url": "https://www.irodori.jpf.go.jp/assets/data/sentence_patterns_list.xlsx"
+    },
+    "MU": {
+      "name": "Region of Murcia, Decreto 180/2026, Japanese (CEFR): A1 read as N5, A2 as N4, B1 as N3, B2 as N2. Pages and placements taken from the LingoMage draft goals, not reread",
+      "url": "https://www.tufuturoempiezahoy.com/wp-content/uploads/2026/10/Modificaci%C3%B3n-decreto.pdf"
+    },
+    "OLD": {
+      "name": "Old JLPT level (before 2010) as recorded by Hagoromo, taken from the LingoMage draft goals: 4 read as N5, 3 as N4, 2 as N3 to N2, 1 as N1",
+      "url": "https://www.hagoromo-text.work/"
+    }
+  },
+  "levels": {
+    "N5": [
+      {
+        "id": "n5-desu-masu",
+        "topic": "Polite non-past 〜です and 〜ます with negatives 〜じゃないです and 〜ません",
+        "use": "state facts and habits politely",
+        "sources": [
+          "NBD 〜です (丁寧) L5",
+          "NBD 〜ます (丁寧) L5",
+          "TRY N5 #1",
+          "IRO 入門 L5",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-polite-past",
+        "topic": "Polite past 〜ました, 〜でした and their negative forms",
+        "use": "tell what happened or did not happen",
+        "sources": [
+          "TRY N5 #9",
+          "IRO 入門 L17",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-questions",
+        "topic": "Questions with sentence-final か and question words",
+        "use": "ask about people, things, places and reasons",
+        "sources": [
+          "TRY N5 #2",
+          "TRY N5 #3",
+          "IRO 入門 L4",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-basic-particles",
+        "topic": "Particles は, が, を, も and の for topic, subject, object, addition and possession",
+        "use": "say who does what and whose it is",
+        "sources": [
+          "TRY N5 #6",
+          "IRO 入門 L3",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-ni-de-particles",
+        "topic": "に for time, location of being and goal; で for place of action and means",
+        "use": "set when and where things happen and how",
+        "sources": [
+          "TRY N5 #12",
+          "IRO 入門 L8",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-kara-made",
+        "topic": "Particles から and まで for starting and end points in time and space",
+        "use": "give a route or a span of time",
+        "sources": [
+          "NBD 〜から (空間的起点) L5",
+          "NBD 〜まで (終点) L5",
+          "IRO 入門 L9",
+          "IRO 入門 L13"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-demonstratives",
+        "topic": "こ・そ・あ・ど words: これ, この, ここ, こちら and their series",
+        "use": "point things out in a scene",
+        "sources": [
+          "TRY N5 #4",
+          "IRO 入門 L16",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-existence",
+        "topic": "Existence and location with あります and います",
+        "use": "describe what and who is in a place",
+        "sources": [
+          "TRY N5 #18",
+          "IRO 入門 L7",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-counters",
+        "topic": "Numbers with counters, prices, dates and clock times",
+        "use": "buy, count and arrange times",
+        "sources": [
+          "TRY N5 #7",
+          "IRO 入門 L7",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-adjectives",
+        "topic": "い-adjectives and な-adjectives: non-past, past and negative polite forms",
+        "use": "describe people, things and how it was",
+        "sources": [
+          "IRO 入門 L7",
+          "IRO 入門 L17",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-te-adjective",
+        "topic": "Joining adjectives and nouns with 〜くて and 〜で",
+        "use": "give several qualities in one sentence",
+        "sources": [
+          "NBD 〜で (並列・列挙) L5",
+          "TRY N5 #22",
+          "IRO 初級1 L5"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-adverb-form",
+        "topic": "Adverbial 〜く and 〜に from adjectives",
+        "use": "say how someone does something",
+        "sources": [
+          "TRY N5 #33",
+          "IRO 初級2 L14"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-likes-wants",
+        "topic": "〜が好きです and 〜がほしいです",
+        "use": "talk about likes and things wanted",
+        "sources": [
+          "NBD 〜がほしい (欲求) L5",
+          "TRY N5 #10",
+          "TRY N5 #26",
+          "IRO 入門 L5",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-tai",
+        "topic": "Wish to do something with ます-stem + たい",
+        "use": "say what a character wants to do",
+        "sources": [
+          "NBD 〜たい (欲求) L5",
+          "TRY N5 #24",
+          "IRO 入門 L18",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-masenka",
+        "topic": "Inviting with 〜ませんか",
+        "use": "invite someone to do something together",
+        "sources": [
+          "NBD 〜ませんか (誘い) L5",
+          "TRY N5 #15",
+          "IRO 入門 L12",
+          "OLD 4"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-mashou",
+        "topic": "Proposing or offering with 〜ましょう",
+        "use": "suggest doing something or offer help",
+        "sources": [
+          "NBD 〜ましょう (誘い) L5",
+          "TRY N5 #19",
+          "IRO 入門 L12",
+          "MU p.23037"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n5-te-sequence",
+        "topic": "て-form linking actions in order",
+        "use": "narrate a series of actions",
+        "sources": [
+          "NBD 〜て (連続動作) L5",
+          "TRY N5 #11",
+          "IRO 初級1 L2",
+          "MU p.23068"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-te-kudasai",
+        "topic": "Requests with 〜てください",
+        "use": "ask someone to do something",
+        "sources": [
+          "NBD 〜てください (要求) L5",
+          "TRY N5 #30",
+          "IRO 入門 L10",
+          "OLD 4",
+          "MU p.23069"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-naide-kudasai",
+        "topic": "Negative requests with 〜ないでください",
+        "use": "ask someone not to do something",
+        "sources": [
+          "NBD 〜ないでください (禁止の要求) L5",
+          "TRY N5 #32",
+          "IRO 初級1 L15",
+          "OLD 4"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-te-iru",
+        "topic": "Action in progress or habit with 〜ている",
+        "use": "describe what someone is doing or does regularly",
+        "sources": [
+          "NBD 〜ている (進行中の動作) L5",
+          "TRY N5 #29",
+          "IRO 初級1 L1",
+          "OLD 4",
+          "MU p.23069"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-tari",
+        "topic": "〜たり〜たり with examples of actions",
+        "use": "list some of the things one did",
+        "sources": [
+          "NBD 〜たり〜たり (例示) L5",
+          "TRY N5 #34",
+          "IRO 初級1 L16"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-naru",
+        "topic": "Change with 〜くなる and 〜になる",
+        "use": "say that someone or something has changed",
+        "sources": [
+          "NBD 〜くなる (変化) L5",
+          "NBD 〜になる (変化) L5",
+          "TRY N5 #23",
+          "IRO 初級1 L3",
+          "OLD 4"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-kara-reason",
+        "topic": "Reason with clause + から",
+        "use": "explain why",
+        "sources": [
+          "NBD 〜から (原因・理由) L5",
+          "TRY N5 #25",
+          "IRO 初級1 L3",
+          "MU p.23037"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-ga-contrast",
+        "topic": "Contrast with 〜が and 〜けど",
+        "use": "set two facts against each other",
+        "sources": [
+          "NBD 〜が (逆接) L5",
+          "TRY N5 #35",
+          "TRY N5 #42",
+          "IRO 初級1 L5",
+          "MU p.23038"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-ni-iku",
+        "topic": "ます-stem or noun + に行く or に来る for purpose",
+        "use": "say why someone goes or comes",
+        "sources": [
+          "NBD 〜に (目的) L5",
+          "TRY N5 #27",
+          "IRO 入門 L12",
+          "MU p.23069"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-toki",
+        "topic": "〜とき and 〜ときに clauses",
+        "use": "say what happens at a certain moment",
+        "sources": [
+          "NBD 〜とき (時点) L5",
+          "IRO 初級1 L10",
+          "IRO 初級1 L15"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-mae-ato",
+        "topic": "Order with 〜前に and 〜後で",
+        "use": "say what is done before or after something else",
+        "sources": [
+          "NBD 〜前に (前) L5",
+          "NBD 〜後で (後) L5",
+          "TRY N5 #36",
+          "TRY N5 #37",
+          "IRO 初級1 L15",
+          "MU p.23068"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-nagara",
+        "topic": "Simultaneous actions with ます-stem + ながら",
+        "use": "describe doing two things at once",
+        "sources": [
+          "NBD 〜ながら (同時) L5",
+          "TRY N5 #38",
+          "IRO 初級2 L9"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-mou-mada",
+        "topic": "もう〜た and まだ〜ていない",
+        "use": "say what is already done or not yet done",
+        "sources": [
+          "TRY N5 #43",
+          "TRY N5 #44",
+          "IRO 初級2 L8"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n5-plain-form",
+        "topic": "Plain forms of verbs, adjectives and nouns in casual talk, with particles dropped",
+        "use": "let friends and family speak casually",
+        "sources": [
+          "TRY N5 #40",
+          "TRY N5 #41"
+        ],
+        "agreement": "single"
+      }
+    ],
+    "N4": [
+      {
+        "id": "n4-noun-modifier",
+        "topic": "Verb clauses in plain form modifying a noun",
+        "use": "identify which person or thing is meant",
+        "sources": [
+          "TRY N5 #45",
+          "IRO 初級1 L15",
+          "IRO 初中級 L10"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n4-potential",
+        "topic": "Potential verb forms, including 〜られる, and 〜ことができる",
+        "use": "say what someone can or cannot do",
+        "sources": [
+          "NBD 可能の形  （〜れる・〜られる） (能力) L4",
+          "NBD 〜ことができる (能力) L4",
+          "TRY N4 #6",
+          "TRY N4 #12",
+          "IRO 初級2 L5",
+          "IRO 初級1 L5",
+          "OLD 3",
+          "MU p.23068"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-experience",
+        "topic": "Past experience with 〜たことがある",
+        "use": "tell what someone has or has never done",
+        "sources": [
+          "NBD 〜ことがある (経験) L4",
+          "TRY N4 #22",
+          "IRO 初級1 L8",
+          "OLD 3",
+          "MU p.23068"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-volitional",
+        "topic": "Intention with volitional 〜よう, 〜ようと思う and 〜つもりだ",
+        "use": "voice a decision or state plans",
+        "sources": [
+          "NBD 〜うと思う・〜ようと思う (意志) L4",
+          "NBD 〜つもりだ (意志) L4",
+          "TRY N4 #63",
+          "TRY N4 #64",
+          "TRY N4 #66",
+          "IRO 初級2 L6",
+          "IRO 初級2 L18",
+          "MU p.23068",
+          "OLD 3"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-obligation",
+        "topic": "Obligation with 〜なければならない and casual 〜なきゃ, 〜なくちゃ",
+        "use": "say what has to be done",
+        "sources": [
+          "NBD 〜なければならない (義務) L4",
+          "TRY N4 #16",
+          "IRO 初級1 L14",
+          "IRO 初級2 L9",
+          "OLD 3",
+          "MU p.23068"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-permission",
+        "topic": "〜てもいい, 〜てはいけない and 〜なくてもいい",
+        "use": "grant, refuse or waive permission",
+        "sources": [
+          "NBD 〜てもいい (許可) L4",
+          "NBD 〜てはいけない (不適切) L4",
+          "NBD 〜なくてもいい (許容) L4",
+          "TRY N4 #17",
+          "TRY N4 #19",
+          "TRY N4 #91",
+          "IRO 初級1 L14",
+          "IRO 初級2 L10",
+          "MU p.23069"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-hou-ga-ii",
+        "topic": "Advice with 〜ほうがいい",
+        "use": "advise or warn a friend",
+        "sources": [
+          "NBD 〜ほうがいい (勧め) L4",
+          "TRY N4 #20",
+          "IRO 初級2 L5",
+          "OLD 3",
+          "MU p.23068"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-imperative",
+        "topic": "Imperative verb forms, 〜な prohibition and 〜なさい",
+        "use": "let characters give blunt orders or warnings",
+        "sources": [
+          "NBD 〜ろ (命令) L4",
+          "NBD 〜な (禁止) L4",
+          "NBD 〜なさい (命令) L4",
+          "TRY N4 #57",
+          "TRY N4 #58",
+          "IRO 初級2 L16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-conditional-tara",
+        "topic": "Conditional and time clauses with 〜たら",
+        "use": "say what happens if or once something occurs",
+        "sources": [
+          "NBD 〜たら (仮定) L4",
+          "TRY N4 #11",
+          "IRO 初級2 L7",
+          "MU p.23068"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-conditional-ba-nara",
+        "topic": "Conditionals 〜ば and 〜なら, and 〜と for automatic results",
+        "use": "set a condition or describe what always follows",
+        "sources": [
+          "NBD 〜なら (仮定) L4",
+          "NBD 〜と (必然) L4",
+          "TRY N4 #24",
+          "TRY N4 #38",
+          "TRY N4 #90",
+          "IRO 初級1 L13",
+          "IRO 初級2 L4",
+          "IRO 初中級 L7",
+          "MU p.23068"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-temo",
+        "topic": "Concession with 〜ても",
+        "use": "say that something holds even so",
+        "sources": [
+          "NBD 〜ても (逆接仮定) L4",
+          "TRY N4 #52",
+          "IRO 初級2 L16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-node-noni",
+        "topic": "Reason with 〜ので; unmet expectation with 〜のに",
+        "use": "explain politely or express surprise and regret",
+        "sources": [
+          "NBD 〜ので (原因・理由) L4",
+          "TRY N4 #5",
+          "TRY N4 #15",
+          "IRO 初級2 L3",
+          "IRO 初中級 L14"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-explanatory-n",
+        "topic": "Explanatory 〜のだ, 〜んです and question 〜の？",
+        "use": "ask for or give the background of a situation",
+        "sources": [
+          "NBD 〜のだ (説明) L4",
+          "TRY N4 #3",
+          "TRY N4 #46",
+          "IRO 初級1 L15"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-passive",
+        "topic": "Passive 〜れる・〜られる, including the adversative passive",
+        "use": "tell what happened to someone",
+        "sources": [
+          "NBD 〜れる・〜られる (直接受身) L4",
+          "NBD 〜れる・〜られる (間接受身) L4",
+          "TRY N4 #14",
+          "TRY N4 #49",
+          "IRO 初級2 L7",
+          "IRO 初級2 L11",
+          "OLD 3",
+          "MU p.23125"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-causative",
+        "topic": "Causative 〜せる・〜させる for making or letting someone act",
+        "use": "say who made or let another do something",
+        "sources": [
+          "NBD 〜せる・〜させる (強制) L4",
+          "NBD 〜せる・〜させる (許可) L4",
+          "TRY N4 #67",
+          "IRO 初中級 L8",
+          "OLD 3",
+          "MU p.23125"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-giving",
+        "topic": "Giving and receiving things and favors with あげる, くれる, もらう and て-forms",
+        "use": "show gifts, help and who benefits",
+        "sources": [
+          "NBD 〜をあげる (あげる) L5",
+          "NBD 〜てもらう (もらう) L4",
+          "NBD 〜てくれる (くれる) L4",
+          "TRY N4 #18",
+          "TRY N4 #36",
+          "TRY N4 #60",
+          "IRO 初級1 L17",
+          "IRO 初級1 L18",
+          "IRO 初級2 L18",
+          "MU p.23037",
+          "OLD 3"
+        ],
+        "agreement": "disagree",
+        "range": "N5-N4"
+      },
+      {
+        "id": "n4-te-state",
+        "topic": "Resulting states with 〜ている and 〜てある",
+        "use": "describe how a scene has been left",
+        "sources": [
+          "NBD 〜ている (結果の状態) L4",
+          "NBD 〜てある (結果の状態) L4",
+          "TRY N4 #30",
+          "TRY N4 #40",
+          "IRO 初級2 L13"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-te-oku-miru",
+        "topic": "Preparation with 〜ておく and trying with 〜てみる",
+        "use": "show a character preparing or trying something",
+        "sources": [
+          "NBD 〜ておく (準備) L4",
+          "NBD 〜てみる (試み) L4",
+          "TRY N4 #1",
+          "TRY N4 #42",
+          "IRO 初級1 L12",
+          "MU p.23127"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-te-shimau",
+        "topic": "Completion or regret with 〜てしまう",
+        "use": "tell of a mishap or a task finished",
+        "sources": [
+          "NBD 〜てしまう (後悔・残念) L4",
+          "TRY N4 #10",
+          "TRY N4 #39",
+          "IRO 初級2 L11",
+          "MU p.23127"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-sou-appearance",
+        "topic": "ます-stem or adjective stem + そうだ for how things look or are about to go",
+        "use": "judge from what one sees",
+        "sources": [
+          "NBD 〜そうだ (様子) L4",
+          "TRY N4 #2",
+          "TRY N4 #51",
+          "IRO 初級1 L13",
+          "OLD 3",
+          "MU p.23125"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-hearsay",
+        "topic": "Reports with plain form + そうだ, 〜と言っていた and casual 〜って",
+        "use": "pass on news or what someone said",
+        "sources": [
+          "NBD 〜そうだ (伝聞) L4",
+          "NBD 〜って (間接話法) L4",
+          "TRY N4 #35",
+          "TRY N4 #81",
+          "IRO 初級1 L18",
+          "MU p.23125"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-conjecture",
+        "topic": "Guesses with 〜でしょう and 〜かもしれない",
+        "use": "predict or wonder",
+        "sources": [
+          "NBD 〜かもしれない (可能性) L4",
+          "NBD 〜でしょう (推量) L4",
+          "TRY N4 #41",
+          "TRY N4 #44",
+          "IRO 初級2 L11",
+          "MU p.23070"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-evidential",
+        "topic": "Inference with 〜ようだ, 〜みたいだ and 〜らしい",
+        "use": "infer from signs or from what one has heard",
+        "sources": [
+          "NBD 〜ようだ (推量) L4",
+          "NBD 〜みたいだ (推量) L4",
+          "NBD 〜らしい (推量) L4",
+          "TRY N4 #34",
+          "TRY N4 #47",
+          "IRO 初中級 L4",
+          "IRO 初中級 L13",
+          "MU p.23125"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-purpose",
+        "topic": "Purpose with 〜ために and 〜ように",
+        "use": "say what an action is meant to achieve",
+        "sources": [
+          "NBD 〜ために (目的) L4",
+          "NBD 〜ように (目的) L4",
+          "TRY N4 #55",
+          "TRY N4 #65",
+          "IRO 初級2 L14",
+          "IRO 初級2 L18",
+          "MU p.23126"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-change-decision",
+        "topic": "〜ようになる, 〜ようにする and 〜ことにする",
+        "use": "tell of new abilities, habits and resolutions",
+        "sources": [
+          "NBD 〜ようになる (変化) L4",
+          "NBD 〜ようにする (習慣) L4",
+          "NBD 〜ことにする (決意) L4",
+          "TRY N4 #21",
+          "TRY N4 #61",
+          "TRY N4 #92",
+          "IRO 初級2 L17",
+          "IRO 初級1 L16",
+          "MU p.23128"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-comparison",
+        "topic": "Comparing with 〜より, 〜ほうが, どちら and いちばん",
+        "use": "compare and choose",
+        "sources": [
+          "NBD 〜より (比較) L4",
+          "NBD （〜の中）で（〜が）いちばん (最大) L4",
+          "TRY N4 #25",
+          "TRY N4 #71",
+          "TRY N4 #84",
+          "IRO 初級2 L12",
+          "MU p.23068"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-honorifics-basic",
+        "topic": "Basic honorific and humble verbs, お〜になる and お〜する",
+        "use": "speak politely to customers, elders or superiors",
+        "sources": [
+          "NBD お〜になります (尊敬) L3",
+          "NBD お〜します (謙譲) L4",
+          "TRY N4 #77",
+          "TRY N4 #87",
+          "IRO 初中級 L8",
+          "IRO 初中級 L16",
+          "OLD 3",
+          "MU p.23125"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-accompanying-state",
+        "topic": "An action in a 〜たまま state, or without another act with 〜ないで and 〜ずに",
+        "use": "say in what state an action is done",
+        "sources": [
+          "NBD 〜まま (動作後の状態の継続) L4",
+          "NBD 〜ずに (付帯状況) L3",
+          "TRY N4 #9",
+          "TRY N3 #46",
+          "TRY N3 #47",
+          "IRO 初級2 L4",
+          "IRO 初級2 L15",
+          "MU p.23068"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-bakari",
+        "topic": "〜たばかり for just done and 〜てばかり for doing nothing else",
+        "use": "say something just happened or complain of excess",
+        "sources": [
+          "NBD 〜ばかりだ (終了直後) L4",
+          "NBD 〜ばかり (限定) L4",
+          "TRY N3 #41",
+          "TRY N3 #69",
+          "IRO 初級2 L1"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-nominalizer",
+        "topic": "Turning clauses into nouns with の and こと",
+        "use": "talk about an act, a sight or a fact",
+        "sources": [
+          "TRY N5 #28",
+          "TRY N4 #27",
+          "IRO 初級1 L2"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-embedded-question",
+        "topic": "Embedded questions with question word + か and 〜かどうか",
+        "use": "say whether or what someone knows or wonders",
+        "sources": [
+          "NBD 〜かどうか (選択) L4",
+          "TRY N4 #7",
+          "TRY N4 #23",
+          "IRO 初級2 L8",
+          "IRO 初級2 L16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n4-yasui-sugiru",
+        "topic": "〜やすい, 〜にくい and 〜すぎる after stems",
+        "use": "say something is easy, hard or too much",
+        "sources": [
+          "NBD 〜やすい (容易) L4",
+          "NBD 〜にくい (困難) L4",
+          "NBD 〜すぎる (過度) L4",
+          "TRY N4 #54",
+          "TRY N4 #75",
+          "TRY N4 #76",
+          "IRO 初級1 L16",
+          "IRO 初級2 L12",
+          "MU p.23125"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n4-aspect-phases",
+        "topic": "Phases of an action with ます-stem + 始める, 続ける and 終わる",
+        "use": "say when something begins, goes on or ends",
+        "sources": [
+          "NBD 〜始める (開始) L4",
+          "NBD 〜つづける (継続) L4",
+          "NBD 〜終わる (終了) L4",
+          "TRY N3 #1",
+          "TRY N3 #9",
+          "IRO 初中級 L9"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      }
+    ],
+    "N3": [
+      {
+        "id": "n3-causative-passive",
+        "topic": "Causative-passive 〜させられる and short 〜される",
+        "use": "say someone was made to do something unwillingly",
+        "sources": [
+          "NBD 〜される・〜せられる・〜させられる (使役受身) L3",
+          "TRY N3 #13",
+          "IRO 初中級 L16",
+          "OLD 3",
+          "MU p.23125"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n3-causative-request",
+        "topic": "Asking or receiving permission with 〜させてください and 〜させてもらう",
+        "use": "ask to be allowed to do something",
+        "sources": [
+          "NBD 〜せてください・〜させてください (許可の依頼) L3",
+          "TRY N3 #12",
+          "TRY N3 #78",
+          "IRO 初中級 L13"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-you-to-suru",
+        "topic": "Volitional + とする for an attempt or an act about to happen",
+        "use": "show someone on the point of acting or trying",
+        "sources": [
+          "NBD 〜うとする・〜ようとする (意志) L3",
+          "NBD 〜うとする・〜ようとする (直前) L3",
+          "TRY N3 #17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-aspect-dasu",
+        "topic": "Sudden onset with ます-stem + 出す",
+        "use": "show something bursting into action",
+        "sources": [
+          "NBD 〜出す (開始) L3",
+          "TRY N3 #16"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-te-kuru-iku",
+        "topic": "Change over time with 〜てくる and 〜ていく",
+        "use": "show something emerging, growing or fading",
+        "sources": [
+          "NBD 〜てくる (開始) L3",
+          "NBD 〜ていく (消滅) L3",
+          "TRY N3 #8",
+          "TRY N3 #64",
+          "IRO 初中級 L10"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-reported-request",
+        "topic": "Reported requests and orders with 〜ように言う and 〜ように頼む",
+        "use": "report what someone asked or told another to do",
+        "sources": [
+          "NBD 〜ように (依頼) L3",
+          "TRY N3 #2"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-te-hoshii",
+        "topic": "〜てほしい and 〜ないでほしい",
+        "use": "say what one wants others to do or not do",
+        "sources": [
+          "NBD 〜てほしい (願望) L3",
+          "NBD 〜ないでほしい (願望) L3",
+          "TRY N4 #93",
+          "IRO 初中級 L11"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n3-hazu",
+        "topic": "Expectation with 〜はずだ",
+        "use": "say what should be the case",
+        "sources": [
+          "NBD 〜はずだ (高い可能性) L3",
+          "TRY N3 #61",
+          "IRO 初中級 L18",
+          "MU p.23125"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-beki",
+        "topic": "Duty and judgment with 〜べきだ and 〜べきではない",
+        "use": "say what one ought or ought not to do",
+        "sources": [
+          "NBD 〜べきだ (当然) L1",
+          "NBD 〜べきではない (不適切) L2",
+          "TRY N3 #55",
+          "OLD 2",
+          "MU p.23126"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N1"
+      },
+      {
+        "id": "n3-ni-chigainai",
+        "topic": "Strong conviction with 〜に違いない and 〜に決まっている",
+        "use": "draw a confident conclusion from clues",
+        "sources": [
+          "NBD 〜にきまっている (断定・決めつけ) L3",
+          "TRY N3 #36",
+          "TRY N3 #110",
+          "OLD 2",
+          "MU p.23185",
+          "NBD 〜に違いない (高い可能性) L2"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n3-wake-ga-nai",
+        "topic": "Firm denial with 〜わけがない and 〜っこない",
+        "use": "dismiss something as impossible",
+        "sources": [
+          "TRY N3 #87",
+          "TRY N3 #91",
+          "OLD 2",
+          "NBD 〜っこない (非常に低い可能性) L2"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n3-to-wa-kagiranai",
+        "topic": "Partial negation with 〜とは限らない and 〜からといって",
+        "use": "reject a too-quick conclusion",
+        "sources": [
+          "TRY N3 #92",
+          "TRY N3 #93",
+          "NBD 〜からといって (予想外) L2",
+          "OLD 2",
+          "MU p.23185"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n3-shikanai",
+        "topic": "No other choice with 〜しかない",
+        "use": "show a character who has run out of options",
+        "sources": [
+          "NBD 〜しかない (必然) L3",
+          "TRY N3 #88",
+          "MU p.23126"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-you-na-simile",
+        "topic": "Likeness with 〜ようだ, 〜みたいだ and 〜かのように",
+        "use": "describe something by comparison",
+        "sources": [
+          "NBD 〜ようだ (比喩) L3",
+          "NBD 〜かのようだ (比喩) L3",
+          "TRY N3 #42",
+          "TRY N3 #80"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-rashii-ppoi",
+        "topic": "Typical quality with 〜らしい and 〜っぽい",
+        "use": "say someone or something is very like a type",
+        "sources": [
+          "NBD 〜らしい (典型) L3",
+          "NBD 〜っぽい (傾向) L3",
+          "TRY N3 #96",
+          "TRY N3 #106",
+          "IRO 初中級 L3",
+          "OLD 2",
+          "MU p.23126"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-gachi-gimi",
+        "topic": "Tendencies with 〜がち and 〜気味",
+        "use": "describe someone's recurring or slight condition",
+        "sources": [
+          "NBD 〜気味だ (傾向) L2",
+          "NBD 〜がちだ (傾向) L3",
+          "TRY N3 #99",
+          "IRO 初中級 L6",
+          "TRY N2 #111"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n3-darake",
+        "topic": "Being full of something with noun + だらけ",
+        "use": "describe mess, faults or damage",
+        "sources": [
+          "NBD 〜だらけだ (多量) L3",
+          "TRY N3 #104",
+          "MU p.23184"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n3-okage-sei",
+        "topic": "Cause with 〜おかげで for good results and 〜せいで for bad ones",
+        "use": "give thanks or lay blame",
+        "sources": [
+          "NBD 〜おかげで (良い結果) L3",
+          "NBD 〜せいで (良くない結果) L3",
+          "TRY N3 #51",
+          "TRY N3 #97"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-uchi-ni",
+        "topic": "〜うちに: before a change, or while something goes on",
+        "use": "act while there is time, or notice a change",
+        "sources": [
+          "TRY N3 #68",
+          "TRY N3 #81",
+          "OLD 2",
+          "MU p.23068"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n3-tabi-ni",
+        "topic": "Every occasion with 〜たびに",
+        "use": "tell what happens each time",
+        "sources": [
+          "NBD 〜たびに (毎回) L3",
+          "TRY N3 #60",
+          "OLD 2"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-discovery-to-tara",
+        "topic": "Discovery with 〜と〜た and 〜たら〜た",
+        "use": "tell what a character found on doing something",
+        "sources": [
+          "NBD 〜と〜た (気づき) L3",
+          "NBD 〜たら〜た (気づき) L3",
+          "TRY N3 #6"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-regret-ba-yokatta",
+        "topic": "Regret and wishes with 〜ばよかった and 〜ばいいのに",
+        "use": "voice regret or blame someone mildly",
+        "sources": [
+          "TRY N3 #40",
+          "TRY N3 #70",
+          "NBD 〜ばいい (願望) L3"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-kawari-ni",
+        "topic": "Substitution or trade-off with 〜かわりに",
+        "use": "say what is done instead or in return",
+        "sources": [
+          "NBD 〜かわりに (代替) L3",
+          "TRY N3 #45"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-hodo-degree",
+        "topic": "Degree with 〜ほど and 〜くらい, including 〜ほど〜はない",
+        "use": "stress how strong a feeling or state is",
+        "sources": [
+          "NBD 〜くらい〜はない (程度) L3",
+          "NBD 〜ほど〜はない (程度) L3",
+          "TRY N3 #7",
+          "TRY N3 #102",
+          "TRY N3 #111"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-ba-hodo",
+        "topic": "Proportion with 〜ば〜ほど",
+        "use": "say that more of one thing brings more of another",
+        "sources": [
+          "NBD 〜ば〜ほど (比例) L3",
+          "TRY N3 #57",
+          "OLD 2",
+          "MU p.23185"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n3-sae",
+        "topic": "〜さえ for an extreme example and 〜さえ〜ば for a single condition",
+        "use": "stress what is lacking or all that is needed",
+        "sources": [
+          "NBD 〜さえ〜ば (仮定・必要最小限) L3",
+          "TRY N3 #101",
+          "MU p.23185"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n3-emotion-overflow",
+        "topic": "Uncontrollable feeling with 〜てしょうがない and 〜ずにはいられない",
+        "use": "express an urge or feeling one cannot hold back",
+        "sources": [
+          "TRY N3 #86",
+          "TRY N3 #113"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "n3-ni-totte",
+        "topic": "Standpoint with 〜にとって",
+        "use": "say what something means to someone",
+        "sources": [
+          "NBD 〜にとって (関連) L2",
+          "TRY N3 #56",
+          "IRO 初中級 L14",
+          "OLD 2",
+          "MU p.23126"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n3-ni-yotte-taishite",
+        "topic": "Noun particles 〜について, 〜に対して and 〜によって",
+        "use": "say what something concerns, faces or depends on",
+        "sources": [
+          "NBD 〜について (対象) L3",
+          "NBD 〜に対して (対象) L3",
+          "TRY N3 #22",
+          "TRY N3 #30",
+          "TRY N3 #83",
+          "IRO 初級2 L9"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n3-tokoro-timing",
+        "topic": "Timing with 〜ところだ and 〜ところに",
+        "use": "show an event caught just before, during or after",
+        "sources": [
+          "NBD 〜ところだ (開始直前) L4",
+          "NBD 〜ところに (時点) L3",
+          "TRY N4 #32",
+          "TRY N3 #49",
+          "IRO 初中級 L16"
+        ],
+        "agreement": "disagree",
+        "range": "N4-N3"
+      },
+      {
+        "id": "n3-honorific-keigo",
+        "topic": "Fuller keigo: お〜いたす, 〜ていただく, 〜てくださる, でいらっしゃる",
+        "use": "show formal service and workplace speech",
+        "sources": [
+          "NBD お〜いたします (謙譲) L3",
+          "NBD ご〜いただきます (もらう) L3",
+          "TRY N3 #72",
+          "TRY N3 #77",
+          "IRO 初中級 L13"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-casual-talk",
+        "topic": "Casual recall 〜っけ, reproachful 〜じゃない and topic 〜って",
+        "use": "write lively dialogue between friends",
+        "sources": [
+          "NBD 〜っけ (再確認) L3",
+          "TRY N3 #33",
+          "TRY N3 #37",
+          "TRY N3 #38"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n3-wake-niwa",
+        "topic": "Ruling out an act with 〜わけにはいかない",
+        "use": "say one cannot in conscience do something",
+        "sources": [
+          "NBD 〜わけにはいかない (不可能) L3",
+          "TRY N2 #57"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n3-koto-wa-nai",
+        "topic": "Needlessness with 〜ことはない",
+        "use": "reassure someone that there is no need",
+        "sources": [
+          "NBD 〜ことはない (不必要) L3",
+          "TRY N2 #49",
+          "OLD 2"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n3-kiru-kake",
+        "topic": "Compound verbs 〜切る for doing completely and 〜かけ for half done",
+        "use": "show something used up or left unfinished",
+        "sources": [
+          "NBD 〜切る (完了) L2",
+          "NBD 〜かけだ (開始) L2",
+          "TRY N3 #50",
+          "TRY N3 #85"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n3-kuseni",
+        "topic": "Reproach with 〜くせに",
+        "use": "let a character scold or complain",
+        "sources": [
+          "NBD 〜くせに (非難) L1",
+          "TRY N3 #95"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N1"
+      },
+      {
+        "id": "n3-ppanashi",
+        "topic": "Left running or repeated without end with 〜っぱなし",
+        "use": "complain that something was left on or goes on",
+        "sources": [
+          "NBD 〜っぱなしだ (放置) L1",
+          "TRY N3 #103"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N1"
+      }
+    ],
+    "N2": [
+      {
+        "id": "n2-zaru-wo-enai",
+        "topic": "Unwilling necessity with 〜ざるを得ない",
+        "use": "show a choice forced by circumstances",
+        "sources": [
+          "TRY N2 #24",
+          "OLD 2",
+          "MU p.23127"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n2-kagiri",
+        "topic": "Lasting condition with 〜限り and 〜ない限り",
+        "use": "say what holds as long as something does not change",
+        "sources": [
+          "TRY N2 #23",
+          "MU p.23184"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-wake",
+        "topic": "Logical conclusion 〜わけだ and partial denial 〜わけではない",
+        "use": "draw a conclusion or correct an impression",
+        "sources": [
+          "TRY N2 #19",
+          "TRY N2 #82"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "n2-kanenai",
+        "topic": "Risk with 〜かねない and 〜おそれがある",
+        "use": "warn of a bad outcome",
+        "sources": [
+          "TRY N2 #27",
+          "TRY N2 #34",
+          "OLD 2",
+          "MU p.23184"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-gatai-kaneru",
+        "topic": "Difficulty of doing with 〜がたい and 〜かねる",
+        "use": "say one cannot bring oneself to do or believe it",
+        "sources": [
+          "NBD 〜がたい (困難) L2",
+          "NBD 〜かねる (困難) L2",
+          "TRY N2 #126"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-you-ga-nai",
+        "topic": "No way to do with ます-stem + ようがない",
+        "use": "show helplessness",
+        "sources": [
+          "NBD 〜ようがない (不可能) L2",
+          "TRY N2 #44"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-tsutsu",
+        "topic": "〜つつある for ongoing change and 〜つつ(も) for acting against one's mind",
+        "use": "narrate slow change or inner conflict",
+        "sources": [
+          "NBD 〜つつある (進行) L2",
+          "NBD 〜つつも (逆接) L2",
+          "TRY N2 #30",
+          "TRY N2 #71",
+          "TRY N2 #112",
+          "OLD 2",
+          "MU p.23185"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-monono",
+        "topic": "Concession with 〜ものの and 〜とはいうものの",
+        "use": "admit a fact and then qualify it",
+        "sources": [
+          "NBD 〜ものの (譲歩) L2",
+          "NBD 〜とはいうものの (譲歩) L2",
+          "TRY N2 #39",
+          "OLD 2"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-nimo-kakawarazu",
+        "topic": "Despite with 〜にもかかわらず and adversative 〜ながら",
+        "use": "contrast what happened with what was expected",
+        "sources": [
+          "NBD 〜ながら (逆接) L2",
+          "TRY N2 #15",
+          "TRY N2 #21"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-nishitewa-warini",
+        "topic": "Against expectation with 〜にしては and 〜わりに",
+        "use": "judge something as surprising for what it is",
+        "sources": [
+          "NBD 〜にしては (不相応) L2",
+          "NBD 〜わりに (不相応) L2",
+          "TRY N2 #41",
+          "TRY N2 #95",
+          "OLD 2"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-dokoroka",
+        "topic": "Far from it with 〜どころか and 〜どころではない",
+        "use": "correct an expectation or say it is no time for it",
+        "sources": [
+          "NBD 〜どころか (反予想) L2",
+          "NBD 〜どころではなく (反予想) L2",
+          "TRY N2 #38",
+          "TRY N2 #83"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-dake-ni-atte",
+        "topic": "Fitting or expected result with 〜だけあって and 〜だけに",
+        "use": "praise or explain from someone's background",
+        "sources": [
+          "NBD 〜だけに (予想通り) L2",
+          "TRY N2 #105"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-bakari-ni",
+        "topic": "Unfortunate cause with 〜ばかりに",
+        "use": "regret the one thing that caused trouble",
+        "sources": [
+          "NBD 〜ばかりに (良くない結果) L2",
+          "TRY N2 #48"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-kara-koso",
+        "topic": "Emphatic reason with 〜からこそ",
+        "use": "insist on the real reason",
+        "sources": [
+          "NBD 〜からこそ (当然) L2",
+          "TRY N3 #89"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n2-karaniwa-ijou",
+        "topic": "Commitment with 〜からには and 〜以上は",
+        "use": "state the duty or resolve that follows a fact",
+        "sources": [
+          "NBD 〜からには (当然・責任) L2",
+          "NBD 〜以上は (当然・責任) L2",
+          "TRY N2 #18"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-mono-excuse",
+        "topic": "Excuses and reasons with 〜ものだから and casual 〜もん",
+        "use": "let a character justify themselves",
+        "sources": [
+          "NBD 〜ものだから (言い訳) L2",
+          "NBD 〜もん (言い訳) L2",
+          "TRY N2 #56",
+          "TRY N3 #65"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-monoda",
+        "topic": "〜ものだ for general truths and fond memories; 〜ことだ for advice",
+        "use": "reminisce, moralize or advise",
+        "sources": [
+          "NBD 〜ことだ (忠告) L2",
+          "TRY N2 #13",
+          "TRY N2 #87",
+          "TRY N2 #132"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-monoka",
+        "topic": "Vehement refusal with 〜ものか",
+        "use": "swear one will never do something",
+        "sources": [
+          "TRY N2 #51"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "n2-mono-nara",
+        "topic": "Slim hope with 〜ものなら and bad scenario with 〜ようものなら",
+        "use": "wish for the impossible or fear a consequence",
+        "sources": [
+          "NBD 〜ものなら (実現困難な仮定) L2",
+          "NBD 〜うものなら・〜ようものなら (良くない事態の仮定) L2",
+          "TRY N2 #122"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-kurai-nara",
+        "topic": "Lesser evil with 〜くらいなら",
+        "use": "say one would rather do something else",
+        "sources": [
+          "NBD 〜くらいなら (次善) L2",
+          "TRY N2 #90"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-naikoto-niwa",
+        "topic": "Prerequisite with 〜ないことには and 〜てからでないと",
+        "use": "say nothing can happen until something else does",
+        "sources": [
+          "NBD 〜ないことには (必須) L2",
+          "NBD 〜てからでないと (仮定／後) L2",
+          "TRY N3 #79",
+          "TRY N2 #110",
+          "OLD 2"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-tatoe-toshitemo",
+        "topic": "Supposition with たとえ〜ても, 〜としても and 〜にしても",
+        "use": "concede even an extreme case",
+        "sources": [
+          "NBD 〜としても (逆接仮定) L2",
+          "NBD 〜にしても (逆接仮定) L2",
+          "TRY N2 #125",
+          "TRY N2 #137",
+          "MU p.23184"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-sue-ageku",
+        "topic": "Outcome after long effort or trouble with 〜末に and 〜あげく",
+        "use": "tell how a struggle or hesitation ended",
+        "sources": [
+          "NBD 〜末に (経過) L2",
+          "NBD 〜あげく (経過) L2",
+          "TRY N2 #45",
+          "TRY N2 #124"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-shidai-uede",
+        "topic": "Acting right after or only after with 〜次第 and 〜上で",
+        "use": "promise or plan the next step",
+        "sources": [
+          "NBD 〜次第 (直後) L2",
+          "NBD 〜上で (後) L2",
+          "TRY N2 #36",
+          "TRY N2 #117"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-quick-succession",
+        "topic": "Near-simultaneous events with 〜かと思うと and 〜か〜ないかのうちに",
+        "use": "narrate rapid changes in a scene",
+        "sources": [
+          "NBD 〜かと思ったら (直後) L2",
+          "TRY N2 #96",
+          "TRY N2 #99",
+          "MU p.23185",
+          "NBD 〜か〜ないかのうちに (直後) L1"
+        ],
+        "agreement": "disagree",
+        "range": "N2-N1"
+      },
+      {
+        "id": "n2-irai",
+        "topic": "Since then with 〜て以来",
+        "use": "tell how things have been since a turning point",
+        "sources": [
+          "NBD 〜以来 (起点) L2",
+          "TRY N2 #9"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-totan",
+        "topic": "Immediate sequel with 〜たとたん",
+        "use": "narrate a sudden turn of events",
+        "sources": [
+          "NBD 〜とたん (直後) L2",
+          "TRY N3 #15",
+          "OLD 2",
+          "MU p.23185"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n2-kiri",
+        "topic": "〜きり: nothing further happened after that",
+        "use": "tell of someone not seen or heard from again",
+        "sources": [
+          "NBD 〜きり (後) L2",
+          "TRY N2 #37"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-amari",
+        "topic": "Excess of feeling with 〜あまり",
+        "use": "say emotion led to an unusual act",
+        "sources": [
+          "NBD 〜あまり (極端) L2",
+          "TRY N2 #128"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-nuku",
+        "topic": "Seeing an action through with ます-stem + 抜く",
+        "use": "show endurance to the very end",
+        "sources": [
+          "NBD 〜抜く (完遂) L2",
+          "TRY N2 #131"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-ge",
+        "topic": "Apparent mood with adjective stem + げ",
+        "use": "describe how someone looks or seems",
+        "sources": [
+          "NBD 〜げだ (様子) L2",
+          "TRY N2 #97"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-tate-burui",
+        "topic": "Suffixes 〜たて for freshly done and 〜ぶる for putting on airs",
+        "use": "describe fresh things or pretentious behaviour",
+        "sources": [
+          "TRY N2 #79",
+          "TRY N2 #85"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "n2-wo-megutte",
+        "topic": "Disputed matter with 〜をめぐって",
+        "use": "report a quarrel or rumour around something",
+        "sources": [
+          "TRY N2 #133",
+          "OLD 2",
+          "MU p.23185"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-ippou-hanmen",
+        "topic": "Opposing sides with 〜一方 and 〜反面",
+        "use": "show two sides of a person or situation",
+        "sources": [
+          "NBD 〜一方 (対比) L2",
+          "NBD 〜反面・〜半面 (対比) L3",
+          "TRY N2 #61",
+          "TRY N2 #69"
+        ],
+        "agreement": "disagree",
+        "range": "N3-N2"
+      },
+      {
+        "id": "n2-nitsure",
+        "topic": "Parallel change with 〜につれて, 〜にしたがって and 〜とともに",
+        "use": "say one change goes along with another",
+        "sources": [
+          "NBD 〜につれて (比例) L2",
+          "NBD 〜にしたがって (比例) L2",
+          "TRY N2 #35",
+          "TRY N2 #65",
+          "MU p.23185"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-ni-suginai-hoka",
+        "topic": "〜にすぎない and 〜にほかならない",
+        "use": "play something down or say exactly what it is",
+        "sources": [
+          "NBD 〜にすぎない (低い程度) L2",
+          "NBD 〜にほかならない (断定) L2",
+          "TRY N2 #100",
+          "TRY N2 #101",
+          "OLD 2"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n2-tsumori-koto-ni",
+        "topic": "Pretence with 〜たつもりで and 〜たことにする",
+        "use": "let a character imagine or cover something up",
+        "sources": [
+          "TRY N2 #59",
+          "TRY N2 #119",
+          "TRY N2 #120"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "n2-te-naranai",
+        "topic": "Overwhelming feeling with 〜てならない",
+        "use": "express a worry or longing that will not stop",
+        "sources": [
+          "TRY N2 #121"
+        ],
+        "agreement": "single"
+      }
+    ],
+    "N1": [
+      {
+        "id": "n1-ya-inaya",
+        "topic": "Instant sequel with 〜や否や, 〜が早いか and 〜なり",
+        "use": "narrate a swift reaction",
+        "sources": [
+          "NBD 〜や否や (直後) L1",
+          "NBD 〜が早いか (直後) L1",
+          "NBD 〜なり (直後) L1",
+          "TRY N1 #28",
+          "TRY N1 #30",
+          "TRY N1 #97",
+          "OLD 1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-sobakara",
+        "topic": "Repeated undoing with 〜そばから",
+        "use": "say something recurs as soon as it is dealt with",
+        "sources": [
+          "NBD 〜そばから (直後) L1",
+          "TRY N1 #31",
+          "OLD 1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-ga-saigo",
+        "topic": "Irreversible trigger with 〜たが最後",
+        "use": "warn that once it happens there is no stopping",
+        "sources": [
+          "NBD 〜が最後 (仮定・不可避) L1",
+          "TRY N1 #33"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-kato-omoikiya",
+        "topic": "Reversal of expectation with 〜かと思いきや",
+        "use": "spring a surprise on the reader",
+        "sources": [
+          "NBD 〜かと思いきや (予想外) L1",
+          "TRY N1 #99"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-nagara-ni",
+        "topic": "Unchanged condition with 〜ながらに and 〜ながらの",
+        "use": "describe something as it has been all along",
+        "sources": [
+          "NBD 〜ながらに (不変化状態) L1",
+          "TRY N1 #92"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-tsu-tsu",
+        "topic": "Alternating actions with ます-stem + つ pairs (〜つ〜つ)",
+        "use": "paint a to-and-fro between people",
+        "sources": [
+          "NBD 〜つ〜つ (反復) L1",
+          "TRY N1 #88"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-tomonaku",
+        "topic": "Unintended or indefinite acting with 〜ともなく and 〜ともなしに",
+        "use": "show absent-minded looking, listening or going",
+        "sources": [
+          "NBD 〜ともなく (非意図) L1",
+          "TRY N1 #89"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-gatera",
+        "topic": "Doing two things in one outing with 〜がてら, 〜かたがた and 〜かたわら",
+        "use": "tell of side purposes and second occupations",
+        "sources": [
+          "NBD 〜がてら (付随) L1",
+          "NBD 〜かたがた (付随) L1",
+          "NBD 〜かたわら (付随) L1",
+          "TRY N1 #26",
+          "TRY N1 #95"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-tekara-toiumono",
+        "topic": "Lasting change since an event with 〜てからというもの",
+        "use": "tell how one event changed a life",
+        "sources": [
+          "NBD 〜てからというもの (起点) L1",
+          "TRY N1 #91"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-wo-kawakiri",
+        "topic": "Start of a series with 〜を皮切りに",
+        "use": "narrate a run of successes or events",
+        "sources": [
+          "NBD 〜を皮切りに (開始) L1",
+          "TRY N1 #1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-toatte",
+        "topic": "Reason from special circumstances with 〜とあって and 〜こととて",
+        "use": "explain a crowd's or person's behaviour",
+        "sources": [
+          "NBD 〜とあって (状況) L1",
+          "NBD 〜こととて (原因・理由) L1",
+          "TRY N1 #2",
+          "TRY N1 #68"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-yue",
+        "topic": "Literary cause with 〜がゆえに and 〜ゆえの",
+        "use": "give a weighty reason in formal narration",
+        "sources": [
+          "NBD 〜がゆえに (原因・理由) L1",
+          "TRY N1 #113"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-beku",
+        "topic": "Literary purpose with 〜べく and 〜んがため",
+        "use": "state a determined aim",
+        "sources": [
+          "NBD 〜べく (目的) L1",
+          "TRY N1 #90",
+          "TRY N1 #100"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-bekarazu",
+        "topic": "〜べからず and 〜まじき for what must never be done",
+        "use": "quote a stern rule or condemn conduct",
+        "sources": [
+          "NBD 〜べからず (禁止) L1",
+          "NBD 〜まじきN (不適切) L1",
+          "TRY N1 #111",
+          "TRY N1 #116",
+          "OLD 1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-gotoki",
+        "topic": "Literary likeness with 〜ごとく, 〜ごとき and 〜かのごとく",
+        "use": "write a solemn or poetic comparison",
+        "sources": [
+          "NBD 〜かのごとく (比喩) L1",
+          "NBD 〜ごとき (例・比喩) L1",
+          "TRY N1 #98",
+          "TRY N1 #101"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-nbakari",
+        "topic": "On the verge with ない-stem + んばかり",
+        "use": "describe a gesture or mood about to burst out",
+        "sources": [
+          "TRY N1 #73"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "n1-meku",
+        "topic": "Taking on an air with noun + めく",
+        "use": "suggest a season, mood or tone",
+        "sources": [
+          "TRY N1 #96"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "n1-zukume-mamire",
+        "topic": "Saturation with 〜まみれ and 〜ずくめ",
+        "use": "describe something covered in or full of one thing",
+        "sources": [
+          "NBD 〜まみれだ (全体) L2",
+          "NBD 〜ずくめだ (多量) L1",
+          "TRY N1 #16",
+          "TRY N1 #22",
+          "OLD 1",
+          "MU p.23184"
+        ],
+        "agreement": "disagree",
+        "range": "N2-N1"
+      },
+      {
+        "id": "n1-sura",
+        "topic": "Extreme example with 〜すら and 〜だに",
+        "use": "stress that even the least is absent",
+        "sources": [
+          "NBD 〜だに (極端・強調) L1",
+          "TRY N1 #25",
+          "TRY N1 #103",
+          "OLD 1",
+          "MU p.23185"
+        ],
+        "agreement": "disagree",
+        "range": "N2-N1"
+      },
+      {
+        "id": "n1-wa-oroka",
+        "topic": "〜はおろか〜すら and 〜もさることながら",
+        "use": "stack one fact on a stronger or weaker one",
+        "sources": [
+          "NBD 〜もさることながら (添加) L1",
+          "TRY N1 #24",
+          "TRY N1 #37"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-tomo-nareba",
+        "topic": "Expectations that come with a status, 〜ともなると and 〜たる",
+        "use": "say how things differ at a certain rank or age",
+        "sources": [
+          "NBD 〜ともなると (相応) L1",
+          "NBD 〜たるもの (相応) L1",
+          "TRY N1 #35",
+          "TRY N1 #70",
+          "OLD 1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-narade-wa",
+        "topic": "Uniqueness with 〜ならではの",
+        "use": "praise what only one person or place can offer",
+        "sources": [
+          "TRY N1 #3",
+          "OLD 1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-iedomo",
+        "topic": "Formal concession with 〜といえども and 〜とはいえ",
+        "use": "grant a fact yet hold to the opposite",
+        "sources": [
+          "NBD 〜といえども (譲歩) L1",
+          "NBD 〜とはいえ (譲歩) L1",
+          "TRY N1 #8",
+          "TRY N1 #61",
+          "OLD 1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-uga-maiga",
+        "topic": "Regardless with 〜ようが, 〜ようと〜まいと and 〜であれ",
+        "use": "declare that nothing will change the outcome",
+        "sources": [
+          "NBD 〜うが〜まいが・〜ようが〜まいが (逆接・全部) L1",
+          "NBD 〜であれ (逆接) L1",
+          "TRY N1 #38",
+          "TRY N1 #78",
+          "TRY N1 #79"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-tokorode",
+        "topic": "Futility with 〜たところで",
+        "use": "say that doing it would be no use",
+        "sources": [
+          "NBD 〜ところで (逆接) L1",
+          "TRY N1 #77"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-soremade",
+        "topic": "〜ばそれまでだ and 〜までだ",
+        "use": "say all would be lost, or state a fallback",
+        "sources": [
+          "NBD 〜ばそれまでだ (無意義) L1",
+          "NBD 〜までだ (必然) L1",
+          "TRY N1 #74",
+          "TRY N1 #82",
+          "TRY N1 #93"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-nimo-nai",
+        "topic": "Inability with 〜うにも〜ない and 〜に〜ない",
+        "use": "show someone blocked from doing what they wish",
+        "sources": [
+          "NBD 〜うにも〜ない・〜ようにも〜ない (不可能) L1",
+          "NBD 〜に〜ない (不可能) L1",
+          "TRY N1 #63",
+          "TRY N1 #84"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-wo-yogi",
+        "topic": "Forced outcome with 〜を余儀なくされる",
+        "use": "report being driven into a change",
+        "sources": [
+          "TRY N1 #9",
+          "OLD 1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-zuniwaokanai",
+        "topic": "Inevitable effect or duty with 〜ずにはおかない and 〜ずにはすまない",
+        "use": "say something is bound to follow or must be done",
+        "sources": [
+          "TRY N1 #32",
+          "TRY N1 #117"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "n1-wo-yoso-ni",
+        "topic": "Disregard with 〜をよそに and 〜をものともせず",
+        "use": "show defiance of worry or danger",
+        "sources": [
+          "TRY N1 #17",
+          "TRY N1 #94",
+          "OLD 1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-kirai-shimatsu",
+        "topic": "Criticism with 〜きらいがある and bad upshot with 〜始末だ",
+        "use": "fault a habit or deplore where it led",
+        "sources": [
+          "NBD 〜きらいがある (傾向) L1",
+          "NBD 〜始末だ (悪い結果) L1",
+          "TRY N1 #11",
+          "TRY N1 #20",
+          "OLD 1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-toittara",
+        "topic": "Formal exclamations with 〜といったらない, 〜極まりない, 〜限りだ and 〜の至り",
+        "use": "exclaim at an extreme feeling or quality",
+        "sources": [
+          "NBD 〜極まりない (強調) L1",
+          "TRY N1 #66",
+          "TRY N1 #71",
+          "TRY N1 #83",
+          "TRY N1 #119"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-tokitara-monowo",
+        "topic": "Complaint with 〜ときたら and 〜ものを",
+        "use": "grumble about someone or a missed chance",
+        "sources": [
+          "NBD 〜ときたら (非難) L1",
+          "TRY N1 #75",
+          "TRY N1 #76"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-janaiarumaishi",
+        "topic": "Dismissal with 〜じゃあるまいし",
+        "use": "tell someone off by denying a comparison",
+        "sources": [
+          "NBD 〜ではあるまいし (不適切) L1",
+          "TRY N1 #72"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-naimademo",
+        "topic": "Minimum short of the ideal with 〜ないまでも",
+        "use": "ask or settle for at least something",
+        "sources": [
+          "NBD 〜ないまでも (期待未満) L1",
+          "TRY N1 #43",
+          "OLD 1"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-nakushite",
+        "topic": "Indispensability with 〜なくして(は) and 〜あっての",
+        "use": "say what everything depends on",
+        "sources": [
+          "NBD 〜なくして (必須) L1",
+          "TRY N1 #14",
+          "TRY N1 #123"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-nari-ni",
+        "topic": "Within one's means with 〜なりに and 〜なりの",
+        "use": "credit a modest but real effort",
+        "sources": [
+          "NBD 〜なりに (相応) L1",
+          "TRY N1 #18"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "n1-tewa-miseru",
+        "topic": "Forceful resolve with 〜てみせる and defiant 〜てやる",
+        "use": "let a character vow or threaten",
+        "sources": [
+          "TRY N1 #34",
+          "TRY N1 #87"
+        ],
+        "agreement": "single"
+      }
+    ]
+  }
+}

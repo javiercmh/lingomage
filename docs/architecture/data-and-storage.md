@@ -16,6 +16,7 @@ Every JSON file the app reads or writes, what it holds, and how unreadable or fa
 | `data/language-safeguards.json` | managed | Safeguard register |
 | `data/word-frequency/<language>.txt` | packaged, read-only | `wordfreq` small lists (CC BY-SA 4.0), one 0.01-Zipf bucket per line; read by `js/analysis/word-frequency.js` for the level check and reading analysis |
 | `data/word-levels/<language>.txt`, `data/word-forms/<language>.txt` | packaged, read-only | Graded word lists and inflected forms, each folder under its own licenses (README in the folder); read by `js/analysis/word-levels.js` for the level check |
+| `data/grammar-topics/<language>.json` | packaged, read-only | Grammar topics by level, which the language plan chooses from ([README](../../data/grammar-topics/README.md)); read by `js/generation/grammar-topics.js`. An unreadable list leaves the plan without grammar of its own choice |
 | `data/level-ranges.json` | packaged, read-only | Usual range of each level measure per language and level, from texts levelled by people ([level indicators](../research/level-indicators.md#ranges)) |
 
 User files are seeded only when absent, preserved by updates and never packaged with local content. Saved records stay readable across versions; no general migration exists (one temporary glossary-alias migration, `term`/`text` → `word`, lives in `js/core/workspace-storage.js` until the next major release).

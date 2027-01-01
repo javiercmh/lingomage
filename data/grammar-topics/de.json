@@ -1,0 +1,1915 @@
+{
+  "language": "de",
+  "status": "unreviewed",
+  "sources": {
+    "MU": {
+      "name": "Region of Murcia, Decreto 180/2026, BORM 227 (page = BORM page)",
+      "url": "https://www.tufuturoempiezahoy.com/wp-content/uploads/2026/10/Modificaci%C3%B3n-decreto.pdf"
+    },
+    "G1": {
+      "name": "Goethe-Institut, A1 test description, Start Deutsch 1 (printed page)",
+      "url": "https://www.goethe.de/pro/relaunch/prf/sr/Pruefungsziele_Testbeschreibung_A1_SD1.pdf"
+    },
+    "G2": {
+      "name": "Goethe-Institut, A2 youth exam test description, 2013 (printed page)",
+      "url": "https://goethe.de/pro/relaunch/prf/de/Pruefungsziele_Testbeschreibung_A2_Fit2.pdf"
+    },
+    "DTZ": {
+      "name": "Goethe-Institut and telc, DTZ exam handbook, 2009, A2-B1 together (printed page)",
+      "url": "https://www.goethe.de/resources/files/pdf209/dtz_pruefungshandbuch.pdf"
+    },
+    "ALP": {
+      "name": "ALP Dillingen, grammar progression in German as a second language (PDF page)",
+      "url": "https://alp.dillingen.de/fileadmin/user_upload/Themen/unterstuetzungsangebote/2022_12_07_Grammatikprogression_DaZ.pdf"
+    },
+    "OIF": {
+      "name": "Austrian Integration Fund, A1 framework curriculum (printed page)",
+      "url": "https://www.integrationsfonds.at/fileadmin/user_upload/A1_Rahmencurriculum.pdf"
+    },
+    "CYL": {
+      "name": "Castilla y Leon, Decreto 37/2018 (PDF page)",
+      "url": "https://www.educa.jcyl.es/es/temas/idiomas-bilinguismo/ensenanzas-idiomas-eoi/curriculo-ensenanzas-idiomas.ficheros/1238353-Decreto%2037%202018%2Cde%2020%20de%20septiembre.pdf"
+    },
+    "MA": {
+      "name": "Madrid C1-C2 curriculum annex, 2018, final status not verified (PDF page, as cited in the draft goals)",
+      "url": "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/2018-4-11-anexo_iii-nivel_c1_y_c2i-04.pdf"
+    }
+  },
+  "levels": {
+    "A1": [
+      {
+        "id": "a1-present-regular",
+        "topic": "Present tense endings of regular verbs",
+        "use": "say what people do now or regularly",
+        "sources": [
+          "MU p.23031",
+          "G1 p.102",
+          "ALP p.3"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-present-vowel-change",
+        "topic": "Present tense with stem vowel change in the du and er/sie forms",
+        "use": "describe what someone does now or habitually",
+        "sources": [
+          "MU p.23031",
+          "ALP p.3"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-sein-haben-present",
+        "topic": "sein and haben in the present, sein with a predicative adjective",
+        "use": "describe people, things and states",
+        "sources": [
+          "G1 pp.102-104",
+          "MU p.23031"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-war-hatte",
+        "topic": "war and hatte, mainly first and third person",
+        "use": "say where someone was or what someone had",
+        "sources": [
+          "G1 p.102",
+          "MU p.23031",
+          "ALP p.3",
+          "OIF p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-perfect-haben",
+        "topic": "Perfect tense of common verbs with haben + participle II",
+        "use": "say what someone did",
+        "sources": [
+          "G1 p.102",
+          "MU p.23031",
+          "ALP p.4",
+          "OIF p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-perfect-sein",
+        "topic": "Perfect tense with sein for common verbs of movement and change",
+        "use": "say where someone went or how a day began",
+        "sources": [
+          "MU p.23031",
+          "G1 p.102"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-modals-koennen-duerfen",
+        "topic": "können and dürfen in the present with the infinitive at the end",
+        "use": "talk about ability, permission and prohibition",
+        "sources": [
+          "G1 p.102",
+          "MU p.23031",
+          "ALP p.4"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-modals-muessen-sollen",
+        "topic": "müssen and sollen in the present with the infinitive at the end",
+        "use": "talk about duties, tasks and others' instructions",
+        "sources": [
+          "G1 p.102",
+          "ALP p.4",
+          "OIF p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-moechte-wollen",
+        "topic": "möchten and wollen with an infinitive or an accusative object",
+        "use": "express wishes, plans and orders",
+        "sources": [
+          "G1 p.102",
+          "MU p.23031",
+          "ALP p.4"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-imperative-sie",
+        "topic": "Imperative with Sie, verb first",
+        "use": "give polite instructions or invitations",
+        "sources": [
+          "MU p.23031",
+          "G1 p.102",
+          "ALP p.4",
+          "OIF p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-imperative-du-ihr",
+        "topic": "Imperative for du and ihr",
+        "use": "tell friends or children what to do",
+        "sources": [
+          "G1 p.102",
+          "ALP p.4",
+          "OIF p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-separable-verbs",
+        "topic": "Separable verbs in the present, prefix at the end of the clause",
+        "use": "narrate daily routines and actions",
+        "sources": [
+          "G1 p.102",
+          "MU p.23031",
+          "ALP p.3"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-verb-second",
+        "topic": "Verb in second position, with time or place first and the subject after the verb",
+        "use": "order the events of a day",
+        "sources": [
+          "G1 p.105",
+          "ALP p.3"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-questions",
+        "topic": "Yes/no questions and W-questions with wer, was, wo, wie, wann, woher, wohin",
+        "use": "ask for information in dialogue",
+        "sources": [
+          "G1 p.105",
+          "MU p.23031",
+          "ALP p.3"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-und-oder-aber",
+        "topic": "Main clauses and phrases linked with und, oder, aber",
+        "use": "add, offer a choice or contrast",
+        "sources": [
+          "MU p.23031",
+          "G1 p.105"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-denn",
+        "topic": "Reason clause with denn and unchanged word order",
+        "use": "give a simple reason",
+        "sources": [
+          "G1 p.105",
+          "ALP p.4",
+          "OIF p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-dann",
+        "topic": "Sequencing with dann (also zuerst), verb directly after the adverb",
+        "use": "tell what happens first and next",
+        "sources": [
+          "G1 p.105",
+          "G2 p.109"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-nicht",
+        "topic": "Negation with nicht",
+        "use": "deny an action or a description",
+        "sources": [
+          "G1 p.105",
+          "MU p.23031"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-kein",
+        "topic": "Negation of nouns with kein and its endings",
+        "use": "say that something is missing or unwanted",
+        "sources": [
+          "G1 p.105",
+          "ALP p.3",
+          "OIF p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-accusative",
+        "topic": "Accusative articles den, einen for the direct object",
+        "use": "say what someone sees, has, buys or needs",
+        "sources": [
+          "G1 p.103",
+          "MU p.23031",
+          "ALP p.3",
+          "OIF p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-possessives",
+        "topic": "Possessive determiners mein, dein, sein, ihr, Ihr in nominative and accusative",
+        "use": "say whose family members and things are",
+        "sources": [
+          "G1 p.103",
+          "MU p.23031",
+          "ALP p.3"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-genitive-names",
+        "topic": "Possession with a proper name + -s before the noun",
+        "use": "say whose something is",
+        "sources": [
+          "G1 p.103"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a1-pronouns-accusative",
+        "topic": "Accusative pronouns mich, dich, ihn, sie, es, uns, euch",
+        "use": "refer back to people and things as objects",
+        "sources": [
+          "G1 p.103",
+          "ALP p.4",
+          "MU p.23061"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-pronouns-dative",
+        "topic": "Dative pronouns mir, dir, ihm, ihr, Ihnen with frequent dative verbs",
+        "use": "help, thank, say how someone is",
+        "sources": [
+          "G1 p.103",
+          "ALP p.4",
+          "OIF p.17",
+          "MU p.23031"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-pronoun-der-die-das",
+        "topic": "der, die, das, den used alone as pointing pronouns",
+        "use": "point to or comment on someone or something",
+        "sources": [
+          "MU p.23031",
+          "CYL p.22"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-man-es",
+        "topic": "Subject man, and impersonal es for weather and set statements",
+        "use": "say what people generally do or how things are",
+        "sources": [
+          "MU p.23031",
+          "ALP p.4",
+          "G1 p.103"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-prep-time",
+        "topic": "Time phrases with am, um, im, von ... bis, vor, nach",
+        "use": "say when something happens",
+        "sources": [
+          "G1 p.104",
+          "MU p.23031",
+          "ALP p.4"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-prep-place",
+        "topic": "Place with in, an, auf, aus, bei, zu, nach and contractions such as ins, zum",
+        "use": "say where someone is, comes from or goes",
+        "sources": [
+          "G1 p.104",
+          "MU p.23031",
+          "ALP p.4"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-prep-mit-fuer-ohne",
+        "topic": "mit + dative, für and ohne + accusative",
+        "use": "say with whom, by what means and for whom",
+        "sources": [
+          "G1 p.104",
+          "ALP p.4"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-seit-present",
+        "topic": "seit + dative with the present tense",
+        "use": "say how long something has been going on",
+        "sources": [
+          "ALP p.4",
+          "OIF p.17",
+          "G2 p.108"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-gern",
+        "topic": "gern and nicht gern after the verb",
+        "use": "say what someone likes or dislikes doing",
+        "sources": [
+          "ALP p.4",
+          "G1 p.104"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-doch-answer",
+        "topic": "doch to contradict a negative question or statement",
+        "use": "correct someone in a dialogue",
+        "sources": [
+          "MU p.23031",
+          "CYL p.22",
+          "ALP p.5"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a1-ordinals",
+        "topic": "Ordinal numbers with -te and -ste, as in dates and order",
+        "use": "give dates, floors and turns",
+        "sources": [
+          "ALP p.4",
+          "OIF p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a1-diminutives",
+        "topic": "Diminutives with -chen and -lein, always neuter",
+        "use": "speak of small or dear things",
+        "sources": [
+          "MU p.23031",
+          "CYL p.22",
+          "ALP p.7"
+        ],
+        "agreement": "disagree",
+        "range": "A1-B1"
+      },
+      {
+        "id": "a1-weil",
+        "topic": "weil clause with the verb at the end",
+        "use": "explain why",
+        "sources": [
+          "ALP p.5",
+          "G2 p.109",
+          "CYL p.57",
+          "MU p.23103"
+        ],
+        "agreement": "disagree",
+        "range": "A1-B1",
+        "movedFrom": "A2"
+      },
+      {
+        "id": "a1-two-way-prepositions",
+        "topic": "an, auf, in, vor, hinter, über, unter, neben, zwischen: dative or accusative",
+        "use": "say where things are or where they are moved",
+        "sources": [
+          "ALP p.5",
+          "G2 p.108",
+          "G1 p.104",
+          "OIF p.17"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2",
+        "movedFrom": "A2"
+      },
+      {
+        "id": "a1-reciprocal-sich",
+        "topic": "sich and uns meaning each other",
+        "use": "tell how people meet and relate",
+        "sources": [
+          "G1 p.104",
+          "G2 p.107",
+          "DTZ p.99"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2",
+        "movedFrom": "A2"
+      },
+      {
+        "id": "a1-adjective-endings",
+        "topic": "Adjective endings after definite and indefinite articles, nom., acc. and dat.",
+        "use": "describe people and things",
+        "sources": [
+          "MU p.23061",
+          "G2 p.108",
+          "ALP p.5",
+          "OIF p.17"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2",
+        "movedFrom": "A2"
+      },
+      {
+        "id": "a1-quantifiers",
+        "topic": "alle, viele, wenige, einige with plural nouns; niemand and alle alone",
+        "use": "say how many people or things",
+        "sources": [
+          "ALP p.5",
+          "MU p.23031",
+          "G2 p.107"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2",
+        "movedFrom": "A2"
+      },
+      {
+        "id": "a1-indefinite-pronouns",
+        "topic": "jemand, niemand, etwas, nichts, alles",
+        "use": "speak of unknown or unspecified people and things",
+        "sources": [
+          "G2 p.107",
+          "G1 p.103",
+          "DTZ p.99"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2",
+        "movedFrom": "A2"
+      },
+      {
+        "id": "a1-modal-particles",
+        "topic": "Particles denn, doch, ja, mal, eigentlich in dialogue",
+        "use": "make speech sound friendly, surprised or urgent",
+        "sources": [
+          "MU p.23105",
+          "CYL p.22"
+        ],
+        "agreement": "disagree",
+        "range": "A1-B1",
+        "movedFrom": "B1"
+      }
+    ],
+    "A2": [
+      {
+        "id": "a2-perfect-all",
+        "topic": "Perfect of regular, irregular, separable, inseparable and -ieren verbs",
+        "use": "recount past events in conversation",
+        "sources": [
+          "G2 p.106",
+          "DTZ p.98",
+          "ALP p.5"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-modals-past",
+        "topic": "Modal verbs in the simple past: konnte, musste, wollte, durfte, sollte",
+        "use": "say what someone could, had or wanted to do",
+        "sources": [
+          "MU p.23061",
+          "G2 p.106",
+          "ALP p.5"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-praeteritum-frequent",
+        "topic": "Simple past of a few very frequent verbs, including kam, ging, sagte, es gab",
+        "use": "move a short past narrative forward",
+        "sources": [
+          "G2 p.106",
+          "DTZ p.98"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-wuerde",
+        "topic": "würde + infinitive",
+        "use": "say what someone would like to do",
+        "sources": [
+          "MU p.23061",
+          "CYL p.58",
+          "ALP p.6"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-polite-haette-koennte",
+        "topic": "hätte gern, könnte and dürfte for polite requests",
+        "use": "order, ask for help or permission politely",
+        "sources": [
+          "G2 p.106",
+          "DTZ p.98"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-sollte-advice",
+        "topic": "sollte + infinitive",
+        "use": "give advice",
+        "sources": [
+          "ALP p.6",
+          "DTZ p.98",
+          "MU p.23105"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-dass",
+        "topic": "dass clause with the verb at the end",
+        "use": "report what someone thinks, hopes or says",
+        "sources": [
+          "ALP p.5",
+          "G2 p.109",
+          "CYL p.57",
+          "MU p.23103"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-wenn",
+        "topic": "wenn clause for real conditions and repeated times, verb at the end",
+        "use": "say what happens if or whenever",
+        "sources": [
+          "ALP p.5",
+          "G2 p.109",
+          "CYL p.57",
+          "MU p.23103"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-indirect-w-questions",
+        "topic": "Indirect questions with wo, wann, warum, wie, was and the verb at the end",
+        "use": "ask politely or say what someone does not know",
+        "sources": [
+          "G2 p.109",
+          "ALP p.5",
+          "MU p.23103"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-ob",
+        "topic": "Indirect yes/no questions with ob",
+        "use": "wonder or ask whether something is so",
+        "sources": [
+          "ALP p.6",
+          "DTZ p.100",
+          "MU p.23103"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-deshalb",
+        "topic": "deshalb, darum, deswegen followed directly by the verb",
+        "use": "draw a consequence",
+        "sources": [
+          "MU p.23061",
+          "G2 p.109",
+          "ALP p.6"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-sondern",
+        "topic": "sondern to correct a negated statement",
+        "use": "say not this but that",
+        "sources": [
+          "CYL p.59",
+          "MU p.23105"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-placement-verbs",
+        "topic": "Pairs of putting and position verbs with accusative or dative of place",
+        "use": "describe arranging and finding objects",
+        "sources": [
+          "ALP p.5"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-reflexive-accusative",
+        "topic": "Reflexive verbs with mich, dich, sich, uns, euch",
+        "use": "describe routines and feelings",
+        "sources": [
+          "G2 p.107",
+          "ALP p.5",
+          "MU p.23105"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-verbs-with-prepositions",
+        "topic": "Verbs with a fixed preposition and its case, such as auf, für, mit, über, an",
+        "use": "say what someone waits for, likes or talks about",
+        "sources": [
+          "ALP p.5",
+          "CYL p.58",
+          "DTZ p.98",
+          "MU p.23105"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-lassen",
+        "topic": "lassen + infinitive",
+        "use": "have something done or let someone do something",
+        "sources": [
+          "ALP p.5",
+          "MU p.23167"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B2"
+      },
+      {
+        "id": "a2-dative-accusative-objects",
+        "topic": "Verbs with a dative person and an accusative thing",
+        "use": "tell of giving, showing, sending and explaining",
+        "sources": [
+          "ALP p.5",
+          "DTZ p.98"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-two-pronouns",
+        "topic": "Order of two objects: accusative pronoun before dative pronoun",
+        "use": "hand over or pass on things already mentioned",
+        "sources": [
+          "MU p.23061",
+          "CYL p.58"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-possessives-dative",
+        "topic": "Possessive determiners in the dative, and unser and euer",
+        "use": "talk about doing things with or for one's people",
+        "sources": [
+          "G2 p.107",
+          "ALP p.5"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "a2-comparative",
+        "topic": "Comparative with -er and als, including lieber, besser, mehr",
+        "use": "compare people, things and preferences",
+        "sources": [
+          "G2 p.108",
+          "MU p.23061",
+          "ALP p.4"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a2-superlative",
+        "topic": "Superlative with am ...-sten and der/die/das ...-ste",
+        "use": "pick out the best, biggest or favourite",
+        "sources": [
+          "MU p.23061",
+          "G2 p.108",
+          "ALP p.7"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-so-wie",
+        "topic": "so, genauso and nicht so ... wie",
+        "use": "say that things are equal or unequal",
+        "sources": [
+          "DTZ p.99",
+          "MU p.23103"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-relative-nom-acc",
+        "topic": "Relative clauses with der, die, das in the nominative and accusative",
+        "use": "specify which person or thing is meant",
+        "sources": [
+          "ALP p.6",
+          "CYL p.58",
+          "MU p.23103"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "a2-dieser",
+        "topic": "Determiner dieser and its endings",
+        "use": "single out a particular person or thing",
+        "sources": [
+          "ALP p.5",
+          "G1 p.103",
+          "G2 p.107"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a2-einer-keiner",
+        "topic": "einer, eins, keiner, keins, welche used without a noun",
+        "use": "pick one, none or some of things just mentioned",
+        "sources": [
+          "MU p.23061",
+          "CYL p.22"
+        ],
+        "agreement": "disagree",
+        "range": "A1-A2"
+      },
+      {
+        "id": "a2-zu-adjective",
+        "topic": "zu before an adjective for excess",
+        "use": "complain that something is too much",
+        "sources": [
+          "ALP p.6"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-von-for-genitive",
+        "topic": "von + dative to express possession or belonging",
+        "use": "say whose something is",
+        "sources": [
+          "G2 p.106"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "a2-reflexive-dative",
+        "topic": "Reflexive pronoun in the dative when there is also an accusative object",
+        "use": "tell of washing, imagining or getting oneself",
+        "sources": [
+          "MU p.23104",
+          "CYL p.58"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1",
+        "movedFrom": "B1"
+      }
+    ],
+    "B1": [
+      {
+        "id": "b1-praeteritum-narrative",
+        "topic": "Simple past of regular and irregular verbs in narration",
+        "use": "tell a story or report past events",
+        "sources": [
+          "MU p.23104",
+          "ALP p.7",
+          "CYL p.58"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-pluperfect",
+        "topic": "Pluperfect with hatte or war + participle II",
+        "use": "say what had happened before a past event",
+        "sources": [
+          "MU p.23104",
+          "ALP p.7",
+          "DTZ p.98",
+          "CYL p.58"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-futur-werden",
+        "topic": "Future with werden + infinitive for promises and predictions",
+        "use": "promise, predict or announce",
+        "sources": [
+          "MU p.23105",
+          "DTZ p.98",
+          "ALP p.7"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-futur-guess",
+        "topic": "werden with wohl or schon + infinitive for a guess or reassurance",
+        "use": "guess about the present or reassure someone",
+        "sources": [
+          "DTZ p.98"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-passive-process",
+        "topic": "Process passive with werden + participle II, present and past",
+        "use": "describe what is done, without naming who does it",
+        "sources": [
+          "MU pp.23103-23105",
+          "DTZ p.98",
+          "CYL p.58"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-passive-modal",
+        "topic": "Passive with a modal verb: participle II + werden",
+        "use": "say what must or can be done",
+        "sources": [
+          "DTZ p.98",
+          "MU p.23165"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-passive-state",
+        "topic": "State passive with sein + participle II",
+        "use": "describe the result of an action",
+        "sources": [
+          "MU p.23103"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-konjunktiv2-wishes",
+        "topic": "wäre, hätte, könnte, würde for wishes, suggestions and tactful advice",
+        "use": "daydream, propose or advise gently",
+        "sources": [
+          "MU p.23105",
+          "DTZ p.98"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-als-wenn",
+        "topic": "als for one past occasion versus wenn for repeated ones",
+        "use": "recall a moment or a habit in the past",
+        "sources": [
+          "ALP p.6",
+          "DTZ p.100",
+          "MU p.23103"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-bevor-nachdem",
+        "topic": "bevor with any tense and nachdem with an earlier tense",
+        "use": "put two events in order",
+        "sources": [
+          "ALP p.7",
+          "DTZ p.100",
+          "MU p.23168"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-waehrend",
+        "topic": "während clause for simultaneous events",
+        "use": "tell what happens meanwhile",
+        "sources": [
+          "ALP p.7",
+          "DTZ p.100",
+          "MU p.23166"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-seit-bis",
+        "topic": "Time clauses with seit, seitdem and bis",
+        "use": "say since when or until when something lasts",
+        "sources": [
+          "MU p.23105",
+          "ALP p.7",
+          "DTZ p.100"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-da",
+        "topic": "Causal clause with da, often placed first",
+        "use": "give a known reason before the main point",
+        "sources": [
+          "MU p.23103",
+          "DTZ p.100"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-damit-umzu",
+        "topic": "Purpose with um ... zu for the same subject and damit for a different one",
+        "use": "explain what an action is meant to achieve",
+        "sources": [
+          "MU p.23103",
+          "ALP pp.5-6",
+          "DTZ p.100"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-obwohl-trotzdem",
+        "topic": "Concession with obwohl (verb last) and trotzdem (verb follows)",
+        "use": "tell what happens despite an obstacle",
+        "sources": [
+          "MU pp.23104-23105",
+          "ALP p.6",
+          "CYL p.59"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-so-dass",
+        "topic": "so ... dass and so dass for results",
+        "use": "show the consequence of something intense",
+        "sources": [
+          "DTZ p.100",
+          "MU p.23166"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-anstatt",
+        "topic": "(an)statt ... zu + infinitive",
+        "use": "say what someone does instead",
+        "sources": [
+          "ALP p.6",
+          "DTZ p.100",
+          "MU p.23166"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-infinitive-zu",
+        "topic": "Infinitive with zu after verbs, adjectives and nouns",
+        "use": "speak of plans, attempts and what is hard or fun",
+        "sources": [
+          "ALP p.6",
+          "DTZ p.100",
+          "CYL p.58",
+          "MU p.23103"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-nicht-brauchen-zu",
+        "topic": "nicht or nur brauchen + zu + infinitive",
+        "use": "say that something is not necessary",
+        "sources": [
+          "DTZ p.100"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-relative-dative-prep",
+        "topic": "Relative clauses in the dative and with a preposition before the pronoun",
+        "use": "add detail about a person or thing involved",
+        "sources": [
+          "MU pp.23103-23104",
+          "DTZ p.100",
+          "ALP p.6"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-relative-dessen",
+        "topic": "Genitive relative pronouns dessen and deren",
+        "use": "add whose something is",
+        "sources": [
+          "MU p.23103"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-relative-wo-was",
+        "topic": "Relative wo after places; was after alles, etwas, nichts",
+        "use": "describe a place or sum something up",
+        "sources": [
+          "MU p.23103",
+          "DTZ p.100",
+          "ALP p.7",
+          "MU p.23166"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-da-wo-compounds",
+        "topic": "da(r)- and wo(r)- + preposition for things and ideas",
+        "use": "refer back to or ask about a matter",
+        "sources": [
+          "MU pp.23104-23105",
+          "DTZ p.99",
+          "ALP p.6"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-paired-connectors",
+        "topic": "entweder ... oder, weder ... noch, sowohl ... als auch, nicht nur ... sondern auch",
+        "use": "link alternatives, exclusions and additions",
+        "sources": [
+          "ALP p.7",
+          "DTZ p.100",
+          "MU p.23168"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-je-desto",
+        "topic": "je + comparative (verb last), desto or umso + comparative",
+        "use": "show that one thing changes with another",
+        "sources": [
+          "ALP p.7",
+          "DTZ p.100",
+          "MU p.23165"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-adjective-no-article",
+        "topic": "Adjective endings without an article, and all three patterns together",
+        "use": "describe food, weather, materials and groups",
+        "sources": [
+          "MU p.23104",
+          "ALP p.6",
+          "DTZ p.99"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-nominalised-adjectives",
+        "topic": "Adjectives used as nouns, also after etwas and nichts",
+        "use": "speak of a person by a quality, or of news",
+        "sources": [
+          "MU p.23104",
+          "ALP p.7"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-n-declension",
+        "topic": "n-declension: -(e)n on weak masculine nouns outside the nominative singular",
+        "use": "refer to men, jobs and animals as objects",
+        "sources": [
+          "ALP p.7",
+          "DTZ p.98"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "b1-genitive",
+        "topic": "Genitive for possession and relations between nouns",
+        "use": "say who or what something belongs to",
+        "sources": [
+          "DTZ p.98",
+          "ALP p.7",
+          "CYL p.58"
+        ],
+        "agreement": "disagree",
+        "range": "A2-B1"
+      },
+      {
+        "id": "b1-genitive-prepositions",
+        "topic": "wegen, trotz, während with genitive nouns",
+        "use": "name a cause, obstacle or time span",
+        "sources": [
+          "ALP p.7",
+          "DTZ p.99",
+          "MU p.23168"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-hin-her",
+        "topic": "Direction prefixes hin-, her- and short rein, raus, rauf, runter, rüber",
+        "use": "show movement towards or away from the speaker",
+        "sources": [
+          "DTZ p.98",
+          "MU p.23167"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b1-lass-uns",
+        "topic": "Suggestions with lass uns or lasst uns + infinitive",
+        "use": "propose doing something together",
+        "sources": [
+          "MU p.23103"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b1-infinitive-instructions",
+        "topic": "Bare infinitive as an impersonal instruction",
+        "use": "quote signs, recipes and notices",
+        "sources": [
+          "MU p.23103"
+        ],
+        "agreement": "single"
+      }
+    ],
+    "B2": [
+      {
+        "id": "b2-passive-impersonal",
+        "topic": "Passive without a subject, with es only in first position",
+        "use": "describe general activity or a ban",
+        "sources": [
+          "MU p.23165"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-lassen-sich",
+        "topic": "lassen + sich + infinitive as a substitute for a passive with können",
+        "use": "say whether something can be done",
+        "sources": [
+          "MU p.23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-unreal-present",
+        "topic": "Unreal conditions with wenn + Konjunktiv II, including modals",
+        "use": "imagine what would happen if things were different",
+        "sources": [
+          "MU p.23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-unreal-past",
+        "topic": "Unreal past conditions with hätte or wäre + participle II",
+        "use": "say what would have happened otherwise",
+        "sources": [
+          "MU p.23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-unreal-past-modal",
+        "topic": "Past Konjunktiv II of modals: hätte + infinitive + können, müssen, sollen",
+        "use": "express regret, reproach or missed chances",
+        "sources": [
+          "MU p.23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-wishes-past",
+        "topic": "Wishes with verb first or wenn, with doch, bloß or nur, mainly about the past",
+        "use": "regret what did or did not happen",
+        "sources": [
+          "MU pp.23165-23167",
+          "ALP p.7"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b2-als-ob",
+        "topic": "Unreal comparison with als ob or als wenn + Konjunktiv II",
+        "use": "describe how something seems but may not be",
+        "sources": [
+          "MU pp.23166-23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-indem",
+        "topic": "indem and dadurch, dass for means",
+        "use": "explain how something is achieved",
+        "sources": [
+          "MU pp.23166-23168"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-ohne-dass",
+        "topic": "ohne ... zu, ohne dass and anstatt dass",
+        "use": "say what does not happen alongside an action",
+        "sources": [
+          "MU pp.23166-23168"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-falls",
+        "topic": "falls clause for a possible case",
+        "use": "prepare for something that might happen",
+        "sources": [
+          "MU pp.23166-23168"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-verb-first-condition",
+        "topic": "Conditional clause without wenn, verb first, often with sollte",
+        "use": "set a formal or literary condition",
+        "sources": [
+          "MU p.23166"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-relative-wer",
+        "topic": "Free relative clauses with wer, and was without a noun before it",
+        "use": "state general truths about whoever or whatever",
+        "sources": [
+          "MU p.23166"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-relative-was-sentence",
+        "topic": "Relative was referring to the whole preceding clause",
+        "use": "comment on what has just been said",
+        "sources": [
+          "MU p.23166"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-participle1-attribute",
+        "topic": "Participle I with adjective endings before a noun",
+        "use": "describe someone or something in action",
+        "sources": [
+          "MU pp.23166-23167",
+          "ALP p.7"
+        ],
+        "agreement": "disagree",
+        "range": "B1-B2"
+      },
+      {
+        "id": "b2-participle2-attribute",
+        "topic": "Participle II with adjective endings before a noun",
+        "use": "describe the state or history of a thing",
+        "sources": [
+          "MU pp.23166-23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-participle-predicative",
+        "topic": "Uninflected participle describing how someone does something",
+        "use": "show the manner or mood of an action",
+        "sources": [
+          "MU p.23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-modal-perfect",
+        "topic": "Perfect of modals: double infinitive, or ge- participle without another verb",
+        "use": "recount what someone could not or had to do",
+        "sources": [
+          "MU p.23166"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-bare-infinitive",
+        "topic": "Infinitive without zu after gehen, sehen, hören, fühlen",
+        "use": "narrate what someone perceives or goes to do",
+        "sources": [
+          "MU p.23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-haben-zu",
+        "topic": "haben + zu + infinitive for obligation or tasks",
+        "use": "say what someone has to do",
+        "sources": [
+          "MU p.23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-futur2-completion",
+        "topic": "Future perfect for what will be completed by a future time",
+        "use": "look ahead to a finished result",
+        "sources": [
+          "MU p.23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-sollen-hearsay",
+        "topic": "Subjective sollen + present infinitive for hearsay",
+        "use": "pass on rumours and reports",
+        "sources": [
+          "MU p.23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-function-verbs",
+        "topic": "Common fixed noun and verb combinations where the noun carries the meaning",
+        "use": "speak more formally of decisions and actions",
+        "sources": [
+          "MU p.23167"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-correlate-clause",
+        "topic": "darüber, darauf, damit announcing a dass clause or zu infinitive",
+        "use": "say what someone is glad, sure or angry about",
+        "sources": [
+          "MU p.23166"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-noun-adjective-prepositions",
+        "topic": "Nouns and adjectives with fixed prepositions",
+        "use": "name hopes, interests, pride and fear",
+        "sources": [
+          "MU pp.23166-23168"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-nominal-prep-phrases",
+        "topic": "Phrases with vor, trotz, durch, wegen instead of a subordinate clause",
+        "use": "report causes and obstacles concisely",
+        "sources": [
+          "MU p.23168"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-vor-aus-cause",
+        "topic": "vor for involuntary reactions and aus for motives, without article",
+        "use": "say why someone trembles or acts",
+        "sources": [
+          "MU p.23168"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-einerseits-teils",
+        "topic": "einerseits ... andererseits and teils ... teils",
+        "use": "weigh two sides",
+        "sources": [
+          "MU p.23165"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-connective-adverbs",
+        "topic": "allerdings, jedoch, nämlich, sonst, also and their word order",
+        "use": "qualify, justify or warn",
+        "sources": [
+          "MU pp.23167-23168"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-es-placeholder",
+        "topic": "es filling first position when the real subject follows the verb",
+        "use": "open a scene or introduce something new",
+        "sources": [
+          "MU p.23165"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "b2-particles-more",
+        "topic": "Particles eben, etwa, ruhig, schon, überhaupt, wohl",
+        "use": "colour dialogue with doubt, resignation or surprise",
+        "sources": [
+          "MU p.23167"
+        ],
+        "agreement": "single"
+      }
+    ],
+    "C1": [
+      {
+        "id": "c1-konjunktiv1-reported",
+        "topic": "Reported speech in Konjunktiv I, with or without an introducing verb",
+        "use": "relay statements at a distance",
+        "sources": [
+          "MU p.23226",
+          "MA p.14"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-modals-reported",
+        "topic": "Modal verbs in Konjunktiv I or II within reported speech",
+        "use": "relay what someone said could or must happen",
+        "sources": [
+          "MU p.23226"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-modals-claim",
+        "topic": "wollen and sollen + perfect infinitive for claims and reports about the past",
+        "use": "cast doubt on what someone says or is said to do",
+        "sources": [
+          "MU p.23226",
+          "MA p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-modals-inference",
+        "topic": "müssen, dürfte, können, mag for degrees of certainty, also about the past",
+        "use": "deduce or speculate like a detective",
+        "sources": [
+          "MU p.23226",
+          "MA p.17"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-futur2-assumption",
+        "topic": "werden + participle II + haben or sein for assumptions about the past",
+        "use": "guess what must have happened",
+        "sources": [
+          "MU p.23226"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-sein-zu",
+        "topic": "sein + zu + infinitive for what can or must be done",
+        "use": "state formal possibility or obligation",
+        "sources": [
+          "MU p.23226"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-gerundive",
+        "topic": "zu + participle I as an attribute (gerundive)",
+        "use": "say that something is to be or cannot be done",
+        "sources": [
+          "MU pp.23225-23226"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-passive-infinitive",
+        "topic": "Passive infinitive clauses: participle II + zu werden, or + worden zu sein",
+        "use": "tell what someone fears, expects or recalls",
+        "sources": [
+          "MU pp.23222-23226"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-passive-past-modal",
+        "topic": "Past Konjunktiv II passive with modals: hätte ... werden müssen",
+        "use": "reproach: say what should have been done",
+        "sources": [
+          "MA p.14",
+          "MU p.23291"
+        ],
+        "agreement": "disagree",
+        "range": "C1-C2"
+      },
+      {
+        "id": "c1-perfect-infinitive",
+        "topic": "Perfect infinitive with zu after verbs of memory, regret and belief",
+        "use": "look back on one's own earlier actions",
+        "sources": [
+          "MU p.23222"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-zu-als-dass",
+        "topic": "zu + adjective, als dass with Konjunktiv II; zu ..., um ... zu",
+        "use": "say something is too extreme to allow a result",
+        "sources": [
+          "MU p.23223"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-es-sei-denn",
+        "topic": "es sei denn, (dass) and im Falle, dass",
+        "use": "add an exception or contingency",
+        "sources": [
+          "MU p.23223"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-ehe-sobald-solange",
+        "topic": "Time clauses with ehe, sobald, solange, gleich nachdem",
+        "use": "time events precisely",
+        "sources": [
+          "MU p.23223"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-verb-first-concession",
+        "topic": "Concessive clause with verb first and auch",
+        "use": "concede a point with emphasis",
+        "sources": [
+          "MU p.23223"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-double-infinitive-order",
+        "topic": "Finite auxiliary before a double infinitive in subordinate clauses",
+        "use": "report doubts about what someone could or would do",
+        "sources": [
+          "MU p.23226"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-womit-wobei",
+        "topic": "womit, wobei, worauf referring to the whole preceding clause",
+        "use": "link an accompanying or following event",
+        "sources": [
+          "MU pp.23222-23226",
+          "MA p.14"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-clause-to-phrase",
+        "topic": "Causal, concessive and temporal clauses condensed into prepositional phrases",
+        "use": "narrate in a compact written style",
+        "sources": [
+          "MA p.15",
+          "MU p.23227"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c1-genitive-prepositions-formal",
+        "topic": "angesichts, anhand, anlässlich, seitens, innerhalb, bezüglich + genitive",
+        "use": "write reports, news and official letters",
+        "sources": [
+          "MU p.23227"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-derjenige-derselbe",
+        "topic": "derjenige + relative clause, and derselbe",
+        "use": "identify exactly the person or the same thing",
+        "sources": [
+          "MU p.23224",
+          "DTZ p.98"
+        ],
+        "agreement": "disagree",
+        "range": "B1-C1"
+      },
+      {
+        "id": "c1-es-correlate-object",
+        "topic": "es anticipating a clause, or as a formal object in fixed verb patterns",
+        "use": "evaluate a situation idiomatically",
+        "sources": [
+          "MU pp.23224-23225"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-noun-clauses",
+        "topic": "dass or w-clause attached to an abstract noun",
+        "use": "spell out a fear, question or danger",
+        "sources": [
+          "MU pp.23222-23224"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-apposition",
+        "topic": "Noun apposition agreeing in case, set off by commas",
+        "use": "introduce a character in passing",
+        "sources": [
+          "MU p.23224"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-double-negation",
+        "topic": "Double negation with nicht and un- or ohne as a cautious affirmation",
+        "use": "understate or speak with irony",
+        "sources": [
+          "MU p.23225"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-connective-adverbs-formal",
+        "topic": "folglich, infolgedessen, somit, stattdessen, hingegen, andernfalls",
+        "use": "argue and connect consequences",
+        "sources": [
+          "MU pp.23224-23226"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c1-particle-clusters",
+        "topic": "halt, nur and combined particles such as doch wohl, doch nur, eben schon",
+        "use": "give dialogue fine shades of attitude",
+        "sources": [
+          "MU p.23227"
+        ],
+        "agreement": "single"
+      }
+    ],
+    "C2": [
+      {
+        "id": "c2-konjunktiv1-sustained",
+        "topic": "Extended indirect speech in Konjunktiv I, Konjunktiv II where forms coincide",
+        "use": "report a long account without endorsing it",
+        "sources": [
+          "MU pp.23283-23291"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-reported-requests",
+        "topic": "Reported requests with sollen or mögen in the subjunctive",
+        "use": "retell what someone asked or urged",
+        "sources": [
+          "MU p.23283"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-nominalised-clauses",
+        "topic": "dass and infinitive clauses turned into noun phrases with genitive or von",
+        "use": "voice officials, experts and formal documents",
+        "sources": [
+          "MU pp.23287-23288"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-extended-attribute",
+        "topic": "Long participial attribute with its own complements between article and noun",
+        "use": "pack background into a dense written description",
+        "sources": [
+          "MU p.23288"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-participle-clauses",
+        "topic": "Participle clauses with a temporal, causal, conditional or concessive sense",
+        "use": "narrate in a literary, compressed style",
+        "sources": [
+          "MU p.23292"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-wohingegen-obschon",
+        "topic": "wohingegen, obschon, wenngleich, obgleich, gleichwohl",
+        "use": "contrast and concede in elevated language",
+        "sources": [
+          "MA pp.173-174",
+          "MU pp.23288-23297"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-sofern",
+        "topic": "sofern, für den Fall, dass and gesetzt den Fall, dass",
+        "use": "set precise or hypothetical conditions",
+        "sources": [
+          "MA pp.173-174",
+          "MU p.23288"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-restrictive-clauses",
+        "topic": "außer dass, nur dass, insofern als, soweit",
+        "use": "restrict or qualify a statement",
+        "sources": [
+          "MA pp.173-174",
+          "MU p.23297"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-zumal",
+        "topic": "zumal and umso ... als for a reinforcing reason",
+        "use": "add a clinching argument",
+        "sources": [
+          "MU p.23297"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-nested-clauses",
+        "topic": "Several levels of nested subordinate clauses",
+        "use": "render complex reasoning or a winding inner voice",
+        "sources": [
+          "MA pp.173-174"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-genitive-objects",
+        "topic": "Genitive objects of verbs and adjectives",
+        "use": "write in a solemn, legal or literary register",
+        "sources": [
+          "MA p.174",
+          "MU p.23290"
+        ],
+        "agreement": "agree"
+      },
+      {
+        "id": "c2-dessen-deren-clarity",
+        "topic": "dessen and deren instead of possessives to remove ambiguity",
+        "use": "keep apart who owns what between characters",
+        "sources": [
+          "MA pp.173-178"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-function-verbs-aspect",
+        "topic": "Fixed noun and verb combinations marking onset, duration or passive meaning",
+        "use": "shade actions in formal prose",
+        "sources": [
+          "MU p.23289"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-prefix-pairs",
+        "topic": "Separable versus inseparable durch-, über-, um-, unter-, voll-, wider- verbs",
+        "use": "exploit differences of meaning between like verbs",
+        "sources": [
+          "MU p.23289"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-formal-prepositions",
+        "topic": "kraft, eingedenk, ungeachtet, zufolge, zuliebe, um ... willen, halber",
+        "use": "sound official, legal or old-fashioned",
+        "sources": [
+          "MU p.23295"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-aspect-periphrases",
+        "topic": "dabei sein zu, pflegen zu, weiter + infinitive",
+        "use": "mark an action as ongoing, habitual or continued",
+        "sources": [
+          "MU pp.23293-23294"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-subjunctive1-directive",
+        "topic": "Konjunktiv I as an impersonal directive with man",
+        "use": "quote old recipes, rules or manuals",
+        "sources": [
+          "MU pp.23290-23291"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-blunt-commands",
+        "topic": "Commands as present statements, with werden, or as bare participle II",
+        "use": "show anger, authority or a military tone",
+        "sources": [
+          "MU pp.23290-23292"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-indirect-requests",
+        "topic": "Veiled requests with man and Konjunktiv II or a polite wenn clause",
+        "use": "hint diplomatically or ironically",
+        "sources": [
+          "MU p.23290"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-bleibt-zu",
+        "topic": "bleibt or es gibt + zu + infinitive",
+        "use": "say what is still to be seen or done",
+        "sources": [
+          "MU p.23293"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-uninflected-apposition",
+        "topic": "Uninflected adjectives set off after a noun as a descriptive apposition",
+        "use": "sketch a character in journalistic style",
+        "sources": [
+          "MU p.23289"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-nominalised-function-words",
+        "topic": "Adverbs, prepositions and conjunctions used as nouns",
+        "use": "play with words and set phrases",
+        "sources": [
+          "MU p.23287"
+        ],
+        "agreement": "single"
+      },
+      {
+        "id": "c2-particles-expressive",
+        "topic": "Particles erst, bloß, vielleicht, auch in wishes, threats and exclamations",
+        "use": "give speech a sharp emotional edge",
+        "sources": [
+          "MU p.23296"
+        ],
+        "agreement": "single"
+      }
+    ]
+  }
+}

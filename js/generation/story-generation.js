@@ -1,5 +1,6 @@
 
 import { baseLanguage } from '../core/locales.js';
+import { ASKED } from './prompts.js';
 import { russianStressPositions, stripRussianStress } from '../reader/reader-text.js';
 
 function canonicalScript(text, language) {
@@ -17,7 +18,9 @@ function decodeStory(value) {
   return story.events.length ? story : null;
 }
 
-export function decodePlan(text, language) {
+// topics: the grammar topics the planner could choose from (js/generation/grammar-topics.js). A focus is dropped unless it is
+// one of the level, one of a level below that the plan lists as a gap, or what the plan says the learner asked for.
+export function decodePlan(text, language, topics = {}) {
   const base = baseLanguage(language);
   let plan;
   try { plan = JSON.parse(String(text).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
@@ -44,5 +47,7 @@ export function decodePlan(text, language) {
     return entry;
   });
   const story = decodeStory(plan.story);
-  return { vocabulary, grammar: plan.grammar.map(item => ({ focus: item.focus, explanation: item.explanation })), guidance: plan.guidance, ...(story ? { story } : {}) };
+  const has = (items, id) => (items || []).some(item => item?.id === id), gaps = (Array.isArray(plan.gaps) ? plan.gaps : []).map(gap => ({ id: gap?.topic }));
+  const allowed = id => id === ASKED || has(topics.level, id) || has(topics.below, id) && has(gaps, id);
+  return { vocabulary, grammar: plan.grammar.filter(item => allowed(item.topic)).map(item => ({ topic: item.topic, focus: item.focus, explanation: item.explanation })), guidance: plan.guidance, ...(story ? { story } : {}) };
 }

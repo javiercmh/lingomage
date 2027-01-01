@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {decodePlan} from '../../js/generation/story-generation.js';
 import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, draftStepInput, editorPlan, languageEditInput, languageEditInstructions, languageGuidance, needsLevelEdit, needsPolish, planInput, planInstructions, polishFindings, polishInput, polishInstructions} from '../../js/generation/prompts.js';
-import {levelCheck} from './level-check.mjs';
+import {grammarTopics, levelCheck} from './level-check.mjs';
 import {parseProseContent, validatePolish, validateProse} from '../../js/generation/learning-validation.js';
 
 export const write = (file, value) => { fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file + '.tmp', JSON.stringify(value, null, 2) + '\n'); fs.renameSync(file + '.tmp', file); };
@@ -61,9 +61,9 @@ export const writeStory = (ask, item, trace, edit = ask) => item.method === DRAF
 
 // Plan and draft side by side, the language edit, and a level edit only for a text outside its level.
 async function writeDraftFirst(ask, edit, {id, language, input}, trace) {
-  const level = input.difficulty, pick = ({title, story}) => ({title, story});
+  const level = input.difficulty, topics = grammarTopics(input.languageCode, level), pick = ({title, story}) => ({title, story});
   const [plan, {names, ...draft}] = await Promise.all([
-    ask(planInstructions(regionOf(input), 'en', level, {story: false}), planInput(draftStepInput(input), 'create', id)).then(raw => decodePlan(trace.raw = raw, language)),
+    ask(planInstructions(regionOf(input), 'en', level, {story: false}), planInput(draftStepInput(input), 'create', id, [], topics)).then(raw => decodePlan(trace.raw = raw, language, topics)),
     writeBaseline(ask, {language, level, instructions: DRAFT_INSTRUCTIONS, request: draftInput(input, [], id)}, trace)
   ]);
   const planned = editorPlan(plan), languagePlan = {...plan, guidance: languageGuidance(plan), story: {names}}, first = pick(draft);
@@ -79,7 +79,7 @@ async function writeDraftFirst(ask, edit, {id, language, input}, trace) {
 // Language plan, prose and, where the level or its check asks for it, the edit. The check runs
 // on this computer and is saved with the story, as in the app. `trace.raw` keeps the last reply for failure logs.
 async function writePlanFirst(ask, {id, language, plan, instructions, input}, trace) {
-  const level = input.difficulty, languagePlan = decodePlan(trace.raw = await ask(plan || planInstructions(regionOf(input), 'en', level), planInput(input, 'create', id)), language);
+  const level = input.difficulty, topics = grammarTopics(input.languageCode, level), languagePlan = decodePlan(trace.raw = await ask(plan || planInstructions(regionOf(input), 'en', level), planInput(input, 'create', id, [], topics)), language, topics);
   const draft = validateProse(parseProseContent(trace.raw = await ask(instructions, {...input, kind: 'create', languagePlan})), language);
   const check = prose => levelCheck({language, input, plan: languagePlan}, prose);
   const before = check(draft), first = {title: draft.title, story: draft.story};

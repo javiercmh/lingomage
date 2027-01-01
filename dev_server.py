@@ -526,8 +526,9 @@ class Handler(SimpleHTTPRequestHandler):
                     'es-419': ([('mercado', 'market'), ('comprar', 'to buy'), ('fresco', 'fresh')], ('ir al mercado', 'al = a + el: going to a place.')),
                 }
                 words, (focus, explanation) = plans.get(code, plans['de'])
+                topics = request_data.get('grammarTopics') or [{'id': 'asked'}]
                 vocabulary = [{'word': item[0], 'meaning': item[1], **({'reading': item[2]} if len(item) > 2 else {})} for item in words]
-                response_text = json.dumps({'vocabulary': vocabulary, 'grammar': [{'focus': focus, 'explanation': explanation}], 'guidance': 'Offline fixture: clear references and contextual support.'}, ensure_ascii=False)
+                response_text = json.dumps({'vocabulary': vocabulary, 'grammar': [{'topic': topics[0]['id'], 'focus': focus, 'explanation': explanation}], 'guidance': 'Offline fixture: clear references and contextual support.'}, ensure_ascii=False)
             elif request_data.get('kind') in {'polish', 'language-edit'}:
                 response_text = json.dumps({'title': request_data.get('title', ''), 'story': request_data.get('story', '')}, ensure_ascii=False)
             elif request_data.get('kind') == 'readings':

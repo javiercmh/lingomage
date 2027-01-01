@@ -69,5 +69,6 @@ LingoMage's own code and content are under the [MIT license](LICENSE). The word 
 - [`data/word-levels/`](data/word-levels/README.md): CC BY-SA 4.0; the English list also asks to be cited as its README does.
 - [`data/word-forms/`](data/word-forms/README.md): ODbL 1.0 and CC BY-SA 4.0.
 - [`data/word-frequency/`](data/word-frequency/README.md): CC BY-SA 4.0.
+- [`data/grammar-topics/`](data/grammar-topics/README.md): our own wording; the Japanese list credits a CC BY 4.0 database.
 
 All of them allow commercial use, as long as the sources are credited and changed versions of a list keep its license.

@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import {createPipeline} from '../../../js/generation/generation-pipeline.js';
 import {SAFEGUARD_VERSION} from '../../../js/generation/learning-validation.js';
-import {levelCheck} from '../level-check.mjs';
+import {grammarTopics, levelCheck} from '../level-check.mjs';
 import {validateModelSettings} from './bridge.mjs';
 import {createGateway} from './gateway.mjs';
 import {BudgetExhausted, createLedger, FatalEvalError} from './ledger.mjs';
@@ -136,7 +136,7 @@ export async function runLive(options, deps) {
       }
       if (!op && ledger.remaining() <= 0) { notes.budgetStopped.add(spec.item.id); return false; }
       const pipeline = createPipeline({
-        records: rec.records, persist: () => save(rec), levelCheck, ai: gateway.forCase(spec.item.id, 'generator'),
+        records: rec.records, persist: () => save(rec), levelCheck, grammarTopics, ai: gateway.forCase(spec.item.id, 'generator'),
         apply(finished) { // Idempotent: a saved result is never applied twice.
           if (rec.result) return;
           rec.result = finished.result; rec.operationSnapshot = JSON.parse(JSON.stringify(finished)); rec.completedAt = now().toISOString();

@@ -2,7 +2,7 @@
 
 Sample goals collected for [issue #7](https://github.com/javiercmh/lingomage/issues/7), each with its source and page. The sources, their reuse terms and their limits are in [grammar by language and level](grammar-by-level.md).
 
-**Status: draft.** The goals are samples, not complete lists. AI agents extracted them from the sources on 2026-12-29 and only spot checks followed; no teacher has reviewed them. They are not shipped in the app and must not be called official. The wording is ours. Check a goal against its source before using it.
+**Status: draft.** The goals are samples, not complete lists. AI agents extracted them from the sources on 2026-12-29 and only spot checks followed; no teacher has reviewed them. The app's own, fuller lists are in [`data/grammar-topics/`](../../data/grammar-topics/README.md), which started from these samples. Neither may be called official. The wording is ours. Check a goal against its source before using it.
 
 Page numbers for the Murcia decree are BORM pages.
 

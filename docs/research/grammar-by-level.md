@@ -3,7 +3,8 @@
 - **Question:** Which sources say what grammar is taught, tested or used at each level, for each language LingoMage teaches, and how far can they serve as ground truth?
 - **Reviewed:** 2026-12-30. Scoped, not systematic: web search for curricula and exam specifications, then OpenAlex and Consensus for studies.
 - **Access:** given per source. "Part" means the grammar sections or the passages needed were read.
-- **Informs:** [PED-004](../pedagogy/PED-004-level-guided-generation.md) (no change yet) and [issue #7](https://github.com/javiercmh/lingomage/issues/7).
+- **Informs:** [PED-004](../pedagogy/PED-004-level-guided-generation.md) (grammar topics for the planner) and [issue #7](https://github.com/javiercmh/lingomage/issues/7).
+- **Lists in the app:** [`data/grammar-topics/`](../../data/grammar-topics/README.md), compiled from these sources on 2027-01-01, unreviewed.
 - **Goals:** sample goals per level, with sources and pages, are in the [draft goals](grammar-goals-draft.md).
 
 ## Conclusion
@@ -137,6 +138,26 @@ Do published texts of a level use the structures that the Plan Curricular places
 - **Precision was judged by one reader (Claude Opus 5.6), from 12 to 20 random uses per structure.** After corrections the other detectors were right in nearly all sampled uses (at least 11 of 12 or 19 of 20). The present subjunctive was right in about 17 of 20 from B1 up, but in none of 6 at A1 and 17 of 49 at A2, so its real rise at B1 is sharper than the table shows. *Se lo* stood for an indirect object in only 13 of 20; the others were reflexive or impersonal. Missed uses were not measured.
 - **Genre moves the figures more than level does:** B1 and C1 exams hold many notices and few stories, so their past tenses drop.
 - The limits were fixed before the first run. The detectors were corrected after reading samples, and structures with under 20 uses were then set aside. Frequency shows what learners are given to read, not what they understand, and publishers may follow the Plan Curricular, so agreement is not independent proof. The texts are mostly European Spanish or unmarked for region.
+
+### Check: the app's lists in published texts
+
+Do published texts use the topics of [`data/grammar-topics/`](../../data/grammar-topics/README.md) at the level they are listed? [`scripts/grammar-levels/topics.py`](../../scripts/grammar-levels/topics.py) counts each topic with spaCy in the levelled texts and graded readers; its first lines define the verdicts, whose limits were set before the first run. After the moves below:
+
+| Language | Topics | Fits | Used earlier | Used later | Too rare, unclear or not countable |
+| --- | --- | --- | --- | --- | --- |
+| German | 180 | 74 | 43 | 5 | 58 |
+| English | 175 | 63 | 21 | 1 | 90 |
+| Spanish | 168 | 60 | 51 | 0 | 57 |
+| French | 176 | 49 | 33 | 4 | 90 |
+| Japanese | 176 | 45 | 3 | 13 | 115 |
+| Russian | 154 | 58 | 58 | 1 | 37 |
+
+- **About 45% of the topics cannot be judged**, most of them rare patterns of the upper levels and of Japanese. Their levels rest on the curricula alone.
+- **Texts use much grammar before it is taught.** "Earlier" is therefore no proof of a wrong level. A topic moved down only when the lower level had at least 10 uses in 5 texts, a source places it there too, and 8 of 10 fresh random uses were right. 26 of 27 passed (German 8, English 9, Spanish 6, French 3); German *da-* and *wo-* compounds did not (6 of 10). This second rule was set after seeing the first results.
+- **Left for teachers:** 136 more topics are used earlier often enough, but no source of the list allows the lower level. 46 of them are Russian, where most topics have one source.
+- **Nothing moved up.** Most late topics are Japanese N5 forms missing from very short N5 readers, or French A1 forms in only 7,000 words.
+- **Stories alone cannot decide.** Graded readers cover all levels only in Japanese, A1 to C1 in Spanish and A1 to B2 in Russian; German has them at A1 and B1, English and French almost none. Exams and website texts fill the rest, so genre affects the counts.
+- **Precision is probably overstated.** Claude Sonnet 5.6 wrote the detectors and judged up to 12 uses of each, correcting them on the same samples; Claude Opus 5.6 read the fresh samples, only for the 27 candidates. Missed uses were not measured. Publishers may follow the same curricula, so agreement is not independent proof.
 
 ### Japanese
 
