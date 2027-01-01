@@ -243,7 +243,6 @@ function syncCreateChoices() {
   }
   for (const button of $('create-levels').children) button.setAttribute('aria-pressed', String(button.dataset.level === level));
   $('create-level-note').textContent = levelNote(level); $('create-level-note').classList.toggle('is-missing', !level);
-  $('create-summary-text').textContent = [LANGUAGE_LABELS[language], levelName(language, level)].filter(Boolean).join(' · ');
   renderStoryIdeas();
 }
 // Create's language and level are rows of buttons over a hidden select, which holds the value.
@@ -832,7 +831,7 @@ const {
   trySaveSettings: () => trySaveSettings(), syncReminders: () => readingReminders.sync(), syncStories: () => syncStoryRecord(true), usage, wordHelp: { panel: card => wordHelp.panel(card), sentence: (entry, code) => wordHelp.sentence(entry, code) },
   writeWithWords: (...args) => writeWithWords(...args)
 });
-const { closeIdea, ideaOpen, renderStoryIdeas, storyTopic } = createStoryIdeas({ $, state, trySaveSettings: () => trySaveSettings() });
+const { renderStoryIdeas, storyTopic } = createStoryIdeas({ $, state, trySaveSettings: () => trySaveSettings() });
 const { renderInsights, stopInsights } = createInsightsView({
   $, LANGUAGES: LANGUAGE_LABELS, openLanguages: languagesPage.openLanguages, readFile, setView, signals, state, usage
 });
@@ -1191,7 +1190,7 @@ const backNavigation = createBackNavigation({
   readerOpen: () => $('reader-dialog').open || Boolean(state.readerHistoryEntry),
   currentView: activeView,
   // Create is the main screen: from any other one, Back returns there before it closes the app.
-  isOpen: () => Boolean(openDialog() || onboarding.canGoBack() || state.storyMenu || state.storySelectionMode || (activeView() || 'create') !== 'create' || ideaOpen()),
+  isOpen: () => Boolean(openDialog() || onboarding.canGoBack() || state.storyMenu || state.storySelectionMode || (activeView() || 'create') !== 'create'),
   closeTop() {
     const dialog = openDialog();
     if (dialog) cancelDialog(dialog);
@@ -1200,8 +1199,7 @@ const backNavigation = createBackNavigation({
     else if (state.storySelectionMode) leaveStorySelection(true);
     else if (settingsOpen()) $('settings-back').click();
     else if (activeView() === 'insights') $('insights-back').click();
-    else if ((activeView() || 'create') !== 'create') setView('create');
-    else closeIdea();
+    else setView('create');
   }
 });
 new MutationObserver(backNavigation.schedule).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });

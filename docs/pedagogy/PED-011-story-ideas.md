@@ -10,7 +10,7 @@
 A learner without an idea met an empty field. The owner asked for a wide range of topics per level, matching what learners are expected to handle, with a few to choose from.
 
 - **Four ideas for the chosen level**, each from another theme, and a way to see others. All are shown once before any returns, and ideas that already became a story on this device, in the App language or the language being learned, are left out while others remain.
-- **Ideas come before the story field.** A picked idea fills the field in the language being learned, and the learner makes it personal from there, in any language. Its meaning in the App language and its drawing stay beside the text. The other ideas, language and level fold away meanwhile, and going back keeps the text.
+- **Ideas come before the story field.** A picked idea fills the field in the language being learned, and the learner makes it personal from there, in any language. The ideas stay visible with the picked one marked, so its meaning in the App language stays in view.
 - **An idea replaces the learner's own text**, which comes back with one tap until they edit the field.
 - **The level of the ideas is the level of the story**, chosen in one place. Changing it, or asking for other ideas, leaves the field as it is.
 - **One list for all languages**, with 24 ideas each at A1, A2 and B1, 18 at B2 and 15 each at C1 and C2. N5 to N1 use the lists of A1 to C1; Japanese C2 uses C2.
@@ -47,3 +47,4 @@ Revisit if stories from an idea miss their level more often than others, if stor
 - 2027-01-01: four ideas that stay visible, with undo, the level chosen on the same screen instead of in a sheet, and a drawing for each idea, at the owner's request. The drawings are by GPT-6.3 Astra.
 - 2027-01-01: ideas first, then the learner's own words, starting from the idea in the language being learned, at the owner's request.
 - 2027-01-01: Japanese ideas can be switched between kanji and kana, kanji first at every level, at the owner's request ([Japanese](../languages/japanese.md)). The kana versions were written by Claude Opus 5.6 and have not been checked by a native reader.
+- 2027-01-01: a picked idea is only marked among the others, instead of opening in a card of its own with language and level folded away, at the owner's request: the whole screen moved.

@@ -1,7 +1,7 @@
-// Create: a few ideas for the chosen story level (PED-011), before the story field. A tap writes the idea in the
-// language being learned and opens it: the ideas, language and level fold away, and one card holds the drawing, the
-// meaning in the App language and the text to edit. Going back keeps both the text and the picked idea. The line of
-// words picked in Profile always stays, and the learner's own text comes back with Undo.
+// Create: a few ideas for the chosen story level (PED-011), before the story field. A tap marks the idea and writes it
+// into the field in the language being learned; the ideas stay, in the App language. A second tap takes an idea out
+// again unless the learner has edited it. The line of words picked in Profile always stays, and the learner's own text
+// comes back with Undo.
 import { t } from '../core/i18n.js';
 import { IDEA_ART } from '../core/idea-art.js';
 import { IDEA_KANA } from '../core/idea-kana.js';
@@ -27,12 +27,12 @@ function ideaLabel(text) {
 }
 
 export function createStoryIdeas({ $, state, trySaveSettings = () => {} }) {
-  const topic = $('topic'), section = $('story-ideas'), list = $('story-ideas-list'), more = $('story-ideas-more'), card = $('topic-idea');
+  const topic = $('topic'), section = $('story-ideas'), list = $('story-ideas-list'), more = $('story-ideas-more');
   const all = Object.values(STORY_IDEAS).flatMap(themes => Object.values(themes).flat());
   let level = '', language = '', seen = new Set(), shown = [];
   // The picked idea, its text as it was written into the field, and what it replaced ({ text, picked }).
   let picked = '', filled = '', replaced = null;
-  let open = false, choosing = false, last = '';
+  let last = '';
   const isWords = line => Boolean(state.wordsLine) && line === state.wordsLine;
   const written = () => topic.value.split('\n').filter(line => !isWords(line)).join('\n').trim();
   const standard = text => ideaWording(language, text) || t(text);
@@ -55,25 +55,19 @@ export function createStoryIdeas({ $, state, trySaveSettings = () => {} }) {
   const fill = text => { picked = text; filled = wording(text); write(filled); };
   async function choose(text) {
     if (ideaWording(language, text) === null) { await load(); if (topic.disabled) return; }
-    if (picked !== text) {
-      const own = written();
-      replaced = own && own !== wording(text) && !(picked && own === filled) ? { text: own, picked } : replaced;
+    const own = written(), untouched = picked && own === filled;
+    if (picked === text) {
+      if (!untouched) return;
+      if (replaced) restore(); else { picked = ''; write(''); }
+    } else {
+      if (own && own !== wording(text) && !untouched) replaced = { text: own, picked };
       fill(text);
     }
-    open = true; choosing = false; sync(); $('topic-back').focus();
+    sync();
   }
-  function undo() {
+  function restore() {
     const { text, picked: before } = replaced;
     picked = before; filled = before ? wording(before) : ''; replaced = null; write(text);
-    if (!picked) open = false;
-    sync(); (open ? $('topic-back') : more).focus();
-  }
-  function closeIdea() {
-    if (!open) return;
-    open = false;
-    if (!shown.includes(picked)) { shown = [picked, ...shown.slice(0, -1)]; paint(); } // after a change of level
-    sync();
-    ([...list.children].find(button => button.dataset.idea === picked) || more).focus();
   }
   function draw() {
     const known = new Map(all.flatMap(text => [[t(text), text], [standard(text), text]]));
@@ -81,10 +75,8 @@ export function createStoryIdeas({ $, state, trySaveSettings = () => {} }) {
     // Once every idea was shown, they start again, without the ones on screen.
     if (ideasFor(level).every(({ text }) => seen.has(text) || used.has(text))) seen = new Set(shown);
     shown = pickIdeas(level, { seen, used });
+    if (picked && !shown.includes(picked)) shown = [picked, ...shown.slice(0, -1)]; // the picked idea stays in view
     shown.forEach(text => seen.add(text));
-    paint();
-  }
-  function paint() {
     list.replaceChildren(...shown.map(text => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'story-idea'; button.dataset.idea = text;
@@ -94,24 +86,17 @@ export function createStoryIdeas({ $, state, trySaveSettings = () => {} }) {
     }));
   }
   function sync() {
-    if (!open && !written()) picked = '';
-    if (!picked) open = false;
+    if (!written()) picked = '';
     const locked = topic.disabled;
-    $('story-form').classList.toggle('idea-open', open);
-    $('create-summary').hidden = !open;
-    for (const id of ['create-language-part', 'create-level-part']) $(id).hidden = open && !choosing && Boolean(level);
-    $('create-change').textContent = choosing ? t('Done') : t('Change'); $('create-change').setAttribute('aria-expanded', String(choosing));
-    section.hidden = !level || open; more.disabled = locked;
+    section.hidden = !level; more.disabled = locked;
     for (const button of list.children) { button.setAttribute('aria-pressed', String(button.dataset.idea === picked)); button.disabled = locked; }
     $('topic-label').textContent = picked ? t('Make it yours') : level ? t('Or write your own') : t('What’s your story about?');
     $('topic-undo').hidden = !replaced; $('topic-replaced').textContent = replaced ? t('Topic replaced') : '';
-    $('topic-back').hidden = !open;
-    for (const id of ['topic-undo', 'topic-back', 'create-change']) $(id).disabled = locked;
-    card.hidden = !open;
+    $('topic-undo').disabled = locked;
     const inKana = Boolean(kana(picked)) && topic.value.includes(kana(picked));
-    $('topic-script').hidden = !open || !kana(picked) || !inKana && !topic.value.includes(standard(picked));
+    $('topic-box').classList.toggle('has-script', language === 'ja' && Boolean(level)); // keeps its room, so that a tap moves nothing
+    $('topic-script').hidden = !kana(picked) || !inKana && !topic.value.includes(standard(picked));
     for (const [id, on] of [['topic-kanji', !inKana], ['topic-kana', inKana]]) { $(id).setAttribute('aria-pressed', String(on)); $(id).disabled = locked; }
-    if (open && card.dataset.idea !== picked) { card.dataset.idea = picked; card.replaceChildren(...ideaDrawing(picked, card), ideaLabel(picked)); }
     if (picked && written() === filled && ideaWording(language, picked) !== null) topic.setAttribute('lang', language); else topic.removeAttribute('lang');
   }
   // After a change of language or level, or of the field from elsewhere. Another level brings other ideas and leaves
@@ -131,11 +116,12 @@ export function createStoryIdeas({ $, state, trySaveSettings = () => {} }) {
     sync();
   }
   topic.addEventListener('input', () => { last = written(); replaced = null; sync(); });
-  $('topic-undo').addEventListener('click', undo);
-  $('topic-back').addEventListener('click', closeIdea);
-  $('create-change').addEventListener('click', () => { choosing = !choosing; sync(); });
+  $('topic-undo').addEventListener('click', () => {
+    restore(); sync();
+    ([...list.children].find(button => button.dataset.idea === picked) || more).focus({ preventScroll: true });
+  });
   $('topic-kanji').addEventListener('click', () => useScript(false));
   $('topic-kana').addEventListener('click', () => useScript(true));
   more.addEventListener('click', () => { draw(); sync(); });
-  return { closeIdea, ideaOpen: () => open && !$('story-form').hidden, renderStoryIdeas, storyTopic };
+  return { renderStoryIdeas, storyTopic };
 }

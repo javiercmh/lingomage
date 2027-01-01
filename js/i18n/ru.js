@@ -36,7 +36,7 @@ export default {
   'Level': 'Уровень',
   'Start from an idea': 'Начните с идеи',
   'Or write your own': 'Или напишите свою',
-  'Make it yours': 'Сделайте её своей',
+  'Make it yours': 'Ваша версия',
   'Kanji or kana': 'Кандзи или кана',
   'Very simple sentences': 'Очень простые предложения',
   'Short everyday texts': 'Короткие бытовые тексты',
