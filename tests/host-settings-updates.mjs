@@ -148,11 +148,31 @@ window.scrollY = 50;
 pull(90);
 window.scrollY = 0;
 assert.equal(openCount(), beforePull + 1);
+
+// A pull may start on the story text box, unless the keyboard is open or its text can scroll.
+const pullFrom = async field => {
+  const before = openCount();
+  app2.dispatch('view-create', 'touchstart', {
+    target: { closest: () => field }, cancelable: true, touches: [{ clientX: 100, clientY: 100 }]
+  });
+  touch('touchmove', 190);
+  touch('touchend');
+  await Promise.resolve();
+  return openCount() - before;
+};
+const textBox = { tagName: 'TEXTAREA', scrollHeight: 120, clientHeight: 120 };
+assert.equal(await pullFrom(textBox), 1, 'a text box that cannot scroll lets the pull through');
+assert.equal(await pullFrom({ ...textBox, scrollHeight: 300 }), 0, 'long text scrolls instead');
+assert.equal(await pullFrom({ ...textBox, tagName: 'INPUT' }), 0);
+document.body.classList.add('kb');
+assert.equal(await pullFrom(textBox), 0, 'typing is never interrupted');
+document.body.classList.remove('kb');
+const afterFields = openCount();
 checkbox.checked = false;
 app2.dispatch('pull-to-check-updates', 'change');
 assert.equal(JSON.parse(app2.file('data/settings.json')).pullToCheckUpdates, false);
 pull(90);
-assert.equal(openCount(), beforePull + 1);
+assert.equal(openCount(), afterFields);
 
 
 // A failed save of the pull preference is rolled back and reported, never thrown out of the listener.

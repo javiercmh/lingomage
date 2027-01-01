@@ -214,6 +214,8 @@ body {
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
+/* Create fits one screen, so it reserves only the tab bar's own space (.tabbar) and a 12px gap; any more would let it scroll with everything in view. */
+body:has(#view-create.active):not(.has-app-generation-status) { padding-bottom: calc(62px + max(10px, var(--sa-bottom) - 6px) + 12px); }
 /* An opened section pushes what follows down. The browser's scroll anchoring would hold the content below it instead and move the tapped heading up. */
 html:has(:is(#view-profile, #view-insights, #view-settings).active) { overflow-anchor: none; }
 /* The embedded page scrolls behind the transparent system status bar with a soft frosted edge. */
@@ -828,7 +830,8 @@ body.kb .story-brief { min-height: 132px; }
 .target-language-settings > .locale-label, .target-language-settings > .explanation-label, .target-language-settings > .knowledge-label { margin-top: 22px; }
 
 /* The form sits on the page itself, without a card. */
-#story-form { margin: 0 2px 14px; }
+#story-form { margin: 0 2px; }
+#story-form:has(~ :not([hidden])) { margin-bottom: 14px; }
 #story-form > .usage-note { margin-top: 10px; }
 
 .reader-path-control { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }

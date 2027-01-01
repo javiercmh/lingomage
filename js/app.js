@@ -662,6 +662,12 @@ let updatePullStart = null;
 let updatePullDistance = 0;
 const canPullForUpdates = () => updates.available && state.pullToCheckUpdates && !state.storageBlocked
   && !openingUpdates && createView.classList.contains('active') && window.scrollY <= 0;
+// A field keeps its own drags while the keyboard is open or its text can scroll.
+function fieldKeepsDrag(target) {
+  const field = target.closest('input, textarea, select, [contenteditable]');
+  return Boolean(field) && (field.tagName !== 'TEXTAREA' || document.body.classList.contains('kb')
+    || field.scrollHeight > field.clientHeight);
+}
 function resetUpdatePull() {
   updatePullStart = null;
   updatePullDistance = 0;
@@ -670,7 +676,7 @@ function resetUpdatePull() {
 createView.addEventListener('touchstart', event => {
   resetUpdatePull();
   if (event.touches.length !== 1 || !canPullForUpdates()
-      || event.target.closest('input, textarea, select, [contenteditable]')) return;
+      || fieldKeepsDrag(event.target)) return;
   const {clientX, clientY} = event.touches[0];
   updatePullStart = {clientX, clientY};
 }, {passive: true});
