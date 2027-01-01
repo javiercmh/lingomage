@@ -1,7 +1,7 @@
 {
   "name": "LingoMage",
   "short_name": "LingoMage",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "templateVersion": 3,
   "description": "Create AI-powered stories tailored to your story ideas, topics, and reading level.",
   "author": "Javier Melo",
@@ -328,6 +328,12 @@
       "data/learning-signals.json": {"version": 1, "languages": {}}
     },
     "whatsNew": {
+      "1.20.0": [
+        "Choose the language and level of a story right on the Create screen",
+        "No idea? Start from an illustrated story idea that fits your level",
+        "The highest Japanese level is now called N1+",
+        "Reading level checks use updated word levels for German, Spanish, French and Russian"
+      ],
       "1.19.0": ["New look: a floating navigation bar, a cleaner Create screen and tidier menus", "One story length per level, shown before you write; no more choosing between Scene and Chapter", "New B1 and N3 stories can move between places and take the length they need", "Spanish now starts with Latin American Spanish; pick Chile or another region in My languages", "Report content from the story menu, and read the privacy policy in Settings"],
       "1.18.2": ["Warm-up cards show where the stress falls in Russian words once you tap them", "Example sentences match your chapter's level, and More examples lets you say what you want to see", "Starting a new story no longer flashes \"Your story is ready\" from the previous one", "Reading level checks and insights better reflect French A1/A2, Spanish, German, Russian and Japanese levels"],
       "1.18.1": ["Beginner scenes (A1, A2, N5 and N4) stay in one place with realistic lengths, and A1, N5 and N4 chapters have more room", "B2, C1, C2 and N1 stories better match their reading level, including Japanese and Russian", "The waiting card stays in place without shifting the page when your story is ready"],
