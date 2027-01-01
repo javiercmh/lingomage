@@ -1,4 +1,4 @@
-// Story ideas in Create (PED-011): the list, the choice of four, and how they share the story field with the learner.
+// Story ideas in Create (PED-011): the list, the choice of three, and how they share the story field with the learner.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadFactory, stubDom } from './support/factory-harness.mjs';
@@ -9,16 +9,16 @@ import { configureLanguage, t } from '../js/core/i18n.js';
 const createStoryIdeas = await loadFactory('js/screens/story-ideas.js', 'createStoryIdeas');
 const levels = Object.values(JSON.parse(readFileSync(new URL('../data/learning-profiles.json', import.meta.url), 'utf8')).standardizedLevels).flatMap(group => group.levels.map(level => level.id));
 
-{ // Every level of every language offers at least three full rounds of four; no idea is listed twice.
+{ // Every level of every language offers at least four full rounds of three; no idea is listed twice.
   for (const level of new Set(levels)) assert(ideasFor(level).length >= 12, level);
   const all = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].flatMap(level => ideasFor(level).map(idea => idea.text));
   assert.equal(new Set(all).size, all.length);
   for (const text of all) assert(text.length <= 45, text);
   assert.deepEqual(ideasFor('N5'), ideasFor('A1')); assert.deepEqual(ideasFor('N1'), ideasFor('C1')); assert.deepEqual(ideasFor(''), []);
 }
-{ // Four ideas from four themes; new ones before those shown, and the learner's stories last.
+{ // Three ideas from three themes; new ones before those shown, and the learner's stories last.
   const theme = Object.fromEntries(ideasFor('B1').map(idea => [idea.text, idea.theme])), texts = Object.keys(theme);
-  for (let i = 0; i < 50; i++) { const picked = pickIdeas('B1'); assert.equal(new Set(picked.map(text => theme[text])).size, 4); }
+  for (let i = 0; i < 50; i++) { const picked = pickIdeas('B1'); assert.equal(new Set(picked.map(text => theme[text])).size, 3); }
   const fresh = texts.slice(0, 2), used = texts[5], seen = new Set(texts.filter(text => !fresh.includes(text) && text !== used));
   for (let i = 0; i < 50; i++) { const picked = pickIdeas('B1', { seen, used: new Set([used]) }); assert(fresh.every(text => picked.includes(text)) && !picked.includes(used)); }
 }
@@ -46,8 +46,8 @@ function harness({ level = 'A1', language = 'de', stories = [], topic = '', kana
   await h.type('My text'); h.set('language', 'es'); assert.equal(h.text(), 'My text'); assert.equal(h.$('topic').getAttribute('lang'), null);
 }
 { // The picked idea stays in the row, marked, when level or ideas change.
-  const h = harness(), [, second] = h.shown(); await h.tap(1); await h.more(); assert.equal(h.shown().length, 4); assert.deepEqual(h.pressed(), [second]);
-  h.set('difficulty', 'C1'); assert.equal(h.shown()[0], second); assert.deepEqual(h.pressed(), [second]); assert.equal(new Set(h.shown()).size, 4);
+  const h = harness(), [, second] = h.shown(); await h.tap(1); await h.more(); assert.equal(h.shown().length, 3); assert.deepEqual(h.pressed(), [second]);
+  h.set('difficulty', 'C1'); assert.equal(h.shown()[0], second); assert.deepEqual(h.pressed(), [second]); assert.equal(new Set(h.shown()).size, 3);
 }
 { // An edited idea stays marked and is safe from a second tap. Emptying the field takes the mark away.
   const h = harness(), [first] = h.shown(); await h.tap(0); await h.type('Anna im Restaurant'); await h.tap(0);
@@ -72,14 +72,14 @@ function harness({ level = 'A1', language = 'de', stories = [], topic = '', kana
 }
 { // No level: no ideas. A locked form: nothing can be tapped. Another level: other ideas, with the field untouched.
   const h = harness({ level: '' }); assert.equal(h.$('story-ideas').hidden, true); assert.equal(h.$('topic-label').textContent, 'What’s your story about?');
-  h.set('difficulty', 'C2'); assert.equal(h.$('story-ideas').hidden, false); assert.equal(h.shown().length, 4);
+  h.set('difficulty', 'C2'); assert.equal(h.$('story-ideas').hidden, false); assert.equal(h.shown().length, 3);
   const c2 = new Set(ideasFor('C2').map(idea => idea.text)); assert(h.shown().every(text => c2.has(text)));
   await h.type('A cat'); h.set('difficulty', 'A1'); assert.equal(h.text(), 'A cat');
   h.$('topic').disabled = true; h.renderStoryIdeas(); assert(h.buttons().every(button => button.disabled)); assert(h.$('topic-undo').disabled);
 }
 { // Other ideas goes through the whole list before any returns, and never repeats a round at once.
   const h = harness({ level: 'A2' }), seen = new Set(h.shown());
-  for (let round = 1; round < 6; round++) { await h.more(); h.shown().forEach(text => { assert(!seen.has(text), text); seen.add(text); }); }
+  for (let round = 1; round < 8; round++) { await h.more(); h.shown().forEach(text => { assert(!seen.has(text), text); seen.add(text); }); }
   assert.equal(seen.size, 24); const last = h.shown(); await h.more(); assert(h.shown().every(text => !last.includes(text)));
 }
 { // Cards follow the App language. An idea already written is not offered again, whether saved in the language learned or, as before, in the App language.

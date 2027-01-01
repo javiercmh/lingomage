@@ -9,7 +9,7 @@
 
 A learner without an idea met an empty field. The owner asked for a wide range of topics per level, matching what learners are expected to handle, with a few to choose from.
 
-- **Four ideas for the chosen level**, each from another theme, and a way to see others. All are shown once before any returns, and ideas that already became a story on this device, in the App language or the language being learned, are left out while others remain.
+- **Three ideas for the chosen level**, each from another theme, and a way to see others. All are shown once before any returns, and ideas that already became a story on this device, in the App language or the language being learned, are left out while others remain.
 - **Ideas come before the story field.** A picked idea fills the field in the language being learned, and the learner makes it personal from there, in any language. The ideas stay visible with the picked one marked, so its meaning in the App language stays in view.
 - **An idea replaces the learner's own text**, which comes back with one tap until they edit the field.
 - **The level of the ideas is the level of the story**, chosen in one place. Changing it, or asking for other ideas, leaves the field as it is.
@@ -28,7 +28,7 @@ Full notes: [topics by level](../research/topics-by-level.md).
 - More options do no harm on average (`scheibehenneEtAl2010ChoiceOverload`, [DOI](https://doi.org/10.1086/651235)), but weigh more on people who do not know what they want (`chernevEtAl2015ChoiceOverload`, [DOI](https://doi.org/10.1016/j.jcps.2014.08.002)), which describes this learner.
 - Examples can narrow people's own ideas (`sioEtAl2015Fixation`, [DOI](https://doi.org/10.1016/j.destud.2015.04.004)). Hence few at a time and varied themes. Offering them before the learner's own text, as the owner chose, may add to this effect.
 
-Assumptions: the number four, the wording of each idea, the C1 and C2 themes, one list for all languages and regions, and the match between JLPT and CEFR levels. No teacher has reviewed the list. The translations were written by Claude Opus 5.6 and have not been checked by native readers, which matters more now that learners read them as the language they are learning. That starting from a sentence in that language leads learners to write more in it is also an assumption, and an idea's wording is not fitted to the level.
+Assumptions: the number three, the wording of each idea, the C1 and C2 themes, one list for all languages and regions, and the match between JLPT and CEFR levels. No teacher has reviewed the list. The translations were written by Claude Opus 5.6 and have not been checked by native readers, which matters more now that learners read them as the language they are learning. That starting from a sentence in that language leads learners to write more in it is also an assumption, and an idea's wording is not fitted to the level.
 
 ## Implementation
 
@@ -48,3 +48,4 @@ Revisit if stories from an idea miss their level more often than others, if stor
 - 2027-01-01: ideas first, then the learner's own words, starting from the idea in the language being learned, at the owner's request.
 - 2027-01-01: Japanese ideas can be switched between kanji and kana, kanji first at every level, at the owner's request ([Japanese](../languages/japanese.md)). The kana versions were written by Claude Opus 5.6 and have not been checked by a native reader.
 - 2027-01-01: a picked idea is only marked among the others, instead of opening in a card of its own with language and level folded away, at the owner's request: the whole screen moved.
+- 2027-01-01: three ideas instead of four: one swipe shows them all on a phone, they fit side by side on wide screens, and every level's list divides into even rounds.

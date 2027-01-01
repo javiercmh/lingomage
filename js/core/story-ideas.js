@@ -101,7 +101,7 @@ export function ideasFor(level) {
 
 // A few ideas for a level, each from another theme where possible. Ideas in `seen` (shown before) come last, and those
 // in `used` (already the learner's stories) only when nothing else is left.
-export function pickIdeas(level, { count = 4, seen = new Set(), used = new Set(), random = Math.random } = {}) {
+export function pickIdeas(level, { count = 3, seen = new Set(), used = new Set(), random = Math.random } = {}) {
   const rank = ({ text }) => used.has(text) ? 2 : seen.has(text) ? 1 : 0;
   const left = ideasFor(level).map(idea => ({ idea, order: rank(idea) + random() })).sort((a, b) => a.order - b.order).map(entry => entry.idea);
   const picked = [];

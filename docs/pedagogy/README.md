@@ -14,7 +14,7 @@ Read before changing levels, prompts, reading support or learner tracking. Decis
 | [PED-008](PED-008-weekly-reading-rhythm.md) | Reading days of the last 7 days and an optional goal in Profile | Implemented; effect on use untested; no learning claim | [Learner motivation](../research/learner-motivation.md) |
 | [PED-009](PED-009-revisit-cards.md) | Optional revisit cards for looked-up words | Implemented; learning benefit untested | [Spaced retrieval](../research/spaced-review.md), [learner motivation](../research/learner-motivation.md) |
 | [PED-010](PED-010-reading-insights.md) | Reading insights: questions about one's own reading, by language and period | Implemented; effect untested; no learning claim | [Learner motivation](../research/learner-motivation.md), [reading time](../research/reading-time-difficulty.md) |
-| [PED-011](PED-011-story-ideas.md) | Four story ideas for the chosen level in Create, from a list by level | Implemented; effect untested; no learning claim | [Topics by level](../research/topics-by-level.md) |
+| [PED-011](PED-011-story-ideas.md) | Three story ideas for the chosen level in Create, from a list by level | Implemented; effect untested; no learning claim | [Topics by level](../research/topics-by-level.md) |
 
 Not pedagogical decisions (no record needed): Library ordering and dates, and other navigation conventions in `DESIGN.md`.
 
