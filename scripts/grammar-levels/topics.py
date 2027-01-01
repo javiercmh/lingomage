@@ -105,7 +105,7 @@ def main():
     unknown = (set(module.DETECTORS) | set(module.UNMEASURED)) - set(listed)
     missing = set(listed) - set(module.DETECTORS) - set(module.UNMEASURED)
     if unknown or missing:
-        print('Unknown ids:', sorted(unknown), '\nNot handled:', sorted(missing))
+        print('No longer listed:', sorted(unknown), '\nNot handled:', sorted(missing))
     docs = load(options.language)
     if options.samples is not None:
         for name in options.samples:

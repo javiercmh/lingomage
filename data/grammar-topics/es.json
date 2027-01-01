@@ -696,10 +696,9 @@
         "topic": "Verbs of request and advice plus que with present subjunctive",
         "use": "ask or advise someone to do something",
         "sources": [
-          "PCIC-B 15.1.2",
           "M p.23113"
         ],
-        "agreement": "agree"
+        "agreement": "single"
       },
       {
         "id": "b1-subjunctive-reactions",
@@ -987,7 +986,7 @@
         "sources": [
           "PCIC-B 9.1.5",
           "M p.23233",
-          "PT p.49"
+          "PT p.48"
         ],
         "agreement": "disagree",
         "range": "B2-C1"
@@ -1576,7 +1575,7 @@
         "use": "retell a near miss vividly",
         "sources": [
           "PCIC-C 15.3.6",
-          "M p.23299"
+          "M p.23300"
         ],
         "agreement": "agree"
       },

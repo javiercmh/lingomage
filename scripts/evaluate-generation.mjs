@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {createPipeline} from '../js/generation/generation-pipeline.js';
 import {decodePlan} from '../js/generation/story-generation.js';
 import {grammarTopics,levelCheck} from './evaluation/level-check.mjs';
-import {PROMPT_VERSION as promptVersion,planInstructions,READING_INSTRUCTIONS,storyInstructions,chapterInstructions,CHAPTER_SCOPE,scopeGuide} from '../js/generation/prompts.js';
+import {PROMPT_VERSION as promptVersion,planInstructions,READING_INSTRUCTIONS,storyInstructions,chapterInstructions,CHAPTER_SCOPE,scopeGuide,writerPlan} from '../js/generation/prompts.js';
 import {parseContent,validateStory,readingPlan,attachReadings,SAFEGUARD_VERSION} from '../js/generation/learning-validation.js';
 import {findGlossaryMatches} from '../js/reader/reader-text.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -93,8 +93,8 @@ for(const spec of cases){
    // Original combined writer baseline, with durable per-stage results before release.
    const stage=async(kind,data,prompt,validate)=>{let saved=record.stages.find(s=>s.stage===kind&&s.validated);if(saved){if(!saved.released)await ai.acknowledge(saved.requestId);return saved.validated;}let pending=record.stages.find(s=>s.stage===kind&&!s.released&&s.requestId);if(pending&&retry){try{await bridge({action:'result',requestId:pending.requestId});}catch(error){if(error.code!=='not_found')throw error;pending.abandonedAfterRestart=true;pending.released=true;save();pending=null;}}const id=pending?.requestId||await ai.start({...config,reasoningEffort:config.reasoning,instructions:prompt,input:JSON.stringify(data)});const raw=await ai.wait(id);let value;try{value=validate(raw);}catch(error){await ai.acknowledge(id);throw error;}record.stages.find(s=>s.requestId===id).validated=value;save();await ai.acknowledge(id);return value;};
    const topics=grammarTopics(spec.input.languageCode,spec.input.difficulty);
-   const plan=await stage('language-plan',{...spec.input,kind:'language-plan',grammarTopics:topics.level,earlierGrammar:topics.below},planInstructions('','en',spec.input.difficulty),raw=>decodePlan(raw,spec.input.languageCode,topics));
-   let result=await stage(spec.kind,{...spec.input,kind:spec.kind,languagePlan:plan},instructions,raw=>validateStory(parseContent(raw),spec.input.languageCode));
+   const plan=await stage('language-plan',{...spec.input,kind:'language-plan',communicativeGoals:topics.goals,grammarTopics:topics.level,earlierGrammar:topics.below},planInstructions('','en',spec.input.difficulty),raw=>decodePlan(raw,spec.input.languageCode,topics));
+   let result=await stage(spec.kind,{...spec.input,kind:spec.kind,languagePlan:writerPlan(plan)},instructions,raw=>validateStory(parseContent(raw),spec.input.languageCode));
    if(spec.input.languageCode==='ja'){const plan=readingPlan(result);if(plan.spans.length)result=await stage('readings',{kind:'readings',languageCode:'ja',spans:plan.spans},READING_INSTRUCTIONS,raw=>attachReadings(result,plan,parseContent(raw)));}
    record.result=result;save();
  }else {

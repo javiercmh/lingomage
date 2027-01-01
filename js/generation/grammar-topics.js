@@ -1,5 +1,6 @@
-// The grammar topics the language plan chooses from (PED-004): data/grammar-topics/<language>.json, by level. Compiled
-// from curricula and exam specifications and not reviewed by teachers (docs/research/grammar-by-level.md).
+// What the language plan chooses from (PED-004), by level: the grammar topics of data/grammar-topics/<language>.json and the
+// communicative goals of data/communicative-goals/goals.json, one list for all languages. Compiled from curricula and exam
+// specifications and not reviewed by teachers (docs/research/grammar-by-level.md, docs/research/communicative-goals.md).
 import { baseLanguage } from '../core/locales.js';
 
 const ORDER = { ja: ['N5', 'N4', 'N3', 'N2', 'N1'] }, CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -21,15 +22,17 @@ export function topicsBelow(list, locale, level) {
   return order.slice(0, Math.max(order.indexOf(listLevel(language, level)), 0)).flatMap(lower => topicsOfLevel(list, locale, lower)).map(({ id, topic }) => ({ id, topic }));
 }
 
-// Returns (locale, level) => {level: topics, below: topics}. Without a readable list both are empty: the plan then has no
-// grammar of its own choice, and generation goes on.
+// The goals are listed by CEFR level; the Japan Foundation links N5 to A1, N4 to A2, N3 to A2 or B1, N2 to B1 or B2 and N1 to B2 or C1.
+const GOAL_LEVEL = { N5: 'A1', N4: 'A2', N3: 'B1', N2: 'B2', N1: 'C1' };
+export const goalsOfLevel = (list, level) => (list?.levels?.[GOAL_LEVEL[level] || level] || []).map(({ id, goal }) => ({ id, goal }));
+
+// Returns (locale, level) => {level: topics, below: topics, goals}. What cannot be read is empty: the plan then has no grammar
+// or goal of its own choice, and generation goes on.
 export function createGrammarTopics({ readFile }) {
   const lists = {};
+  const read = name => { try { return lists[name] ||= JSON.parse(readFile(name)); } catch { return null; } };
   return (locale, level) => {
-    const language = baseLanguage(locale);
-    try {
-      const list = lists[language] ||= JSON.parse(readFile(`data/grammar-topics/${language}.json`));
-      return { level: topicsOfLevel(list, locale, level), below: topicsBelow(list, locale, level) };
-    } catch { return { level: [], below: [] }; }
+    const list = read(`data/grammar-topics/${baseLanguage(locale)}.json`);
+    return { level: topicsOfLevel(list, locale, level), below: topicsBelow(list, locale, level), goals: goalsOfLevel(read('data/communicative-goals/goals.json'), level) };
   };
 }

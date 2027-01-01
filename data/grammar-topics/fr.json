@@ -255,10 +255,9 @@
         "topic": "Agreement and position of common adjectives",
         "use": "describe people, places and things",
         "sources": [
-          "EQ p.56",
-          "QC p.25"
+          "EQ p.56"
         ],
-        "agreement": "agree"
+        "agreement": "single"
       },
       {
         "id": "a1-possessives",
@@ -391,7 +390,7 @@
         "use": "tell an anecdote with events and setting",
         "sources": [
           "EQ p.57",
-          "QC p.80"
+          "QC p.78"
         ],
         "agreement": "disagree",
         "range": "A2-B1"
@@ -451,7 +450,6 @@
         "use": "say to whom something is said or given",
         "sources": [
           "EQ p.58",
-          "BA2 p.107",
           "QC p.64"
         ],
         "agreement": "agree"
@@ -669,7 +667,7 @@
         "use": "tell a story that moves between times",
         "sources": [
           "EQ p.59",
-          "QC p.80"
+          "QC p.78"
         ],
         "agreement": "agree"
       },
@@ -751,7 +749,7 @@
         "use": "say what one wants or fears from others",
         "sources": [
           "EQ p.59",
-          "QC p.99"
+          "QC p.95"
         ],
         "agreement": "agree"
       },
@@ -1276,18 +1274,9 @@
         "use": "separate the narrator's account from speech",
         "sources": [
           "EQ p.61",
-          "RIBA p.292"
+          "RIBA p.297"
         ],
         "agreement": "agree"
-      },
-      {
-        "id": "c1-past-anterior",
-        "topic": "Past anterior after quand, dès que, à peine in literary narration",
-        "use": "mark an event just before a passé simple one",
-        "sources": [
-          "MU p.23238"
-        ],
-        "agreement": "single"
       },
       {
         "id": "c1-free-indirect-recognise",
@@ -1307,15 +1296,6 @@
           "MU p.23239"
         ],
         "agreement": "agree"
-      },
-      {
-        "id": "c1-purpose-a-ce-que",
-        "topic": "Verb + à ce que + subjunctive",
-        "use": "say what someone sees to or insists on",
-        "sources": [
-          "EQ p.61"
-        ],
-        "agreement": "single"
       },
       {
         "id": "c1-fear-de-crainte-que",
@@ -1338,24 +1318,6 @@
         "agreement": "agree"
       },
       {
-        "id": "c1-cause-non-que",
-        "topic": "Rejected and real causes: non que ..., mais, and ce n'est pas que",
-        "use": "correct a wrong explanation",
-        "sources": [
-          "MU p.23240"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-cause-soit-que",
-        "topic": "Alternative causes with soit que ... soit que + subjunctive",
-        "use": "guess between explanations",
-        "sources": [
-          "MU p.23240"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c1-cause-des-lors-que",
         "topic": "Dès lors que, du moment que, vu que + indicative",
         "use": "argue from an accepted fact",
@@ -1374,15 +1336,6 @@
           "MU p.23240"
         ],
         "agreement": "agree"
-      },
-      {
-        "id": "c1-sufficiency-pour-que",
-        "topic": "Assez or trop ... pour que + subjunctive",
-        "use": "say why something can or cannot happen",
-        "sources": [
-          "MU p.23240"
-        ],
-        "agreement": "single"
       },
       {
         "id": "c1-concession-encore-que",
@@ -1405,24 +1358,6 @@
         "agreement": "agree"
       },
       {
-        "id": "c1-condition-si-tant-est",
-        "topic": "Pour peu que and si tant est que + subjunctive",
-        "use": "name a slight or doubtful condition",
-        "sources": [
-          "MU p.23240"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-quand-bien-meme",
-        "topic": "Quand bien même + conditional",
-        "use": "hold firm even in an imagined case",
-        "sources": [
-          "MU p.23240"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c1-proportion-a-mesure-que",
         "topic": "À mesure que, au fur et à mesure que, d'autant moins que",
         "use": "show two changes moving together",
@@ -1432,29 +1367,11 @@
         "agreement": "single"
       },
       {
-        "id": "c1-avoir-beau",
-        "topic": "Avoir beau + infinitive",
-        "use": "say that an effort is in vain",
-        "sources": [
-          "MU p.23239"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c1-passive-se-voir",
         "topic": "Se voir, s'entendre, se laisser + infinitive",
         "use": "tell what befalls the subject",
         "sources": [
           "MU p.23239"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-impersonal-passive",
-        "topic": "Impersonal passive: il est or il a été + participle",
-        "use": "report decisions without naming who acts",
-        "sources": [
-          "RIBA p.318"
         ],
         "agreement": "single"
       },
@@ -1473,33 +1390,6 @@
         "use": "compress background about the subject",
         "sources": [
           "MU p.23239"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-past-imperative",
-        "topic": "Past imperative with ayez, aie, sois, soyez + participle",
-        "use": "require something done by a deadline",
-        "sources": [
-          "RIBA p.312"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-stylistic-inversion",
-        "topic": "Subject inversion after peut-être, aussi, à peine",
-        "use": "write in a formal narrative voice",
-        "sources": [
-          "MU p.23238"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-relatives-no-antecedent",
-        "topic": "Quiconque, qui and ce à quoi as relatives without an antecedent",
-        "use": "state general truths or formal remarks",
-        "sources": [
-          "RIBA p.311"
         ],
         "agreement": "single"
       },
@@ -1544,15 +1434,6 @@
         "agreement": "agree"
       },
       {
-        "id": "c2-passe-surcompose",
-        "topic": "Passé surcomposé after quand, dès que, une fois que",
-        "use": "mark a completed earlier event in spoken past",
-        "sources": [
-          "MU p.23310"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c2-imperfect-pluperfect-subjunctive",
         "topic": "Imperfect and pluperfect subjunctive, mainly in the third person singular",
         "use": "recognise an old or elevated narrative style",
@@ -1561,27 +1442,6 @@
           "RIBA p.302"
         ],
         "agreement": "agree"
-      },
-      {
-        "id": "c2-conditional-pluperfect-subjunctive",
-        "topic": "Pluperfect subjunctive in place of the past conditional",
-        "use": "voice regret in a literary style",
-        "sources": [],
-        "agreement": "estimate"
-      },
-      {
-        "id": "c2-inversion-fut-ce",
-        "topic": "Literary inversion for even if: fût-ce, dussé-je and similar forms",
-        "use": "concede grandly in formal or literary prose",
-        "sources": [],
-        "agreement": "estimate"
-      },
-      {
-        "id": "c2-narrative-infinitive",
-        "topic": "Narrative infinitive: et + subject + de + infinitive",
-        "use": "give a sudden reaction in a fable-like voice",
-        "sources": [],
-        "agreement": "estimate"
       },
       {
         "id": "c2-free-indirect-sustained",
@@ -1598,15 +1458,6 @@
         "use": "show a slow process in lofty or ironic style",
         "sources": [
           "RIBA p.311"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-impersonal-il-est",
-        "topic": "Il est + noun phrase meaning there is or there are",
-        "use": "open a tale or maxim in elevated style",
-        "sources": [
-          "MU p.23308"
         ],
         "agreement": "single"
       },
@@ -1629,48 +1480,12 @@
         "agreement": "single"
       },
       {
-        "id": "c2-fixed-pronoun-idioms",
-        "topic": "Frozen pronouns en, y, le, la inside very literary or very familiar verb idioms",
-        "use": "colour a character's voice",
-        "sources": [
-          "MU p.23309"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-exclamative-demonstrative",
-        "topic": "Exclamatory ce or cette + noun, and un de ces or une de ces",
-        "use": "react strongly to a situation",
-        "sources": [
-          "MU p.23308"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-authorial-nous",
-        "topic": "Nous for a single writer, with singular agreement",
-        "use": "speak as a modest or solemn author",
-        "sources": [
-          "MU p.23308"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-sense-agreement",
-        "topic": "Agreement by sense after espèce de, genre de, sorte de",
-        "use": "speak loosely of a kind of thing or person",
-        "sources": [
-          "MU p.23308"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c2-colour-adjective-agreement",
         "topic": "Invariable compound colour adjectives and other colour agreement cases",
         "use": "describe with fine visual detail",
         "sources": [
           "MU p.23309",
-          "RIBA pdf p.349"
+          "RIBA pdf p.347"
         ],
         "agreement": "disagree",
         "range": "C1-C2"
@@ -1685,74 +1500,11 @@
         "agreement": "single"
       },
       {
-        "id": "c2-concessive-quelque-que",
-        "topic": "Quelque ... que, and si, tout, pour or aussi + adjective + que + subjunctive",
-        "use": "concede however great a quality is",
-        "sources": [
-          "MU p.23312"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-concessive-qui-que",
-        "topic": "Qui que, quoi que, où que, quel que + subjunctive",
-        "use": "state that nothing will change the outcome",
-        "sources": [
-          "MU p.23312"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-final-quoique",
-        "topic": "Quoique at the end of an utterance",
-        "use": "take back or doubt what was just said",
-        "sources": [
-          "MU p.23312"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c2-si-et-que",
         "topic": "Et que replacing a second si or quand, switching to subjunctive after si",
         "use": "link two conditions or times elegantly",
         "sources": [
           "MU p.23312"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-fixed-subjunctive-que",
-        "topic": "Set subjunctive forms coûte que coûte, vaille que vaille, que je sache",
-        "use": "show resolve or cautious irony",
-        "sources": [
-          "MU p.23309"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-toujours-est-il",
-        "topic": "Toujours est-il que and il n'en reste pas moins que",
-        "use": "return to the fact that stands after doubts",
-        "sources": [
-          "MU p.23310"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-formal-prepositions",
-        "topic": "Eu égard à, à la faveur de, dans le dessein de, vis-à-vis de",
-        "use": "write in an administrative or stately tone",
-        "sources": [
-          "MU p.23312"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-quitte-a-hormis",
-        "topic": "Quitte à, à défaut de, au risque de, hormis",
-        "use": "weigh a risk, a fallback or an exception",
-        "sources": [
-          "MU p.23313"
         ],
         "agreement": "single"
       }

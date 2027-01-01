@@ -55,7 +55,7 @@ const readingRanges = op => readingNames(op).filter(name => name !== 'readings')
 // numbered across the chapter, so replies name occurrences ([id, ..., form]) rather than spellings.
 function notesInput(op, canonical, part = null, focus = null) {
   const start = part ? part.start : 0, end = part ? part.end : canonical.story.length;
-  const {story, ...languagePlan} = op.plan || {}; // the plan's story facts are the writer's only
+  const {story, communicativeGoal, ...languagePlan} = op.plan || {}; // the plan's story facts are the writer's only, its goal the planner's
   return {...op.input, kind:'notes', languagePlan:op.plan ? languagePlan : op.plan, chapter:{title:canonical.title, story:numberedText(canonical.story, op.language, start, end)}, ...(focus ? {focus} : {})};
 }
 const PROGRESSIVE_KINDS = new Set(['create','continue','rewrite']);

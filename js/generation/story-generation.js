@@ -20,6 +20,7 @@ function decodeStory(value) {
 
 // topics: the grammar topics the planner could choose from (js/generation/grammar-topics.js). A focus is dropped unless it is
 // one of the level, one of a level below that the plan lists as a gap, or what the plan says the learner asked for.
+// A communicative goal must be on its list or asked for too; a missing or misshapen one is left out, never an error.
 export function decodePlan(text, language, topics = {}) {
   const base = baseLanguage(language);
   let plan;
@@ -49,5 +50,7 @@ export function decodePlan(text, language, topics = {}) {
   const story = decodeStory(plan.story);
   const has = (items, id) => (items || []).some(item => item?.id === id), gaps = (Array.isArray(plan.gaps) ? plan.gaps : []).map(gap => ({ id: gap?.topic }));
   const allowed = id => id === ASKED || has(topics.level, id) || has(topics.below, id) && has(gaps, id);
-  return { vocabulary, grammar: plan.grammar.filter(item => allowed(item.topic)).map(item => ({ topic: item.topic, focus: item.focus, explanation: item.explanation })), guidance: plan.guidance, ...(story ? { story } : {}) };
+  const goal = plan.communicativeGoal, goalFocus = typeof goal?.focus === 'string' ? goal.focus.trim().slice(0, 300) : '';
+  const communicativeGoal = goalFocus && (goal.topic === ASKED || has(topics.goals, goal.topic)) ? { topic: goal.topic, focus: goalFocus } : null;
+  return { ...(communicativeGoal ? { communicativeGoal } : {}), vocabulary, grammar: plan.grammar.filter(item => allowed(item.topic)).map(item => ({ topic: item.topic, focus: item.focus, explanation: item.explanation })), guidance: plan.guidance, ...(story ? { story } : {}) };
 }

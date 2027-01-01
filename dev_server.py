@@ -527,8 +527,10 @@ class Handler(SimpleHTTPRequestHandler):
                 }
                 words, (focus, explanation) = plans.get(code, plans['de'])
                 topics = request_data.get('grammarTopics') or [{'id': 'asked'}]
+                goals = request_data.get('communicativeGoals')
+                goal = {'topic': goals[0]['id'], 'focus': 'Offline fixture'} if goals else None
                 vocabulary = [{'word': item[0], 'meaning': item[1], **({'reading': item[2]} if len(item) > 2 else {})} for item in words]
-                response_text = json.dumps({'vocabulary': vocabulary, 'grammar': [{'topic': topics[0]['id'], 'focus': focus, 'explanation': explanation}], 'guidance': 'Offline fixture: clear references and contextual support.'}, ensure_ascii=False)
+                response_text = json.dumps({'communicativeGoal': goal, 'vocabulary': vocabulary, 'grammar': [{'topic': topics[0]['id'], 'focus': focus, 'explanation': explanation}], 'guidance': 'Offline fixture: clear references and contextual support.'}, ensure_ascii=False)
             elif request_data.get('kind') in {'polish', 'language-edit'}:
                 response_text = json.dumps({'title': request_data.get('title', ''), 'story': request_data.get('story', '')}, ensure_ascii=False)
             elif request_data.get('kind') == 'readings':

@@ -141,23 +141,30 @@ Do published texts of a level use the structures that the Plan Curricular places
 
 ### Check: the app's lists in published texts
 
-Do published texts use the topics of [`data/grammar-topics/`](../../data/grammar-topics/README.md) at the level they are listed? [`scripts/grammar-levels/topics.py`](../../scripts/grammar-levels/topics.py) counts each topic with spaCy in the levelled texts and graded readers; its first lines define the verdicts, whose limits were set before the first run. After the moves below:
+Do published texts use the topics of [`data/grammar-topics/`](../../data/grammar-topics/README.md) at the level they are listed? [`scripts/grammar-levels/topics.py`](../../scripts/grammar-levels/topics.py) counts each topic with spaCy in the levelled texts and graded readers; its first lines define the verdicts, whose limits were set before the first run. After the moves below and the [removal of rare topics](#check-the-references-and-the-rare-topics):
 
 | Language | Topics | Fits | Used earlier | Used later | Too rare, unclear or not countable |
 | --- | --- | --- | --- | --- | --- |
-| German | 180 | 74 | 43 | 5 | 58 |
-| English | 175 | 63 | 21 | 1 | 90 |
+| German | 167 | 74 | 43 | 5 | 45 |
+| English | 158 | 63 | 21 | 1 | 73 |
 | Spanish | 168 | 60 | 51 | 0 | 57 |
-| French | 176 | 49 | 33 | 4 | 90 |
-| Japanese | 176 | 45 | 3 | 13 | 115 |
-| Russian | 154 | 58 | 58 | 1 | 37 |
+| French | 148 | 49 | 33 | 4 | 62 |
+| Japanese | 172 | 45 | 3 | 13 | 111 |
+| Russian | 136 | 58 | 58 | 1 | 19 |
 
-- **About 45% of the topics cannot be judged**, most of them rare patterns of the upper levels and of Japanese. Their levels rest on the curricula alone.
+- **About 39% of the topics cannot be judged**, most of them rare patterns of the upper levels and of Japanese. Their levels rest on the curricula alone.
 - **Texts use much grammar before it is taught.** "Earlier" is therefore no proof of a wrong level. A topic moved down only when the lower level had at least 10 uses in 5 texts, a source places it there too, and 8 of 10 fresh random uses were right. 26 of 27 passed (German 8, English 9, Spanish 6, French 3); German *da-* and *wo-* compounds did not (6 of 10). This second rule was set after seeing the first results.
 - **Left for teachers:** 136 more topics are used earlier often enough, but no source of the list allows the lower level. 46 of them are Russian, where most topics have one source.
 - **Nothing moved up.** Most late topics are Japanese N5 forms missing from very short N5 readers, or French A1 forms in only 7,000 words.
 - **Stories alone cannot decide.** Graded readers cover all levels only in Japanese, A1 to C1 in Spanish and A1 to B2 in Russian; German has them at A1 and B1, English and French almost none. Exams and website texts fill the rest, so genre affects the counts.
 - **Precision is probably overstated.** Claude Sonnet 5.6 wrote the detectors and judged up to 12 uses of each, correcting them on the same samples; Claude Opus 5.6 read the fresh samples, only for the 27 candidates. Missed uses were not measured. Publishers may follow the same curricula, so agreement is not independent proof.
+
+### Check: the references, and the rare topics
+
+- **References:** on 2027-01-01 AI agents (Claude Sonnet 5.6) looked up all 2,359 references of the 1,029 topics then listed. 1,899 pages list the structure at its level, 409 list only part of it or name it more broadly, 16 references had a wrong page, 9 did not support the topic and 26 could not be opened (the English Grammar Profile and a Madrid curriculum no longer online). Wrong references were corrected or removed. A script found the quoted passage in the source text for 1,509 of the 1,633 quotes it could search; the rest, and the sources without searchable text, were not checked a second time.
+- **What a confirmed reference means:** the source lists the structure. The description of its use is ours, and the Russian standards often name only a category, such as aspect.
+- **Removed:** 80 topics. Six had no source that could be confirmed. The other 74 stood at C1, C2 or N1, rested on one source and had fewer than 5 uses in all published texts of the language (about 89,000 to 328,000 tokens). Below C1 such topics stayed, since they are ordinary grammar that the texts happen to lack. The rule was set after seeing the counts.
+- **What is left:** 949 topics. Two or more sources agree on 422, several sources differ on the level of 261, and 266 have one source. Russian C2 keeps four and French C2 nine.
 
 ### Japanese
 

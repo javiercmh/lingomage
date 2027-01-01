@@ -40,7 +40,7 @@
         "sources": [
           "GSE p.7",
           "GSE p.8",
-          "GESE p.15"
+          "GESE p.13"
         ],
         "agreement": "agree"
       },
@@ -1248,8 +1248,7 @@
         "use": "regret how things are now",
         "sources": [
           "MU p.23178",
-          "CI poster p.4",
-          "GSE p.29"
+          "CI poster p.4"
         ],
         "agreement": "agree"
       },
@@ -1266,19 +1265,11 @@
         "range": "B2-C1"
       },
       {
-        "id": "b2-wish-would",
-        "topic": "Wish and if only + would",
-        "use": "complain and want someone or something to change",
-        "sources": [],
-        "agreement": "estimate"
-      },
-      {
         "id": "b2-would-rather",
         "topic": "Would rather + infinitive, or + subject + past tense",
         "use": "state preferences, also about others' actions",
         "sources": [
           "MU p.23178",
-          "GSE p.28",
           "GSE p.37"
         ],
         "agreement": "agree"
@@ -1379,7 +1370,6 @@
         "use": "add extra information in narration",
         "sources": [
           "MU p.23179",
-          "GSE p.32",
           "GSE p.35"
         ],
         "agreement": "agree"
@@ -1419,8 +1409,7 @@
         "use": "set terms or take precautions",
         "sources": [
           "MU p.23242",
-          "EGP Clauses/conditional",
-          "MU p.23320"
+          "EGP Clauses/conditional"
         ],
         "agreement": "disagree",
         "range": "B2-C2"
@@ -1501,24 +1490,6 @@
         "range": "B2-C1"
       },
       {
-        "id": "c1-were-to",
-        "topic": "If + were to, and if it weren't or hadn't been for",
-        "use": "raise a remote possibility or a decisive factor",
-        "sources": [
-          "MU p.23242"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-but-for",
-        "topic": "But for + noun with a conditional perfect or would",
-        "use": "say what alone prevented another outcome",
-        "sources": [
-          "GSE p.39"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c1-cleft-it",
         "topic": "Cleft sentences with it is or it was ... that or who",
         "use": "single out who or what really mattered",
@@ -1575,25 +1546,6 @@
         "range": "B2-C1"
       },
       {
-        "id": "c1-causative-person",
-        "topic": "Have someone do, and get someone to do",
-        "use": "say one person arranges for another to act",
-        "sources": [
-          "MU p.23245"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-subjunctive-mandative",
-        "topic": "Base-form subjunctive after verbs such as suggest, insist or demand + that",
-        "use": "voice formal demands and proposals",
-        "sources": [
-          "MU p.23241",
-          "MU p.23244"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c1-its-time",
         "topic": "It's time, high time or about time + past tense",
         "use": "urge that something is overdue",
@@ -1621,8 +1573,7 @@
         "topic": "Whoever, whatever, wherever, whenever and however clauses",
         "use": "say that the outcome holds in any case",
         "sources": [
-          "MU p.23242",
-          "GSE p.37"
+          "MU p.23242"
         ],
         "agreement": "disagree",
         "range": "B2-C1"
@@ -1653,7 +1604,7 @@
         "topic": "Should + infinitive for what is probably the case",
         "use": "state a confident expectation",
         "sources": [
-          "MU p.23245"
+          "MU p.23244"
         ],
         "agreement": "single"
       },
@@ -1678,15 +1629,6 @@
         ],
         "agreement": "disagree",
         "range": "B2-C1"
-      },
-      {
-        "id": "c1-reported-no-backshift",
-        "topic": "Reported speech that keeps the original tense",
-        "use": "relay words that still hold true now",
-        "sources": [
-          "MU p.23242"
-        ],
-        "agreement": "single"
       },
       {
         "id": "c1-even-though-whereas",
@@ -1724,34 +1666,6 @@
     ],
     "C2": [
       {
-        "id": "c2-fronting",
-        "topic": "Fronting an object or complement before the subject",
-        "use": "stress or link back to one element",
-        "sources": [
-          "MU p.23313"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-concession-inversion",
-        "topic": "Adjective or adverb + as or though + subject + verb",
-        "use": "concede a quality or effort that changed nothing",
-        "sources": [
-          "MU p.23313",
-          "MU p.23320"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-place-inversion",
-        "topic": "Subject and verb inversion after an opening expression of place",
-        "use": "reveal a person or thing in literary description",
-        "sources": [
-          "MU p.23313"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c2-so-such-inversion",
         "topic": "Opening so + adjective or such + be, with inversion and that",
         "use": "dramatise the force of a feeling or event",
@@ -1761,15 +1675,6 @@
         ],
         "agreement": "disagree",
         "range": "C1-C2"
-      },
-      {
-        "id": "c2-not-a-inversion",
-        "topic": "Opening not a + noun with inversion",
-        "use": "stress that nothing at all happened or was said",
-        "sources": [
-          "MU p.23313"
-        ],
-        "agreement": "single"
       },
       {
         "id": "c2-nor-inversion",
@@ -1861,39 +1766,11 @@
         "agreement": "single"
       },
       {
-        "id": "c2-infinitive-outcome",
-        "topic": "To + infinitive for an unexpected outcome",
-        "use": "reveal what someone discovered on arriving or after",
-        "sources": [
-          "MU p.23318"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c2-formulaic-subjunctive",
         "topic": "Formulaic subjunctive in set expressions of concession and wishing",
         "use": "express resignation or a solemn wish",
         "sources": [
           "MU p.23313",
-          "MU p.23318"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-lest-for-fear",
-        "topic": "Lest, for fear that and in case in formal purpose clauses",
-        "use": "give the fear behind an action",
-        "sources": [
-          "MU p.23318",
-          "MU p.23320"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-would-sooner",
-        "topic": "Would sooner + infinitive, or + subject + past tense",
-        "use": "state a strong or indifferent preference",
-        "sources": [
           "MU p.23318"
         ],
         "agreement": "single"
@@ -1910,45 +1787,9 @@
         "range": "C1-C2"
       },
       {
-        "id": "c2-albeit-notwithstanding",
-        "topic": "Concession with albeit, notwithstanding and much as",
-        "use": "qualify a statement in formal style",
-        "sources": [
-          "MU p.23320"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-as-so",
-        "topic": "As ... , so ... for parallel developments",
-        "use": "draw a solemn or literary parallel",
-        "sources": [
-          "MU p.23320"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-emphatic-question-words",
-        "topic": "Wh-words with -ever or on earth, and how come",
-        "use": "show surprise or annoyance in dialogue",
-        "sources": [
-          "MU p.23314"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c2-exclamative-clauses",
         "topic": "How and what exclamative clauses, also embedded in longer sentences",
         "use": "voice amazement, irony or regret",
-        "sources": [
-          "MU p.23314"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-informal-ellipsis",
-        "topic": "Informal omission of the subject, auxiliary or there is",
-        "use": "write clipped, natural dialogue",
         "sources": [
           "MU p.23314"
         ],

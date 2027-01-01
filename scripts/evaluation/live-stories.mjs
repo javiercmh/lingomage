@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {decodePlan} from '../../js/generation/story-generation.js';
-import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, draftStepInput, editorPlan, languageEditInput, languageEditInstructions, languageGuidance, needsLevelEdit, needsPolish, planInput, planInstructions, polishFindings, polishInput, polishInstructions} from '../../js/generation/prompts.js';
+import {DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, draftStepInput, editorPlan, languageEditInput, languageEditInstructions, languageGuidance, needsLevelEdit, needsPolish, planInput, planInstructions, polishFindings, polishInput, polishInstructions, writerPlan} from '../../js/generation/prompts.js';
 import {grammarTopics, levelCheck} from './level-check.mjs';
 import {parseProseContent, validatePolish, validateProse} from '../../js/generation/learning-validation.js';
 
@@ -80,12 +80,12 @@ async function writeDraftFirst(ask, edit, {id, language, input}, trace) {
 // on this computer and is saved with the story, as in the app. `trace.raw` keeps the last reply for failure logs.
 async function writePlanFirst(ask, {id, language, plan, instructions, input}, trace) {
   const level = input.difficulty, topics = grammarTopics(input.languageCode, level), languagePlan = decodePlan(trace.raw = await ask(plan || planInstructions(regionOf(input), 'en', level), planInput(input, 'create', id, [], topics)), language, topics);
-  const draft = validateProse(parseProseContent(trace.raw = await ask(instructions, {...input, kind: 'create', languagePlan})), language);
+  const draft = validateProse(parseProseContent(trace.raw = await ask(instructions, {...input, kind: 'create', languagePlan: writerPlan(languagePlan)})), language);
   const check = prose => levelCheck({language, input, plan: languagePlan}, prose);
   const before = check(draft), first = {title: draft.title, story: draft.story};
   if (!needsPolish(level, before)) return {languagePlan, ...first, levelCheck: {draft: before?.summary}};
   const findings = polishFindings(level, before);
-  const final = validatePolish(parseProseContent(trace.raw = await ask(polishInstructions(input.language, regionOf(input), level, findings), polishInput(input, languagePlan, first, findings))), first, language, level);
+  const final = validatePolish(parseProseContent(trace.raw = await ask(polishInstructions(input.language, regionOf(input), level, findings), polishInput(input, writerPlan(languagePlan), first, findings))), first, language, level);
   return {languagePlan, draft: first, findings, title: final.title, story: final.story, levelCheck: {draft: before?.summary, final: check(final)?.summary}};
 }
 

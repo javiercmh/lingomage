@@ -759,7 +759,7 @@
           "TRY N4 #92",
           "IRO 初級2 L17",
           "IRO 初級1 L16",
-          "MU p.23128"
+          "MU p.23126"
         ],
         "agreement": "disagree",
         "range": "N4-N3"
@@ -808,7 +808,7 @@
           "TRY N3 #47",
           "IRO 初級2 L4",
           "IRO 初級2 L15",
-          "MU p.23068"
+          "MU p.23069"
         ],
         "agreement": "disagree",
         "range": "N4-N3"
@@ -1946,24 +1946,6 @@
         "agreement": "agree"
       },
       {
-        "id": "n1-nbakari",
-        "topic": "On the verge with ない-stem + んばかり",
-        "use": "describe a gesture or mood about to burst out",
-        "sources": [
-          "TRY N1 #73"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "n1-meku",
-        "topic": "Taking on an air with noun + めく",
-        "use": "suggest a season, mood or tone",
-        "sources": [
-          "TRY N1 #96"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "n1-zukume-mamire",
         "topic": "Saturation with 〜まみれ and 〜ずくめ",
         "use": "describe something covered in or full of one thing",
@@ -2098,16 +2080,6 @@
         "agreement": "agree"
       },
       {
-        "id": "n1-zuniwaokanai",
-        "topic": "Inevitable effect or duty with 〜ずにはおかない and 〜ずにはすまない",
-        "use": "say something is bound to follow or must be done",
-        "sources": [
-          "TRY N1 #32",
-          "TRY N1 #117"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "n1-wo-yoso-ni",
         "topic": "Disregard with 〜をよそに and 〜をものともせず",
         "use": "show defiance of worry or danger",
@@ -2196,16 +2168,6 @@
           "TRY N1 #18"
         ],
         "agreement": "agree"
-      },
-      {
-        "id": "n1-tewa-miseru",
-        "topic": "Forceful resolve with 〜てみせる and defiant 〜てやる",
-        "use": "let a character vow or threaten",
-        "sources": [
-          "TRY N1 #34",
-          "TRY N1 #87"
-        ],
-        "agreement": "single"
       }
     ]
   }

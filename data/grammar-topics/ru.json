@@ -1105,7 +1105,6 @@
         "topic": "Coordination with однако and либо ... либо",
         "use": "mark a formal turn or alternative",
         "sources": [
-          "S5 p.18",
           "S5 p.20"
         ],
         "agreement": "single"
@@ -1124,8 +1123,7 @@
         "topic": "Particles же, лишь, ну, то for emphasis and attitude",
         "use": "give dialogue impatience, doubt or stress",
         "sources": [
-          "S5 p.17",
-          "S5 p.18"
+          "S5 p.17"
         ],
         "agreement": "single"
       },
@@ -1165,8 +1163,7 @@
         "topic": "Infinitive aspect after phase and modal words; нельзя: forbidden or impossible",
         "use": "tell a ban from an impossibility, and starting from doing",
         "sources": [
-          "S6 p.20",
-          "S6 p.21"
+          "S6 p.20"
         ],
         "agreement": "single"
       },
@@ -1180,65 +1177,11 @@
         "agreement": "single"
       },
       {
-        "id": "c1-smotri-ne-perfective",
-        "topic": "смотри(те) не + perfective imperative",
-        "use": "warn against an accidental slip",
-        "sources": [
-          "T3 p.39"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-vzyal-i",
-        "topic": "взять и joined to a second verb in the same form",
-        "use": "show a sudden or unexpected decision",
-        "sources": [
-          "T3 p.39"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-ne-by-infinitive",
-        "topic": "Не + perfective infinitive + бы",
-        "use": "voice a fear that something may go wrong",
-        "sources": [
-          "T3 p.39"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-imperative-obligation",
-        "topic": "Imperative form used for someone's unwanted duty",
-        "use": "complain of having to do something while others do not",
-        "sources": [
-          "T3 p.42"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-infinitive-not-your-place",
-        "topic": "Не + dative + infinitive",
-        "use": "tell someone it is not their place to do something",
-        "sources": [
-          "T3 p.42"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c1-nechego-nekogo",
         "topic": "нечего, некого, некуда, не от кого + infinitive, dative person",
         "use": "say there is nothing to do or no one to turn to",
         "sources": [
           "T3 p.42"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-stoilo-kak",
-        "topic": "стоило + dative + infinitive, как ...",
-        "use": "say a reaction followed the slightest action",
-        "sources": [
-          "T3 p.48"
         ],
         "agreement": "single"
       },
@@ -1249,24 +1192,6 @@
         "sources": [
           "T3 p.49",
           "T3 p.50"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-boyatsya-chtoby-ne",
-        "topic": "чтобы не or как бы не after verbs of fearing",
-        "use": "tell what someone is afraid might happen",
-        "sources": [
-          "T3 p.48"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-to-li-ne-to",
-        "topic": "то ли ..., то ли and не то ..., не то",
-        "use": "leave a narrator unsure between explanations",
-        "sources": [
-          "T3 p.47"
         ],
         "agreement": "single"
       },
@@ -1283,15 +1208,6 @@
         "id": "c1-genitive-material-purpose",
         "topic": "из, для, от + genitive for material, origin and purpose",
         "use": "say what things are made of, from or for",
-        "sources": [
-          "S6 p.17"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-genitive-cause-so",
-        "topic": "с/со + genitive for an extreme cause",
-        "use": "say someone nearly died or acted from a strong state",
         "sources": [
           "S6 p.17"
         ],
@@ -1322,15 +1238,6 @@
         "use": "speak casually about a topic or of striving",
         "sources": [
           "S6 p.17"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-instrumental-route",
-        "topic": "Bare instrumental for the route of movement",
-        "use": "say which way someone went",
-        "sources": [
-          "S6 p.18"
         ],
         "agreement": "single"
       },
@@ -1373,81 +1280,6 @@
       }
     ],
     "C2": [
-      {
-        "id": "c2-past-as-call",
-        "topic": "Perfective plural past used as a call to start a joint action",
-        "use": "have a character rally others into motion",
-        "sources": [
-          "T4 p.37"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-tak-ya-i",
-        "topic": "так + pronoun + и + perfective past, said in irony",
-        "use": "refuse sarcastically to do or believe something",
-        "sources": [
-          "T4 p.37"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-net-net-da-i",
-        "topic": "нет-нет да и + perfective future: aspect for something recurring now and then",
-        "use": "show a habit that keeps breaking through",
-        "sources": [
-          "T4 p.37"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-voz-mi-i",
-        "topic": "возьми и + imperative form used for a past event, whatever the subject",
-        "use": "recount a sudden, unlucky event",
-        "sources": [
-          "T4 p.37"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-stanet-rhetorical",
-        "topic": "стану, станет, станут + infinitive as a rhetorical denial",
-        "use": "scoff at the idea that someone would do something",
-        "sources": [
-          "T4 p.45"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-tak-kak-evaluation",
-        "topic": "Evaluative noun + так + same noun, or noun + как + same noun",
-        "use": "praise something as a true example or call it ordinary",
-        "sources": [
-          "T4 p.46",
-          "T4 p.47"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-tozhe-mne",
-        "topic": "тоже мне + noun and и это ... называется",
-        "use": "voice scorn about a person or thing",
-        "sources": [
-          "T4 p.46",
-          "T4 p.47"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-echo-replies",
-        "topic": "Emphatic replies with ещё какой, ещё бы, ещё чего and чего + infinitive",
-        "use": "agree hotly or reject an idea in dialogue",
-        "sources": [
-          "T4 p.44",
-          "T4 p.47"
-        ],
-        "agreement": "single"
-      },
       {
         "id": "c2-parentheticals-stance",
         "topic": "Parentheticals по-видимому, разумеется, впрочем, пожалуй",

@@ -747,7 +747,7 @@
         "use": "say that things are equal or unequal",
         "sources": [
           "DTZ p.99",
-          "MU p.23103"
+          "MU p.23104"
         ],
         "agreement": "disagree",
         "range": "A2-B1"
@@ -935,7 +935,6 @@
         "use": "tell what happens meanwhile",
         "sources": [
           "ALP p.7",
-          "DTZ p.100",
           "MU p.23166"
         ],
         "agreement": "disagree",
@@ -1503,15 +1502,6 @@
         "agreement": "agree"
       },
       {
-        "id": "c1-futur2-assumption",
-        "topic": "werden + participle II + haben or sein for assumptions about the past",
-        "use": "guess what must have happened",
-        "sources": [
-          "MU p.23226"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c1-sein-zu",
         "topic": "sein + zu + infinitive for what can or must be done",
         "use": "state formal possibility or obligation",
@@ -1568,38 +1558,11 @@
         "agreement": "single"
       },
       {
-        "id": "c1-es-sei-denn",
-        "topic": "es sei denn, (dass) and im Falle, dass",
-        "use": "add an exception or contingency",
-        "sources": [
-          "MU p.23223"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c1-ehe-sobald-solange",
         "topic": "Time clauses with ehe, sobald, solange, gleich nachdem",
         "use": "time events precisely",
         "sources": [
           "MU p.23223"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-verb-first-concession",
-        "topic": "Concessive clause with verb first and auch",
-        "use": "concede a point with emphasis",
-        "sources": [
-          "MU p.23223"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-double-infinitive-order",
-        "topic": "Finite auxiliary before a double infinitive in subordinate clauses",
-        "use": "report doubts about what someone could or would do",
-        "sources": [
-          "MU p.23226"
         ],
         "agreement": "single"
       },
@@ -1700,24 +1663,6 @@
     ],
     "C2": [
       {
-        "id": "c2-konjunktiv1-sustained",
-        "topic": "Extended indirect speech in Konjunktiv I, Konjunktiv II where forms coincide",
-        "use": "report a long account without endorsing it",
-        "sources": [
-          "MU pp.23283-23291"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-reported-requests",
-        "topic": "Reported requests with sollen or mögen in the subjunctive",
-        "use": "retell what someone asked or urged",
-        "sources": [
-          "MU p.23283"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c2-nominalised-clauses",
         "topic": "dass and infinitive clauses turned into noun phrases with genitive or von",
         "use": "voice officials, experts and formal documents",
@@ -1775,24 +1720,6 @@
         "agreement": "agree"
       },
       {
-        "id": "c2-zumal",
-        "topic": "zumal and umso ... als for a reinforcing reason",
-        "use": "add a clinching argument",
-        "sources": [
-          "MU p.23297"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-nested-clauses",
-        "topic": "Several levels of nested subordinate clauses",
-        "use": "render complex reasoning or a winding inner voice",
-        "sources": [
-          "MA pp.173-174"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c2-genitive-objects",
         "topic": "Genitive objects of verbs and adjectives",
         "use": "write in a solemn, legal or literary register",
@@ -1801,15 +1728,6 @@
           "MU p.23290"
         ],
         "agreement": "agree"
-      },
-      {
-        "id": "c2-dessen-deren-clarity",
-        "topic": "dessen and deren instead of possessives to remove ambiguity",
-        "use": "keep apart who owns what between characters",
-        "sources": [
-          "MA pp.173-178"
-        ],
-        "agreement": "single"
       },
       {
         "id": "c2-function-verbs-aspect",
@@ -1848,33 +1766,6 @@
         "agreement": "single"
       },
       {
-        "id": "c2-subjunctive1-directive",
-        "topic": "Konjunktiv I as an impersonal directive with man",
-        "use": "quote old recipes, rules or manuals",
-        "sources": [
-          "MU pp.23290-23291"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-blunt-commands",
-        "topic": "Commands as present statements, with werden, or as bare participle II",
-        "use": "show anger, authority or a military tone",
-        "sources": [
-          "MU pp.23290-23292"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-indirect-requests",
-        "topic": "Veiled requests with man and Konjunktiv II or a polite wenn clause",
-        "use": "hint diplomatically or ironically",
-        "sources": [
-          "MU p.23290"
-        ],
-        "agreement": "single"
-      },
-      {
         "id": "c2-bleibt-zu",
         "topic": "bleibt or es gibt + zu + infinitive",
         "use": "say what is still to be seen or done",
@@ -1898,15 +1789,6 @@
         "use": "play with words and set phrases",
         "sources": [
           "MU p.23287"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c2-particles-expressive",
-        "topic": "Particles erst, bloß, vielleicht, auch in wishes, threats and exclamations",
-        "use": "give speech a sharp emotional edge",
-        "sources": [
-          "MU p.23296"
         ],
         "agreement": "single"
       }

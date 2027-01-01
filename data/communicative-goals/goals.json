@@ -1,0 +1,840 @@
+{
+  "status": "unreviewed",
+  "sources": {
+    "MU": {
+      "name": "Region of Murcia, Decreto 180/2026, BORM 227, communicative functions, one list for all languages (BORM pages)",
+      "url": "https://www.tufuturoempiezahoy.com/wp-content/uploads/2026/10/Modificaci%C3%B3n-decreto.pdf"
+    },
+    "IC": {
+      "name": "Instituto Cervantes, Plan Curricular, functions inventory (section numbers)",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_a1-a2.htm"
+    },
+    "CIP": {
+      "name": "British Council and Eaquals, Core Inventory posters (PDF pages)",
+      "url": "https://www.eaquals.org/wp-content/uploads/Core-Inventory-Posters-2018-update.pdf"
+    },
+    "CI": {
+      "name": "British Council and Eaquals, Core Inventory for General English, functions (printed pages)",
+      "url": "https://www.eaquals.org/wp-content/uploads/EAQUALS_British_Council_Core_Curriculum_April2011.pdf"
+    },
+    "FR": {
+      "name": "Eaquals and CIEP, Inventaire linguistique, Annex E (printed pages)",
+      "url": "https://www.eaquals.org/wp-content/uploads/Inventaire_ONLINE_full.pdf"
+    },
+    "RU": {
+      "name": "Russian state standards for A1 to C1, section 1.1 (printed pages)",
+      "url": "https://test.irlc.msu.ru/wp-content/uploads/2024/08/A1_standart.pdf"
+    },
+    "CV": {
+      "name": "Council of Europe, CEFR Companion Volume, 2020 (printed pages)",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16809ea0d4"
+    },
+    "IR": {
+      "name": "Japan Foundation, Irodori can-do checklists: X = Starter, Y and Z = Elementary 1 and 2 (lessons)",
+      "url": "https://www.irodori.jpf.go.jp/"
+    }
+  },
+  "levels": {
+    "A1": [
+      {
+        "id": "a1-introduce",
+        "goal": "Introduce oneself or someone else",
+        "sources": [
+          "MU p.23025",
+          "IC 5.4",
+          "FR p.56",
+          "RU A1 p.7",
+          "CV p.73"
+        ]
+      },
+      {
+        "id": "a1-get-to-know",
+        "goal": "Ask a new acquaintance about name, origin, home or family and answer the same",
+        "sources": [
+          "MU p.23025",
+          "IC 1.2",
+          "CI p.10",
+          "FR p.56",
+          "IR X L2"
+        ]
+      },
+      {
+        "id": "a1-greet-part",
+        "goal": "Greet someone and say goodbye",
+        "sources": [
+          "MU p.23026",
+          "IC 5.1",
+          "CI p.10",
+          "FR p.56",
+          "RU A1 p.7"
+        ]
+      },
+      {
+        "id": "a1-order-pay",
+        "goal": "Ask for something to eat, drink or buy, and pay",
+        "sources": [
+          "MU p.23026",
+          "IC 4.3",
+          "FR p.56",
+          "CV p.78",
+          "IR X L8"
+        ]
+      },
+      {
+        "id": "a1-find-place",
+        "goal": "Ask where something or someone is and say where",
+        "sources": [
+          "MU p.23025",
+          "CI p.10",
+          "FR p.56",
+          "IR X L7"
+        ]
+      },
+      {
+        "id": "a1-set-time",
+        "goal": "Ask about the time, day or price and agree when to meet",
+        "sources": [
+          "CI p.10",
+          "FR p.56",
+          "IR X L5"
+        ]
+      },
+      {
+        "id": "a1-not-understood",
+        "goal": "Say that one does not understand and ask to hear it again",
+        "sources": [
+          "FR p.56",
+          "RU A1 p.7",
+          "IR X L1"
+        ]
+      },
+      {
+        "id": "a1-thank-apologize",
+        "goal": "Thank someone, or say sorry and accept an apology",
+        "sources": [
+          "MU p.23026",
+          "IC 5.10",
+          "RU A1 p.7",
+          "FR p.56"
+        ]
+      },
+      {
+        "id": "a1-likes",
+        "goal": "Say what one likes or dislikes and ask the other person",
+        "sources": [
+          "MU p.23026",
+          "IC 3.2",
+          "FR p.56",
+          "CV p.74",
+          "IR X L3"
+        ]
+      },
+      {
+        "id": "a1-offer",
+        "goal": "Offer or invite, and accept or decline",
+        "sources": [
+          "MU p.23026",
+          "IC 4.14",
+          "FR p.56",
+          "RU A1 p.7"
+        ]
+      },
+      {
+        "id": "a1-instruct",
+        "goal": "Tell someone in a few words what to do",
+        "sources": [
+          "MU p.23026",
+          "IC 4.1"
+        ]
+      },
+      {
+        "id": "a1-describe",
+        "goal": "Describe a person, a home, a place or a thing",
+        "sources": [
+          "IC 1.3",
+          "FR p.56",
+          "CIP p.1",
+          "CV p.62"
+        ]
+      },
+      {
+        "id": "a1-routine",
+        "goal": "Tell what one does on an ordinary day",
+        "sources": [
+          "MU p.23025",
+          "CI p.10",
+          "FR p.56",
+          "CV p.62",
+          "IR X L5"
+        ]
+      },
+      {
+        "id": "a1-wish-well",
+        "goal": "Congratulate someone or wish them well",
+        "sources": [
+          "MU p.23026",
+          "FR p.56",
+          "IC 5.16"
+        ]
+      }
+    ],
+    "A2": [
+      {
+        "id": "a2-tell-past",
+        "goal": "Tell what happened on a day, a weekend or a trip",
+        "sources": [
+          "MU p.23054",
+          "CI p.10",
+          "FR p.57",
+          "CV p.62",
+          "IR X L9"
+        ]
+      },
+      {
+        "id": "a2-plans",
+        "goal": "Say what one plans or wants to do",
+        "sources": [
+          "MU p.23055",
+          "IC 3.7",
+          "CIP p.2",
+          "FR p.57",
+          "RU A2 p.7"
+        ]
+      },
+      {
+        "id": "a2-arrange",
+        "goal": "Invite someone out and arrange time and place",
+        "sources": [
+          "MU p.23055",
+          "IC 4.14",
+          "CIP p.2",
+          "FR p.57",
+          "CV p.74",
+          "IR Y L4"
+        ]
+      },
+      {
+        "id": "a2-suggest",
+        "goal": "Suggest doing something together and answer a suggestion",
+        "sources": [
+          "MU p.23055",
+          "IC 4.13",
+          "CI p.10",
+          "FR p.57",
+          "CV p.74"
+        ]
+      },
+      {
+        "id": "a2-favor",
+        "goal": "Ask for a favor or offer help",
+        "sources": [
+          "IC 4.2",
+          "FR p.57",
+          "CV p.73"
+        ]
+      },
+      {
+        "id": "a2-permission",
+        "goal": "Ask for permission, and give or refuse it",
+        "sources": [
+          "MU p.23055",
+          "IC 4.8",
+          "RU A2 p.7"
+        ]
+      },
+      {
+        "id": "a2-decline-reason",
+        "goal": "Decline or excuse oneself and say why",
+        "sources": [
+          "MU p.23055",
+          "IC 4.17",
+          "CIP p.2",
+          "FR p.57"
+        ]
+      },
+      {
+        "id": "a2-report-problem",
+        "goal": "Say that something is wrong or missing and get it put right",
+        "sources": [
+          "CV p.78",
+          "IR Z L6"
+        ]
+      },
+      {
+        "id": "a2-get-service",
+        "goal": "Get what one needs in a shop, at a counter or on a journey",
+        "sources": [
+          "IC 4.3",
+          "FR p.57",
+          "CI p.10",
+          "CV p.78",
+          "IR Z L2"
+        ]
+      },
+      {
+        "id": "a2-say-what-hurts",
+        "goal": "Explain what hurts and react to advice",
+        "sources": [
+          "CV p.78",
+          "IR Y L8"
+        ]
+      },
+      {
+        "id": "a2-advise-warn",
+        "goal": "Give someone simple advice or a warning",
+        "sources": [
+          "IC 4.18",
+          "IC 4.19",
+          "FR p.57",
+          "RU A2 p.7",
+          "IR Y L8"
+        ]
+      },
+      {
+        "id": "a2-feelings",
+        "goal": "Ask how someone is and say how one feels",
+        "sources": [
+          "IC 3.11",
+          "MU p.23055",
+          "CIP p.2",
+          "CV p.73"
+        ]
+      },
+      {
+        "id": "a2-simple-opinion",
+        "goal": "Say what one thinks, and agree or disagree simply",
+        "sources": [
+          "MU p.23055",
+          "IC 2.1",
+          "CV p.74"
+        ]
+      },
+      {
+        "id": "a2-compare-choose",
+        "goal": "Compare things or possibilities and choose one",
+        "sources": [
+          "MU p.23055",
+          "IC 3.4",
+          "FR p.57",
+          "CV p.74"
+        ]
+      },
+      {
+        "id": "a2-obligation",
+        "goal": "Say what one must or need not do",
+        "sources": [
+          "CI p.10",
+          "IC 2.17"
+        ]
+      }
+    ],
+    "B1": [
+      {
+        "id": "b1-narrate",
+        "goal": "Tell an experience in order, with one’s own reactions",
+        "sources": [
+          "CV p.62",
+          "CI p.10",
+          "CIP p.3",
+          "FR p.58",
+          "MU p.23089"
+        ]
+      },
+      {
+        "id": "b1-unexpected",
+        "goal": "Report something unexpected, such as an accident or a mishap",
+        "sources": [
+          "CV p.62"
+        ]
+      },
+      {
+        "id": "b1-hopes",
+        "goal": "Talk about a dream, hope or ambition",
+        "sources": [
+          "CV p.62",
+          "CIP p.3",
+          "MU p.23090",
+          "FR p.58",
+          "IC 3.22"
+        ]
+      },
+      {
+        "id": "b1-share-feelings",
+        "goal": "Share a feeling and respond to someone else’s",
+        "sources": [
+          "CV p.73",
+          "CI p.10",
+          "MU p.23090",
+          "RU B1 p.7",
+          "FR p.58"
+        ]
+      },
+      {
+        "id": "b1-comfort",
+        "goal": "Comfort or reassure someone",
+        "sources": [
+          "RU B1 p.7",
+          "MU p.23090",
+          "IC 4.24"
+        ]
+      },
+      {
+        "id": "b1-regret",
+        "goal": "Express regret or disappointment",
+        "sources": [
+          "RU B1 p.7",
+          "MU p.23090"
+        ]
+      },
+      {
+        "id": "b1-fear-relief",
+        "goal": "Express fear, worry or relief",
+        "sources": [
+          "MU p.23090",
+          "IC 3.18",
+          "IC 3.21"
+        ]
+      },
+      {
+        "id": "b1-justify-opinion",
+        "goal": "Explain and justify an opinion, and disagree politely",
+        "sources": [
+          "CIP p.3",
+          "CV p.75",
+          "CI p.10",
+          "FR p.58",
+          "MU p.23089"
+        ]
+      },
+      {
+        "id": "b1-solve-problem",
+        "goal": "Explain a practical problem and find a solution together",
+        "sources": [
+          "CV p.75",
+          "FR p.58"
+        ]
+      },
+      {
+        "id": "b1-complain",
+        "goal": "Make a complaint and say what one expects",
+        "sources": [
+          "CV p.78",
+          "FR p.58"
+        ]
+      },
+      {
+        "id": "b1-promise",
+        "goal": "Promise something or commit to it",
+        "sources": [
+          "MU p.23090",
+          "RU B1 p.7",
+          "IC 4.22"
+        ]
+      },
+      {
+        "id": "b1-forbid-warn",
+        "goal": "Forbid something or warn against it",
+        "sources": [
+          "MU p.23090",
+          "IC 4.11",
+          "IC 4.19",
+          "RU B1 p.7"
+        ]
+      },
+      {
+        "id": "b1-reproach",
+        "goal": "Show disapproval of what someone did, and answer it",
+        "sources": [
+          "RU B1 p.7",
+          "IC 4.21",
+          "MU p.23090"
+        ]
+      },
+      {
+        "id": "b1-remind",
+        "goal": "Remind someone of something, or ask whether they remember",
+        "sources": [
+          "MU p.23090",
+          "RU B1 p.7",
+          "IC 2.24"
+        ]
+      },
+      {
+        "id": "b1-speculate",
+        "goal": "Guess what may have happened and why",
+        "sources": [
+          "MU p.23089",
+          "IC 2.15",
+          "FR p.58"
+        ]
+      },
+      {
+        "id": "b1-encourage",
+        "goal": "Encourage someone who hesitates",
+        "sources": [
+          "IC 4.25"
+        ]
+      },
+      {
+        "id": "b1-pass-on",
+        "goal": "Pass on what someone else said",
+        "sources": [
+          "FR p.58",
+          "IC 6.17"
+        ]
+      }
+    ],
+    "B2": [
+      {
+        "id": "b2-defend-position",
+        "goal": "Defend a position with reasons and answer objections",
+        "sources": [
+          "CI p.11",
+          "CIP p.4",
+          "CV p.75",
+          "FR p.59",
+          "MU p.23149"
+        ]
+      },
+      {
+        "id": "b2-negotiate",
+        "goal": "Negotiate a concession or a way out of a dispute",
+        "sources": [
+          "CV p.78"
+        ]
+      },
+      {
+        "id": "b2-weigh-options",
+        "goal": "Weigh the pros and cons of several options and decide together",
+        "sources": [
+          "CV p.76",
+          "CIP p.4",
+          "FR p.60"
+        ]
+      },
+      {
+        "id": "b2-persuade",
+        "goal": "Persuade someone, or talk them out of something",
+        "sources": [
+          "MU p.23150",
+          "IC 4.25"
+        ]
+      },
+      {
+        "id": "b2-accuse-defend",
+        "goal": "Accuse someone, or defend oneself or someone else",
+        "sources": [
+          "MU p.23150",
+          "RU B2 p.8"
+        ]
+      },
+      {
+        "id": "b2-criticize",
+        "goal": "Criticize someone by saying what they should have done",
+        "sources": [
+          "MU p.23150",
+          "RU B2 p.8",
+          "IC 4.21"
+        ]
+      },
+      {
+        "id": "b2-consequences",
+        "goal": "Warn or threaten with consequences",
+        "sources": [
+          "MU p.23150",
+          "IC 4.20"
+        ]
+      },
+      {
+        "id": "b2-plead",
+        "goal": "Plead or insist when a request is refused",
+        "sources": [
+          "IC 4.5",
+          "IC 4.6",
+          "MU p.23150"
+        ]
+      },
+      {
+        "id": "b2-refuse-firmly",
+        "goal": "Refuse or object firmly",
+        "sources": [
+          "MU p.23150",
+          "RU B2 p.8",
+          "IC 4.12"
+        ]
+      },
+      {
+        "id": "b2-deny",
+        "goal": "Deny or correct a claim, or show that one does not believe it",
+        "sources": [
+          "MU p.23149",
+          "IC 2.11"
+        ]
+      },
+      {
+        "id": "b2-hypothesis",
+        "goal": "Form a hypothesis about causes and test it against the facts",
+        "sources": [
+          "CI p.11",
+          "FR p.60",
+          "MU p.23149",
+          "CV p.75"
+        ]
+      },
+      {
+        "id": "b2-personal-meaning",
+        "goal": "Tell an event and what it meant to oneself",
+        "sources": [
+          "CV p.73",
+          "CI p.11",
+          "FR p.59"
+        ]
+      },
+      {
+        "id": "b2-condole",
+        "goal": "Console someone after a loss or a failure",
+        "sources": [
+          "MU p.23150",
+          "RU B2 p.7"
+        ]
+      },
+      {
+        "id": "b2-praise",
+        "goal": "Praise or compliment someone and say for what",
+        "sources": [
+          "MU p.23150",
+          "RU B2 p.8"
+        ]
+      },
+      {
+        "id": "b2-frustration",
+        "goal": "Express frustration or resignation",
+        "sources": [
+          "IC 3.16",
+          "IC 3.24",
+          "RU B2 p.9"
+        ]
+      },
+      {
+        "id": "b2-steer-talk",
+        "goal": "Steer a conversation: digress, return to the point, bring someone in",
+        "sources": [
+          "IC 6.18",
+          "CI p.11",
+          "FR p.59",
+          "CV p.76"
+        ]
+      },
+      {
+        "id": "b2-guarantee",
+        "goal": "Dispel someone’s doubts by giving assurances",
+        "sources": [
+          "RU B2 p.8",
+          "IC 4.22"
+        ]
+      }
+    ],
+    "C1": [
+      {
+        "id": "c1-diplomatic",
+        "goal": "Disagree or criticize with tact",
+        "sources": [
+          "CV p.75",
+          "IC 2.10",
+          "IC 2.12"
+        ]
+      },
+      {
+        "id": "c1-concede-rebut",
+        "goal": "Concede a point and then counter the argument",
+        "sources": [
+          "CI p.11",
+          "CV p.75",
+          "IC 2.12"
+        ]
+      },
+      {
+        "id": "c1-argue-case",
+        "goal": "Argue a case step by step before people who decide",
+        "sources": [
+          "CI p.11",
+          "CIP p.5",
+          "CV p.75",
+          "FR p.61"
+        ]
+      },
+      {
+        "id": "c1-sensitive-deal",
+        "goal": "Negotiate who is to blame and what is owed",
+        "sources": [
+          "CV p.78"
+        ]
+      },
+      {
+        "id": "c1-conditions",
+        "goal": "Agree only with reservations or on conditions",
+        "sources": [
+          "CV p.73",
+          "MU p.23205"
+        ]
+      },
+      {
+        "id": "c1-hint",
+        "goal": "Hint at something, joke or speak indirectly",
+        "sources": [
+          "CV p.73",
+          "MU p.23205"
+        ]
+      },
+      {
+        "id": "c1-change-register",
+        "goal": "Change how formal one is as a relationship changes",
+        "sources": [
+          "CIP p.5",
+          "RU C1 p.7",
+          "MU p.23205"
+        ]
+      },
+      {
+        "id": "c1-win-trust",
+        "goal": "Win someone’s trust with sympathetic questions and remarks",
+        "sources": [
+          "CV p.73",
+          "RU C1 p.7"
+        ]
+      },
+      {
+        "id": "c1-admit",
+        "goal": "Admit a mistake",
+        "sources": [
+          "RU C1 p.8",
+          "MU p.23206"
+        ]
+      },
+      {
+        "id": "c1-evade",
+        "goal": "Avoid an answer or a request without openly refusing",
+        "sources": [
+          "RU C1 p.8"
+        ]
+      },
+      {
+        "id": "c1-suspect",
+        "goal": "Voice a suspicion, or justify oneself against one",
+        "sources": [
+          "RU C1 p.9",
+          "MU p.23206"
+        ]
+      },
+      {
+        "id": "c1-mixed-feelings",
+        "goal": "Express finer feelings such as resentment, shame or resignation",
+        "sources": [
+          "MU p.23206",
+          "IC 3.24"
+        ]
+      },
+      {
+        "id": "c1-hedge",
+        "goal": "Give a cautious opinion, graded by how sure one is",
+        "sources": [
+          "CI p.11",
+          "IC 2.2",
+          "IC 2.13"
+        ]
+      },
+      {
+        "id": "c1-weave-story",
+        "goal": "Tell a story with side threads that come together at the end",
+        "sources": [
+          "CV p.62",
+          "CV p.67"
+        ]
+      },
+      {
+        "id": "c1-mediate",
+        "goal": "Present several points of view and lead a group to a decision",
+        "sources": [
+          "CV p.76",
+          "FR p.61",
+          "CIP p.5"
+        ]
+      }
+    ],
+    "C2": [
+      {
+        "id": "c2-delicate",
+        "goal": "Raise a delicate matter without embarrassing anyone",
+        "sources": [
+          "CV p.75"
+        ]
+      },
+      {
+        "id": "c2-hostile-questions",
+        "goal": "Hold one’s own against hostile questions",
+        "sources": [
+          "CV p.76"
+        ]
+      },
+      {
+        "id": "c2-win-over",
+        "goal": "Win over someone opposed with a finely shaded argument",
+        "sources": [
+          "CV p.76"
+        ]
+      },
+      {
+        "id": "c2-memorable",
+        "goal": "Tell or describe something memorably, with humor and idiom",
+        "sources": [
+          "CV p.62",
+          "CV p.67"
+        ]
+      },
+      {
+        "id": "c2-advice-experience",
+        "goal": "Give advice from experience, with reservations about it",
+        "sources": [
+          "IC 4.18"
+        ]
+      },
+      {
+        "id": "c2-solemn-plea",
+        "goal": "Make a solemn or very intense plea",
+        "sources": [
+          "IC 4.5",
+          "MU p.23268"
+        ]
+      },
+      {
+        "id": "c2-intimate-comfort",
+        "goal": "Soothe someone close in intimate, colloquial speech",
+        "sources": [
+          "IC 4.24"
+        ]
+      },
+      {
+        "id": "c2-beyond-words",
+        "goal": "Express admiration, shame or remorse that is hard to put into words",
+        "sources": [
+          "IC 3.25"
+        ]
+      },
+      {
+        "id": "c2-offended",
+        "goal": "Tell someone openly that one feels hurt, and why",
+        "sources": [
+          "IC 4.21"
+        ]
+      },
+      {
+        "id": "c2-formal-commitment",
+        "goal": "Make a formal commitment or give an official warning",
+        "sources": [
+          "IC 4.20",
+          "IC 4.22"
+        ]
+      }
+    ]
+  }
+}
