@@ -95,6 +95,25 @@ Question: does the length hold when the draft is no longer asked to stay in one 
 
 Limits: one story or edit per case; read by Claude Opus 5.6, which knew which side was new; no native reader. The finished prompt also names the region and sends the plan without the scene text; neither was part of this test.
 
+## Showing the goal in a planned event (2027-01-01)
+
+Question: from B2 and N2, the plan is asked to let one event show its [communicative goal](../../research/communicative-goals.md). Does that make stories flatter or more like a textbook, as the goals in the draft request did ([below](#communicative-goals-in-the-draft-request-2027-01-01))? GPT-6.2 Sol (low) wrote 33 pairs at B2 to C2, N2 and N1, mostly two of three test topics (rain, phone, bus) per language and level, with that sentence and without it. Both plans choose a goal, and words and grammar for it. Gemini 4 Neon judged the finished stories without labels, each pair in both orders.
+
+| Verdicts (of 66) | With the sentence | Without | Tie |
+| --- | --- | --- | --- |
+| Better overall | 35 | 31 | 0 |
+| More engaging | 33 | 33 | 0 |
+| Flatter | 32 | 33 | 1 |
+| More like a textbook dialogue | 30 | 34 | 2 |
+| More natural | 36 | 30 | 0 |
+| Pairs won in both orders (of 33) | 17 | 15 | 1 split |
+
+- **No difference found,** at any level; the sentence stays.
+- **Live plans follow the lists:** all 66 chose a goal of the level, and none marked grammar as asked for by the learner. In 26 of 33 pairs both plans chose the same goal.
+- **Goals repeat on these topics:** testing a guess and weighing options at B2, admitting a mistake at C1. Three topics cannot show how varied the choice is.
+
+Limits: one story model, one AI judge, one story per case, no native reader. Whether the planned goal is in the finished story was checked for 20 of the 66 only, because the plan allowance ran out. Later chapters were not tried, and neither was the whole change against the stories from before it.
+
 ## Communicative goals in the draft request (2027-01-01)
 
 Question: does a plain draft (A1 to B1, N5 to N3) get flatter when the request also lists the [communicative goals](../../research/communicative-goals.md) of the level and asks to let one happen if it grows out of the prompt? Each of six languages at three levels, with the goals and without, otherwise the same request: GPT-6.2 Sol on rain, phone and bus (54 pairs), Gemini 4 Neon on phone and bus (36 pairs). Drafts only, before any edit. Each pair was judged twice without labels and in both orders by the other model.
