@@ -88,7 +88,7 @@ function mergeFixture(change=()=>{}) {
   assert.equal(saved.learnerProfiles.de,longProfile,'untouched legacy text is not truncated');assert.equal(saved.learnerProfiles.pt,'future');
   assert.equal(saved.languageExpectations.pt,'tu');
   assert.deepEqual(saved.languageOrder,['pt','ja','de','sv'],'unknown codes keep their place');
-  assert.deepEqual(saved.readingPreferences,{fontSize:12,speechRate:1.15,futurePreference:7,furigana:false});
+  assert.deepEqual(saved.readingPreferences,{fontSize:12,speechRate:1.15,futurePreference:7,furigana:false,kanaIdeas:false});
   assert.equal(live.standardizedLevels.ja,undefined,'retired and future values never become active runtime settings');
   assert.equal(live.readerFontSize,15);
 }

@@ -37,12 +37,12 @@ assert.deepEqual(defs.standardizedLevels.ja.levels.map(x=>x.id),['N5','N4','N3',
 })().catch(error=>{console.error(error);process.exitCode=1;});
 {
   const html = fs.readFileSync('index.html', 'utf8'), form = html.slice(html.indexOf('id="story-form"'), html.indexOf('</form>'));
-  const order = ['id="create-language-chips"', 'id="create-levels"', 'id="topic"', 'id="story-ideas"', 'id="language-setup"', 'id="generate"'].map(part => form.indexOf(part));
-  assert.ok(order.every((at, index) => at > (order[index - 1] ?? 0)), 'Create: language, level, story idea, ideas, setup notice, Generate');
-  const topicGroup = form.slice(form.indexOf('for="topic"'), form.indexOf('id="story-ideas"'));
+  const order = ['id="create-language-chips"', 'id="create-levels"', 'id="story-ideas"', 'id="topic"', 'id="language-setup"', 'id="generate"'].map(part => form.indexOf(part));
+  assert.ok(order.every((at, index) => at > (order[index - 1] ?? 0)), 'Create: language, level, ideas, story field, setup notice, Generate');
+  const topicGroup = form.slice(form.indexOf('for="topic"'), form.indexOf('id="language-setup"'));
   assert.ok(topicGroup.includes('id="input-language-note"'), 'language-input note stays inside the story idea group');
   assert.ok(!html.includes('practice-input') && !html.includes('Topics to explore'), 'topics merged into the story idea field');
   assert.equal((html.match(/id="form-error"/g) || []).length, 1);
   assert.ok(!html.includes('Story length') && !/scope/i.test(html), 'one length for every chapter: nothing to choose in Create or Continue');
-  console.log('PASS Create form: language and level before the story idea, no length to choose, single story idea and topics field');
+  console.log('PASS Create form: language, level and ideas before the story field, no length to choose, single story idea and topics field');
 }

@@ -85,6 +85,16 @@ export const cefrLevel = level => JLPT[level] || level;
 // How a level is written on screen. Japanese C2 reads N1+; its saved and prompted ID stays C2 (docs/languages/japanese.md).
 export const levelName = (language, level) => level === 'C2' && String(language || '').startsWith('ja') ? 'N1+' : level || '';
 
+// The ideas in the languages that can be learned: the same wordings as in the interface catalogs, loaded when needed.
+const catalogs = { en: {} };
+const baseOf = language => String(language || '').split('-')[0];
+export async function loadIdeaWordings(language) {
+  const code = baseOf(language);
+  if (code && !catalogs[code]) catalogs[code] = (await import(`../i18n/${code}.js`)).default;
+}
+// An idea in a loaded language, else null.
+export const ideaWording = (language, text) => catalogs[baseOf(language)] ? catalogs[baseOf(language)][text] || text : null;
+
 export function ideasFor(level) {
   return Object.entries(STORY_IDEAS[cefrLevel(level)] || {}).flatMap(([theme, ideas]) => ideas.map(text => ({ theme, text })));
 }

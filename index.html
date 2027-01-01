@@ -12,7 +12,7 @@
   <main class="app-shell">
     <header class="topbar">
       <h1>New story</h1>
-      <button id="import-story" class="topbar-action" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="sr-only">Import</span><small id="import-story-subtitle" class="helper"></small></button>
+      <button id="import-story" class="topbar-action" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Import</span><small id="import-story-subtitle" class="helper"></small></button>
     </header>
 
     <aside id="storage-recovery" class="panel storage-recovery" role="alert" aria-labelledby="storage-recovery-title" hidden>
@@ -28,26 +28,27 @@
           <p id="ai-setup-card-text" class="helper"></p>
           <div class="language-setup-actions"><button id="ai-setup-card-open" class="primary-btn" type="button"></button></div>
         </aside>
-        <div class="create-part">
+        <div id="create-summary" class="create-part create-summary" hidden><span id="create-summary-text"></span><button id="create-change" class="create-link" type="button" aria-expanded="false" aria-controls="create-language-part create-level-part">Change</button></div>
+        <div id="create-language-part" class="create-part">
           <h2 id="create-languages-label" class="create-label">Language</h2>
           <div class="create-scroll"><div id="create-language-chips" class="create-chips" role="group" aria-labelledby="create-languages-label"></div><button id="create-languages-manage" class="create-chip create-chip-icon" type="button" aria-label="My languages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
           <select id="language" hidden></select>
         </div>
-        <div class="create-part">
+        <div id="create-level-part" class="create-part">
           <div class="create-head"><h2 id="create-levels-label" class="create-label">Level</h2><p id="create-level-note" class="helper" aria-live="polite"></p></div>
           <div id="create-levels" class="create-levels" role="group" aria-labelledby="create-levels-label" aria-describedby="difficulty-error"></div>
           <select id="difficulty" hidden></select>
           <p id="difficulty-error" class="form-error field-error" role="alert"></p>
         </div>
-        <div class="create-part">
-          <div class="create-head"><label class="create-label" for="topic">What’s your story about?</label><button id="topic-undo" class="create-link" type="button" hidden>Undo</button></div>
-          <p id="input-language-note" class="sr-only">Describe it in any language, or leave it blank.</p><p id="topic-replaced" class="sr-only" role="status"></p>
-          <textarea id="topic" class="field story-brief" maxlength="1200" rows="2" aria-describedby="input-language-note" placeholder="A cozy mystery in a mountain hut"></textarea>
-        </div>
         <section id="story-ideas" class="create-part" aria-labelledby="story-ideas-title" hidden>
-          <div class="create-head"><h2 id="story-ideas-title" class="create-label">Or start from an idea</h2><button id="story-ideas-more" class="create-link" type="button" aria-label="Other ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4l1.7-2M20 20v-5h-5"/></svg></button></div>
+          <div class="create-head"><h2 id="story-ideas-title" class="create-label">Start from an idea</h2><button id="story-ideas-more" class="create-link" type="button" aria-label="Other ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4l1.7-2M20 20v-5h-5"/></svg></button></div>
           <div id="story-ideas-list" class="create-scroll"></div>
         </section>
+        <div class="create-part">
+          <div class="create-head"><label id="topic-label" class="create-label" for="topic">What’s your story about?</label><span class="create-links"><button id="topic-undo" class="create-link" type="button" hidden>Undo</button><button id="topic-back" class="create-link" type="button" hidden>Other ideas</button></span></div>
+          <p id="input-language-note" class="sr-only">Describe it in any language, or leave it blank.</p><p id="topic-replaced" class="sr-only" role="status"></p>
+          <div class="topic-card"><div id="topic-idea" class="topic-idea" hidden></div><textarea id="topic" class="field story-brief" maxlength="1200" rows="2" aria-describedby="topic-idea input-language-note" placeholder="A cozy mystery in a mountain hut"></textarea><div id="topic-script" class="topic-script" role="group" aria-label="Kanji or kana" hidden><button id="topic-kanji" type="button" lang="ja">漢字</button><button id="topic-kana" type="button" lang="ja">かな</button></div></div>
+        </div>
         <aside id="language-setup" class="language-setup" aria-label="Learning preferences" hidden>
           <p class="field-label">Make stories fit your practice</p>
           <p class="helper">Choose your learning languages and reading levels in My languages to help tailor new stories.</p>
@@ -56,7 +57,7 @@
         <section id="checkpoint-recovery-create" class="recovery-panel" hidden></section>
         <p id="form-error" class="form-error" role="alert"></p><button id="form-ai-setup" class="secondary-btn ai-setup-btn" type="button" hidden>Set up AI</button>
         <div id="create-error-details"></div>
-        <button id="generate" class="primary-btn generate-btn" type="submit"><span id="generate-label">Generate story</span></button>
+        <button id="generate" class="primary-btn generate-btn" type="submit">Generate story</button>
         <p id="create-ai-note" class="usage-note" hidden></p>
       </form>
       <section id="generation-recovery-create" class="panel recovery-panel" aria-live="polite" hidden></section>

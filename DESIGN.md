@@ -108,10 +108,12 @@ Only the intent of each screen. If a rule applies to more than one, it belongs a
 ### Create
 
 - One question, one optional text field and one main action, on one screen without scrolling.
+- Ideas come first, then the learner's own words. Picking an idea starts the text in the language being learned, with its meaning in the App language beside it, so making it personal is already practice.
+- Once an idea is picked, what was already decided folds into one line that can be opened again, and everything else leaves. Going back loses nothing.
 - Every part has the same form: a short label, then one control. No borders and no helper text that is not needed.
-- Language and level come before the topic, each changed in one place, with a few words on what the level means. The main action repeats both, so it is clear that the level is the story's. Something missing is pointed out before the learner presses Generate.
-- A learner without an idea gets a few to choose from. Each has a simple flat drawing on a colored card; these colors are decoration and carry no meaning. They stay visible while the learner writes, and an idea that replaces the learner's own text can be undone. They never push the main action off the screen.
-- Importing a story is a quiet action in the header.
+- Language and level come before the topic, each changed in one place, with a few words on what the level means. Something missing is pointed out before the learner presses Generate.
+- A learner without an idea gets a few to choose from. Each has a simple flat drawing on a colored card; these colors are decoration and carry no meaning. All cards and drawings have the same height. An idea that replaces the learner's own text can be undone. They never push the main action off the screen.
+- Importing a story is a quiet, labeled action in the header, shown only before an idea is picked.
 
 ### Library
 

@@ -49,9 +49,9 @@ document.querySelector('#run').addEventListener('click',async event=>{
   assert(!/user-scalable=no|maximum-scale=1(?:,|$)/.test(viewport),'Zoom remains restricted');
   pass('Page allows browser zoom');
   assert(doc().querySelector('.topbar #import-story')?.offsetParent && !field('import-story-subtitle').textContent,'Import is missing from the Create header');
-  const generateLabel=()=>field('generate-label').textContent;
-  assert(!field('difficulty').value && field('story-ideas').hidden && !/·/.test(generateLabel()),'Create does not wait for a level');
-  change('difficulty','A1');assert(!field('story-ideas').hidden && /A1$/.test(generateLabel()),'A chosen level does not reach the ideas and Generate');change('difficulty','');
+  const summary=()=>field('create-summary-text').textContent;
+  assert(!field('difficulty').value && field('story-ideas').hidden && !/·/.test(summary()),'Create does not wait for a level');
+  change('difficulty','A1');assert(!field('story-ideas').hidden && /A1$/.test(summary()),'A chosen level does not reach the ideas and the summary');change('difficulty','');
   field('import-story').click();assert(field('import-dialog').open,'Import did not open from the header');field('import-close').click();
   pass('Create names a missing level and imports from the header');
   for(const language of ['de','ja','ru','es-CL']){

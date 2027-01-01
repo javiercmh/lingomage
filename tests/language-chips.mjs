@@ -7,17 +7,17 @@ const boot = targetLanguages => bootApp({ files: { 'data/settings.json': JSON.st
 const chips = app => app.el('create-language-chips').children;
 const chosen = app => chips(app).filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.code);
 const find = (node, id) => { for (const child of node.children || []) { const found = child.id === id ? child : find(child, id); if (found) return found; } return null; };
-const label = app => app.el('generate-label').textContent;
+const label = app => app.el('create-summary-text').textContent;
 
 {
   const app = await boot({ en: 'enabled', fr: 'enabled' });
   assert.deepEqual(chips(app).map(button => button.dataset.code).sort(), ['en', 'fr']);
   const choose = (id, value) => { app.el(id).value = value; app.dispatch(id, 'change'); };
-  choose('language', 'fr'); assert.deepEqual(chosen(app), ['fr']); assert.equal(label(app), 'Generate story · French B1');
-  choose('difficulty', 'C1'); assert.equal(label(app), 'Generate story · French C1');
-  choose('language', 'en'); assert.deepEqual(chosen(app), ['en']); assert.equal(label(app), 'Generate story · English A2');
+  choose('language', 'fr'); assert.deepEqual(chosen(app), ['fr']); assert.equal(label(app), 'French · B1');
+  choose('difficulty', 'C1'); assert.equal(label(app), 'French · C1');
+  choose('language', 'en'); assert.deepEqual(chosen(app), ['en']); assert.equal(label(app), 'English · A2');
   choose('language', 'fr'); assert.equal(app.el('difficulty').value, 'B1', 'the saved level did not change');
-  choose('difficulty', ''); assert.equal(label(app), 'Generate story');
+  choose('difficulty', ''); assert.equal(label(app), 'French', 'no level yet');
 }
 assert.deepEqual(chosen(await boot({ fr: 'enabled' })), ['fr'], 'a single language is shown too');
 assert.equal(chips(await boot({})).length, 6, 'without My languages, every language can be chosen');
@@ -28,7 +28,7 @@ assert.equal(chips(await boot({})).length, 6, 'without My languages, every langu
   assert.equal(app.el('difficulty').disabled, true);
   const saved = find(app.el('target-language-options'), 'starting-point-fr'); saved.value = 'A2'; saved.handlers.change.forEach(handler => handler());
   assert.equal(JSON.parse(app.file('data/settings.json')).standardizedLevels.fr, 'A2', 'the new level is saved');
-  assert.equal(label(app), 'Generate story · French B1', 'Create keeps the level of the unfinished story');
+  assert.equal(label(app), 'French · B1', 'Create keeps the level of the unfinished story');
   assert.ok(app.el('create-levels').children.every(button => button.disabled), 'the level buttons stay locked');
 }
 console.log('language chips tests passed');

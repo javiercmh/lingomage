@@ -99,7 +99,7 @@ const state = {
   languageExpectations: {}, languageLocales: {}, languageSetupDismissed: false, providerId: '', model: '', lightModel: '',
   photoModel: '', imagesSupported: false, deviceTextRecognition: false, lightTasks: null, splitNotes: true, concurrentRequests: true,
   pullToCheckUpdates: true, noteDensity: DEFAULT_NOTE_DENSITY, retryBrokenReplies: true, notifyWhenReady: false, backgroundStoryContext: true, aiNoticeSeen: false, weeklyReadingDays: 0, readingReminder: null,
-  shareVocabularyNotes: false, readerFontSize: 19, furigana: true, speechRate: 1,
+  shareVocabularyNotes: false, readerFontSize: 19, furigana: true, kanaIdeas: false, speechRate: 1,
   // First launch: '' not started, 'story' in the tutorial, 'done'. aiConnected is null until the host has answered.
   onboarding: '', aiConnected: null,
   // AI models offered by the host
@@ -219,7 +219,7 @@ function storyInput() {
   const language = $('language').value, locale = selectedLocale(language, state.languageLocales), difficulty = $('difficulty').value;
   const level = levelDefinition(language, difficulty);
   if (!level) throw new Error('Choose a reading level before generating.');
-  return JSON.stringify({ language: LANGUAGES[language], languageCode: locale, difficulty, framework: LEVELS[language].framework, levelDescription: level.guide, readingStartingPoint: state.standardizedLevels[language] || difficulty, readingSelfReport: level.description, languageExpectations: state.languageExpectations[language] || '', scope: CHAPTER_SCOPE, scopeDescription: scopeGuide(locale, difficulty), profileVersion: PROFILE_DEFINITIONS.version, topic: $('topic').value.trim(), practice: '' });
+  return JSON.stringify({ language: LANGUAGES[language], languageCode: locale, difficulty, framework: LEVELS[language].framework, levelDescription: level.guide, readingStartingPoint: state.standardizedLevels[language] || difficulty, readingSelfReport: level.description, languageExpectations: state.languageExpectations[language] || '', scope: CHAPTER_SCOPE, scopeDescription: scopeGuide(locale, difficulty), profileVersion: PROFILE_DEFINITIONS.version, topic: storyTopic(), practice: '' });
 }
 // What a level means, in a few words: short forms of the descriptions in data/learning-profiles.json.
 function levelNote(level) {
@@ -243,7 +243,7 @@ function syncCreateChoices() {
   }
   for (const button of $('create-levels').children) button.setAttribute('aria-pressed', String(button.dataset.level === level));
   $('create-level-note').textContent = levelNote(level); $('create-level-note').classList.toggle('is-missing', !level);
-  $('generate-label').textContent = level ? t('Generate story · {language} {level}', { language: LANGUAGE_LABELS[language], level: levelName(language, level) }) : t('Generate story');
+  $('create-summary-text').textContent = [LANGUAGE_LABELS[language], levelName(language, level)].filter(Boolean).join(' · ');
   renderStoryIdeas();
 }
 // Create's language and level are rows of buttons over a hidden select, which holds the value.
@@ -832,7 +832,7 @@ const {
   trySaveSettings: () => trySaveSettings(), syncReminders: () => readingReminders.sync(), syncStories: () => syncStoryRecord(true), usage, wordHelp: { panel: card => wordHelp.panel(card), sentence: (entry, code) => wordHelp.sentence(entry, code) },
   writeWithWords: (...args) => writeWithWords(...args)
 });
-const { renderStoryIdeas } = createStoryIdeas({ $, state });
+const { closeIdea, ideaOpen, renderStoryIdeas, storyTopic } = createStoryIdeas({ $, state, trySaveSettings: () => trySaveSettings() });
 const { renderInsights, stopInsights } = createInsightsView({
   $, LANGUAGES: LANGUAGE_LABELS, openLanguages: languagesPage.openLanguages, readFile, setView, signals, state, usage
 });
@@ -1116,6 +1116,7 @@ const settings = workspaceStorage.load('data/settings.json').value; state.provid
 state.appLanguage = settings.appLanguage || 'en'; state.explanationLanguage = settings.explanationLanguage || 'app';
 state.theme = normalizeTheme(settings.theme);
 state.furigana = settings.readingPreferences?.furigana !== false;
+state.kanaIdeas = settings.readingPreferences?.kanaIdeas === true;
 state.readerFontSize = Math.max(15, Math.min(30, Number(settings.readingPreferences?.fontSize) || 19));
 state.speechRate = SPEECH_RATES.includes(Number(settings.readingPreferences?.speechRate)) ? Number(settings.readingPreferences.speechRate) : 1;
 state.backgroundStoryContext = settings.backgroundStoryContext !== false;
@@ -1190,7 +1191,7 @@ const backNavigation = createBackNavigation({
   readerOpen: () => $('reader-dialog').open || Boolean(state.readerHistoryEntry),
   currentView: activeView,
   // Create is the main screen: from any other one, Back returns there before it closes the app.
-  isOpen: () => Boolean(openDialog() || onboarding.canGoBack() || state.storyMenu || state.storySelectionMode || (activeView() || 'create') !== 'create'),
+  isOpen: () => Boolean(openDialog() || onboarding.canGoBack() || state.storyMenu || state.storySelectionMode || (activeView() || 'create') !== 'create' || ideaOpen()),
   closeTop() {
     const dialog = openDialog();
     if (dialog) cancelDialog(dialog);
@@ -1199,7 +1200,8 @@ const backNavigation = createBackNavigation({
     else if (state.storySelectionMode) leaveStorySelection(true);
     else if (settingsOpen()) $('settings-back').click();
     else if (activeView() === 'insights') $('insights-back').click();
-    else setView('create');
+    else if ((activeView() || 'create') !== 'create') setView('create');
+    else closeIdea();
   }
 });
 new MutationObserver(backNavigation.schedule).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });
