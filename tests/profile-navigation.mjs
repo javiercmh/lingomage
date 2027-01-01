@@ -33,7 +33,7 @@ assert.match(appJs, /name === 'settings' \|\| name === 'insights' \? 'profile'/,
   const dom = stubDom();
   const opened = [];
   createModelSettings(deps({ $: dom.$, openLanguages(view, trigger) { opened.push([view, trigger.id]); } }, { strict: true }));
-  const links = ['language-settings-open', 'create-languages-manage', 'create-languages-footer-link'];
+  const links = ['language-settings-open', 'create-languages-manage'];
   for (const id of links) await dom.$(id).dispatch('click');
   assert.deepEqual(opened, links.map(id => ['create', id]), 'the Create links open My languages and remember where from');
 }
@@ -49,16 +49,16 @@ assert.match(appJs, /name === 'settings' \|\| name === 'insights' \? 'profile'/,
   const trigger = dom.$('profile-languages-link');
   trigger.getClientRects = () => [{}];
   let focused = null;
-  for (const id of ['profile-languages-link', 'create-story-settings']) dom.$(id).focus = () => { focused = id; };
+  for (const id of ['profile-languages-link', 'create-languages-manage']) dom.$(id).focus = () => { focused = id; };
   page.openLanguages('profile', trigger);
   assert.equal(page.originView(), 'profile');
   calls.length = 0;
   assert.equal(page.returnToOrigin(), true);
   assert.deepEqual(calls, [['page', 'overview'], ['view', 'profile'], ['scroll', 480]]);
   assert.equal(focused, 'profile-languages-link', 'focus returns to the link');
-  page.openLanguages('create', dom.$('create-languages-footer-link'));
+  page.openLanguages('create', dom.$('language-settings-open'));
   page.returnToOrigin();
-  assert.equal(focused, 'create-story-settings', 'a link that is gone hands focus to Story settings');
+  assert.equal(focused, 'create-languages-manage', 'a link that is gone hands focus to My languages');
   dom.$('insights-title').focus = () => { focused = 'insights-title'; };
   page.openLanguages('insights', dom.$('insights-hidden-languages'));
   page.returnToOrigin();
@@ -77,7 +77,7 @@ assert.match(appJs, /name === 'settings' \|\| name === 'insights' \? 'profile'/,
     LANGUAGES: { ja: 'Japanese' },
     state: { stories: [], readerEditDraft: null },
     runtime: { pipeline: { records: [op], busy: false }, readerGeneration: null, backgroundRun: null },
-    renderChapterNotes() {}, renderChapterBrief() {}, renderReaderGeneration() {}
+    renderChapterNotes() {}, renderChapterBrief() {}, renderReaderGeneration() {}, renderStoryIdeas() {}
   }, { strict: true }));
   renderCheckpointRecovery();
   assert.equal(dom.$('checkpoint-recovery-profile').hidden, false, 'checkpoint recovery renders in Profile');

@@ -17,7 +17,7 @@ import { editEffort, storyEffort } from '../core/model-suggestions.js';
 export function createCheckpointRecovery({
   $, aiSession, editRequest, closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
   isViewingChapter, LANGUAGES, notesProgressMessage, notifyStopped, paintProgress, PROFILE_DEFINITIONS,
-  renderChapterNotes = () => {}, renderChapterRequest, renderReaderGeneration, revealCard, runtime, setReaderGeneration,
+  renderChapterNotes = () => {}, renderChapterRequest, renderReaderGeneration, renderStoryIdeas, revealCard, runtime, setReaderGeneration,
   setView, showOperationResult, state, stopBackgroundContext, toast, workspaceStorage
 }) {
   let createProgress = null, resumedCreateCard = false;
@@ -33,8 +33,8 @@ export function createCheckpointRecovery({
     if (!runtime.pipeline) return;
     const createFrozen = Boolean(op?.kind === 'create' || busy);
     for (const id of ['topic','language','difficulty']) $(id).disabled = createFrozen;
-    $('create-language-chips')?.querySelectorAll?.('button').forEach(button => { button.disabled = createFrozen; });
-    if ($('create-save-default')) $('create-save-default').disabled = createFrozen;
+    renderStoryIdeas();
+    for (const id of ['create-language-chips','create-levels']) $(id)?.querySelectorAll?.('button').forEach(button => { button.disabled = createFrozen; });
     const readerFrozen = !!(state.readerEditBusy || op && op.target?.storyId === state.readerId && ['continue','rewrite'].includes(op.kind));
     for (const id of ['reader-prompt','reader-level','reader-edit-submit']) $(id).disabled=readerFrozen;
     // These stay tappable while the unfinished request is idle: tapping them shows where it is.

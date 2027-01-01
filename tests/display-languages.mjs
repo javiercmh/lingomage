@@ -6,6 +6,7 @@ import { DISPLAY_LANGUAGES, configureLanguage, explanationField, explanationLang
 import { defineInstructions, helpInstructions, notesInstructions, planInstructions } from '../js/generation/prompts.js';
 import { validateDefinedNote, validateNotes } from '../js/generation/learning-validation.js';
 import { mergeSettings, settingsChanges, settingsSnapshot, validSettings } from '../js/core/workspace-storage.js';
+import { ideasFor } from '../js/core/story-ideas.js';
 import { recoverySummary } from '../js/generation/generation-errors.js';
 
 const root = new URL('../', import.meta.url).pathname;
@@ -45,6 +46,7 @@ for (const match of markup.matchAll(/>([^<]+)</g)) if (/[A-Za-z]{2}/.test(match[
 for (const match of markup.matchAll(/\b(?:aria-label|title|placeholder|alt)="([^"]+)"/g)) wanted.add(clean(match[1]));
 const profiles = JSON.parse(readFileSync(join(root, 'data/learning-profiles.json'), 'utf8'));
 for (const item of Object.values(profiles.standardizedLevels).flatMap(group => group.levels)) { wanted.add(item.label); wanted.add(item.description); }
+for (const { text } of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].flatMap(ideasFor)) wanted.add(text);
 for (const unit of ['minutes', 'hours', 'times', 'days']) wanted.add(`{n} ${unit}`);
 assert(wanted.size > 400);
 assert.deepEqual([...wanted].filter(key => !SAME.test(key) && !Object.hasOwn(catalogs.de, key)), [], 'interface wording without translations');

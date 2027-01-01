@@ -16,7 +16,7 @@ export function createGenerationResults({
   isViewingChapter, normalizeChapters, notifyResult, prepareContext, persistReaderPosition, persistReaderStory,
   queueBackgroundContext, readerPanel, readingDescription, rememberReaderPosition, renderChapterNavigation,
   vocabWarmup, renderCheckpointRecovery, renderReaderActions, renderReaderGeneration, runtime, selectedPath,
-  setReaderGeneration, describeLength, syncCreateSettingsSummary, showStorageErrors, state, toast, updateReader, updateReaderNavigation,
+  setReaderGeneration, renderCreateLevels, syncCreateChoices, showStorageErrors, state, toast, updateReader, updateReaderNavigation,
   workspaceStorage
 }) {
   const { operationProvenance, applyContentOperation, clearNotesPending } = createGenerationController({state, normalizeChapters:(...args)=>normalizeChapters(...args), ensureStoryPaths:(...args)=>ensureStoryPaths(...args), persistReaderStory, savedFollowUps});
@@ -286,8 +286,7 @@ export function createGenerationResults({
       const language=languageKey(pendingCreate.language); // saved as a locale; the form offers language codes
       $('language').value=language;
       fillLevelOptions($('difficulty'),language,pendingCreate.input.difficulty);
-      $('difficulty-description').textContent=t(readingDescription(language,pendingCreate.input.difficulty));
-      describeLength($('difficulty')); syncCreateSettingsSummary();
+      renderCreateLevels(); syncCreateChoices();
     }
     renderCheckpointRecovery();
   }

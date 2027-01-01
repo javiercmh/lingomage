@@ -98,14 +98,13 @@ function harness({ background = false, model = 'm' } = {}) {
   assert.equal(empty.started.length, 0); assert.match(empty.$('form-error').textContent, /Could not load models/);
 }
 console.log('PASS Generate shows the card at once, ignores a second tap, and can be cancelled before the first request');
-{ // No reading level: Story settings opens calmly, the field itself says so and takes focus; nothing starts and no generation failure is reported.
-  const h = harness(); h.$('difficulty').value = ''; h.$('create-settings-dialog').open = false;
-  let focused = false; h.$('difficulty').focus = () => { focused = true; };
+{ // No reading level: the field itself says so and takes focus; nothing starts and no generation failure is reported.
+  const h = harness(); h.$('difficulty').value = '';
+  let focused = false; h.$('create-levels').children = [{ focus() { focused = true; } }];
   await h.$('story-form').dispatch('submit');
-  assert.equal(h.$('create-settings-dialog').open, true, 'Story settings opens to reveal the level field');
   assert.equal(h.$('difficulty-error').textContent, 'Choose a reading level before generating.');
-  assert.equal(h.$('difficulty').getAttribute('aria-invalid'), 'true'); assert.equal(focused, true);
+  assert.equal(focused, true);
   assert.equal(h.$('form-error').textContent, ''); assert.equal(h.calls(), 0); assert.deepEqual(h.card(), { card: false, form: true });
   h.$('language').dispatch('change'); // a new language repopulates the levels, so the old error goes
-  assert.equal(h.$('difficulty-error').textContent, ''); assert.equal(h.$('difficulty').getAttribute('aria-invalid'), null);
+  assert.equal(h.$('difficulty-error').textContent, '');
 }

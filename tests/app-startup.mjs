@@ -18,16 +18,19 @@ for (const name of Object.keys(base)) {
   assert.equal(app.el('storage-recovery').hidden, true, `${name} missing starts normally`);
 }
 
-// The line under Reading level names the length for the language and level, and follows a change to either.
+// The note beside Level says what the level means, and follows a change of language or level.
 app = await bootApp({files: {...base, 'data/settings.json': '{"targetLanguages":{"de":"enabled","ja":"enabled"},"standardizedLevels":{"de":"A1","ja":"N5"}}'}});
 {
   assert.equal(app.el('settings-languages-link-summary').textContent, 'German, Japanese');
-  const helper = () => app.el('difficulty-length').textContent.replaceAll('\u2060', '').replaceAll('\u00a0', ' ');
+  const note = () => app.el('create-level-note').textContent, levels = () => app.el('create-levels').children;
+  const chosen = () => levels().filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.textContent);
   const choose = (id, value) => { app.el(id).value = value; app.dispatch(id, 'change'); };
-  choose('language', 'de'); assert.match(helper(), /80–135 words/);
-  choose('difficulty', 'C1'); assert.match(helper(), /400–600 words/);
-  choose('language', 'ja'); assert.match(helper(), /215–365 characters/);
-  choose('difficulty', ''); assert.equal(app.el('difficulty-length').hidden, true, 'no level, no length');
+  choose('language', 'de'); assert.equal(note(), 'Very simple sentences'); assert.deepEqual(chosen(), ['A1']);
+  const notes = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(level => { choose('difficulty', level); assert.deepEqual(chosen(), [level]); return note(); });
+  assert.equal(new Set(notes).size, 6);
+  choose('language', 'ja'); assert.deepEqual(levels().map(button => button.textContent), ['N5', 'N4', 'N3', 'N2', 'N1', 'C2']);
+  assert.deepEqual(['N5', 'N4', 'N3', 'N2', 'N1', 'C2'].map(level => { choose('difficulty', level); return note(); }), notes);
+  choose('difficulty', ''); assert.equal(note(), 'Choose a reading level'); assert.deepEqual(chosen(), []);
 }
 
 // Malformed and blank stores block work, name the file, preserve the bytes, and Retry loading reloads once nothing is in flight.

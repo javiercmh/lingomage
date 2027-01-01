@@ -459,10 +459,8 @@ export const CHAPTER_SCOPE = 'scene';
 export const levelBand = difficulty => /^(A1|A2|N5|N4)$/.test(difficulty) ? 'beginner' : /^(B1|B2|N3|N2)$/.test(difficulty) ? 'intermediate' : 'advanced';
 // Every part has an end, though not everything has to close (PED-004).
 const ENDING = 'Give it an ending: by the last lines, what the turn set going reaches an outcome, even a partial one. Other things may stay open, unless the learner’s brief says how it should end.';
-// Also shown to the learner under Reading level (length-helper.js), so both name the same length. A first chapter at B1 or
-// N3 is told none: there the learner sees what GPT-6.2 Sol and Gemini 4 Neon wrote (results.md, 2026-12-31).
-const WRITTEN_LENGTHS = { B1: { range: [200, 600], unit: 'words' }, N3: { range: [500, 1000], unit: 'characters' } };
-export const firstChapterLength = (languageCode, difficulty) => WRITTEN_LENGTHS[difficulty] || chapterLength(languageCode, difficulty);
+// Also shown to the learner under Reading level when continuing or rewriting (length-helper.js), so both name the same
+// length. A first chapter at B1 or N3 is told none.
 export function chapterLength(languageCode, difficulty) {
   const ranges = LENGTHS[introductory(difficulty) ? 'introductory' : difficulty === 'B1' ? 'B1' : levelBand(difficulty)];
   const unit = baseLanguage(languageCode) === 'ja' && ranges.characters ? 'characters' : 'words';

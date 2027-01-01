@@ -19,10 +19,10 @@ import { canOpenAiSetup } from '../core/ai-setup.js';
 
 export function createCreateFlow({
   closeReader, setView,
-  $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeLength, guideFor, noteParts, notifyStopped, openReader, persistReaderStory,
-  populateDifficulty, readingDescription, renderCheckpointRecovery, renderReaderGeneration, revealRecovery,
+  $, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, guideFor, noteParts, notifyStopped, openReader, persistReaderStory,
+  populateDifficulty, renderCheckpointRecovery, renderReaderGeneration, renderStoryIdeas, revealRecovery,
   runContentOperation, runtime, setReaderGeneration, showOperationResult, showPendingRecovery,
-  showStorageErrors, signals, state, stopBackgroundContext, storyInput, syncCreateSettingsSummary, toast
+  showStorageErrors, signals, state, stopBackgroundContext, storyInput, syncCreateChoices, toast
 }) {
   let stopPreparing = null; // set while the card is shown but no saved operation exists yet
   // Settles with the task, or rejects as soon as Cancel is tapped: the model list comes from the network.
@@ -41,8 +41,8 @@ export function createCreateFlow({
     if (state.pendingReaderResult) { $('form-error').textContent = t('Save the completed reader response before generating another story.'); return; }
     if (state.pendingGeneration) { $('form-error').textContent = t('Finish saving the completed story before generating another.'); return; }
     if (!runtime.backgroundRun && (state.requestId || state.readerEditBusy || state.readerHelpBusy)) { $('form-error').textContent = t('Finish the current AI request before generating another story.'); return; }
-    // A missing level is a form mistake, not a stopped generation: open Story settings calmly and flag only the field.
-    if (!$('difficulty').value) { openSettings(); $('difficulty-error').textContent = t('Choose a reading level before generating.'); $('difficulty').setAttribute('aria-invalid', 'true'); $('difficulty').focus(); return; }
+    // A missing level is a form mistake, not a stopped generation: flag only the field.
+    if (!$('difficulty').value) { $('difficulty-error').textContent = t('Choose a reading level before generating.'); $('create-levels').children[0]?.focus(); return; }
     if (!ai.available) { $('form-error').textContent = t(ai.hostSettings ? 'Connect an AI service in Settings.' : 'Open App² → Settings → AI and connect an AI service, then return here.'); return; }
     // The card answers the tap at once; providers and the model list are looked up behind it.
     $('story-form').hidden = true; $('import-story').hidden = true; $('loading-card').hidden = false; { const root = createProgressRoot(); root.hidden = true; delete root.dataset.signature; }
@@ -111,37 +111,31 @@ export function createCreateFlow({
     ai.openSettings().catch(error => { $('form-error').textContent = error?.message || String(error); });
   });
   $('story-form').addEventListener('submit', generate);
-  function openSettings() { const sheet = $('create-settings-dialog'); if (!sheet.open) sheet.showModal(); }
-  $('create-story-settings').addEventListener('click', openSettings);
-  for (const id of ['create-settings-close', 'create-settings-done']) $(id).addEventListener('click', () => $('create-settings-dialog').close());
-  $('create-settings-dialog').addEventListener('click', event => { if (event.target === $('create-settings-dialog')) $('create-settings-dialog').close(); });
-  $('language').addEventListener('change', () => { populateDifficulty(); $('difficulty-error').textContent = ''; $('difficulty').removeAttribute('aria-invalid'); });
-  $('difficulty').addEventListener('change', () => { $('difficulty-error').textContent = ''; $('difficulty').removeAttribute('aria-invalid'); });
-  $('difficulty').addEventListener('change', () => { $('difficulty-description').textContent = t(readingDescription($('language').value,$('difficulty').value)); describeLength($('difficulty')); syncCreateSettingsSummary?.(); });
+  $('language').addEventListener('change', () => { populateDifficulty(); $('difficulty-error').textContent = ''; });
+  $('difficulty').addEventListener('change', () => { $('difficulty-error').textContent = ''; syncCreateChoices(); });
   $('cancel-generation').addEventListener('click', async () => { if (stopPreparing) { stopPreparing(); return; } try { await runtime.pipeline.cancel(); } catch (error) { toast(error.message, { error: true }); } });
 
   // The Create form filled from a saved request, so it can be changed and sent again, also after a restart.
   async function editCreateRequest(request) {
     await closeReader(); setView('create');
     $('language').value = languageKey(request.languageCode); populateDifficulty(request.difficulty);
-    $('topic').value = request.topic || '';
+    $('topic').value = request.topic || ''; renderStoryIdeas();
     $('form-error').textContent = '';
     $('topic').focus();
   }
   // Words picked in Profile, added to the prompt as a last line the learner can edit, with the cursor where the
   // story idea goes. A line added earlier and left as it
   // was is replaced. False when nothing was added: Create then shows what is in the way.
-  let wordsLine = '';
   function writeWithWords(code, words) {
     const topic = $('topic');
     if (runtime.creatingStory || $('story-form').hidden || topic.disabled) { setView('create'); return false; }
     const line = t('Include the following vocabulary: {words}', { words: words.join(baseLanguage(code) === 'ja' ? '、' : ', ') });
-    const written = topic.value.split('\n').filter(part => !wordsLine || part !== wordsLine).join('\n').trimEnd();
+    const written = topic.value.split('\n').filter(part => !state.wordsLine || part !== state.wordsLine).join('\n').trimEnd();
     const value = `${written}\n${line}`; // the first line stays free for the story idea
     if (topic.maxLength > 0 && value.length > topic.maxLength) { toast(t('These words don’t fit in your story prompt. Shorten it or pick fewer words.')); return false; }
     setView('create');
     if ($('language').value !== code) { $('language').value = code; $('language').dispatchEvent(new Event('change')); }
-    wordsLine = line; topic.value = value; topic.focus(); topic.setSelectionRange?.(written.length, written.length);
+    state.wordsLine = line; topic.value = value; renderStoryIdeas(); topic.focus(); topic.setSelectionRange?.(written.length, written.length);
     return true;
   }
   function renderRecoveryPanel(container, pending, savedLabel) {

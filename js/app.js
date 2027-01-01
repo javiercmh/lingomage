@@ -1,6 +1,6 @@
 import { localize, t } from './core/i18n.js';
 import { lightTasks } from './core/light-model.js';
-import { hasMultipleLocales, languageKey, localeLabel, selectedLocale } from './core/locales.js';
+import { languageKey, selectedLocale } from './core/locales.js';
 import { ai, dataBackup, textRecognition, updates, readFile, writeFile, writeFileAsync, listFiles, selectionMenu, clipboard, hasNotificationPermission, openNotificationSettings } from './bridge.js';
 import { createSelectionMenuRouter } from './core/selection-menu.js';
 import { SPEECH_RATES } from './reader/reader-player.js';
@@ -27,6 +27,8 @@ import { createLibraryView } from './screens/library-view.js';
 import { createGenerationStatusUi } from './generation/generation-status-ui.js';
 import { createVocabWarmup } from './generation/vocab-warmup.js';
 import { createCreateFlow } from './screens/create-flow.js';
+import { createStoryIdeas } from './screens/story-ideas.js';
+import { cefrLevel } from './core/story-ideas.js';
 import { createReaderView } from './reader/reader-view.js';
 import { createGenerationBar } from './generation/generation-bar.js';
 import { createBackgroundContext } from './generation/background-context.js';
@@ -75,13 +77,12 @@ function fillLevelOptions(select, language, selected) {
   LEVELS[key].levels.forEach(level => { const option = document.createElement('option'); option.value = level.id; option.textContent = t(level.label); select.append(option); });
   select.value = levelDefinition(key, selected) ? selected : '';
 }
-// Under each reading level control: how long a chapter of that level will be. `first`: the control starts a new story.
+// Under the reading level of a next chapter: how long a chapter of that level will be.
 const LENGTH_LINES = {
-  difficulty: { line: 'difficulty-length', first: true, language: () => $('language').value },
   'reader-level': { line: 'reader-level-length', language: () => readerStory()?.language }
 };
 function describeLength(select) {
-  const { line, language, first } = LENGTH_LINES[select.id], text = lengthHelper({ language: languageKey(language()), difficulty: select.value, first });
+  const { line, language } = LENGTH_LINES[select.id], text = lengthHelper({ language: languageKey(language()), difficulty: select.value });
   $(line).textContent = text; $(line).hidden = !text;
 }
 
@@ -105,6 +106,7 @@ const state = {
   models: [],
   modelsUnloaded: false,
   // AI requests in flight and unsaved responses
+  wordsLine: '', // the line of words from Profile in the story field
   requestId: null, pendingStoryRequestId: null, pendingGeneration: null, pendingReaderRequestId: null,
   pendingReaderResult: null, activeHelpRequest: null, activeChapterRequest: null, readerEditBusy: false,
   readerEditDraft: null, readerHelpBusy: false, helpLanes: new Set(), memoryRebuildFailure: null,
@@ -219,88 +221,63 @@ function storyInput() {
   if (!level) throw new Error('Choose a reading level before generating.');
   return JSON.stringify({ language: LANGUAGES[language], languageCode: locale, difficulty, framework: LEVELS[language].framework, levelDescription: level.guide, readingStartingPoint: state.standardizedLevels[language] || difficulty, readingSelfReport: level.description, languageExpectations: state.languageExpectations[language] || '', scope: CHAPTER_SCOPE, scopeDescription: scopeGuide(locale, difficulty), profileVersion: PROFILE_DEFINITIONS.version, topic: $('topic').value.trim(), practice: '' });
 }
-function updateCreateRegionNote() {
-  const note = $('language-region-note');
-  if (!note) return;
-  const language = $('language').value;
-  if (!hasMultipleLocales(language)) { note.hidden = true; note.textContent = ''; return; }
-  const region = localeLabel(selectedLocale(language, state.languageLocales));
-  note.hidden = !region;
-  note.textContent = region ? t('Region: {region} (change in My languages).', { region }) : '';
-}
-function syncCreateSettingsSummary() {
-  const summaryEl = $('create-settings-summary');
-  if (!summaryEl) return;
-  const language = $('language').value;
-  const difficulty = $('difficulty').value;
-  const langName = LANGUAGE_LABELS[language] || '';
-  if (difficulty) summaryEl.textContent = [langName, difficulty].filter(Boolean).join(' · ');
-  else {
-    // Generate needs a level, so a missing one stands out here before the learner presses it.
-    const missing = document.createElement('span'); missing.className = 'create-level-missing'; missing.textContent = t('Choose a reading level');
-    summaryEl.replaceChildren(document.createTextNode(langName ? `${langName} · ` : ''), missing);
-  }
-  const profileLevel = state.standardizedLevels[language] || '';
-  const isOverride = Boolean(difficulty && profileLevel && difficulty !== profileLevel);
-  const badge = $('create-settings-badge');
-  if (badge) {
-    badge.textContent = isOverride ? t('{level} override', { level: difficulty }) : '';
-    badge.hidden = !badge.textContent;
-  }
-  const saveRow = $('create-save-default-row'), saveInput = $('create-save-default'), saveLabel = $('create-save-default-label');
-  if (saveRow && saveInput && saveLabel) {
-    saveRow.hidden = !isOverride;
-    saveInput.checked = false;
-    if (isOverride) saveLabel.textContent = t('Save {level} as default for {language}', { level: difficulty, language: langName });
-  }
-  const chips = $('create-language-chips');
-  if (chips?.querySelectorAll) {
-    chips.querySelectorAll('.create-language-chip').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.code === language)));
+// What a level means, in a few words: short forms of the descriptions in data/learning-profiles.json.
+function levelNote(level) {
+  switch (cefrLevel(level)) {
+    case 'A1': return t('Very simple sentences');
+    case 'A2': return t('Short everyday texts');
+    case 'B1': return t('Connected everyday stories');
+    case 'B2': return t('Detailed stories');
+    case 'C1': return t('Complex, subtle stories');
+    case 'C2': return t('Fine shades of meaning');
+    default: return t('Choose a reading level');
   }
 }
-function renderCreateLanguageChips(enabledLanguages) {
-  const zone = $('create-language-chips-zone'), chips = $('create-language-chips');
-  const selectGroup = $('create-language-select-group'), thisStoryLabel = $('create-this-story-label'), footerLink = $('create-languages-footer-link');
-  if (!zone || !chips || !selectGroup) return;
-  const multi = enabledLanguages.length > 1;
-  const single = enabledLanguages.length === 1;
-  zone.hidden = !multi;
-  if (thisStoryLabel) thisStoryLabel.hidden = !multi;
-  selectGroup.hidden = multi || single;
-  if (footerLink) footerLink.hidden = !single;
-  chips.textContent = '';
-  if (!multi) return;
-  const current = $('language').value;
-  enabledLanguages.forEach(code => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'create-language-chip';
-    btn.dataset.code = code;
-    btn.setAttribute('aria-pressed', String(code === current));
-    const name = document.createElement('span');
-    name.textContent = LANGUAGE_LABELS[code];
-    btn.append(name);
-    const lvl = state.standardizedLevels[code];
-    if (lvl) {
-      const lvlSpan = document.createElement('span');
-      lvlSpan.className = 'create-chip-level';
-      lvlSpan.textContent = lvl;
-      btn.append(lvlSpan);
-    }
-    btn.addEventListener('click', () => {
-      if (btn.disabled || $('language').value === code) return;
-      $('language').value = code;
-      $('language').dispatchEvent(new Event('change'));
-    });
-    chips.append(btn);
+// What Create shows about the chosen language and level: both rows of buttons, the level's note, its ideas and Generate.
+function syncCreateChoices() {
+  const language = $('language').value, level = $('difficulty').value, chips = $('create-language-chips');
+  for (const button of chips.children) {
+    const chosen = button.dataset.code === language;
+    button.setAttribute('aria-pressed', String(chosen));
+    if (chosen && chips.parentElement) chips.parentElement.scrollLeft = button.offsetLeft - 48; // in view, with part of the one before it
+  }
+  for (const button of $('create-levels').children) button.setAttribute('aria-pressed', String(button.dataset.level === level));
+  $('create-level-note').textContent = levelNote(level); $('create-level-note').classList.toggle('is-missing', !level);
+  $('generate-label').textContent = level ? t('Generate story · {language} {level}', { language: LANGUAGE_LABELS[language], level }) : t('Generate story');
+  renderStoryIdeas();
+}
+// Create's language and level are rows of buttons over a hidden select, which holds the value.
+function choiceButton(id, value, text, className) {
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = className; button.textContent = text;
+  button.addEventListener('click', () => {
+    if ($(id).value === value) return;
+    $(id).value = value;
+    $(id).dispatchEvent(new Event('change'));
+  });
+  return button;
+}
+function renderCreateLevels() {
+  $('create-levels').textContent = '';
+  LEVELS[languageKey($('language').value)].levels.forEach(level => {
+    const button = choiceButton('difficulty', level.id, level.id, 'create-level');
+    button.dataset.level = level.id; button.setAttribute('aria-label', t(level.label));
+    $('create-levels').append(button);
+  });
+}
+function renderCreateLanguageChips(languages) {
+  $('create-language-chips').textContent = '';
+  languages.forEach(code => {
+    const button = choiceButton('language', code, LANGUAGE_LABELS[code], 'create-chip');
+    button.dataset.code = code;
+    $('create-language-chips').append(button);
   });
 }
 function populateDifficulty(selected = '') {
   const language = $('language').value, select = $('difficulty');
   fillLevelOptions(select, language, selected || state.standardizedLevels[language]);
   select.dataset.saved = state.standardizedLevels[language] || ''; // Tells a level picked for this story apart.
-  $('difficulty-description').textContent = t(readingDescription(language, select.value) || 'Select the description closest to what you can comfortably read.');
-  describeLength(select); updateCreateRegionNote(); syncCreateSettingsSummary();
+  renderCreateLevels(); syncCreateChoices();
 }
 function populateTargetPicker(preferred = '') {
   const select = $('language'), previous = preferred || select.value;
@@ -314,7 +291,7 @@ function populateTargetPicker(preferred = '') {
   availableLanguages.forEach(code => { const option = document.createElement('option'); option.value = code; option.textContent = LANGUAGE_LABELS[code]; select.append(option); });
   select.value = availableLanguages.includes(previous) ? previous : (select.options[0]?.value || '');
   select.disabled = false;
-  renderCreateLanguageChips(selectedLanguages);
+  renderCreateLanguageChips(availableLanguages);
   populateDifficulty(select.value === storyLanguage ? storyLevel : '');
   applyGenerationLocks();
 }
@@ -854,6 +831,7 @@ const {
   trySaveSettings: () => trySaveSettings(), syncReminders: () => readingReminders.sync(), syncStories: () => syncStoryRecord(true), usage, wordHelp: { panel: card => wordHelp.panel(card), sentence: (entry, code) => wordHelp.sentence(entry, code) },
   writeWithWords: (...args) => writeWithWords(...args)
 });
+const { renderStoryIdeas } = createStoryIdeas({ $, state });
 const { renderInsights, stopInsights } = createInsightsView({
   $, LANGUAGES: LANGUAGE_LABELS, openLanguages: languagesPage.openLanguages, readFile, setView, signals, state, usage
 });
@@ -975,7 +953,7 @@ const {
   isViewingChapter, normalizeChapters, notifyResult, prepareContext: createContextStep({ state, normalizeChapters: (...args) => normalizeChapters(...args), prepareStoryMemory: (...args) => prepareStoryMemory(...args), recentProse: (...args) => recentProse(...args), releaseSavedInference: (...args) => releaseSavedInference(...args), releaseInvalidReaderResponse: (...args) => releaseInvalidReaderResponse(...args) }), persistReaderPosition, persistReaderStory,
   queueBackgroundContext, readerPanel, readingDescription, rememberReaderPosition, renderChapterNavigation, vocabWarmup,
   renderCheckpointRecovery: (...args) => renderCheckpointRecovery(...args),
-  renderReaderActions, renderReaderGeneration, runtime, selectedPath, setReaderGeneration, describeLength, syncCreateSettingsSummary,
+  renderReaderActions, renderReaderGeneration, runtime, selectedPath, setReaderGeneration, renderCreateLevels, syncCreateChoices,
   showStorageErrors, state, toast, updateReader, updateReaderNavigation, workspaceStorage
 });
 const {
@@ -984,16 +962,16 @@ const {
 } = createCheckpointRecovery({
   $, aiSession, editRequest: op => op.kind === 'create' ? editCreateRequest(op.input) : editChapterRequest(op), closeReader, createChapterLoading, createProgressView, ensureReaderOpen, generationAction,
   isViewingChapter, LANGUAGES: LANGUAGE_LABELS, notesProgressMessage, notifyStopped, paintProgress, PROFILE_DEFINITIONS,
-  renderChapterNotes: (...args) => renderChapterNotes(...args), renderChapterRequest, renderReaderGeneration, revealCard, runtime, setReaderGeneration,
+  renderChapterNotes: (...args) => renderChapterNotes(...args), renderChapterRequest, renderReaderGeneration, renderStoryIdeas, revealCard, runtime, setReaderGeneration,
   setView, showOperationResult, state, stopBackgroundContext, toast, workspaceStorage
 });
 const {
   editCreateRequest, finishGeneratedRequest, renderGenerationRecovery, writeWithWords
 } = createCreateFlow({
-  $, closeReader, setView, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, describeLength, guideFor, noteParts, notifyStopped, openReader,
-  persistReaderStory, populateDifficulty, readingDescription, renderCheckpointRecovery, renderReaderGeneration,
+  $, closeReader, setView, LANGUAGES, PROFILE_DEFINITIONS, createProgressRoot, guideFor, noteParts, notifyStopped, openReader,
+  persistReaderStory, populateDifficulty, renderCheckpointRecovery, renderReaderGeneration, renderStoryIdeas,
   revealRecovery, runContentOperation, runtime, setReaderGeneration, showOperationResult, showPendingRecovery,
-  showStorageErrors, signals, state, stopBackgroundContext, storyInput, syncCreateSettingsSummary, toast
+  showStorageErrors, signals, state, stopBackgroundContext, storyInput, syncCreateChoices, toast
 });
 const {
   closePlayerPanel, renderPlayerRate, runReaderPlayer
@@ -1163,17 +1141,6 @@ displayLanguage.syncDisplayLanguage();
 themeControl.syncTheme();
 settingsPersistence.remember();
 renderTargetLanguageSettings(); populateTargetPicker();
-$('create-save-default')?.addEventListener('change', () => {
-  if (!$('create-save-default').checked) return;
-  const code = $('language').value, level = $('difficulty').value;
-  if (!code || !level) return;
-  state.standardizedLevels[code] = level;
-  if (!trySaveSettings()) { $('create-save-default').checked = false; return; }
-  $('difficulty').dataset.saved = level; // No longer a level for this story only.
-  renderTargetLanguageSettings();
-  renderCreateLanguageChips(state.languageOrder.filter(item => state.targetLanguages[item]));
-  syncCreateSettingsSummary();
-});
 // Positions update in memory while scrolling; write them when the reader closes or the page is hidden.
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') restartReadyCountdown();

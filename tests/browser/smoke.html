@@ -49,8 +49,9 @@ document.querySelector('#run').addEventListener('click',async event=>{
   assert(!/user-scalable=no|maximum-scale=1(?:,|$)/.test(viewport),'Zoom remains restricted');
   pass('Page allows browser zoom');
   assert(doc().querySelector('.topbar #import-story')?.offsetParent && !field('import-story-subtitle').textContent,'Import is missing from the Create header');
-  assert(!field('difficulty').value && field('create-settings-summary').querySelector('.create-level-missing')?.textContent,'Create does not point out the missing level');
-  change('difficulty','A1');assert(!field('create-settings-summary').querySelector('.create-level-missing'),'A chosen level is still marked as missing');change('difficulty','');
+  const generateLabel=()=>field('generate-label').textContent;
+  assert(!field('difficulty').value && field('story-ideas').hidden && !/·/.test(generateLabel()),'Create does not wait for a level');
+  change('difficulty','A1');assert(!field('story-ideas').hidden && /A1$/.test(generateLabel()),'A chosen level does not reach the ideas and Generate');change('difficulty','');
   field('import-story').click();assert(field('import-dialog').open,'Import did not open from the header');field('import-close').click();
   pass('Create names a missing level and imports from the header');
   for(const language of ['de','ja','ru','es-CL']){
@@ -286,9 +287,7 @@ document.querySelector('#run').addEventListener('click',async event=>{
    open();stopLearning(row('ru').querySelector('.language-remove'));back();kept('A2','remove');
    const region=()=>row('de').querySelector('.target-locale');
    open();region().value=[...region().options].find(option=>option.value!==region().value).value;fire(region(),'change');back();kept('A2','region');
-   // Saving the story's level as default makes it the saved one, so a later pick is again for this story only.
-   field('create-save-default').checked=true;fire(field('create-save-default'),'change');change('difficulty','A1');
-   open();stopLearning(row('ja').querySelector('.language-remove'));back();kept('A1','after Save as default');
+   open();stopLearning(row('ja').querySelector('.language-remove'));back();kept('A2','remove another');
    open();const level=row('de').querySelector('[id^="starting-point-"]');level.value='B1';fire(level,'change');
    assert(!/Explained in/.test(row('de').querySelector('.language-toggle').textContent),'The default explanation language is repeated in a row');
    const own=row('de').querySelector('.target-explanation');own.value='es';fire(own,'change');

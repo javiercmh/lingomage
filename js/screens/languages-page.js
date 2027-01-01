@@ -15,7 +15,7 @@ export function createLanguagesPage({ $, setView, showSettingsPage }) {
     setView(view);
     window.scrollTo(0, scrollY);
     // The link can be gone by now: it may depend on which languages are enabled.
-    const target = trigger.getClientRects().length ? trigger : $(view === 'insights' ? 'insights-title' : 'create-story-settings');
+    const target = trigger.getClientRects().length ? trigger : $(view === 'insights' ? 'insights-title' : 'create-languages-manage');
     target.focus({ preventScroll: true });
     return true;
   }
