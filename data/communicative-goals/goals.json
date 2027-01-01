@@ -30,7 +30,7 @@
       "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16809ea0d4"
     },
     "IR": {
-      "name": "Japan Foundation, Irodori can-do checklists: X = Starter, Y and Z = Elementary 1 and 2 (lessons)",
+      "name": "Japan Foundation, Irodori can-do checklists: X = Starter, Y and Z = Elementary 1 and 2 (topics)",
       "url": "https://www.irodori.jpf.go.jp/"
     }
   },
@@ -55,7 +55,7 @@
           "IC 1.2",
           "CI p.10",
           "FR p.56",
-          "IR X L2"
+          "IR X T2"
         ]
       },
       {
@@ -77,7 +77,7 @@
           "IC 4.3",
           "FR p.56",
           "CV p.78",
-          "IR X L8"
+          "IR X T8"
         ]
       },
       {
@@ -87,7 +87,7 @@
           "MU p.23025",
           "CI p.10",
           "FR p.56",
-          "IR X L7"
+          "IR X T7"
         ]
       },
       {
@@ -96,7 +96,7 @@
         "sources": [
           "CI p.10",
           "FR p.56",
-          "IR X L5"
+          "IR X T5"
         ]
       },
       {
@@ -105,7 +105,7 @@
         "sources": [
           "FR p.56",
           "RU A1 p.7",
-          "IR X L1"
+          "IR X T1"
         ]
       },
       {
@@ -126,7 +126,7 @@
           "IC 3.2",
           "FR p.56",
           "CV p.74",
-          "IR X L3"
+          "IR X T3"
         ]
       },
       {
@@ -165,7 +165,7 @@
           "CI p.10",
           "FR p.56",
           "CV p.62",
-          "IR X L5"
+          "IR X T5"
         ]
       },
       {
@@ -187,7 +187,7 @@
           "CI p.10",
           "FR p.57",
           "CV p.62",
-          "IR X L9"
+          "IR X T9"
         ]
       },
       {
@@ -210,7 +210,7 @@
           "CIP p.2",
           "FR p.57",
           "CV p.74",
-          "IR Y L4"
+          "IR Y T4"
         ]
       },
       {
@@ -257,7 +257,7 @@
         "goal": "Say that something is wrong or missing and get it put right",
         "sources": [
           "CV p.78",
-          "IR Z L6"
+          "IR Z T6"
         ]
       },
       {
@@ -268,7 +268,7 @@
           "FR p.57",
           "CI p.10",
           "CV p.78",
-          "IR Z L2"
+          "IR Z T2"
         ]
       },
       {
@@ -276,7 +276,7 @@
         "goal": "Explain what hurts and react to advice",
         "sources": [
           "CV p.78",
-          "IR Y L8"
+          "IR Y T8"
         ]
       },
       {
@@ -287,7 +287,7 @@
           "IC 4.19",
           "FR p.57",
           "RU A2 p.7",
-          "IR Y L8"
+          "IR Y T8"
         ]
       },
       {

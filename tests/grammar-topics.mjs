@@ -46,20 +46,23 @@ const topics = createGrammarTopics({ readFile });
   assert.deepEqual(createGrammarTopics({ readFile: () => { throw Error('missing'); } })('de-DE', 'A1'), { level: [], below: [], goals: [] }, 'an unreadable list never stops a story');
   assert.equal('grammarTopics' in planInput({}, 'create', 'x'), false);
 }
-{ // Communicative goals: one list for all languages, every level filled, every source named.
-  const file = 'data/communicative-goals/goals.json', list = JSON.parse(readFile(file)), manifest = JSON.parse(readFile('manifest.json')), ids = new Set();
-  for (const owned of [manifest.files, manifest.app2Update.managedFiles]) assert.ok(owned.includes(file));
-  assert.equal(list.status, 'unreviewed'); assert.deepEqual(Object.keys(list.levels), CEFR);
-  for (const [level, items] of Object.entries(list.levels)) {
-    assert.ok(items.length >= 10, level);
-    for (const item of items) {
-      assert.match(item.id, /^[a-z0-9-]+$/); assert.ok(item.id.startsWith(`${level.toLowerCase()}-`) && !ids.has(item.id), item.id); ids.add(item.id);
-      assert.ok(item.goal.trim() && item.goal.length <= 90 && item.sources.length, item.id);
-      for (const source of item.sources) assert.ok(list.sources[source.split(' ')[0]], `${item.id}: unknown source ${source}`);
+{ // Communicative goals: one list by CEFR level for every language, one of its own for N5 to N1; every level filled, every source named.
+  const manifest = JSON.parse(readFile('manifest.json')), ids = new Set();
+  for (const [file, levels] of [['data/communicative-goals/goals.json', CEFR], ['data/communicative-goals/ja.json', JLPT]]) {
+    const list = JSON.parse(readFile(file));
+    for (const owned of [manifest.files, manifest.app2Update.managedFiles]) assert.ok(owned.includes(file));
+    assert.equal(list.status, 'unreviewed'); assert.deepEqual(Object.keys(list.levels), levels);
+    for (const [level, items] of Object.entries(list.levels)) {
+      assert.ok(items.length >= 10, level);
+      for (const item of items) {
+        assert.match(item.id, /^[a-z0-9-]+$/); assert.ok(item.id.startsWith(`${level.toLowerCase()}-`) && !ids.has(item.id), item.id); ids.add(item.id);
+        assert.ok(item.goal.trim() && item.goal.length <= 90 && item.sources.length, item.id);
+        for (const source of item.sources) assert.ok(list.sources[source.split(' ')[0]], `${item.id}: unknown source ${source}`);
+      }
     }
   }
   assert.deepEqual(Object.keys(topics('de-DE', 'B1').goals[0]), ['id', 'goal']);
-  assert.deepEqual(['N5', 'N4', 'N3', 'N2', 'N1', 'C2'].map(level => topics('ja-JP', level).goals[0].id.slice(0, 2)), ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']);
+  assert.deepEqual(['N5', 'N4', 'N3', 'N2', 'N1', 'C2'].map(level => topics('ja-JP', level).goals[0].id.slice(0, 2)), ['n5', 'n4', 'n3', 'n2', 'n1', 'c2'], 'the JLPT levels are not read as CEFR levels');
   assert.deepEqual(goalsOfLevel(null, 'A1'), []);
   const noGrammar = createGrammarTopics({ readFile: name => { if (name.includes('grammar')) throw Error('missing'); return readFile(name); } })('de-DE', 'A1');
   assert.ok(!noGrammar.level.length && noGrammar.goals.length, 'one unreadable list does not empty the other');

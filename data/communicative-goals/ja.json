@@ -1,0 +1,585 @@
+{
+  "status": "unreviewed",
+  "sources": {
+    "TRY": {
+      "name": "ASK, TRY! Japanese-Language Proficiency Test N5 to N1, the goal named for each chapter (level and chapter; one publisher, unofficial). The link is the N2 list, the others differ only in the level in the file name",
+      "url": "https://ask-books.com/wp-content/uploads/files/try/N2gakushukomoku.pdf"
+    },
+    "JLPT": {
+      "name": "JLPT Can-do Self-Evaluation List, 2012: L = listening, S = speaking, W = writing, with the item number. Survey of successful examinees, not a syllabus",
+      "url": "https://www.jlpt.jp/e/about/candolist.html"
+    },
+    "IR": {
+      "name": "Japan Foundation, Irodori can-do checklists: X = Starter (A1, read as N5), Y and Z = Elementary 1 and 2 (A2, read as N4), with the lesson",
+      "url": "https://www.irodori.jpf.go.jp/"
+    }
+  },
+  "levels": {
+    "N5": [
+      {
+        "id": "n5-greet",
+        "goal": "Greet someone and answer a greeting",
+        "sources": [
+          "TRY N5 1",
+          "IR X L1"
+        ]
+      },
+      {
+        "id": "n5-introduce",
+        "goal": "Introduce oneself and answer simple questions about oneself",
+        "sources": [
+          "JLPT S20",
+          "IR X L3"
+        ]
+      },
+      {
+        "id": "n5-shop",
+        "goal": "Ask in a shop where something is, what it costs or whether there is another",
+        "sources": [
+          "TRY N5 2",
+          "JLPT S19",
+          "IR X L16"
+        ]
+      },
+      {
+        "id": "n5-order",
+        "goal": "Ask for food or drink and say what one would like",
+        "sources": [
+          "IR X L6",
+          "JLPT S19"
+        ]
+      },
+      {
+        "id": "n5-invite",
+        "goal": "Invite someone to do something together",
+        "sources": [
+          "TRY N5 4",
+          "IR X L12"
+        ]
+      },
+      {
+        "id": "n5-set-day",
+        "goal": "Ask when someone has time and settle the day and hour",
+        "sources": [
+          "JLPT S15",
+          "IR X L9"
+        ]
+      },
+      {
+        "id": "n5-likes",
+        "goal": "Talk about what one likes and does in one’s free time",
+        "sources": [
+          "TRY N5 5",
+          "JLPT S18",
+          "IR X L11"
+        ]
+      },
+      {
+        "id": "n5-family",
+        "goal": "Talk about one’s family",
+        "sources": [
+          "TRY N5 5",
+          "JLPT W16"
+        ]
+      },
+      {
+        "id": "n5-what-is-there",
+        "goal": "Say who or what is in a place and what the place is like",
+        "sources": [
+          "TRY N5 4",
+          "JLPT S17"
+        ]
+      },
+      {
+        "id": "n5-getting-there",
+        "goal": "Say step by step how one gets somewhere",
+        "sources": [
+          "TRY N5 3",
+          "IR X L13"
+        ]
+      },
+      {
+        "id": "n5-doing-now",
+        "goal": "Say what someone is doing right now",
+        "sources": [
+          "TRY N5 6"
+        ]
+      },
+      {
+        "id": "n5-ask-to-do",
+        "goal": "Ask someone to do something, or not to do it",
+        "sources": [
+          "TRY N5 6"
+        ]
+      },
+      {
+        "id": "n5-what-kind",
+        "goal": "Say what kind of person or thing someone or something is",
+        "sources": [
+          "TRY N5 8"
+        ]
+      },
+      {
+        "id": "n5-casual",
+        "goal": "Chat casually with a friend",
+        "sources": [
+          "TRY N5 8"
+        ]
+      }
+    ],
+    "N4": [
+      {
+        "id": "n4-tell-experience",
+        "goal": "Tell what one did, in order, and what it was like",
+        "sources": [
+          "TRY N5 3",
+          "TRY N5 7",
+          "JLPT W14"
+        ]
+      },
+      {
+        "id": "n4-offer-modestly",
+        "goal": "Offer something homemade or a gift with due modesty",
+        "sources": [
+          "TRY N4 2",
+          "IR Y L17"
+        ]
+      },
+      {
+        "id": "n4-custom",
+        "goal": "Ask about a custom or a rule, or explain one",
+        "sources": [
+          "TRY N4 3",
+          "IR Z L10"
+        ]
+      },
+      {
+        "id": "n4-hometown",
+        "goal": "Tell someone about the place one comes from",
+        "sources": [
+          "TRY N4 4",
+          "IR Z L1"
+        ]
+      },
+      {
+        "id": "n4-heard-news",
+        "goal": "Bring up something one has heard and talk about it",
+        "sources": [
+          "TRY N4 5"
+        ]
+      },
+      {
+        "id": "n4-worry-plan",
+        "goal": "Worry about a plan, or ease someone’s worry by explaining",
+        "sources": [
+          "TRY N4 5"
+        ]
+      },
+      {
+        "id": "n4-plan-outing",
+        "goal": "Plan an outing: what is needed and what one hopes for",
+        "sources": [
+          "TRY N4 5",
+          "IR Z L5"
+        ]
+      },
+      {
+        "id": "n4-what-happened",
+        "goal": "Ask a friend what happened, or explain what went wrong",
+        "sources": [
+          "TRY N4 6"
+        ]
+      },
+      {
+        "id": "n4-care",
+        "goal": "Show concern for someone hurt or ill and give advice",
+        "sources": [
+          "TRY N4 6",
+          "IR Y L16"
+        ]
+      },
+      {
+        "id": "n4-progress",
+        "goal": "Talk about getting better at something and being corrected",
+        "sources": [
+          "TRY N4 7"
+        ]
+      },
+      {
+        "id": "n4-hopes",
+        "goal": "Say what one hopes or plans to do in the future",
+        "sources": [
+          "TRY N4 7",
+          "JLPT W13",
+          "IR Z L18"
+        ]
+      },
+      {
+        "id": "n4-book",
+        "goal": "Make a booking, with questions and wishes",
+        "sources": [
+          "TRY N4 8",
+          "IR Z L3"
+        ]
+      },
+      {
+        "id": "n4-polite-questions",
+        "goal": "Answer polite questions about oneself",
+        "sources": [
+          "TRY N4 9",
+          "TRY N4 10"
+        ]
+      },
+      {
+        "id": "n4-find-way",
+        "goal": "Ask the way and follow the directions",
+        "sources": [
+          "IR Y L6",
+          "JLPT L15"
+        ]
+      },
+      {
+        "id": "n4-permission",
+        "goal": "Ask for permission",
+        "sources": [
+          "IR Y L14"
+        ]
+      },
+      {
+        "id": "n4-late",
+        "goal": "Say that one will be late or cannot come",
+        "sources": [
+          "IR Y L14",
+          "JLPT S13"
+        ]
+      },
+      {
+        "id": "n4-thank-gift",
+        "goal": "Thank someone for a gift and say something about it",
+        "sources": [
+          "IR Y L18"
+        ]
+      },
+      {
+        "id": "n4-lost-item",
+        "goal": "Say that something is wrong or lost, and describe it",
+        "sources": [
+          "IR Z L11"
+        ]
+      }
+    ],
+    "N3": [
+      {
+        "id": "n3-first-time",
+        "goal": "Tell of a first experience: what one did, thought and felt",
+        "sources": [
+          "TRY N3 1"
+        ]
+      },
+      {
+        "id": "n3-close-to-me",
+        "goal": "Describe a pet or relative and one’s bond with them",
+        "sources": [
+          "TRY N3 2"
+        ]
+      },
+      {
+        "id": "n3-confide",
+        "goal": "Chat with a friend about something personal and react to it",
+        "sources": [
+          "TRY N3 4"
+        ]
+      },
+      {
+        "id": "n3-raise-problem",
+        "goal": "Raise a problem and give one’s own view of it",
+        "sources": [
+          "TRY N3 6"
+        ]
+      },
+      {
+        "id": "n3-polite-staff",
+        "goal": "Deal with staff who explain something very politely",
+        "sources": [
+          "TRY N3 7"
+        ]
+      },
+      {
+        "id": "n3-changes",
+        "goal": "Talk about what has changed lately",
+        "sources": [
+          "TRY N3 7"
+        ]
+      },
+      {
+        "id": "n3-urge",
+        "goal": "Give a friend strong advice",
+        "sources": [
+          "TRY N3 7"
+        ]
+      },
+      {
+        "id": "n3-respect",
+        "goal": "Show respect to someone one meets for the first time",
+        "sources": [
+          "TRY N3 8"
+        ]
+      },
+      {
+        "id": "n3-personal-view",
+        "goal": "Say how one personally sees or feels about something familiar",
+        "sources": [
+          "TRY N3 9"
+        ]
+      },
+      {
+        "id": "n3-cares-about",
+        "goal": "Tell how much something matters to oneself",
+        "sources": [
+          "TRY N3 9"
+        ]
+      },
+      {
+        "id": "n3-insist",
+        "goal": "Insist on one’s own view of the future",
+        "sources": [
+          "TRY N3 10"
+        ]
+      },
+      {
+        "id": "n3-judge-close",
+        "goal": "Judge someone close a little critically",
+        "sources": [
+          "TRY N3 10"
+        ]
+      },
+      {
+        "id": "n3-predicament",
+        "goal": "Describe a difficult situation and how it feels",
+        "sources": [
+          "TRY N3 10"
+        ]
+      },
+      {
+        "id": "n3-give-directions",
+        "goal": "Explain the way to a place one knows",
+        "sources": [
+          "JLPT S10"
+        ]
+      },
+      {
+        "id": "n3-joy-surprise",
+        "goal": "Express joy or surprise and say why",
+        "sources": [
+          "JLPT S16"
+        ]
+      },
+      {
+        "id": "n3-wishes-conditions",
+        "goal": "Explain what one is looking for and on what conditions",
+        "sources": [
+          "JLPT S12"
+        ]
+      },
+      {
+        "id": "n3-sorry-thanks",
+        "goal": "Apologize or express gratitude in a letter or message",
+        "sources": [
+          "JLPT W11"
+        ]
+      }
+    ],
+    "N2": [
+      {
+        "id": "n2-farewell",
+        "goal": "Look back on shared times in a formal farewell",
+        "sources": [
+          "TRY N2 2"
+        ]
+      },
+      {
+        "id": "n2-formal-thanks",
+        "goal": "Give formal thanks and say what comes next",
+        "sources": [
+          "TRY N2 2"
+        ]
+      },
+      {
+        "id": "n2-handle-complaint",
+        "goal": "Handle a customer’s complaint properly",
+        "sources": [
+          "TRY N2 3"
+        ]
+      },
+      {
+        "id": "n2-explain-trouble",
+        "goal": "Explain one’s difficult situation and feelings to a friend",
+        "sources": [
+          "TRY N2 5",
+          "TRY N2 6"
+        ]
+      },
+      {
+        "id": "n2-empathize",
+        "goal": "Feel with a friend and encourage them",
+        "sources": [
+          "TRY N2 5",
+          "TRY N2 6"
+        ]
+      },
+      {
+        "id": "n2-resolve",
+        "goal": "Tell someone what one has made up one’s mind to do",
+        "sources": [
+          "TRY N2 6",
+          "TRY N2 13"
+        ]
+      },
+      {
+        "id": "n2-business",
+        "goal": "Answer someone from another company politely",
+        "sources": [
+          "TRY N2 8"
+        ]
+      },
+      {
+        "id": "n2-natural-chat",
+        "goal": "Chat naturally with friends about everyday things",
+        "sources": [
+          "TRY N2 9"
+        ]
+      },
+      {
+        "id": "n2-meeting",
+        "goal": "Explain something in a meeting and give one’s opinion",
+        "sources": [
+          "TRY N2 12"
+        ]
+      },
+      {
+        "id": "n2-agree-disagree",
+        "goal": "Agree or disagree with someone’s opinion and say why",
+        "sources": [
+          "JLPT S6",
+          "JLPT W9"
+        ]
+      },
+      {
+        "id": "n2-retell",
+        "goal": "Retell the story of a film or book",
+        "sources": [
+          "JLPT S5"
+        ]
+      },
+      {
+        "id": "n2-switch-style",
+        "goal": "Switch between polite and casual speech to suit the person",
+        "sources": [
+          "JLPT S4"
+        ]
+      },
+      {
+        "id": "n2-arrange-together",
+        "goal": "Plan a trip or party with friends or colleagues",
+        "sources": [
+          "JLPT S8"
+        ]
+      },
+      {
+        "id": "n2-interview",
+        "goal": "Speak of one’s experience and expectations in an interview",
+        "sources": [
+          "JLPT S9"
+        ]
+      }
+    ],
+    "N1": [
+      {
+        "id": "n1-criticize-work",
+        "goal": "Discuss a matter at work, criticism included",
+        "sources": [
+          "TRY N1 7"
+        ]
+      },
+      {
+        "id": "n1-look-back",
+        "goal": "Look back on how something turned out and judge it",
+        "sources": [
+          "TRY N1 7"
+        ]
+      },
+      {
+        "id": "n1-formal-speech",
+        "goal": "Give a formal speech of thanks and resolve",
+        "sources": [
+          "TRY N1 6"
+        ]
+      },
+      {
+        "id": "n1-call-for-change",
+        "goal": "Describe the state of things and call for a change",
+        "sources": [
+          "TRY N1 2"
+        ]
+      },
+      {
+        "id": "n1-old-tale",
+        "goal": "Tell a tale in the manner of an old story",
+        "sources": [
+          "TRY N1 3"
+        ]
+      },
+      {
+        "id": "n1-insight",
+        "goal": "Draw a general insight from experience",
+        "sources": [
+          "TRY N1 4"
+        ]
+      },
+      {
+        "id": "n1-bitter-feelings",
+        "goal": "Express critical or conflicting feelings about someone",
+        "sources": [
+          "TRY N1 5"
+        ]
+      },
+      {
+        "id": "n1-tangled-ties",
+        "goal": "Show how people are bound to each other and how it came about",
+        "sources": [
+          "TRY N1 8"
+        ]
+      },
+      {
+        "id": "n1-expert-view",
+        "goal": "Explain something specialized and take a position on it",
+        "sources": [
+          "TRY N1 9"
+        ]
+      },
+      {
+        "id": "n1-argue",
+        "goal": "Argue an opinion logically in a debate",
+        "sources": [
+          "JLPT S1",
+          "JLPT W1"
+        ]
+      },
+      {
+        "id": "n1-current-issue",
+        "goal": "Ask and speak one’s mind about an issue in the news",
+        "sources": [
+          "JLPT S2"
+        ]
+      },
+      {
+        "id": "n1-explain-cause",
+        "goal": "Explain the background and cause of an unexpected event",
+        "sources": [
+          "JLPT S3",
+          "JLPT W2"
+        ]
+      }
+    ]
+  }
+}

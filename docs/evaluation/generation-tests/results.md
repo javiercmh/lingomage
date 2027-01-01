@@ -95,6 +95,25 @@ Question: does the length hold when the draft is no longer asked to stay in one 
 
 Limits: one story or edit per case; read by Claude Opus 5.6, which knew which side was new; no native reader. The finished prompt also names the region and sends the plan without the scene text; neither was part of this test.
 
+## Communicative goals in the draft request (2027-01-01)
+
+Question: does a plain draft (A1 to B1, N5 to N3) get flatter when the request also lists the [communicative goals](../../research/communicative-goals.md) of the level and asks to let one happen if it grows out of the prompt? Each of six languages at three levels, with the goals and without, otherwise the same request: GPT-6.2 Sol on rain, phone and bus (54 pairs), Gemini 4 Neon on phone and bus (36 pairs). Drafts only, before any edit. Each pair was judged twice without labels and in both orders by the other model.
+
+| Verdicts, with goals to without | Sol's stories (108) | Neon's stories (72) |
+| --- | --- | --- |
+| Better overall | 41 to 67 | 31 to 41 |
+| More engaging | 42 to 66 | 53 to 19 |
+| Flatter | 63 to 45 | 17 to 55 |
+| More like a textbook dialogue | 69 to 39 | 55 to 17 |
+| More natural | 37 to 70, 1 tie | 25 to 47 |
+| Pairs won in both orders | 14 to 27, 13 split | 10 to 15, 11 split |
+
+- **Not adopted.** With goals, both models' stories read more like textbook dialogues and less naturally. Sol's also got flatter; Neon's gained incident and about 17% in length. B1 and N3 lost most: 4 pairs to 16, 10 split.
+- **Plain drafts already hold goals.** GPT-6.2 Sol, given one story and the goals of its level, found one the story turns on in all 90 plain drafts, and 2.6 (Sol) and 2.8 (Neon) goals per story; with the list, 3.1 and 5.4.
+- **Level:** about the same share inside the level (43 against 42 of 54; 29 against 26 of 36).
+
+Limits: AI judges, one draft per case, three everyday topics of which one (bus) is itself a goal, no native reader, one wording of the request. An earlier wording, tried on 15 pairs of validation topics, also forbade model dialogues; it was not judged.
+
 ## Blind readings of length (2026-12-31)
 
 Question: do a length in the draft request and a length limit in the level edit make B1 and N3 stories less engaging or choppier? Texts were compared in pairs without labels, each pair twice with the order reversed. Edits were judged by Claude Opus 5.6 and by the model that had not written them (GPT-6.2 Sol, or Gemini 4 Neon for one text), whole stories by Claude Opus 5.6 only.

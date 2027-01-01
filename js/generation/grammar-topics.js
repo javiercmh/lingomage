@@ -1,5 +1,5 @@
 // What the language plan chooses from (PED-004), by level: the grammar topics of data/grammar-topics/<language>.json and the
-// communicative goals of data/communicative-goals/goals.json, one list for all languages. Compiled from curricula and exam
+// communicative goals of data/communicative-goals/: goals.json by CEFR level for every language, ja.json for N5 to N1. Compiled from curricula and exam
 // specifications and not reviewed by teachers (docs/research/grammar-by-level.md, docs/research/communicative-goals.md).
 import { baseLanguage } from '../core/locales.js';
 
@@ -22,9 +22,9 @@ export function topicsBelow(list, locale, level) {
   return order.slice(0, Math.max(order.indexOf(listLevel(language, level)), 0)).flatMap(lower => topicsOfLevel(list, locale, lower)).map(({ id, topic }) => ({ id, topic }));
 }
 
-// The goals are listed by CEFR level; the Japan Foundation links N5 to A1, N4 to A2, N3 to A2 or B1, N2 to B1 or B2 and N1 to B2 or C1.
-const GOAL_LEVEL = { N5: 'A1', N4: 'A2', N3: 'B1', N2: 'B2', N1: 'C1' };
-export const goalsOfLevel = (list, level) => (list?.levels?.[GOAL_LEVEL[level] || level] || []).map(({ id, goal }) => ({ id, goal }));
+// JLPT levels have goals of their own, from Japanese sources: they do not match the CEFR levels one to one.
+const goalsFile = level => `data/communicative-goals/${ORDER.ja.includes(level) ? 'ja' : 'goals'}.json`;
+export const goalsOfLevel = (list, level) => (list?.levels?.[level] || []).map(({ id, goal }) => ({ id, goal }));
 
 // Returns (locale, level) => {level: topics, below: topics, goals}. What cannot be read is empty: the plan then has no grammar
 // or goal of its own choice, and generation goes on.
@@ -33,6 +33,6 @@ export function createGrammarTopics({ readFile }) {
   const read = name => { try { return lists[name] ||= JSON.parse(readFile(name)); } catch { return null; } };
   return (locale, level) => {
     const list = read(`data/grammar-topics/${baseLanguage(locale)}.json`);
-    return { level: topicsOfLevel(list, locale, level), below: topicsBelow(list, locale, level), goals: goalsOfLevel(read('data/communicative-goals/goals.json'), level) };
+    return { level: topicsOfLevel(list, locale, level), below: topicsBelow(list, locale, level), goals: goalsOfLevel(read(goalsFile(level)), level) };
   };
 }

@@ -1,8 +1,8 @@
 # Communicative goals
 
-What people do with language at each level, such as making a complaint: 88 goals, A1 to C2, one list for all languages. The planner of a story chooses at most one, then words and grammar that serve it ([PED-004](../../docs/pedagogy/PED-004-level-guided-generation.md)); `js/generation/grammar-topics.js` reads the list. Japanese N5 to N1 use A1 to C1.
+What people do with language at each level, such as making a complaint. `goals.json` holds 88 goals from A1 to C2 for every language; `ja.json` holds 75 for N5 to N1, from Japanese sources, because JLPT levels do not match CEFR levels one to one. Japanese C2 uses the shared list. The planner of a story chooses at most one, then words and grammar that serve it ([PED-004](../../docs/pedagogy/PED-004-level-guided-generation.md)); `js/generation/grammar-topics.js` reads the lists.
 
-**Unreviewed.** AI agents compiled the list on 2027-01-01 from the sources named in the file. No teacher has reviewed it, and it is not official. What the sources are worth and where they disagree is in [communicative goals by level](../../docs/research/communicative-goals.md).
+**Unreviewed.** AI agents compiled the lists on 2027-01-01 from the sources named in each file. No teacher has reviewed them, and they are not official. What the sources are worth and where they disagree is in [communicative goals by level](../../docs/research/communicative-goals.md).
 
 | Field | Meaning |
 | --- | --- |
