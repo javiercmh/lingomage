@@ -68,6 +68,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.equal(h.started('draft').input, ['Write a story for a learner of German at CEFR level A2.', 'Prompt: a late train', 'Follow the prompt, also where it differs from the lines below.',
     localeGuide('de-DE'),
     `Tell the story in ${draftPerspective('A2', h.applied.id)}, unless the prompt asks for another perspective.`,
+    'If you narrate in the past, use the Präteritum only of sein, haben, modal verbs, regular verbs and the irregular kommen, gehen, geben, finden, sehen, stehen, bleiben and nehmen; tell the rest with these. Speakers use the Perfekt. Use words that show when things happen.',
     'Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly 110–185 words in all.',
     'Give the story an ending, even a partial one; other things may stay open.',
     'Choose fresh, varied everyday names rather than textbook defaults.'].join('\n'), 'a plain request that does not mention the plan');

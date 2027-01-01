@@ -145,7 +145,7 @@ Do published texts use the topics of [`data/grammar-topics/`](../../data/grammar
 
 | Language | Topics | Fits | Used earlier | Used later | Too rare, unclear or not countable |
 | --- | --- | --- | --- | --- | --- |
-| German | 167 | 74 | 43 | 5 | 45 |
+| German | 168 | 76 | 41 | 5 | 46 |
 | English | 158 | 63 | 21 | 1 | 73 |
 | Spanish | 168 | 60 | 51 | 0 | 57 |
 | French | 148 | 49 | 33 | 4 | 62 |
@@ -159,12 +159,36 @@ Do published texts use the topics of [`data/grammar-topics/`](../../data/grammar
 - **Stories alone cannot decide.** Graded readers cover all levels only in Japanese, A1 to C1 in Spanish and A1 to B2 in Russian; German has them at A1 and B1, English and French almost none. Exams and website texts fill the rest, so genre affects the counts.
 - **Precision is probably overstated.** Claude Sonnet 5.6 wrote the detectors and judged up to 12 uses of each, correcting them on the same samples; Claude Opus 5.6 read the fresh samples, only for the 27 candidates. Missed uses were not measured. Publishers may follow the same curricula, so agreement is not independent proof.
 
+### Review of detectors and levels that looked wrong
+
+On 2027-01-02 Claude Opus 5.6 read which topics above their level GPT-6.2 Sol's saved German and English benchmark stories seemed to use, and corrected what was wrong. The other languages were not reviewed ([issue 9](https://github.com/javiercmh/lingomage/issues/9)).
+
+- **German simple past was counted twice.** The B1 topic also counted the verbs that A2 allows. Now it counts only what the [A2 rule](#german-simple-past-at-a2) leaves out. Before, 85% of 39 A2 stories used more grammar above their level than 90% of published A2 texts; now 5% do.
+- **Wrong hits removed:** *angeln* and *zurückgekommen* as infinitives with *zu*, relative clauses as appositions, and indirect questions (*asked how deep it was*) as English exclamations. Fresh random uses read after the change: 10 to 12 of 12 right for the German topics, 8 of 10 for the exclamations.
+- **Moved from C1 to B1:** English separable and three-part phrasal verbs. Pearson places them at B1 (GSE p.21, 24, 27), A2 already lists common phrasal verbs with the object before the particle, and published A2 texts use them (9 of 10 fresh uses right).
+- **Moved after a second look at German.** The owner proposed the levels; Claude Sonnet 5.6 searched for sources and Claude Opus 5.6 checked the quotes.
+  - *derselbe* from C1 to B1, as a topic of its own: DTZ (p.98), Goethe's B1 word list (p.30) and Lower Saxony (B1, p.34) have it. *derjenige* stays at C1.
+  - Guesses with *müssen, dürfen, können, mögen* from C1 to B2, about the present and the past: telc's B2 grammar training (p.7) and Spektrum Deutsch B2 (p.5, 7) teach both. Murcia and Madrid place them at C1, and so does Sicher! C1.
+  - *folglich, infolgedessen, somit, stattdessen, hingegen, andernfalls* from C1 to B2: Goethe's B2 course has *hingegen* and *andernfalls*, Hueber's B2.2 *folglich* and *infolgedessen*. For *stattdessen* only a C1 book was found (Sicher! C1) and for *somit* only Murcia, so their B2 is our choice. Goethe publishes no B2 word list that we could find.
+- **Missed uses fixed:** *I was wondering which …*, *with* + noun + *-ing* inside a sentence, and *dabei* with *-zu-* inside the verb (*einzugießen*). All 20 and 8 uses that the last two rules then found were read: 18 and 7 right.
+
+### German simple past at A2
+
+- **Question:** may an A2 story be told in the Präteritum? Searched 2027-01-01 in OpenAlex, Consensus and the web; scoped, not systematic. The studies were read as abstracts.
+- **Curricula allow it for reading.** DTZ (A2–B1 together, p.98) expects learners to understand the simple past of all verbs and to use that of the most common ones. Lower Saxony's school curriculum places regular verbs at A2 (p.32) and irregular ones at B1 (p.34). Goethe's A2 youth exam is stricter: *haben, sein, kommen, sagen* and modal verbs (p.106).
+- **Irregular forms are harder to recognize.** In Dutch, third graders had more trouble with irregular past forms, second-language readers most of all (`deZeeuwEtAl2013PastTense`). Forty beginners in German looked longer at stem-changing verbs, in the present tense (`godfroidUggen2013IrregularVerbs`).
+- **Verb forms can lower comprehension:** Spanish learners recalled less of a text with subjunctives than with infinitives (`lee1998VerbMorphology`). **Time words help:** 161 beginners understood a text with an unknown Spanish future better with them (`rossomondo2007FutureTense`).
+- **Not found:** any study of how well A2 readers follow German stories in the simple past, the perfect or the present, or of notes on past forms.
+- **Published A2 texts rarely narrate this way** (4% of 84), but few of them are stories. Of 86 graded texts for A2–B1 from one publisher, 12% do.
+
+**Decision (owner, 2027-01-02):** allow it with limits ([rule](../languages/german.md#current-requirements)). Which irregular verbs belong is our choice: *sehen, stehen, bleiben* and *nehmen* are in because stories need them, not because a list names them. Of 605 simple past forms of full verbs in the 39 stories, 84 (14%) were outside the rule.
+
 ### Check: the references, and the rare topics
 
 - **References:** on 2027-01-01 AI agents (Claude Sonnet 5.6) looked up all 2,359 references of the 1,029 topics then listed. 1,899 pages list the structure at its level, 409 list only part of it or name it more broadly, 16 references had a wrong page, 9 did not support the topic and 26 could not be opened (the English Grammar Profile and a Madrid curriculum no longer online). Wrong references were corrected or removed. A script found the quoted passage in the source text for 1,509 of the 1,633 quotes it could search; the rest, and the sources without searchable text, were not checked a second time.
 - **What a confirmed reference means:** the source lists the structure. The description of its use is ours, and the Russian standards often name only a category, such as aspect.
 - **Removed:** 80 topics. Six had no source that could be confirmed. The other 74 stood at C1, C2 or N1, rested on one source and had fewer than 5 uses in all published texts of the language (about 89,000 to 328,000 tokens). Below C1 such topics stayed, since they are ordinary grammar that the texts happen to lack. The rule was set after seeing the counts.
-- **What is left:** 949 topics. Two or more sources agree on 422, several sources differ on the level of 261, and 266 have one source. Russian C2 keeps four and French C2 nine.
+- **What is left:** 950 topics. Two or more sources agree on 419, several sources differ on the level of 265, and 266 have one source. Russian C2 keeps four and French C2 nine.
 
 ### Japanese
 

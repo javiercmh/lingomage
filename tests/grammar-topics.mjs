@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { createGrammarTopics, goalsOfLevel, topicsOfLevel } from '../js/generation/grammar-topics.js';
 import { createPipeline } from '../js/generation/generation-pipeline.js';
 import { decodePlan } from '../js/generation/story-generation.js';
-import { ASKED, DRAFT_FIRST, planInput, planInstructions, writerPlan } from '../js/generation/prompts.js';
+import { ASKED, DRAFT_FIRST, draftInput, planInput, planInstructions, writerPlan } from '../js/generation/prompts.js';
 import { DEFAULT_LOCALES } from '../js/core/locales.js';
 
 const readFile = name => fs.readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
@@ -113,5 +113,11 @@ for (const [kind, method, difficulty] of [['create', DRAFT_FIRST, 'A2'], ['creat
   assert.deepEqual(sent.earlierGrammar, topics('de-DE', difficulty).below);
   assert.deepEqual(sent.communicativeGoals, topics('de-DE', difficulty).goals); assert.equal(plan.communicativeGoal.topic, sent.communicativeGoals[0].id, 'kept with the plan');
   for (const other of seen.filter(item => item !== sent)) assert.equal(other.grammarTopics ?? other.earlierGrammar ?? other.communicativeGoals ?? other.languagePlan?.communicativeGoal, undefined, 'only the planner gets the lists and the goal');
+}
+{ // German A2 narrates in the past only with forms that are easy to trace back to their verb: in the draft request, the level guide and the list.
+  const draft = (language, difficulty) => draftInput({ language, difficulty, scope: 'scene' });
+  for (const text of [draft('German', 'A2'), readFile('data/learning-profiles.json')]) assert.match(text, /regular verbs and the irregular kommen, gehen, geben, finden, sehen, stehen, bleiben and nehmen/);
+  for (const other of [draft('German', 'A1'), draft('German', 'B1'), draft('French', 'A2')]) assert.doesNotMatch(other, /Präteritum/);
+  assert.match(topics('de-DE', 'A2').level.find(item => item.id === 'a2-praeteritum-frequent').topic, /kommen, gehen, geben, finden, sehen, stehen, bleiben, nehmen/);
 }
 console.log('PASS grammar topics and communicative goals: lists for every language and level, sent to the planner only, focuses from outside dropped');

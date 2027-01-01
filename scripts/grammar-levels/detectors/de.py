@@ -255,8 +255,13 @@ def a1_vowel(t):
     return t.tag_ in {'VVFIN', 'ADJD', 'VAFIN'} and t.text.islower() and bool(CHANGED.match(low(t))) and not low(t).startswith('weiß')
 
 
+def izu(t):
+    """An infinitive with zu inside, such as anzusehen. The tagger also gives this tag to angeln and zurückgekommen."""
+    return t.tag_ == 'VVIZU' and 'zu' in low(t)[2:] and low(t).endswith('n') and not MOTION.match(low(t))
+
+
 def zu_before(t):
-    return word(prev(t)) == 'zu' or t.tag_ == 'VVIZU'
+    return word(prev(t)) == 'zu' or izu(t)
 
 
 def a1_sein_haben(t):
@@ -535,8 +540,14 @@ def past_context(t):
         or any(preterite(x) or low(x) in SEIN_PAST | WERDEN_PAST for x in before)
 
 
+# The rule for German A2 stories (docs/languages/german.md): regular verbs and eight irregular ones, also with a separable prefix.
+A2_IRREGULAR = re.compile(r'^(?:ab|an|auf|aus|bei|ein|fest|her|hin|los|mit|nach|statt|teil|vor|weg|weiter|wieder|zu|zurück|zusammen|raus|rein|runter|hinaus|hinein|heraus|herein|vorbei)*(kam|ging|gab|fand|sah|stand|blieb|nahm)(st|en|t)?$')
+MIXED_PAST = re.compile(r'(dach|brach|kann|nann|rann|brann|wuss|wand|sand|moch)te(st|n|t)?$')
+
+
 def a2_praeteritum(t):
-    return low(t) not in AUX_ALL and (preterite(t) or t.tag_ == 'VVFIN') and bool(re.match(r'^(kam|kamen|kamst|ging|gingen|sagte|sagten|gab|gaben|sah|sahen|fand|fanden|stand|standen|machte|machten|fragte|fragten|fuhr|fuhren|nahm|nahmen|lief|liefen|saß|saßen|lag|lagen|rief|riefen|dachte|dachten|wusste|wussten)$', low(t)))
+    w = low(t)
+    return preterite(t) and bool(A2_IRREGULAR.match(w) or re.search(r'te(st|n|t)?$', w) and not STRONG_PAST.match(w) and not MIXED_PAST.search(w))
 
 
 def a2_wuerde(t):
@@ -840,7 +851,7 @@ def a2_von(t):
 # ---------- B1 ----------
 
 def b1_praeteritum(t):
-    return preterite(t)
+    return preterite(t) and not a2_praeteritum(t)
 
 
 def b1_pluperfect(t):
@@ -982,7 +993,7 @@ def b1_anstatt(t):
 
 
 def to_infinitives(t):
-    return t.tag_ == 'VVIZU' or low(t) == 'zu' and t.tag_ == 'PTKZU' and nxt(t) is not None and nxt(t).tag_ in INF_TAGS
+    return izu(t) or low(t) == 'zu' and t.tag_ == 'PTKZU' and nxt(t) is not None and nxt(t).tag_ in INF_TAGS
 
 
 def b1_infinitive_zu(doc):
@@ -1361,7 +1372,7 @@ def zu_construction(auxiliaries):
         if word(prev(t)) == 'zu' or any(low(x) == 'besser' for x in seg):
             return False
         for x in seg:
-            if not (low(x) == 'zu' and x.tag_ == 'PTKZU' and nxt(x) is not None and is_inf(nxt(x)) or x.tag_ == 'VVIZU' and 'zu' in low(x)):
+            if not (low(x) == 'zu' and x.tag_ == 'PTKZU' and nxt(x) is not None and is_inf(nxt(x)) or izu(x)):
                 continue
             verb = x if x.tag_ == 'VVIZU' else nxt(x)
             if low(verb) in {'tun', 'haben', 'sein', 'sagen', 'können', 'müssen'} or is_participle(prev(x) if x.tag_ != 'VVIZU' else x):
@@ -1662,7 +1673,8 @@ def c1_womit(t):
 
 c1_phrase = nominal(forms('aufgrund infolge trotz nach vor bei während wegen mangels zwecks'))
 c1_formal_prep = each(lambda t: low(t) in {'angesichts', 'anhand', 'anlässlich', 'seitens', 'innerhalb', 'bezüglich'} and t.tag_ in {'APPR', 'APPRART'})
-c1_derjenige = each(lambda t: bool(re.match(r'^(der|die|das|den|dem|des)(jenige|selbe)[nrs]?$', low(t))) or word(prev(t)) in {'am', 'im', 'zum', 'vom', 'beim'} and bool(re.match(r'^selben?$', low(t))))
+c1_derjenige = each(lambda t: bool(re.match(r'^(der|die|das|den|dem|des)jenige[nrs]?$', low(t))))
+b1_derselbe = each(lambda t: bool(re.match(r'^(der|die|das|den|dem|des)selbe[nrs]?$', low(t))) or word(prev(t)) in {'am', 'im', 'zum', 'vom', 'beim'} and bool(re.match(r'^selben?$', low(t))))
 
 
 def c1_es_correlate(doc):
@@ -1710,6 +1722,9 @@ def c1_apposition(t):
     if word(left) in {'ihr', 'du', 'nicht'} or word(prev(left, 2)) in {'hi', 'hallo', 'danke'} or word(prev(left, 3)) in {'hi', 'hallo'} or sum(c.dep_ in {'app', 'cj'} for c in head.children) > 1 or head.dep_ in {'app', 'cj'}:
         return False
     after = t.right_edge
+    # 'die Fotos, die Oma aussucht' is a relative clause, and 'sogar', 'auch' and the like add a member to a list
+    if nxt(after) is not None and finite(nxt(after)) or any(finite(x) for x in t.subtree if x.i < t.i) or words & {'sogar', 'auch', 'selbst', 'dann'}:
+        return False
     # three members of a list
     if word(nxt(after)) == 'und' and nxt(after, 2) is not None and nxt(after, 2).tag_ == 'PPOSAT' or word(nxt(after)) in {',', 'und'} and nxt(after, 2) is not None and nxt(after, 2).tag_ == 'ART' and head.tag_ == 'NN' and word(head.left_edge) in {'der', 'die', 'das', 'den'}:
         return False
@@ -1858,11 +1873,11 @@ c2_formal_prep = each(lambda t: low(t) in {'kraft', 'eingedenk', 'ungeachtet', '
 def c2_aspect(doc):
     for t in doc:
         w = low(t)
-        if w == 'dabei' and any(word(x) in {'zu'} and x.tag_ == 'PTKZU' for x in doc[t.i + 1:t.i + 12]) and any(word(x) in SEIN for x in segment(t)):
+        if t.text == 'dabei' and any(word(x) == 'zu' and x.tag_ == 'PTKZU' or izu(x) for x in doc[t.i + 1:t.i + 12]) and any(word(x) in SEIN for x in segment(t)):
             yield t.i
-        if w in {'pflegt', 'pflegte', 'pflegen', 'pflegten'} and any(to_infinitives(x) for x in sentence(t) if x.i > t.i):
+        if w in {'pflegt', 'pflegte', 'pflegen', 'pflegten'} and word(prev(t)) != 'zu' and any(to_infinitives(x) for x in sentence(t) if x.i > t.i):
             yield t.i
-        if t.pos_ in {'VERB', 'AUX'} and re.match(r'^weiter(zu)?[a-zäöü]+en$', w) and w not in {'weiterzugeben', 'weiterbilden', 'weiterzubilden', 'weiterleiten', 'weiterempfehlen', 'weitergeben', 'weiterentwickeln'} and has(t, 'VerbForm', 'Inf'):
+        if t.pos_ in {'VERB', 'AUX'} and re.match(r'^weiter(zu)?[a-zäöü]+en$', w) and w not in {'weiterzugeben', 'weiterbilden', 'weiterzubilden', 'weiterleiten', 'weiterempfehlen', 'weitergeben', 'weiterreichen', 'weiterzureichen', 'weiterzuleiten', 'weitergegangen', 'weiterentwickeln'} and has(t, 'VerbForm', 'Inf'):
             yield t.i
 
 
@@ -2049,7 +2064,7 @@ DETECTORS = {
     'c1-konjunktiv1-reported': each(konj1),
     'c1-modals-reported': each(c1_modals_reported),
     'c1-modals-claim': each(c1_modals_claim),
-    'c1-modals-inference': each(c1_modals_inference),
+    'b2-modals-inference': each(c1_modals_inference),
     'c1-futur2-assumption': each(c1_futur2),
     'c1-sein-zu': c1_sein_zu,
     'c1-gerundive': each(c1_gerundive),
@@ -2064,12 +2079,13 @@ DETECTORS = {
     'c1-womit-wobei': each(c1_womit),
     'c1-clause-to-phrase': c1_phrase,
     'c1-genitive-prepositions-formal': c1_formal_prep,
-    'c1-derjenige-derselbe': c1_derjenige,
+    'c1-derjenige': c1_derjenige,
+    'b1-derselbe': b1_derselbe,
     'c1-es-correlate-object': c1_es_correlate,
     'c1-noun-clauses': c1_noun_clause,
     'c1-apposition': each(c1_apposition),
     'c1-double-negation': each(c1_double_negation),
-    'c1-connective-adverbs-formal': c1_connectives,
+    'b2-connective-adverbs-formal': c1_connectives,
     'c1-particle-clusters': c1_clusters,
     'c2-konjunktiv1-sustained': c2_sustained,
     'c2-reported-requests': each(c2_reported_requests),
@@ -2134,7 +2150,7 @@ PRECISION = {
     'a1-diminutives': (12, 12),
     'a2-perfect-all': (12, 12),
     'a2-modals-past': (12, 12),
-    'a2-praeteritum-frequent': (11, 12),
+    'a2-praeteritum-frequent': (12, 12),
     'a2-wuerde': (12, 12),
     'a2-sollte-advice': (10, 12),
     'a1-weil': (12, 12),
@@ -2163,7 +2179,7 @@ PRECISION = {
     'a2-einer-keiner': (11, 12),
     'a2-zu-adjective': (10, 12),
     'a2-von-for-genitive': (11, 12),
-    'b1-praeteritum-narrative': (12, 12),
+    'b1-praeteritum-narrative': (11, 12),
     'b1-pluperfect': (12, 12),
     'b1-futur-werden': (12, 12),
     'b1-passive-process': (12, 12),
@@ -2213,11 +2229,11 @@ PRECISION = {
     'c1-sein-zu': (11, 12),
     'c1-clause-to-phrase': (11, 12),
     'c1-genitive-prepositions-formal': (11, 12),
-    'c1-derjenige-derselbe': (12, 12),
+    'c1-derjenige': (7, 7), 'b1-derselbe': (12, 12), 'b2-modals-inference': (11, 12), 'c2-aspect-periphrases': (7, 8),
     'c1-es-correlate-object': (11, 12),
     'c1-noun-clauses': (12, 12),
-    'c1-apposition': (11, 12),
-    'c1-connective-adverbs-formal': (12, 12),
+    'c1-apposition': (12, 12),
+    'b2-connective-adverbs-formal': (12, 12),
     'c1-particle-clusters': (12, 12),
     'c2-nominalised-clauses': (10, 12),
     'c2-extended-attribute': (12, 12),
@@ -2225,7 +2241,7 @@ PRECISION = {
 }
 BELOW = {
     'a2-perfect-all': (12, 12),
-    'a2-praeteritum-frequent': (12, 12),
+    'a2-praeteritum-frequent': (10, 10),
     'a2-wenn': (12, 12),
     'a2-indirect-w-questions': (12, 12),
     'a2-deshalb': (12, 12),
@@ -2265,7 +2281,6 @@ BELOW = {
     'b2-relative-wer': (10, 12),
     'c2-nominalised-clauses': (10, 12),
     'a1-weil': (10, 10),
-    'c1-derjenige-derselbe': (10, 10),
     'c2-participle-clauses': (10, 10),
     'a2-so-wie': (2, 2),
     'b1-so-dass': (2, 2),
@@ -2276,7 +2291,7 @@ BELOW = {
     'b1-relative-wo-was': (7, 7),
     'c1-genitive-prepositions-formal': (7, 7),
     'b1-genitive-prepositions': (9, 9),
-    'c1-connective-adverbs-formal': (9, 9),
+    'b2-connective-adverbs-formal': (2, 2), 'b1-derselbe': (2, 2), 'b2-modals-inference': (6, 7),
     'b2-passive-impersonal': (4, 4),
     'b2-einerseits-teils': (4, 5),
     'c1-particle-clusters': (11, 11),

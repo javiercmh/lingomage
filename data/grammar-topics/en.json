@@ -1182,6 +1182,21 @@
         "agreement": "disagree",
         "range": "B1-B2",
         "movedFrom": "B2"
+      },
+      {
+        "id": "b1-splitting-phrasal",
+        "topic": "Separable and three-part phrasal verbs, including where the object goes",
+        "use": "tell actions in lively informal language",
+        "sources": [
+          "GSE p.21",
+          "GSE p.24",
+          "GSE p.27",
+          "CI poster p.5",
+          "MU p.23245"
+        ],
+        "agreement": "disagree",
+        "range": "B1-C1",
+        "movedFrom": "C1"
       }
     ],
     "B2": [
@@ -1640,16 +1655,6 @@
         ],
         "agreement": "disagree",
         "range": "B1-C1"
-      },
-      {
-        "id": "c1-splitting-phrasal",
-        "topic": "Separable and three-part phrasal verbs, including where the object goes",
-        "use": "tell actions in lively informal language",
-        "sources": [
-          "CI poster p.5",
-          "MU p.23245"
-        ],
-        "agreement": "agree"
       },
       {
         "id": "c1-past-participle-clauses",

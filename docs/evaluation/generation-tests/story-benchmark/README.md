@@ -51,6 +51,19 @@ A change counts as an improvement when the error per case falls by more than its
 
 `level-plot` draws the ranges with every story as a dot, as an SVG for papers and slides. `published-distances.json` in `scripts/evaluation/` holds the distances of all published texts, numbers only; after a change to the difficulty score or the lines, rebuild it with `node scripts/evaluation/level-scores.mjs --write`.
 
+## Grammar above the level
+
+`grammar` counts the structures of a story that the app lists above its level, and looks for the topics its plan chose. It is a measure of its own: it describes, decides nothing and is not part of the difficulty score.
+
+- **What is measured.** Uses per 1,000 tokens of the [grammar topics](../../../../data/grammar-topics/README.md) above the story's level, found by the rules in `scripts/grammar-levels/detectors/`. Only topics count whose uses were read and at least 80% right.
+- **Beside published texts.** Their median, and the value that 90% of them stay under (the published range). About 1 story in 10 above it is usual; "few" marks levels with under 40 texts. Unlike in `distance`, sources are not balanced, only capped at 20,000 tokens per level.
+- **Left out.** Levels with fewer than ten countable topics above them: C1 and C2 everywhere, B2 in English and French, and all of Japanese but N5. Stories and published texts under 100 tokens too.
+- **Planned topics.** Only plans that name a topic of the list, as since prompts 2027-01-01. "Not found" means: read the story. The rules miss uses, most of all where nobody has checked them, and a renamed topic cannot be counted.
+- **Reading it.** Most published texts are not stories, so a structure typical of stories, such as the verb before the speaker in Spanish, counts against every story. Low is no fault: simple grammar suits a level.
+- **After a change** of a detector or a topic's level the command says that the published counts are out of date. `--published` measures them again from the local `.reference-texts/`; only numbers are saved, in `scripts/evaluation/published-grammar.json`.
+
+It needs Python with spaCy and one model per language ([setup](../../../../scripts/grammar-levels/topics.py)); name that Python with `--python`.
+
 ## Reading the stories
 
 Ask what is in the text, not how good it is, and note the passage each answer rests on. There is no total score; describe the set, for example "4 of 20 change nothing".
@@ -104,6 +117,7 @@ node scripts/story-benchmark.mjs distance --set test --run <new> --against <old>
 node scripts/story-benchmark.mjs level-plot --set test --run <new> --against baselines/one-prompt-1 --labels "pipeline,one prompt" --out level-fit.svg   # --against takes a run name or a path
 node scripts/story-benchmark.mjs style              # sentences, connections, speech and repetition
 node scripts/story-benchmark.mjs dialogue           # what people say, by level, beside graded readers
+node scripts/story-benchmark.mjs grammar --python <python with spaCy>   # grammar above the level, and planned topics
 node scripts/story-benchmark.mjs plot --out p.html  # charts of the newest judged run
 
 python3 dev_server.py 8889 --chatgpt                # for the live commands below
@@ -113,10 +127,10 @@ node scripts/story-benchmark.mjs generate --baseline --set test --model gpt-6.2-
 node scripts/story-benchmark.mjs compare --set test           # the pipeline beside the control
 ```
 
-`generate`, `score`, `distance`, `style` and `dialogue` use the validation set. Choose another with `--set test`, `stress` or `all`, and single topics with `--topics breakfast,dog`. Comparisons with runs before 2026-12-14 need `--set all`. `--run <folder>` reads another run. `generate` writes only missing stories.
+`generate`, `score`, `distance`, `style`, `dialogue` and `grammar` use the validation set. Choose another with `--set test`, `stress` or `all`, and single topics with `--topics breakfast,dog`. Comparisons with runs before 2026-12-14 need `--set all`. `--run <folder>` reads another run. `generate` writes only missing stories.
 
 - `score` counts, within each language, the pairs of levels where the higher one measures as harder. C1 (N1) against C2 has its own line, because C2 is not necessarily harder by these measures; totals recorded before 2026-12-12 include those pairs. Measures and limits: [reading time and difficulty](../../../research/reading-time-difficulty.md#which-measures-follow-the-level).
-- `distance` reads the newest story of every case, or one run or folder of saved stories (`--run`, `--against`).
+- `distance` and `grammar` read the newest story of every case, or one run or folder of saved stories (`--run`; `distance` also `--against`).
 - `style` prints medians per language and level band beside published fiction and graded readers, and recycling of words above the level pooled over each group ([C2](../text-quality-measures.md#computed-measures)). It describes; it does not rate. Measures and limits: [story measures](../../../research/story-measures.md).
 - `dialogue` pools what people say by language and level: share, words per spoken and narrated sentence, harder words. It has no target and leaves out figures under 30 sentences. Evidence and limits: [dialogue](../../../research/story-measures.md#dialogue).
 - Neither says whether a story is correct, natural or enjoyable, and levels are what the model was asked for.

@@ -1053,7 +1053,7 @@ per_token('c1-ever-clauses', lambda t: w(t) in {'whoever', 'whatever', 'wherever
           and (w(t) != 'however' or tag(nx(t)) in {'JJ', 'RB'} or pos(nx(t)) in {'PRON', 'PROPN'} and not (nx(t, -1) is not None and nx(t, -1).is_punct and nx(t, -1).text != ',')))
 per_token('c1-always-continuous', lambda t: w(t) in {'always', 'constantly', 'forever', 'continually'} and tag(nx(t)) == 'VBG' and any(lemma(u) == 'be' for u in list(before(t, 4))))
 per_token('c1-polite-distancing', lambda t: lemma(t) in {'wonder', 'think', 'hope'} and w(nx(t, -1)) in {'was', 'were'} and t.tag_ == 'VBG' and w(nx(t, -2)) in {'i', 'we'}
-          and w(nx(t)) in {'if', 'whether', 'you', 'that', 'we', 'of', 'maybe', 'perhaps'} or w(t) in {'wondered', 'wondering'} and w(nx(t, -1)) in {'i', 'we', 'just'} and w(nx(t)) in {'if', 'whether'} and any(w(u) in {'could', 'would', 'might'} for u in list(after(t, 8))))
+          and w(nx(t)) in {'if', 'whether', 'you', 'that', 'we', 'of', 'maybe', 'perhaps', 'which', 'what', 'where', 'when', 'how', 'who', 'why'} or w(t) in {'wondered', 'wondering'} and w(nx(t, -1)) in {'i', 'we', 'just'} and w(nx(t)) in {'if', 'whether'} and any(w(u) in {'could', 'would', 'might'} for u in list(after(t, 8))))
 per_token('c1-which-sentence', lambda t: w(t) == 'which' and w(nx(t, -1)) == ',' and t.dep_ in {'nsubj', 'nsubjpass'} and (
     t.head.dep_ in {'advcl', 'ccomp'} or t.head.dep_ == 'relcl' and t.head.head.pos_ in {'VERB', 'AUX', 'ADJ'}) and lemma(skip(t) if tag(skip(t)) != 'MD' else skip(skip(t))) in
     {'be', 'mean', 'make', 'surprise', 'explain', 'suggest', 'cause', 'lead', 'show', 'annoy', 'please', 'seem', 'allow', 'give', 'result', 'prove', 'help', 'leave'})
@@ -1078,7 +1078,7 @@ def splitting_phrasal(t):
     return False
 
 
-per_token('c1-splitting-phrasal', splitting_phrasal)
+per_token('b1-splitting-phrasal', splitting_phrasal)
 
 # ---- C2
 
@@ -1164,8 +1164,9 @@ def past_participle_clause(t):
 
 
 per_token('c1-past-participle-clauses', past_participle_clause)
-per_token('c2-absolute-with', lambda t: w(t) == 'with' and any(c.tag_ in {'VBG', 'VBN'} and c.dep_ in {'pcomp', 'advcl', 'acl', 'ccomp'} and any(x.i < c.i and x.pos_ in {'NOUN', 'PRON', 'PROPN'} for x in t.doc[t.i + 1:c.i])
+per_token('c2-absolute-with', lambda t: w(t) == 'with' and any(c.tag_ in {'VBG', 'VBN'} and c.dep_ in {'pcomp', 'advcl', 'acl', 'ccomp'} and any(x.i < c.i and x.pos_ in {'NOUN', 'PRON', 'PROPN'} for x in t.doc[t.i + 1:c.i]) and not any(x.text == ',' or w(x) == 'if' for x in t.doc[t.i + 1:c.i])
           for c in [u for u in t.doc[t.i + 2:t.i + 7] if u.head == t or u.head.head == t]) and (sentence_start(t) or w(nx(t, -1)) == ',')
+          or w(t) == 'with' and t.dep_ == 'mark' and w(t.head).endswith(('ing', 'ed')) and t.head.i > t.i and bool(kids(t.head, 'nsubj', 'nsubjpass'))
           or t.tag_ in {'VBG', 'VBN'} and t.dep_ == 'advcl' and kids(t, 'nsubj', 'nsubjpass') and not kids(t, 'aux', 'auxpass', 'mark') and w(nx(t.left_edge, -1)) == ',')
 per_token('c2-was-to', lambda t: w(t) in {'was', 'were'} and (w(nx(t)) == 'to' and tag(nx(t, 2)) == 'VB' or w(nx(t)) in NEGATIVE and w(nx(t, 2)) == 'to' and tag(nx(t, 3)) == 'VB')
           and (w(nx(t, -1)) in {'i', 'you', 'he', 'she', 'it', 'we', 'they'} or pos(nx(t, -1)) in {'NOUN', 'PROPN'})
@@ -1193,8 +1194,14 @@ per_token('c2-emphatic-question-words', lambda t: w(t) in {'whatever', 'whoever'
           or w(t) == 'how' and w(nx(t)) == 'come')
 
 
+# 'She asked how deep it was' is an indirect question; 'she noticed how quiet it was' is an exclamation.
+ASKING = words('ask wonder know tell say explain show check see learn discuss decide depend describe measure determine understand find estimate work on about of')
+
+
 def exclamative(t):
     if w(t) not in {'how', 'what'}:
+        return False
+    if any(lemma(nx(t, -back)) in ASKING for back in (1, 2) if nx(t, -back) is not None):
         return False
     if w(t) == 'what':
         if w(nx(t)) not in {'a', 'an'} or w(nx(t, 2)) in {'lot', 'few', 'little'}:
@@ -1243,7 +1250,7 @@ PRECISION = {
     'b1-although': (12, 12), 'a2-sense-verbs': (12, 12), 'a2-phrasal-verbs': (12, 12), 'b1-passive-modal': (12, 12),
     'b2-passive-perfect-continuous': (12, 12), 'b2-passive-ing': (12, 12), 'b2-relative-non-defining': (12, 12), 'b1-relative-omission': (11, 12),
     'b1-reduced-relative': (11, 12), 'b2-reporting-verbs': (11, 12), 'b2-verb-meaning-change': (12, 12), 'b2-make-let': (12, 12),
-    'c1-cleft-it': (11, 12), 'c1-emphatic-do': (12, 12), 'c1-splitting-phrasal': (12, 12), 'c2-nominalisation': (12, 12),
+    'c2-absolute-with': (18, 20), 'c1-cleft-it': (11, 12), 'c1-emphatic-do': (12, 12), 'b1-splitting-phrasal': (12, 12), 'c2-nominalisation': (12, 12),
     'c2-participle-clauses': (11, 12), 'c1-past-participle-clauses': (12, 12),
 }
 BELOW = {
@@ -1255,6 +1262,6 @@ BELOW = {
     'b1-adjective-infinitive': (11, 12), 'a2-sense-verbs': (12, 12), 'a2-phrasal-verbs': (11, 12),
     'b1-passive-modal': (12, 12), 'b2-relative-non-defining': (12, 12), 'b1-relative-omission': (10, 12),
     'b1-reduced-relative': (11, 12), 'b2-reporting-verbs': (12, 12), 'b2-verb-meaning-change': (12, 12),
-    'b2-make-let': (12, 12), 'c1-emphatic-do': (5, 5), 'c1-splitting-phrasal': (12, 12),
+    'b2-make-let': (12, 12), 'c1-emphatic-do': (5, 5), 'b1-splitting-phrasal': (9, 10),
     'c2-nominalisation': (11, 12), 'c2-participle-clauses': (10, 12), 'c1-past-participle-clauses': (11, 12),
 }

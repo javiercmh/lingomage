@@ -28,6 +28,7 @@ The measures are used to compare generated stories with the one-prompt control, 
 | C10 | Causal structure | From J1: **linked** (share of events, after the first, that depend on an earlier one), **chain** (events on a path of links from the first event to the last), **isolated** (events with no link at all) | computed from judge answers (`judge-measures.mjs`); no judge command yet | Graded readers, by hand at first | `trabassoSperry1985CausalRelatedness`, `trabassoVanDenBroek1985CausalNarrative` |
 | C11 | Episode structure | From J2: elements present out of seven; **complete** when goal, attempt and outcome are all present | computed from judge answers (`judge-measures.mjs`); no judge command yet | Graded readers, by hand at first | `gagarinaEtAl2019MAIN`, `lindgrenEtAl2023MAINOverview` |
 | C12 | Emotional range | From J7, per set: distinct feelings, and the share of stories with at least one negative feeling | computed from judge answers (`judge-measures.mjs`); no judge command yet | Earlier runs, published fiction | `tianEtAl2024HumanLevelNarratives`, `bergerEtAl2021EmotionalDynamics` |
+| C13 | Grammar above the level | Uses per 1,000 tokens of grammar topics listed above the story's level; and whether the topics its plan chose occur | existing ([`grammar`](story-benchmark/README.md#grammar-above-the-level)) | Published texts of the level | [further measures](../../research/level-indicators.md#perplexity-and-grammar) |
 
 **Not adopted:**
 

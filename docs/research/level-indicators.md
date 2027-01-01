@@ -156,6 +156,21 @@ Tried once on 2026-12-13, on texts cut to about 200 words, with a parser, genera
 - **Helped:** variety of verb forms at A1/A2 (over twelve verbs: Spanish exams 0.90, Russian 0.77, English 0.69, German 0.61); how common the content words are and how long words are, at A2/B1 in Spanish and Russian and at B1/B2 in German; how predictable the wording is to a language model, at B1/B2 in Russian (0.82) and C1/C2 in German (0.78) and, weakly, Spanish (0.65).
 - **Did not help:** words repeated between sentences, the share of subjunctives and the share of content words. Japanese gained nothing, on few texts.
 
+<a id="perplexity-and-grammar"></a>**Variety, perplexity, word combinations and grammar**, tested 2027-01-02 by Claude Opus 5.6. The test: how often a text of the higher of two neighbouring levels scores higher, with weights of its own for each step, judged on texts not seen. The base is what the difficulty score uses, word rarity and sentence length. Gains are means over the steps; brackets hold 95% intervals.
+
+| Added to the base | German (base 0.738) | English (base 0.710) |
+| --- | --- | --- |
+| Hard words above the level | +0.032 | +0.040 |
+| Grammar above the level | +0.022 [0.001, 0.039] | +0.052 [0.028, 0.079] |
+| Perplexity: how hard the wording is to predict (Qwen3-1.7B-Base) | +0.018 [0.003, 0.036] | +0.034 [0.007, 0.057] |
+| Word combinations | −0.001 | +0.010, interval includes 0 |
+| Random numbers | −0.006 | −0.003 |
+
+- **Together**, hard words, perplexity and grammar reach 0.791 in German and 0.810 in English.
+- **Word variety** added little: 0.729 to 0.740 over six languages (4,385 texts).
+- **Decisions (owner, 2027-01-02):** grammar above the level becomes a [benchmark measure](../evaluation/generation-tests/story-benchmark/README.md#grammar-above-the-level). Perplexity stays a research measure for B2 and above, because most of its gain is between B2 and C1 (0.57 to 0.62 in German, 0.67 to 0.74 in English) and it needs a language model. Word combinations are dropped.
+- **Limits:** the grammar figures use the topic levels from before published texts moved any, but the detectors were partly corrected on the same texts. A later change of two German topics' levels and a few rules is not in them. Publishers may follow the same curricula as the lists. Only German and English were tested for the last four rows and for hard words.
+
 ### Average rarity as a sign of a text that is too easy
 
 Tested on 2026-12-29 in all six languages, on the 1,170 saved stories and the published texts; the code was not kept. The rule in use calls a text too easy when both its share of words at or above the level and its sentence length fall below the range. The variant also accepted, in place of the share, words that are commoner on average (`windowContentZipf`) than in 90% of the published texts of the level. All levels from A2 or N4 up, together:

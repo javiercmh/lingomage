@@ -33,6 +33,30 @@
     "MA": {
       "name": "Madrid C1-C2 curriculum annex, 2018, final status not verified (PDF page, as cited in the draft goals)",
       "url": "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/2018-4-11-anexo_iii-nivel_c1_y_c2i-04.pdf"
+    },
+    "NI": {
+      "name": "Lower Saxony, curriculum for German as a second language at school, 2016 (printed page)",
+      "url": "https://www.mk.niedersachsen.de/download/122508/Curriculare_Vorgaben_fuer_den_Unterricht_DaZ.pdf"
+    },
+    "GW": {
+      "name": "Goethe-Institut, Zertifikat B1 word list (printed page)",
+      "url": "https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf"
+    },
+    "DOB": {
+      "name": "Goethe-Institut, Deutsch Online B2, grammar review (PDF page)",
+      "url": "https://lernen.goethe.de/deutschonline/B2/PDF/B2_erweitert/DT-online_B2_K01-14_GR-RM_Rueckschau_de.pdf"
+    },
+    "SAB": {
+      "name": "Hueber, Sicher in Alltag und Beruf B2.2, grammar overview (PDF page)",
+      "url": "https://hueber.de/media/36/SiAuB_B2.2_Grammatikuebersicht.pdf"
+    },
+    "TGB": {
+      "name": "telc, Grammatiktraining B2, sample chapter (printed page)",
+      "url": "https://www.telc.net/fileadmin/user_upload/Downloads_Verlag/Grammatiktraining_B2/V01-4004-WPK-TGR18-WEB_Grammatiktraining_B2_Probekapitel.pdf"
+    },
+    "SPB": {
+      "name": "Schubert, Spektrum Deutsch B2, contents (printed page)",
+      "url": "https://www.schubert-verlag.de/spektrum/pdf/spektrum_b2_ihv.pdf"
     }
   },
   "levels": {
@@ -528,13 +552,17 @@
       },
       {
         "id": "a2-praeteritum-frequent",
-        "topic": "Simple past of a few very frequent verbs, including kam, ging, sagte, es gab",
+        "topic": "Simple past: regular verbs; kommen, gehen, geben, finden, sehen, stehen, bleiben, nehmen",
         "use": "move a short past narrative forward",
         "sources": [
           "G2 p.106",
-          "DTZ p.98"
+          "DTZ p.98",
+          "NI p.32",
+          "MU p.23104",
+          "ALP p.7"
         ],
-        "agreement": "agree"
+        "agreement": "disagree",
+        "range": "A2-B1"
       },
       {
         "id": "a2-wuerde",
@@ -821,12 +849,13 @@
     "B1": [
       {
         "id": "b1-praeteritum-narrative",
-        "topic": "Simple past of regular and irregular verbs in narration",
+        "topic": "Simple past of the other irregular verbs in narration",
         "use": "tell a story or report past events",
         "sources": [
           "MU p.23104",
           "ALP p.7",
-          "CYL p.58"
+          "CYL p.58",
+          "NI p.34"
         ],
         "agreement": "disagree",
         "range": "A2-B1"
@@ -1183,6 +1212,20 @@
           "MU p.23103"
         ],
         "agreement": "single"
+      },
+      {
+        "id": "b1-derselbe",
+        "topic": "derselbe, dieselbe, dasselbe, with both parts declined",
+        "use": "say that it is the same person or thing",
+        "sources": [
+          "DTZ p.98",
+          "GW p.30",
+          "NI p.34",
+          "MU p.23224"
+        ],
+        "agreement": "disagree",
+        "range": "B1-C1",
+        "movedFrom": "C1"
       }
     ],
     "B2": [
@@ -1459,6 +1502,35 @@
           "MU p.23167"
         ],
         "agreement": "single"
+      },
+      {
+        "id": "b2-modals-inference",
+        "topic": "müssen, dürfte, können, mag for degrees of certainty, also about the past",
+        "use": "deduce or speculate like a detective",
+        "sources": [
+          "TGB p.7",
+          "SPB p.5",
+          "SPB p.7",
+          "MU p.23226",
+          "MA p.17"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1",
+        "movedFrom": "C1"
+      },
+      {
+        "id": "b2-connective-adverbs-formal",
+        "topic": "folglich, infolgedessen, somit, stattdessen, hingegen, andernfalls",
+        "use": "argue and connect consequences",
+        "sources": [
+          "DOB p.74",
+          "DOB p.79",
+          "SAB p.3",
+          "MU pp.23224-23226"
+        ],
+        "agreement": "disagree",
+        "range": "B2-C1",
+        "movedFrom": "C1"
       }
     ],
     "C1": [
@@ -1485,16 +1557,6 @@
         "id": "c1-modals-claim",
         "topic": "wollen and sollen + perfect infinitive for claims and reports about the past",
         "use": "cast doubt on what someone says or is said to do",
-        "sources": [
-          "MU p.23226",
-          "MA p.17"
-        ],
-        "agreement": "agree"
-      },
-      {
-        "id": "c1-modals-inference",
-        "topic": "müssen, dürfte, können, mag for degrees of certainty, also about the past",
-        "use": "deduce or speculate like a detective",
         "sources": [
           "MU p.23226",
           "MA p.17"
@@ -1596,15 +1658,13 @@
         "agreement": "single"
       },
       {
-        "id": "c1-derjenige-derselbe",
-        "topic": "derjenige + relative clause, and derselbe",
-        "use": "identify exactly the person or the same thing",
+        "id": "c1-derjenige",
+        "topic": "derjenige + relative clause",
+        "use": "identify exactly the person or thing meant",
         "sources": [
-          "MU p.23224",
-          "DTZ p.98"
+          "MU p.23224"
         ],
-        "agreement": "disagree",
-        "range": "B1-C1"
+        "agreement": "single"
       },
       {
         "id": "c1-es-correlate-object",
@@ -1639,15 +1699,6 @@
         "use": "understate or speak with irony",
         "sources": [
           "MU p.23225"
-        ],
-        "agreement": "single"
-      },
-      {
-        "id": "c1-connective-adverbs-formal",
-        "topic": "folglich, infolgedessen, somit, stattdessen, hingegen, andernfalls",
-        "use": "argue and connect consequences",
-        "sources": [
-          "MU pp.23224-23226"
         ],
         "agreement": "single"
       },

@@ -5,12 +5,15 @@
 //   node scripts/story-benchmark.mjs level-plot --out <file.svg> --run <name or path> [--against <name or path>] [--labels "pipeline,one prompt"]
 //   node scripts/story-benchmark.mjs style [--run <folder name>]
 //   node scripts/story-benchmark.mjs dialogue [--set test] [--run <folder name>]
+//   node scripts/story-benchmark.mjs grammar [--set test] [--run <folder name or path>] [--language de] [--python <path>] [--published]
 //   node scripts/story-benchmark.mjs readers --texts .reference-texts/readers.json
 //   node scripts/story-benchmark.mjs plot --out <file.html> [--run <folder name>]
 //   node scripts/story-benchmark.mjs compare [--set test] [--run <folder name>] [--baseline-run <folder name>]
 //   node scripts/story-benchmark.mjs generate|readings --model <id> --effort <level> [--language es] [--levels C1,N1] [--set validation] [--topics letter,room] [--copies 2] [--endpoint http://localhost:8889]
 // style reads the newest saved version of every case, or one run: sentences, connections, speech and what repeats between stories.
 // dialogue describes what the people in the stories say, pooled by level, beside graded readers; it judges nothing.
+// grammar counts structures above the level, beside published texts, and looks for the topics the plan chose; it needs Python with spaCy
+// (scripts/grammar-levels/topics.py). --published measures the published texts again after a change of detectors or topic levels.
 // readers measures downloaded graded readers (scripts/evaluation/published-readers.py) again; style shows their medians.
 // --language <code> and --levels C1,N1 limit generate to the cases a prompt change affects.
 // --set validation (default), test, stress or all: what generate writes and what score and style read. --topics picks some of them.
@@ -31,6 +34,7 @@ import {levelPlot} from './evaluation/level-plot.mjs';
 import {connect as connectTo, runAll, write, writeStory, writeBaseline} from './evaluation/live-stories.mjs';
 import {levelCheck} from './evaluation/level-check.mjs';
 import {placeStory, distances, distanceChange, storiesIn, levelFit, loadPublished, publishedRange, FEW_TEXTS, FEWEST_STORIES} from './evaluation/published-distance.mjs';
+import {GRAMMAR_LANGUAGES, MIN_TOPICS, MIN_TOKENS, topicList, countVersion, countGrammar, grammarReport, publishedRates, loadPublishedGrammar, savePublishedGrammar} from './evaluation/story-grammar.mjs';
 import {parseContent, readingPlan, attachReadings} from '../js/generation/learning-validation.js';
 
 const [command, ...args] = process.argv.slice(2);
@@ -98,11 +102,13 @@ Empty: under ${FEWEST_SPOKEN} sentences. Compare within one language; publishers
 
 // Stories of one side with their distance from published texts. A side is a run's name or a folder of saved stories;
 // without a name, the newest story of each case.
-function placedStories(name) {
+function chosenStories(name) {
   const run = name && loadRuns().find(item => path.basename(item.dir) === name);
   if (name && !run && !fs.existsSync(name)) throw Error(`No saved run or folder ${name}.`);
-  const stories = (run ? run.stories : name ? storiesIn(name) : newestStories()).filter(item => inSet(item) && (set !== 'all' || setOf(item) !== 'stress') && item.scope !== 'chapter');
-  return stories.flatMap(story => { const place = placeStory(story, listsOf(story.language).frequency); return place ? [{...place, id: story.id, group: `${story.model} ${story.effort}`, promptVersion: story.promptVersion}] : []; });
+  return (run ? run.stories : name ? storiesIn(name) : newestStories()).filter(item => inSet(item) && (set !== 'all' || setOf(item) !== 'stress') && item.scope !== 'chapter');
+}
+function placedStories(name) {
+  return chosenStories(name).flatMap(story => { const place = placeStory(story, listsOf(story.language).frequency); return place ? [{...place, id: story.id, group: `${story.model} ${story.effort}`, promptVersion: story.promptVersion}] : []; });
 }
 
 // How well stories fit their level beside published texts, per model, language and level; with --against, both sides on the cases they share.
@@ -158,6 +164,49 @@ function levelPlotFile() {
   const sides = [...new Set(filled.map(item => item.group))].sort().reverse().flatMap((group, model) => [{name: `${group}, ${old}`, model, filled: false, items: hollow.filter(item => item.group === group)}, {name: `${group}, ${now}`, model, filled: true, items: filled.filter(item => item.group === group)}]).filter(side => side.items.length);
   fs.writeFileSync(out, levelPlot(sides, loadPublished()));
   console.log(`${sides.map(side => `${side.name}: ${side.items.length}`).join('; ')}. Saved in ${out}`);
+}
+
+// Grammar above the level: a measure of its own, never part of the difficulty score.
+async function grammar() {
+  const python = option('--python', 'python3'), only = option('--language');
+  if (only && !GRAMMAR_LANGUAGES.includes(only)) throw Error(`Unknown language: ${only}`);
+  if (args.includes('--published')) {
+    for (const language of only ? [only] : GRAMMAR_LANGUAGES) {
+      const list = topicList(language), levels = publishedRates(await countGrammar(language, python), list);
+      savePublishedGrammar({[language]: {version: countVersion(language, list), levels}});
+      console.log(`${language}: ${Object.entries(levels).map(([level, rates]) => `${level} ${rates.length}`).join(', ')} texts`);
+    }
+    return;
+  }
+  const published = loadPublishedGrammar(), stories = chosenStories(option('--run')).map(story => ({...story, language: story.language.slice(0, 2)})).filter(story => !only || story.language === only);
+  if (!stories.length) throw Error('No stories to measure.');
+  console.log(`Grammar above the level: uses per 1,000 tokens of the topics that the app lists above the story's level.
+"Above the published range" counts stories with more than 90 of 100 published texts of the level; about 1 in 10 is usual.
+It describes and decides nothing. Counts come from rules that miss some uses and include some wrong ones.
+Levels with fewer than ${MIN_TOPICS} countable topics above them are left out, and stories under ${MIN_TOKENS} tokens.`);
+  const languages = await Promise.all([...Map.groupBy(stories, story => story.language)].sort(([a], [b]) => a.localeCompare(b)).map(async ([language, own]) => ({language, own, counts: await countGrammar(language, python, own.map(story => story.story))})));
+  for (const name of [...groups(stories).keys()].sort()) {
+    console.log(`\n${name}, set ${set}`);
+    const table = {}, used = [], planned = [];
+    for (const {language, own, counts} of languages) {
+      const at = own.flatMap((story, index) => `${story.model} ${story.effort}` === name ? [index] : []), list = topicList(language);
+      const current = published[language]?.version === countVersion(language, list);
+      if (!current) console.log(`${language}: the published texts were counted with other detectors or topic levels; run grammar --published --language ${language}.`);
+      const report = grammarReport(at.map(index => own[index]), {...counts, texts: at.map(index => counts.texts[index])}, list, current ? published[language].levels : null);
+      for (const [level, row] of Object.entries(report.levels)) {
+        table[`${language} ${level}`] = {stories: row.stories, 'per 1,000': row.median.toFixed(1), 'published texts': row.published ? row.published.median.toFixed(1) : '', '90% of them up to': row.published ? `${row.published.high.toFixed(1)}${row.published.few ? ' few' : ''}` : '', 'above the published range': row.published ? `${row.over} of ${row.stories}` : ''};
+        if (row.found.length) used.push(`${language} ${level}: ${row.found.slice(0, 4).map(item => `${item.topic} (${item.level}, ${item.stories} ${item.stories === 1 ? 'story' : 'stories'}, ${item.uses} ${item.uses === 1 ? 'use' : 'uses'})`).join('; ')}`);
+      }
+      planned.push(...report.planned.map(item => ({...item, language})));
+    }
+    console.table(table);
+    if (used.length) console.log(`Most common above the level:\n- ${used.join('\n- ')}`);
+    if (!planned.length) { console.log('Planned topics: none of these plans names a topic of the list.'); continue; }
+    const countable = planned.filter(item => !item.why), missing = countable.filter(item => !item.uses);
+    const share = items => `${items.filter(item => item.uses).length} of ${items.length}`;
+    console.log(`Planned topics found in the story: ${share(countable.filter(item => !item.unchecked))} with a checked rule, ${share(countable.filter(item => item.unchecked))} with a rule nobody has checked. ${planned.length - countable.length} more cannot be counted.`);
+    if (missing.length) console.log(`Not found (read these: the rules miss some uses):\n- ${missing.map(item => `${item.story}: ${topicList(item.language).topics.get(item.topic).topic}${item.unchecked ? ' (unchecked rule)' : ''}`).join('\n- ')}`);
+  }
 }
 
 function readers() {
@@ -265,6 +314,6 @@ function compare() {
   }
 }
 
-const commands = {status, score, distance, 'level-plot': levelPlotFile, style, dialogue, readers, plot, generate, readings, compare};
-if (!commands[command]) throw Error('Expected status, score, distance, level-plot, style, dialogue, readers, plot, generate, readings or compare.');
+const commands = {status, score, distance, 'level-plot': levelPlotFile, style, dialogue, grammar, readers, plot, generate, readings, compare};
+if (!commands[command]) throw Error('Expected status, score, distance, level-plot, style, dialogue, grammar, readers, plot, generate, readings or compare.');
 await commands[command]();
