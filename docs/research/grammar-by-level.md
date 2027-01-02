@@ -181,7 +181,7 @@ On 2027-01-02 Claude Opus 5.6 read which topics above their level GPT-6.2 Sol's 
 - **Not found:** any study of how well A2 readers follow German stories in the simple past, the perfect or the present, or of notes on past forms.
 - **Published A2 texts rarely narrate this way** (4% of 84), but few of them are stories. Of 86 graded texts for A2–B1 from one publisher, 12% do.
 
-**Decision (owner, 2027-01-02):** allow it with limits ([rule](../languages/german.md#current-requirements)). Which irregular verbs belong is our choice: *sehen, stehen, bleiben* and *nehmen* are in because stories need them, not because a list names them. Of 605 simple past forms of full verbs in the 39 stories, 84 (14%) were outside the rule.
+**Decision (owner, 2027-01-02):** allow it with limits ([rule](../languages/german.md#current-requirements)). Which irregular verbs belong is our choice: *sehen, stehen, bleiben* and *nehmen* are in because stories need them, not because a list names them. Of 605 simple past forms of full verbs in 39 stories from older prompts, 84 (14%) were outside the rule. What it changes in new stories: [results](../evaluation/generation-tests/results.md#simple-past-in-german-a2-stories-2027-01-02).
 
 ### Check: the references, and the rare topics
 

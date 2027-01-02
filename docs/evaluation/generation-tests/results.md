@@ -95,6 +95,23 @@ Question: does the length hold when the draft is no longer asked to stay in one 
 
 Limits: one story or edit per case; read by Claude Opus 5.6, which knew which side was new; no native reader. The finished prompt also names the region and sends the plan without the scene text; neither was part of this test.
 
+## Simple past in German A2 stories (2027-01-02)
+
+Question: what does the rule of prompt 2027-01-01.3 change, which allows the Präteritum at A2 only with easily recognized forms ([evidence](../../research/grammar-by-level.md#german-simple-past-at-a2))? German A2 stories from the version before it, with it, and with a neutral wording tried in a copy ("Narrate in the present or in the past, whichever suits the story. In the past, …", and the same in the level guide). Gemini 4 Neon (medium) wrote the seven validation topics twice, and with the first two versions also the six test topics; GPT-6.2 Sol (low) wrote the validation topics once. Tense was counted by script; Claude Opus 5.6 read most of the stories, knowing the version.
+
+| Stories told in the past | Before the rule | With the rule | Neutral wording |
+| --- | --- | --- | --- |
+| Gemini 4 Neon | 0 of 20 | 20 of 20 | 1 of 14 |
+| GPT-6.2 Sol | 0 of 7 | 0 of 7 | not tried |
+
+- **The rule was meant to allow the past, but makes Gemini always use it.** GPT-6.2 Sol stays in the present either way.
+- **Where the past is used, the rule is followed:** 11 of 374 simple past forms of full verbs (3%) were other irregular verbs; the script missed at least two more. People speak in the Perfekt.
+- **Hardly a problem before it.** The 14% that led to the rule came from older prompts. The saved stories of GPT-6.2 Sol and Gemini 4 Neon that start from a plain draft, as since late December, are all in the present (11 stories).
+- **Difficulty is the same** (distance from published A2 texts 0.73 before, 0.84 after, both too hard). Gemini's verbs repeat more with the rule: 27 different ones per 100 against 34.
+- **Planned topics:** a plan may choose the simple past as its grammar while the draft, written at the same time, is in the present. Five of 20 Gemini stories without the rule missed it for that reason.
+
+**Open (owner):** keep the rule, take the neutral wording, or remove the rule. Limits: one or two stories per topic, no blind comparison of quality, no native reader.
+
 ## Showing the goal in a planned event (2027-01-01)
 
 Question: from B2 and N2, the plan is asked to let one event show its [communicative goal](../../research/communicative-goals.md). Does that make stories flatter or more like a textbook, as the goals in the draft request did ([below](#communicative-goals-in-the-draft-request-2027-01-01))? GPT-6.2 Sol (low) wrote 33 pairs at B2 to C2, N2 and N1, mostly two of three test topics (rain, phone, bus) per language and level, with that sentence and without it. Both plans choose a goal, and words and grammar for it. Gemini 4 Neon judged the finished stories without labels, each pair in both orders.
