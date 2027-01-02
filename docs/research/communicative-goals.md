@@ -3,8 +3,8 @@
 - **Question:** Which things that people do with language do curricula place at each level, can one list serve all languages, and does Japanese need its own?
 - **Reviewed:** 2027-01-01. Scoped: known curricula were read, no search for studies.
 - **Access:** the sections on communicative functions, not whole documents. An AI agent read them; a few passages were checked again.
-- **Informs:** [PED-004](../pedagogy/PED-004-level-guided-generation.md).
-- **List in the app:** [`data/communicative-goals/`](../../data/communicative-goals/README.md), with pages or chapters per goal, unreviewed.
+- **Informs:** [PED-004](../pedagogy/PED-004-level-guided-generation.md), [PED-011](../pedagogy/PED-011-story-ideas.md).
+- **List:** 88 goals by CEFR level and 75 by JLPT level, with pages or chapters per goal, unreviewed. The planner used them only on 2027-01-01 and 2027-01-02 ([why not](../evaluation/generation-tests/results.md#grammar-lists-without-goals-at-c1-c2-and-n1-2027-01-02)); they are in Git history at `122363a4`, `data/communicative-goals/`.
 
 ## Conclusion
 
@@ -33,7 +33,7 @@ Links not given here are in [grammar by language and level](grammar-by-level.md#
 
 ## Japanese by JLPT level
 
-- **TRY! gives each chapter a goal and the grammar that serves it,** at each N level. That is the closest match to what the planner does, so it is the base of the Japanese list.
+- **TRY! gives each chapter a goal and the grammar that serves it,** at each N level. That is the closest match to what the planner then did, so it is the base of the Japanese list.
 - **The JLPT publishes a survey, not a syllabus:** the share of examinees just past the passing line who think they can do something, in four bands. It says so itself.
 
 | Statement (speaking) | N5 | N4 | N3 | N2 | N1 |

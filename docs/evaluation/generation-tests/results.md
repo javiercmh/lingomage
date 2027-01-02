@@ -95,6 +95,28 @@ Question: does the length hold when the draft is no longer asked to stay in one 
 
 Limits: one story or edit per case; read by Claude Opus 5.6, which knew which side was new; no native reader. The finished prompt also names the region and sends the plan without the scene text; neither was part of this test.
 
+## Grammar lists without goals at C1, C2 and N1 (2027-01-02)
+
+Question: which of the two made these levels worse in the [test below](#planner-with-grammar-lists-and-goals-against-before-2027-01-02), the grammar lists or the goal? The same 21 cases were written once more with the lists and no goal (GPT-6.2 Sol, low, edits high) and compared with both earlier sets. Gemini 4 Neon judged as below: finished stories, no labels, both orders.
+
+| Pairs with the same answer in both orders (21) | Lists only, before both | Lists only, lists and goal |
+| --- | --- | --- |
+| Better overall | 7, 8 | 13, 6 |
+| More engaging | 8, 9 | **14, 4** |
+| More natural | 8, 9 | 13, 6 |
+| Flatter | 10, 7 | **4, 14** |
+| More like a textbook dialogue | 8, 7 | 4, 12 |
+| Built to show off | 9, 4 | 4, 8 |
+
+The remaining pairs were ties or split. Bold: two-sided sign test p = .031, not corrected for the twelve questions.
+
+- **The goal explains most of the loss.** Without it the stories are about even with those from before, and better than with it.
+- **The lists alone show no clear harm and no benefit.** "Built to show off" still leans against them (p = .27); 21 pairs cannot rule out a small effect.
+- **Two explanations given below do not hold.** Plans with the lists only name two structures just as often (16 of 21), so the number of structures is not the cause. And all five C1 bus plans turn on a detour or a moved stop without any goal too, so the goal "admit a mistake" did not bring that plot.
+- All 21 stories are inside their level (19 before, 20 with lists and goal).
+
+Limits: as below; also one new story per case, so part of a difference can be chance between two runs. Goals without lists were not tested.
+
 ## Planner with grammar lists and goals, against before (2027-01-02)
 
 Question: are finished stories better or worse since the plan chooses grammar from the [lists](../../research/grammar-by-level.md) and a [communicative goal](../../research/communicative-goals.md)? GPT-6.2 Sol (low, edits high) wrote 50 pairs on rain, phone and bus: prompt 2026-12-31.8 against now. Gemini 4 Neon judged the finished stories without labels, each pair in both orders. "Built to show off" asks which story seems made to display grammar or idioms.
@@ -111,7 +133,7 @@ Question: are finished stories better or worse since the plan chooses grammar fr
 The remaining pairs were ties or split.
 
 - **Worse at C1, C2 and N1** on every question (two-sided sign tests p = .007 to .049, not corrected for the six questions). No difference was found below. The pairs at A1–B1 and N5–N3 share their draft, so they can differ only in the edits.
-- **Two likely causes, not separated.** *Grammar:* at these levels 16 of 21 plans now name two structures, against 6 before, and the lists hold mostly rare ones. Number alone does not explain it: of the 5 pairs where the present plan names one, 4 were lost too. *Goal:* all five C1 bus plans chose "admit a mistake", and all five stories turn on a detour that makes the local’s directions wrong; before, one did.
+- **Two likely causes, not separated here;** the [later test](#grammar-lists-without-goals-at-c1-c2-and-n1-2027-01-02) points to the goal and corrects both explanations. *Grammar:* at these levels 16 of 21 plans now name two structures, against 6 before, and the lists hold mostly rare ones. Number alone does not explain it: of the 5 pairs where the present plan names one, 4 were lost too. *Goal:* all five C1 bus plans chose "admit a mistake", and all five stories turn on a detour that makes the local’s directions wrong; before, one did.
 - **Grammar above the level** did not rise: 5 of 21 before and 2 of 21 now lie above the published range. Of 80 countable planned topics, 69 were found in the stories; the rules miss some uses.
 
 Limits: one story model, one AI judge, one story per case, one topic per language and level below B2, no native reader. The 33 present stories from B2 up were written a day earlier for the [test below](#showing-the-goal-in-a-planned-event-2027-01-01), with the same instructions but before a few German and English topics moved. German A2 is left out, because its rule for the past changed too. Japanese C2 and later chapters were not tried.
