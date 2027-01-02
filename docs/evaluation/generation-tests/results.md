@@ -118,7 +118,7 @@ Limits: one story model, one AI judge, one story per case, one topic per languag
 
 ## Present or past: French wording, and a tense picked per story (2027-01-02)
 
-Questions: does the French draft request push stories into the past, as the German A2 rule did ([below](#simple-past-in-german-a2-stories-2027-01-02))? And does a tense picked at random for each story, as the app picks first or third person, give both? Before: "Tell past events in the passé composé and the imparfait", counted in saved stories since 2026-12-26. Neutral: the wording of prompt 2027-01-02.2. Picked (tried in a copy, not in the app): "Tell the story in the past" or "in the present", "unless the prompt asks for another tense", with the limits on past forms only for the past. Gemini 4 Neon (medium) and GPT-6.2 Sol (low) wrote the validation topics, Gemini also the test topics for the picked tense and two copies of French A2. Tense was counted by script.
+Questions: does the French draft request push stories into the past, as the German A2 rule did ([below](#simple-past-in-german-a2-stories-2027-01-02))? And does a tense picked at random for each story, as the app picks first or third person, give both? Before: "Tell past events in the passé composé and the imparfait", counted in saved stories since 2026-12-26. Neutral: the wording of prompt 2027-01-02.2. Picked (tried in a copy): "Tell the story in the past" or "in the present", "unless the prompt asks for another tense", with the limits on past forms only for the past. Gemini 4 Neon (medium) and GPT-6.2 Sol (low) wrote the validation topics, Gemini also the test topics for the picked tense and two copies of French A2. Tense was counted by script.
 
 | Stories told in the past | Before | Neutral | Picked: past as asked | Picked: present as asked |
 | --- | --- | --- | --- | --- |
@@ -134,6 +134,8 @@ Questions: does the French draft request push stories into the past, as the Germ
 - **Level:** the level check found all 61 stories inside their level.
 
 Limits: few stories, no blind comparison of quality, no native reader; Claude Opus 5.6 read nine of them, knowing the version. The plan is made without knowing the tense, so it can choose a past form as grammar for a story told in the present (three stories here).
+
+**Follow-up:** the app picks the tense since prompt 2027-01-02.3 ([shares](../../research/grammar-by-level.md#present-or-past-at-a2)), always sends the limits on past forms, and tells the planner the tense. With that wording Gemini 4 Neon wrote 12 whole stories and 24 drafts, and all 36 had the right tense. In 8 of the drafts the topic asked for the other tense than the picked one, and got it. No plan chose a past form for a story in the present. Two more German stories failed because the plan allowance ran out. GPT-6.2 Sol was not tried with the final wording.
 
 ## Simple past in German A2 stories (2027-01-02)
 

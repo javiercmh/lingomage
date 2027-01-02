@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createPipeline, parallelLimitFor, stageModel } from '../js/generation/generation-pipeline.js';
-import { DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, draftPerspective, editorPlan, languageEditInput, languageEditInstructions, localeGuide, needsLevelEdit, planInstructions, polishInstructions, recentStoryNames, storyMethod } from '../js/generation/prompts.js';
+import { DRAFT_FIRST, DRAFT_INSTRUCTIONS, draftInput, draftPerspective, editorPlan, languageEditInput, languageEditInstructions, localeGuide, needsLevelEdit, planInput, planInstructions, polishInstructions, recentStoryNames, storyMethod, storyTense } from '../js/generation/prompts.js';
 import { createLevelAnalysis } from '../js/generation/level-analysis.js';
 import { createGenerationController } from '../js/generation/generation-controller.js';
 import { progressSteps } from '../js/generation/generation-progress.js';
@@ -68,7 +68,7 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   assert.equal(h.started('draft').input, ['Write a story for a learner of German at CEFR level A2.', 'Prompt: a late train', 'Follow the prompt, also where it differs from the lines below.',
     localeGuide('de-DE'),
     `Tell the story in ${draftPerspective('A2', h.applied.id)}, unless the prompt asks for another perspective.`,
-    'Narrate in the present or in the past, whichever suits the story. In the past, use the Präteritum only of sein, haben, modal verbs, regular verbs and the irregular kommen, gehen, geben, finden, sehen, stehen, bleiben and nehmen; tell the rest with these. Speakers use the Perfekt. Use words that show when things happen.',
+    `Tell the story in the ${storyTense('German', 'A2', h.applied.id)}, unless the prompt asks for another tense. ` + 'In the past, use the Präteritum only of sein, haben, modal verbs, regular verbs and the irregular kommen, gehen, geben, finden, sehen, stehen, bleiben and nehmen; tell the rest with these. Speakers use the Perfekt. Use words that show when things happen.',
     'Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly 110–185 words in all.',
     'Give the story an ending, even a partial one; other things may stay open.',
     'Choose fresh, varied everyday names rather than textbook defaults.'].join('\n'), 'a plain request that does not mention the plan');
@@ -154,6 +154,19 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   const firstRate = level => Array.from({ length: 400 }, (_, i) => draftPerspective(level, `seed-${i}`)).filter(v => v === 'first person').length / 400;
   assert.ok(firstRate('A1') > 0.18 && firstRate('A1') < 0.32, 'A1 ~25% first person');
   assert.ok(firstRate('A2') > 0.33 && firstRate('A2') < 0.47, 'A2 ~40% first person');
+  // Seeded tense: 15% of new German and 25% of new French A2 stories are told in the past; the plan is told the same tense.
+  const pastRate = language => Array.from({ length: 1000 }, (_, i) => storyTense(language, 'A2', `seed-${i}`)).filter(v => v === 'past').length / 1000;
+  assert.ok(pastRate('German') > 0.11 && pastRate('German') < 0.19, 'German A2 ~15% past'); assert.ok(pastRate('French') > 0.21 && pastRate('French') < 0.29, 'French A2 ~25% past');
+  for (const [language, languageCode] of [['German', 'de-DE'], ['French', 'fr-FR']]) for (const tense of ['past', 'present']) {
+    const input = { ...base, language, languageCode, difficulty: 'A2' }, seed = Array.from({ length: 200 }, (_, i) => `s${i}`).find(value => storyTense(language, 'A2', value) === tense);
+    assert.match(draftInput(input, [], seed), new RegExp(`Tell the story in the ${tense}, unless the prompt asks for another tense\\. In the past, use the (Präteritum only|passé composé)`));
+    assert.equal(planInput(input, 'create', seed).narrationTense, tense); assert.match(planInstructions(languageCode, 'en', 'A2', { story: false }), /narrationTense/);
+    for (const kind of ['continue', 'rewrite']) assert.equal(planInput(input, kind, seed).narrationTense, undefined, `${kind} keeps the tense of the story`);
+  }
+  for (const [language, languageCode, difficulty] of [['French', 'fr-FR', 'B1'], ['German', 'de-DE', 'B1'], ['German', 'de-DE', 'A1'], ['Spanish', 'es-419', 'A2']]) {
+    assert.equal(storyTense(language, difficulty, 'seed-1'), ''); assert.doesNotMatch(draftInput({ ...base, language, languageCode, difficulty }, [], 'seed-1'), /Tell the story in the (past|present)/);
+    assert.doesNotMatch(planInstructions(languageCode, 'en', difficulty, { story: false }), /narrationTense/);
+  }
   for (const code of ['es-419', 'es-MX', 'en-US', 'de-DE', 'fr-CA', 'ja-JP', 'ru-RU']) assert.ok(draftInput({ ...base, languageCode: code }).includes(localeGuide(code)), `the draft names ${code}`);
   for (const code of ['es', undefined]) assert.doesNotMatch(draftInput({ ...base, languageCode: code }), /Write for the locale/, `no region in a ${code} draft`);
   assert.match(draftInput(base, [], 'seed-1'), /Tell the story in (first|third) person, unless the prompt asks for another perspective\./);

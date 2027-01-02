@@ -183,6 +183,17 @@ On 2027-01-02 Claude Opus 5.6 read which topics above their level GPT-6.2 Sol's 
 
 **Decision (owner, 2027-01-02):** allow it with limits ([rule](../languages/german.md#current-requirements)). Which irregular verbs belong is our choice: *sehen, stehen, bleiben* and *nehmen* are in because stories need them, not because a list names them. Of 605 simple past forms of full verbs in 39 stories from older prompts, 84 (14%) were outside the rule. What it changes in new stories: [results](../evaluation/generation-tests/results.md#simple-past-in-german-a2-stories-2027-01-02).
 
+### Present or past at A2
+
+- **Question:** what share of German and French A2 stories should be told in the past? Searched 2027-01-02 in OpenAlex, Consensus and the web; scoped, not systematic. Tense of the narration in our reference texts was counted by script, without what people say; the German texts marked as past or mixed and the French A2 texts were also looked at by Claude Opus 5.6.
+- **German:** of 86 samples of stories for A2–B1, 8 (9%) are in the past and 4 mix both, 14% together. All come from one publisher of easy-to-read books, whose style may favor the present. Its A1 samples: none of 52 in the past; B1: 4 of 46, and 3 mixed.
+- **French:** we have only 13 stories for A2 (or A1–A2), chosen by reading, and 3 (23%) are in the past. In 20 textbooks, 22% of the A2 verbs in the present, *passé composé*, *imparfait* or *passé simple* are in a past tense (1,518 of 6,852; `yamaguchiEtAl2022VerbProfile`); these are verbs in all kinds of texts, not stories.
+- **Other languages differ widely:** graded stories at A1–A2 are all in the present in English (17, one publisher), nearly all in the past in Russian (23 of 23 at A2), and in Spanish 2 of 11 beginner samples of one publisher are in the past. Children's stories in French without a level: 20 of 36 in the past.
+- **Tense itself matters little for native readers:** present or past made no difference to simulation, transportation or appreciation, though past-tense stories had somewhat longer fixations (`eekhofEtAl2018Tense`, abstract).
+- **Not found:** any count of stories by tense for German or French learners or readers, and any study of present against past narration in a second language.
+
+**Decision (owner asked for a share based on the literature or the reference texts, 2027-01-02):** 15% of new German and 25% of new French A2 stories are told in the past ([PED-004](../pedagogy/PED-004-level-guided-generation.md)). These are rounded figures from small samples, not a measured need of learners.
+
 ### Check: the references, and the rare topics
 
 - **References:** on 2027-01-01 AI agents (Claude Sonnet 5.6) looked up all 2,359 references of the 1,029 topics then listed. 1,899 pages list the structure at its level, 409 list only part of it or name it more broadly, 16 references had a wrong page, 9 did not support the topic and 26 could not be opened (the English Grammar Profile and a Madrid curriculum no longer online). Wrong references were corrected or removed. A script found the quoted passage in the source text for 1,509 of the 1,633 quotes it could search; the rest, and the sources without searchable text, were not checked a second time.

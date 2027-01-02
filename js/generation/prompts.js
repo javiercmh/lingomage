@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2027-01-02.2';
+export const PROMPT_VERSION = '2027-01-02.3';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -200,21 +200,23 @@ export function needsLevelEdit(difficulty, check = null) {
   return reads === 'harder' || (reads === 'easier' && !SIMPLIFY_LEVELS.has(difficulty));
 }
 export const DRAFT_INSTRUCTIONS = 'Reply only with a JSON object with the keys "title" (string), "story" (string) and "names" (every name used in the story, of people, animals and places, spelled as in the story, as an array of strings). The story holds the story text alone, without translations, readings, glossary or notes.';
-const FRENCH_PAST = 'Narrate in the present or in the past, whichever suits the story. In the past, use the passé composé and the imparfait, never the passé simple.';
+const ANY_TENSE = 'Narrate in the present or in the past, whichever suits the story.';
+const FRENCH_PAST = 'In the past, use the passé composé and the imparfait, never the passé simple.';
 // At A2 only past forms that are easy to trace back to their verb (docs/languages/german.md). The A2 guide says the same.
-const GERMAN_PAST = 'Narrate in the present or in the past, whichever suits the story. In the past, use the Präteritum only of sein, haben, modal verbs, regular verbs and the irregular kommen, gehen, geben, finden, sehen, stehen, bleiben and nehmen; tell the rest with these. Speakers use the Perfekt. Use words that show when things happen.';
+const GERMAN_PAST = 'In the past, use the Präteritum only of sein, haben, modal verbs, regular verbs and the irregular kommen, gehen, geben, finden, sehen, stehen, bleiben and nehmen; tell the rest with these. Speakers use the Perfekt. Use words that show when things happen.';
 // Without a region, Spanish came out as in Spain and English as in Britain, and the edits keep the draft's words.
 const draftRegion = code => code?.includes('-') ? localeGuide(code) : '';
 export function draftInput(input, recentNames = [], seed = '') {
   const { avoidNames } = planInput(input, 'create', '', recentNames), length = chapterLength(input.languageCode, input.difficulty);
   const pov = seed ? draftPerspective(input.difficulty, seed) : '';
+  const past = input.language === 'French' && ['A2', 'B1'].includes(input.difficulty) ? FRENCH_PAST : input.language === 'German' && input.difficulty === 'A2' ? GERMAN_PAST : '';
+  const tense = storyTense(input.language, input.difficulty, seed);
   return [`Write a story for a learner of ${input.language} at ${/^N[1-5]$/.test(input.difficulty) ? 'JLPT' : 'CEFR'} level ${input.difficulty}.`,
     input.topic ? `Prompt: ${input.topic}\nFollow the prompt, also where it differs from the lines below.` : '',
     input.languageExpectations ? `Wishes about language and style: ${input.languageExpectations}` : '',
     draftRegion(input.languageCode),
     pov ? `Tell the story in ${pov}, unless the prompt asks for another perspective.` : '',
-    input.language === 'French' && ['A2', 'B1'].includes(input.difficulty) ? FRENCH_PAST : '',
-    input.language === 'German' && input.difficulty === 'A2' ? GERMAN_PAST : '',
+    past ? `${tense ? `Tell the story in the ${tense}, unless the prompt asks for another tense.` : ANY_TENSE} ${past}` : '',
     FREE_DRAFT_LEVELS.has(input.difficulty) ? '' : `Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly ${length.range.join('–')} ${length.unit} in all.`,
     'Give the story an ending, even a partial one; other things may stay open.',
     'Choose fresh, varied everyday names rather than textbook defaults.',
@@ -263,6 +265,7 @@ const storyPlan = difficulty => {
   const [people, scene, chapter] = STORY_LIMITS[introductory(difficulty) ? 'introductory' : SIMPLIFY_LEVELS.has(difficulty) ? 'beginner' : ADVANCED_LEVELS.has(difficulty) ? 'advanced' : 'intermediate'];
   return ` story holds the facts of this part for the writer, always in English whatever the story’s language: names (a list of every name used, of people, animals and places, spelled exactly as in the story, in its own language and script; choose fresh, varied everyday names usual for the story’s language and locale rather than generic textbook defaults; when avoidNames is present, do not reuse those names for characters the learner’s brief does not name, and always keep any name the learner’s brief asks for, even in another grammatical form), characters (up to ${people} short notes: who they are), goal (what the main character wants now), turn (choose a development worth reading for its surprise, humor, tension or emotional consequence, in keeping with the brief: it changes what someone wants, believes, risks or can do, and grows from the situation), payoff (one small object, remark or detail introduced early that returns at the end with a new meaning, or an empty string${SIMPLIFY_LEVELS.has(difficulty) ? '; at this level, only when it needs no extra person, object or harder language' : ''}), events (up to ${scene} short notes in order for a scene, up to ${chapter} for a chapter), and openThread (something else that may stay unsaid, undecided or unknown after the ending, or an empty string; never a plan to meet or do it again another time, unless the brief is about one). The last event is the outcome of the turn, even a partial one. Spend events on what changes, not on the steps of one action; after the turn, let at least one event show what the new situation leads to. Write notes of a few words, never sentences to be translated, dialogue, description or wording for the story. Plan only events that can be told in the words and grammar of this level, with concrete actions and no more people or objects than needed.${SHOW_GOAL}${STORY_LOGIC} Follow the learner’s brief, storyMemory and recentProse exactly where they say what happens.`;
 };
+const PLAN_TENSE = ' When narrationTense is present, the story is told in that tense, unless the brief asks for another: choose no grammar that needs another one, unless the learner explicitly asks to practice it or a gap names it.';
 const PLAN_ALONE = ' The story is written separately, from the same brief, and you do not see it: plan words and grammar only, never what happens.';
 // PED-005: words from the learner's own lookup history; a lookup shows interest or difficulty, never that a word is unknown.
 const LOOKED_UP = ' lookedUpWords are the words, phrases and sentences this learner has looked up most while reading, as they stood in the text, with a meaning where one is known. Choose vocabulary as you would without this list. Then, where one of these belongs just as naturally in a story on this topic at this level, let it take the place of a word you chose, never of an explicit practice wish or a gap, and within the same limit; give a word in its dictionary form and a phrase or sentence as it stands, with the meaning it would have there. Most of them usually have nothing to do with the topic: ignore every one that a story on it would not need anyway, and every one that would have to be forced in. An unfitting list is never a reason to plan fewer words or none, and vocabulary never holds more than five.';
@@ -291,7 +294,7 @@ export const planInstructions = (locale = '', explanation = 'en', difficulty = '
     ? planStart(story) + `Plan for ${difficulty}. ${beginnerGuide(difficulty)} ${introductory(difficulty) ? 'For vocabulary choose three or four everyday words that a beginner will need again and the story cannot do without' + (story ? ', and plan events in which each of them returns.' : '.') : 'Choose only a few useful words.'} Plan at most one simple grammar focus, or none. Always plan explicit practice wishes; then correct forms of gaps only when they fit this level. Never mention mistakes outside gaps. Leave harder focuses out. ${story ? 'In guidance suggest a simple action and words to reuse, with no repetition quota.' : 'Leave guidance empty.'}`
       : planStart(story) + (story ? PLAN_PRACTICE : PLAN_PRACTICE.replace('Without gaps, do not write “Priority focuses”.', 'Without gaps, leave guidance empty.'))
         + (LITERARY_LEVELS.has(difficulty) ? LITERARY_PLAN : (ADVANCED_LEVELS.has(difficulty) ? '' : difficulty === 'B2' ? PLAN_SUPPORT.replace('familiar surrounding language and ', '') : PLAN_SUPPORT + (story ? FLAG_TERMS : '')) + (story ? upperVoicePlan(difficulty) : ''));
-  return inLanguage(`${base}${story ? '' : PLAN_ALONE}${lookedUp ? LOOKED_UP : ''}${plannedBefore ? PLANNED_BEFORE : ''}${locale ? ` ${localeGuide(resolveLocale(locale))}` : ''}`, explanation, locale) + (story ? storyPlan(difficulty) : '') + (PLAN_PART[kind] || '') + (earlierPatterns ? VARY_PATTERN : '');
+  return inLanguage(`${base}${story ? '' : PLAN_ALONE + (difficulty === 'A2' && /^(de|fr)\b/.test(locale) ? PLAN_TENSE : '')}${lookedUp ? LOOKED_UP : ''}${plannedBefore ? PLANNED_BEFORE : ''}${locale ? ` ${localeGuide(resolveLocale(locale))}` : ''}`, explanation, locale) + (story ? storyPlan(difficulty) : '') + (PLAN_PART[kind] || '') + (earlierPatterns ? VARY_PATTERN : '');
 };
 // Uniform deterministic hash (FNV-1a + avalanche) so seeded picks and shortlists have no low-bit bias.
 function hashSeed(seed) {
@@ -344,6 +347,10 @@ export const C1_TONES = [
   'unhurried, understated reflection'
 ];
 export const draftPerspective = (difficulty, seed) => (introductory(difficulty) ? hashSeed(`${seed}:pov`) % 4 === 0 : hashSeed(`${seed}:pov`) % 5 < 2) ? 'first person' : 'third person';
+// Percentage of new A2 stories told in the past (PED-004). Left to choose, models nearly always take the same tense. The
+// shares follow published texts for A2 (docs/research/grammar-by-level.md#present-or-past-at-a2).
+const PAST_SHARE = { German: 15, French: 25 };
+export const storyTense = (language, difficulty, seed) => !seed || difficulty !== 'A2' || !PAST_SHARE[language] ? '' : hashSeed(`${seed}:tense`) % 100 < PAST_SHARE[language] ? 'past' : 'present';
 export const storyPerspective = (difficulty, seed) => {
   const pool = difficulty === 'B2' || difficulty === 'N2' ? B2_PERSPECTIVES : difficulty === 'C1' || difficulty === 'N1' ? C1_PERSPECTIVES : null;
   return pool ? pool[hashSeed(`${seed}:pov`) % pool.length] : '';
@@ -445,8 +452,10 @@ export function planInput(input, kind, seed, recentNames = [], grammarTopics = {
   const literary = kind === 'create' && LITERARY_LEVELS.has(input?.difficulty) ? literaryVoices(seed) : null;
   const perspective = literary ? literary.perspective : kind === 'create' && seed ? storyPerspective(input?.difficulty, seed) : '';
   const tones = kind === 'create' && seed ? storyTones(input?.difficulty, seed) : [];
+  const narrationTense = kind === 'create' ? storyTense(input?.language, input?.difficulty, seed) : '';
   return {
     ...input, kind: 'language-plan',
+    ...(narrationTense ? {narrationTense} : {}),
     ...(literary ? {suggestedVoices: literary.voices} : {}),
     ...(perspective ? {suggestedPerspective: perspective} : {}),
     ...(tones.length ? {suggestedTones: tones} : {}),
