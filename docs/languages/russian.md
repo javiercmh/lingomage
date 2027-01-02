@@ -4,7 +4,7 @@ Shared rules: [languages README](README.md).
 
 ## Current requirements
 
-- A1 limits case chains and actions per sentence. A2 uses common past forms and introduces time links while avoiding participial phrases. See [beginner editing](../pedagogy/PED-004-level-guided-generation.md).
+- A1 limits case chains and actions per sentence. A2 uses common past forms and introduces time links while avoiding participial phrases; the app picks the tense of a new story, the past for 90% ([why](../research/grammar-by-level.md#present-or-past-at-a2)). See [beginner editing](../pedagogy/PED-004-level-guided-generation.md).
 - B1 prefers relative clauses to participial phrases and allows occasional short passive participles and simple gerund phrases; B2 allows participial and gerund phrases without stacking them. The steps follow the [Russian state standard](../research/level-descriptors.md#russian-a1-to-c1); how often they appear is a product assumption (LA-11).
 - **C1 and C2** ([PED-004](../pedagogy/PED-004-level-guided-generation.md)): the same vocabulary range; C2 adds a distinct narrator and unstated meaning, and contrasts register (Moskver 2008, `moskver2008RegisterGenre`, provisional) through *ты* and *вы*, names with and without patronymic, particles, word order, aspect and official phrasing (product choices). Sources and limits: [register by language](../research/level-descriptors.md#register-by-language).
 - **Cyrillic only** (confirmed requirement) for story text, notes and headwords, including names; no Latin transliteration anywhere. Target-script validation rejects Latin text. Cyrillic literacy is assumed.

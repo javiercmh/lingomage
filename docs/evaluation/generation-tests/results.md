@@ -137,6 +137,16 @@ Limits: few stories, no blind comparison of quality, no native reader; Claude Op
 
 **Follow-up:** the app picks the tense since prompt 2027-01-02.3 ([shares](../../research/grammar-by-level.md#present-or-past-at-a2)), always sends the limits on past forms, and tells the planner the tense. With that wording Gemini 4 Neon wrote 12 whole stories and 24 drafts, and all 36 had the right tense. In 8 of the drafts the topic asked for the other tense than the picked one, and got it. No plan chose a past form for a story in the present. Two more German stories failed because the plan allowance ran out. GPT-6.2 Sol was not tried with the final wording.
 
+## Russian with the tense picked (2027-01-02)
+
+Question: do the models follow a picked tense in Russian, where prompt 2027-01-02.5 tells 90% of new A2 stories in the past ([shares](../../research/grammar-by-level.md#present-or-past-at-a2))? Gemini 4 Neon (medium) and GPT-6.2 Sol (low) each wrote the seven validation topics, which all drew the past, and 12 drafts, half in each tense. Tense was counted by script.
+
+- **All 14 finished stories and all 24 drafts had the right tense.** In 8 of the drafts, four per model, the topic asked for the other tense than the picked one, and got it. Before, 6 of our 12 saved stories were in the past.
+- **Aspect gets practiced:** 8 of the 14 plans chose the order of events through aspect as grammar.
+- **Level:** the level check found 13 of 14 finished stories inside their level; one by GPT-6.2 Sol stayed harder after its edit.
+
+Limits: the present was tried in drafts only, without a plan or edits; few stories, no blind comparison of quality, no native reader.
+
 ## English and Spanish with the tense picked (2027-01-02)
 
 Question: do the models follow a picked tense in English and Spanish too, now that prompt 2027-01-02.4 picks it for both, with 20% in the past for all four languages ([shares](../../research/grammar-by-level.md#present-or-past-at-a2))? Gemini 4 Neon (medium) and GPT-6.2 Sol (low) each wrote the seven validation topics per language. Tense was counted by script.
