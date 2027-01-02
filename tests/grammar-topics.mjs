@@ -114,7 +114,7 @@ for (const [kind, method, difficulty] of [['create', DRAFT_FIRST, 'A2'], ['creat
   assert.deepEqual(sent.communicativeGoals, topics('de-DE', difficulty).goals); assert.equal(plan.communicativeGoal.topic, sent.communicativeGoals[0].id, 'kept with the plan');
   for (const other of seen.filter(item => item !== sent)) assert.equal(other.grammarTopics ?? other.earlierGrammar ?? other.communicativeGoals ?? other.languagePlan?.communicativeGoal, undefined, 'only the planner gets the lists and the goal');
 }
-{ // German A2 narrates in the past only with forms that are easy to trace back to their verb: in the draft request, the level guide and the list.
+{ // German A2 may narrate in the present or the past, in the past only with forms that are easy to trace back to their verb: in the draft request, the level guide and the list.
   const draft = (language, difficulty) => draftInput({ language, difficulty, scope: 'scene' });
   for (const text of [draft('German', 'A2'), readFile('data/learning-profiles.json')]) assert.match(text, /regular verbs and the irregular kommen, gehen, geben, finden, sehen, stehen, bleiben and nehmen/);
   for (const other of [draft('German', 'A1'), draft('German', 'B1'), draft('French', 'A2')]) assert.doesNotMatch(other, /Präteritum/);

@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2027-01-01.3';
+export const PROMPT_VERSION = '2027-01-02.1';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -202,7 +202,7 @@ export function needsLevelEdit(difficulty, check = null) {
 export const DRAFT_INSTRUCTIONS = 'Reply only with a JSON object with the keys "title" (string), "story" (string) and "names" (every name used in the story, of people, animals and places, spelled as in the story, as an array of strings). The story holds the story text alone, without translations, readings, glossary or notes.';
 const FRENCH_PAST = 'Tell past events in the passé composé and the imparfait, never the passé simple.';
 // At A2 only past forms that are easy to trace back to their verb (docs/languages/german.md). The A2 guide says the same.
-const GERMAN_PAST = 'If you narrate in the past, use the Präteritum only of sein, haben, modal verbs, regular verbs and the irregular kommen, gehen, geben, finden, sehen, stehen, bleiben and nehmen; tell the rest with these. Speakers use the Perfekt. Use words that show when things happen.';
+const GERMAN_PAST = 'Narrate in the present or in the past, whichever suits the story. In the past, use the Präteritum only of sein, haben, modal verbs, regular verbs and the irregular kommen, gehen, geben, finden, sehen, stehen, bleiben and nehmen; tell the rest with these. Speakers use the Perfekt. Use words that show when things happen.';
 // Without a region, Spanish came out as in Spain and English as in Britain, and the edits keep the draft's words.
 const draftRegion = code => code?.includes('-') ? localeGuide(code) : '';
 export function draftInput(input, recentNames = [], seed = '') {

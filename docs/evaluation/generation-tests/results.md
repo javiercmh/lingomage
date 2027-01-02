@@ -95,6 +95,27 @@ Question: does the length hold when the draft is no longer asked to stay in one 
 
 Limits: one story or edit per case; read by Claude Opus 5.6, which knew which side was new; no native reader. The finished prompt also names the region and sends the plan without the scene text; neither was part of this test.
 
+## Planner with grammar lists and goals, against before (2027-01-02)
+
+Question: are finished stories better or worse since the plan chooses grammar from the [lists](../../research/grammar-by-level.md) and a [communicative goal](../../research/communicative-goals.md)? GPT-6.2 Sol (low, edits high) wrote 50 pairs on rain, phone and bus: prompt 2026-12-31.8 against now. Gemini 4 Neon judged the finished stories without labels, each pair in both orders. "Built to show off" asks which story seems made to display grammar or idioms.
+
+| Pairs with the same answer in both orders | All (50): now, before | A1–B1, N5–N3 (17) | B2, N2 (12) | C1, C2, N1 (21) |
+| --- | --- | --- | --- | --- |
+| Better overall | 15, 26 | 7, 7 | 5, 6 | **3, 13** |
+| More engaging | 13, 25 | 5, 5 | 5, 6 | **3, 14** |
+| More natural | 16, 26 | 7, 7 | 5, 6 | **4, 13** |
+| Flatter | 21, 7 | 0, 0 | 6, 4 | **15, 3** |
+| More like a textbook dialogue | 25, 12 | 6, 5 | 6, 4 | **13, 3** |
+| Built to show off | 20, 4 | 2, 0 | 5, 2 | **13, 2** |
+
+The remaining pairs were ties or split.
+
+- **Worse at C1, C2 and N1** on every question (two-sided sign tests p = .007 to .049, not corrected for the six questions). No difference was found below. The pairs at A1–B1 and N5–N3 share their draft, so they can differ only in the edits.
+- **Two likely causes, not separated.** *Grammar:* at these levels 16 of 21 plans now name two structures, against 6 before, and the lists hold mostly rare ones. Number alone does not explain it: of the 5 pairs where the present plan names one, 4 were lost too. *Goal:* all five C1 bus plans chose "admit a mistake", and all five stories turn on a detour that makes the local’s directions wrong; before, one did.
+- **Grammar above the level** did not rise: 5 of 21 before and 2 of 21 now lie above the published range. Of 80 countable planned topics, 69 were found in the stories; the rules miss some uses.
+
+Limits: one story model, one AI judge, one story per case, one topic per language and level below B2, no native reader. The 33 present stories from B2 up were written a day earlier for the [test below](#showing-the-goal-in-a-planned-event-2027-01-01), with the same instructions but before a few German and English topics moved. German A2 is left out, because its rule for the past changed too. Japanese C2 and later chapters were not tried.
+
 ## Simple past in German A2 stories (2027-01-02)
 
 Question: what does the rule of prompt 2027-01-01.3 change, which allows the Präteritum at A2 only with easily recognized forms ([evidence](../../research/grammar-by-level.md#german-simple-past-at-a2))? German A2 stories from the version before it, with it, and with a neutral wording tried in a copy ("Narrate in the present or in the past, whichever suits the story. In the past, …", and the same in the level guide). Gemini 4 Neon (medium) wrote the seven validation topics twice, and with the first two versions also the six test topics; GPT-6.2 Sol (low) wrote the validation topics once. Tense was counted by script; Claude Opus 5.6 read most of the stories, knowing the version.
@@ -110,7 +131,7 @@ Question: what does the rule of prompt 2027-01-01.3 change, which allows the Pr�
 - **Difficulty is the same** (distance from published A2 texts 0.73 before, 0.84 after, both too hard). Gemini's verbs repeat more with the rule: 27 different ones per 100 against 34.
 - **Planned topics:** a plan may choose the simple past as its grammar while the draft, written at the same time, is in the present. Five of 20 Gemini stories without the rule missed it for that reason.
 
-**Open (owner):** keep the rule, take the neutral wording, or remove the rule. Limits: one or two stories per topic, no blind comparison of quality, no native reader.
+**Decision (owner, 2027-01-02):** the neutral wording, in the app since prompt 2027-01-02.1. Limits: one or two stories per topic, no blind comparison of quality, no native reader.
 
 ## Showing the goal in a planned event (2027-01-01)
 
@@ -129,7 +150,7 @@ Question: from B2 and N2, the plan is asked to let one event show its [communica
 - **Live plans follow the lists:** all 66 chose a goal of the level, and none marked grammar as asked for by the learner. In 26 of 33 pairs both plans chose the same goal.
 - **Goals repeat on these topics:** testing a guess and weighing options at B2, admitting a mistake at C1. Three topics cannot show how varied the choice is.
 
-Limits: one story model, one AI judge, one story per case, no native reader. Whether the planned goal is in the finished story was checked for 20 of the 66 only, because the plan allowance ran out. Later chapters were not tried, and neither was the whole change against the stories from before it.
+Limits: one story model, one AI judge, one story per case, no native reader. Whether the planned goal is in the finished story was checked for 20 of the 66 only, because the plan allowance ran out. Later chapters were not tried. The whole change against the stories from before it: [above](#planner-with-grammar-lists-and-goals-against-before-2027-01-02).
 
 ## Communicative goals in the draft request (2027-01-01)
 

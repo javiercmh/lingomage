@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-01.1",
+  "version": "2027-01-02.1",
   "basis": "Self-selected reading levels. Descriptions are adapted orientation aids; generation guides are app-authored and unvalidated.",
   "languages": {
     "de": {
@@ -115,7 +115,7 @@
           "id": "A2",
           "label": "A2 (Elementary)",
           "description": "I can understand short everyday texts and find information in notices, menus and messages.",
-          "guide": "Use common everyday verbs. Past narration is in the Präteritum of sein, haben, modal verbs, regular verbs and the irregular kommen, gehen, geben, finden, sehen, stehen, bleiben and nehmen, with words that show when things happen; speakers use the Perfekt. Link short clauses in simple ways, and keep subordinate clauses short. Put the subject before the object when a reader could mix them up. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
+          "guide": "Use common everyday verbs. Narration may be in the present or the past; past narration is in the Präteritum of sein, haben, modal verbs, regular verbs and the irregular kommen, gehen, geben, finden, sehen, stehen, bleiben and nehmen, with words that show when things happen; speakers use the Perfekt. Link short clauses in simple ways, and keep subordinate clauses short. Put the subject before the object when a reader could mix them up. Preserve noun capitalization, umlauts and ß. Use correct case, agreement and verb placement."
         },
         {
           "id": "B1",
