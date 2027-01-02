@@ -116,6 +116,25 @@ The remaining pairs were ties or split.
 
 Limits: one story model, one AI judge, one story per case, one topic per language and level below B2, no native reader. The 33 present stories from B2 up were written a day earlier for the [test below](#showing-the-goal-in-a-planned-event-2027-01-01), with the same instructions but before a few German and English topics moved. German A2 is left out, because its rule for the past changed too. Japanese C2 and later chapters were not tried.
 
+## Present or past: French wording, and a tense picked per story (2027-01-02)
+
+Questions: does the French draft request push stories into the past, as the German A2 rule did ([below](#simple-past-in-german-a2-stories-2027-01-02))? And does a tense picked at random for each story, as the app picks first or third person, give both? Before: "Tell past events in the passé composé and the imparfait", counted in saved stories since 2026-12-26. Neutral: the wording of prompt 2027-01-02.2. Picked (tried in a copy, not in the app): "Tell the story in the past" or "in the present", "unless the prompt asks for another tense", with the limits on past forms only for the past. Gemini 4 Neon (medium) and GPT-6.2 Sol (low) wrote the validation topics, Gemini also the test topics for the picked tense and two copies of French A2. Tense was counted by script.
+
+| Stories told in the past | Before | Neutral | Picked: past as asked | Picked: present as asked |
+| --- | --- | --- | --- | --- |
+| French A2, Gemini 4 Neon | all counted | 4 of 14 | 3 of 3 | 10 of 10 |
+| French A2, GPT-6.2 Sol | all counted | 0 of 7 | not tried | not tried |
+| French B1, Gemini 4 Neon | all counted | 7 of 7 | not tried | not tried |
+| German A2, Gemini 4 Neon | [below](#simple-past-in-german-a2-stories-2027-01-02) | 1 of 14 | 6 of 6 | 7 of 7 |
+| German A2, GPT-6.2 Sol | below | not tried | 3 of 3 | 4 of 4 |
+
+- **The old French wording forced the past;** the neutral one frees A2, but there GPT-6.2 Sol now always chooses the present. At B1 Gemini stays in the past.
+- **Left to choose, a model mostly picks one tense. A picked tense was followed in all 33 stories.**
+- **Limits on past forms held:** in the German stories told in the past, 7 of 160 simple past forms of full verbs (4%) were other irregular verbs (such as *lag, zog, schlug, trat*). No French story used the *passé simple*.
+- **Level:** the level check found all 61 stories inside their level.
+
+Limits: few stories, no blind comparison of quality, no native reader; Claude Opus 5.6 read nine of them, knowing the version. The plan is made without knowing the tense, so it can choose a past form as grammar for a story told in the present (three stories here).
+
 ## Simple past in German A2 stories (2027-01-02)
 
 Question: what does the rule of prompt 2027-01-01.3 change, which allows the Präteritum at A2 only with easily recognized forms ([evidence](../../research/grammar-by-level.md#german-simple-past-at-a2))? German A2 stories from the version before it, with it, and with a neutral wording tried in a copy ("Narrate in the present or in the past, whichever suits the story. In the past, …", and the same in the level guide). Gemini 4 Neon (medium) wrote the seven validation topics twice, and with the first two versions also the six test topics; GPT-6.2 Sol (low) wrote the validation topics once. Tense was counted by script; Claude Opus 5.6 read most of the stories, knowing the version.
