@@ -18,6 +18,7 @@ FAKE_CODEX = r'''import json, os, sys, time
 mode = os.path.basename(sys.argv[0])
 required = ['features.shell_tool=false', 'features.web_search_request=false', 'features.apply_patch_freeform=false', 'mcp_servers={}']
 if any(value not in sys.argv for value in required): sys.exit(3)
+threads = 0  # Like Codex, every thread gets its own id: with a shared one, parallel requests lose each other's answers.
 for line in sys.stdin:
     message = json.loads(line)
     method = message.get('method')
@@ -32,18 +33,20 @@ for line in sys.stdin:
     elif method == 'thread/start':
         if params.get('ephemeral') is not True or params.get('runtimeWorkspaceRoots') != [] or params.get('baseInstructions') != '' or params.get('cwd','').startswith('/home/'):
             sys.stdout.write(json.dumps({'jsonrpc':'2.0','id':ident,'error':{'code':-1,'message':'thread was not isolated'}})+'\n'); sys.stdout.flush(); continue
-        result = {'thread': {'id': 'thread-1'}, 'instructionSources': []}
+        threads += 1
+        result = {'thread': {'id': f'thread-{threads}'}, 'instructionSources': []}
     elif method == 'turn/start':
+        thread = params.get('threadId')
         sys.stdout.write(json.dumps({'jsonrpc': '2.0', 'id': ident, 'result': {'turn': {'id': 'turn-1', 'status': 'inProgress'}}}) + '\n'); sys.stdout.flush()
         value = (params.get('input') or [{}])[0].get('text', '')
         if 'retry-request' in value or 'broken-request' in value:
-            problem = {'threadId': 'thread-1', 'willRetry': 'retry-request' in value, 'error': {'message': 'fake stream problem'}}
+            problem = {'threadId': thread, 'willRetry': 'retry-request' in value, 'error': {'message': 'fake stream problem'}}
             sys.stdout.write(json.dumps({'jsonrpc': '2.0', 'method': 'error', 'params': problem}) + '\n'); sys.stdout.flush()
         time.sleep(1.3 if 'slow-request' in value else 0.2)
         status = 'failed' if 'fail-request' in value else 'completed'
         turn = {'id': 'turn-1', 'status': status, 'items': [{'type': 'agentMessage', 'text': 'fake response'}]}
         if status == 'failed': turn['error'] = {'message': 'fake provider failure'}
-        sys.stdout.write(json.dumps({'jsonrpc': '2.0', 'method': 'turn/completed', 'params': {'threadId': 'thread-1', 'turn': turn}}) + '\n'); sys.stdout.flush()
+        sys.stdout.write(json.dumps({'jsonrpc': '2.0', 'method': 'turn/completed', 'params': {'threadId': thread, 'turn': turn}}) + '\n'); sys.stdout.flush()
         continue
     elif method == 'turn/interrupt':
         result = {}
@@ -101,7 +104,7 @@ class DevelopmentServerTests(unittest.TestCase):
             data=json.dumps(value).encode(), headers={'Content-Type': 'application/json', **(headers or {})},
         )
         try:
-            with urllib.request.urlopen(request, timeout=4) as response:
+            with urllib.request.urlopen(request, timeout=20) as response:
                 return response.status, json.load(response)
         except urllib.error.HTTPError as error:
             try:
@@ -116,6 +119,25 @@ class DevelopmentServerTests(unittest.TestCase):
         return self.ai(server, 'start', data={
             'providerId': 'chatgpt', 'model': 'fake-model', 'instructions': 'Be concise.', 'input': text,
         })
+
+    def wait_until(self, check, what, seconds=20):
+        # The limit only ends a hung test; a passing one returns as soon as the event happens, also on a busy computer.
+        deadline = time.monotonic() + seconds
+        while time.monotonic() < deadline:
+            value = check()
+            if value:
+                return value
+            time.sleep(0.05)
+        self.fail(f'Timed out waiting for {what}.')
+
+    def wait_for_result(self, server, request_id):
+        def finished():
+            status, value = self.ai(server, 'result', requestId=request_id)
+            return (status, value) if status != 200 or value is not None else None
+        return self.wait_until(finished, 'the result')
+
+    def wait_for_turn(self, server, request_id):
+        self.wait_until(lambda: server.requests[request_id].get('turnId'), 'the turn to start')
 
     def test_atomic_workspace_write_preserves_original_on_failure(self):
         path = self.root / 'data' / 'stories.json'
@@ -140,18 +162,18 @@ class DevelopmentServerTests(unittest.TestCase):
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             base = f'http://127.0.0.1:{server.server_port}/__bridge'
-            read = lambda name: urllib.request.urlopen(f'{base}/readFile?name={name}', timeout=4).read().decode()
+            read = lambda name: urllib.request.urlopen(f'{base}/readFile?name={name}', timeout=20).read().decode()
             self.assertEqual(json.loads(read('data/usage.json')), {'version': 1, 'days': {}}, 'seeded from seedDefaults')
             request = urllib.request.Request(f'{base}/writeFile?name=data/stories.json', data=b'[{"id":"s1"}]')
-            self.assertTrue(json.load(urllib.request.urlopen(request, timeout=4)))
+            self.assertTrue(json.load(urllib.request.urlopen(request, timeout=20)))
             self.assertEqual(read('data/stories.json'), '[{"id":"s1"}]')
             self.assertEqual((root / 'data' / 'stories.json').read_text('utf-8'), '[]\n', 'committed seed untouched')
             self.assertEqual((root / '.dev-data' / 'data' / 'stories.json').read_text('utf-8'), '[{"id":"s1"}]')
             self.assertEqual(read('data/fixture.json'), '{"fixed": true}', 'app files are still read from the workspace')
             request = urllib.request.Request(f'{base}/saveState?key=k', data=b'v')
-            urllib.request.urlopen(request, timeout=4).close()
+            urllib.request.urlopen(request, timeout=20).close()
             self.assertFalse((root / 'data' / 'dev-preferences.json').exists())
-            names = [entry['name'] for entry in json.load(urllib.request.urlopen(f'{base}/listFiles', timeout=4))]
+            names = [entry['name'] for entry in json.load(urllib.request.urlopen(f'{base}/listFiles', timeout=20))]
             self.assertIn('data/stories.json', names)
             self.assertFalse(any(name.startswith('.dev-data') for name in names))
         finally:
@@ -277,27 +299,17 @@ class DevelopmentServerTests(unittest.TestCase):
         server = self.start_live()
         status, request_id = self.start_request(server)
         self.assertEqual(status, 200)
-        second_status, _ = self.start_request(server, 'second')
+        second_status, second_id = self.start_request(server, 'second')
         self.assertEqual(second_status, 200)
-        value = None
-        for _ in range(30):
-            _, value = self.ai(server, 'result', requestId=request_id)
-            if value is not None:
-                break
-            time.sleep(0.05)
-        self.assertEqual(value, 'fake response')
+        for ident in (request_id, second_id):
+            self.assertEqual(self.wait_for_result(server, ident), (200, 'fake response'))
         self.assertEqual(self.ai(server, 'acknowledge', requestId=request_id)[1], True)
         self.assertEqual(self.ai(server, 'result', requestId=request_id)[0], 400)
 
     def test_provider_failure_is_terminal_and_acknowledgeable(self):
         server = self.start_live()
         _, request_id = self.start_request(server, 'fail-request')
-        result = None
-        for _ in range(30):
-            status, result = self.ai(server, 'result', requestId=request_id)
-            if status != 200:
-                break
-            time.sleep(0.05)
+        status, result = self.wait_for_result(server, request_id)
         self.assertEqual(status, 400)
         self.assertIn('fake provider failure', result['error']['message'])
         self.assertEqual(self.ai(server, 'acknowledge', requestId=request_id)[1], True)
@@ -306,18 +318,14 @@ class DevelopmentServerTests(unittest.TestCase):
         server = self.start_live()
         for text, expected in (('retry-request', (200, 'fake response')), ('broken-request', (400, 'fake stream problem'))):
             _, request_id = self.start_request(server, text)
-            for _ in range(60):
-                status, result = self.ai(server, 'result', requestId=request_id)
-                if status != 200 or result is not None:
-                    break
-                time.sleep(0.05)
+            status, result = self.wait_for_result(server, request_id)
             self.assertEqual((status, result if status == 200 else result['error']['message']), expected)
             self.ai(server, 'acknowledge', requestId=request_id)
 
     def test_cancel_and_subprocess_shutdown(self):
         server = self.start_live()
         _, request_id = self.start_request(server, 'slow-request')
-        time.sleep(0.1)
+        self.wait_for_turn(server, request_id)
         self.assertEqual(self.ai(server, 'cancel', requestId=request_id)[1], True)
         self.assertEqual(self.ai(server, 'result', requestId=request_id)[0], 400)
 
@@ -329,14 +337,10 @@ class DevelopmentServerTests(unittest.TestCase):
     def test_subprocess_failure_becomes_terminal_error(self):
         server = self.start_live()
         _, request_id = self.start_request(server, 'slow-request')
-        time.sleep(0.1)
+        self.wait_for_turn(server, request_id)
         server.app_server.process.kill()
-        server.app_server.process.wait(timeout=2)
-        for _ in range(30):
-            status, result = self.ai(server, 'result', requestId=request_id)
-            if status != 200:
-                break
-            time.sleep(0.05)
+        server.app_server.process.wait(timeout=20)
+        status, result = self.wait_for_result(server, request_id)
         self.assertEqual(status, 400)
         self.assertIn('stopped unexpectedly', result['error']['message'])
 
