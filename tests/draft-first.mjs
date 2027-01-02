@@ -154,16 +154,16 @@ for (const kind of ['continue', 'rewrite', 'examples', 'notes']) assert.equal(st
   const firstRate = level => Array.from({ length: 400 }, (_, i) => draftPerspective(level, `seed-${i}`)).filter(v => v === 'first person').length / 400;
   assert.ok(firstRate('A1') > 0.18 && firstRate('A1') < 0.32, 'A1 ~25% first person');
   assert.ok(firstRate('A2') > 0.33 && firstRate('A2') < 0.47, 'A2 ~40% first person');
-  // Seeded tense: 15% of new German and 25% of new French A2 stories are told in the past; the plan is told the same tense.
+  // Seeded tense: 20% of new A2 stories in four languages are told in the past; the plan is told the same tense.
   const pastRate = language => Array.from({ length: 1000 }, (_, i) => storyTense(language, 'A2', `seed-${i}`)).filter(v => v === 'past').length / 1000;
-  assert.ok(pastRate('German') > 0.11 && pastRate('German') < 0.19, 'German A2 ~15% past'); assert.ok(pastRate('French') > 0.21 && pastRate('French') < 0.29, 'French A2 ~25% past');
-  for (const [language, languageCode] of [['German', 'de-DE'], ['French', 'fr-FR']]) for (const tense of ['past', 'present']) {
+  for (const [language, languageCode, next] of [['German', 'de-DE', ' In the past, use the Präteritum only'], ['French', 'fr-FR', ' In the past, use the passé composé'], ['Spanish', 'es-419', '\n'], ['English', 'en-US', '\n']]) for (const tense of ['past', 'present']) {
     const input = { ...base, language, languageCode, difficulty: 'A2' }, seed = Array.from({ length: 200 }, (_, i) => `s${i}`).find(value => storyTense(language, 'A2', value) === tense);
-    assert.match(draftInput(input, [], seed), new RegExp(`Tell the story in the ${tense}, unless the prompt asks for another tense\\. In the past, use the (Präteritum only|passé composé)`));
+    assert.ok(pastRate(language) > 0.16 && pastRate(language) < 0.24, `${language} A2 ~20% past`);
+    assert.ok(draftInput(input, [], seed).includes(`Tell the story in the ${tense}, unless the prompt asks for another tense.${next}`), `${language} ${tense}`);
     assert.equal(planInput(input, 'create', seed).narrationTense, tense); assert.match(planInstructions(languageCode, 'en', 'A2', { story: false }), /narrationTense/);
     for (const kind of ['continue', 'rewrite']) assert.equal(planInput(input, kind, seed).narrationTense, undefined, `${kind} keeps the tense of the story`);
   }
-  for (const [language, languageCode, difficulty] of [['French', 'fr-FR', 'B1'], ['German', 'de-DE', 'B1'], ['German', 'de-DE', 'A1'], ['Spanish', 'es-419', 'A2']]) {
+  for (const [language, languageCode, difficulty] of [['French', 'fr-FR', 'B1'], ['German', 'de-DE', 'B1'], ['German', 'de-DE', 'A1'], ['Spanish', 'es-419', 'A1'], ['English', 'en-US', 'B1'], ['Russian', 'ru-RU', 'A2'], ['Japanese', 'ja-JP', 'N4']]) {
     assert.equal(storyTense(language, difficulty, 'seed-1'), ''); assert.doesNotMatch(draftInput({ ...base, language, languageCode, difficulty }, [], 'seed-1'), /Tell the story in the (past|present)/);
     assert.doesNotMatch(planInstructions(languageCode, 'en', difficulty, { story: false }), /narrationTense/);
   }

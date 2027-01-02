@@ -185,14 +185,21 @@ On 2027-01-02 Claude Opus 5.6 read which topics above their level GPT-6.2 Sol's 
 
 ### Present or past at A2
 
-- **Question:** what share of German and French A2 stories should be told in the past? Searched 2027-01-02 in OpenAlex, Consensus and the web; scoped, not systematic. Tense of the narration in our reference texts was counted by script, without what people say; the German texts marked as past or mixed and the French A2 texts were also looked at by Claude Opus 5.6.
+- **Question:** what share of A2 stories should be told in the past? Searched 2027-01-02 in OpenAlex, Consensus and the web; scoped, not systematic. Tense of the narration in our reference texts was counted by script, without what people say; the German texts marked as past or mixed, and the French, Russian and Japanese texts, were also looked at by Claude Opus 5.6.
 - **German:** of 86 samples of stories for A2–B1, 8 (9%) are in the past and 4 mix both, 14% together. All come from one publisher of easy-to-read books, whose style may favor the present. Its A1 samples: none of 52 in the past; B1: 4 of 46, and 3 mixed.
 - **French:** we have only 13 stories for A2 (or A1–A2), chosen by reading, and 3 (23%) are in the past. In 20 textbooks, 22% of the A2 verbs in the present, *passé composé*, *imparfait* or *passé simple* are in a past tense (1,518 of 6,852; `yamaguchiEtAl2022VerbProfile`); these are verbs in all kinds of texts, not stories.
-- **Other languages differ widely:** graded stories at A1–A2 are all in the present in English (17, one publisher), nearly all in the past in Russian (23 of 23 at A2), and in Spanish 2 of 11 beginner samples of one publisher are in the past. Children's stories in French without a level: 20 of 36 in the past.
+- **English and Spanish:** all 17 English texts for A1–A2 are in the present (9 of them at A1–A2, the rest at A1). They come from one publisher, which tells even events of 1845 in the present, so they may avoid a tense not yet taught. In Spanish, 4 of 13 texts for beginners and A2 are in the past.
+- **German, French, Spanish and English together:** 15 of 121 (12%), or 16% if each language counts equally.
+- **Russian is different:** the past is the usual tense of a story.
+  - *Published texts:* 18 of 20 A2 stories are in the past, 1 is in the present and 1 changes from present to past. 16 of them are reading texts of Moscow State University, picked by reading among its 44 texts for A2, mostly about modern life; 4 are tales of the Pushkin Institute. 19 more A2 samples are all in the past, but they are passages from a few adapted classics.
+  - *Speakers:* telling a picture story, Russian children and adults mainly used the perfective past, German ones the present (`anstatt2008AspectTense`, abstract). Across four speaking tasks Russian preferred the past (`karl2026TenseAspect`, abstract).
+  - *Aspect:* the present has only imperfective verbs, so a story in the present shows little of the contrast between the aspects. The state standards list the past and both aspects from A1.
+- **Japanese is different too:** tenses mix within a story. Ten adults telling a picture story gave 2 mostly in the past, none mostly in the present and 8 mixed, while English adults mostly kept to the present ([Inaba](https://www.lang.nagoya-u.ac.jp/nichigen/menu7_folder/symposium/pdf/4/02.pdf)). The Japanese non-past describes past situations without the vivid effect of the French present (`imoto2013PresentNarrative`, abstract and conclusion). Of 15 published N4 stories, 8 are in the past, 6 mixed and 1 in the present.
+- **Children's stories without a level:** 20 of 36 in French are in the past.
 - **Tense itself matters little for native readers:** present or past made no difference to simulation, transportation or appreciation, though past-tense stories had somewhat longer fixations (`eekhofEtAl2018Tense`, abstract).
-- **Not found:** any count of stories by tense for German or French learners or readers, and any study of present against past narration in a second language.
+- **Not found:** any study that gives the share of stories told in the past by level, for learners or readers of any of the six languages, and any study of present against past narration in a second language.
 
-**Decision (owner asked for a share based on the literature or the reference texts, 2027-01-02):** 15% of new German and 25% of new French A2 stories are told in the past ([PED-004](../pedagogy/PED-004-level-guided-generation.md)). These are rounded figures from small samples, not a measured need of learners.
+**Decision (owner, 2027-01-02):** 20% of new German, French, Spanish and English A2 stories are told in the past ([PED-004](../pedagogy/PED-004-level-guided-generation.md)). One share replaces the 15% (German) and 25% (French) set the same day, because samples per language are too small to tell them apart. It is a teaching choice that fits these figures, rounded up for some more practice with the past, not a measured need. Russian and Japanese get no share for the reasons above.
 
 ### Check: the references, and the rare topics
 

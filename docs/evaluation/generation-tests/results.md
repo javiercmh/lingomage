@@ -137,6 +137,23 @@ Limits: few stories, no blind comparison of quality, no native reader; Claude Op
 
 **Follow-up:** the app picks the tense since prompt 2027-01-02.3 ([shares](../../research/grammar-by-level.md#present-or-past-at-a2)), always sends the limits on past forms, and tells the planner the tense. With that wording Gemini 4 Neon wrote 12 whole stories and 24 drafts, and all 36 had the right tense. In 8 of the drafts the topic asked for the other tense than the picked one, and got it. No plan chose a past form for a story in the present. Two more German stories failed because the plan allowance ran out. GPT-6.2 Sol was not tried with the final wording.
 
+## English and Spanish with the tense picked (2027-01-02)
+
+Question: do the models follow a picked tense in English and Spanish too, now that prompt 2027-01-02.4 picks it for both, with 20% in the past for all four languages ([shares](../../research/grammar-by-level.md#present-or-past-at-a2))? Gemini 4 Neon (medium) and GPT-6.2 Sol (low) each wrote the seven validation topics per language. Tense was counted by script.
+
+| Stories with the picked tense | Past | Present |
+| --- | --- | --- |
+| English, Gemini 4 Neon | 2 of 2 | 5 of 5 |
+| English, GPT-6.2 Sol | 2 of 2 | 5 of 5 |
+| Spanish, Gemini 4 Neon | 2 of 2 | 5 of 5 |
+| Spanish, GPT-6.2 Sol | 2 of 2 | 5 of 5 |
+
+- **All 28 finished stories had the picked tense,** and so had 24 drafts by Gemini 4 Neon, half in each tense. In 8 of the drafts the topic asked for the other tense than the picked one, and got it.
+- **The plan follows too:** no story in the present was planned with a past form as grammar; 3 of the 4 Spanish stories in the past practice the *pretérito*.
+- **Level:** the level check found 26 of 28 finished stories inside their level. One English story by GPT-6.2 Sol stayed harder after its edit, and one Spanish one read easier, which is allowed at A2; both are in the present.
+
+Limits: few stories, only four per language in the past, no blind comparison of quality, no native reader; Claude Opus 5.6 read four of the stories in the past, knowing the version.
+
 ## Simple past in German A2 stories (2027-01-02)
 
 Question: what does the rule of prompt 2027-01-01.3 change, which allows the Präteritum at A2 only with easily recognized forms ([evidence](../../research/grammar-by-level.md#german-simple-past-at-a2))? German A2 stories from the version before it, with it, and with a neutral wording tried in a copy ("Narrate in the present or in the past, whichever suits the story. In the past, …", and the same in the level guide). Gemini 4 Neon (medium) wrote the seven validation topics twice, and with the first two versions also the six test topics; GPT-6.2 Sol (low) wrote the validation topics once. Tense was counted by script; Claude Opus 5.6 read most of the stories, knowing the version.

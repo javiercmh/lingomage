@@ -4,7 +4,7 @@ import { ENGLISH_NAMES } from '../core/i18n.js';
 // Every AI prompt the app sends, except the story-memory prompts, which carry their own versions in
 // js/generation/story-memory.js. Changing any prompt here, or the learning behavior it asks for, needs a new
 // PROMPT_VERSION (see AGENTS.md); saved stories and help keep the version they were made with.
-export const PROMPT_VERSION = '2027-01-02.3';
+export const PROMPT_VERSION = '2027-01-02.4';
 
 // Library → Import story → Photos: reads the text of photographed pages. It is not a learning prompt: the learner reads
 // and edits the result before anything is saved, so it does not change PROMPT_VERSION. PHOTO_NO_TEXT and PHOTO_UNCLEAR
@@ -216,7 +216,7 @@ export function draftInput(input, recentNames = [], seed = '') {
     input.languageExpectations ? `Wishes about language and style: ${input.languageExpectations}` : '',
     draftRegion(input.languageCode),
     pov ? `Tell the story in ${pov}, unless the prompt asks for another perspective.` : '',
-    past ? `${tense ? `Tell the story in the ${tense}, unless the prompt asks for another tense.` : ANY_TENSE} ${past}` : '',
+    [tense ? `Tell the story in the ${tense}, unless the prompt asks for another tense.` : past && ANY_TENSE, past].filter(Boolean).join(' '),
     FREE_DRAFT_LEVELS.has(input.difficulty) ? '' : `Write a single scene: one place and one continuous stretch of time, with no time jumps, roughly ${length.range.join('–')} ${length.unit} in all.`,
     'Give the story an ending, even a partial one; other things may stay open.',
     'Choose fresh, varied everyday names rather than textbook defaults.',
@@ -294,7 +294,7 @@ export const planInstructions = (locale = '', explanation = 'en', difficulty = '
     ? planStart(story) + `Plan for ${difficulty}. ${beginnerGuide(difficulty)} ${introductory(difficulty) ? 'For vocabulary choose three or four everyday words that a beginner will need again and the story cannot do without' + (story ? ', and plan events in which each of them returns.' : '.') : 'Choose only a few useful words.'} Plan at most one simple grammar focus, or none. Always plan explicit practice wishes; then correct forms of gaps only when they fit this level. Never mention mistakes outside gaps. Leave harder focuses out. ${story ? 'In guidance suggest a simple action and words to reuse, with no repetition quota.' : 'Leave guidance empty.'}`
       : planStart(story) + (story ? PLAN_PRACTICE : PLAN_PRACTICE.replace('Without gaps, do not write “Priority focuses”.', 'Without gaps, leave guidance empty.'))
         + (LITERARY_LEVELS.has(difficulty) ? LITERARY_PLAN : (ADVANCED_LEVELS.has(difficulty) ? '' : difficulty === 'B2' ? PLAN_SUPPORT.replace('familiar surrounding language and ', '') : PLAN_SUPPORT + (story ? FLAG_TERMS : '')) + (story ? upperVoicePlan(difficulty) : ''));
-  return inLanguage(`${base}${story ? '' : PLAN_ALONE + (difficulty === 'A2' && /^(de|fr)\b/.test(locale) ? PLAN_TENSE : '')}${lookedUp ? LOOKED_UP : ''}${plannedBefore ? PLANNED_BEFORE : ''}${locale ? ` ${localeGuide(resolveLocale(locale))}` : ''}`, explanation, locale) + (story ? storyPlan(difficulty) : '') + (PLAN_PART[kind] || '') + (earlierPatterns ? VARY_PATTERN : '');
+  return inLanguage(`${base}${story ? '' : PLAN_ALONE + (difficulty === 'A2' && /^(de|en|es|fr)\b/.test(locale) ? PLAN_TENSE : '')}${lookedUp ? LOOKED_UP : ''}${plannedBefore ? PLANNED_BEFORE : ''}${locale ? ` ${localeGuide(resolveLocale(locale))}` : ''}`, explanation, locale) + (story ? storyPlan(difficulty) : '') + (PLAN_PART[kind] || '') + (earlierPatterns ? VARY_PATTERN : '');
 };
 // Uniform deterministic hash (FNV-1a + avalanche) so seeded picks and shortlists have no low-bit bias.
 function hashSeed(seed) {
@@ -347,10 +347,11 @@ export const C1_TONES = [
   'unhurried, understated reflection'
 ];
 export const draftPerspective = (difficulty, seed) => (introductory(difficulty) ? hashSeed(`${seed}:pov`) % 4 === 0 : hashSeed(`${seed}:pov`) % 5 < 2) ? 'first person' : 'third person';
-// Percentage of new A2 stories told in the past (PED-004). Left to choose, models nearly always take the same tense. The
-// shares follow published texts for A2 (docs/research/grammar-by-level.md#present-or-past-at-a2).
-const PAST_SHARE = { German: 15, French: 25 };
-export const storyTense = (language, difficulty, seed) => !seed || difficulty !== 'A2' || !PAST_SHARE[language] ? '' : hashSeed(`${seed}:tense`) % 100 < PAST_SHARE[language] ? 'past' : 'present';
+// Percentage of new A2 stories told in the past (PED-004). Left to choose, models nearly always take the same tense. One
+// share for four languages, a teaching choice that fits published texts for A2; Russian and Japanese tell stories
+// differently and get no pick (docs/research/grammar-by-level.md#present-or-past-at-a2).
+const PAST_SHARE = 20, PICKED_TENSE = new Set(['German', 'French', 'Spanish', 'English']);
+export const storyTense = (language, difficulty, seed) => !seed || difficulty !== 'A2' || !PICKED_TENSE.has(language) ? '' : hashSeed(`${seed}:tense`) % 100 < PAST_SHARE ? 'past' : 'present';
 export const storyPerspective = (difficulty, seed) => {
   const pool = difficulty === 'B2' || difficulty === 'N2' ? B2_PERSPECTIVES : difficulty === 'C1' || difficulty === 'N1' ? C1_PERSPECTIVES : null;
   return pool ? pool[hashSeed(`${seed}:pov`) % pool.length] : '';

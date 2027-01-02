@@ -6,7 +6,7 @@ Shared rules: [languages README](README.md). French was added on 2026-12-24 (pro
 
 - CEFR A1–C2 ([PED-004](../pedagogy/PED-004-level-guided-generation.md)). The guides in `data/learning-profiles.json` are a product assumption built from common course progression, not from an official inventory.
   - A1 stays in the present, also for what has just happened, with *aller* and an infinitive for what comes next.
-  - A2 to B2 tell past events in the *passé composé* and the *imparfait*, not the *passé simple*. At A2 and B1 the draft request says so too, and at B1 leaves it to the story whether it is told in the present or the past. At A2 the app picks the tense of a new story, the past for 25% ([why](../research/grammar-by-level.md#present-or-past-at-a2)).
+  - A2 to B2 tell past events in the *passé composé* and the *imparfait*, not the *passé simple*. At A2 and B1 the draft request says so too, and at B1 leaves it to the story whether it is told in the present or the past. At A2 the app picks the tense of a new story, the past for 20% ([why](../research/grammar-by-level.md#present-or-past-at-a2)).
   - C1 and C2 may use the *passé simple* for a literary narrator; C2 contrasts register (*tu* and *vous*, *on* and *nous*, a dropped *ne*).
 - Regional variety is chosen via the shared [locale selector](README.md#locale-selector): France (`fr-FR`, default), Belgium (`fr-BE`), Canada (`fr-CA`) and Switzerland (`fr-CH`).
 - Correct accents, *œ*, apostrophes, gender, agreement and elision; the locale's quotation marks and punctuation spacing.
