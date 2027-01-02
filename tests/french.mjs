@@ -97,7 +97,7 @@ assert.equal(detectLanguage('El niño de la casa que mira por la ventana es el h
 // Prompts.
 assert.match(storyInstructions('French', 'B1', 'guide', 'fr-CA'), /punctuation spacing usual in the locale/);
 assert.doesNotMatch(draftInput({language: 'French', difficulty: 'A1', scope: 'scene'}), /passé/);
-assert.match(draftInput({language: 'French', difficulty: 'A2', scope: 'scene'}), /never the passé simple/);
+assert.match(draftInput({language: 'French', difficulty: 'A2', scope: 'scene'}), /Narrate in the present or in the past, whichever suits the story\. In the past, use the passé composé and the imparfait, never the passé simple/);
 assert.doesNotMatch(draftInput({language: 'German', difficulty: 'A2', scope: 'scene'}), /passé/);
 assert.match(notesInstructions('standard', 'fr-FR'), /French avoir and être/);
 const profiles = JSON.parse(read('data/learning-profiles.json'));
